@@ -514,6 +514,9 @@ export const pt: RefyMessages = {
     pause: "Pausar gravação",
     resume: "Retomar gravação",
     finish: "Concluir",
+    recording: "Gravando áudio",
+    discard: "Descartar gravação",
+    send: "Enviar gravação",
     level: (n: number) => `Nível do microfone: ${n}%`,
   },
   wizardStepper: {

@@ -562,6 +562,27 @@ test("VoiceRecorder troca pausar por retomar e formata a duração", () => {
   act(() => tree.unmount());
 });
 
+test("VoiceRecorder compacto: uma linha, descartar e enviar, pausar só com onPause", () => {
+  const { VoiceRecorder } = require("../src");
+  const log: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  const el = (state: string, withPause: boolean) => <RefyProvider><VoiceRecorder variant="compact" state={state} duration={3} level={60} onCancel={() => log.push("cancel")} onFinish={() => log.push("finish")} onPause={withPause ? () => log.push("pause") : undefined} onResume={() => log.push("resume")} /></RefyProvider>;
+  act(() => { tree = create(el("listening", false)); });
+  expect(hosts(tree, (p) => p.accessibilityLabel === "Gravando áudio" && p.role === "group").length).toBeGreaterThan(0);
+  expect(tree.root.findAllByType(Text).some((n) => n.props.children === "Escutando você")).toBe(false);
+  expect(hosts(tree, (p) => p.accessibilityLabel === "Pausar gravação")).toHaveLength(0);
+  expect(hosts(tree, (p) => p.testID === "voice-bar")).toHaveLength(16);
+  act(() => { hosts(tree, (p) => p.accessibilityLabel === "Descartar gravação")[0].props.onClick({}); });
+  act(() => { hosts(tree, (p) => p.accessibilityLabel === "Enviar gravação")[0].props.onClick({}); });
+  act(() => { tree.update(el("listening", true)); });
+  act(() => { hosts(tree, (p) => p.accessibilityLabel === "Pausar gravação")[0].props.onClick({}); });
+  act(() => { tree.update(el("paused", true)); });
+  expect(hosts(tree, (p) => p.accessibilityLabel === "Gravação pausada").length).toBeGreaterThan(0);
+  act(() => { hosts(tree, (p) => p.accessibilityLabel === "Retomar gravação")[0].props.onClick({}); });
+  expect(log).toEqual(["cancel", "finish", "pause", "resume"]);
+  act(() => tree.unmount());
+});
+
 test("AlertDialog não fecha enquanto confirma e o cancelar fecha", async () => {
   const { AlertDialog } = require("../src");
   const log: unknown[] = [];

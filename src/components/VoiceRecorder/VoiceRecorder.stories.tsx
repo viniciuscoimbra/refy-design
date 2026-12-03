@@ -2,7 +2,7 @@ import { Textarea } from "../Textarea";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useEffect, useState } from "react";
 import { VoiceRecorder } from "./VoiceRecorder";
-import type { VoiceRecorderState } from "./VoiceRecorder";
+import type { VoiceRecorderState, VoiceRecorderVariant } from "./VoiceRecorder";
 
 const meta = {
   id: "components-molecules-voicerecorder",
@@ -20,6 +20,7 @@ const meta = {
   },
   argTypes: {
     state: { control: "select", options: ["idle", "listening", "paused", "error", "fallback"] },
+    variant: { control: "inline-radio", options: ["panel", "compact"] },
     duration: { control: "number" }, level: { control: { type: "range", min: 0, max: 100 } },
     transcript: { control: "text" }, errorMessage: { control: "text" },
     onStart: { action: "start" }, onPause: { action: "pause" }, onResume: { action: "resume" },
@@ -31,7 +32,7 @@ export default meta;
 
 type Story = StoryObj<typeof VoiceRecorder>;
 
-function RecorderDemo({ initialState }: { initialState: VoiceRecorderState }) {
+function RecorderDemo({ initialState, variant = "panel", withPause = true }: { initialState: VoiceRecorderState; variant?: VoiceRecorderVariant; withPause?: boolean }) {
   const [state, setState] = useState<VoiceRecorderState>(initialState);
   const [duration, setDuration] = useState(initialState === "paused" ? 18 : 0);
   const [transcript,setTranscript] = useState('');
@@ -56,10 +57,11 @@ function RecorderDemo({ initialState }: { initialState: VoiceRecorderState }) {
     <div style={{ display: "grid", gap: 12, maxWidth: 620 }}>
       <VoiceRecorder
         state={state}
+        variant={variant}
         duration={duration}
         level={level}
         onStart={() => {setTranscript('');transition("listening", "Simulation started, no audio captured.");}}
-        onPause={() => transition("paused", "Recording paused.")}
+        onPause={withPause ? () => transition("paused", "Recording paused.") : undefined}
         onResume={() => transition("listening", "Recording resumed.")}
         onCancel={() => { setDuration(0); transition("idle", "Recording discarded."); }}
         onFinish={() => {setTranscript("Let's review the project materials before sharing them with the team.");transition("idle", "Simulation done. Review the sample text.");}}
@@ -86,3 +88,15 @@ export const ErroDePermissao: Story = { name: "Permission error", render: () => 
 
 /** Explicit alternative when Web Speech is not available. */
 export const FallbackDitado: Story = { name: "Dictation fallback", render: () => <RecorderDemo initialState="fallback" /> };
+
+/** One line in place of the composer: discard, strip with dot, time and wave, send. Up to 56 px tall. */
+export const CompactListening: Story = { name: "Compact listening", render: () => <RecorderDemo initialState="listening" variant="compact" /> };
+
+/** Without `onPause` (Web Speech cannot pause) the pause button does not render. */
+export const CompactListeningNoPause: Story = { name: "Compact listening, no pause", render: () => <RecorderDemo initialState="listening" variant="compact" withPause={false} /> };
+
+/** Paused: the dot turns neutral, the wave flattens and resume replaces pause. */
+export const CompactPaused: Story = { name: "Compact paused", render: () => <RecorderDemo initialState="paused" variant="compact" /> };
+
+/** Paused without `onPause`: only discard and send. */
+export const CompactPausedNoPause: Story = { name: "Compact paused, no pause", render: () => <RecorderDemo initialState="paused" variant="compact" withPause={false} /> };

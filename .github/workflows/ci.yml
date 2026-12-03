@@ -156,6 +156,9 @@ jobs:
       # impacto do PR fechado (docs/sync). Roda antes do resto porque é rápido e barra o merge.
       - run: node scripts/docs-sync.mjs --check
       - run: npm run check
+      # Teste da oficina (fica fora da árvore pública, por isso o hashFiles): o loop de issues.
+      - if: hashFiles('tests/issue-loop.test.mjs') != ''
+        run: node --test tests/issue-loop.test.mjs
       - run: npm run build-storybook
       - run: npm pack --dry-run
   browser-mac:

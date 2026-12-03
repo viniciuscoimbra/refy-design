@@ -514,6 +514,9 @@ export const voiceRecorder = {
   pause: "Pause recording",
   resume: "Resume recording",
   finish: "Done",
+  recording: "Recording audio",
+  discard: "Discard recording",
+  send: "Send recording",
   level: (n: number) => `Microphone level: ${n}%`,
 };
 export const wizardStepper = {

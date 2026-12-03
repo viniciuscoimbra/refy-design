@@ -17,10 +17,14 @@ export interface FileUploadCoreProps {
 }
 
 export type VoiceRecorderState = "idle" | "listening" | "paused" | "error" | "fallback";
+/** `panel`: three-band panel. `compact`: one row that takes the place of the composer while recording. */
+export type VoiceRecorderVariant = "panel" | "compact";
 
 /** Props for the VoiceRecorder component. A captura do áudio é do app. */
 export interface VoiceRecorderCoreProps {
   state?: VoiceRecorderState;
+  /** `compact` turns listening/paused into a single row; idle, error and fallback stay the same. */
+  variant?: VoiceRecorderVariant;
   duration?: number;
   level?: number;
   transcript?: string;

@@ -57,7 +57,7 @@ export type { PhoneCountry, PhoneInputCoreProps, PostalCodeAddress, PostalCodeIn
 export type { ComboboxOptionAvatar, ComboboxOption, ComboboxCoreProps, MultiselectOption, MultiselectCoreProps } from "./combobox";
 export type { CarouselItem, CarouselCoreProps, MessageCoreProps, MessageScrollerCoreProps, CodeBlockCoreProps, BillingCardCoreProps, PlanCardCoreProps, DangerZoneCoreProps, DangerZoneRowCoreProps } from "./content";
 export type { UserMenuUser, UserMenuCoreProps, HelpMenuCoreProps, NotificationItem, NotificationBellCoreProps, Workspace, WorkspaceSwitcherCoreProps, SettingsSubnavItem, SettingsSubnavGroup, SettingsSubnavCoreProps, KanbanCardItem, KanbanCardCoreProps, PropertyAction, PropertyActionGroupState, PropertyActionGroupCoreProps, PropertyMediaItem, PropertyMediaCoreProps } from "./account";
-export type { FileUploadState, FileUploadCoreProps, VoiceRecorderState, VoiceRecorderCoreProps } from "./capture";
+export type { FileUploadState, FileUploadCoreProps, VoiceRecorderState, VoiceRecorderVariant, VoiceRecorderCoreProps } from "./capture";
 export type { AlertDialogCoreProps, DrawerSide, DrawerCoreProps, TimelineMilestone, TimelineCoreProps, TimelineEventCore, EventTimelineCoreProps, PropertyCardLayout, PropertyCardBadge, PropertyCardFact, PropertyCardCoreProps, MatrixPoint, Matrix2x2CoreProps } from "./organisms";
 export type { TableColumnCore, TablePagination, TableCoreProps } from "./table";
 export type { KanbanColumnItem, KanbanBoardCoreProps, SwipeDeckItemCore, SwipeDeckCoreProps } from "./boards";

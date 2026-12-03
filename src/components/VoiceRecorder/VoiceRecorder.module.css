@@ -114,6 +114,72 @@
   justify-content: flex-end;
   gap: var(--space-2);
 }
+/* Variante compacta: a linha do compositor (descartar, faixa, pausar opcional, enviar). */
+.compact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-block: var(--space-2);
+}
+.strip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: 40px;
+  padding-inline: var(--space-3);
+  border: var(--surface-border-width, 1px) solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--critical);
+  animation: voice-blink calc(var(--duration-progress) * 1.4) ease-in-out infinite;
+}
+.isPaused .dot {
+  background: var(--ink-3);
+  animation: none;
+}
+.compactTime {
+  flex: none;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.compactWave {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 0;
+  height: 20px;
+  overflow: hidden;
+}
+.compactWave i {
+  width: 3px;
+  flex: none;
+  height: max(3px, calc((var(--voice-level) * 0.2px) * var(--bar-factor)));
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  animation: voice-wave calc(620ms + (var(--bar-factor) * 260ms)) ease-in-out infinite alternate;
+}
+.isPaused .compactWave i {
+  height: 3px;
+  background: var(--ink-4);
+  animation: none;
+}
+@keyframes voice-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
 @keyframes voice-pulse {
   0%, 100% { opacity: 0.25; transform: scale(0.92); }
   50% { opacity: 0.8; transform: scale(1.08); }
@@ -132,7 +198,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .mic::after,
-  .wave i {
+  .wave i,
+  .dot,
+  .compactWave i {
     animation: none;
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@refy-design/web",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "Refy Design System — componentes React atômicos.",
   "license": "Apache-2.0",
   "type": "module",

@@ -2071,5 +2071,14 @@
  "Moves between suggestions.": "Passa de uma sugestão a outra.",
  "Sends the focused suggestion.": "Envia a sugestão focada.",
  "`layout=\"featured\"` keeps three columns of square photos at any width, the first one two by two, with captions on the photos. Six photos close the grid with no gap.": "`layout=\"featured\"` mantém três colunas de fotos quadradas em qualquer largura, a primeira em dois por dois, com as legendas sobre as fotos. Seis fotos fecham a grade sem buraco.",
- "\"grid\": photos the same size, caption under each; \"featured\": three columns of square photos, the first takes two columns and two rows, and captions sit on the photos. Default \"grid\".": "\"grid\": fotos do mesmo tamanho, legenda embaixo de cada uma; \"featured\": três colunas de fotos quadradas, a primeira ocupa duas colunas e duas linhas, e as legendas ficam sobre as fotos. Padrão \"grid\"."
+ "\"grid\": photos the same size, caption under each; \"featured\": three columns of square photos, the first takes two columns and two rows, and captions sit on the photos. Default \"grid\".": "\"grid\": fotos do mesmo tamanho, legenda embaixo de cada uma; \"featured\": três colunas de fotos quadradas, a primeira ocupa duas colunas e duas linhas, e as legendas ficam sobre as fotos. Padrão \"grid\".",
+ "In a chat, pass `variant=\"compact\"`: while recording it takes the place of the composer in one row up to 56 px tall, with discard, time, wave and send.": "Numa conversa, passe `variant=\"compact\"`: gravando, ele toma o lugar do compositor numa linha de até 56 px, com descartar, tempo, onda e enviar.",
+ "Pass `onPause` only when your capture can pause. Without it, the pause button does not render.": "Passe `onPause` só quando a sua captura sabe pausar. Sem ele, o botão de pausar não aparece.",
+ "A form or screen with room for title, hint and level bar: the default `variant=\"panel\"`.": "Formulário ou tela com espaço para título, dica e barra de nível: o padrão `variant=\"panel\"`.",
+ "`Tab` in `compact`": "`Tab` no `compact`",
+ "Moves through discard, pause (only with `onPause`) and send.": "Percorre descartar, pausar (só com `onPause`) e enviar.",
+ "One line in place of the composer: discard, strip with dot, time and wave, send. Up to 56 px tall.": "Uma linha no lugar do compositor: descartar, faixa com ponto, tempo e onda, enviar. Até 56 px de altura.",
+ "Without `onPause` (Web Speech cannot pause) the pause button does not render.": "Sem `onPause` (o Web Speech não pausa), o botão de pausar não aparece.",
+ "Paused: the dot turns neutral, the wave flattens and resume replaces pause.": "Pausado: o ponto fica neutro, a onda achata e retomar entra no lugar de pausar.",
+ "Paused without `onPause`: only discard and send.": "Pausado sem `onPause`: só descartar e enviar."
 }

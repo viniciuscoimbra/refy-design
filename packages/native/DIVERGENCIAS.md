@@ -157,7 +157,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **FileUpload.** O celular não tem arrastar e soltar nem `<input type="file">`. A escolha vem de `pickFiles({ accept, multiple })`, injetado pelo app (expo-document-picker ou react-native-document-picker), e sem ele o botão não aparece: nenhuma dependência nova no pacote. O arquivo é `{ name, size, type?, uri? }` no lugar do `File` do DOM; a miniatura usa `uri` quando o tipo é `image/*`. A dica padrão diz "Escolha no seu dispositivo." porque "Arraste arquivos para cá" não vale no toque.
 
-**VoiceRecorder.** Controlado como na web: o app grava e transcreve. A mensagem de erro padrão fala da permissão "nos ajustes" no lugar de "do navegador". No erro, os botões descem para baixo do texto: com 390 pt de largura, ao lado do texto eles espremiam a frase numa coluna de uma palavra. A web tem o mesmo aperto em tela estreita (`.action` com `flex-shrink: 0`); fica registrado para corrigir lá.
+**VoiceRecorder.** Controlado como na web: o app grava e transcreve. A mensagem de erro padrão fala da permissão "nos ajustes" no lugar de "do navegador". No erro, os botões descem para baixo do texto: com 390 pt de largura, ao lado do texto eles espremiam a frase numa coluna de uma palavra. A web tem o mesmo aperto em tela estreita (`.action` com `flex-shrink: 0`); fica registrado para corrigir lá. O `variant="compact"` é igual ao da web (uma linha: descartar, faixa com ponto, tempo e 16 barras, pausar só com `onPause`, enviar); o grupo é lido pelo `accessibilityLabel` ("Gravando áudio" / "Gravação pausada").
 
 **AlertDialog.** Usa o Modal nativo com papel de alerta. Enquanto `pending`, nem o voltar do Android fecha.
 

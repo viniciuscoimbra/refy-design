@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.11.0",
-  "sourceSha256": "42469f389b6f2bf456be5ccd257a191166ce9183503208f4cf500c351427c1bd",
+  "packageVersion": "1.12.0",
+  "sourceSha256": "b46580ebcf841047ee16f248d644f80d09302ecd9d0b3bc2b1515444f605e3a4",
   "collections": [
     {
       "id": "core",
@@ -6520,12 +6520,15 @@
       ],
       "howToUse": [
         "Use it where people can speak instead of typing: a voice note, a search by voice, a message.",
+        "In a chat, pass `variant=\"compact\"`: while recording it takes the place of the composer in one row up to 56 px tall, with discard, time, wave and send.",
+        "Pass `onPause` only when your capture can pause. Without it, the pause button does not render.",
         "Your application records, asks for the microphone and transcribes. Pass the `state`, the `duration` and the `level` it reads.",
         "Show the `transcript` for review before sending, and offer typing with `onUseFallback` when the microphone fails."
       ],
       "alternatives": [
         "Attaching an existing audio file: FileUpload.",
-        "A request with text and voice together: IntentComposer."
+        "A request with text and voice together: IntentComposer.",
+        "A form or screen with room for title, hint and level bar: the default `variant=\"panel\"`."
       ],
       "composition": [
         "Button",
@@ -6534,6 +6537,7 @@
         "ProgressBar"
       ],
       "hooks": [
+        "--critical",
         "--duration-progress",
         "--ease-out",
         "--elev-1",
@@ -6548,6 +6552,7 @@
         "--on-primary",
         "--primary",
         "--radius-lg-token",
+        "--radius-md",
         "--radius-pill",
         "--space-2",
         "--space-3",

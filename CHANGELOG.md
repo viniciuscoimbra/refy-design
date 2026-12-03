@@ -6,6 +6,14 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-03
+
+Mobile: `@refy-design/mobile` follows at 1.4.0 with the same `VoiceRecorder` variant.
+
+### Added
+
+- `VoiceRecorder` gains `variant="compact"`. While recording it becomes a single row up to 56 px tall that takes the place of a chat composer: discard, a strip with a blinking dot, the time and a 16-bar wave that follows `level`, and send. Pause shows only when `onPause` is passed. Same props and callbacks; idle, error and fallback stay the same. Mobile follows with the same variant.
+
 ## [1.11.0] - 2026-11-22
 
 Mobile: `@refy-design/mobile` follows at 1.3.0 with the same twelve families as the web.
@@ -356,7 +364,8 @@ First public version.
 
 - `ContentCard` (and its old name `PropertyCard`): `address`, `price` and `priceSuffix` still work and may be removed from 2.0.0 on. Use `subtitle`, `value` and `valueSuffix`.
 
-[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.9.5...v1.10.0
 [1.9.5]: https://github.com/viniciuscoimbra/refy-design/compare/v1.9.4...v1.9.5

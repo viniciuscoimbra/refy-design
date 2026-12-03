@@ -420,6 +420,7 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
           <FileUpload style={{ marginTop: 12 }} state="uploading" progress={64} defaultFiles={[{ name: "contrato-revisao.pdf", size: 240_000, type: "application/pdf" }]} />
           <VoiceRecorder style={{ marginTop: 12 }} state="idle" onStart={() => setVoice("listening")} />
           <VoiceRecorder style={{ marginTop: 12 }} state={voice} duration={47} level={62} onPause={() => setVoice("paused")} onResume={() => setVoice("listening")} onCancel={() => setVoice("idle")} onFinish={() => setVoice("idle")} />
+          <VoiceRecorder style={{ marginTop: 12 }} variant="compact" state="listening" duration={3} level={62} onCancel={() => setVoice("idle")} onFinish={() => setVoice("idle")} />
           <VoiceRecorder style={{ marginTop: 12 }} state="error" />
         </Section>
         <Section title="AlertDialog / Drawer">

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Animated, Easing, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
-import type { VoiceRecorderCoreProps, VoiceRecorderState } from "@refy-design/web/contracts";
+import type { VoiceRecorderCoreProps, VoiceRecorderState, VoiceRecorderVariant } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { useReducedMotion } from "../hooks";
 import { useIconStyle } from "../icon";
@@ -11,7 +11,7 @@ import { Callout } from "./Callout";
 import { IconButton } from "./IconButton";
 import { ProgressBar } from "./ProgressBar";
 
-export type { VoiceRecorderState };
+export type { VoiceRecorderState, VoiceRecorderVariant };
 export interface VoiceRecorderProps extends VoiceRecorderCoreProps {
   style?: StyleProp<ViewStyle>;
 }
@@ -23,6 +23,8 @@ function Mic({ size: forced, color: forcedColor }: { size?: number; color?: stri
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><Rect x={9} y={2} width={6} height={12} rx={3} /><Path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8" /></Svg>;
 }
 function Pause() { const { size, color } = useIconStyle(); return <Svg width={size} height={size} viewBox="0 0 24 24" fill={color}><Rect x={6} y={5} width={4} height={14} rx={1} /><Rect x={14} y={5} width={4} height={14} rx={1} /></Svg>; }
+function Trash() { const { size, color } = useIconStyle(); return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><Path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></Svg>; }
+function Send() { const { size, color } = useIconStyle(); return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><Path d="M5 12h13M13 6l6 6-6 6" /></Svg>; }
 function Play() { const { size, color } = useIconStyle(); return <Svg width={size} height={size} viewBox="0 0 24 24" fill={color}><Path d="m8 5 11 7-11 7z" /></Svg>; }
 
 /** "mm:ss", igual à web. */
@@ -32,6 +34,8 @@ export function formatDuration(seconds: number) {
 }
 
 const FACTORS = [0.55, 0.85, 1, 0.72, 0.42, 0.7, 0.92, 0.6];
+/** As 16 barras da onda compacta, iguais às da web. */
+const COMPACT_FACTORS = [0.45, 0.7, 1, 0.6, 0.85, 0.5, 0.95, 0.65, 0.8, 0.4, 0.9, 0.55, 0.75, 1, 0.6, 0.5];
 
 function Bar({ factor, level, active, color, paused }: { factor: number; level: number; active: boolean; color: string; paused: boolean }) {
   const scale = useRef(new Animated.Value(1)).current;
@@ -53,7 +57,7 @@ function Bar({ factor, level, active, color, paused }: { factor: number; level: 
  * Captura de voz controlada. O microfone e a transcrição são do app; o componente mostra os
  * estados (convite, escutando, pausado, erro, ditado do teclado) e devolve os toques.
  */
-export function VoiceRecorder({ state = "idle", duration = 0, level = 0, errorMessage = "Revise a permissão do microfone nos ajustes ou continue pelo teclado.", onStart, onPause, onResume, onCancel, onFinish, onRetry, onUseFallback, style }: VoiceRecorderProps) {
+export function VoiceRecorder({ state = "idle", variant = "panel", duration = 0, level = 0, errorMessage = "Revise a permissão do microfone nos ajustes ou continue pelo teclado.", onStart, onPause, onResume, onCancel, onFinish, onRetry, onUseFallback, style }: VoiceRecorderProps) {
   const t = useRefy();
   const reduced = useReducedMotion(t.pick("--motion-reduced", 0) === 1);
   const pulse = useRef(new Animated.Value(0)).current;
@@ -106,6 +110,23 @@ export function VoiceRecorder({ state = "idle", duration = 0, level = 0, errorMe
     );
   }
   const primary = t.pick<string>("--primary");
+  if (variant === "compact") {
+    // Uma linha no lugar do compositor: descartar, faixa (ponto, tempo, onda), pausar se vier, enviar.
+    return (
+      <View accessibilityRole="none" role="group" accessibilityLabel={listening ? "Gravando áudio" : "Gravação pausada"} style={[{ flexDirection: "row", alignItems: "center", gap: space2, minWidth: 0, paddingVertical: space2 }, style]}>
+        <IconButton accessibilityLabel="Descartar gravação" variant="ghost" icon={<Trash />} onPress={onCancel} />
+        <View style={{ flex: 1, minWidth: 0, height: 40, flexDirection: "row", alignItems: "center", gap: space2, paddingHorizontal: space3, borderWidth: t.pick<number>("--surface-border-width", 1), borderColor: t.pick<string>("--line"), borderRadius: t.pick<number>("--radius-md", 8), backgroundColor: t.pick<string>("--surface") }}>
+          <Animated.View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: listening ? t.pick<string>("--critical") : ink3, opacity: listening && !reduced ? pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 0.2] }) : 1 }} />
+          <Text accessibilityLabel={`Duração ${formatDuration(duration)}`} style={{ color: t.pick<string>("--ink-2"), fontSize: sm, fontVariant: ["tabular-nums"], ...t.font("--font-mono", "--weight-regular") }}>{formatDuration(duration)}</Text>
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flex: 1, minWidth: 0, height: 20, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 3, overflow: "hidden" }}>
+            {COMPACT_FACTORS.map((f, i) => <View key={i} testID="voice-bar"><Bar factor={f} level={normalized * 0.83} active={listening && !reduced} paused={!listening} color={listening ? primary : t.pick<string>("--ink-4")} /></View>)}
+          </View>
+        </View>
+        {onPause && <IconButton accessibilityLabel={listening ? "Pausar gravação" : "Retomar gravação"} variant="outline" icon={listening ? <Pause /> : <Play />} onPress={listening ? onPause : onResume} />}
+        <IconButton accessibilityLabel="Enviar gravação" variant="solid" icon={<Send />} onPress={onFinish} />
+      </View>
+    );
+  }
   return (
     <View accessibilityLabel="Gravação de voz" style={[{ gap: space3, padding: space3, borderWidth: t.pick<number>("--surface-border-width", 1), borderColor: t.pick<string>("--line"), borderRadius: t.pick<number>("--radius-lg-token", "--radius-lg", 12), backgroundColor: t.pick<string>("--surface"), boxShadow: t.pick<string>("--elev-1", "") || undefined }, style]}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: space3 }}>

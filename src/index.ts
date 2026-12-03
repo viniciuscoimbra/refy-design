@@ -38,7 +38,7 @@ export { WizardStepper } from "./components/WizardStepper";
 export type { WizardStepperProps, WizardStep } from "./components/WizardStepper";
 
 export { VoiceRecorder } from "./components/VoiceRecorder";
-export type { VoiceRecorderProps, VoiceRecorderState } from "./components/VoiceRecorder";
+export type { VoiceRecorderProps, VoiceRecorderState, VoiceRecorderVariant } from "./components/VoiceRecorder";
 
 export { IntentComposer } from "./components/IntentComposer";
 export type { IntentComposerProps, IntentComposerState, IntentFilterGroup, IntentFilterOption } from "./components/IntentComposer";

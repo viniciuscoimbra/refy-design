@@ -139,6 +139,12 @@
         "onlyMobile": false
       },
       {
+        "name": "from",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "label",
         "type": "string",
         "required": false,
@@ -158,6 +164,18 @@
       },
       {
         "name": "timezone",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "to",
         "type": "string",
         "required": false,
         "onlyMobile": false
@@ -2537,6 +2555,12 @@
         "onlyMobile": false
       },
       {
+        "name": "category",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "description",
         "type": "ReactNode",
         "required": false,
@@ -3762,6 +3786,12 @@
       {
         "name": "layout",
         "type": "KeyValueListLayout",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
         "required": false,
         "onlyMobile": false
       }
@@ -5481,6 +5511,12 @@
       },
       {
         "name": "readOnly",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "showLabel",
         "type": "boolean",
         "required": false,
         "onlyMobile": false
@@ -7327,6 +7363,12 @@
       {
         "name": "transcript",
         "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "variant",
+        "type": "VoiceRecorderVariant",
         "required": false,
         "onlyMobile": false
       }

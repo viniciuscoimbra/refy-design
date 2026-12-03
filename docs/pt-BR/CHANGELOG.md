@@ -6,6 +6,14 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.12.0] - 2026-12-03
+
+Mobile: o `@refy-design/mobile` acompanha na 1.4.0 com a mesma variante do `VoiceRecorder`.
+
+### Adicionado
+
+- `VoiceRecorder` ganha `variant="compact"`. Gravando, ele vira uma linha de até 56 px que toma o lugar do compositor de uma conversa: descartar, uma faixa com ponto piscando, o tempo e uma onda de 16 barras que segue `level`, e enviar. Pausar só aparece quando `onPause` vem. Mesmas props e callbacks; idle, error e fallback ficam iguais. O mobile acompanha com a mesma variante.
+
 ## [1.11.0] - 2026-11-22
 
 Mobile: `@refy-design/mobile` acompanha na 1.3.0 com as mesmas doze famílias da web.
@@ -356,7 +364,8 @@ Primeira versão pública.
 
 - `ContentCard` (e o nome antigo `PropertyCard`): `address`, `price` e `priceSuffix` continuam funcionando e podem sair a partir da 2.0.0. Use `subtitle`, `value` e `valueSuffix`.
 
-[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.9.5...v1.10.0
 [1.9.5]: https://github.com/viniciuscoimbra/refy-design/compare/v1.9.4...v1.9.5

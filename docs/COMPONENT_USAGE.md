@@ -1832,6 +1832,8 @@ Choose something else:
 How to use:
 
 - Use it where people can speak instead of typing: a voice note, a search by voice, a message.
+- In a chat, pass `variant="compact"`: while recording it takes the place of the composer in one row up to 56 px tall, with discard, time, wave and send.
+- Pass `onPause` only when your capture can pause. Without it, the pause button does not render.
 - Your application records, asks for the microphone and transcribes. Pass the `state`, the `duration` and the `level` it reads.
 - Show the `transcript` for review before sending, and offer typing with `onUseFallback` when the microphone fails.
 
@@ -1839,11 +1841,13 @@ Choose something else:
 
 - Attaching an existing audio file: FileUpload.
 - A request with text and voice together: IntentComposer.
+- A form or screen with room for title, hint and level bar: the default `variant="panel"`.
 
 | Key | What it does |
 |---|---|
 | `Tab` | Moves through start, pause, resume, cancel and finish. |
 | `Enter` or `Space` | Runs the button in focus. |
+| `Tab` in `compact` | Moves through discard, pause (only with `onPause`) and send. |
 #### Carousel
 
 [API and examples](../ai/components/Carousel.json)

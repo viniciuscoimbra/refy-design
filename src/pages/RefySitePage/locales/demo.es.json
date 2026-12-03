@@ -3382,6 +3382,10 @@
     "Multiple days": "Varios días"
   },
   "src/components/VoiceRecorder/VoiceRecorder.stories.tsx": {
+    "Compact listening": "Compacto escuchando",
+    "Compact listening, no pause": "Compacto escuchando, sin pausa",
+    "Compact paused": "Compacto en pausa",
+    "Compact paused, no pause": "Compacto en pausa, sin pausa",
     "Continue with the phone keyboard.": "Continúa con el teclado del celular.",
     "Dictation fallback": "Alternativa de dictado",
     "Dictation fallback shown.": "Alternativa de dictado mostrada.",

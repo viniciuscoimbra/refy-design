@@ -9,9 +9,13 @@ import styles from "./VoiceRecorder.module.css";
 import { useComponentMessages } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 export type VoiceRecorderState = "idle" | "listening" | "paused" | "error" | "fallback";
+/** `panel`: three-band panel. `compact`: one row that takes the place of the composer while recording. */
+export type VoiceRecorderVariant = "panel" | "compact";
 
 export interface VoiceRecorderProps {
   state?: VoiceRecorderState;
+  /** `compact` turns listening/paused into a single row up to 56 px tall; idle, error and fallback stay the same. */
+  variant?: VoiceRecorderVariant;
   /** Current duration in seconds. */
   duration?: number;
   /** Input level from 0 to 100. */
@@ -36,6 +40,26 @@ const micIcon = (
   </svg>
 );
 
+const pauseIcon = (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+);
+const resumeIcon = (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>
+);
+const discardIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+  </svg>
+);
+const sendIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h13M13 6l6 6-6 6" />
+  </svg>
+);
+
+/** Altura relativa de cada uma das 16 barras da onda compacta; a altura final segue `level`. */
+const COMPACT_BARS = [0.45, 0.7, 1, 0.6, 0.85, 0.5, 0.95, 0.65, 0.8, 0.4, 0.9, 0.55, 0.75, 1, 0.6, 0.5];
+
 function formatDuration(seconds: number) {
   const safe = Math.max(0, Math.floor(seconds));
   return `${Math.floor(safe / 60).toString().padStart(2, "0")}:${(safe % 60).toString().padStart(2, "0")}`;
@@ -47,6 +71,7 @@ function formatDuration(seconds: number) {
  */
 export function VoiceRecorder({
   state = "idle",
+  variant = "panel",
   duration = 0,
   level = 0,
   errorMessage: errorMessageProp,
@@ -110,6 +135,36 @@ export function VoiceRecorder({
   }
 
   const listening = state === "listening";
+  if (variant === "compact") {
+    return (
+      <div
+        role="group"
+        aria-label={listening ? m.recording : m.paused}
+        className={cn(styles.compact, !listening && styles.isPaused, className)}
+        style={{ "--voice-level": normalizedLevel } as CSSProperties}
+      >
+        <IconButton aria-label={m.discard} variant="ghost" icon={discardIcon} onClick={onCancel} />
+        <div className={styles.strip}>
+          <span className={styles.dot} data-voice-dot aria-hidden="true" />
+          <time className={styles.compactTime} dateTime={`PT${Math.max(0, Math.floor(duration) || 0)}S`}>{formatDuration(duration)}</time>
+          <div className={styles.compactWave} aria-hidden="true">
+            {COMPACT_BARS.map((factor, index) => (
+              <i key={index} data-voice-bar style={{ "--bar-factor": factor } as CSSProperties} />
+            ))}
+          </div>
+        </div>
+        {onPause && (
+          <IconButton
+            aria-label={listening ? m.pause : m.resume}
+            variant="outline"
+            icon={listening ? pauseIcon : resumeIcon}
+            onClick={listening ? onPause : onResume}
+          />
+        )}
+        <IconButton aria-label={m.send} variant="solid" icon={sendIcon} onClick={onFinish} />
+      </div>
+    );
+  }
   return (
     <section className={cn(styles.panel, !listening && styles.isPaused, className)} aria-label={m.panel}>
       <div className={styles.header}>
@@ -139,11 +194,7 @@ export function VoiceRecorder({
         <IconButton
           aria-label={listening ? m.pause : m.resume}
           variant="outline"
-          icon={listening ? (
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
-          ) : (
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>
-          )}
+          icon={listening ? pauseIcon : resumeIcon}
           onClick={listening ? onPause : onResume}
         />
         <Button size="sm" variant="primary" onClick={onFinish}>{m.finish}</Button>
