@@ -849,7 +849,35 @@
     "Name": "Nombre",
     "Owner": "Propietario",
     "Modified": "Modificado",
-    "Size": "Tamaño"
+    "Size": "Tamaño",
+    "1 file moved to the trash.": "1 archivo se movió a la papelera.",
+    "`\u0001 files moved to the trash.": [
+      "",
+      " archivos se movieron a la papelera."
+    ],
+    "Downloading 1 file. In this demo nothing leaves the page.": "Descargando 1 archivo. En esta demostración nada sale de la página.",
+    "`Downloading \u0001 files. In this demo nothing leaves the page.": [
+      "Descargando ",
+      " archivos. En esta demostración nada sale de la página."
+    ],
+    "Ready to move 1 file. In this demo nothing leaves the page.": "1 archivo listo para mover. En esta demostración nada sale de la página.",
+    "`Ready to move \u0001 files. In this demo nothing leaves the page.": [
+      "",
+      " archivos listos para mover. En esta demostración nada sale de la página."
+    ],
+    "Sharing 1 file. In this demo nothing leaves the page.": "Compartiendo 1 archivo. En esta demostración nada sale de la página.",
+    "`Sharing \u0001 files. In this demo nothing leaves the page.": [
+      "Compartiendo ",
+      " archivos. En esta demostración nada sale de la página."
+    ],
+    "`Files in \u0001": [
+      "Archivos en ",
+      ""
+    ],
+    "`Select \u0001": [
+      "Seleccionar ",
+      ""
+    ]
   },
   "src/blocks/InboxBlock.tsx": {
     "And who keeps the original copy?": "¿Y quién se queda con el original?",
@@ -920,7 +948,20 @@
     "All": "Todo",
     "Homes": "Casas",
     "Objects": "Objetos",
-    "Places": "Lugares"
+    "Places": "Lugares",
+    "Homes, objects and places saved by the community. 1 saved by you.": "Casas, objetos y lugares guardados por la comunidad. 1 guardado por ti.",
+    "`Homes, objects and places saved by the community. \u0001 saved by you.": [
+      "Casas, objetos y lugares guardados por la comunidad. ",
+      " guardados por ti."
+    ],
+    "`Remove from saved: \u0001": [
+      "Quitar de guardados: ",
+      ""
+    ],
+    "`Save: \u0001": [
+      "Guardar: ",
+      ""
+    ]
   },
   "src/blocks/LibraryBlock.tsx": {
     "A selection of references for the next project.": "Una selección de referencias para el próximo proyecto.",
@@ -1192,6 +1233,15 @@
     ],
     "`Remove one \u0001": [
       "Quitar un ",
+      ""
+    ],
+    "Total": "Total",
+    "`Quantity of \u0001": [
+      "Cantidad de ",
+      ""
+    ],
+    "`Remove \u0001": [
+      "Quitar ",
       ""
     ]
   },
@@ -1565,7 +1615,11 @@
     "Brand guide.fig": "Guía de marca.fig",
     "Invoices 2026.xlsx": "Facturas 2026.xlsx",
     "Launch plan.docx": "Plan de lanzamiento.docx",
-    "Team photo.jpg": "Foto del equipo.jpg"
+    "Team photo.jpg": "Foto del equipo.jpg",
+    "`Select \u0001": [
+      "Seleccionar ",
+      ""
+    ]
   },
   "src/components/Button/Button.stories.tsx": {
     "All variants": "Todas las variantes",

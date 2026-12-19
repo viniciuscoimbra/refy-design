@@ -1,0 +1,65 @@
+import { test, expect } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { serveBuiltSite } from "./support/builtSite";
+
+// Correção da 1.15.1: no site em português, o mural (inspiration-01) mostrava o subtítulo em inglês
+// e a tabela de arquivos (files-01) mostrava "Dec 12" e "4.2 MB". O código dos templates é escrito
+// em inglês (aba Código); a prévia segue o idioma da página: textos pelo dicionário de demo
+// (scripts/vite-demo-text.mjs) e datas, tamanhos e preços pelo Intl no idioma em vigor.
+// Lê o site montado (npm run build:site), como sai para o ar.
+
+let site: Awaited<ReturnType<typeof serveBuiltSite>>;
+test.beforeAll(async () => { site = await serveBuiltSite(); });
+test.afterAll(async () => { await site?.close(); });
+
+// Palavras e formatos que só aparecem se um texto ficou em inglês. Nomes próprios e de arquivo
+// (já traduzidos) não casam com nenhum deles.
+const english = [
+  /\b(the|and|you|your|with|from|by|of|saved|file|files|folder)\b/i,
+  /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}\b/,
+  /\d\.\d ?(KB|MB|GB)\b/,
+];
+
+/** Texto visível e rótulos acessíveis da prévia do template, que roda num iframe. */
+async function previewText(page: Page, path: string) {
+  await page.goto(new URL(path, site.url).href, { waitUntil: "networkidle" });
+  const frame = page.locator("iframe").first().contentFrame();
+  await expect(frame.locator("[data-refy-scope]").first()).toBeVisible({ timeout: 15000 });
+  const root = frame.locator("body");
+  const text = await root.innerText();
+  const labels = await root.evaluate((body) =>
+    [...body.querySelectorAll("[aria-label], [title], img[alt], caption")].map((el) =>
+      el.tagName === "CAPTION" ? el.textContent ?? "" : el.getAttribute("aria-label") ?? el.getAttribute("title") ?? el.getAttribute("alt") ?? "",
+    ),
+  );
+  return `${text}\n${labels.join("\n")}`;
+}
+
+function englishLeft(text: string) {
+  return text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && english.some((pattern) => pattern.test(line)));
+}
+
+for (const [path, expected] of [
+  ["templates/files-01", ["12 de dez.", "4,2 MB"]],
+  ["templates/inspiration-01", ["Casas, objetos e lugares salvos pela comunidade. 1 salvo por você."]],
+  ["templates/store-01", [/R\$\s59,00/]],
+] as [string, (string | RegExp)[]][]) {
+  test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
+    const text = await previewText(page, path);
+    expect(englishLeft(text), "linhas em inglês na prévia em português").toEqual([]);
+    for (const value of expected) expect(text).toMatch(value);
+  });
+}
+
+test("files-01 escreve data e tamanho no idioma de cada página", async ({ page }) => {
+  const en = await previewText(page, "en/templates/files-01");
+  expect(en).toContain("Dec 12");
+  expect(en).toContain("4.2 MB");
+  const es = await previewText(page, "es/plantillas/files-01");
+  expect(es).toMatch(/12 dic/);
+  expect(es).toContain("4,2 MB");
+  expect(englishLeft(es), "linhas em inglês na prévia em espanhol").toEqual([]);
+});

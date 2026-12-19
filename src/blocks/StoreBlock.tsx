@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Badge, Button, Drawer, EmptyState, IconButton, NumberInput, PageHeader, ProgressBar, Segmented } from "../index";
+import { Badge, Button, Drawer, EmptyState, IconButton, NumberInput, PageHeader, ProgressBar, Segmented, useLocale } from "../index";
 import { photos } from "./photos";
 import styles from "./StoreBlock.module.css";
 
@@ -30,9 +30,10 @@ const products: Product[] = [
   { id: "vase", name: "Clay vase", detail: "Terracotta, 18 cm", category: "home", price: 129, note: "Last units", image: photos.shopVase },
 ];
 const freeShipping = 300;
-const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
 export function StoreBlock() {
+  // Prices are in reais; Intl writes them the way the page's language does.
+  const money = new Intl.NumberFormat(useLocale(), { style: "currency", currency: "BRL" });
   const [category, setCategory] = useState("all"),
     [cart, setCart] = useState<Record<string, number>>({ mug: 2 }),
     [open, setOpen] = useState(false),

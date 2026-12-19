@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Breadcrumb, BulkActionBar, Button, Checkbox, EmptyState, Table, TreeView } from "../index";
+import { Breadcrumb, BulkActionBar, Button, Checkbox, EmptyState, Table, TreeView, useLocale } from "../index";
 import type { TreeNode } from "../index";
 import styles from "./FilesBlock.module.css";
 
@@ -20,8 +20,10 @@ interface FileRow {
   name: string;
   kind: "pdf" | "sheet" | "doc" | "image" | "design";
   owner: string;
+  /** "Today, 09:12" and "Yesterday" are shown as written; an ISO date is formatted in the page locale. */
   modified: string;
-  size: string;
+  /** Size in kilobytes, formatted in the page locale. */
+  size: number;
 }
 
 const folders: TreeNode[] = [
@@ -46,32 +48,45 @@ const folders: TreeNode[] = [
 
 const initialFiles: Record<string, FileRow[]> = {
   launch: [
-    { id: "l1", name: "Launch plan.docx", kind: "doc", owner: "Ana Souza", modified: "Today, 09:12", size: "120 KB" },
-    { id: "l2", name: "Press kit.pdf", kind: "pdf", owner: "Bruno Lima", modified: "Yesterday", size: "4.2 MB" },
-    { id: "l3", name: "Budget.xlsx", kind: "sheet", owner: "Ana Souza", modified: "Dec 12", size: "86 KB" },
-    { id: "l4", name: "Hero banner.png", kind: "image", owner: "Clara Reis", modified: "Dec 10", size: "2.1 MB" },
+    { id: "l1", name: "Launch plan.docx", kind: "doc", owner: "Ana Souza", modified: "Today, 09:12", size: 120 },
+    { id: "l2", name: "Press kit.pdf", kind: "pdf", owner: "Bruno Lima", modified: "Yesterday", size: 4200 },
+    { id: "l3", name: "Budget.xlsx", kind: "sheet", owner: "Ana Souza", modified: "2026-12-12", size: 86 },
+    { id: "l4", name: "Hero banner.png", kind: "image", owner: "Clara Reis", modified: "2026-12-10", size: 2100 },
   ],
   rebrand: [
-    { id: "r1", name: "Brand guide.fig", kind: "design", owner: "Clara Reis", modified: "Dec 15", size: "18 MB" },
-    { id: "r2", name: "Logo files.zip", kind: "image", owner: "Clara Reis", modified: "Dec 11", size: "9.6 MB" },
-    { id: "r3", name: "Naming research.docx", kind: "doc", owner: "Bruno Lima", modified: "Nov 30", size: "64 KB" },
+    { id: "r1", name: "Brand guide.fig", kind: "design", owner: "Clara Reis", modified: "2026-12-15", size: 18000 },
+    { id: "r2", name: "Logo files.zip", kind: "image", owner: "Clara Reis", modified: "2026-12-11", size: 9600 },
+    { id: "r3", name: "Naming research.docx", kind: "doc", owner: "Bruno Lima", modified: "2026-11-30", size: 64 },
   ],
   finance: [
-    { id: "f1", name: "Invoices 2026.xlsx", kind: "sheet", owner: "Ana Souza", modified: "Today, 08:40", size: "640 KB" },
-    { id: "f2", name: "Q4 report.pdf", kind: "pdf", owner: "Ana Souza", modified: "Dec 14", size: "2.4 MB" },
-    { id: "f3", name: "Taxes.pdf", kind: "pdf", owner: "Bruno Lima", modified: "Dec 02", size: "1.1 MB" },
-    { id: "f4", name: "Payroll.xlsx", kind: "sheet", owner: "Ana Souza", modified: "Nov 28", size: "210 KB" },
+    { id: "f1", name: "Invoices 2026.xlsx", kind: "sheet", owner: "Ana Souza", modified: "Today, 08:40", size: 640 },
+    { id: "f2", name: "Q4 report.pdf", kind: "pdf", owner: "Ana Souza", modified: "2026-12-14", size: 2400 },
+    { id: "f3", name: "Taxes.pdf", kind: "pdf", owner: "Bruno Lima", modified: "2026-12-02", size: 1100 },
+    { id: "f4", name: "Payroll.xlsx", kind: "sheet", owner: "Ana Souza", modified: "2026-11-28", size: 210 },
   ],
   photos: [
-    { id: "p1", name: "Team offsite.jpg", kind: "image", owner: "Bruno Lima", modified: "Dec 09", size: "4.1 MB" },
-    { id: "p2", name: "Office.jpg", kind: "image", owner: "Clara Reis", modified: "Nov 21", size: "3.3 MB" },
-    { id: "p3", name: "Product shots.zip", kind: "image", owner: "Clara Reis", modified: "Nov 18", size: "48 MB" },
+    { id: "p1", name: "Team offsite.jpg", kind: "image", owner: "Bruno Lima", modified: "2026-12-09", size: 4100 },
+    { id: "p2", name: "Office.jpg", kind: "image", owner: "Clara Reis", modified: "2026-11-21", size: 3300 },
+    { id: "p3", name: "Product shots.zip", kind: "image", owner: "Clara Reis", modified: "2026-11-18", size: 48000 },
   ],
   shared: [
-    { id: "s1", name: "Contract draft.pdf", kind: "pdf", owner: "Legal team", modified: "Dec 16", size: "380 KB" },
-    { id: "s2", name: "Roadmap 2027.docx", kind: "doc", owner: "Diego Alves", modified: "Dec 13", size: "92 KB" },
+    { id: "s1", name: "Contract draft.pdf", kind: "pdf", owner: "Legal team", modified: "2026-12-16", size: 380 },
+    { id: "s2", name: "Roadmap 2027.docx", kind: "doc", owner: "Diego Alves", modified: "2026-12-13", size: 92 },
   ],
 };
+
+// Fixed dates keep the demo stable; Intl writes them the way the page's language does ("Dec 12", "12 de dez.").
+const formatModified = (value: string, locale: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${value}T12:00:00Z`))
+    : value;
+const formatSize = (kilobytes: number, locale: string) =>
+  new Intl.NumberFormat(locale, {
+    style: "unit",
+    unit: kilobytes < 1000 ? "kilobyte" : "megabyte",
+    unitDisplay: "short",
+    maximumFractionDigits: 1,
+  }).format(kilobytes < 1000 ? kilobytes : kilobytes / 1000);
 
 const kindLabel: Record<FileRow["kind"], string> = { pdf: "PDF", sheet: "Sheet", doc: "Doc", image: "Image", design: "Design" };
 const folderPath = (id: string): string[] => {
@@ -88,6 +103,7 @@ const folderPath = (id: string): string[] => {
 };
 
 export function FilesBlock() {
+  const locale = useLocale();
   const [folder, setFolder] = useState("launch");
   const [files, setFiles] = useState(initialFiles);
   const [selected, setSelected] = useState<string[]>([]);
@@ -105,13 +121,16 @@ export function FilesBlock() {
   };
   const act = (action: string) => {
     const count = selected.length;
-    const noun = count === 1 ? "file" : "files";
+    const one = count === 1;
     if (action === "delete") {
       setFiles((map) => ({ ...map, [folder]: rows.filter((row) => !selected.includes(row.id)) }));
-      setNotice(`${count} ${noun} moved to the trash.`);
+      setNotice(one ? "1 file moved to the trash." : `${count} files moved to the trash.`);
+    } else if (action === "download") {
+      setNotice(one ? "Downloading 1 file. In this demo nothing leaves the page." : `Downloading ${count} files. In this demo nothing leaves the page.`);
+    } else if (action === "move") {
+      setNotice(one ? "Ready to move 1 file. In this demo nothing leaves the page." : `Ready to move ${count} files. In this demo nothing leaves the page.`);
     } else {
-      const verb = { download: "Downloading", move: "Ready to move", share: "Sharing" }[action] ?? action;
-      setNotice(`${verb} ${count} ${noun}. In this demo nothing leaves the page.`);
+      setNotice(one ? "Sharing 1 file. In this demo nothing leaves the page." : `Sharing ${count} files. In this demo nothing leaves the page.`);
     }
     setSelected([]);
   };
@@ -180,8 +199,8 @@ export function FilesBlock() {
                   ),
                 },
                 { key: "owner", header: "Owner", cell: (row) => row.owner },
-                { key: "modified", header: "Modified", cell: (row) => row.modified },
-                { key: "size", header: "Size", align: "num", cell: (row) => row.size },
+                { key: "modified", header: "Modified", cell: (row) => formatModified(row.modified, locale) },
+                { key: "size", header: "Size", align: "num", cell: (row) => formatSize(row.size, locale) },
               ]}
             />
           )}

@@ -6,6 +6,14 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.15.1] - 2026-12-19
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.6.0; web only: the language of the template previews on the site.
+
+### Fixed
+
+- On the site, the preview of the `files-01`, `inspiration-01` and `store-01` templates follows the page language: the subtitle and the save labels of the inspiration wall, the notices and labels of the file list and the quantity labels of the cart were left in English in Portuguese and Spanish. Dates, sizes and prices are written by `Intl` in the page language ("12 de dez." and "4,2 MB" in Portuguese, "Dec 12" and "4.2 MB" in English).
+
 ## [1.15.0] - 2026-12-19
 
 Mobile: `@refy-design/mobile` follows at 1.6.0 with the same four families.
@@ -431,7 +439,8 @@ First public version.
 
 - `ContentCard` (and its old name `PropertyCard`): `address`, `price` and `priceSuffix` still work and may be removed from 2.0.0 on. Use `subtitle`, `value` and `valueSuffix`.
 
-[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.1...HEAD
+[1.15.1]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.0...v1.15.1
 [1.15.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.0...v1.14.1
 [1.14.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.13.0...v1.14.0

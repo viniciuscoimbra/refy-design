@@ -52,7 +52,7 @@ export function InspirationBlock() {
       <header className={styles.head}>
         <div>
           <h1>Inspiration</h1>
-          <p>Homes, objects and places saved by the community. {saved.length} saved by you.</p>
+          <p>{saved.length === 1 ? "Homes, objects and places saved by the community. 1 saved by you." : `Homes, objects and places saved by the community. ${saved.length} saved by you.`}</p>
         </div>
         <Segmented
           label="Topic"
@@ -90,7 +90,7 @@ export function InspirationBlock() {
                   className={styles.save}
                   variant="solid"
                   size="sm"
-                  aria-label={`${isSaved ? "Remove from saved" : "Save"}: ${pin.title}`}
+                  aria-label={isSaved ? `Remove from saved: ${pin.title}` : `Save: ${pin.title}`}
                   aria-pressed={isSaved}
                   icon={heart(isSaved)}
                   onClick={() => setSaved((ids) => (isSaved ? ids.filter((id) => id !== pin.id) : [...ids, pin.id]))}

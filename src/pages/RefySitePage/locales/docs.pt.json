@@ -2232,5 +2232,6 @@
  "Video title, also the accessible name of the play button.": "Título do vídeo, que também é o nome acessível do botão de tocar.",
  "Image shown before playing. On YouTube, the video's own thumbnail when missing.": "Imagem mostrada antes de tocar. No YouTube, a miniatura do próprio vídeo quando falta.",
  "Aspect ratio, width over height. Default 16/9.": "Proporção, largura sobre altura. Padrão 16/9.",
- "Line under the video.": "Linha abaixo do vídeo."
+ "Line under the video.": "Linha abaixo do vídeo.",
+ "Letters": "Letras"
 }
