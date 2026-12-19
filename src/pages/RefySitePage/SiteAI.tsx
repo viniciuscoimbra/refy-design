@@ -12,8 +12,8 @@ import type { DocPage, GuideLink } from "./SiteDocs";
 // Para IAs: tudo que um agente de código usa para montar tela com o refy mora aqui (pedido de 09/11:
 // o MCP estava escondido nas Docs). A visão geral é /para-ias; MCP, Plugin e CLI têm página própria.
 
-export type AiTopic = "mcp" | "plugin" | "cli" | "a2ui";
-export const aiTopics: AiTopic[] = ["mcp", "plugin", "cli", "a2ui"];
+export type AiTopic = "design-system-agentico" | "mcp" | "plugin" | "cli" | "a2ui";
+export const aiTopics: AiTopic[] = ["design-system-agentico", "mcp", "plugin", "cli", "a2ui"];
 export const aiHref = (topic?: AiTopic) => (topic ? `/para-ias/${topic}` : "/para-ias");
 
 const mcpAdd = `claude mcp add refy -- npx --no-install refy-mcp`;
@@ -247,6 +247,10 @@ const pluginClaude = `/plugin marketplace add viniciuscoimbra/refy-design
 /plugin install refy@refy`;
 const pluginCodex = `codex plugin marketplace add viniciuscoimbra/refy-design
 codex plugin add refy@refy`;
+/** Comandos e arquivos de configuração do MCP, os mesmos da página MCP, para o Blog citar sem copiar. */
+export const mcpSetup = { add: mcpAdd, addPinned: mcpAddPinned, json: mcpJson, codexAdd, codexToml, vscodeJson, remote: mcpRemote, pluginClaude, pluginCodex };
+/** Ferramentas do servidor MCP com o que cada uma faz, no idioma pedido. */
+export const mcpTools = (locale: Locale) => ({ head: mcpText[locale].head, tools: mcpText[locale].tools, prompt: mcpText[locale].prompt });
 
 interface PluginText {
   description: string;
@@ -377,7 +381,7 @@ function pluginPage(locale: Locale): DocPage {
   };
 }
 
-const cliCode: Record<Locale, string> = {
+export const cliCode: Record<Locale, string> = {
   pt: "npm exec --offline -- refy-agent catalog formulário\nnpm exec --offline -- refy-agent component Input\nnpm exec --offline -- refy-agent inspect src/Tela.tsx\nnpm exec --offline -- refy-agent check src/Tela.tsx src/tela.css",
   en: "npm exec --offline -- refy-agent catalog form\nnpm exec --offline -- refy-agent component Input\nnpm exec --offline -- refy-agent inspect src/Screen.tsx\nnpm exec --offline -- refy-agent check src/Screen.tsx src/screen.css",
   es: "npm exec --offline -- refy-agent catalog formulario\nnpm exec --offline -- refy-agent component Input\nnpm exec --offline -- refy-agent inspect src/Pantalla.tsx\nnpm exec --offline -- refy-agent check src/Pantalla.tsx src/pantalla.css",
@@ -533,8 +537,191 @@ function a2uiPage(locale: Locale): DocPage {
   };
 }
 
+// Página que responde "o que é um design system agêntico" (pedido de 18/12: o refy.design não tinha
+// nenhuma página sobre o termo que as pessoas buscam). Os fatos vêm das descrições das ferramentas em
+// tools/refy-agent/mcp-server.mjs; se uma ferramenta mudar, este texto muda junto.
+interface AgenticText {
+  label: string; description: string;
+  sections: Record<"o-que-e" | "ciclo" | "regras" | "tema" | "a2ui" | "onde-usar", string>;
+  what: ReactNode[]; loop: ReactNode[]; rules: ReactNode[]; rulesNote: ReactNode;
+  theme: ReactNode; a2ui: ReactNode; where: ReactNode[]; start: ReactNode;
+}
+const agenticText: Record<Locale, AgenticText> = {
+  pt: {
+    label: "Design system agêntico",
+    description: "Design system agêntico é o design system para IA: o agente consegue ler, seguir e ter o código conferido. O refy faz isso na web e no mobile com um catálogo, um servidor MCP e um contrato de tema.",
+    sections: { "o-que-e": "O que é", ciclo: "O ciclo do agente", regras: "O que o refy_validate recusa", tema: "Tema que o agente não quebra", a2ui: "Tela que o agente manda em tempo real", "onde-usar": "Onde funciona" },
+    what: [
+      <>Um design system documentado só para pessoas deixa o agente adivinhando: ele escreve a prop de memória, escolhe um hex parecido com a cor da marca e importa do caminho que compilou da última vez. A tela sai diferente a cada pedido.</>,
+      <>No design system agêntico, as mesmas regras ficam num formato que o agente consulta, e uma ferramenta diz não quando o código quebra alguma delas. No refy, o catálogo em JSON traz a API, o uso e os limites de cada família de componentes; o servidor MCP tem oito ferramentas que o agente chama enquanto trabalha; e cor, fonte e raio vêm sempre do tema, nunca de CSS solto.</>,
+    ],
+    loop: [
+      <><code>refy_search</code>: o agente descreve a necessidade em português, inglês ou espanhol ("confirmar antes de apagar", "escolher um período") e recebe as famílias que servem, com o motivo e quando usar outra.</>,
+      <><code>refy_component</code>: lê a API real da família escolhida, com props, tipos, obrigatórias, exemplos, teclado e suporte a React Native.</>,
+      <>O agente escreve a tela.</>,
+      <><code>refy_validate</code>: confere o código contra a API e as regras. Lista vazia é aprovado. Cada achado vem com linha, regra e correção, e o agente corrige e confere de novo.</>,
+      <>Para refazer uma tela que já existe, <code>refy_compare</code> mede a porcentagem de pixels diferentes entre o original e a versão em refy, e o agente repete até bater.</>,
+    ],
+    rules: [
+      <>prop obrigatória faltando;</>,
+      <>valor fora da união aceita pela prop;</>,
+      <>prop que o componente não tem;</>,
+      <>controle HTML cru (<code>button</code>, <code>input</code>, <code>select</code>) onde existe componente do refy;</>,
+      <>cor ou fonte literal em vez de token do tema;</>,
+      <>import de caminho interno do pacote.</>,
+    ],
+    rulesNote: <>A mesma conferência roda fora do agente: <code>refy check</code>, do pacote <code>@refy-design/web</code>, reprova o build no CI pelas mesmas regras. Veja <a href="/para-ias/cli">CLI</a>.</>,
+    theme: <>O visual mora num arquivo de tokens. <code>refy_theme_generate</code> monta o tema claro e escuro a partir de uma cor da marca; <code>refy_theme_extract</code> lê cores, fontes e raios de um site público; <code>refy_theme_validate</code> confere qualquer tema: token desconhecido, referência quebrada e contraste WCAG AA nos dois modos. Trocou o arquivo, todas as telas mudam, inclusive as que o agente escreveu. Veja <a href="/docs/tema-por-arquivo">Tema por arquivo</a>.</>,
+    a2ui: <>Quando o agente responde com interface em vez de código, o refy também é catálogo do A2UI 1.0: o agente manda mensagens e o app desenha com os componentes e o tema do refy. As mensagens não levam cor nem fonte. Teste no <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
+    where: [
+      <>Claude, ChatGPT e Gemini, pelo servidor remoto <code>https://refy.design/mcp</code>, sem instalar nada.</>,
+      <>Claude Code, Codex, Kiro, Cursor, Windsurf e VS Code, pelo servidor local que vem no pacote web. Passo a passo em <a href="/para-ias/mcp">MCP</a>.</>,
+      <>Plugin para Claude e Codex, em <a href="/para-ias/plugin">Plugin</a>.</>,
+      <>Modelos que leem a web: <a href="/llms.txt">llms.txt</a> e uma versão em Markdown de cada página.</>,
+    ],
+    start: <>Para começar, conecte o MCP e peça uma tela: "Use o refy para montar uma tela de login com e-mail e senha. Confira o código com o refy_validate."</>,
+  },
+  en: {
+    label: "Agentic design system",
+    description: "An agentic design system is a design system for AI agents: one they can read, follow and have their code checked against. refy does it on web and mobile with a catalog, an MCP server and a theme contract.",
+    sections: { "o-que-e": "What it is", ciclo: "The agent's loop", regras: "What refy_validate rejects", tema: "A theme the agent can't break", a2ui: "Screens the agent sends at runtime", "onde-usar": "Where it runs" },
+    what: [
+      <>A design system documented only for people leaves the agent guessing: it writes props from memory, picks a hex close to the brand color and imports from whatever path compiled last time. The screen comes out different on every request.</>,
+      <>In an agentic design system, the same rules live in a form the agent can query, and a tool says no when the code breaks one of them. In refy, a JSON catalog holds the API, usage and limits of every component family; an MCP server gives the agent eight tools to call while it works; and color, font and radius always come from the theme, never from loose CSS.</>,
+    ],
+    loop: [
+      <><code>refy_search</code>: the agent describes the need in English, Portuguese or Spanish ("confirm before deleting", "pick a date range") and gets the families that fit, with the reason and when to pick another.</>,
+      <><code>refy_component</code>: reads the real API of the chosen family, with props, types, required ones, examples, keyboard behavior and React Native support.</>,
+      <>The agent writes the screen.</>,
+      <><code>refy_validate</code>: checks the code against the API and the rules. An empty list means it passed. Each finding comes with line, rule and fix, and the agent fixes and checks again.</>,
+      <>To rebuild an existing screen, <code>refy_compare</code> measures the share of different pixels between the original and the refy version, and the agent repeats until they match.</>,
+    ],
+    rules: [
+      <>a missing required prop;</>,
+      <>a value outside the union the prop accepts;</>,
+      <>a prop the component does not have;</>,
+      <>a raw HTML control (<code>button</code>, <code>input</code>, <code>select</code>) where a refy component exists;</>,
+      <>a literal color or font instead of a theme token;</>,
+      <>an import from an internal package path.</>,
+    ],
+    rulesNote: <>The same check runs outside the agent: <code>refy check</code>, from the <code>@refy-design/web</code> package, fails the CI build on the same rules. See <a href="/para-ias/cli">CLI</a>.</>,
+    theme: <>The look lives in one token file. <code>refy_theme_generate</code> builds light and dark themes from one brand color; <code>refy_theme_extract</code> reads colors, fonts and radii from a public website; <code>refy_theme_validate</code> checks any theme for unknown tokens, broken references and WCAG AA contrast in both modes. Change the file and every screen changes, including the ones the agent wrote. See <a href="/docs/tema-por-arquivo">Theming</a>.</>,
+    a2ui: <>When the agent answers with interface instead of code, refy is also an A2UI 1.0 catalog: the agent sends messages and the app draws them with refy components and the app's theme. The messages carry no color or font. Try it in the <a href="/para-ias/a2ui">A2UI Playground</a>.</>,
+    where: [
+      <>Claude, ChatGPT and Gemini, through the remote server at <code>https://refy.design/mcp</code>, with nothing to install.</>,
+      <>Claude Code, Codex, Kiro, Cursor, Windsurf and VS Code, through the local server in the web package. Setup in <a href="/para-ias/mcp">MCP</a>.</>,
+      <>A plugin for Claude and Codex, in <a href="/para-ias/plugin">Plugin</a>.</>,
+      <>Models that read the web: <a href="/llms.txt">llms.txt</a> and a Markdown version of every page.</>,
+    ],
+    start: <>To start, connect the MCP and ask for a screen: "Use refy to build a login screen with email and password. Check the code with refy_validate."</>,
+  },
+  es: {
+    label: "Design system agéntico",
+    description: "Un design system agéntico es el design system para IA: el agente lo lee, lo sigue y su código se revisa contra él. refy lo hace en la web y en móvil con un catálogo, un servidor MCP y un contrato de tema.",
+    sections: { "o-que-e": "Qué es", ciclo: "El ciclo del agente", regras: "Lo que refy_validate rechaza", tema: "Un tema que el agente no rompe", a2ui: "Pantallas que el agente envía en tiempo real", "onde-usar": "Dónde funciona" },
+    what: [
+      <>Un design system documentado solo para personas deja al agente adivinando: escribe la prop de memoria, elige un hex parecido al color de la marca e importa de la ruta que compiló la última vez. La pantalla sale distinta en cada pedido.</>,
+      <>En un design system agéntico, las mismas reglas están en un formato que el agente consulta, y una herramienta dice no cuando el código rompe alguna. En refy, el catálogo en JSON trae la API, el uso y los límites de cada familia de componentes; el servidor MCP tiene ocho herramientas que el agente llama mientras trabaja; y color, fuente y radio vienen siempre del tema, nunca de CSS suelto.</>,
+    ],
+    loop: [
+      <><code>refy_search</code>: el agente describe la necesidad en español, inglés o portugués ("confirmar antes de borrar", "elegir un período") y recibe las familias que sirven, con el motivo y cuándo usar otra.</>,
+      <><code>refy_component</code>: lee la API real de la familia elegida, con props, tipos, obligatorias, ejemplos, teclado y soporte para React Native.</>,
+      <>El agente escribe la pantalla.</>,
+      <><code>refy_validate</code>: revisa el código contra la API y las reglas. Lista vacía es aprobado. Cada hallazgo trae línea, regla y corrección, y el agente corrige y revisa de nuevo.</>,
+      <>Para rehacer una pantalla que ya existe, <code>refy_compare</code> mide el porcentaje de píxeles distintos entre el original y la versión en refy, y el agente repite hasta que coincidan.</>,
+    ],
+    rules: [
+      <>prop obligatoria que falta;</>,
+      <>valor fuera de la unión que acepta la prop;</>,
+      <>prop que el componente no tiene;</>,
+      <>control HTML crudo (<code>button</code>, <code>input</code>, <code>select</code>) donde existe un componente de refy;</>,
+      <>color o fuente literal en lugar de un token del tema;</>,
+      <>import de una ruta interna del paquete.</>,
+    ],
+    rulesNote: <>La misma revisión corre fuera del agente: <code>refy check</code>, del paquete <code>@refy-design/web</code>, reprueba el build en el CI por las mismas reglas. Ver <a href="/para-ias/cli">CLI</a>.</>,
+    theme: <>El aspecto vive en un archivo de tokens. <code>refy_theme_generate</code> arma el tema claro y oscuro desde un color de la marca; <code>refy_theme_extract</code> lee colores, fuentes y radios de un sitio público; <code>refy_theme_validate</code> revisa cualquier tema: token desconocido, referencia rota y contraste WCAG AA en los dos modos. Cambias el archivo y cambian todas las pantallas, también las que escribió el agente. Ver <a href="/docs/tema-por-arquivo">Tema por archivo</a>.</>,
+    a2ui: <>Cuando el agente responde con interfaz en lugar de código, refy también es catálogo de A2UI 1.0: el agente envía mensajes y la app los dibuja con los componentes y el tema de refy. Los mensajes no llevan color ni fuente. Pruébalo en el <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
+    where: [
+      <>Claude, ChatGPT y Gemini, por el servidor remoto <code>https://refy.design/mcp</code>, sin instalar nada.</>,
+      <>Claude Code, Codex, Kiro, Cursor, Windsurf y VS Code, por el servidor local que viene en el paquete web. Paso a paso en <a href="/para-ias/mcp">MCP</a>.</>,
+      <>Plugin para Claude y Codex, en <a href="/para-ias/plugin">Plugin</a>.</>,
+      <>Modelos que leen la web: <a href="/llms.txt">llms.txt</a> y una versión en Markdown de cada página.</>,
+    ],
+    start: <>Para empezar, conecta el MCP y pide una pantalla: "Usa refy para armar una pantalla de login con correo y contraseña. Revisa el código con refy_validate."</>,
+  },
+};
+// Título e descrição de busca da página agêntica: levam os termos que as pessoas digitam
+// ("AI design system", "design system para IA"), que não cabem no rótulo curto do menu.
+export const agenticSeo: Record<Locale, { title: string; description: string }> = {
+  pt: { title: "Design system agêntico: o design system para IA · refy", description: "O que é um design system agêntico e como o refy faz: catálogo que o agente de IA lê, servidor MCP e validação do código, na web e no mobile." },
+  en: { title: "Agentic design system: an AI design system for agents · refy", description: "What an agentic design system is and how refy does it: a catalog AI agents read, an MCP server and code validation, on web and mobile." },
+  es: { title: "Design system agéntico: el design system para IA · refy", description: "Qué es un design system agéntico y cómo lo hace refy: catálogo que el agente de IA lee, servidor MCP y validación del código, en web y móvil." },
+};
+// Perguntas em texto puro: a página mostra e scripts/site-seo.mjs vira FAQPage no JSON-LD.
+export const agenticFaq: Record<Locale, { title: string; items: Array<[string, string]> }> = {
+  pt: { title: "Perguntas", items: [
+    ["O refy é só uma biblioteca de componentes?", "É uma biblioteca de componentes para React e React Native com um catálogo, um servidor MCP e um validador junto, para que o código escrito pelo agente seja conferido contra a biblioteca."],
+    ["Quais agentes funcionam com o refy?", "Qualquer cliente MCP: Claude, ChatGPT e Gemini pelo servidor remoto; Claude Code, Codex, Kiro, Cursor, Windsurf e VS Code pelo servidor local. Sem MCP, a CLI faz as mesmas consultas."],
+    ["Funciona no mobile?", "Sim. O pacote @refy-design/mobile traz os componentes para React Native, e cada página de componente mostra o que existe na web e no mobile."],
+    ["Quanto custa?", "Nada. O refy é open source sob a licença Apache 2.0, e o servidor MCP remoto não pede conta nem login."],
+  ] },
+  en: { title: "Questions", items: [
+    ["Is refy just a component library?", "It is a component library for React and React Native that ships with a catalog, an MCP server and a validator, so the code an agent writes is checked against the library."],
+    ["Which agents work with refy?", "Any MCP client: Claude, ChatGPT and Gemini through the remote server; Claude Code, Codex, Kiro, Cursor, Windsurf and VS Code through the local server. Without MCP, the CLI runs the same lookups."],
+    ["Does it work on mobile?", "Yes. The @refy-design/mobile package brings the components to React Native, and every component page shows what exists on web and on mobile."],
+    ["How much does it cost?", "Nothing. refy is open source under the Apache 2.0 license, and the remote MCP server needs no account or login."],
+  ] },
+  es: { title: "Preguntas", items: [
+    ["¿refy es solo una biblioteca de componentes?", "Es una biblioteca de componentes para React y React Native que trae un catálogo, un servidor MCP y un validador, para que el código que escribe el agente se revise contra la biblioteca."],
+    ["¿Qué agentes funcionan con refy?", "Cualquier cliente MCP: Claude, ChatGPT y Gemini por el servidor remoto; Claude Code, Codex, Kiro, Cursor, Windsurf y VS Code por el servidor local. Sin MCP, la CLI hace las mismas consultas."],
+    ["¿Funciona en móvil?", "Sí. El paquete @refy-design/mobile trae los componentes para React Native, y cada página de componente muestra lo que existe en la web y en móvil."],
+    ["¿Cuánto cuesta?", "Nada. refy es de código abierto bajo la licencia Apache 2.0, y el servidor MCP remoto no pide cuenta ni login."],
+  ] },
+};
+function agenticPage(locale: Locale): DocPage {
+  const text = agenticText[locale];
+  return {
+    label: text.label, group: "ai", description: text.description,
+    sections: [...Object.entries(text.sections), ["perguntas", agenticFaq[locale].title]],
+    body: (<>
+      <section id="o-que-e">
+        <h2>{text.sections["o-que-e"]}</h2>
+        {text.what.map((line, index) => <p key={index}>{line}</p>)}
+      </section>
+      <section id="ciclo">
+        <h2>{text.sections.ciclo}</h2>
+        <ol>{text.loop.map((line, index) => <li key={index}>{line}</li>)}</ol>
+      </section>
+      <section id="regras">
+        <h2>{text.sections.regras}</h2>
+        <ul>{text.rules.map((line, index) => <li key={index}>{line}</li>)}</ul>
+        <p>{text.rulesNote}</p>
+      </section>
+      <section id="tema">
+        <h2>{text.sections.tema}</h2>
+        <p>{text.theme}</p>
+      </section>
+      <section id="a2ui">
+        <h2>{text.sections.a2ui}</h2>
+        <p>{text.a2ui}</p>
+      </section>
+      <section id="onde-usar">
+        <h2>{text.sections["onde-usar"]}</h2>
+        <ul>{text.where.map((line, index) => <li key={index}>{line}</li>)}</ul>
+        <p>{text.start}</p>
+      </section>
+      <section id="perguntas">
+        <h2>{agenticFaq[locale].title}</h2>
+        {agenticFaq[locale].items.map(([question, answer]) => (
+          <div key={question}><h3>{question}</h3><p>{answer}</p></div>
+        ))}
+      </section>
+    </>),
+  };
+}
+
 export const localizedAiPages: Record<Locale, Record<AiTopic, DocPage>> = Object.fromEntries(
-  (["pt", "en", "es"] as const).map((locale) => [locale, { mcp: mcpPage(locale), plugin: pluginPage(locale), cli: cliPage(locale), a2ui: a2uiPage(locale) }]),
+  (["pt", "en", "es"] as const).map((locale) => [locale, { "design-system-agentico": agenticPage(locale), mcp: mcpPage(locale), plugin: pluginPage(locale), cli: cliPage(locale), a2ui: a2uiPage(locale) }]),
 ) as Record<Locale, Record<AiTopic, DocPage>>;
 
 const aiText = {

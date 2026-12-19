@@ -6,6 +6,7 @@ import { prefersReducedMotion } from "./heroMotion";
 import { playFrom, power4Out } from "./siteMotion";
 import styles from "./RefySitePage.module.css";
 import { currentLocale } from "./i18n";
+import { whenSettled } from "./whenSettled";
 
 /** Title split in masked words; `playWords` raises them on load. */
 export function HeroWords({ text }: { text: string }) {
@@ -58,18 +59,17 @@ export function LiveTemplate({ id, theme, mode, title, width: wide = 1280, heigh
     if (!element) return;
     const resize = new ResizeObserver(() => setBoxWidth(element.clientWidth));
     resize.observe(element);
-    // The frame brings the template and the components it uses (charts, maps): it starts once the
-    // page is idle, so the home itself loads first (budget in tests/site-home-budget.spec.ts).
-    const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));
-    const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
-    let pending = 0;
+    // The frame brings the template and the components it uses (charts, maps), running the app a
+    // second time: it starts near the viewport and only after the first gesture or once the page
+    // has settled (whenSettled), so the home itself loads first (tests/site-home-budget.spec.ts).
+    let cancel = () => {};
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       seen.disconnect();
-      pending = idle(() => setVisible(true));
+      cancel = whenSettled(() => setVisible(true));
     }, { rootMargin: "400px 0px" });
     seen.observe(element);
-    return () => { resize.disconnect(); seen.disconnect(); if (pending) cancelIdle(pending); };
+    return () => { resize.disconnect(); seen.disconnect(); cancel(); };
   }, []);
   // Geometry goes through custom properties: the site contract refuses inline style in a composition.
   useEffect(() => {

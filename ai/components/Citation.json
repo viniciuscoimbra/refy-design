@@ -39,6 +39,18 @@
       "name": "Citation",
       "props": [
         {
+          "name": "index",
+          "type": "number",
+          "required": true,
+          "description": "Source number, shown as [1]."
+        },
+        {
+          "name": "source",
+          "type": "CitationSource",
+          "required": true,
+          "description": ""
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

@@ -40,6 +40,12 @@ import { InboxBlock } from "../../blocks/InboxBlock";
 import inbox from "../../blocks/InboxBlock.tsx?raw";
 import inboxCSS from "../../blocks/InboxBlock.module.css?raw";
 import { BentoBlock } from "../../blocks/BentoBlock";
+import { FilesBlock } from "../../blocks/FilesBlock";
+import files from "../../blocks/FilesBlock.tsx?raw";
+import filesCSS from "../../blocks/FilesBlock.module.css?raw";
+import { InspirationBlock } from "../../blocks/InspirationBlock";
+import inspiration from "../../blocks/InspirationBlock.tsx?raw";
+import inspirationCSS from "../../blocks/InspirationBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -117,6 +123,8 @@ function recipe<P extends object>(
     "VisitRouteBlock",
     "InboxBlock",
     "BentoBlock",
+    "FilesBlock",
+    "InspirationBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -333,13 +341,16 @@ export const blockRegistry = [
   ...(["login", "signup"] as const).flatMap((screen) =>
     (["centered", "split"] as const).map((layout, index) => ({
       id: `${screen}-0${index + 1}`,
-      title: `${screen === "login" ? "Entrada" : "Cadastro"} ${layout === "centered" ? (screen === "login" ? "centralizada" : "centralizado") : "em duas colunas"}`,
+      title: {
+        login: { centered: tr("Entrada centralizada"), split: tr("Entrada em duas colunas") },
+        signup: { centered: tr("Cadastro centralizado"), split: tr("Cadastro em duas colunas") },
+      }[screen][layout],
       category: "access",
       featured: screen === "login" && layout === "split",
       description:
         layout === "split"
-          ? "Formulário e apresentação lado a lado. No celular, foco no formulário."
-          : "Formulário centralizado com recuperação e verificação no mesmo fluxo.",
+          ? tr("Formulário e apresentação lado a lado. No celular, foco no formulário.")
+          : tr("Formulário centralizado com recuperação e verificação no mesmo fluxo."),
       composition: "BrandLogo · Input · Checkbox · Button · Otp · Callout",
       ...recipe(
         AccessPage,
@@ -446,6 +457,24 @@ export const blockRegistry = [
       tr("Página de análise dentro do produto: período, tipo de gráfico, séries e tabela de dados."),
     composition: "AppShell · Sidebar · AreaChart · Select · Segmented · Switch",
     ...workspace("analytics"),
+  },
+  {
+    id: "files-01",
+    title: tr("Arquivos com pastas"),
+    category: "productivity",
+    description:
+      tr("Gerenciador de arquivos como Drive e GitHub: árvore de pastas à esquerda, tabela com caixas de seleção e barra de ações em massa quando há arquivos marcados. Excluir tira da lista; o resto só avisa."),
+    composition: "TreeView · Table · BulkActionBar · Checkbox · Breadcrumb · Button · EmptyState",
+    ...recipe(FilesBlock, "FilesBlock", {}, { "FilesBlock.tsx": files, "FilesBlock.module.css": filesCSS }),
+  },
+  {
+    id: "inspiration-01",
+    title: tr("Mural de inspiração"),
+    category: "discovery",
+    description:
+      tr("Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos."),
+    composition: "Masonry · Segmented · IconButton · Avatar",
+    ...recipe(InspirationBlock, "InspirationBlock", {}, { "InspirationBlock.tsx": inspiration, "InspirationBlock.module.css": inspirationCSS }),
   },
   {
     id: "bento-01",

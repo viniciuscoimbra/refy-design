@@ -46,6 +46,46 @@
       "name": "ImageGallery",
       "props": [
         {
+          "name": "images",
+          "type": "GalleryImage[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the gallery. E.g. \"Apartment photos\"."
+        },
+        {
+          "name": "columns",
+          "defaultValue": "3",
+          "type": "4 | 2 | 3 | undefined",
+          "required": false,
+          "description": "Columns at full width. Default 3. Narrow screens drop to 2."
+        },
+        {
+          "name": "aspectRatio",
+          "defaultValue": "4 / 3",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Aspect ratio of each thumbnail, width over height. Default 4/3."
+        },
+        {
+          "name": "viewer",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Opens the photo full screen with previous and next. Default `true`."
+        },
+        {
+          "name": "layout",
+          "defaultValue": "\"grid\"",
+          "type": "ImageGalleryLayout | undefined",
+          "required": false,
+          "description": "\"grid\": photos the same size, caption under each; \"featured\": three columns of square photos, the first takes two columns and two rows, and captions sit on the photos. Default \"grid\"."
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

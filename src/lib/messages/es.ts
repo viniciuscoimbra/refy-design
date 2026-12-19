@@ -585,4 +585,24 @@ export const es: RefyMessages = {
   followUp: {
     label: "Sugerencias",
   },
+  numberInput: {
+    decrement: (label: string) => `Disminuir ${label}`,
+    increment: (label: string) => `Aumentar ${label}`,
+  },
+  treeView: {
+    loading: "Cargando…",
+    loadError: "No se pudo cargar",
+  },
+  bulkActionBar: {
+    label: "Acciones en lote",
+    selected: (n: number) => `${n} ${n === 1 ? "seleccionado" : "seleccionados"}`,
+    selectAll: (total: number) => `Seleccionar los ${total}`,
+    clear: "Borrar selección",
+    more: "Más acciones",
+  },
+  masonry: {
+    loadMore: "Cargar más",
+    loading: "Cargando…",
+    added: (n: number) => `${n} ${n === 1 ? "elemento nuevo" : "elementos nuevos"}`,
+  },
 };

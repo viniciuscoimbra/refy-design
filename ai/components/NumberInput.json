@@ -1,0 +1,241 @@
+{
+  "id": "NumberInput",
+  "description": "Quantity field with − and + buttons, min, max and step; the text follows the locale and holding a button repeats.",
+  "usage": {
+    "howToUse": [
+      "Use it for a whole or decimal amount people tend to nudge: cart quantity, guests, seats, weight. Set `min`, `max` and `step`; the − and + buttons turn off at the limits.",
+      "Pass `formatOptions` for money, percent or decimals: the field shows `R$ 59,90` or `1,5` in pt-BR and still accepts what people type with a comma.",
+      "In a cart line or a table, use `size=\"sm\"` and `hideLabel`, with a label that names the item (\"Quantity of Ceramic mug\").",
+      "Holding − or + repeats until the limit. Removing an item is a separate action: keep `min={1}` and offer a \"Remove\" button."
+    ],
+    "alternatives": [
+      "A value people read along a scale, such as volume or price range: Slider or Range.",
+      "A few fixed options: Segmented or Select.",
+      "A code or a phone number, which are not amounts: Input, Otp or PhoneInput."
+    ],
+    "keyboard": [
+      {
+        "keys": "`↑` `↓`",
+        "action": "Adds or removes one step."
+      },
+      {
+        "keys": "`PageUp` / `PageDown`",
+        "action": "Adds or removes ten steps."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to `min` or `max`."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Applies the typed number."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Drops what was typed and shows the value again."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "NumberInput",
+  "selected": "Padrao",
+  "import": "import { NumberInput } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "NumberInput",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the outer wrapper."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label above the field, also its accessible name. E.g. \"Quantity\"."
+        },
+        {
+          "name": "hideLabel",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Hides `label` from the screen and keeps it for screen readers (e.g. inside a cart line)."
+        },
+        {
+          "name": "value",
+          "type": "number | null | undefined",
+          "required": false,
+          "description": "Controlled value. `null` is an empty field."
+        },
+        {
+          "name": "defaultValue",
+          "defaultValue": "null",
+          "type": "number | null | undefined",
+          "required": false,
+          "description": "Initial value (uncontrolled). Default `null`."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: number | null) => void) | undefined",
+          "required": false,
+          "description": "Called with the new value: on each step, and when typing ends (blur or Enter)."
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Lowest value. The − button turns off there."
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Highest value. The + button turns off there."
+        },
+        {
+          "name": "step",
+          "defaultValue": "1",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How much each press changes. Default 1. PageUp and PageDown move 10 steps."
+        },
+        {
+          "name": "formatOptions",
+          "type": "NumberFormatOptions | undefined",
+          "required": false,
+          "description": "Number format for the current locale, e.g. `{ style: \"currency\", currency: \"BRL\" }` or `{ maximumFractionDigits: 1 }`."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text below the field."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error below the field; colors the border."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the field and the buttons."
+        },
+        {
+          "name": "readOnly",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the value without letting it change."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "NumberInputSize | undefined",
+          "required": false,
+          "description": "Field size. \"sm\" fits a cart line or a table. Default \"md\"."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { NumberInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof NumberInput>,\n    'label' | 'defaultValue' | 'min' | 'max'\n  > = { label: 'Quantity', defaultValue: 1, min: 1, max: 10 };\n  return <NumberInput {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "",
+      "code": "import { NumberInput } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [value, setValue] = useState<number | null>(2);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>\n      <NumberInput\n        label=\"Guests\"\n        value={value}\n        onChange={setValue}\n        min={1}\n        max={8}\n        hint=\"Up to 8 guests\"\n      />\n      <p>Value: {value ?? 'empty'}</p>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Formato",
+      "label": "Locale format",
+      "description": "",
+      "code": "import { NumberInput } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--space-4)',\n        alignItems: 'start',\n      }}\n    >\n      <NumberInput\n        label=\"Price\"\n        defaultValue={59.9}\n        step={0.5}\n        min={0}\n        formatOptions={{ style: 'currency', currency: 'BRL' }}\n      />\n      <NumberInput\n        label=\"Weight (kg)\"\n        defaultValue={1.5}\n        step={0.1}\n        min={0}\n        max={30}\n        formatOptions={{ maximumFractionDigits: 1 }}\n      />\n      <NumberInput\n        label=\"Discount\"\n        defaultValue={0.15}\n        step={0.05}\n        min={0}\n        max={1}\n        formatOptions={{ style: 'percent' }}\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Carrinho",
+      "label": "Cart line",
+      "description": "",
+      "code": "import { NumberInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof NumberInput>,\n    'label' | 'defaultValue' | 'min' | 'max' | 'hideLabel' | 'size'\n  > = {\n    label: 'Quantity of Ceramic mug',\n    defaultValue: 2,\n    min: 1,\n    max: 20,\n    hideLabel: true,\n    size: 'sm',\n  };\n  return <NumberInput {...args} />;\n}"
+    },
+    {
+      "id": "Estados",
+      "label": "States",
+      "description": "",
+      "code": "import { NumberInput } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--space-4)',\n        alignItems: 'start',\n      }}\n    >\n      <NumberInput\n        label=\"Seats\"\n        defaultValue={12}\n        min={1}\n        max={10}\n        error=\"Only 10 seats left\"\n      />\n      <NumberInput label=\"Locked\" defaultValue={3} disabled />\n      <NumberInput label=\"Read only\" defaultValue={4} readOnly />\n    </div>\n  );\n}"
+    }
+  ]
+}

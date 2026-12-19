@@ -40,6 +40,37 @@
           "description": "Captions for the video file (WebVTT). Not used for YouTube and Vimeo, which bring their own."
         },
         {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "Video file (mp4, webm) or a YouTube or Vimeo link."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Video title, also the accessible name of the play button."
+        },
+        {
+          "name": "poster",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Image shown before playing. On YouTube, the video's own thumbnail when missing."
+        },
+        {
+          "name": "aspectRatio",
+          "defaultValue": "16 / 9",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Aspect ratio, width over height. Default 16/9."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Line under the video."
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

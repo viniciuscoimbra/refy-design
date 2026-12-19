@@ -1,0 +1,93 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6);
+  align-items: start;
+  min-width: 0;
+}
+.side {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.quota {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.bar {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--surface-2);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+.main {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.head {
+  display: grid;
+  gap: var(--space-2);
+}
+.head h1 {
+  margin: 0;
+  color: var(--ink-1);
+  font: var(--weight-semi) var(--text-h2) / 1.2 var(--font-heading);
+}
+.notice {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+.notice:empty { display: none; }
+.table {
+  min-width: 0;
+  border-radius: var(--radius-default);
+  outline: none;
+}
+.table:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-1);
+  font-weight: var(--weight-medium, 500);
+}
+.kind {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--interface-detail-font, var(--font-mono));
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semi);
+}
+.kind[data-kind="pdf"] { background: var(--critical-soft, var(--surface-2)); color: var(--critical-ink, var(--critical)); }
+.kind[data-kind="sheet"] { background: var(--good-soft, var(--surface-2)); color: var(--good-ink, var(--good)); }
+.kind[data-kind="doc"] { background: var(--info-soft, var(--surface-2)); color: var(--info-ink, var(--info)); }
+.kind[data-kind="design"] { background: var(--primary-soft); color: var(--primary-ink); }
+
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5) var(--space-4);
+  }
+}

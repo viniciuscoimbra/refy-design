@@ -82,7 +82,7 @@ function LocalMap({
               ? "var(--surface-2)"
               : includedIds.includes(item.id)
                 ? "var(--primary)"
-                : "var(--surface-3)";
+                : "var(--surface-container-highest)";
         }}
         onSelect={(datum) => onToggle(datum.id)}
         tooltip={{

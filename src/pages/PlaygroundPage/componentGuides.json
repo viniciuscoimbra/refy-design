@@ -133,5 +133,9 @@
   "LinkCard": "Preview of a web address: site icon, domain, title, description and thumbnail, with the whole card as the link.",
   "Quote": "Quotation with author and source: a passage in the text or a testimonial in the spotlight.",
   "Rating": "Star rating: shows a score with fractions and the number of reviews, or lets people pick one.",
-  "Video": "Video file, YouTube or Vimeo link behind a cover with a play button; nothing from the platform loads before the click."
+  "Video": "Video file, YouTube or Vimeo link behind a cover with a play button; nothing from the platform loads before the click.",
+  "NumberInput": "Quantity field with − and + buttons, min, max and step; the text follows the locale and holding a button repeats.",
+  "TreeView": "Tree of folders and files: open and close, pick an item, load children on demand, and move with the arrow keys or by typing a name.",
+  "BulkActionBar": "Bar that appears when items are checked: how many are selected, actions on all of them and a way to clear the selection.",
+  "Masonry": "Wall of columns with items of different heights, as in Pinterest: columns follow the width, reading and focus keep the item order, and more items can load at the end."
 }

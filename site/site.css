@@ -2,3 +2,9 @@ body {
   margin: 0;
   background: var(--bg);
 }
+
+/* O texto estático do HTML (scripts/site-seo.mjs) é para quem lê sem JS. Com JS ele sai do layout até
+   o React trocá-lo: no layout, mesmo recortado em 1 px, ele baixava a fonte de texto do tema base. */
+html[data-js] [data-static] {
+  display: none;
+}

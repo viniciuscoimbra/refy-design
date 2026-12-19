@@ -2,7 +2,7 @@
 // teste de acessibilidade percorre e que o app Expo de example/App.tsx mostra no simulador.
 import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Image, ScrollView, Text, View } from "react-native";
 import {
   Badge, BrandLogo, Button, Card, CardHeader, ChoiceCard, ChoiceCardGroup, ConnectorCard, D3Chart, EmptyState, Input, Item, Modal,
   OAuthButton, PageHeader, ProgressBar, ScrollArea, Segmented, Select, SettingRow, SettingRowGroup, Stat, StatGroup, Tabs, Textarea,
@@ -15,7 +15,7 @@ import {
   Calendar, DatePicker, HelpField, PhoneInput, PostalCodeInput,
   Combobox, Multiselect,
   BillingCard, Carousel, CodeBlock, DangerZone, DangerZoneRow, Message, MessageScroller, PlanCard,
-  Rating, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
+  Rating, NumberInput, TreeView, BulkActionBar, Masonry, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
   Table, KanbanBoard, SwipeDeck, Questionnaire, GuidedTour, GuidedTourAnchor, Coverflow, ApprovalWorkbench, Trace, LineChart, AreaChart, BarChart, DonutChart, Sparkline, VisitSchedulePicker, GeoAreaPicker, IntentComposer, FileUpload, VoiceRecorder, AlertDialog, Drawer, Timeline, EventTimeline, PropertyCard, Matrix2x2, HelpMenu, KanbanCard, NotificationBell, PropertyActionGroup, PropertyMedia, SettingsSubnav, UserMenu, WorkspaceSwitcher,
 } from "../src";
 import type { KanbanColumnItem, NotificationItem, PropertyAction } from "../src";
@@ -93,6 +93,8 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
   const [ship, setShip] = useState("pac");
   const [page, setPage] = useState(4);
   const [rating, setRating] = useState(3);
+  const [qty, setQty] = useState<number | null>(2);
+  const [picked, setPicked] = useState(3);
   return (
     <OnlySection.Provider value={only}>
     <View style={{ flex: 1, backgroundColor: t.pick<string>("--bg", "--surface") }}>
@@ -579,6 +581,23 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
         <Section title="Rating">
           <Rating label="Nota do restaurante" readOnly value={4.5} count={128} />
           <Rating label="Sua nota" value={rating} onChange={setRating} size="lg" />
+        </Section>
+        <Section title="NumberInput">
+          <NumberInput label="Quantidade" value={qty} onChange={setQty} min={1} max={10} />
+          <NumberInput label="Peso (kg)" defaultValue={1.5} step={0.5} min={0} formatOptions={{ maximumFractionDigits: 1 }} size="sm" />
+        </Section>
+        <Section title="TreeView">
+          <TreeView label="Arquivos do projeto" defaultExpanded={["src"]} defaultSelected="src/index.ts" items={[{ id: "src", label: "src", children: [{ id: "src/components", label: "components", children: [{ id: "src/components/Button.tsx", label: "Button.tsx", meta: "4 KB" }] }, { id: "src/index.ts", label: "index.ts", meta: "2 KB" }] }, { id: "package.json", label: "package.json", meta: "2 KB" }]} />
+        </Section>
+        <Section title="BulkActionBar">
+          <BulkActionBar count={picked} total={24} onSelectAll={() => setPicked(24)} onClear={() => setPicked(0)} onAction={() => setPicked(0)} actions={[{ id: "arquivar", label: "Arquivar" }, { id: "mover", label: "Mover" }, { id: "rotulo", label: "Rótulo" }, { id: "excluir", label: "Excluir", tone: "danger" }]} />
+        </Section>
+        <Section title="Masonry">
+          <Masonry label="Inspiração" minColumnWidth={140}>
+            {[["ape-varanda.webp", 1.33], ["loja-caneca.webp", 1], ["capa-neon.webp", 1.5], ["loja-luminaria.webp", 1.25], ["capa-litoral.webp", 1.33], ["loja-bule.webp", 1]].map(([file, ratio]) => (
+              <Image key={String(file)} source={{ uri: demo(String(file)) }} accessibilityLabel={String(file).replace(".webp", "")} style={{ width: "100%", aspectRatio: 1 / Number(ratio), borderRadius: 12 }} />
+            ))}
+          </Masonry>
         </Section>
         <Section title="Quote">
           <Quote author="Ana Ribeiro" source="Produto, Horizonte">Trocamos o arquivo do tema numa sexta e o app inteiro acompanhou, com botões, gráficos e e-mails.</Quote>

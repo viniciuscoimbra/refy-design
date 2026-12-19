@@ -35,6 +35,60 @@
       "name": "Agenda",
       "props": [
         {
+          "name": "events",
+          "type": "AgendaEvent[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible title of the agenda."
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Language of the dates. Default: the active language."
+        },
+        {
+          "name": "timezone",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Time zone of the dates, e.g. \"America/Sao_Paulo\". Default: the device's zone."
+        },
+        {
+          "name": "onEventClick",
+          "type": "((event: AgendaEvent) => void) | undefined",
+          "required": false,
+          "description": "Called when an event is chosen. Without it, rows are not clickable."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text when there are no events."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Heading of the card. E.g. \"This week\"."
+        },
+        {
+          "name": "from",
+          "type": "string | undefined",
+          "required": false,
+          "description": "First day to show, \"YYYY-MM-DD\". With `to`, days without events show \"Nothing scheduled\"."
+        },
+        {
+          "name": "to",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Last day to show, \"YYYY-MM-DD\". Up to 62 days after `from`."
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

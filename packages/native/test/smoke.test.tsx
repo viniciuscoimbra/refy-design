@@ -879,3 +879,61 @@ test("Agenda agrupa por dia no fuso pedido e põe o dia todo primeiro", () => {
   ], "America/Sao_Paulo");
   expect(days.map((d: { key: string; events: { event: { id: string } }[] }) => [d.key, d.events.map((e) => e.event.id)])).toEqual([["2026-11-24", ["dia", "manha", "tarde"]]]);
 });
+
+test("NumberInput sobe e desce no toque, para no limite e lê o valor no formato pt-BR", () => {
+  const { NumberInput } = require("../src");
+  const changes: (number | null)[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><NumberInput label="Quantidade" defaultValue={9} min={1} max={10} onChange={(v: number | null) => changes.push(v)} /><NumberInput label="Peso" defaultValue={1.5} step={0.5} /></RefyProvider>); });
+  const buttons = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button");
+  const plus = tree.root.findAll((n) => n.props.accessibilityLabel === "Aumentar Quantidade" && typeof n.props.onPressIn === "function")[0];
+  act(() => { plus.props.onPressIn(); plus.props.onPressOut(); });
+  act(() => { plus.props.onPressIn(); plus.props.onPressOut(); });
+  expect(changes).toEqual([10]);
+  const fields = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "adjustable");
+  expect(fields[0].props.accessibilityValue).toMatchObject({ now: 10, max: 10, text: "10" });
+  expect(fields[1].props.accessibilityValue.text).toBe("1,5");
+  act(() => { fields[1].props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "adjustable")[1].props.accessibilityValue.now).toBe(2);
+  expect(buttons().length).toBeGreaterThan(0);
+  act(() => { tree.unmount(); });
+});
+
+test("TreeView abre a pasta no toque, escolhe o item e carrega filhos sob demanda", async () => {
+  const { TreeView } = require("../src");
+  const chosen: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  const items = [{ id: "src", label: "src", children: [{ id: "a.ts", label: "a.ts" }] }, { id: "fotos", label: "Fotos", hasChildren: true }];
+  act(() => { tree = create(<RefyProvider><TreeView label="Arquivos" items={items} onSelect={(id: string) => chosen.push(id)} loadChildren={async () => [{ id: "fotos/1.jpg", label: "1.jpg" }]} /></RefyProvider>); });
+  const rows = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button");
+  expect(rows()).toHaveLength(2);
+  act(() => { rows()[0].props.onClick({}); });
+  expect(rows()).toHaveLength(3);
+  expect(rows()[0].props.accessibilityState).toMatchObject({ expanded: true, selected: true });
+  await act(async () => { rows()[2].props.onClick({}); });
+  expect(rows().map((r) => r.props.accessibilityLabel)).toContain("1.jpg, nível 2, 1 de 1");
+  expect(chosen).toEqual(["src", "fotos"]);
+  act(() => { tree.unmount(); });
+});
+
+test("BulkActionBar some sem seleção, mostra a contagem e chama as ações", () => {
+  const { BulkActionBar } = require("../src");
+  const log: string[] = [];
+  const bar = (count: number) => <RefyProvider><BulkActionBar count={count} total={10} actions={[{ id: "arquivar", label: "Arquivar" }]} onAction={(id: string) => log.push(id)} onClear={() => log.push("limpar")} onSelectAll={() => log.push("todos")} /></RefyProvider>;
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(bar(0)); });
+  expect(tree.toJSON()).toBeNull();
+  act(() => { tree.update(bar(3)); });
+  const texts = tree.root.findAllByType(Text).map((n) => n.props.children).flat().join(" ");
+  expect(texts).toContain("3 selecionados");
+  const buttons = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button");
+  act(() => { buttons.forEach((b) => b.props.onClick({})); });
+  expect(log).toEqual(["todos", "arquivar", "limpar"]);
+  act(() => { tree.unmount(); });
+});
+
+test("Masonry põe cada item na coluna mais baixa, na ordem dos filhos", () => {
+  const { placeInColumns } = require("../src/components/Masonry");
+  expect(placeInColumns([300, 100, 200, 100, 100], 2)).toEqual([[0, 3], [1, 2, 4]]);
+  expect(placeInColumns([1, 1, 1], 1)).toEqual([[0, 1, 2]]);
+});

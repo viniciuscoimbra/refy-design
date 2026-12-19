@@ -1858,6 +1858,15 @@
 .docPagerNext {
   grid-column: 2;
 }
+/* Blog: os artigos em coluna, um cartão por artigo, com o espaço do anterior/próximo. */
+.blogList {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+.blogByline {
+  margin: 0 0 32px;
+}
 /* Nome de ferramenta numa linha só: quebrar refy_component no meio não se lê. */
 .toolName code {
   white-space: nowrap;

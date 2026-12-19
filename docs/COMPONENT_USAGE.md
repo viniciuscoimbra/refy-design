@@ -321,6 +321,30 @@ Choose something else:
 | Typing or pasting | Fills the boxes in order; a pasted code fills all of them. |
 | `←` or `→` | Moves to the previous or next box. |
 | `Backspace` | Deletes the digit and goes back one box. |
+#### NumberInput
+
+[API and examples](../ai/components/NumberInput.json)
+
+How to use:
+
+- Use it for a whole or decimal amount people tend to nudge: cart quantity, guests, seats, weight. Set `min`, `max` and `step`; the − and + buttons turn off at the limits.
+- Pass `formatOptions` for money, percent or decimals: the field shows `R$ 59,90` or `1,5` in pt-BR and still accepts what people type with a comma.
+- In a cart line or a table, use `size="sm"` and `hideLabel`, with a label that names the item ("Quantity of Ceramic mug").
+- Holding − or + repeats until the limit. Removing an item is a separate action: keep `min={1}` and offer a "Remove" button.
+
+Choose something else:
+
+- A value people read along a scale, such as volume or price range: Slider or Range.
+- A few fixed options: Segmented or Select.
+- A code or a phone number, which are not amounts: Input, Otp or PhoneInput.
+
+| Key | What it does |
+|---|---|
+| `↑` `↓` | Adds or removes one step. |
+| `PageUp` / `PageDown` | Adds or removes ten steps. |
+| `Home` / `End` | Goes to `min` or `max`. |
+| `Enter` | Applies the typed number. |
+| `Esc` | Drops what was typed and shows the value again. |
 #### Label
 
 [API and examples](../ai/components/Label.json)
@@ -749,6 +773,29 @@ Choose something else:
 |---|---|
 | `Tab` | Moves between the available actions. |
 | `Enter` or `Space` | Runs the action in focus. Nothing happens while it is processing. |
+#### BulkActionBar
+
+[API and examples](../ai/components/BulkActionBar.json)
+
+How to use:
+
+- Show it above a list or table while items are checked: pass `count`, the `actions` and `onClear`. With `count` at 0 it renders nothing.
+- With `total` and `onSelectAll`, it offers "Select all N" when only part of the list is checked, as in Gmail and Drive.
+- The first `maxVisible` actions stay as buttons; the rest go to a "More actions" menu. Mark delete and other actions that cannot be undone with `tone: "danger"` and confirm them with AlertDialog.
+- With Table, add a first column whose `header` and `render` are Checkbox; keep the selected ids in state and pass `returnFocusRef` so clearing the selection puts the focus back on the table.
+- `placement="floating"` fixes the bar at the bottom of the screen for long lists.
+
+Choose something else:
+
+- Actions on a single row: buttons or a Menu in that row.
+- Actions that do not depend on a selection: Toolbar or ButtonGroup above the list.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the actions and "Clear selection". |
+| `Enter` / `Space` | Runs the focused action. |
+| `Esc` | Clears the selection, the same as "Clear selection". |
+
 ### Forms and choices
 
 #### Combobox
@@ -2476,6 +2523,34 @@ Choose something else:
 |---|---|
 | `Tab` | Moves from one step to the next, and to the copy buttons. |
 | `Enter` or `Space` | Opens or closes the step, or copies the code. |
+#### TreeView
+
+[API and examples](../ai/components/TreeView.json)
+
+How to use:
+
+- Use it for nested folders and files, categories or a project outline: pass `items` with `children`, and `label` for screen readers.
+- Mark folders whose contents come later with `hasChildren` and give `loadChildren`; the folder shows a spinner while it loads and a retry message if it fails.
+- Keep the open folders in `expanded` and the chosen item in `selected` when the app needs them, for example to show the folder in a Table next to the tree.
+- Pass `icon` per item for file types; `showIcons={false}` hides the folder and file icons.
+
+Choose something else:
+
+- One level of links: Sidebar or NavigationMenu.
+- Sections that open and close in a page: Accordion.
+- Where the person is in a path: Breadcrumb.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the tree, onto the selected item, and out of it. |
+| `↑` `↓` | Moves to the item above or below. |
+| `→` | Opens a closed folder; in an open one, goes to its first child. |
+| `←` | Closes an open folder; otherwise goes to its parent. |
+| `Home` / `End` | Goes to the first or last visible item. |
+| `Enter` / `Space` | Selects the item. |
+| `*` | Opens every folder at the same level. |
+| Letters | Goes to the next item whose name starts with them. |
+
 ### Content and identity
 
 #### Coverflow
@@ -2561,6 +2636,27 @@ Choose something else:
 |---|---|
 | `Tab` | Moves through the filters, the text, the voice button and Continue. |
 | `Enter` | In the text, starts a new line. Sending is on the Continue button. |
+#### Masonry
+
+[API and examples](../ai/components/Masonry.json)
+
+How to use:
+
+- Use it for photos, pins or cards of different heights, as in Pinterest and Unsplash: one child per item, and `label` for the list.
+- The number of columns follows the width: `minColumnWidth` sets the narrowest column and `maxColumns` the most columns. On a phone it falls to one or two.
+- Items keep their order: reading and Tab go 1, 2, 3, row by row, never down one column first.
+- With `hasMore` and `onLoadMore`, a "Load more" button sits at the end; when the new items arrive, the focus goes to the first of them and the count is announced. Set `loading` while they load.
+
+Choose something else:
+
+- Items of the same size in rows: a CSS grid of Card.
+- Photos that open in a viewer: ImageGallery.
+- One featured item at a time: Carousel or Coverflow.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the items in their order, then to "Load more". |
+
 ### Structure and composition
 
 #### AppShell

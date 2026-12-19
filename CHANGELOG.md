@@ -6,6 +6,23 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-19
+
+Mobile: `@refy-design/mobile` follows at 1.6.0 with the same four families.
+
+### Added
+
+- `TreeView` (Organisms): nested list with folders that open and close, for files, categories and menus with levels, as in GitHub and Drive. Keyboard of the WAI-ARIA tree pattern (arrows, Home, End, `*` and search by typing), one selected item, children loaded on demand with a busy state and an error when loading fails.
+- `NumberInput` (Atoms): number field with − and + for quantities, guests and amounts, as in Airbnb, Uber Eats and store carts. Respects `min`, `max` and `step`, formats in the active language, accepts typed numbers, repeats while the button is held and uses arrows, PageUp, PageDown, Home and End.
+- `BulkActionBar` (Molecules): bar that appears when rows are checked, with the count, select all, the actions and clear, as in Gmail, Drive and Shopify. Esc clears and the focus goes back to the list; extra actions go to a More actions menu.
+- `Masonry` (Organisms): wall of cards of different heights in columns, as in Pinterest and Unsplash. Tab and screen readers follow the order of the items, the number of columns follows the width and load more puts the focus on the first new item.
+- Template `files-01` (Files with folders, Productivity): folder tree, table with checkboxes and the bulk action bar. Template `inspiration-01` (Inspiration wall, Discovery): photo wall with a topic filter, save and load more.
+
+### Changed
+
+- The cart of the `store-01` template uses `NumberInput` for the quantity and a button to remove the line.
+- The API of the component docs lists the props that come from the shared contracts; `Rating` and the other A2UI families were missing them.
+
 ## [1.14.1] - 2026-12-18
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.5.0; web only: the Glama link in the README.
@@ -414,7 +431,8 @@ First public version.
 
 - `ContentCard` (and its old name `PropertyCard`): `address`, `price` and `priceSuffix` still work and may be removed from 2.0.0 on. Use `subtitle`, `value` and `valueSuffix`.
 
-[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.1...HEAD
+[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.0...v1.14.1
 [1.14.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.12.0...v1.13.0

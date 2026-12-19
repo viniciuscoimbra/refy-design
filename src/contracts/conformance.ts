@@ -3,6 +3,10 @@
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
 type Expect<T extends true> = T;
 import type { RatingProps } from "../components/Rating/Rating";
+import type { NumberInputProps } from "../components/NumberInput/NumberInput";
+import type { TreeViewProps } from "../components/TreeView/TreeView";
+import type { BulkActionBarProps } from "../components/BulkActionBar/BulkActionBar";
+import type { MasonryProps } from "../components/Masonry/Masonry";
 import type { QuoteProps } from "../components/Quote/Quote";
 import type { KeyValueListProps } from "../components/KeyValueList/KeyValueList";
 import type { ComparisonTableProps } from "../components/ComparisonTable/ComparisonTable";
@@ -354,6 +358,10 @@ export type ContractConformance = [
   Expect<Equal<WebFileUploadState, C.FileUploadState>>,
   Expect<Equal<WebVoiceRecorderState, C.VoiceRecorderState>>,
   Expect<Equal<Pick<RatingProps, keyof C.RatingCoreProps>, C.RatingCoreProps>>,
+  Expect<Equal<Pick<NumberInputProps, keyof C.NumberInputCoreProps>, C.NumberInputCoreProps>>,
+  Expect<Equal<Pick<TreeViewProps, keyof C.TreeViewCoreProps>, C.TreeViewCoreProps>>,
+  Expect<Equal<Pick<BulkActionBarProps, keyof C.BulkActionBarCoreProps>, C.BulkActionBarCoreProps>>,
+  Expect<Equal<Pick<MasonryProps, keyof C.MasonryCoreProps>, C.MasonryCoreProps>>,
   Expect<Equal<Pick<QuoteProps, keyof C.QuoteCoreProps>, C.QuoteCoreProps>>,
   Expect<Equal<Pick<KeyValueListProps, keyof C.KeyValueListCoreProps>, C.KeyValueListCoreProps>>,
   Expect<Equal<Pick<ComparisonTableProps, keyof C.ComparisonTableCoreProps>, C.ComparisonTableCoreProps>>,

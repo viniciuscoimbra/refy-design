@@ -105,7 +105,7 @@ Vite 6, React externo, tokens.css mais uma família importada pela raiz, bytes g
 |---|---:|---:|
 | tokens.css sozinho (CSS) | 7.987 | 6.803 |
 | tokens.css sem gzip | 97.856 | 53.803 |
-| JS mediano das 135 famílias | 6.489 | 1.755 |
+| JS mediano por família (catálogo de 11/11) | 6.489 | 1.755 |
 | Pagination (JS) | 6.179 | 985 |
 | Tabs (JS) | 7.020 | 1.804 |
 | Callout (JS) | 6.975 | 1.726 |
@@ -176,3 +176,26 @@ O que mudou:
 O pacote publicado não muda: `node scripts/measure-family-cost.mjs` antes e depois deu 123 entradas iguais (JS e CSS por família).
 
 `tests/site-home-budget.spec.ts` agora reprova a home acima de 256.000 B (~10% sobre 233.232).
+
+## Celular sem pedidos em série nem concorrentes, 18/12/2026
+
+Lighthouse 12, perfil móvel padrão (simulado: 4G lento, CPU 4x), build do site servido com brotli e cache de `/assets` como no Cloudflare; mediana de 3 cargas por página. Antes: `de355e1`. Depois: esta branch.
+
+| Página | Perf antes | Perf depois | FCP antes | FCP depois | LCP antes | LCP depois | TBT antes | TBT depois | Peso antes | Peso depois |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| /en | 62 | 80 | 3,8 s | 3,2 s | 5,7 s | 3,5 s | 369 ms | 235 ms | 918 KB | 356 KB |
+| / | 65 | 81 | 3,7 s | 3,0 s | 5,4 s | 3,4 s | 299 ms | 245 ms | 574 KB | 333 KB |
+| /en/for-ai/agentic-design-system | 81 | 82 | 3,0 s | 3,2 s | 4,1 s | 3,5 s | 88 ms | 164 ms | 431 KB | 356 KB |
+| /para-ias/design-system-agentico | 83 | 84 | 2,8 s | 3,0 s | 3,9 s | 3,4 s | 84 ms | 177 ms | 415 KB | 333 KB |
+| /en/components/button | 73 | 66 | 3,0 s | 4,1 s | 5,0 s | 4,5 s | 224 ms | 359 ms | 479 KB | 449 KB |
+
+O que mudou:
+
+- O `index.html` declara o app e os pedaços que ele importa (`scripts/vite-preload-app.mjs`), e cada página declara o dicionário do idioma; fora da home, a ficha dos componentes sai junto com a entrada (`site/main.tsx`). Antes eram três idas e voltas em série (entrada, dicionário, app) e, fora da home, uma quarta para a ficha. Nas fichas de componente, o HTML declara também a página de catálogo e a documentação e os exemplos da família, lidos do manifesto do Vite.
+- Para IAs (menos A2UI) e Blog trazem o próprio texto nos três idiomas e não esperam mais a ficha (45 KB em en, 183 KB em pt sem compressão). Com a ficha bloqueada, as 27 páginas dessas seções (pt, en e es) saem com o mesmo texto, os mesmos rótulos e o mesmo título.
+- A moldura viva de template da home, as fontes dos outros quatro temas, a ficha para a próxima página e a contagem do GitHub esperam o primeiro gesto ou a página parada 3 s depois da carga (`whenSettled.ts`). Antes, `requestIdleCallback` disparava entre dois pedaços do próprio app: na home em inglês, 175 pedidos e 926 KB saíam antes do LCP, entre eles a moldura, que roda o app de novo, e seis arquivos de fonte de outros temas.
+- Com JS, o texto estático do HTML sai do layout (`site/site.css`); recortado em 1 px, ele ainda baixava a fonte de texto do tema base (Source Sans 3, 29 KB), que o site não mostra. Só a Inter, texto corrido do tema do site, tem preload.
+
+`themeConfig-*.js` (108 KB brotli) leva o nome do primeiro módulo, mas é o pedaço comum do site: React DOM, Prism, catálogo e os componentes da primeira tela. `app-*.js` (75 KB brotli) leva o texto de Docs, Blog, Para IAs, Projeto e Guias. Os dois chegam antes do primeiro quadro em toda página, porque o HTML não mostra nada visível até o React renderizar: o LCP ficou em ~3,4 s, acima de 2,5 s.
+
+Primeira carga da home em `tests/site-home-budget.spec.ts`: 253.990 → 254.251 B gzip (orçamento 256.000).

@@ -5,15 +5,15 @@ import type { Locale } from "./i18n";
 
 export const homeSeo: Record<Locale, { title: string; description: string }> = {
   pt: {
-    title: "refy: design system com tema por arquivo e IA nativa",
-    description: "Design system open source para web e mobile: componentes prontos, tema num arquivo de tokens e catálogo que agentes de IA leem antes de montar a tela.",
+    title: "refy: design system agêntico para IA, web e mobile",
+    description: "Design system open source e agêntico para web e mobile: o agente de IA lê o catálogo, monta a tela e tem o código conferido pelo MCP.",
   },
   en: {
-    title: "refy: design system with file-based themes and native AI",
-    description: "Open source design system for web and mobile: ready components, a theme in one token file and a catalog AI agents read before they build the screen.",
+    title: "refy: the agentic design system for AI, web and mobile",
+    description: "Open source agentic design system for web and mobile: your AI agent reads the catalog, builds the screen and gets its code checked through MCP.",
   },
   es: {
-    title: "refy: design system con tema por archivo e IA nativa",
-    description: "Design system de código abierto para web y móvil: componentes listos, tema en un archivo de tokens y catálogo que los agentes de IA leen antes de montar la pantalla.",
+    title: "refy: design system agéntico para IA, web y móvil",
+    description: "Design system agéntico y de código abierto para web y móvil: tu agente de IA lee el catálogo, arma la pantalla y el MCP revisa el código.",
   },
 };

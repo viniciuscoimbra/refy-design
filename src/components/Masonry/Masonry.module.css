@@ -1,0 +1,50 @@
+.root {
+  --masonry-gap: var(--space-4);
+  display: grid;
+  gap: var(--space-5, 24px);
+  min-width: 0;
+}
+.sm { --masonry-gap: var(--space-2); }
+.md { --masonry-gap: var(--space-4); }
+.lg { --masonry-gap: var(--space-6, 32px); }
+
+/* Sem medida (SSR, antes do primeiro quadro): grade comum, legível e sem sobreposição. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(var(--masonry-min), (100% - (var(--masonry-max) - 1) * var(--masonry-gap)) / var(--masonry-max))), 1fr)
+  );
+  align-items: start;
+  gap: var(--masonry-gap);
+}
+/* Medido: linhas de 4px; cada item ocupa as linhas da própria altura mais o espaço. */
+.ready {
+  grid-auto-rows: 4px;
+  row-gap: 0;
+}
+
+.item {
+  min-width: 0;
+  border-radius: var(--radius-default);
+  outline: none;
+}
+.item:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.item > div { min-width: 0; }
+
+.more {
+  display: flex;
+  justify-content: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

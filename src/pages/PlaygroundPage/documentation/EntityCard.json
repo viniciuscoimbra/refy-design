@@ -35,6 +35,88 @@
       "name": "EntityCard",
       "props": [
         {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Name of the product, place, person or listing."
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Line under the title. E.g. neighborhood or job title."
+        },
+        {
+          "name": "category",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Small label above the title, next to the badge when there is no photo. E.g. \"Backpacks\"."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting text."
+        },
+        {
+          "name": "image",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Photo (URL)."
+        },
+        {
+          "name": "imageAlt",
+          "defaultValue": "\"\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Alternative text of the photo; empty when it is only decorative."
+        },
+        {
+          "name": "price",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Price or value in the spotlight. E.g. \"$89\"."
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Short line of details. E.g. \"2 bedrooms · 690 sq ft\"."
+        },
+        {
+          "name": "badge",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Badge over the photo, or above the title when there is no photo. E.g. \"New\"."
+        },
+        {
+          "name": "badgeTone",
+          "defaultValue": "\"neutral\"",
+          "type": "EntityCardBadgeTone | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rating",
+          "type": "{ value: number; count?: number | undefined; } | undefined",
+          "required": false,
+          "description": "Rating from 0 to 5 with the number of reviews."
+        },
+        {
+          "name": "actions",
+          "defaultValue": "[]",
+          "type": "EntityCardAction[] | undefined",
+          "required": false,
+          "description": "Up to three actions; the first is the main one."
+        },
+        {
+          "name": "layout",
+          "defaultValue": "\"vertical\"",
+          "type": "EntityCardLayout | undefined",
+          "required": false,
+          "description": "\"vertical\": photo on top; \"horizontal\": photo on the left. Default \"vertical\"."
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

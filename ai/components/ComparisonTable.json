@@ -34,6 +34,36 @@
       "name": "ComparisonTable",
       "props": [
         {
+          "name": "options",
+          "type": "string[]",
+          "required": true,
+          "description": "Name of each option, in column order."
+        },
+        {
+          "name": "rows",
+          "type": "ComparisonRow[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "highlight",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Index of the recommended option in `options` (0 is the first)."
+        },
+        {
+          "name": "highlightLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Badge of the recommended option. Default \"Recommended\", in the active language."
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": true,
+          "description": "Accessible title of the table."
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

@@ -445,11 +445,11 @@ function versionsPage(locale: Locale): DocPage {
 
 // A2UI: o pacote @refy-design/a2ui desenha mensagens A2UI 1.0 com os componentes do refy.
 // Código conferido contra packages/a2ui (index.ts, definition.ts, native.tsx e README).
-const a2uiCatalogId = "https://refy.design/a2ui/v1";
-const a2uiPieces = ["Text", "Image", "Row", "Column", "List", "Card", "Divider", "Button", "TextField", "CheckBox", "ChoicePicker", "Slider"];
-const a2uiInstallWeb = "npm install @refy-design/a2ui @a2ui/react@0.15.0 @refy-design/web react react-dom";
-const a2uiInstallNative = "npx expo install @refy-design/a2ui @refy-design/mobile react-native-svg";
-const a2uiWebCode = (comment: string) => `import { ThemeProvider } from "@refy-design/web";
+export const a2uiCatalogId = "https://refy.design/a2ui/v1";
+export const a2uiPieces = ["Text", "Image", "Row", "Column", "List", "Card", "Divider", "Button", "TextField", "CheckBox", "ChoicePicker", "Slider"];
+export const a2uiInstallWeb = "npm install @refy-design/a2ui @a2ui/react@0.15.0 @refy-design/web react react-dom";
+export const a2uiInstallNative = "npx expo install @refy-design/a2ui @refy-design/mobile react-native-svg";
+export const a2uiWebCode = (comment: string) => `import { ThemeProvider } from "@refy-design/web";
 import { A2uiSurface, createRefyProcessor } from "@refy-design/a2ui";
 import "@refy-design/web/tokens.css";
 import "@refy-design/web/global.css";
@@ -495,7 +495,7 @@ export function Screen() {
     </RefyProvider>
   );
 }`;
-const a2uiServerCode = (comment: string) => `import { createRefyValidator } from "@refy-design/a2ui/definition";
+export const a2uiServerCode = (comment: string) => `import { createRefyValidator } from "@refy-design/a2ui/definition";
 
 const validator = createRefyValidator();
 // ${comment}

@@ -39,6 +39,12 @@
       "name": "Rating",
       "props": [
         {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name. E.g. \"Restaurant rating\" or \"Your rating\"."
+        },
+        {
           "name": "value",
           "type": "number | undefined",
           "required": false,
@@ -58,11 +64,51 @@
           "description": "Called with the chosen rating. Without it and without `readOnly`, the rating still changes internally."
         },
         {
+          "name": "max",
+          "defaultValue": "5",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Number of stars. Default 5."
+        },
+        {
+          "name": "readOnly",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Only shows the rating; takes no focus or taps."
+        },
+        {
+          "name": "count",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Number of reviews, shown alongside (e.g. 128)."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the rating as a number next to the stars. Default `true` when `readOnly`."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "RatingSize | undefined",
+          "required": false,
+          "description": "Star size. Default \"md\"."
+        },
+        {
           "name": "disabled",
           "defaultValue": "false",
           "type": "boolean | undefined",
           "required": false,
           "description": "Turns off picking."
+        },
+        {
+          "name": "showLabel",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows `label` as visible text above the stars. Default `false`: the label is only read aloud."
         },
         {
           "name": "className",

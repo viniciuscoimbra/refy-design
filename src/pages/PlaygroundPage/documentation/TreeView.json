@@ -1,0 +1,214 @@
+{
+  "id": "TreeView",
+  "description": "Tree of folders and files: open and close, pick an item, load children on demand, and move with the arrow keys or by typing a name.",
+  "usage": {
+    "howToUse": [
+      "Use it for nested folders and files, categories or a project outline: pass `items` with `children`, and `label` for screen readers.",
+      "Mark folders whose contents come later with `hasChildren` and give `loadChildren`; the folder shows a spinner while it loads and a retry message if it fails.",
+      "Keep the open folders in `expanded` and the chosen item in `selected` when the app needs them, for example to show the folder in a Table next to the tree.",
+      "Pass `icon` per item for file types; `showIcons={false}` hides the folder and file icons."
+    ],
+    "alternatives": [
+      "One level of links: Sidebar or NavigationMenu.",
+      "Sections that open and close in a page: Accordion.",
+      "Where the person is in a path: Breadcrumb."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the tree, onto the selected item, and out of it."
+      },
+      {
+        "keys": "`↑` `↓`",
+        "action": "Moves to the item above or below."
+      },
+      {
+        "keys": "`→`",
+        "action": "Opens a closed folder; in an open one, goes to its first child."
+      },
+      {
+        "keys": "`←`",
+        "action": "Closes an open folder; otherwise goes to its parent."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to the first or last visible item."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Selects the item."
+      },
+      {
+        "keys": "`*`",
+        "action": "Opens every folder at the same level."
+      },
+      {
+        "keys": "Letters",
+        "action": "Goes to the next item whose name starts with them."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "TreeView",
+  "selected": "Padrao",
+  "import": "import { TreeView } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "TreeView",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the tree. E.g. \"Project files\"."
+        },
+        {
+          "name": "items",
+          "type": "TreeNode[]",
+          "required": true,
+          "description": "Top-level items."
+        },
+        {
+          "name": "expanded",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Controlled ids of the open folders."
+        },
+        {
+          "name": "defaultExpanded",
+          "defaultValue": "[]",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Folders open at first (uncontrolled)."
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((ids: string[]) => void) | undefined",
+          "required": false,
+          "description": "Called with the ids of the open folders."
+        },
+        {
+          "name": "selected",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "Controlled id of the selected item."
+        },
+        {
+          "name": "defaultSelected",
+          "defaultValue": "null",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "Item selected at first (uncontrolled)."
+        },
+        {
+          "name": "onSelect",
+          "type": "((id: string, node: TreeNode) => void) | undefined",
+          "required": false,
+          "description": "Called when an item is chosen (click, Enter or Space)."
+        },
+        {
+          "name": "loadChildren",
+          "type": "((node: TreeNode) => Promise<TreeNode[]>) | undefined",
+          "required": false,
+          "description": "Loads the children of an item with `hasChildren` the first time it opens."
+        },
+        {
+          "name": "showIcons",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the folder and file icons. Default `true`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLUListElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { TreeNode } from '@refy-design/web';\nimport { TreeView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst files: TreeNode[] = [\n  {\n    id: 'src',\n    label: 'src',\n    children: [\n      {\n        id: 'src/components',\n        label: 'components',\n        children: [\n          { id: 'src/components/Button.tsx', label: 'Button.tsx', meta: '4 KB' },\n          { id: 'src/components/Card.tsx', label: 'Card.tsx', meta: '3 KB' },\n          { id: 'src/components/TreeView.tsx', label: 'TreeView.tsx', meta: '9 KB' },\n        ],\n      },\n      {\n        id: 'src/hooks',\n        label: 'hooks',\n        children: [{ id: 'src/hooks/useTheme.ts', label: 'useTheme.ts', meta: '1 KB' }],\n      },\n      { id: 'src/index.ts', label: 'index.ts', meta: '2 KB' },\n    ],\n  },\n  {\n    id: 'docs',\n    label: 'docs',\n    children: [{ id: 'docs/README.md', label: 'README.md', meta: '6 KB' }],\n  },\n  { id: 'package.json', label: 'package.json', meta: '2 KB' },\n  { id: 'LICENSE', label: 'LICENSE', meta: '11 KB' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof TreeView>,\n    'label' | 'items' | 'defaultExpanded' | 'defaultSelected'\n  > = {\n    label: 'Project files',\n    items: files,\n    defaultExpanded: ['src', 'src/components'],\n    defaultSelected: 'src/components/TreeView.tsx',\n  };\n  return <TreeView {...args} />;\n}"
+    },
+    {
+      "id": "SobDemanda",
+      "label": "Load on demand",
+      "description": "",
+      "code": "import type { TreeNode } from '@refy-design/web';\nimport { TreeView } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [picked, setPicked] = useState<string | null>(null);\n  const lazy: TreeNode[] = [\n    { id: 'photos', label: 'Photos', hasChildren: true },\n    { id: 'contracts', label: 'Contracts', hasChildren: true },\n    { id: 'broken', label: 'Shared with me', hasChildren: true },\n  ];\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>\n      <TreeView\n        label=\"Drive\"\n        items={lazy}\n        onSelect={setPicked}\n        loadChildren={(node) =>\n          new Promise((resolve, reject) =>\n            setTimeout(() => {\n              if (node.id === 'broken') reject(new Error('offline'));\n              else\n                resolve(\n                  [1, 2, 3].map((n) => ({\n                    id: `${node.id}/${n}`,\n                    label: `${node.label} ${n}.pdf`,\n                    meta: `${n * 120} KB`,\n                  })),\n                );\n            }, 700),\n          )\n        }\n      />\n      <p>Selected: {picked ?? 'nothing'}</p>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "SemIcones",
+      "label": "Without icons",
+      "description": "",
+      "code": "import type { TreeNode } from '@refy-design/web';\nimport { TreeView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst files: TreeNode[] = [\n  {\n    id: 'src',\n    label: 'src',\n    children: [\n      {\n        id: 'src/components',\n        label: 'components',\n        children: [\n          { id: 'src/components/Button.tsx', label: 'Button.tsx', meta: '4 KB' },\n          { id: 'src/components/Card.tsx', label: 'Card.tsx', meta: '3 KB' },\n          { id: 'src/components/TreeView.tsx', label: 'TreeView.tsx', meta: '9 KB' },\n        ],\n      },\n      {\n        id: 'src/hooks',\n        label: 'hooks',\n        children: [{ id: 'src/hooks/useTheme.ts', label: 'useTheme.ts', meta: '1 KB' }],\n      },\n      { id: 'src/index.ts', label: 'index.ts', meta: '2 KB' },\n    ],\n  },\n  {\n    id: 'docs',\n    label: 'docs',\n    children: [{ id: 'docs/README.md', label: 'README.md', meta: '6 KB' }],\n  },\n  { id: 'package.json', label: 'package.json', meta: '2 KB' },\n  { id: 'LICENSE', label: 'LICENSE', meta: '11 KB' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof TreeView>,\n    'label' | 'items' | 'defaultExpanded' | 'defaultSelected' | 'showIcons'\n  > = {\n    label: 'Project files',\n    items: files,\n    defaultExpanded: ['src', 'src/components'],\n    defaultSelected: 'src/components/TreeView.tsx',\n    showIcons: false,\n  };\n  return <TreeView {...args} />;\n}"
+    }
+  ]
+}

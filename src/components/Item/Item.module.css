@@ -47,9 +47,15 @@ button.action {
 .plain { border: 0; padding: 0; background: transparent; }
 .media {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   width: var(--item-media-size, 20px);
   height: var(--item-media-size, 20px);
+  /* Avatar e miniatura maiores que o ícone: a caixa fixa de 20 px deixava o avatar
+     de 32 px vazar por cima do título. A caixa cresce até caber o que recebe. */
+  min-width: fit-content;
+  min-height: fit-content;
   color: var(--item-media-color, var(--ink-3));
 }
 .media > svg, .media > img { width: 100%; height: 100%; }

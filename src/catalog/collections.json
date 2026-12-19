@@ -226,6 +226,18 @@
     ],
     "FollowUp": [
       "conversation"
+    ],
+    "NumberInput": [
+      "commerce"
+    ],
+    "TreeView": [
+      "operations"
+    ],
+    "BulkActionBar": [
+      "operations"
+    ],
+    "Masonry": [
+      "media"
     ]
   }
 }

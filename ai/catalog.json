@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.14.1",
-  "sourceSha256": "78bf20a7ea01970863611e84410160429a7c8390b0a8b32fe27d67033b51a06f",
+  "packageVersion": "1.15.0",
+  "sourceSha256": "ea5baa5afa20a6fddb77c5960f57119957ad47917b7e004248a9253a84d13840",
   "collections": [
     {
       "id": "core",
@@ -31,7 +31,7 @@
         "álbuns",
         "entretenimento"
       ],
-      "count": 7
+      "count": 8
     },
     {
       "id": "geolocation",
@@ -95,7 +95,7 @@
         "colaboração",
         "equipe"
       ],
-      "count": 5
+      "count": 7
     },
     {
       "id": "commerce",
@@ -109,7 +109,7 @@
         "compra",
         "comércio"
       ],
-      "count": 5
+      "count": 6
     },
     {
       "id": "finance",
@@ -877,6 +877,8 @@
     "--tracking-heading",
     "--tracking-normal",
     "--tracking-uppercase",
+    "--tree-indent",
+    "--tree-row-height",
     "--type-body-large-line",
     "--type-body-large-size",
     "--type-body-lead-line",
@@ -2618,6 +2620,201 @@
       ],
       "mobile": "so-web",
       "document": "components/ColorField.json"
+    },
+    {
+      "id": "NumberInput",
+      "label": "NumberInput",
+      "level": "Átomos",
+      "area": "forms",
+      "storyId": "components-atoms-numberinput--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "NumberInput",
+      "description": "Quantity field with − and + buttons, min, max and step; the text follows the locale and holding a button repeats.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a whole or decimal amount people tend to nudge: cart quantity, guests, seats, weight. Set `min`, `max` and `step`; the − and + buttons turn off at the limits.",
+        "Pass `formatOptions` for money, percent or decimals: the field shows `R$ 59,90` or `1,5` in pt-BR and still accepts what people type with a comma.",
+        "In a cart line or a table, use `size=\"sm\"` and `hideLabel`, with a label that names the item (\"Quantity of Ceramic mug\").",
+        "Holding − or + repeats until the limit. Removing an item is a separate action: keep `min={1}` and offer a \"Remove\" button."
+      ],
+      "alternatives": [
+        "A value people read along a scale, such as volume or price range: Slider or Range.",
+        "A few fixed options: Segmented or Select.",
+        "A code or a phone number, which are not amounts: Input, Otp or PhoneInput."
+      ],
+      "composition": [],
+      "hooks": [
+        "--button-height-sm",
+        "--critical",
+        "--duration-fast",
+        "--ease-out",
+        "--field-font-family",
+        "--field-font-size",
+        "--field-height",
+        "--field-label-gap",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--ink-4",
+        "--leading-snug",
+        "--line",
+        "--space-2",
+        "--surface-2",
+        "--surface-container-high",
+        "--text-sm",
+        "--text-xs"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/NumberInput.json"
+    },
+    {
+      "id": "BulkActionBar",
+      "label": "BulkActionBar",
+      "level": "Moléculas",
+      "area": "actions",
+      "storyId": "components-molecules-bulkactionbar--padrao",
+      "collections": [
+        "operations"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "BulkActionBar",
+      "description": "Bar that appears when items are checked: how many are selected, actions on all of them and a way to clear the selection.",
+      "usage": [],
+      "howToUse": [
+        "Show it above a list or table while items are checked: pass `count`, the `actions` and `onClear`. With `count` at 0 it renders nothing.",
+        "With `total` and `onSelectAll`, it offers \"Select all N\" when only part of the list is checked, as in Gmail and Drive.",
+        "The first `maxVisible` actions stay as buttons; the rest go to a \"More actions\" menu. Mark delete and other actions that cannot be undone with `tone: \"danger\"` and confirm them with AlertDialog.",
+        "With Table, add a first column whose `header` and `render` are Checkbox; keep the selected ids in state and pass `returnFocusRef` so clearing the selection puts the focus back on the table.",
+        "`placement=\"floating\"` fixes the bar at the bottom of the screen for long lists."
+      ],
+      "alternatives": [
+        "Actions on a single row: buttons or a Menu in that row.",
+        "Actions that do not depend on a selection: Toolbar or ButtonGroup above the list."
+      ],
+      "composition": [
+        "Button",
+        "IconButton",
+        "Menu"
+      ],
+      "hooks": [
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--ink-1",
+        "--line",
+        "--primary",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-default",
+        "--radius-sm",
+        "--shadow-2",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--text-sm",
+        "--weight-medium",
+        "--weight-semi",
+        "--z-sticky"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/BulkActionBar.json"
+    },
+    {
+      "id": "TreeView",
+      "label": "TreeView",
+      "level": "Organismos",
+      "area": "navigation",
+      "storyId": "components-organisms-treeview--padrao",
+      "collections": [
+        "operations"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "TreeView",
+      "description": "Tree of folders and files: open and close, pick an item, load children on demand, and move with the arrow keys or by typing a name.",
+      "usage": [],
+      "howToUse": [
+        "Use it for nested folders and files, categories or a project outline: pass `items` with `children`, and `label` for screen readers.",
+        "Mark folders whose contents come later with `hasChildren` and give `loadChildren`; the folder shows a spinner while it loads and a retry message if it fails.",
+        "Keep the open folders in `expanded` and the chosen item in `selected` when the app needs them, for example to show the folder in a Table next to the tree.",
+        "Pass `icon` per item for file types; `showIcons={false}` hides the folder and file icons."
+      ],
+      "alternatives": [
+        "One level of links: Sidebar or NavigationMenu.",
+        "Sections that open and close in a page: Accordion.",
+        "Where the person is in a path: Breadcrumb."
+      ],
+      "composition": [],
+      "hooks": [
+        "--control-disabled-opacity",
+        "--control-focus-outline",
+        "--critical",
+        "--duration-fast",
+        "--ease-out",
+        "--font-mono",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--interface-detail-font",
+        "--line",
+        "--primary",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--surface-2",
+        "--text-sm",
+        "--text-xs",
+        "--tree-row-height",
+        "--weight-medium"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/TreeView.json"
+    },
+    {
+      "id": "Masonry",
+      "label": "Masonry",
+      "level": "Organismos",
+      "area": "content",
+      "storyId": "components-organisms-masonry--padrao",
+      "collections": [
+        "media"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "Masonry",
+      "description": "Wall of columns with items of different heights, as in Pinterest: columns follow the width, reading and focus keep the item order, and more items can load at the end.",
+      "usage": [],
+      "howToUse": [
+        "Use it for photos, pins or cards of different heights, as in Pinterest and Unsplash: one child per item, and `label` for the list.",
+        "The number of columns follows the width: `minColumnWidth` sets the narrowest column and `maxColumns` the most columns. On a phone it falls to one or two.",
+        "Items keep their order: reading and Tab go 1, 2, 3, row by row, never down one column first.",
+        "With `hasMore` and `onLoadMore`, a \"Load more\" button sits at the end; when the new items arrive, the focus goes to the first of them and the count is announced. Set `loading` while they load."
+      ],
+      "alternatives": [
+        "Items of the same size in rows: a CSS grid of Card.",
+        "Photos that open in a viewer: ImageGallery.",
+        "One featured item at a time: Carousel or Coverflow."
+      ],
+      "composition": [
+        "Button"
+      ],
+      "hooks": [
+        "--control-focus-outline",
+        "--primary-ink",
+        "--radius-default",
+        "--space-2",
+        "--space-4",
+        "--space-5",
+        "--space-6"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/Masonry.json"
     },
     {
       "id": "Rating",

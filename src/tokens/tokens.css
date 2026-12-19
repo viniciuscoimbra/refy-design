@@ -1483,4 +1483,6 @@
   --toc-label-weight: initial;
   --toggle-height: initial;
   --toggle-padding: initial;
+  --tree-indent: initial;
+  --tree-row-height: initial;
 }

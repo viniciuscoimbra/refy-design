@@ -1094,6 +1094,30 @@
       "label": "FollowUp",
       "story": "Padrao",
       "storyId": "components-molecules-followup--padrao"
+    },
+    {
+      "id": "NumberInput",
+      "label": "NumberInput",
+      "story": "Padrao",
+      "storyId": "components-atoms-numberinput--padrao"
+    },
+    {
+      "id": "BulkActionBar",
+      "label": "BulkActionBar",
+      "story": "Padrao",
+      "storyId": "components-molecules-bulkactionbar--padrao"
+    },
+    {
+      "id": "TreeView",
+      "label": "TreeView",
+      "story": "Padrao",
+      "storyId": "components-organisms-treeview--padrao"
+    },
+    {
+      "id": "Masonry",
+      "label": "Masonry",
+      "story": "Padrao",
+      "storyId": "components-organisms-masonry--padrao"
     }
   ],
   "coverage": {

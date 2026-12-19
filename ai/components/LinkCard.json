@@ -34,6 +34,49 @@
       "name": "LinkCard",
       "props": [
         {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting text."
+        },
+        {
+          "name": "image",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Thumbnail (URL)."
+        },
+        {
+          "name": "favicon",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Site icon (URL). Without it, the first letter of the domain: the component fetches nothing from outside."
+        },
+        {
+          "name": "siteName",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Site name. Default: the domain of `href`."
+        },
+        {
+          "name": "layout",
+          "defaultValue": "\"horizontal\"",
+          "type": "LinkCardLayout | undefined",
+          "required": false,
+          "description": "\"horizontal\": thumbnail on the right; \"vertical\": thumbnail on top. Default \"horizontal\"."
+        },
+        {
           "name": "type",
           "type": "string | undefined",
           "required": false,

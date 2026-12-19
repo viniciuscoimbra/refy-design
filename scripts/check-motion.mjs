@@ -38,12 +38,12 @@ const purposeGroups = [
   [
     "feedback",
     "Confirmar estado do controle sem deslocar a página",
-    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp",
+    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar",
   ],
   [
     "navigation",
     "Orientar seleção e posição, mantendo conteúdo legível",
-    "Breadcrumb Tabs NavCard SettingsSubnav TableOfContents WizardStepper Calendar Carousel Coverflow PropertyMedia ImageGallery",
+    "Breadcrumb Tabs NavCard SettingsSubnav TableOfContents WizardStepper Calendar Carousel Coverflow PropertyMedia ImageGallery TreeView",
   ],
   [
     "context",
@@ -68,7 +68,7 @@ const purposeGroups = [
   [
     "data",
     "Manter dados legíveis e evidenciar mudança/seleção local",
-    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda",
+    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry",
   ],
   [
     "conversation",

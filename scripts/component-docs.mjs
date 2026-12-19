@@ -397,7 +397,8 @@ function propsFor(symbol) {
     .getProperties()
     .filter((prop) =>
       prop.declarations?.some((d) =>
-        d.getSourceFile().fileName.includes("/src/components/"),
+        d.getSourceFile().fileName.includes("/src/components/") ||
+        d.getSourceFile().fileName.includes("/src/contracts/"),
       ),
     );
   const inherited = props

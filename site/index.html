@@ -14,6 +14,9 @@
         try { mode = mode || localStorage.getItem("refy:mode"); } catch (e) {}
         if (mode !== "light" && mode !== "dark") mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = mode;
+        // With JS the static copy of the page (scripts/site-seo.mjs) leaves layout: React replaces it
+        // anyway, and laid out it fetched the base theme's body font, which the site never shows.
+        document.documentElement.dataset.js = "";
         document.documentElement.style.colorScheme = mode;
       })();
     </script>

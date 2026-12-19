@@ -11,9 +11,9 @@ As categorias reúnem variantes com IDs próprios:
 | Categoria | Variantes |
 | --- | --- |
 | Mídia | `playlist-01` |
-| Descoberta | `swipe-01`, `area-01`, `route-01`, `visit-01` |
+| Descoberta | `swipe-01`, `area-01`, `route-01`, `visit-01`, `inspiration-01` |
 | Loja | `store-01`, `order-01` |
-| Produtividade | `board-01`, `priorities-01`, `agenda-01` |
+| Produtividade | `board-01`, `priorities-01`, `agenda-01`, `files-01` |
 | Painéis | `dashboard-01`, `charts-01`, `bento-01` |
 | Conversa | `assistant-01`, `inbox-01`, `conversation-01`, `conversation-02` |
 | Conteúdo | `library-01`, `article-01` |
@@ -43,6 +43,8 @@ Os arquivos exibidos são as fontes executadas pela prévia. O registro gera a e
 - `route-01` (Roteiro de visitas) usa a malha de bairros do IBGE já incluída em `area-01`. Mapa e lista escolhem a mesma parada: clique ou setas e Enter no mapa marcam o item da lista, e o item da lista contorna o bairro. Marcar a visita muda a cor do bairro e o contador; tudo fica na sessão da prévia.
 - `inbox-01` (Caixa de atendimento) responde, resolve e reabre conversas localmente, sem envio real. Cada conversa guarda o próprio rascunho, que só some ao enviar. Abaixo de 760 px, lista e conversa viram duas telas, com botão de volta; abrir leva o foco ao título da conversa e voltar devolve ao item da lista (ou à primeira conversa que restou, ou ao filtro ativo, se ela saiu da lista). Cada conversa abre no fim do histórico.
 - `bento-01` (Home de dados em bento) é a página inicial de um site de dados numa grade de 12 colunas: barra de menu em pílula fixa no topo, hero sobre foto, número grande com período escolhido no `Segmented`, trio de indicadores com `Sparkline`, análise larga e nota sobre os dados. Os números são de exemplo e a tela diz isso. No Tema Vidro, `Card`, `Segmented` e `Button` ganham a camada de vidro; nos outros temas o mesmo template sai sólido. Abaixo de 760 px, uma coluna só. Pedido em viniciuscoimbra/refy-design#18.
+- `files-01` (Arquivos com pastas) segue o Drive e a árvore de arquivos do GitHub: `TreeView` com as pastas, `Table` com uma coluna de `Checkbox` e `BulkActionBar` acima da tabela quando há arquivos marcados ("Selecionar todos os N", baixar, mover, compartilhar e excluir). Excluir tira os arquivos da lista; as outras ações só avisam, sem envio. Limpar a seleção devolve o foco à tabela. Abaixo de 760 px, a árvore fica acima da tabela.
+- `inspiration-01` (Mural de inspiração) segue o Pinterest e o Unsplash: `Masonry` com as fotos dos templates em alturas diferentes, filtro por tema no `Segmented`, salvar com `IconButton` (`aria-pressed`) e "Carregar mais", que leva o foco à primeira foto nova. Tab segue a ordem das fotos, linha a linha.
 - `BlogBlock` mantém o nome público e a chamada sem props, mas agora compõe `TextArticleBlock` com Lorem ipsum. O conteúdo autoral e as imagens antigas não fazem parte do candidato. O catálogo usa a mesma composição neutra. O destino Tipografia também usa texto fictício.
 
 Automação e revisão visual do agente não substituem a aprovação estética do mantenedor. Leitor de tela manual continua adiado.

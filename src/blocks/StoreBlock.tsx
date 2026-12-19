@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Badge, Button, Drawer, EmptyState, IconButton, PageHeader, ProgressBar, Segmented } from "../index";
+import { Badge, Button, Drawer, EmptyState, IconButton, NumberInput, PageHeader, ProgressBar, Segmented } from "../index";
 import { photos } from "./photos";
 import styles from "./StoreBlock.module.css";
 
@@ -10,8 +10,7 @@ const icon = (path: string) => (
   </svg>
 );
 const bagIcon = icon("M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2");
-const minusIcon = icon("M5 12h14");
-const plusIcon = icon("M12 5v14M5 12h14");
+const trashIcon = icon("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13");
 
 interface Product {
   id: string;
@@ -47,6 +46,12 @@ export function StoreBlock() {
       const next = (rows[id] ?? 0) + step;
       const { [id]: _, ...rest } = rows;
       return next > 0 ? { ...rows, [id]: next } : rest;
+    });
+  const setQuantity = (id: string, quantity: number) => setCart((rows) => ({ ...rows, [id]: quantity }));
+  const remove = (id: string) =>
+    setCart((rows) => {
+      const { [id]: _, ...rest } = rows;
+      return rest;
     });
   const visible = products.filter((item) => category === "all" || item.category === category);
   return (
@@ -150,9 +155,16 @@ export function StoreBlock() {
                     <span>{money.format(item.price * quantity)}</span>
                   </div>
                   <div className={styles.stepper}>
-                    <IconButton aria-label={`Remove one ${item.name}`} variant="outline" size="sm" icon={minusIcon} onClick={() => change(id, -1)} />
-                    <span aria-live="polite">{quantity}</span>
-                    <IconButton aria-label={`Add one more ${item.name}`} variant="outline" size="sm" icon={plusIcon} onClick={() => change(id, 1)} />
+                    <NumberInput
+                      label={`Quantity of ${item.name}`}
+                      hideLabel
+                      size="sm"
+                      min={1}
+                      max={20}
+                      value={quantity}
+                      onChange={(next) => next !== null && setQuantity(id, next)}
+                    />
+                    <IconButton aria-label={`Remove ${item.name}`} title="Remove" size="sm" icon={trashIcon} onClick={() => remove(id)} />
                   </div>
                 </li>
               );

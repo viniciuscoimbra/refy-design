@@ -48,7 +48,7 @@ import { skins } from "../../stories/skins";
 import { fontSets } from "../../lib/fontSets";
 import styles from "./RefySitePage.module.css";
 import { SiteThemeContext } from "./platform";
-import { SiteLocaleProvider, canonicalPath, flags, htmlLang, localeNames, localePath, locales, prefetchReferenceText, stripLocale, useReferenceText, useSiteLocale, useText, useTr } from "./i18n";
+import { SiteLocaleProvider, canonicalPath, flags, htmlLang, localeNames, localePath, locales, pageHasOwnText, prefetchReferenceText, stripLocale, useReferenceText, useSiteLocale, useText, useTr } from "./i18n";
 import type { Locale } from "./i18n";
 import { homeSeo } from "./seo";
 import { installCommands, packageName, packagePublished, packageVersion } from "./packageRelease";
@@ -56,8 +56,10 @@ import { DocsPage, agentPrompt, docGroupLabel, docTopics, localizedDocPages, sit
 import { HeroWords, LiveTemplate, heroText, playWords } from "./SiteHome";
 import type { DocTopic } from "./SiteDocs";
 import { ProjectPage, projectDescription, projectGroupLabel, projectLabel } from "./SiteProject";
-import { AiGuidePage, StoreButtons, aiHref, aiNavLinks, aiTopics, localizedAiPages, storeLinks } from "./SiteAI";
+import { AiGuidePage, StoreButtons, agenticSeo, aiHref, aiNavLinks, aiTopics, localizedAiPages, storeLinks } from "./SiteAI";
 import type { AiTopic } from "./SiteAI";
+import { blogHref, blogMeta, blogText, blogTopics } from "./SiteBlogMeta";
+import type { BlogTopic } from "./SiteBlogMeta";
 import {
   areaIcons,
   SideNav,
@@ -68,6 +70,7 @@ import {
 } from "./SiteCatalog";
 import { collectionDefinitions } from "../PlaygroundPage/collections";
 import { searchCommands, useFamilySearch } from "./familySearch";
+import { whenSettled } from "./whenSettled";
 
 
 export type SitePage =
@@ -83,7 +86,8 @@ export type SitePage =
   | "typography"
   | "collection"
   | "contribute"
-  | "maintainer";
+  | "maintainer"
+  | "blog";
 export interface RefySitePageProps {
   initialPage?: SitePage;
   initialMode?: ThemeMode;
@@ -108,6 +112,7 @@ const pagePaths: Record<SitePage, string> = {
   collection: "/componentes/colecoes",
   contribute: "/contribuir",
   maintainer: "/quem-mantem",
+  blog: "/blog",
 };
 const pageTitles: Record<SitePage, Record<Locale, string>> = {
   home: { pt: homeSeo.pt.title, en: homeSeo.en.title, es: homeSeo.es.title },
@@ -123,6 +128,7 @@ const pageTitles: Record<SitePage, Record<Locale, string>> = {
   collection: { pt: "Coleções · refy", en: "Collections · refy", es: "Colecciones · refy" },
   contribute: { pt: "Contribuir · refy", en: "Contributing · refy", es: "Contribuir · refy" },
   maintainer: { pt: "Quem mantém · refy", en: "Maintainers · refy", es: "Quién lo mantiene · refy" },
+  blog: { pt: "Blog · refy", en: "Blog · refy", es: "Blog · refy" },
 };
 const cta = {
   start: { pt: "Começar", en: "Get started", es: "Empezar" },
@@ -132,8 +138,8 @@ const cta = {
   install: { pt: "Instalar no projeto", en: "Install in your project", es: "Instalar en el proyecto" },
   command: { pt: "Instalar", en: "Install", es: "Instalar" },
 };
-const pathFor = (page: SitePage, component: string, template: string, doc: DocTopic = "primeiros-passos", collection = "core", ai?: AiTopic) =>
-  page === "collection" ? `/componentes/colecoes/${collection}` : page === "accordion" ? `/componentes/${familySlug(component)}` : page === "blocks" ? (template ? `/templates/${template}` : "/templates") : page === "docs" ? `/docs/${doc}` : page === "ai" ? aiHref(ai) : pagePaths[page];
+const pathFor = (page: SitePage, component: string, template: string, doc: DocTopic = "primeiros-passos", collection = "core", ai?: AiTopic, post?: BlogTopic) =>
+  page === "blog" ? blogHref(post) : page === "collection" ? `/componentes/colecoes/${collection}` : page === "accordion" ? `/componentes/${familySlug(component)}` : page === "blocks" ? (template ? `/templates/${template}` : "/templates") : page === "docs" ? `/docs/${doc}` : page === "ai" ? aiHref(ai) : pagePaths[page];
 // Endereços antigos continuam abrindo a página certa (o build também gera 301 para cada um).
 // Mapa de 09/11: MCP mora em Para IAs, Mobile entrou na Instalação, Releases virou Versões das Docs
 // e a página Gráficos D3 deu lugar à ficha Charts, que já tem os 30 tipos de gráfico.
@@ -142,7 +148,7 @@ const legacyPaths: Record<string, string> = {
   "/docs/celular": "/docs/instalacao", "/docs/mobile": "/docs/instalacao", "/docs/primeira-tela": "/docs/primeiros-passos",
   "/docs/comecar": "/docs/primeiros-passos", "/docs/mcp": "/para-ias/mcp", "/releases": "/docs/versoes",
 };
-export interface SiteRoute { page: SitePage; component?: string; template?: string; doc?: DocTopic; collection?: string; ai?: AiTopic }
+export interface SiteRoute { page: SitePage; component?: string; template?: string; doc?: DocTopic; collection?: string; ai?: AiTopic; post?: BlogTopic }
 /** Lê qualquer endereço do site (em qualquer idioma, novo ou antigo) e devolve a página. */
 export function routeFromLocation(pathname: string): SiteRoute | null {
   const trim = (path: string) => path.replace(/\/+$/, "") || "/";
@@ -153,6 +159,8 @@ export function routeFromLocation(pathname: string): SiteRoute | null {
   if (doc) return { page: "docs", doc: docTopics.find((topic) => topic === doc[1]) ?? "primeiros-passos" };
   const ai = /^\/para-ias(?:\/([^/]+))?$/.exec(path);
   if (ai) return { page: "ai", ai: aiTopics.find((topic) => topic === ai[1]) };
+  const blog = /^\/blog(?:\/([^/]+))?$/.exec(path);
+  if (blog) return { page: "blog", post: blogTopics.find((topic) => topic === blog[1]) };
   const group = /^\/componentes\/colecoes\/([^/]+)$/.exec(path);
   if (group) return collectionDefinitions.some((item) => item.id === group[1]) ? { page: "collection", collection: group[1] } : { page: "components" };
   const template = /^\/templates(?:\/([^/]+))?$/.exec(path);
@@ -193,6 +201,7 @@ const CreationPlayground = lazy(() => import("../PlaygroundPage/PlaygroundPage")
 const ComponentPlayground = lazy(() => import("../PlaygroundPage/PlaygroundStudio").then((module) => ({ default: module.PlaygroundStudio })));
 const ComponentCatalog = lazy(() => import("./SiteCatalogPages").then((module) => ({ default: module.ComponentCatalog })));
 const CollectionPage = lazy(() => import("./SiteCatalogPages").then((module) => ({ default: module.CollectionPage })));
+const BlogPage = lazy(() => import("./SiteBlog").then((module) => ({ default: module.BlogPage })));
 const AccordionPage = lazy(() => import("./SiteCatalogPages").then((module) => ({ default: module.AccordionPage })));
 
 // The logo is 24px tall wherever the site shows it (header, menu and footer).
@@ -269,14 +278,17 @@ function Home({
     return () => { entrance(); words(); prefetch(); };
   }, []);
   // Preload every featured theme's faces; the switcher is enabled only after every face is ready,
-  // so the first switch never snapshots a fallback font.
+  // so the first switch never snapshots a fallback font. The faces of the other themes wait for the
+  // first gesture or a settled page: on a phone they took the bandwidth of the fonts on screen.
   const [fontsReady, setFontsReady] = useState(false);
   useEffect(() => {
     let alive = true;
-    void Promise.all(heroSkins.map((id) => loadThemeFonts(themeFonts(id), undefined, 3000)))
-      .then(() => document.fonts?.ready)
-      .then(() => { if (alive) setFontsReady(true); });
-    return () => { alive = false; };
+    const cancel = whenSettled(() => {
+      void Promise.all(heroSkins.map((id) => loadThemeFonts(themeFonts(id), undefined, 3000)))
+        .then(() => document.fonts?.ready)
+        .then(() => { if (alive) setFontsReady(true); });
+    });
+    return () => { alive = false; cancel(); };
   }, []);
   const switchSkin = (skin: Skin) => {
     if (skin === config.skin && !config.customTheme) return;
@@ -383,8 +395,9 @@ function GitHubStars() {
   useEffect(() => {
     if (stars !== null) return;
     let live = true;
-    fetchStars().then((count) => { if (live && count !== null) setStars(count); });
-    return () => { live = false; };
+    // The count only shows from starsShownFrom on: the request waits for a settled page.
+    const cancel = whenSettled(() => { fetchStars().then((count) => { if (live && count !== null) setStars(count); }); });
+    return () => { live = false; cancel(); };
   }, [stars]);
   return (
     <Button
@@ -504,6 +517,7 @@ const landingCopy = {
     a2ui: { pt: "A2UI: o agente descreve a tela em JSON e o refy desenha", en: "A2UI: the agent describes the screen in JSON and refy draws it", es: "A2UI: el agente describe la pantalla en JSON y refy la dibuja" },
     store: { pt: "Abrir na loja", en: "Open in store", es: "Abrir en la tienda" },
     guide: { pt: "Como ligar", en: "How to connect", es: "Cómo conectar" },
+    agentic: { pt: "O que é um design system agêntico", en: "What an agentic design system is", es: "Qué es un design system agéntico" },
   },
   templates: {
     title: { pt: "Telas inteiras, prontas para mexer.", en: "Whole screens, ready to change.", es: "Pantallas enteras, listas para cambiar." },
@@ -595,7 +609,10 @@ function LandingSections({ navigate, onLink, config, skins: themeIds, fontsReady
         </div>
       </section>
       <LandingSection id="landing-ai" title={t(c.agent.title)} text={t(c.agent.text)}
-        link={<SiteLink href="/para-ias" onLink={onLink}>{t({ pt: "Tudo para IAs", en: "Everything for AI", es: "Todo para IAs" })}</SiteLink>}>
+        link={<div className={styles.landingLinks}>
+          <SiteLink href={aiHref("design-system-agentico")} onLink={onLink}>{t(c.agent.agentic)}</SiteLink>
+          <SiteLink href="/para-ias" onLink={onLink}>{t({ pt: "Tudo para IAs", en: "Everything for AI", es: "Todo para IAs" })}</SiteLink>
+        </div>}>
         <ul className={styles.agentList}>
           <li><strong>Claude</strong><span>{t(c.agent.claude)}</span><Button size="sm" href={storeLinks.claude} target="_blank">{t(c.agent.store)}</Button></li>
           <li><strong>ChatGPT</strong><span>{t(c.agent.chatgpt)}</span><Button size="sm" href={storeLinks.chatgpt} target="_blank">{t(c.agent.store)}</Button></li>
@@ -861,6 +878,7 @@ function SiteShell({
   const [template, setTemplate] = useState(startRoute?.template ?? "");
   const [doc, setDoc] = useState<DocTopic>(startRoute?.doc ?? "primeiros-passos");
   const [aiTopic, setAiTopic] = useState<AiTopic | undefined>(startRoute?.ai);
+  const [post, setPost] = useState<BlogTopic | undefined>(startRoute?.post);
   const [collection, setCollection] = useState(startRoute?.collection ?? "core");
   const [localConfig, setConfig] = useState<PlaygroundConfig>({
     ...defaultConfig,
@@ -875,9 +893,11 @@ function SiteShell({
   // O editor de tema só baixa na primeira vez que a gaveta abre, e fica montado depois disso.
   const [editorOpened, setEditorOpened] = useState(false);
   useEffect(() => { if (customize) setEditorOpened(true); }, [customize]);
-  // Fora da home, a página espera a ficha dos componentes e os exemplos traduzidos (useReferenceText).
-  const referenceReady = useReferenceText(page !== "home" || menu || customize, page);
-  const shownPage = page === "home" || referenceReady ? page : null;
+  // Fora da home, a página espera a ficha dos componentes e os exemplos traduzidos (useReferenceText),
+  // menos as que trazem o próprio texto (pageHasOwnText): essas deixam a ficha para depois.
+  const ownText = pageHasOwnText(page === "ai" ? (aiTopic ? `/para-ias/${aiTopic}` : "/para-ias") : page === "blog" ? "/blog" : "");
+  const referenceReady = useReferenceText((page !== "home" && !ownText) || menu || customize, page);
+  const shownPage = page === "home" || ownText || referenceReady ? page : null;
   const [selection, setSelection] = useState<PlaygroundSelection>(() => {
     const requested = (startRoute?.page ?? initialPage) === "playground" && typeof window !== "undefined"
       ? new URLSearchParams(window.location.search).get("component") ??
@@ -893,6 +913,8 @@ function SiteShell({
   const t = useText();
   const tr = useTr();
   const { locale } = useSiteLocale();
+  // Quem lê Para IAs ou o Blog costuma ir a uma ficha depois: ela baixa com a página parada.
+  useEffect(() => (ownText && !embedded ? prefetchReferenceText(locale) : undefined), [ownText, locale]);
   const loading = <p role="status">{t({ pt: "Carregando…", en: "Loading…", es: "Cargando…" })}</p>;
   const docPages = localizedDocPages[locale];
   const destinations = destinationLabels.map(([id, label]): [SitePage, string] => [id, t(label)]);
@@ -929,15 +951,16 @@ function SiteShell({
     window.parent.postMessage({ type: frameReadyMessage }, window.location.origin);
     return () => window.removeEventListener("message", onMessage);
   }, []);
-  const navigate = (next: SitePage, family = component, templateId = next === "blocks" ? "" : template, topic: DocTopic = "primeiros-passos", group = collection, ai?: AiTopic) => {
+  const navigate = (next: SitePage, family = component, templateId = next === "blocks" ? "" : template, topic: DocTopic = "primeiros-passos", group = collection, ai?: AiTopic, article?: BlogTopic) => {
     setPage(next);
     // Docs sem página escolhida abre em Primeiros passos; Para IAs sem página abre a visão geral.
     if (next === "docs") setDoc(topic);
     if (next === "ai") setAiTopic(ai);
+    if (next === "blog") setPost(article);
     if (next === "blocks") setTemplate(templateId);
     setMenu(false);
     if (routing) {
-      const path = localePath(locale, pathFor(next, family, templateId, topic, group, ai));
+      const path = localePath(locale, pathFor(next, family, templateId, topic, group, ai, article));
       if (path !== window.location.pathname) window.history.pushState({ page: next, component: family }, "", path);
     }
     window.scrollTo({ top: 0, left: 0 });
@@ -961,7 +984,7 @@ function SiteShell({
     if (route.page === "accordion" && route.component) return select(route.component);
     if (route.page === "collection" && route.collection) return openCollection(route.collection);
     if (route.page === "blocks" && route.template) { setPage("blocks"); return selectTemplate(route.template); }
-    navigate(route.page, component, route.page === "blocks" ? "" : template, route.doc, collection, route.ai);
+    navigate(route.page, component, route.page === "blocks" ? "" : template, route.doc, collection, route.ai, route.post);
   };
   const selectTemplate = (id: string) => {
     setTemplate(id);
@@ -999,7 +1022,7 @@ function SiteShell({
   // sem criar entrada no histórico; o build também responde 301 para eles.
   useEffect(() => {
     if (!routing || !startRoute) return;
-    const current = localePath(locale, pathFor(startRoute.page, startRoute.component ?? component, startRoute.template ?? "", startRoute.doc, startRoute.collection, startRoute.ai));
+    const current = localePath(locale, pathFor(startRoute.page, startRoute.component ?? component, startRoute.template ?? "", startRoute.doc, startRoute.collection, startRoute.ai, startRoute.post));
     if (current !== window.location.pathname.replace(/\/+$/, "") && window.location.pathname !== "/") window.history.replaceState(window.history.state, "", current + window.location.search + window.location.hash);
   }, []);
   useEffect(() => {
@@ -1011,6 +1034,7 @@ function SiteShell({
       if (route.page === "blocks") setTemplate(route.template ?? "");
       if (route.doc) setDoc(route.doc);
       if (route.page === "ai") setAiTopic(route.ai);
+      if (route.page === "blog") setPost(route.post);
       if (route.collection) setCollection(route.collection);
       setMenu(false);
     };
@@ -1026,8 +1050,8 @@ function SiteShell({
       });
       return () => { current = false; };
     }
-    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? `${docPages[doc].label} · refy` : page === "ai" && aiTopic ? `${localizedAiPages[locale][aiTopic].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "")} · refy` : t(pageTitles[page]);
-  }, [routing, page, component, template, doc, collection, aiTopic, locale]);
+    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? `${docPages[doc].label} · refy` : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${localizedAiPages[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "")} · refy` : t(pageTitles[page]);
+  }, [routing, page, component, template, doc, collection, aiTopic, post, locale]);
   useEffect(() => {
     if (initialMode !== undefined) update({ theme: initialMode });
   }, [initialMode]);
@@ -1059,6 +1083,8 @@ function SiteShell({
     { id: "contribute", label: projectLabel(locale, "contribuir"), description: projectDescription(locale, "contribuir"), group: projectGroupLabel(locale), icon: Icons.projects, keywords: "contribuir contributing pull request contribuir", onSelect: () => navigate("contribute") },
     { id: "maintainer", label: projectLabel(locale, "quem-mantem"), description: projectDescription(locale, "quem-mantem"), group: projectGroupLabel(locale), icon: Icons.projects, keywords: "quem mantém mantenedores maintainers contribuidores contributors autor vinícius coimbra sobre", onSelect: () => navigate("maintainer") },
     ...aiTopics.map((topic) => ({ id: `ai-${topic}`, label: localizedAiPages[locale][topic].label, description: localizedAiPages[locale][topic].description, group: t({ pt: "Para IAs", en: "For AI", es: "Para IAs" }), icon: Icons.code, keywords: `${topic} agente agent claude codex`, onSelect: () => navigate("ai", component, template, doc, collection, topic) })),
+    { id: "blog", label: blogText[locale].title, description: blogText[locale].description, group: projectGroupLabel(locale), icon: Icons.projects, keywords: "blog artigos articles artículos", onSelect: () => navigate("blog") },
+    ...blogTopics.map((topic) => ({ id: `blog-${topic}`, label: blogMeta[locale][topic].label, description: blogMeta[locale][topic].description, group: blogText[locale].title, icon: Icons.code, keywords: `blog ${topic} agente agent mcp a2ui`, onSelect: () => navigate("blog", component, template, doc, collection, undefined, topic) })),
     {id:"agent-rules", label:t({ pt: "Regras de composição", en: "Composition rules", es: "Reglas de composición" }), description:t({ pt: "Contexto, componentes e contratos", en: "Context, components and contracts", es: "Contexto, componentes y contratos" }), group:t({ pt: "Para IAs", en: "For AI", es: "Para IAs" }), icon:Icons.code, keywords:"composição agente composition agent", onSelect:() => navigate("ai")},
     {id:"agent-recipes", label:t({ pt: "Receitas de composição", en: "Composition recipes", es: "Recetas de composición" }), description:t({ pt: "Padrões e exemplos práticos", en: "Patterns and practical examples", es: "Patrones y ejemplos prácticos" }), group:t({ pt: "Para IAs", en: "For AI", es: "Para IAs" }), icon:Icons.projects, keywords:"composição agente composition agent", onSelect:() => navigate("ai")},
   ];
@@ -1183,6 +1209,11 @@ function SiteShell({
         )}
         {shownPage === "contribute" && <ProjectPage topic="contribuir" onLink={go} />}
         {shownPage === "maintainer" && <ProjectPage topic="quem-mantem" onLink={go} />}
+        {shownPage === "blog" && (
+          <Suspense fallback={<div id="site-content">{loading}</div>}>
+            <BlogPage key={post ?? "blog"} topic={post} onLink={go} />
+          </Suspense>
+        )}
         {shownPage === "typography" && (
           <Suspense fallback={null}>
             <SiteTypography config={config} update={update} onBack={() => navigate("themes")} />
@@ -1226,6 +1257,7 @@ function SiteShell({
             links: [
               { label: projectLabel(locale, "contribuir"), href: localePath(locale, pagePaths.contribute), onClick: (event: { preventDefault: () => void }) => { event.preventDefault(); navigate("contribute"); } },
               { label: projectLabel(locale, "quem-mantem"), href: localePath(locale, pagePaths.maintainer), onClick: (event: { preventDefault: () => void }) => { event.preventDefault(); navigate("maintainer"); } },
+              { label: blogText[locale].title, href: localePath(locale, pagePaths.blog), onClick: (event: { preventDefault: () => void }) => { event.preventDefault(); navigate("blog"); } },
               ...(githubEnabled ? projectLinks.map(([href, label]) => ({ label: t(label), href: `${githubUrl}${typeof href === "string" ? href : t(href)}`, external: true })) : []),
             ],
           },

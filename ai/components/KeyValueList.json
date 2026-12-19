@@ -31,6 +31,31 @@
       "name": "KeyValueList",
       "props": [
         {
+          "name": "items",
+          "type": "KeyValueItem[]",
+          "required": true,
+          "description": "Items shown by the component."
+        },
+        {
+          "name": "layout",
+          "defaultValue": "\"rows\"",
+          "type": "KeyValueListLayout | undefined",
+          "required": false,
+          "description": "\"rows\": label on the left and value on the right; \"columns\": grid of pairs, label on top. Default \"rows\"."
+        },
+        {
+          "name": "dividers",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Line between pairs. Default `true` in \"rows\"."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Heading above the pairs, which also names the list. E.g. \"Order #48213\"."
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

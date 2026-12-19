@@ -2,7 +2,7 @@
 
 Gerado por `node scripts/interaction-coverage.mjs` a partir das marcas `// interação: <Família>` nos specs de `tests/`. Render, tema, contraste e fonte de todas as famílias são cobertos por `tests/catalog.spec.ts`; esta tabela trata só de interação (clique, teclado, toque, foco).
 
-38 de 135 famílias têm teste de interação marcado; 97 não têm.
+42 de 139 famílias têm teste de interação marcado; 97 não têm.
 
 | Família | Teste |
 |---|---|
@@ -14,6 +14,10 @@ Gerado por `node scripts/interaction-coverage.mjs` a partir das marcas `// inter
 | Segmented | `tests/template-bento.spec.ts:63` bento-01: Tab mostra o foco nos links e as setas trocam o período<br>`tests/template-map-conversation.spec.ts:19` route-01: mapa e lista escolhem a mesma parada, por clique e teclado<br>`tests/template-map-conversation.spec.ts:70` inbox-01: abrir, responder, resolver e telas separadas no celular<br>`tests/template-map-conversation.spec.ts:173` inbox-01: voltar depois de resolver leva o foco a quem ficou na lista |
 | PhoneInput | `tests/native-select-state.spec.ts:28` ${example.family} native open/close and trusted keyboard selection (${mode}/${width}) |
 | ColorField | `tests/color-field.spec.ts:9` ColorField: teclado abre o seletor, sliders mudam a cor e Esc fecha (${mode}) |
+| NumberInput | `tests/curated-components.spec.ts:19` NumberInput: setas, PageUp, Home/End e botões respeitam os limites (${mode}) |
+| BulkActionBar | `tests/curated-components.spec.ts:127` BulkActionBar: contagem, selecionar todos, Esc limpa e o foco volta à tabela<br>`tests/template-files-inspiration.spec.ts:20` files-01: pasta pela árvore, marcar arquivos, ação em massa e excluir |
+| TreeView | `tests/curated-components.spec.ts:74` TreeView: teclado do padrão WAI-ARIA tree e busca ao digitar<br>`tests/template-files-inspiration.spec.ts:20` files-01: pasta pela árvore, marcar arquivos, ação em massa e excluir |
+| Masonry | `tests/curated-components.spec.ts:161` Masonry: alturas diferentes em colunas e Tab na ordem dos itens<br>`tests/template-files-inspiration.spec.ts:47` inspiration-01: colunas de alturas diferentes, filtro, salvar e carregar mais |
 | Rating | `tests/a2ui-parity-components.spec.ts:9` Rating: setas, Home e End mudam a nota e o foco acompanha (${mode}) |
 | Quote | `tests/a2ui-parity-components.spec.ts:106` Quote: citação em bloco com autor e origem na legenda |
 | KeyValueList | `tests/a2ui-parity-components.spec.ts:116` KeyValueList: cada valor fica ligado ao rótulo numa lista de descrição com título |

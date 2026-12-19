@@ -1,0 +1,184 @@
+{
+  "id": "Masonry",
+  "description": "Wall of columns with items of different heights, as in Pinterest: columns follow the width, reading and focus keep the item order, and more items can load at the end.",
+  "usage": {
+    "howToUse": [
+      "Use it for photos, pins or cards of different heights, as in Pinterest and Unsplash: one child per item, and `label` for the list.",
+      "The number of columns follows the width: `minColumnWidth` sets the narrowest column and `maxColumns` the most columns. On a phone it falls to one or two.",
+      "Items keep their order: reading and Tab go 1, 2, 3, row by row, never down one column first.",
+      "With `hasMore` and `onLoadMore`, a \"Load more\" button sits at the end; when the new items arrive, the focus goes to the first of them and the count is announced. Set `loading` while they load."
+    ],
+    "alternatives": [
+      "Items of the same size in rows: a CSS grid of Card.",
+      "Photos that open in a viewer: ImageGallery.",
+      "One featured item at a time: Carousel or Coverflow."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the items in their order, then to \"Load more\"."
+      }
+    ]
+  },
+  "collections": [
+    "media"
+  ],
+  "publicName": "Masonry",
+  "selected": "Padrao",
+  "import": "import { Masonry } from '@refy-design/web';",
+  "composition": [
+    "Button"
+  ],
+  "api": [
+    {
+      "name": "Masonry",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the list. E.g. \"Inspiration\"."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "One child per item. Items keep this order for reading and focus."
+        },
+        {
+          "name": "minColumnWidth",
+          "defaultValue": "220",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Smallest column width in px; the number of columns follows the width. Default 220."
+        },
+        {
+          "name": "maxColumns",
+          "defaultValue": "5",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Most columns. Default 5."
+        },
+        {
+          "name": "gap",
+          "defaultValue": "\"md\"",
+          "type": "MasonryGap | undefined",
+          "required": false,
+          "description": "Space between items. Default \"md\"."
+        },
+        {
+          "name": "hasMore",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows \"Load more\" at the end."
+        },
+        {
+          "name": "loading",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Loading more items: the button waits and the list is busy."
+        },
+        {
+          "name": "onLoadMore",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called by \"Load more\". The first new item gets the focus."
+        },
+        {
+          "name": "loadMoreLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text of the button. Default \"Load more\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Masonry } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\ninterface Pin {\n  id: string;\n  src: string;\n  title: string;\n  ratio: string;\n}\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst base: Omit<Pin, 'id'>[] = [\n  { src: photos.homeBalcony, title: 'Balconies full of plants', ratio: '3 / 4' },\n  { src: photos.shopMug, title: 'White mug', ratio: '1 / 1' },\n  { src: photos.coverNeon, title: 'City at night', ratio: '2 / 3' },\n  { src: photos.homeQuiet, title: 'Living room facing the trees', ratio: '4 / 3' },\n  { src: photos.shopLamp, title: 'Desk lamp with a wooden base', ratio: '4 / 5' },\n  { src: photos.coverCoast, title: 'Dry field under a white sky', ratio: '3 / 4' },\n  { src: photos.shopTeapot, title: 'Cast iron teapot', ratio: '1 / 1' },\n  { src: photos.homePenthouse, title: 'Balcony over the sea', ratio: '3 / 2' },\n  { src: photos.coverSunday, title: 'Open window and plants', ratio: '2 / 3' },\n  { src: photos.shopVase, title: 'Clay vase', ratio: '4 / 5' },\n  { src: photos.homeStudio, title: 'Grey sofa and a large plant', ratio: '1 / 1' },\n  { src: photos.coverPlateau, title: 'Green field', ratio: '3 / 4' },\n];\nconst page = (from: number, count: number): Pin[] =>\n  Array.from({ length: count }, (_, i) => ({\n    ...base[(from + i) % base.length],\n    id: `pin-${from + i}`,\n  }));\nfunction PinCard({ pin }: { pin: Pin }) {\n  return (\n    <a\n      href={`#${pin.id}`}\n      style={{\n        display: 'grid',\n        gap: 'var(--space-1)',\n        color: 'var(--ink-1)',\n        textDecoration: 'none',\n      }}\n    >\n      <img\n        src={pin.src}\n        alt=\"\"\n        loading=\"lazy\"\n        style={{\n          width: '100%',\n          aspectRatio: pin.ratio,\n          objectFit: 'cover',\n          borderRadius: 'var(--radius-lg, 12px)',\n          display: 'block',\n        }}\n      />\n      <span style={{ fontSize: 'var(--text-sm)', fontWeight: 500 }}>{pin.title}</span>\n    </a>\n  );\n}\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Masonry>, 'label' | 'children'> = {\n    label: 'Inspiration',\n    children: null,\n  };\n  return (\n    <Masonry {...args} label=\"Inspiration\">\n      {page(0, 12).map((pin) => (\n        <PinCard key={pin.id} pin={pin} />\n      ))}\n    </Masonry>\n  );\n}"
+    },
+    {
+      "id": "CarregarMais",
+      "label": "Load more",
+      "description": "",
+      "code": "import { Masonry } from '@refy-design/web';\nimport { useState } from 'react';\ninterface Pin {\n  id: string;\n  src: string;\n  title: string;\n  ratio: string;\n}\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst base: Omit<Pin, 'id'>[] = [\n  { src: photos.homeBalcony, title: 'Balconies full of plants', ratio: '3 / 4' },\n  { src: photos.shopMug, title: 'White mug', ratio: '1 / 1' },\n  { src: photos.coverNeon, title: 'City at night', ratio: '2 / 3' },\n  { src: photos.homeQuiet, title: 'Living room facing the trees', ratio: '4 / 3' },\n  { src: photos.shopLamp, title: 'Desk lamp with a wooden base', ratio: '4 / 5' },\n  { src: photos.coverCoast, title: 'Dry field under a white sky', ratio: '3 / 4' },\n  { src: photos.shopTeapot, title: 'Cast iron teapot', ratio: '1 / 1' },\n  { src: photos.homePenthouse, title: 'Balcony over the sea', ratio: '3 / 2' },\n  { src: photos.coverSunday, title: 'Open window and plants', ratio: '2 / 3' },\n  { src: photos.shopVase, title: 'Clay vase', ratio: '4 / 5' },\n  { src: photos.homeStudio, title: 'Grey sofa and a large plant', ratio: '1 / 1' },\n  { src: photos.coverPlateau, title: 'Green field', ratio: '3 / 4' },\n];\nconst page = (from: number, count: number): Pin[] =>\n  Array.from({ length: count }, (_, i) => ({\n    ...base[(from + i) % base.length],\n    id: `pin-${from + i}`,\n  }));\nfunction PinCard({ pin }: { pin: Pin }) {\n  return (\n    <a\n      href={`#${pin.id}`}\n      style={{\n        display: 'grid',\n        gap: 'var(--space-1)',\n        color: 'var(--ink-1)',\n        textDecoration: 'none',\n      }}\n    >\n      <img\n        src={pin.src}\n        alt=\"\"\n        loading=\"lazy\"\n        style={{\n          width: '100%',\n          aspectRatio: pin.ratio,\n          objectFit: 'cover',\n          borderRadius: 'var(--radius-lg, 12px)',\n          display: 'block',\n        }}\n      />\n      <span style={{ fontSize: 'var(--text-sm)', fontWeight: 500 }}>{pin.title}</span>\n    </a>\n  );\n}\nexport function Example() {\n  const [pins, setPins] = useState(page(0, 8));\n  const [loading, setLoading] = useState(false);\n  return (\n    <Masonry\n      label=\"Inspiration\"\n      minColumnWidth={180}\n      hasMore={pins.length < 32}\n      loading={loading}\n      onLoadMore={() => {\n        setLoading(true);\n        setTimeout(() => {\n          setPins((list) => [...list, ...page(list.length, 8)]);\n          setLoading(false);\n        }, 600);\n      }}\n    >\n      {pins.map((pin) => (\n        <PinCard key={pin.id} pin={pin} />\n      ))}\n    </Masonry>\n  );\n}"
+    },
+    {
+      "id": "Cartoes",
+      "label": "Text cards",
+      "description": "",
+      "code": "import { Masonry } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Masonry label=\"Notes\" minColumnWidth={200} maxColumns={4} gap=\"sm\">\n      {[\n        'Buy film for the trip',\n        'Ideas for the kitchen: open shelves, warm light, a long table for friends on Sunday.',\n        'Call Ana',\n        'Books: The Overstory; Piranesi; A Psalm for the Wild-Built; Tomorrow, and Tomorrow, and Tomorrow.',\n        'Fix the bike',\n        'Plan for the garden in spring: tomatoes, basil, rosemary and a small lemon tree by the wall.',\n      ].map((text, i) => (\n        <div\n          key={i}\n          style={{\n            padding: 'var(--space-3)',\n            border: '1px solid var(--line)',\n            borderRadius: 'var(--radius-default)',\n            background: 'var(--surface)',\n          }}\n        >\n          {text}\n        </div>\n      ))}\n    </Masonry>\n  );\n}"
+    }
+  ]
+}

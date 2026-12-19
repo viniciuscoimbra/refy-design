@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { LocaleProvider } from "../../lib/locale";
 import type { ReactNode } from "react";
 import styles from "./RefySitePage.module.css";
+import { whenSettled } from "./whenSettled";
 
 export type Locale = "pt" | "en" | "es";
 export const locales: Locale[] = ["pt", "en", "es"];
@@ -30,13 +31,26 @@ const slugs: Record<Exclude<Locale, "pt">, Record<string, string>> = {
     contribuir: "contributing", "quem-mantem": "maintainer", "primeiros-passos": "getting-started", instalacao: "installation",
     "tema-por-arquivo": "theming", "sem-bundler": "no-bundler", compatibilidade: "compatibility", versoes: "releases",
     "quando-usar": "when-to-use", "como-funciona": "how-it-works", "tela-de-entrada": "sign-in-screen", "tema-da-marca": "brand-theme",
-    "feito-com-refy": "built-with-refy",
+    "feito-com-refy": "built-with-refy", "design-system-agentico": "agentic-design-system",
+    "por-que-a-ia-erra-a-interface": "why-ai-gets-your-ui-wrong",
+    "design-system-no-claude-code-cursor-e-codex-com-mcp": "design-system-in-claude-code-cursor-and-codex-with-mcp",
+    "interface-gerada-por-agente-com-a2ui-e-react": "agent-generated-ui-with-a2ui-and-react",
+    "design-system-mcp-para-agentes-de-ia": "mcp-design-system-for-ai-agents",
+    "como-criar-tema-de-design-system-com-ia": "how-to-create-a-design-system-theme-with-ai",
+    "refy-x-shadcn-ui-para-quem-constroi-com-ia": "refy-vs-shadcn-ui-for-building-with-ai",
+    "refy-x-outros-design-systems-agenticos": "refy-vs-other-agentic-design-systems",
   },
   es: {
     colecoes: "colecciones", templates: "plantillas", "quem-mantem": "quien-lo-mantiene", "primeiros-passos": "primeros-pasos", instalacao: "instalacion",
     "tema-por-arquivo": "tema-por-archivo", "sem-bundler": "sin-bundler", compatibilidade: "compatibilidad", versoes: "versiones",
     "quando-usar": "cuando-usar", "como-funciona": "como-funciona", "tela-de-entrada": "pantalla-de-acceso", "tema-da-marca": "tema-de-marca",
     "feito-com-refy": "hecho-con-refy",
+    "por-que-a-ia-erra-a-interface": "por-que-la-ia-se-equivoca-con-la-interfaz",
+    "design-system-no-claude-code-cursor-e-codex-com-mcp": "design-system-en-claude-code-cursor-y-codex-con-mcp",
+    "interface-gerada-por-agente-com-a2ui-e-react": "interfaz-generada-por-agente-con-a2ui-y-react",
+    "como-criar-tema-de-design-system-com-ia": "como-crear-un-tema-de-design-system-con-ia",
+    "refy-x-shadcn-ui-para-quem-constroi-com-ia": "refy-vs-shadcn-ui-para-construir-con-ia",
+    "refy-x-outros-design-systems-agenticos": "refy-vs-otros-design-systems-agenticos",
   },
 };
 const unslugs = Object.fromEntries(
@@ -255,16 +269,20 @@ const savingData = () => {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   return !!connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "");
 };
-/** Baixa a ficha e os exemplos quando o navegador fica ocioso depois da carga; devolve o cancelamento. */
+/** Baixa a ficha e os exemplos no primeiro gesto ou com a página parada depois da carga; devolve o cancelamento. */
 export function prefetchReferenceText(locale: Locale): () => void {
   if (typeof window === "undefined" || hasReferenceText(locale) || savingData()) return () => undefined;
-  const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 2000));
-  const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
-  let handle = 0;
-  const schedule = () => { handle = idle(() => { loadReferenceText(locale).catch(() => undefined); }); };
-  if (document.readyState === "complete") schedule();
-  else window.addEventListener("load", schedule, { once: true });
-  return () => { window.removeEventListener("load", schedule); cancelIdle(handle); };
+  return whenSettled(() => { loadReferenceText(locale).catch(() => undefined); });
+}
+/**
+ * Páginas que trazem o próprio texto nos três idiomas e não mostram ficha nem exemplo: aparecem sem
+ * esperar a ficha (45 a 180 KB conforme o idioma). Para IAs e Blog, menos A2UI, que tem o playground
+ * com exemplos. Conferido com a ficha bloqueada: o texto, os rótulos e o título saem iguais.
+ * Recebe o caminho em português (canonicalPath).
+ */
+export function pageHasOwnText(canonical: string): boolean {
+  const under = (base: string) => canonical === base || canonical.startsWith(`${base}/`);
+  return under("/blog") || (under("/para-ias") && canonical !== "/para-ias/a2ui");
 }
 /**
  * Pede a ficha e os exemplos quando `needed` e diz se a página já pode aparecer. Se o download

@@ -38,6 +38,36 @@
       "name": "AudioPlayer",
       "props": [
         {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "Audio file (mp3, m4a, ogg)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Content title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Line above the controls. E.g. episode, author or date."
+        },
+        {
+          "name": "artwork",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Cover (URL)."
+        },
+        {
+          "name": "duration",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Duration in seconds, shown before the file loads."
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

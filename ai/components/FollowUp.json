@@ -34,6 +34,31 @@
       "name": "FollowUp",
       "props": [
         {
+          "name": "suggestions",
+          "type": "(string | FollowUpSuggestion)[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(message: string) => void",
+          "required": true,
+          "description": "Receives the message of the chosen suggestion; the app sends it as the person's next message."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Group name. Default \"Suggestions\", in the active language."
+        },
+        {
+          "name": "layout",
+          "defaultValue": "\"wrap\"",
+          "type": "FollowUpLayout | undefined",
+          "required": false,
+          "description": "\"wrap\": pills side by side; \"stack\": one per line. Default \"wrap\"."
+        },
+        {
           "name": "disabled",
           "defaultValue": "false",
           "type": "boolean | undefined",

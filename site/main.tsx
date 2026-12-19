@@ -1,7 +1,7 @@
 // Entrada do site refy.design: a mesma página do Storybook, servida sozinha, sem o Storybook.
 import { siteLocale } from "./locale";
 import { registerLocaleChunks } from "./localeChunks";
-import { loadSiteText } from "../src/pages/RefySitePage/i18n";
+import { canonicalPath, loadReferenceText, loadSiteText, pageHasOwnText } from "../src/pages/RefySitePage/i18n";
 import "../src/tokens/tokens.css";
 import "../src/styles/fonts.css";
 import "../src/styles/global.css";
@@ -20,4 +20,8 @@ window.addEventListener("vite:preloadError", (event) => {
 // do dicionário já carregado quando o módulo roda. Cada visita baixa só o próprio idioma; a ficha
 // dos componentes e os exemplos chegam com a primeira página que os mostra (useReferenceText).
 registerLocaleChunks();
+// Fora da home, a página só aparece com a ficha carregada (useReferenceText): o pedido sai junto com
+// o dicionário, e não depois que o app monta, o que custava uma ida e volta inteira antes do LCP.
+const path = canonicalPath(location.pathname);
+if (path !== "/" && !pageHasOwnText(path)) loadReferenceText(siteLocale).catch(() => undefined);
 loadSiteText(siteLocale).then(() => import("./app")).then(({ mount }) => mount());

@@ -6,6 +6,23 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.15.0] - 2026-12-19
+
+Mobile: o `@refy-design/mobile` acompanha na 1.6.0 com as mesmas quatro famílias.
+
+### Adicionado
+
+- `TreeView` (Organismos): lista aninhada com pastas que abrem e fecham, para arquivos, categorias e menus com níveis, como no GitHub e no Drive. Teclado do padrão WAI-ARIA tree (setas, Home, End, `*` e busca ao digitar), um item selecionado, filhos carregados sob demanda com estado ocupado e erro quando a carga falha.
+- `NumberInput` (Átomos): campo de número com − e + para quantidade, hóspedes e valores, como no Airbnb, no Uber Eats e nos carrinhos de loja. Respeita `min`, `max` e `step`, formata no idioma ativo, aceita número digitado, repete enquanto o botão fica pressionado e usa setas, PageUp, PageDown, Home e End.
+- `BulkActionBar` (Moléculas): barra que aparece quando há linhas marcadas, com a contagem, selecionar todos, as ações e limpar, como no Gmail, no Drive e no Shopify. Esc limpa e o foco volta para a lista; ações a mais vão para o menu Mais ações.
+- `Masonry` (Organismos): mural de cartões de alturas diferentes em colunas, como no Pinterest e no Unsplash. Tab e leitor de tela seguem a ordem dos itens, o número de colunas acompanha a largura e carregar mais leva o foco ao primeiro item novo.
+- Template `files-01` (Arquivos com pastas, Produtividade): árvore de pastas, tabela com caixas de seleção e a barra de ações em massa. Template `inspiration-01` (Mural de inspiração, Descoberta): mural de fotos com filtro por tema, salvar e carregar mais.
+
+### Alterado
+
+- O carrinho do template `store-01` usa `NumberInput` na quantidade e um botão para tirar a linha.
+- A API das fichas de componente lista as props que vêm dos contratos compartilhados; `Rating` e as outras famílias do A2UI estavam sem elas.
+
 ## [1.14.1] - 2026-12-18
 
 Mobile: o `@refy-design/mobile` não acompanha e segue na 1.5.0; só na web: o link do Glama no README.
@@ -414,7 +431,8 @@ Primeira versão pública.
 
 - `ContentCard` (e o nome antigo `PropertyCard`): `address`, `price` e `priceSuffix` continuam funcionando e podem sair a partir da 2.0.0. Use `subtitle`, `value` e `valueSuffix`.
 
-[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.1...HEAD
+[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.0...v1.14.1
 [1.14.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.12.0...v1.13.0

@@ -6,7 +6,7 @@
 // #root, oculto na tela e trocado pelo React no primeiro render, então quem tem JS não vê
 // diferença e quem não tem lê o conteúdo.
 // Uso: node scripts/site-seo.mjs <pasta-do-build>   (ex.: dist-site)
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createServer } from "vite";
 import { renderToStaticMarkup as render } from "react-dom/server";
@@ -39,16 +39,18 @@ async function load(locale) {
     const docs = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteDocs.tsx");
     const project = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteProject.tsx");
     const ai = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteAI.tsx");
+    const blog = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteBlog.tsx");
     const { familySlug } = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteCatalog.tsx");
     // A Instalação mostra Web ou Mobile na tela; o HTML estático leva os dois.
     docs.renderAllPlatforms(true);
     // O texto das versões baixa sob demanda no navegador; aqui ele entra antes de renderizar.
     await project.loadReleaseNotes();
     return {
-      catalog, blocks, collections, docs, project, ai, familySlug, localePath: i18n.localePath, home: homeSeo[locale], tr: (text) => i18n.translate(locale, text),
+      catalog, blocks, collections, docs, project, ai, blog, familySlug, localePath: i18n.localePath, pageHasOwnText: i18n.pageHasOwnText, home: homeSeo[locale], tr: (text) => i18n.translate(locale, text),
       projectHtml: Object.fromEntries(project.projectTopics.map((t) => [t, render(project.projectBody(locale, t))])),
       docHtml: Object.fromEntries(docs.docTopics.map((t) => [t, render(docs.localizedDocPages[locale][t].body)])),
       aiHtml: Object.fromEntries(ai.aiTopics.map((t) => [t, render(ai.localizedAiPages[locale][t].body)])),
+      blogHtml: Object.fromEntries(blog.blogTopics.map((t) => [t, render(blog.localizedBlogPosts[locale][t].body)])),
     };
   } finally {
     await vite.close();
@@ -139,7 +141,7 @@ for (const L of LOCALES) {
   const d = await load(L);
   if (L === "pt") pt = d;
   at = d.localePath;
-  const w = W[L], tr = d.tr, { catalog, blocks, collections, docs, project, ai } = d;
+  const w = W[L], tr = d.tr, { catalog, blocks, collections, docs, project, ai, blog } = d;
   const fam = (id) => `/componentes/${d.familySlug(id)}`;
   const link = (path, label) => `<li><a href="${at(L, path)}">${esc(label)}</a></li>`;
   const crumbs = (items) => ({
@@ -149,8 +151,8 @@ for (const L of LOCALES) {
   const article = (headline, description) => ({ "@type": "TechArticle", headline, description, inLanguage: HTML_LANG[L], author, isPartOf: { "@id": `${SITE}/#website` } });
   const nav = `<nav aria-label="${w.nav}"><ul>${[
     link("/", w.start), link("/docs/primeiros-passos", "Docs"), link("/componentes", w.components),
-    link("/templates", w.templates), link("/temas", w.themes), link("/para-ias", w.ai), link("/playground", "Playground"),
-    link("/contribuir", project.projectLabel(L, "contribuir")), link("/quem-mantem", project.projectLabel(L, "quem-mantem")),
+    link("/templates", w.templates), link("/temas", w.themes), link("/para-ias", w.ai), link(ai.aiHref("design-system-agentico"), ai.localizedAiPages[L]["design-system-agentico"].label), link("/playground", "Playground"),
+    link("/contribuir", project.projectLabel(L, "contribuir")), link("/quem-mantem", project.projectLabel(L, "quem-mantem")), link("/blog", "Blog"),
   ].join("")}</ul></nav>`;
   const add = (r) => routes.push({ ...r, locale: L, key: r.path, path: at(L, r.path), nav });
 
@@ -195,7 +197,7 @@ ${usage.whenToUse ? `<h2>${w.when}</h2><p>${esc(tr(usage.whenToUse))}</p>` : ""}
 ${api.filter((a) => a.props?.length).map((a) => `<h2>${w.props} ${esc(a.name)}</h2><ul>${a.props.map((p) => `<li><code>${esc(p.name)}</code>: <code>${esc(p.type)}</code>${p.description ? `. ${esc(tr(p.description))}` : ""}</li>`).join("")}</ul>`).join("")}
 ${example ? `<h2>${w.example}</h2><pre><code>${esc(example)}</code></pre>` : ""}`;
     add({
-      path: fam(c.id), title: `${c.label} · refy`, description, body, md: text(body), old: `/componentes/${c.id.toLowerCase()}`,
+      path: fam(c.id), title: `${c.label} · refy`, description, body, md: text(body), old: `/componentes/${c.id.toLowerCase()}`, family: c.id,
       ld: [article(w.headline(c.label), description), crumbs([[w.components, "/componentes"], [c.label, fam(c.id)]])],
     });
   }
@@ -227,9 +229,12 @@ ${example ? `<h2>${w.example}</h2><pre><code>${esc(example)}</code></pre>` : ""}
     const page = ai.localizedAiPages[L][topic];
     const html = prefixLinks(d.aiHtml[topic], L);
     add({
-      path: ai.aiHref(topic), title: `${page.label} · refy`, description: page.description, md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
+      path: ai.aiHref(topic), ...(topic === "design-system-agentico" ? ai.agenticSeo[L] : { title: `${page.label} · refy`, description: page.description }), md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
       body: `<h1>${esc(page.label)}</h1><p>${esc(page.description)}</p>${html}`,
-      ld: [article(page.label, page.description), crumbs([[w.ai, "/para-ias"], [page.label, ai.aiHref(topic)]])],
+      ld: [
+        article(page.label, page.description), crumbs([[w.ai, "/para-ias"], [page.label, ai.aiHref(topic)]]),
+        ...(topic === "design-system-agentico" ? [{ "@type": "FAQPage", inLanguage: HTML_LANG[L], mainEntity: ai.agenticFaq[L].items.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }] : []),
+      ],
       old: topic === "mcp" ? "/docs/mcp" : undefined,
     });
   }
@@ -242,6 +247,33 @@ ${example ? `<h2>${w.example}</h2><pre><code>${esc(example)}</code></pre>` : ""}
       ld: [crumbs([[label, project.projectHref(topic)]])],
     });
   }
+  // Blog: índice com a lista de artigos (Blog no JSON-LD) e um BlogPosting por artigo, com data e autor.
+  const bt = blog.blogText[L];
+  const posts = blog.blogTopics.map((topic) => ({ topic, path: blog.blogHref(topic), ...blog.localizedBlogPosts[L][topic] }));
+  const posting = (p) => ({
+    "@type": "BlogPosting", headline: p.label, description: p.description, datePublished: p.published, dateModified: p.published,
+    inLanguage: HTML_LANG[L], author, publisher: author, url: SITE + at(L, p.path), mainEntityOfPage: SITE + at(L, p.path), image: `${SITE}/og.png`,
+    isPartOf: { "@id": `${SITE + at(L, "/blog")}#blog` },
+  });
+  add({
+    path: "/blog", title: `${bt.title} · refy`, description: bt.description,
+    md: `# ${bt.title}\n\n${bt.description}\n\n${posts.map((p) => `- [${p.label}](${at(L, p.path)}.md): ${p.description}`).join("\n")}`,
+    body: `<h1>${bt.title}</h1><p>${esc(bt.description)}</p><ul>${posts.map((p) => `<li><a href="${at(L, p.path)}">${esc(p.label)}</a>: ${esc(p.description)}</li>`).join("")}</ul>`,
+    ld: [
+      { "@type": "Blog", "@id": `${SITE + at(L, "/blog")}#blog`, name: `${bt.title} · refy`, description: bt.description, url: SITE + at(L, "/blog"), inLanguage: HTML_LANG[L], publisher: author, blogPost: posts.map(posting) },
+      crumbs([[bt.title, "/blog"]]),
+    ],
+  });
+  for (const p of posts) {
+    const html = prefixLinks(d.blogHtml[p.topic], L);
+    const date = blog.blogDate(L, p.published);
+    add({
+      path: p.path, title: `${p.label} · refy`, description: p.description, og: { type: "article", published: p.published },
+      md: `# ${p.label}\n\n${p.description}\n\n${bt.by} ${blog.blogAuthor}, ${date}.\n\n${text(html)}`,
+      body: `<h1>${esc(p.label)}</h1><p>${esc(p.description)}</p><p>${esc(bt.by)} ${esc(blog.blogAuthor)} · <time datetime="${p.published}">${esc(date)}</time></p>${html}<h2>${bt.list}</h2><ul>${posts.filter((o) => o !== p).map((o) => link(o.path, o.label)).join("")}</ul>`,
+      ld: [posting(p), crumbs([[bt.title, "/blog"], [p.label, p.path]])],
+    });
+  }
   add({ path: "/playground", title: "Playground · refy", description: w.playgroundDesc, body: `<h1>Playground</h1><p>${esc(w.playgroundDesc)}</p>` });
 }
 
@@ -250,7 +282,8 @@ const byKey = new Map();
 for (const r of routes) byKey.set(r.key, [...(byKey.get(r.key) ?? []), r]);
 const alternates = (r) => [
   ...byKey.get(r.key).map((x) => [HTML_LANG[x.locale], SITE + x.path]),
-  ["x-default", SITE + byKey.get(r.key).find((x) => x.locale === "pt").path],
+  // x-default em inglês: quem busca em outra língua sem versão própria recebe a página em inglês.
+  ["x-default", SITE + byKey.get(r.key).find((x) => x.locale === "en").path],
 ];
 const verify = [
   process.env.REFY_GOOGLE_VERIFICATION && `<meta name="google-site-verification" content="${esc(process.env.REFY_GOOGLE_VERIFICATION)}" />`,
@@ -260,6 +293,51 @@ const OG_IMAGE = `${SITE}/og.png`;
 
 // Versão em Markdown de cada página com texto, ao lado do HTML: /docs/x.md (a home vira /index.md).
 const mdPath = (r) => (r.path === "/" ? "/index.md" : `${r.path}.md`);
+// O dicionário do idioma e, fora da home, a ficha dos componentes chegam antes de a página aparecer
+// (site/main.tsx). Declarados no HTML, saem junto com a entrada em vez de esperar o JS pedir.
+const assets = readdirSync(join(out, "assets"));
+const chunk = (prefix) => {
+  const found = assets.filter((name) => name.startsWith(prefix) && name.endsWith(".js"));
+  if (found.length !== 1) throw Error(`assets/${prefix}*.js: esperado 1 arquivo, há ${found.length}; mudou o nome dos dicionários (vite.site.config.ts)?`);
+  return `/assets/${found[0]}`;
+};
+// A ficha de um componente pede, depois do app, a página de catálogo e então a documentação e os
+// exemplos da família: duas idas e voltas a mais antes do exemplo, que é o maior elemento da tela.
+// O manifesto do Vite diz que arquivos são esses; o que o index.html já declara não se repete.
+const manifestFile = join(out, ".vite", "manifest.json");
+if (!existsSync(manifestFile)) throw Error(`${manifestFile} não existe; o build do site precisa de build.manifest (vite.site.config.ts).`);
+const manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
+const declared = new Set([...template.matchAll(/href="\/([^"]+)"/g)].map((m) => m[1]));
+const graph = (keys) => {
+  const files = new Set(), styles = new Set();
+  const visit = (key) => {
+    const entry = manifest[key];
+    if (!entry || files.has(entry.file)) return;
+    files.add(entry.file);
+    entry.css?.forEach((file) => styles.add(file));
+    entry.imports?.forEach(visit);
+  };
+  keys.forEach(visit);
+  return [
+    ...[...files].filter((file) => !declared.has(file)).map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
+    ...[...styles].filter((file) => !declared.has(file)).map((file) => `<link rel="preload" as="style" crossorigin href="/${file}" />`),
+  ];
+};
+const catalogPages = Object.keys(manifest).filter((key) => manifest[key].isDynamicEntry && manifest[key].name === "SiteCatalogPages");
+if (catalogPages.length !== 1) throw Error(`manifesto: esperado 1 pedaço SiteCatalogPages, há ${catalogPages.length}.`);
+const familyChunks = (id) => graph([...catalogPages, `../src/pages/PlaygroundPage/documentation/${id}.json`, `../src/components/${id}/${id}.stories.tsx`]);
+// Só a fonte do texto corrido do tema do site (Inter, conjunto "legible" de refy-site.json) entra
+// na cadeia crítica. Títulos e código chegam pelo @font-face com swap, sem preload.
+const bodyFont = assets.filter((name) => /^inter-latin-[^.]+\.woff2$/.test(name));
+if (bodyFont.length !== 1) throw Error(`assets/inter-latin-*.woff2: esperado 1 arquivo, há ${bodyFont.length}.`);
+const preloads = (r) => [
+  `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${bodyFont[0]}" />`,
+  ...[
+    r.locale !== "pt" && chunk(`locale-site-${r.locale}-`),
+    r.key !== "/" && !pt.pageHasOwnText(r.key ?? "") && chunk(`locale-reference-${r.locale}-`),
+  ].filter(Boolean).map((href) => `<link rel="modulepreload" crossorigin href="${href}" />`),
+  ...(r.family ? familyChunks(r.family) : []),
+];
 const page = (r, { noindex = false } = {}) => {
   const url = SITE + r.path;
   const ld = r.ld?.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": r.ld }).replace(/</g, "\\u003c")}</script>` : "";
@@ -269,12 +347,13 @@ const page = (r, { noindex = false } = {}) => {
     noindex ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${url}" />`,
     ...(noindex ? [] : alternates(r).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}" />`)),
     !noindex && r.md && `<link rel="alternate" type="text/markdown" href="${mdPath(r)}" />`,
-    `<meta property="og:type" content="website" />`, `<meta property="og:site_name" content="refy" />`, `<meta property="og:locale" content="${OG_LOCALE[r.locale]}" />`,
+    `<meta property="og:type" content="${r.og?.type ?? "website"}" />`,
+    r.og?.published && `<meta property="article:published_time" content="${r.og.published}" />`, `<meta property="og:site_name" content="refy" />`, `<meta property="og:locale" content="${OG_LOCALE[r.locale]}" />`,
     ...LOCALES.filter((l) => l !== r.locale).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`),
     `<meta property="og:title" content="${esc(r.title)}" />`, `<meta property="og:description" content="${esc(r.description)}" />`, `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${OG_IMAGE}" />`, `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`, `<meta property="og:image:alt" content="refy" />`,
     `<meta name="twitter:card" content="summary_large_image" />`, `<meta name="twitter:image" content="${OG_IMAGE}" />`,
-    ...verify, ld,
+    ...verify, ld, ...preloads(r),
   ].filter(Boolean).join("\n    ");
   // Oculto só na tela: o React troca este conteúdo no primeiro render, e robô sem JS lê o texto.
   const stat = `<div data-static style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${r.nav}<main>${r.body}</main></div>`;
@@ -349,6 +428,7 @@ ${section("Referência", by("/docs/").filter((r) => !grouped.includes(r.key.slic
 ${section("Componentes", by("/componentes/").filter((r) => !r.path.startsWith("/componentes/colecoes")))}
 ${section("Coleções", by("/componentes/colecoes/"))}
 ${section("Templates", by("/templates/"))}
+${section("Blog", [ptRoutes.find((r) => r.key === "/blog"), ...by("/blog/")])}
 ## Opcional
 
 - [Playground](${SITE}/playground): componente ao vivo, tema e código.
@@ -363,3 +443,5 @@ writeFileSync(join(out, "version.json"), `${JSON.stringify({
 }, null, 2)}\n`);
 writeFileSync(join(out, "llms-full.txt"), `# refy\n\n> ${homeDescription}\n\n${ptRoutes.filter((r) => r.md).map((r) => `---\nURL: ${SITE}${r.path}\n\n${r.md.trim()}\n`).join("\n")}`);
 console.log(`site-seo: ${routes.length} rotas (${LOCALES.join(", ")}), ${redirects.size} redirecionamentos, 404.html, robots.txt, sitemap.xml, llms.txt, llms-full.txt, .md por página, version.json, _redirects em ${out}`);
+// O manifesto só servia aos preloads acima; fora do ar ele não tem uso.
+rmSync(join(out, ".vite"), { recursive: true, force: true });

@@ -204,6 +204,14 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com leitor de tela, o gráfico é `adjustable`: deslizar para cima ou para baixo anda item a item e lê o valor; tocar duas vezes seleciona. A tabela "Ver dados de" abre num Collapsible nas famílias novas; `dataTable="screen-reader"` não mostra a tabela, porque o nativo não tem tabela só para leitor de tela.
 
+**NumberInput.** Sem PageUp, PageDown, Home e End: no leitor de tela o campo é ajustável e deslizar para cima ou para baixo muda um passo. O texto segue o pt-BR (vírgula decimal), não o locale do aparelho. `hideLabel` tira o rótulo da tela e o deixa no `accessibilityLabel`.
+
+**TreeView.** Sem setas, `*` e busca ao digitar: cada linha é um botão que abre a pasta e escolhe o item, e o leitor de tela ouve nome, nível, posição, aberto ou fechado e selecionado. Linhas com 44 pt de altura para o toque.
+
+**BulkActionBar.** Sem Esc e sem `returnFocusRef`: o RN não tem foco de teclado para devolver. `placement="floating"` fica no rodapé do pai (posição absoluta), não da tela.
+
+**Masonry.** Cada item mede a própria altura e vai para a coluna mais baixa; a web usa a grade com linhas de 4 px. "Carregar mais" não leva o foco ao primeiro item novo.
+
 **Rating.** Sem setas, Home e End: cada estrela é um rádio que o leitor de tela percorre. Sem o aumento da estrela no hover.
 
 **ComparisonTable.** A coluna do critério rola junto com as opções; o RN não tem `position: sticky` dentro de `ScrollView` horizontal. Colunas com largura fixa (140 e 110 pt), no lugar da tabela que se ajusta ao texto.

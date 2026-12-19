@@ -2209,5 +2209,15 @@
  "Home de dados em bento": "Bento data home",
  "Página inicial de um site de dados em grade de 12 colunas: menu em pílula flutuante, destaque, número grande, três indicadores e análise. No Tema Vidro, os blocos e o menu ficam de vidro; no celular, uma coluna só.": "Home page of a data site on a 12-column grid: floating pill menu, highlight, big number, three indicators and analysis. In the Vidro theme the tiles and the menu turn to glass; on a phone, a single column.",
  "Rótulo compacto do mês": "Compact month label",
- "Rótulo compacto do mês: só mês e ano, sem o conector que o formato longo põe em alguns idiomas.": "Compact month label: month and year only, without the connector the long format adds in some languages."
+ "Rótulo compacto do mês: só mês e ano, sem o conector que o formato longo põe em alguns idiomas.": "Compact month label: month and year only, without the connector the long format adds in some languages.",
+ "Entrada centralizada": "Centered sign-in",
+ "Entrada em duas colunas": "Two-column sign-in",
+ "Cadastro centralizado": "Centered sign-up",
+ "Cadastro em duas colunas": "Two-column sign-up",
+ "Formulário e apresentação lado a lado. No celular, foco no formulário.": "Form and introduction side by side. On a phone, the form takes the screen.",
+ "Formulário centralizado com recuperação e verificação no mesmo fluxo.": "Centered form with recovery and verification in the same flow.",
+ "Arquivos com pastas": "Files with folders",
+ "Gerenciador de arquivos como Drive e GitHub: árvore de pastas à esquerda, tabela com caixas de seleção e barra de ações em massa quando há arquivos marcados. Excluir tira da lista; o resto só avisa.": "File manager like Drive and GitHub: a folder tree on the left, a table with checkboxes and a bulk action bar when files are checked. Delete removes them from the list; the rest only shows a notice.",
+ "Mural de inspiração": "Inspiration wall",
+ "Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos.": "Photo wall in columns like Pinterest and Unsplash: different heights, a topic filter, save with one tap and load more at the end. Tab follows the order of the photos."
 }

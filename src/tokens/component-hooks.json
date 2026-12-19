@@ -366,5 +366,7 @@
   "--toc-label-tracking",
   "--toc-label-weight",
   "--toggle-height",
-  "--toggle-padding"
+  "--toggle-padding",
+  "--tree-indent",
+  "--tree-row-height"
 ]

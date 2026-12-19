@@ -755,6 +755,70 @@
     "example": "<Bubble>Tem a versão final do Relatório anual?</Bubble>",
     "section": "Bubble / Marker / AspectRatio / GoogleButton"
   },
+  "BulkActionBar": {
+    "byType": false,
+    "props": [
+      {
+        "name": "actions",
+        "type": "BulkAction[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "onAction",
+        "type": "(id: string) => void",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "onClear",
+        "type": "() => void",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "maxVisible",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSelectAll",
+        "type": "(() => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "placement",
+        "type": "BulkActionBarPlacement",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [
+      "returnFocusRef"
+    ],
+    "example": "<BulkActionBar count={picked} total={24} onSelectAll={() => setPicked(24)} onClear={() => setPicked(0)} onAction={() => setPicked(0)} actions={[{ id: \"arquivar\", label: \"Arquivar\" }, { id: \"mover\", label: \"Mover\" }, { id: \"rotulo\", label: \"Rótulo\" }, { id: \"excluir\", label: \"Excluir\", tone: \"danger\" }]} />",
+    "section": "BulkActionBar"
+  },
   "Button": {
     "byType": false,
     "props": [
@@ -1049,7 +1113,7 @@
       },
       {
         "name": "elevation",
-        "type": "0 | 1 | 2 | 3 | 4",
+        "type": "0 | 4 | 1 | 2 | 3",
         "required": false,
         "onlyMobile": false
       },
@@ -3027,6 +3091,88 @@
     "example": "<GeoAreaPicker baseId=\"st\" defaultIncludedIds={[\"sa\"]} neighborhoods={[\n  { id: \"st\", label: \"Santa Tereza\", distance: 0 }, { id: \"sa\", label: \"Sagrada Família\", distance: 1.2 },\n  { id: \"ho\", label: \"Horto\", distance: 1.8 }, { id: \"fl\", label: \"Floresta\", distance: 2.4 },\n]} />",
     "section": "GeoAreaPicker"
   },
+  "GlassFill": {
+    "byType": false,
+    "props": [
+      {
+        "name": "radius",
+        "type": "GlassRadius",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "clear",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "kind",
+        "type": "GlassKind",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "layer",
+        "type": "GlassLayerPart",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "lit",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "pressed",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "shift",
+        "type": "{ x: number; y: number; }",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "solid",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "tint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "touch",
+        "type": "{ x: number; y: number; } | null",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": null,
+    "section": null
+  },
+  "GlassNest": {
+    "byType": false,
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": null,
+    "section": null
+  },
   "GoogleButton": {
     "byType": false,
     "props": [
@@ -3347,7 +3493,7 @@
       },
       {
         "name": "columns",
-        "type": "2 | 3 | 4",
+        "type": "4 | 2 | 3",
         "required": false,
         "onlyMobile": false
       },
@@ -3741,7 +3887,7 @@
       },
       {
         "name": "elevation",
-        "type": "0 | 1 | 2 | 3 | 4",
+        "type": "0 | 4 | 1 | 2 | 3",
         "required": false,
         "onlyMobile": false
       },
@@ -3980,6 +4126,68 @@
     "onlyWeb": [],
     "example": "<Marker>R$ 189</Marker>",
     "section": "Bubble / Marker / AspectRatio / GoogleButton"
+  },
+  "Masonry": {
+    "byType": false,
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "gap",
+        "type": "MasonryGap",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hasMore",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "loadMoreLabel",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "maxColumns",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "minColumnWidth",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onLoadMore",
+        "type": "(() => void)",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<Masonry label=\"Inspiração\" minColumnWidth={140}>\n  {[[\"ape-varanda.webp\", 1.33], [\"loja-caneca.webp\", 1], [\"capa-neon.webp\", 1.5], [\"loja-luminaria.webp\", 1.25], [\"capa-litoral.webp\", 1.33], [\"loja-bule.webp\", 1]].map(([file, ratio]) => (\n    <Image key={String(file)} source={{ uri: demo(String(file)) }} accessibilityLabel={String(file).replace(\".webp\", \"\")} style={{ width: \"100%\", aspectRatio: 1 / Number(ratio), borderRadius: 12 }} />\n  ))}\n</Masonry>",
+    "section": "Masonry"
   },
   "Matrix2x2": {
     "byType": false,
@@ -4473,6 +4681,98 @@
     "onlyWeb": [],
     "example": "<NotificationBell items={notes} onMarkAllRead={() => setNotes((list) => list.map((n) => ({ ...n, unread: false })))} />",
     "section": "UserMenu / HelpMenu / NotificationBell"
+  },
+  "NumberInput": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "number | null",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "formatOptions",
+        "type": "NumberFormatOptions",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: number | null) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "size",
+        "type": "NumberInputSize",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "number | null",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<NumberInput label=\"Quantidade\" value={qty} onChange={setQty} min={1} max={10} />",
+    "section": "NumberInput"
   },
   "OAuthButton": {
     "byType": false,
@@ -6524,7 +6824,7 @@
     "props": [
       {
         "name": "appearance",
-        "type": "\"plain\" | \"control\"",
+        "type": "\"control\" | \"plain\"",
         "required": false,
         "onlyMobile": false
       },
@@ -7042,6 +7342,74 @@
     "onlyWeb": [],
     "example": "<Trace steps={[\n  { id: \"t1\", title: \"Ler o pedido\", status: \"complete\", duration: \"0,4 s\", detail: '{ \"quartos\": 3, \"bairro\": \"Santa Tereza\" }' },\n  { id: \"t2\", title: \"Buscar imóveis\", status: \"running\", detail: '{ \"fonte\": \"espaço\" }' },\n  { id: \"t3\", title: \"Calcular compatibilidade\", status: \"error\", duration: \"1,2 s\", detail: '{ \"erro\": \"sem preço\" }' },\n]} />",
     "section": "Trace"
+  },
+  "TreeView": {
+    "byType": false,
+    "props": [
+      {
+        "name": "items",
+        "type": "TreeNode[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultExpanded",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "expanded",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "loadChildren",
+        "type": "((node: TreeNode) => Promise<TreeNode[]>)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onExpandedChange",
+        "type": "((ids: string[]) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSelect",
+        "type": "((id: string, node: TreeNode) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "selected",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "showIcons",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<TreeView label=\"Arquivos do projeto\" defaultExpanded={[\"src\"]} defaultSelected=\"src/index.ts\" items={[{ id: \"src\", label: \"src\", children: [{ id: \"src/components\", label: \"components\", children: [{ id: \"src/components/Button.tsx\", label: \"Button.tsx\", meta: \"4 KB\" }] }, { id: \"src/index.ts\", label: \"index.ts\", meta: \"2 KB\" }] }, { id: \"package.json\", label: \"package.json\", meta: \"2 KB\" }]} />",
+    "section": "TreeView"
   },
   "UsageMeter": {
     "byType": false,

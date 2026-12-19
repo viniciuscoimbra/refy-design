@@ -1,0 +1,197 @@
+{
+  "id": "BulkActionBar",
+  "description": "Bar that appears when items are checked: how many are selected, actions on all of them and a way to clear the selection.",
+  "usage": {
+    "howToUse": [
+      "Show it above a list or table while items are checked: pass `count`, the `actions` and `onClear`. With `count` at 0 it renders nothing.",
+      "With `total` and `onSelectAll`, it offers \"Select all N\" when only part of the list is checked, as in Gmail and Drive.",
+      "The first `maxVisible` actions stay as buttons; the rest go to a \"More actions\" menu. Mark delete and other actions that cannot be undone with `tone: \"danger\"` and confirm them with AlertDialog.",
+      "With Table, add a first column whose `header` and `render` are Checkbox; keep the selected ids in state and pass `returnFocusRef` so clearing the selection puts the focus back on the table.",
+      "`placement=\"floating\"` fixes the bar at the bottom of the screen for long lists."
+    ],
+    "alternatives": [
+      "Actions on a single row: buttons or a Menu in that row.",
+      "Actions that do not depend on a selection: Toolbar or ButtonGroup above the list."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the actions and \"Clear selection\"."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Runs the focused action."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Clears the selection, the same as \"Clear selection\"."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "BulkActionBar",
+  "selected": "Padrao",
+  "import": "import { BulkActionBar } from '@refy-design/web';",
+  "composition": [
+    "Button",
+    "IconButton",
+    "Menu"
+  ],
+  "api": [
+    {
+      "name": "BulkActionBar",
+      "props": [
+        {
+          "name": "returnFocusRef",
+          "type": "RefObject<HTMLElement | null> | undefined",
+          "required": false,
+          "description": "Where the focus goes when the bar closes with the focus inside it (clear, Esc or the last action). Usually the table or list."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": true,
+          "description": "How many items are selected. The bar only shows when it is greater than 0."
+        },
+        {
+          "name": "total",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many items exist. With `onSelectAll`, offers \"Select all N\"."
+        },
+        {
+          "name": "actions",
+          "type": "BulkAction[]",
+          "required": true,
+          "description": "Actions on the selected items. The first ones stay visible; the rest go to \"More\"."
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "required": true,
+          "description": "Called with the id of the chosen action."
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "required": true,
+          "description": "Clears the selection."
+        },
+        {
+          "name": "onSelectAll",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Selects every item."
+        },
+        {
+          "name": "maxVisible",
+          "defaultValue": "3",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many actions stay visible before \"More\". Default 3."
+        },
+        {
+          "name": "placement",
+          "defaultValue": "\"inline\"",
+          "type": "BulkActionBarPlacement | undefined",
+          "required": false,
+          "description": "\"inline\" above the list; \"floating\" fixed at the bottom of the screen, as in Gmail and Drive. Default \"inline\"."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the toolbar. Default \"Bulk actions\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { BulkActionBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"1.9\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst actions = [\n  { id: 'archive', label: 'Archive', icon: icon('M3 7h18M5 7v12h14V7M9 11h6') },\n  { id: 'label', label: 'Label', icon: icon('M3 12V4h8l10 10-8 8z') },\n  { id: 'move', label: 'Move to', icon: icon('M3 7h6l2 2h10v10H3z') },\n  { id: 'read', label: 'Mark as read' },\n  {\n    id: 'delete',\n    label: 'Delete',\n    tone: 'danger' as const,\n    icon: icon('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'),\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof BulkActionBar>,\n    'count' | 'total' | 'actions' | 'onAction' | 'onClear' | 'onSelectAll'\n  > = {\n    count: 3,\n    total: 48,\n    actions,\n    onAction: () => {},\n    onClear: () => {},\n    onSelectAll: () => {},\n  };\n  return <BulkActionBar {...args} />;\n}"
+    },
+    {
+      "id": "ComTabela",
+      "label": "With Table",
+      "description": "",
+      "code": "import { BulkActionBar } from '@refy-design/web';\nimport { Checkbox } from '@refy-design/web';\nimport { Table } from '@refy-design/web';\nimport { useRef } from 'react';\nimport { useState } from 'react';\ninterface File {\n  id: string;\n  name: string;\n  owner: string;\n  size: string;\n}\nconst files: File[] = [\n  { id: '1', name: 'Q4 report.pdf', owner: 'Ana', size: '2.4 MB' },\n  { id: '2', name: 'Brand guide.fig', owner: 'Bruno', size: '18 MB' },\n  { id: '3', name: 'Invoices 2026.xlsx', owner: 'Clara', size: '640 KB' },\n  { id: '4', name: 'Launch plan.docx', owner: 'Ana', size: '120 KB' },\n  { id: '5', name: 'Team photo.jpg', owner: 'Bruno', size: '4.1 MB' },\n];\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"1.9\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst actions = [\n  { id: 'archive', label: 'Archive', icon: icon('M3 7h18M5 7v12h14V7M9 11h6') },\n  { id: 'label', label: 'Label', icon: icon('M3 12V4h8l10 10-8 8z') },\n  { id: 'move', label: 'Move to', icon: icon('M3 7h6l2 2h10v10H3z') },\n  { id: 'read', label: 'Mark as read' },\n  {\n    id: 'delete',\n    label: 'Delete',\n    tone: 'danger' as const,\n    icon: icon('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'),\n  },\n];\nexport function Example() {\n  const [rows, setRows] = useState(files);\n  const [selected, setSelected] = useState<string[]>(['1', '3']);\n  const tableRef = useRef<HTMLDivElement>(null);\n  const toggle = (id: string) =>\n    setSelected((ids) =>\n      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],\n    );\n  const all = selected.length === rows.length && rows.length > 0;\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <BulkActionBar\n        count={selected.length}\n        total={rows.length}\n        actions={actions.slice(0, 3).concat(actions[4])}\n        onSelectAll={() => setSelected(rows.map((row) => row.id))}\n        onClear={() => setSelected([])}\n        onAction={(id) => {\n          if (id === 'delete')\n            setRows((list) => list.filter((row) => !selected.includes(row.id)));\n          setSelected([]);\n        }}\n        returnFocusRef={tableRef}\n      />\n      <div ref={tableRef} tabIndex={-1} aria-label=\"Files\">\n        <Table\n          caption=\"Files\"\n          rowKey={(row) => row.id}\n          rows={rows}\n          columns={[\n            {\n              key: 'pick',\n              width: '44px',\n              header: (\n                <Checkbox\n                  aria-label=\"Select all files\"\n                  checked={all}\n                  onChange={() => setSelected(all ? [] : rows.map((row) => row.id))}\n                />\n              ),\n              cell: (row) => (\n                <Checkbox\n                  aria-label={`Select ${row.name}`}\n                  checked={selected.includes(row.id)}\n                  onChange={() => toggle(row.id)}\n                />\n              ),\n            },\n            { key: 'name', header: 'Name', cell: (row) => row.name },\n            { key: 'owner', header: 'Owner', cell: (row) => row.owner },\n            { key: 'size', header: 'Size', align: 'num', cell: (row) => row.size },\n          ]}\n        />\n      </div>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Flutuante",
+      "label": "Floating",
+      "description": "",
+      "code": "import { BulkActionBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"1.9\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst actions = [\n  { id: 'archive', label: 'Archive', icon: icon('M3 7h18M5 7v12h14V7M9 11h6') },\n  { id: 'label', label: 'Label', icon: icon('M3 12V4h8l10 10-8 8z') },\n  { id: 'move', label: 'Move to', icon: icon('M3 7h6l2 2h10v10H3z') },\n  { id: 'read', label: 'Mark as read' },\n  {\n    id: 'delete',\n    label: 'Delete',\n    tone: 'danger' as const,\n    icon: icon('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'),\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof BulkActionBar>,\n    'count' | 'total' | 'actions' | 'onAction' | 'onClear' | 'onSelectAll' | 'placement'\n  > = {\n    count: 12,\n    total: 240,\n    actions,\n    onAction: () => {},\n    onClear: () => {},\n    onSelectAll: () => {},\n    placement: 'floating',\n  };\n  return <BulkActionBar {...args} />;\n}"
+    }
+  ]
+}

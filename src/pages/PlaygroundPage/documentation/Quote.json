@@ -44,6 +44,31 @@
           "description": "The quoted text, without quotation marks: the component draws the mark."
         },
         {
+          "name": "author",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Who said it."
+        },
+        {
+          "name": "source",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Role, company or source work. E.g. \"Customer since 2021\"."
+        },
+        {
+          "name": "avatar",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Photo of the author (URL). Without it, the initials of `author` when it is text."
+        },
+        {
+          "name": "variant",
+          "defaultValue": "\"block\"",
+          "type": "QuoteVariant | undefined",
+          "required": false,
+          "description": "\"block\" for a quotation in the body text; \"pull\" for a testimonial in the spotlight. Default \"block\"."
+        },
+        {
           "name": "defaultValue",
           "type": "string | number | readonly string[] | undefined",
           "required": false,

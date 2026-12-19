@@ -270,6 +270,12 @@
 .preview [data-testid="component-demo"] {
   padding: 0;
 }
+/* A StickyBar devolve a altura dela com margem negativa (cola no conteúdo que
+   rola por baixo); sozinha na vitrine, a margem atravessava a demonstração, que
+   ficava com 0 px, e a barra caía por cima do código. */
+.preview [data-component="StickyBar"] {
+  padding-bottom: 56px;
+}
 .preview [data-component="AppShell"],
 .preview [data-component="Sidebar"] {
   min-height: 500px;
