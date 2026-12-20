@@ -56,7 +56,8 @@
 }
 
 /* Destaque: três colunas em qualquer largura, fotos quadradas, a primeira em dois por dois e
-   as legendas sobre as fotos. Com seis fotos a grade fecha sem buraco. */
+   as legendas sobre as fotos. Com seis fotos a grade fecha sem buraco. Nas miniaturas estreitas
+   (celular) a legenda quebra linha em vez de ser cortada. */
 .featured,
 .featured.gallery {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -88,8 +89,8 @@
   color: var(--bg);
   font-size: var(--text-2xs);
   font-weight: var(--weight-semi);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
   pointer-events: none;
 }
 

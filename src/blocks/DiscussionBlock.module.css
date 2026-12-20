@@ -1,0 +1,149 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6);
+  color: var(--ink-1);
+}
+.header {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.title {
+  min-width: 0;
+  margin-inline-start: calc(var(--space-2) * -1);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.main {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.post {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.postMain {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.postHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+}
+.postBody {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semi);
+}
+.closeRow {
+  display: flex;
+  justify-content: flex-end;
+}
+.aside {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.asideSection {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+.asideSection:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.asideTitle {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Phone and narrow tablet: one column, details below the conversation. */
+@media (max-width: 860px) {
+  .page {
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .aside {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .post {
+    padding: var(--space-4);
+  }
+  .closeRow {
+    justify-content: stretch;
+  }
+  .closeRow > * {
+    flex: 1;
+  }
+}

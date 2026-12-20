@@ -15,7 +15,7 @@ import {
   Calendar, DatePicker, HelpField, PhoneInput, PostalCodeInput, TimePicker,
   Combobox, Multiselect,
   BillingCard, Carousel, CodeBlock, DangerZone, DangerZoneRow, Message, MessageScroller, PlanCard,
-  Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, StoryRing, StoryViewer, DiffView, Countdown, UptimeBar, Gantt, SeatMap,PaymentCardInput, QRCode, CompareSlider, VariantPicker, Truncate, PasswordInput, TagsInput,Mentions, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
+  Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, EmojiPicker, CommentThread, StoryRing, StoryViewer, DiffView, Countdown, UptimeBar, BottomNav, OverflowList, Gantt, VirtualList, SeatMap,PaymentCardInput, QRCode, CompareSlider, VariantPicker, InlineEdit, SortableList, Truncate, PasswordInput, TagsInput,Mentions, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
   Table, KanbanBoard, SwipeDeck, Questionnaire, GuidedTour, GuidedTourAnchor, Coverflow, ApprovalWorkbench, Trace, LineChart, AreaChart, BarChart, DonutChart, Sparkline, VisitSchedulePicker, GeoAreaPicker, IntentComposer, FileUpload, VoiceRecorder, AlertDialog, Drawer, Timeline, EventTimeline, PropertyCard, Matrix2x2, HelpMenu, KanbanCard, NotificationBell, PropertyActionGroup, PropertyMedia, SettingsSubnav, UserMenu, WorkspaceSwitcher,
 } from "../src";
 import type { KanbanColumnItem, NotificationItem, PropertyAction } from "../src";
@@ -102,6 +102,11 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
   const [picked, setPicked] = useState(3);
   const [stayFilters, setStayFilters] = useState<string[]>(["gratis"]);
   const [thumbs, setThumbs] = useState(false);
+  const [pickedEmoji, setPickedEmoji] = useState("");
+  const [galleryComments, setGalleryComments] = useState([
+    { id: "g1", author: { id: "bruno", name: "Bruno Lima" }, body: "A exportação passa do tempo em arquivos grandes. Dá para baixar em partes?", createdAt: Date.now() - 2 * 3600000,
+      reactions: [{ emoji: "👍", count: 2 }], replies: [{ id: "g2", author: { id: "ana", name: "Ana Souza" }, body: "Dá, eu ajusto a barra de progresso.", createdAt: Date.now() - 50 * 60000 }] },
+  ]);
   const [storyOpen, setStoryOpen] = useState<string | undefined>();
   return (
     <OnlySection.Provider value={only}>
@@ -659,6 +664,24 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
             onAdd={() => setThumbs(true)}
           />
         </Section>
+        <Section title="EmojiPicker">
+          <EmojiPicker skinTones onSelect={(emoji) => setPickedEmoji((v) => v + emoji)} />
+          <Text>{pickedEmoji ? `Escolhidos: ${pickedEmoji}` : "Nenhum emoji escolhido"}</Text>
+        </Section>
+        <Section title="CommentThread">
+          <CommentThread
+            comments={galleryComments}
+            currentUser={{ id: "ana", name: "Ana Souza" }}
+            mentionOptions={[{ id: "bruno", label: "Bruno Lima" }, { id: "clara", label: "Clara Reis" }]}
+            onReply={(body, parentId) => {
+              const comment = { id: `g${Date.now()}`, author: { id: "ana", name: "Ana Souza" }, body, createdAt: Date.now() };
+              setGalleryComments((list) => (parentId ? list.map((c) => (c.id === parentId ? { ...c, replies: [...(c.replies ?? []), comment] } : c)) : [...list, { ...comment, reactions: [], replies: [] }]));
+            }}
+            onEdit={(id, body) => setGalleryComments((list) => list.map((c) => ({ ...c, ...(c.id === id ? { body, edited: true } : {}), replies: c.replies?.map((r) => (r.id === id ? { ...r, body, edited: true } : r)) })))}
+            onDelete={(id) => setGalleryComments((list) => list.filter((c) => c.id !== id).map((c) => ({ ...c, replies: c.replies?.filter((r) => r.id !== id) })))}
+            onReact={(id, emoji) => setGalleryComments((list) => list.map((c) => (c.id === id ? { ...c, reactions: [...(c.reactions ?? []).filter((r) => r.emoji !== emoji), { emoji, count: 1, reacted: true }] } : c)))}
+          />
+        </Section>
         <Section title="StoryViewer">
           <StoryRing users={galleryStories} onSelect={setStoryOpen} />
           <StoryViewer users={galleryStories} open={storyOpen != null} startUserId={storyOpen} onOpenChange={(open) => { if (!open) setStoryOpen(undefined); }} />
@@ -675,6 +698,32 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
           <Countdown to={Date.now() + 3 * 86400_000 + 4 * 3600_000} variant="boxes" format="dhms" label="Lançamento em" />
           <Countdown to={Date.now() + 45 * 60_000} variant="boxes" format="hms" tone="danger" size="sm" label="Oferta relâmpago" />
         </Section>
+        <Section title="BottomNav">
+          <BottomNav
+            position="static"
+            defaultValue="inicio"
+            items={[
+              { id: "inicio", label: "Início", icon: <Plus /> },
+              { id: "busca", label: "Busca", icon: <Plus /> },
+              { id: "mensagens", label: "Mensagens", icon: <Plus />, badge: 3 },
+              { id: "perfil", label: "Perfil", icon: <Plus />, badge: true },
+            ]}
+            action={{ label: "Nova publicação", icon: <Plus /> }}
+          />
+        </Section>
+        <Section title="OverflowList">
+          <OverflowList
+            label="Ações"
+            maxVisible={2}
+            items={[
+              { id: "novo", label: "Novo", icon: <Plus /> },
+              { id: "baixar", label: "Baixar" },
+              { id: "compartilhar", label: "Compartilhar" },
+              { id: "arquivar", label: "Arquivar" },
+              { id: "ajuda", label: "Ajuda" },
+            ]}
+          />
+        </Section>
         <Section title="UptimeBar">
           <UptimeBar
             label="API"
@@ -688,6 +737,18 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
               if (ago === 64) return { date, status: "major" as const, uptime: 94.5, note: "API fora do ar por 79 minutos" };
               return { date, status: "operational" as const };
             })}
+          />
+        </Section>
+        <Section title="VirtualList">
+          <VirtualList
+            label="Cidades"
+            items={Array.from({ length: 1000 }, (_, i) => ({ id: `c${i + 1}`, nome: `Cidade ${i + 1}` }))}
+            getKey={(c) => c.id}
+            itemHeight={48}
+            height={240}
+            selectable
+            defaultSelectedKey="c3"
+            renderItem={(c) => <Text style={{ paddingHorizontal: 16, lineHeight: 48 }}>{c.nome}</Text>}
           />
         </Section>
         <Section title="Gantt">
@@ -705,7 +766,7 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
         </Section>
         <Section title="SeatMap">
           <SeatMap
-            max={2}
+            passengers={[{ id: "ana", name: "Ana" }, { id: "leo", name: "Leo" }]}
             formatPrice={(n) => `R$ ${n}`}
             categories={[{ id: "padrao", label: "Padrão", price: 12 }, { id: "conforto", label: "Conforto", price: 45, tone: "primary" }]}
             rows={["1", "2", "3", "4"].map((row, r) => ({
@@ -748,6 +809,23 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
             />
             <VariantPicker label="Tamanho" options={[{ value: "p", label: "P" }, { value: "m", label: "M" }, { value: "g", label: "G", unavailable: true }, { value: "gg", label: "GG", hint: "Só 2 no estoque" }]} />
           </View>
+        </Section>
+        <Section title="InlineEdit">
+          <View style={{ gap: 12 }}>
+            <InlineEdit label="Título" size="lg" defaultValue="Plano de lançamento" validate={(v: string) => (v.trim() ? undefined : "O título não pode ficar vazio.")} />
+            <InlineEdit label="Descrição" multiline defaultValue={"Reunir o retorno do grupo beta.\nMostrar o resumo na revisão da semana."} />
+          </View>
+        </Section>
+        <Section title="SortableList">
+          <SortableList
+            label="Tarefas"
+            items={[
+              { id: "pauta", label: "Escrever a pauta" },
+              { id: "entrevistas", label: "Entrevistar cinco pessoas", description: "Até sexta" },
+              { id: "telas", label: "Esboçar as primeiras telas" },
+              { id: "revisao", label: "Revisar com o time" },
+            ]}
+          />
         </Section>
         <Section title="QRCode">
           <QRCode value="00020126370014br.gov.bcb.pix0115pix@example.com520400005303986540510.005802BR5912Loja Exemplo6009Sao Paulo62130509PEDIDO12363047004" label="QR Code Pix para pagar R$ 10,00 à Loja Exemplo" size={200} caption="Abra o app do banco, escolha Pix e leia o código" />

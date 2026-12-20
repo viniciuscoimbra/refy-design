@@ -14,7 +14,7 @@ export interface WizardStepperCoreProps {
   current: string;
   /** Título da jornada, anunciado junto do progresso. */
   label?: string;
-  /** `auto` fica compacto por container query; as outras opções forçam o layout. */
+  /** `auto` fica compacto quando os nomes das etapas não cabem mais (menos de 96 px por etapa); as outras opções forçam o layout. */
   variant?: "auto" | "horizontal" | "compact";
   /** Por padrão só etapas concluídas e a atual podem ser abertas. */
   allowFutureNavigation?: boolean;

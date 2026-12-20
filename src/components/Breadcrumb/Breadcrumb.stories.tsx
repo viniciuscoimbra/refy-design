@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Single-line trail with an icon root, truncated links and the middle collapsed into a navigable Menu. The last item uses `aria-current=\"page\"`; the separator is customizable.",
+          "Trail with an icon root, truncated links and the middle collapsed into a navigable Menu. When the trail does not fit its width, the middle levels move into the Menu and the current page wraps instead of being cut. The last item uses `aria-current=\"page\"`; the separator is customizable.",
       },
     },
   },
@@ -78,6 +78,21 @@ export const TermoLongo: Story = {
     ],
   },
   render: (args) => <div style={{ width: "100%", maxWidth: 420 }}><Breadcrumb {...args} /></div>,
+};
+
+/** Narrow width: the middle levels move into the "…" menu and the current page wraps instead of being cut. */
+export const Estreita: Story = {
+  name: "Narrow width · middle levels in a menu",
+  args: {
+    root: { label: "Home", href: "#home" },
+    items: [
+      { label: "Projects", href: "#projects" },
+      { label: "Content", href: "#contents" },
+      { label: "Searches", href: "#searches" },
+      { label: "Complete visual identity guide with recommendations for publishing new content" },
+    ],
+  },
+  render: (args) => <div style={{ width: 320, maxWidth: "100%" }}><Breadcrumb {...args} /></div>,
 };
 
 export const Interativo: Story = { name: "Interactive", render: () => <BreadcrumbExample /> };

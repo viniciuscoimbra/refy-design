@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it at the top of a page that sits deep in a hierarchy, so people see where they are and go back up: Projects / Refy / Settings.",
       "Each level except the last is a link; the last one is the current page.",
-      "Long paths fold the middle into a menu after `collapseAfter` levels."
+      "Long paths fold the middle into a menu after `collapseAfter` levels.",
+      "When the path does not fit its width, as on a phone, the middle levels also go into that menu and the current page wraps to a second line instead of being cut."
     ],
     "alternatives": [
       "Switching between sections at the same level: Tabs or NavigationMenu.",
@@ -39,7 +40,7 @@
           "name": "items",
           "type": "BreadcrumbItem[]",
           "required": true,
-          "description": "Items shown by the component."
+          "description": "Trail levels, from the top level to the current page. When the trail does not fit its width, the middle levels move into the \"…\" menu and the current page wraps instead of being cut."
         },
         {
           "name": "root",
@@ -94,6 +95,12 @@
       "label": "Long label · truncation",
       "description": "",
       "code": "import { Breadcrumb } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Breadcrumb>, 'root' | 'items'> = {\n    root: { label: 'Home', href: '#home' },\n    items: [\n      { label: 'Content', href: '#contents' },\n      {\n        label:\n          'Complete visual identity guide with recommendations for publishing new content',\n      },\n    ],\n  };\n  return (\n    <div style={{ width: '100%', maxWidth: 420 }}>\n      <Breadcrumb {...args} />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Estreita",
+      "label": "Narrow width · middle levels in a menu",
+      "description": "Narrow width: the middle levels move into the \"…\" menu and the current page wraps instead of being cut.",
+      "code": "import { Breadcrumb } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Breadcrumb>, 'root' | 'items'> = {\n    root: { label: 'Home', href: '#home' },\n    items: [\n      { label: 'Projects', href: '#projects' },\n      { label: 'Content', href: '#contents' },\n      { label: 'Searches', href: '#searches' },\n      {\n        label:\n          'Complete visual identity guide with recommendations for publishing new content',\n      },\n    ],\n  };\n  return (\n    <div style={{ width: 320, maxWidth: '100%' }}>\n      <Breadcrumb {...args} />\n    </div>\n  );\n}"
     },
     {
       "id": "Interativo",

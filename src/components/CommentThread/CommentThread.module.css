@@ -1,0 +1,155 @@
+.root {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  font-family: var(--font-body);
+  color: var(--ink-1);
+}
+.root:focus {
+  outline: none;
+}
+
+.list,
+.replies {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.replies {
+  gap: var(--space-3);
+}
+.item {
+  min-width: 0;
+}
+
+.comment {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  border-radius: var(--radius-md);
+  scroll-margin-block: var(--space-6, 32px);
+}
+.comment:focus {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 4px;
+}
+.reply {
+  gap: var(--space-2);
+}
+.avatar {
+  margin-top: 2px;
+}
+.main {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.author {
+  font-weight: var(--weight-semi);
+}
+.time,
+.edited {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+.body {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mention {
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-weight: var(--weight-medium);
+}
+
+.reactions {
+  margin-top: 2px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-inline-start: calc(var(--space-2) * -1);
+}
+.danger {
+  color: var(--danger, var(--ink-2));
+}
+
+.thread {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--line);
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+.replyComposer {
+  gap: var(--space-2);
+}
+.composerAvatar {
+  margin-top: 26px;
+}
+.composerBody,
+.editor {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.composerActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-4) 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.loading {
+  display: grid;
+  gap: var(--space-4);
+}
+.placeholder {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.placeholderLines {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

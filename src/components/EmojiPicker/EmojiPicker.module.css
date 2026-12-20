@@ -1,0 +1,204 @@
+.root {
+  --emoji-cell: 36px;
+  display: grid;
+  gap: var(--space-2);
+  width: calc(var(--emoji-cell) * var(--emoji-picker-columns, 8) + var(--space-2) * 2);
+  max-width: 100%;
+  padding: var(--space-2);
+  font-family: var(--font-body);
+  color: var(--ink-1);
+}
+
+.searchRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.searchIcon {
+  position: absolute;
+  inset-inline-start: var(--space-2);
+  width: 16px;
+  height: 16px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.search {
+  width: 100%;
+  min-height: 36px;
+  padding-block: 0;
+  padding-inline: calc(var(--space-2) + 22px) var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+.search::placeholder {
+  color: var(--ink-2);
+}
+.search:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 1px;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.tab {
+  display: grid;
+  flex: 1 0 auto;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  filter: grayscale(0.6);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.tab svg {
+  width: 18px;
+  height: 18px;
+}
+.tab:hover {
+  background: var(--surface-2);
+}
+.tab:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
+}
+.selected {
+  border-bottom-color: var(--primary);
+  color: var(--primary-ink);
+  filter: none;
+}
+
+.panel {
+  height: calc(var(--emoji-cell) * 6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.grid {
+  display: grid;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--emoji-picker-columns, 8), var(--emoji-cell));
+}
+.cell {
+  display: grid;
+}
+.emoji {
+  display: grid;
+  place-items: center;
+  width: var(--emoji-cell);
+  height: var(--emoji-cell);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.emoji:hover {
+  background: var(--primary-soft);
+}
+.emoji:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
+  background: var(--primary-soft);
+}
+.empty {
+  margin: 0;
+  padding: var(--space-4) var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+.preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.previewEmoji {
+  font-size: 24px;
+  line-height: 1;
+}
+.previewName {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tones {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.tone {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tone:hover {
+  background: var(--surface-2);
+}
+.tone:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 1px;
+}
+.toneChecked {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

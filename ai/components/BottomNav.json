@@ -1,0 +1,188 @@
+{
+  "id": "BottomNav",
+  "description": "Tab bar at the bottom of a phone screen for the main destinations, as in banking and delivery apps: icon and label always visible, the current page marked, a dot or counter read aloud, an optional raised action in the middle and room for the home indicator.",
+  "usage": {
+    "howToUse": [
+      "Use it for the main destinations of a phone screen, three to five of them, each with an `icon` and a short `label` that are always visible.",
+      "Give each item an `href` to render links, or leave it out and use `onSelect` to switch screens yourself; pass the current destination in `value`, and it gets `aria-current=\"page\"`.",
+      "Use `badge: true` for a dot and a number for a counter; screen readers hear \"Inbox, 3 new\", or your own `badgeLabel`. Counts above `max` show as \"99+\".",
+      "Put the main creation action in `action` (\"New post\"): it sits raised in the middle and the destinations split around it.",
+      "The bar adds the safe area at the bottom of the screen (`env(safe-area-inset-bottom)`); add `viewport-fit=cover` to the page's viewport meta tag so the browser reports it. `position=\"fixed\"` pins it to the screen; the default `sticky` keeps it at the bottom of the scroll area."
+    ],
+    "alternatives": [
+      "Navigation on wide screens: Sidebar or NavigationMenu.",
+      "Switching views of the same content: Tabs or Segmented.",
+      "More than five destinations: keep the main ones and move the rest to a \"More\" screen or a Drawer."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the destinations in visual order, including the middle action."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Opens the destination in focus."
+      },
+      {
+        "keys": "`Space`",
+        "action": "Opens the destination in focus when it is a button."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "BottomNav",
+  "selected": "Padrao",
+  "import": "import { BottomNav } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "BottomNav",
+      "props": [
+        {
+          "name": "items",
+          "type": "BottomNavItem[]",
+          "required": true,
+          "description": "Three to five destinations, in visual order."
+        },
+        {
+          "name": "value",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the current destination; it gets `aria-current=\"page\"`. Use with `onSelect`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Starting destination when `value` is not controlled."
+        },
+        {
+          "name": "onSelect",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the `id` of the destination the person pressed."
+        },
+        {
+          "name": "action",
+          "type": "BottomNavAction | undefined",
+          "required": false,
+          "description": "Raised primary action in the middle of the bar; the destinations split around it."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the navigation. Default from the locale messages (\"Main\")."
+        },
+        {
+          "name": "max",
+          "defaultValue": "99",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Badge counts above this show as \"99+\". Default 99."
+        },
+        {
+          "name": "position",
+          "defaultValue": "\"sticky\"",
+          "type": "BottomNavPosition | undefined",
+          "required": false,
+          "description": "\"sticky\" stays at the bottom of the scroll area, \"fixed\" at the bottom of the screen, \"static\" in the flow. Default \"sticky\"."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { BottomNav } from '@refy-design/web';\nimport type { BottomNavItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { ReactNode } from 'react';\nfunction Phone({ children, title }: { children: ReactNode; title?: string }) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title ?? 'Home'}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nconst items: BottomNavItem[] = [\n  { id: 'home', label: 'Home', icon: Icons.dashboard, href: '#home' },\n  { id: 'search', label: 'Search', icon: Icons.search, href: '#search' },\n  { id: 'inbox', label: 'Inbox', icon: Icons.bell, href: '#inbox', badge: 3 },\n  {\n    id: 'profile',\n    label: 'Profile',\n    icon: Icons.settings,\n    href: '#profile',\n    badge: true,\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof BottomNav>, 'items' | 'defaultValue'> = {\n    items,\n    defaultValue: 'home',\n  };\n  return (\n    <Phone>\n      <BottomNav {...args} />\n    </Phone>\n  );\n}"
+    },
+    {
+      "id": "AcaoCentral",
+      "label": "Center action",
+      "description": "",
+      "code": "import { BottomNav } from '@refy-design/web';\nimport type { BottomNavItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { ReactNode } from 'react';\nfunction Phone({ children, title }: { children: ReactNode; title?: string }) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title ?? 'Home'}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nconst items: BottomNavItem[] = [\n  { id: 'home', label: 'Home', icon: Icons.dashboard, href: '#home' },\n  { id: 'search', label: 'Search', icon: Icons.search, href: '#search' },\n  { id: 'inbox', label: 'Inbox', icon: Icons.bell, href: '#inbox', badge: 3 },\n  {\n    id: 'profile',\n    label: 'Profile',\n    icon: Icons.settings,\n    href: '#profile',\n    badge: true,\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof BottomNav>,\n    'items' | 'defaultValue' | 'action'\n  > = {\n    items,\n    defaultValue: 'home',\n    action: { label: 'New post', icon: Icons.plus, onSelect: () => undefined },\n  };\n  return (\n    <Phone>\n      <BottomNav {...args} />\n    </Phone>\n  );\n}"
+    },
+    {
+      "id": "Botoes",
+      "label": "Buttons",
+      "description": "",
+      "code": "import { BottomNav } from '@refy-design/web';\nimport type { BottomNavItem } from '@refy-design/web';\nimport type { ReactNode } from 'react';\nimport { useState } from 'react';\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nconst items: BottomNavItem[] = [\n  { id: 'home', label: 'Home', icon: Icons.dashboard, href: '#home' },\n  { id: 'search', label: 'Search', icon: Icons.search, href: '#search' },\n  { id: 'inbox', label: 'Inbox', icon: Icons.bell, href: '#inbox', badge: 3 },\n  {\n    id: 'profile',\n    label: 'Profile',\n    icon: Icons.settings,\n    href: '#profile',\n    badge: true,\n  },\n];\nfunction Phone({ children, title }: { children: ReactNode; title?: string }) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title ?? 'Home'}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nfunction ButtonsDemo() {\n  const [screen, setScreen] = useState('home');\n  const tabs: BottomNavItem[] = items.map(({ href: _href, ...item }) => item);\n  const current = tabs.find((item) => item.id === screen)!;\n  return (\n    <Phone title={current.label}>\n      <BottomNav items={tabs} value={screen} onSelect={setScreen} />\n    </Phone>\n  );\n}\nexport function Example() {\n  return <ButtonsDemo />;\n}"
+    },
+    {
+      "id": "TresDestinos",
+      "label": "Three destinations",
+      "description": "",
+      "code": "import { BottomNav } from '@refy-design/web';\nimport type { BottomNavItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { ReactNode } from 'react';\nfunction Phone({ children, title }: { children: ReactNode; title?: string }) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title ?? 'Home'}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nconst items: BottomNavItem[] = [\n  { id: 'home', label: 'Home', icon: Icons.dashboard, href: '#home' },\n  { id: 'search', label: 'Search', icon: Icons.search, href: '#search' },\n  { id: 'inbox', label: 'Inbox', icon: Icons.bell, href: '#inbox', badge: 3 },\n  {\n    id: 'profile',\n    label: 'Profile',\n    icon: Icons.settings,\n    href: '#profile',\n    badge: true,\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof BottomNav>, 'items' | 'defaultValue'> = {\n    items: items.slice(0, 3).map((item) => ({ ...item, badge: undefined })),\n    defaultValue: 'home',\n  };\n  return (\n    <Phone>\n      <BottomNav {...args} />\n    </Phone>\n  );\n}"
+    },
+    {
+      "id": "CincoDestinos",
+      "label": "Five destinations",
+      "description": "",
+      "code": "import { BottomNav } from '@refy-design/web';\nimport type { BottomNavItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { ReactNode } from 'react';\nfunction Phone({ children, title }: { children: ReactNode; title?: string }) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title ?? 'Home'}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nconst items: BottomNavItem[] = [\n  { id: 'home', label: 'Home', icon: Icons.dashboard, href: '#home' },\n  { id: 'search', label: 'Search', icon: Icons.search, href: '#search' },\n  { id: 'inbox', label: 'Inbox', icon: Icons.bell, href: '#inbox', badge: 3 },\n  {\n    id: 'profile',\n    label: 'Profile',\n    icon: Icons.settings,\n    href: '#profile',\n    badge: true,\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof BottomNav>, 'items' | 'defaultValue'> = {\n    items: [\n      ...items.slice(0, 2),\n      {\n        id: 'projects',\n        label: 'Projects',\n        icon: Icons.projects,\n        href: '#projects',\n        badge: 120,\n      },\n      { id: 'inbox', label: 'Notifications', icon: Icons.bell, href: '#inbox' },\n      {\n        id: 'settings',\n        label: 'Settings',\n        icon: Icons.settings,\n        href: '#settings',\n        disabled: true,\n      },\n    ],\n    defaultValue: 'home',\n  };\n  return (\n    <Phone>\n      <BottomNav {...args} />\n    </Phone>\n  );\n}"
+    }
+  ]
+}

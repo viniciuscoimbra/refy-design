@@ -5,7 +5,7 @@
     "howToUse": [
       "Use it at the top of a flow split into steps that follow an order: sign-up, checkout, onboarding.",
       "Pass the `steps` and the `current` one. By default people can go back to done steps but not skip ahead; `allowFutureNavigation` lets them.",
-      "Give the flow a `label` (\"Create account\"), which is announced with the progress. On narrow screens it turns compact by itself.",
+      "Give the flow a `label` (\"Create account\"), which names the progress for screen readers. When the step names no longer fit, it turns compact by itself: \"Step 2 of 7\", the step name, one segment per step, the next step and a list to go back.",
       "Check the fields of a step before moving on: the stepper does not validate."
     ],
     "alternatives": [
@@ -38,8 +38,7 @@
   "selected": "Horizontal",
   "import": "import { WizardStepper } from '@refy-design/web';",
   "composition": [
-    "IconButton",
-    "ProgressBar"
+    "IconButton"
   ],
   "api": [
     {
@@ -68,7 +67,7 @@
           "defaultValue": "\"auto\"",
           "type": "\"horizontal\" | \"auto\" | \"compact\" | undefined",
           "required": false,
-          "description": "`auto` goes compact through a container query; the other options force the layout."
+          "description": "`auto` switches to compact when the steps no longer fit their labels; the other options force the layout."
         },
         {
           "name": "allowFutureNavigation",

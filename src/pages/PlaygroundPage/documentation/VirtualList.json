@@ -1,0 +1,269 @@
+{
+  "id": "VirtualList",
+  "description": "Long list that draws only the rows in view, for thousands of items such as logs, inboxes and catalogs: fixed or measured row heights, scroll to any row, keyboard focus that survives scrolling, and loading more near the end.",
+  "usage": {
+    "howToUse": [
+      "Use it for lists with hundreds or thousands of rows, such as a log, an inbox or a catalog: pass `items`, `renderItem`, `getKey` with a stable id and `label` for screen readers. Only the rows in view, plus `overscan`, are in the page.",
+      "When every row has the same height, set `itemHeight`: it is the fastest mode and scrolling to a row is exact. When rows differ, leave it out and set `estimateHeight` close to the usual height; each row is measured once it is drawn.",
+      "Keep each row simple and without its own scroll. With `selectable`, rows become options of a single-choice list, so do not put buttons or links inside them.",
+      "Load the next page in `onEndReached`: it is called once per length of `items` when the view gets near the end. Set `loading` while it runs, so the list shows and announces it, and `hasMore={false}` when there is nothing left.",
+      "Use the ref to call `scrollToIndex(index, { align })`, e.g. to bring a chosen row into view. The scroll is smooth unless the person asked for reduced motion.",
+      "Pass `emptyState` with what to do next when there are no items; without it the list says \"Nothing here yet\"."
+    ],
+    "alternatives": [
+      "Up to a few hundred rows with columns, sorting or filters: Table.",
+      "Pages of results the person moves through on purpose: Pagination.",
+      "Cards of different heights in columns: Masonry."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the list, onto the last row in focus, and out of it in one step."
+      },
+      {
+        "keys": "`↑` `↓`",
+        "action": "Moves to the row above or below; the list scrolls to show it."
+      },
+      {
+        "keys": "`PageUp` / `PageDown`",
+        "action": "Moves one screen of rows up or down."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to the first or the last row, even if it was never drawn."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Picks the row, when the list is selectable."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "VirtualList",
+  "selected": "Padrao",
+  "import": "import { VirtualList } from '@refy-design/web';",
+  "composition": [
+    "Spinner"
+  ],
+  "api": [
+    {
+      "name": "VirtualList",
+      "props": [
+        {
+          "name": "items",
+          "type": "T[]",
+          "required": true,
+          "description": "All items, even the thousands that are not drawn."
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: T, index: number) => ReactNode",
+          "required": true,
+          "description": "Draws one row. Only the rows in view, plus `overscan`, are drawn."
+        },
+        {
+          "name": "getKey",
+          "type": "((item: T, index: number) => VirtualListKey) | undefined",
+          "required": false,
+          "description": "Stable key of each item. Default: the index."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the list, e.g. \"Messages\"."
+        },
+        {
+          "name": "itemHeight",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Height of every row in px. When rows differ, leave it out: each row is measured."
+        },
+        {
+          "name": "estimateHeight",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Height in px assumed for a row before it is measured. Default 48."
+        },
+        {
+          "name": "overscan",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Rows drawn above and below the view so that scrolling never shows a gap. Default 4."
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Height of the visible area in px. Default 400."
+        },
+        {
+          "name": "selectable",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns the list into a single-choice list: a click, `Enter` or `Space` picks the row."
+        },
+        {
+          "name": "selectedKey",
+          "type": "VirtualListKey | null | undefined",
+          "required": false,
+          "description": "Key of the picked row, when the parent controls it. `null` picks none."
+        },
+        {
+          "name": "defaultSelectedKey",
+          "type": "VirtualListKey | null | undefined",
+          "required": false,
+          "description": "Row picked at first, when the parent does not control it."
+        },
+        {
+          "name": "onSelect",
+          "type": "((item: T, key: VirtualListKey, index: number) => void) | undefined",
+          "required": false,
+          "description": "Called with the item, its key and its index when a row is picked."
+        },
+        {
+          "name": "onEndReached",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called once per length of `items` when the view gets near the end. Load the next page here."
+        },
+        {
+          "name": "endReachedThreshold",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many rows before the end call `onEndReached`. Default 5."
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "More items are coming: shows and announces \"Loading more…\" at the end."
+        },
+        {
+          "name": "hasMore",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "`false` when there is nothing left to load: `onEndReached` stops. Default `true`."
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown instead of the list when `items` is empty. Default \"Nothing here yet\", from the locale."
+        },
+        {
+          "name": "ref",
+          "type": "Ref<VirtualListHandle> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { VirtualList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\ninterface Row {\n  id: number;\n  title: string;\n  detail: string;\n}\nconst subjects = [\n  'Invoice sent',\n  'Build finished',\n  'New comment',\n  'Order shipped',\n  'Password changed',\n  'Report ready',\n];\nconst makeRows = (count: number, from = 0): Row[] =>\n  Array.from({ length: count }, (_, i) => {\n    const n = from + i + 1;\n    return {\n      id: n,\n      title: `${subjects[n % subjects.length]} #${n}`,\n      detail: `Event ${n} of the activity log`,\n    };\n  });\nconst tenThousand = makeRows(10000);\nconst row: CSSProperties = {\n  display: 'grid',\n  alignContent: 'center',\n  gap: 2,\n  height: '100%',\n  padding: '0 var(--space-4)',\n  borderBottom: '1px solid var(--line)',\n  boxSizing: 'border-box',\n};\nconst muted: CSSProperties = { color: 'var(--ink-3)', fontSize: 'var(--text-xs)' };\nconst renderRow = (item: Row) => (\n  <div style={row}>\n    <span style={{ color: 'var(--ink-1)' }}>{item.title}</span>\n    <span style={muted}>{item.detail}</span>\n  </div>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VirtualList>,\n    'items' | 'renderItem' | 'getKey' | 'label' | 'itemHeight' | 'height'\n  > = {\n    items: tenThousand,\n    renderItem: renderRow as (item: unknown, index: number) => React.ReactNode,\n    getKey: (item: unknown) => (item as Row).id,\n    label: 'Activity log',\n    itemHeight: 56,\n    height: 420,\n  };\n  return <VirtualList {...args} />;\n}"
+    },
+    {
+      "id": "AlturaVariavel",
+      "label": "Variable height",
+      "description": "",
+      "code": "import { VirtualList } from '@refy-design/web';\nimport type { CSSProperties } from 'react';\nconst lengths = [\n  'Can we move the review to Thursday?',\n  'The new build is on staging. I checked the sign-in flow, the settings page and the export, and all three work. The only thing left is the empty state of the reports page, which still shows the old illustration.',\n  'Done.',\n  'I left two comments on the draft: one about the order of the sections and one about the chart colors in dark mode.',\n];\nconst messages = Array.from({ length: 2000 }, (_, i) => ({\n  id: i + 1,\n  author: ['Ana', 'Bruno', 'Carla', 'Diego'][i % 4],\n  text: lengths[(i * 7) % lengths.length],\n}));\nexport function Example() {\n  return (\n    <VirtualList\n      items={messages}\n      getKey={(m) => m.id}\n      label=\"Messages\"\n      estimateHeight={72}\n      height={420}\n      renderItem={(m) => (\n        <div\n          style={{\n            padding: 'var(--space-3) var(--space-4)',\n            borderBottom: '1px solid var(--line)',\n          }}\n        >\n          <div\n            style={{\n              color: 'var(--ink-1)',\n              fontWeight: 'var(--weight-medium, 500)' as CSSProperties['fontWeight'],\n            }}\n          >\n            {m.author}\n          </div>\n          <p style={{ margin: 'var(--space-1) 0 0' }}>{m.text}</p>\n        </div>\n      )}\n    />\n  );\n}"
+    },
+    {
+      "id": "Selecionavel",
+      "label": "Selectable",
+      "description": "",
+      "code": "import { VirtualList } from '@refy-design/web';\nimport type { CSSProperties } from 'react';\nimport { useState } from 'react';\nconst countries = [\n  'Argentina',\n  'Brazil',\n  'Canada',\n  'Chile',\n  'Colombia',\n  'France',\n  'Germany',\n  'Japan',\n  'Mexico',\n  'Portugal',\n  'Spain',\n  'Uruguay',\n];\nconst cities = Array.from({ length: 5000 }, (_, i) => ({\n  id: `c${i + 1}`,\n  name: `City ${i + 1}`,\n  country: countries[i % countries.length],\n}));\nconst row: CSSProperties = {\n  display: 'grid',\n  alignContent: 'center',\n  gap: 2,\n  height: '100%',\n  padding: '0 var(--space-4)',\n  borderBottom: '1px solid var(--line)',\n  boxSizing: 'border-box',\n};\nconst muted: CSSProperties = { color: 'var(--ink-3)', fontSize: 'var(--text-xs)' };\nfunction SelectableDemo() {\n  const [picked, setPicked] = useState<string | null>('c3');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <VirtualList\n        items={cities}\n        getKey={(c) => c.id}\n        label=\"Cities\"\n        selectable\n        selectedKey={picked}\n        onSelect={(_, key) => setPicked(String(key))}\n        itemHeight={44}\n        height={360}\n        renderItem={(c) => (\n          <div\n            style={{\n              ...row,\n              display: 'flex',\n              alignItems: 'center',\n              justifyContent: 'space-between',\n              gap: 'var(--space-3)',\n            }}\n          >\n            <span>{c.name}</span>\n            <span style={muted}>{c.country}</span>\n          </div>\n        )}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-2)' }}>\n        Picked: {cities.find((c) => c.id === picked)?.name ?? 'none'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <SelectableDemo />;\n}"
+    },
+    {
+      "id": "CarregarMais",
+      "label": "Load more",
+      "description": "",
+      "code": "import { VirtualList } from '@refy-design/web';\nimport type { CSSProperties } from 'react';\nimport { useCallback } from 'react';\nimport { useState } from 'react';\ninterface Row {\n  id: number;\n  title: string;\n  detail: string;\n}\nconst subjects = [\n  'Invoice sent',\n  'Build finished',\n  'New comment',\n  'Order shipped',\n  'Password changed',\n  'Report ready',\n];\nconst makeRows = (count: number, from = 0): Row[] =>\n  Array.from({ length: count }, (_, i) => {\n    const n = from + i + 1;\n    return {\n      id: n,\n      title: `${subjects[n % subjects.length]} #${n}`,\n      detail: `Event ${n} of the activity log`,\n    };\n  });\nconst row: CSSProperties = {\n  display: 'grid',\n  alignContent: 'center',\n  gap: 2,\n  height: '100%',\n  padding: '0 var(--space-4)',\n  borderBottom: '1px solid var(--line)',\n  boxSizing: 'border-box',\n};\nconst muted: CSSProperties = { color: 'var(--ink-3)', fontSize: 'var(--text-xs)' };\nconst renderRow = (item: Row) => (\n  <div style={row}>\n    <span style={{ color: 'var(--ink-1)' }}>{item.title}</span>\n    <span style={muted}>{item.detail}</span>\n  </div>\n);\nfunction LoadMoreDemo() {\n  const [items, setItems] = useState(() => makeRows(40));\n  const [loading, setLoading] = useState(false);\n  const total = 200;\n  const loadMore = useCallback(() => {\n    setLoading(true);\n    window.setTimeout(() => {\n      setItems((prev) => [...prev, ...makeRows(40, prev.length)]);\n      setLoading(false);\n    }, 600);\n  }, []);\n  return (\n    <VirtualList\n      items={items}\n      getKey={(r) => r.id}\n      label=\"Activity log\"\n      itemHeight={56}\n      height={420}\n      renderItem={renderRow}\n      onEndReached={loadMore}\n      loading={loading}\n      hasMore={items.length < total}\n    />\n  );\n}\nexport function Example() {\n  return <LoadMoreDemo />;\n}"
+    },
+    {
+      "id": "IrParaLinha",
+      "label": "Scroll to a row",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { VirtualList } from '@refy-design/web';\nimport type { VirtualListHandle } from '@refy-design/web';\nimport type { CSSProperties } from 'react';\nimport { useRef } from 'react';\ninterface Row {\n  id: number;\n  title: string;\n  detail: string;\n}\nconst subjects = [\n  'Invoice sent',\n  'Build finished',\n  'New comment',\n  'Order shipped',\n  'Password changed',\n  'Report ready',\n];\nconst makeRows = (count: number, from = 0): Row[] =>\n  Array.from({ length: count }, (_, i) => {\n    const n = from + i + 1;\n    return {\n      id: n,\n      title: `${subjects[n % subjects.length]} #${n}`,\n      detail: `Event ${n} of the activity log`,\n    };\n  });\nconst tenThousand = makeRows(10000);\nconst row: CSSProperties = {\n  display: 'grid',\n  alignContent: 'center',\n  gap: 2,\n  height: '100%',\n  padding: '0 var(--space-4)',\n  borderBottom: '1px solid var(--line)',\n  boxSizing: 'border-box',\n};\nconst muted: CSSProperties = { color: 'var(--ink-3)', fontSize: 'var(--text-xs)' };\nconst renderRow = (item: Row) => (\n  <div style={row}>\n    <span style={{ color: 'var(--ink-1)' }}>{item.title}</span>\n    <span style={muted}>{item.detail}</span>\n  </div>\n);\nfunction JumpDemo() {\n  const list = useRef<VirtualListHandle>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>\n        <Button\n          variant=\"secondary\"\n          onClick={() => list.current?.scrollToIndex(0, { align: 'start' })}\n        >\n          First row\n        </Button>\n        <Button\n          variant=\"secondary\"\n          onClick={() => list.current?.scrollToIndex(4999, { align: 'center' })}\n        >\n          Go to row 5,000\n        </Button>\n        <Button\n          variant=\"secondary\"\n          onClick={() => list.current?.scrollToIndex(9999, { align: 'end' })}\n        >\n          Last row\n        </Button>\n      </div>\n      <VirtualList\n        ref={list}\n        items={tenThousand}\n        getKey={(r) => r.id}\n        label=\"Activity log\"\n        itemHeight={56}\n        height={420}\n        renderItem={renderRow}\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <JumpDemo />;\n}"
+    },
+    {
+      "id": "Vazio",
+      "label": "Empty",
+      "description": "",
+      "code": "import { VirtualList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\ninterface Row {\n  id: number;\n  title: string;\n  detail: string;\n}\nconst row: CSSProperties = {\n  display: 'grid',\n  alignContent: 'center',\n  gap: 2,\n  height: '100%',\n  padding: '0 var(--space-4)',\n  borderBottom: '1px solid var(--line)',\n  boxSizing: 'border-box',\n};\nconst muted: CSSProperties = { color: 'var(--ink-3)', fontSize: 'var(--text-xs)' };\nconst renderRow = (item: Row) => (\n  <div style={row}>\n    <span style={{ color: 'var(--ink-1)' }}>{item.title}</span>\n    <span style={muted}>{item.detail}</span>\n  </div>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VirtualList>,\n    'items' | 'renderItem' | 'getKey' | 'label' | 'itemHeight' | 'height' | 'emptyState'\n  > = {\n    items: [],\n    renderItem: renderRow as (item: unknown, index: number) => React.ReactNode,\n    getKey: (item: unknown) => (item as Row).id,\n    label: 'Activity log',\n    itemHeight: 56,\n    height: 420,\n    emptyState: 'No events in the last 30 days.',\n  };\n  return <VirtualList {...args} />;\n}"
+    }
+  ]
+}

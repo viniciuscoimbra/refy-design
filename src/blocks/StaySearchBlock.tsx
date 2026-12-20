@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { CalendarDayInfo, DateRange, FilterBarItem } from "../index";
 import { Button, Calendar, Checkbox, D3Chart, Drawer, EntityCard, FilterBar, Range, Segmented, useLocale } from "../index";
 import { neighborhoodFeatureCollection } from "./neighborhoods.geojson";
@@ -86,6 +88,40 @@ const amenityOptions: { id: Amenity; label: string }[] = [
 ];
 const SMALL = "(max-width: 640px)";
 
+/**
+ * Puts the price pins in an HTML layer over the map. The map is a picture to screen readers
+ * (role="img"), so buttons drawn inside it could not be reached; over it, each pin is a real button.
+ */
+function PinLayer({ label, children }: { label: string; children: ReactNode }) {
+  const anchor = useRef<SVGGElement>(null);
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const plot = anchor.current?.ownerSVGElement?.parentElement;
+    if (!plot) return;
+    const layer = document.createElement("div");
+    layer.className = styles.pinLayer;
+    plot.appendChild(layer);
+    setHost(layer);
+    return () => {
+      layer.remove();
+      setHost(null);
+    };
+  }, []);
+  // React events still bubble to the map through the portal; the pins keep their keys and focus to themselves.
+  const stop = (event: { stopPropagation: () => void }) => event.stopPropagation();
+  return (
+    <g ref={anchor}>
+      {host &&
+        createPortal(
+          <div role="group" aria-label={label} onKeyDown={stop} onFocus={stop} onBlur={stop} onClick={stop} onPointerMove={stop}>
+            {children}
+          </div>,
+          host,
+        )}
+    </g>
+  );
+}
+
 export function StaySearchBlock() {
   const locale = useLocale();
   const money = useMemo(() => {
@@ -104,10 +140,12 @@ export function StaySearchBlock() {
   const [datesOpen, setDatesOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [pointed, setPointed] = useState<string | null>(null);
+  const [pinFocus, setPinFocus] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [mapDistrict, setMapDistrict] = useState<string | null>(null);
   const [small, setSmall] = useState(false);
   const mapRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const resultsId = useId();
   const mapId = useId();
 
@@ -173,6 +211,13 @@ export function StaySearchBlock() {
     const text = money(low);
     return { text, label: `${text} per night`, tone: low === cheapest ? "positive" : "default" };
   };
+  // A sold-out night cannot be a check-in. It can still be the check-out right after a free stretch,
+  // because nobody sleeps there that night.
+  const soldOutOff = (date: Date) => {
+    if (!isSoldOut(date)) return false;
+    if (!range.start || range.end || date <= range.start) return true;
+    return nightsOf({ start: range.start, end: date }).some(isSoldOut);
+  };
   const chooseDates = (value: DateRange) => {
     if (value.start && !value.end && isSoldOut(value.start)) {
       setDateNote("That night is sold out. Pick another check-in date.");
@@ -197,6 +242,29 @@ export function StaySearchBlock() {
     setSelected(stay.id);
     setMapOpen(true);
     requestAnimationFrame(() => mapRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  };
+
+  // Price pins: one Tab stop, arrows move between them, Enter goes to the stay's card.
+  const pinId = results.some((stay) => stay.id === pinFocus) ? pinFocus : (results[0]?.id ?? null);
+  const goToCard = (stay: Stay) => {
+    const card = listRef.current?.querySelector<HTMLElement>(`[data-card="${stay.id}"]`);
+    card?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    card?.focus({ preventScroll: true });
+  };
+  const onPinKey = (event: KeyboardEvent<HTMLButtonElement>, stay: Stay) => {
+    const index = results.indexOf(stay);
+    const last = results.length - 1;
+    const next =
+      event.key === "ArrowRight" || event.key === "ArrowDown" ? Math.min(last, index + 1)
+      : event.key === "ArrowLeft" || event.key === "ArrowUp" ? Math.max(0, index - 1)
+      : event.key === "Home" ? 0
+      : event.key === "End" ? last
+      : null;
+    if (next === null) return;
+    event.preventDefault();
+    const target = results[next];
+    setPinFocus(target.id);
+    event.currentTarget.parentElement?.querySelector<HTMLElement>(`[data-stay="${target.id}"]`)?.focus();
   };
 
   const priceControl = (
@@ -264,40 +332,48 @@ export function StaySearchBlock() {
       type="geo"
       features={featuresFor((district) => results.filter((stay) => stay.district === district).length)}
       title="Stays on the map"
-      label="Map of the districts with the price of each stay. Use the arrow keys to move between districts."
+      label="Map of the districts with the price of each stay. Use the arrow keys to move between districts, then Tab to the prices and Enter to open a stay's card."
       height={small ? 260 : 340}
       legend={false}
       showTitle={false}
       dataTable="disclosure"
       onHover={(datum) => setMapDistrict(datum ? String(datum.id) : null)}
       colorScale={(value) => (Number(value) > 0 ? "var(--primary-soft)" : "var(--surface-container-high)")}
-      renderOverlay={({ scene, width: mapWidth }) => (
-        <g className={styles.pins} aria-hidden="true">
+      renderOverlay={({ scene, width: mapWidth, height: mapHeight }) => (
+        <PinLayer label="Prices of the stays">
           {scene.marks.flatMap((mark) => {
             const here = results.filter((stay) => stay.district === mark.id);
             const k = mapWidth / 414;
             return here.map((stay) => {
               const text = money(priceOf(stay).perNight);
-              const width = text.length * 7.5 + 18;
               const x = (mark.x ?? 0) + stay.pin[0] * k;
               const y = (mark.y ?? 0) + stay.pin[1] * k;
               return (
-                <g
+                <button
                   key={stay.id}
+                  type="button"
                   className={styles.pin}
-                  transform={`translate(${x} ${y})`}
+                  style={{ left: `${(x / mapWidth) * 100}%`, top: `${(y / mapHeight) * 100}%` }}
+                  tabIndex={stay.id === pinId ? 0 : -1}
+                  aria-label={`${stay.title}, ${text} per night`}
                   data-on={highlighted(stay) || undefined}
                   data-stay={stay.id}
                   onPointerEnter={() => setPointed(stay.id)}
                   onPointerLeave={() => setPointed(null)}
+                  onFocus={() => {
+                    setPinFocus(stay.id);
+                    setPointed(stay.id);
+                  }}
+                  onBlur={() => setPointed(null)}
+                  onKeyDown={(event) => onPinKey(event, stay)}
+                  onClick={() => goToCard(stay)}
                 >
-                  <rect x={-width / 2} y={-12} width={width} height={24} rx={12} />
-                  <text>{text}</text>
-                </g>
+                  {text}
+                </button>
               );
             });
           })}
-        </g>
+        </PinLayer>
       )}
       tooltip={{
         render: (datum) => {
@@ -363,7 +439,7 @@ export function StaySearchBlock() {
         </section>
         <div className={styles.results}>
           {results.length ? (
-            <ul className={styles.list}>
+            <ul ref={listRef} className={styles.list}>
               {results.map((stay) => {
                 const { total, perNight } = priceOf(stay);
                 return (
@@ -377,6 +453,8 @@ export function StaySearchBlock() {
                     <EntityCard
                       className={styles.card}
                       data-on={highlighted(stay) || undefined}
+                      data-card={stay.id}
+                      tabIndex={-1}
                       image={stay.photo}
                       imageAlt={stay.alt}
                       badge={stay.freeCancellation ? "Free cancellation" : undefined}
@@ -427,6 +505,7 @@ export function StaySearchBlock() {
             min={firstDay}
             max={lastDay}
             dayInfo={dayInfo}
+            isDateDisabled={soldOutOff}
           />
           <p className={styles.note} role="status">
             {dateNote}

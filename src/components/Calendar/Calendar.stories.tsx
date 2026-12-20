@@ -131,3 +131,13 @@ export const PricePerNight: Story = {
     );
   },
 };
+
+/** Single days turned off with `isDateDisabled`, such as holidays: they stay focusable, are read as unavailable and cannot be picked. */
+export const UnavailableDays: Story = {
+  name: "Unavailable days",
+  args: {
+    mode: "single",
+    defaultMonth: new Date(2027, 2, 1),
+    isDateDisabled: (date: Date) => date.getDay() === 0 || [8, 19].includes(date.getDate()),
+  },
+};

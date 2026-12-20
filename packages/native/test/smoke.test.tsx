@@ -1232,6 +1232,59 @@ test("UptimeBar calcula a disponibilidade, passa de dia em dia pelo leitor de te
   act(() => { tree.unmount(); });
 });
 
+test("VirtualList desenha poucas linhas de 10.000, usa getItemLayout, escolhe, carrega mais e rola pelo ref", () => {
+  const { VirtualList } = require("../src");
+  const { FlatList, AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const rows = Array.from({ length: 10000 }, (_, i) => ({ id: i + 1, title: `Linha ${i + 1}` }));
+  const ref = { current: null as null | { scrollToIndex: (i: number, o?: object) => void } };
+  const log: unknown[] = [];
+  const draw = (r: { title: string }) => <Text>{r.title}</Text>;
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><VirtualList ref={ref} items={rows} getKey={(r: { id: number }) => r.id} label="Registro" itemHeight={50} height={400} renderItem={draw} /></RefyProvider>); });
+  const flat = () => tree.root.findByType(FlatList);
+  expect(flat().props.accessibilityLabel).toBe("Registro");
+  expect(flat().props.getItemLayout(null, 7)).toEqual({ length: 50, offset: 350, index: 7 });
+  const drawn = tree.root.findAllByType(Text).length;
+  expect(drawn).toBeGreaterThan(0);
+  expect(drawn).toBeLessThan(100);
+  const scrollToIndex = jest.fn();
+  (tree.root.findByType(FlatList).instance as { scrollToIndex: unknown }).scrollToIndex = scrollToIndex;
+  act(() => { ref.current!.scrollToIndex(4999, { align: "center", smooth: false }); });
+  expect(scrollToIndex).toHaveBeenCalledWith({ index: 4999, viewPosition: 0.5, animated: false });
+
+  // Selecionável: botão com estado selecionado; altura variável não usa getItemLayout.
+  const cities = [{ id: "a", title: "Cidade A" }, { id: "b", title: "Cidade B" }];
+  act(() => { tree.update(<RefyProvider><VirtualList key="cidades" items={cities} getKey={(r: { id: string }) => r.id} label="Cidades" selectable defaultSelectedKey="a" onSelect={(_: unknown, key: string) => log.push(key)} renderItem={draw} /></RefyProvider>); });
+  expect(flat().props.getItemLayout).toBeUndefined();
+  const options = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button");
+  expect(options().map((o) => o.props.accessibilityState.selected)).toEqual([true, false]);
+  act(() => { options()[1].props.onClick({}); });
+  expect(log).toEqual(["b"]);
+  expect(options().map((o) => o.props.accessibilityState.selected)).toEqual([false, true]);
+
+  // Carregar mais: uma chamada por tamanho, anúncio ao carregar e ao terminar, para quando hasMore é false.
+  const more = jest.fn();
+  const page = (items: typeof rows, loading: boolean, hasMore = true) => <RefyProvider><VirtualList items={items} getKey={(r: { id: number }) => r.id} label="Registro" itemHeight={50} renderItem={draw} onEndReached={more} loading={loading} hasMore={hasMore} /></RefyProvider>;
+  act(() => { tree.update(page(rows.slice(0, 40), false)); });
+  act(() => { flat().props.onEndReached(); flat().props.onEndReached(); });
+  expect(more).toHaveBeenCalledTimes(1);
+  act(() => { tree.update(page(rows.slice(0, 40), true)); });
+  expect(announce).toHaveBeenLastCalledWith("Carregando mais…");
+  expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("Carregando mais…");
+  act(() => { flat().props.onEndReached(); });
+  expect(more).toHaveBeenCalledTimes(1);
+  act(() => { tree.update(page(rows.slice(0, 80), false, false)); });
+  expect(announce).toHaveBeenLastCalledWith("Mais 40 itens carregados");
+  act(() => { flat().props.onEndReached(); });
+  expect(more).toHaveBeenCalledTimes(1);
+
+  // Vazio: mensagem padrão em português.
+  act(() => { tree.update(<RefyProvider><VirtualList items={[]} label="Registro" renderItem={draw} /></RefyProvider>); });
+  expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("Nada por aqui ainda");
+  act(() => { tree.unmount(); });
+});
+
 test("Reactions anuncia contagem e quem reagiu, alterna, esconde além do max e adiciona pelo seletor", () => {
   const { Reactions, reactionUsers } = require("../src");
   const log: string[] = [];
@@ -1255,6 +1308,108 @@ test("Reactions anuncia contagem e quem reagiu, alterna, esconde além do max e 
   act(() => { byLabel("🚀").props.onClick({}); });
   expect(log).toEqual(["toggle 🎉", "add 🚀"]);
   expect(reactionUsers({ emoji: "x", count: 1, users: ["Ana"] })).toBe("Ana");
+  act(() => { tree.unmount(); });
+});
+
+test("EmojiPicker troca de aba, busca por palavra-chave, guarda recentes e aplica o tom de pele", () => {
+  const { EmojiPicker, emojiResultsText } = require("../src");
+  const picked: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><EmojiPicker skinTones recentKey="teste-smoke" onSelect={(e: string) => picked.push(e)} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const tabs = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "tab");
+  const tab = (label: string) => tabs().find((n) => n.props.accessibilityLabel === label)!;
+  expect(tabs()).toHaveLength(8);
+  expect(tab("Carinhas").props.accessibilityState.selected).toBe(true);
+  act(() => { tab("Pessoas").props.onClick({}); });
+  expect(tab("Pessoas").props.accessibilityState.selected).toBe(true);
+  act(() => { byLabel("Médio").props.onClick({}); });
+  expect(byLabel("Médio").props.accessibilityState.checked).toBe(true);
+  act(() => { byLabel("thumbs up").props.onClick({}); });
+  act(() => { tree.root.findByType(TextInput).props.onChangeText("celebrate"); });
+  expect(tabs()).toHaveLength(0);
+  expect(byLabel("party popper")).toBeTruthy();
+  act(() => { byLabel("party popper").props.onClick({}); });
+  expect(picked).toEqual(["👍🏽", "🎉"]);
+  act(() => { tree.root.findByType(TextInput).props.onChangeText(""); });
+  expect(tabs()[0].props.accessibilityLabel).toBe("Recentes");
+  expect(emojiResultsText(2)).toBe("2 emoji encontrados");
+  act(() => { tree.unmount(); });
+});
+
+test("a lógica pura do EmojiPicker é cópia idêntica da web", () => {
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  expect(readFileSync(join(__dirname, "../src/pure/emojiData.ts"), "utf8")).toBe(readFileSync(join(__dirname, "../../../src/components/EmojiPicker/emojiData.ts"), "utf8"));
+});
+
+test("Reactions com picker=\"full\" abre o EmojiPicker e adiciona pela busca", () => {
+  const { Reactions } = require("../src");
+  const added: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Reactions reactions={[{ emoji: "👍", count: 1 }]} picker="full" onAdd={(e: string) => added.push(e)} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  act(() => { byLabel("Adicionar reação").props.onClick({}); });
+  act(() => { tree.root.findByType(TextInput).props.onChangeText("rocket"); });
+  act(() => { byLabel("rocket").props.onClick({}); });
+  expect(added).toEqual(["🚀"]);
+  act(() => { tree.unmount(); });
+});
+
+test("CommentThread lê autor e data relativa, responde, edita, exclui com confirmação e reage", () => {
+  const { CommentThread, commentRelativeTime } = require("../src");
+  const log: string[] = [];
+  const ana = { id: "ana", name: "Ana Souza" };
+  const comments = [
+    { id: "c1", author: { id: "bruno", name: "Bruno Lima" }, body: "Pode revisar?", createdAt: "2026-12-20T13:00:00Z", reactions: [{ emoji: "👍", count: 2 }],
+      replies: [{ id: "c2", author: ana, body: "Claro.", createdAt: "2026-12-20T14:10:00Z", edited: true }] },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => {
+    tree = create(<RefyProvider><CommentThread comments={comments} currentUser={ana} now="2026-12-20T15:00:00Z"
+      onReply={(body: string, parent: string | null) => log.push(`reply ${parent} ${body}`)}
+      onEdit={(id: string, body: string) => log.push(`edit ${id} ${body}`)}
+      onDelete={(id: string) => log.push(`delete ${id}`)}
+      onReact={(id: string, emoji: string) => log.push(`react ${id} ${emoji}`)} /></RefyProvider>);
+  });
+  const headers = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "header").map((n) => n.props.accessibilityLabel);
+  expect(headers()).toEqual(["Bruno Lima, há 2 horas", "Ana Souza, há 50 minutos, editado"]);
+  const byText = (text: string) => tree.root.findAll((n) => n.type === Text && [].concat(n.props.children).join("") === text);
+  const press = (text: string, index = 0) => {
+    let node = byText(text)[index];
+    while (node && !(typeof node.type === "string" && node.props.onClick)) node = node.parent!;
+    act(() => { node.props.onClick({}); });
+  };
+  // Responder abre o campo com o nome de quem está sendo respondido.
+  press("Responder");
+  const fields = () => tree.root.findAllByType(TextInput);
+  expect(fields()).toHaveLength(2);
+  act(() => { fields()[0].props.onChangeText("Vou ver hoje"); });
+  press("Responder", 2);
+  expect(log).toContain("reply c1 Vou ver hoje");
+  // Editar o próprio comentário.
+  press("Editar");
+  act(() => { fields()[0].props.onChangeText("Claro, hoje."); });
+  press("Salvar");
+  expect(log).toContain("edit c2 Claro, hoje.");
+  press("Excluir");
+  press("Excluir", 1);
+  expect(log).toContain("delete c2");
+  act(() => { tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === "👍 2 reações").props.onClick({}); });
+  expect(log).toContain("react c1 👍");
+  expect(commentRelativeTime(Date.parse("2026-12-19T12:00:00Z"), Date.parse("2026-12-20T15:00:00Z"))).toBe("ontem");
+  expect(commentRelativeTime(Date.parse("2026-12-20T14:59:40Z"), Date.parse("2026-12-20T15:00:00Z"))).toBe("agora mesmo");
+  act(() => { tree.unmount(); });
+});
+
+test("CommentThread mostra carregando e vazio sem campo quando não há currentUser", () => {
+  const { CommentThread } = require("../src");
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><CommentThread comments={[]} loading /></RefyProvider>); });
+  expect(tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Carregando comentários").props.accessibilityState.busy).toBe(true);
+  act(() => { tree.update(<RefyProvider><CommentThread comments={[]} /></RefyProvider>); });
+  expect(tree.root.findAllByType(Text).some((n) => n.props.children === "Nenhum comentário ainda")).toBe(true);
+  expect(tree.root.findAllByType(TextInput)).toHaveLength(0);
   act(() => { tree.unmount(); });
 });
 
@@ -1304,6 +1459,147 @@ test("VariantPicker mostra a escolha no título, lê esgotado e só escolhe a es
   expect(radios()[0].props.accessibilityState.disabled).toBe(false);
   act(() => { radios()[0].props.onClick({}); });
   expect(picked).toEqual(["mostarda", "g"]);
+  act(() => { tree.unmount(); });
+});
+
+test("BottomNav lê aviso no rótulo, marca a aba atual, troca no toque, põe a ação no meio e soma a área segura", () => {
+  const { BottomNav } = require("../src");
+  const picked: string[] = [];
+  const created: number[] = [];
+  const items = [
+    { id: "inicio", label: "Início", icon: null },
+    { id: "busca", label: "Busca", icon: null },
+    { id: "mensagens", label: "Mensagens", icon: null, badge: 120 },
+    { id: "perfil", label: "Perfil", icon: null, badge: true },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><BottomNav items={items} defaultValue="inicio" bottomInset={34} onSelect={(id: string) => picked.push(id)} action={{ label: "Nova publicação", icon: null, onSelect: () => created.push(1) }} /></RefyProvider>); });
+  const bar = tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "tabbar");
+  expect(bar.props.accessibilityLabel).toBe("Principal");
+  expect([].concat(bar.props.style).flat().find((s: { paddingBottom?: number } | null) => s && s.paddingBottom !== undefined)).toMatchObject({ paddingBottom: 34 });
+  const tabs = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "tab");
+  expect(tabs().map((tab) => tab.props.accessibilityLabel)).toEqual(["Início", "Busca", "Mensagens, 120 novidades", "Perfil, novidade"]);
+  expect(tabs()[0].props.accessibilityState).toEqual({ selected: true, disabled: false });
+  const texts = tree.root.findAllByType(Text).map((n) => n.props.children);
+  expect(texts).toContain("99+");
+  // A ação fica entre as duas metades: Início, Busca, ação, Mensagens, Perfil.
+  const order = tree.root.findAll((n) => typeof n.type === "string" && (n.props.accessibilityRole === "tab" || n.props.accessibilityRole === "button")).map((n) => n.props.accessibilityLabel);
+  expect(order[2]).toBe("Nova publicação");
+  act(() => { tabs()[2].props.onClick({}); });
+  expect(picked).toEqual(["mensagens"]);
+  expect(tabs()[2].props.accessibilityState.selected).toBe(true);
+  expect(tabs()[0].props.accessibilityState.selected).toBe(false);
+  act(() => { tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Nova publicação").props.onClick({}); });
+  expect(created).toEqual([1]);
+  act(() => { tree.unmount(); });
+});
+
+test("OverflowList mostra até maxVisible, o +N abre o Menu com os escondidos e colapsa do início", () => {
+  const { OverflowList } = require("../src");
+  const chosen: string[] = [];
+  const hiddenSeen: string[][] = [];
+  const items = ["Novo", "Baixar", "Compartilhar", "Arquivar", "Ajuda"].map((label) => ({ id: label.toLowerCase(), label }));
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><OverflowList label="Ações" items={items} maxVisible={2} onSelect={(id: string) => chosen.push(id)} onOverflowChange={(h: { id: string }[]) => hiddenSeen.push(h.map((i) => i.id))} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const buttons = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button").map((n) => n.props.accessibilityLabel);
+  expect(buttons()).toEqual(["Novo", "Baixar", "mais 3 itens"]);
+  expect(hiddenSeen).toEqual([["compartilhar", "arquivar", "ajuda"]]);
+  act(() => { byLabel("mais 3 itens").props.onClick({}); });
+  const menuItems = tree.root.findAll((n) => typeof n.type === "string" && n.props.role === "menuitem");
+  expect(menuItems.map((n) => n.props.accessibilityLabel)).toEqual(["Compartilhar", "Arquivar", "Ajuda"]);
+  act(() => { menuItems[1].props.onClick({}); });
+  expect(chosen).toEqual(["arquivar"]);
+  act(() => { byLabel("Novo").props.onClick({}); });
+  expect(chosen).toEqual(["arquivar", "novo"]);
+  act(() => { tree.update(<RefyProvider><OverflowList label="Trilha" items={items} maxVisible={2} collapseFrom="start" /></RefyProvider>); });
+  expect(buttons()).toEqual(["mais 3 itens", "Arquivar", "Ajuda"]);
+  act(() => { tree.unmount(); });
+});
+
+test("InlineEdit abre no toque, valida com erro anunciado, confirma, cancela e salva com Promise", async () => {
+  const { InlineEdit } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const confirmed: string[] = [];
+  const cancelled: number[] = [];
+  let tree!: ReturnType<typeof create>;
+  const element = (props: Record<string, unknown> = {}) => (
+    <RefyProvider><InlineEdit label="Título" defaultValue="Plano" validate={(v: string) => (v.trim() ? undefined : "O título não pode ficar vazio.")} onConfirm={(v: string) => { confirmed.push(v); }} onCancel={() => cancelled.push(1)} {...props} /></RefyProvider>
+  );
+  act(() => { tree = create(element()); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const input = () => tree.root.findByType(TextInput);
+  act(() => { byLabel("Editar título: Plano").props.onClick({}); });
+  expect(input().props.value).toBe("Plano");
+  act(() => { input().props.onChangeText("  "); });
+  act(() => { input().props.onSubmitEditing(); });
+  expect(announce).toHaveBeenCalledWith("O título não pode ficar vazio.");
+  expect(confirmed).toEqual([]);
+  act(() => { input().props.onChangeText("Plano novo"); });
+  act(() => { input().props.onSubmitEditing(); });
+  expect(confirmed).toEqual(["Plano novo"]);
+  expect(byLabel("Editar título: Plano novo")).toBeTruthy();
+  // Cancelar devolve o valor salvo; sair do campo confirma.
+  act(() => { byLabel("Editar título: Plano novo").props.onClick({}); });
+  act(() => { input().props.onChangeText("Descartado"); });
+  act(() => { byLabel("Cancelar").props.onClick({}); });
+  expect(cancelled).toEqual([1]);
+  expect(byLabel("Editar título: Plano novo")).toBeTruthy();
+  act(() => { byLabel("Editar título: Plano novo").props.onClick({}); });
+  act(() => { input().props.onChangeText("Pelo blur"); });
+  act(() => { input().props.onBlur(); });
+  expect(confirmed).toEqual(["Plano novo", "Pelo blur"]);
+  // Promise: rejeição mantém o campo aberto com o erro; sucesso fecha e anuncia "Salvo".
+  let finish!: (ok: boolean) => void;
+  act(() => { tree.update(element({ onConfirm: () => new Promise<void>((resolve, reject) => { finish = (ok) => (ok ? resolve() : reject("Servidor fora do ar.")); }) })); });
+  act(() => { byLabel("Editar título: Pelo blur").props.onClick({}); });
+  act(() => { input().props.onChangeText("Plano final"); });
+  act(() => { input().props.onSubmitEditing(); });
+  expect(input().props.editable).toBe(false);
+  expect(announce).toHaveBeenCalledWith("Salvando…");
+  await act(async () => { finish(false); });
+  expect(announce).toHaveBeenCalledWith("Servidor fora do ar.");
+  expect(input().props.editable).toBe(true);
+  act(() => { input().props.onSubmitEditing(); });
+  await act(async () => { finish(true); });
+  expect(announce).toHaveBeenCalledWith("Salvo");
+  expect(byLabel("Editar título: Plano final")).toBeTruthy();
+  // Vazio mostra o placeholder; desligado não abre.
+  act(() => { tree.update(<RefyProvider><InlineEdit label="Nota" defaultValue="" /></RefyProvider>); });
+  act(() => { tree.unmount(); });
+  act(() => { tree = create(<RefyProvider><InlineEdit label="Nota" defaultValue="" disabled /></RefyProvider>); });
+  expect(byLabel("Adicionar nota").props.accessibilityState).toEqual({ disabled: true });
+  act(() => { tree.unmount(); });
+});
+
+test("SortableList move com os botões e com as ações do leitor de tela, anuncia e respeita item fixo", () => {
+  const { SortableList } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const moves: [string[], { from: number; to: number }][] = [];
+  const items = [
+    { id: "a", label: "Pauta", disabled: true },
+    { id: "b", label: "Entrevistas" },
+    { id: "c", label: "Telas" },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><SortableList label="Tarefas" items={items} onReorder={(next: { id: string }[], move: { from: number; to: number }) => moves.push([next.map((i) => i.id), move])} /></RefyProvider>); });
+  const rows = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessible === true && Array.isArray(n.props.accessibilityActions));
+  expect(tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "list").props.accessibilityLabel).toBe("Tarefas");
+  expect(rows().map((r) => r.props.accessibilityLabel)).toEqual(["Pauta, posição 1 de 3", "Entrevistas, posição 2 de 3", "Telas, posição 3 de 3"]);
+  // Item fixo sem ações; nas pontas, só a ação que cabe.
+  expect(rows()[0].props.accessibilityActions).toEqual([]);
+  expect(rows()[2].props.accessibilityActions.map((a: { name: string }) => a.name)).toEqual(["moveUp"]);
+  act(() => { rows()[2].props.onAccessibilityAction({ nativeEvent: { actionName: "moveUp" } }); });
+  expect(moves).toEqual([[["a", "c", "b"], { from: 2, to: 1 }]]);
+  expect(announce).toHaveBeenCalledWith("Telas movido para a posição 2 de 3.");
+  const button = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && n.props.accessibilityLabel === label);
+  act(() => { button("Mover Telas para baixo").props.onClick({}); });
+  expect(moves[1]).toEqual([["a", "b", "c"], { from: 1, to: 2 }]);
+  expect(button("Mover Pauta para baixo").props.accessibilityState).toEqual({ disabled: true });
+  // Botões com alvo de 44 pt.
+  expect(button("Mover Entrevistas para cima").props.style).toEqual(expect.objectContaining({ width: 44, height: 44 }));
   act(() => { tree.unmount(); });
 });
 
@@ -1357,6 +1653,49 @@ test("SeatMap anuncia assento por extenso, não escolhe ocupado, respeita max e 
   act(() => { seat("Assento 12D, janela, disponível").props.onClick({}); });
   expect(live()).toBe("Você pode escolher até 2 assentos");
   expect(changes).toEqual([["12C"], ["12C", "12A"]]);
+  act(() => { tree.unmount(); });
+});
+
+test("SeatMap com passengers: assento do passageiro ativo, vez do próximo, troca no limite e anúncio", () => {
+  const { SeatMap } = require("../src");
+  const seen: Record<string, string>[] = [];
+  const rows = [
+    { label: "3", seats: [{ id: "3A", label: "3A" }, { id: "3B", label: "3B" }, null, { id: "3C", label: "3C" }, { id: "3D", label: "3D" }] },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><SeatMap rows={rows} passengers={[{ id: "a", name: "Ana" }, { id: "l", name: "Leo" }]} onAssignmentsChange={(v: Record<string, string>) => seen.push(v)} /></RefyProvider>); });
+  const seat = (re: RegExp) => tree.root.find((n) => typeof n.type === "string" && re.test(n.props.accessibilityLabel ?? "") && n.props.accessibilityRole === "button");
+  const radio = (name: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "radio" && n.props.accessibilityLabel.startsWith(name));
+  const live = () => tree.root.find((n) => n.type === Text && n.props.accessibilityLiveRegion === "polite").props.children;
+  expect(radio("Ana").props.accessibilityState.checked).toBe(true);
+  act(() => { seat(/^Assento 3A,/).props.onClick({}); });
+  expect(live()).toBe("Assento 3A para Ana");
+  expect(seat(/^Assento 3A,/).props.accessibilityLabel).toBe("Assento 3A, janela, de Ana, passageiro 1");
+  expect(radio("Leo").props.accessibilityState.checked).toBe(true);
+  act(() => { seat(/^Assento 3B,/).props.onClick({}); });
+  act(() => { seat(/^Assento 3C,/).props.onClick({}); });
+  expect(live()).toBe("Assento 3C para Leo");
+  expect(seen[seen.length - 1]).toEqual({ a: "3A", l: "3C" });
+  act(() => { radio("Ana").props.onClick({}); });
+  act(() => { seat(/^Assento 3A,/).props.onClick({}); });
+  expect(live()).toBe("Assento 3A liberado, Ana está sem assento");
+  act(() => { tree.unmount(); });
+});
+
+test("Calendar com isDateDisabled: dia desligado não escolhe e é lido como desativado; sem a prop, nada muda", () => {
+  const { Calendar } = require("../src");
+  const picked: Date[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Calendar defaultMonth={new Date(2027, 2, 1)} isDateDisabled={(d: Date) => d.getDate() === 19} onChange={(d: Date) => picked.push(d)} /></RefyProvider>); });
+  const day = (n: number) => tree.root.find((x) => typeof x.type === "string" && x.props.accessibilityRole === "button" && (x.props.accessibilityLabel ?? "").includes(` ${n} de março de 2027`));
+  expect(day(19).props.accessibilityState.disabled).toBe(true);
+  act(() => { day(19).props.onClick?.({}); });
+  expect(picked).toHaveLength(0);
+  act(() => { day(18).props.onClick({}); });
+  expect(picked).toHaveLength(1);
+  act(() => { tree.unmount(); });
+  act(() => { tree = create(<RefyProvider><Calendar defaultMonth={new Date(2027, 2, 1)} /></RefyProvider>); });
+  expect(day(19).props.accessibilityState.disabled).toBe(false);
   act(() => { tree.unmount(); });
 });
 
@@ -1489,4 +1828,39 @@ test("a lógica pura do DiffView é cópia idêntica da web", () => {
   const { readFileSync } = require("node:fs");
   const { join } = require("node:path");
   expect(readFileSync(join(__dirname, "../src/pure/diff.ts"), "utf8")).toBe(readFileSync(join(__dirname, "../../../src/components/DiffView/diff.ts"), "utf8"));
+});
+
+test("ImageGallery em destaque: a legenda sobre a miniatura quebra em até duas linhas em vez de cortar em uma", () => {
+  const { ImageGallery } = require("../src");
+  const images = [
+    { src: "https://example.com/a.jpg", alt: "Lamp on a desk", caption: "Natural oak, lit" },
+    { src: "https://example.com/b.jpg", alt: "Living room", caption: "In the living room" },
+    { src: "https://example.com/c.jpg", alt: "Reading corner", caption: "In the reading corner" },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><ImageGallery images={images} label="Lamp photos" layout="featured" /></RefyProvider>); });
+  const host = tree.root.findAll((node) => typeof node.props.onLayout === "function")[0];
+  act(() => host.props.onLayout({ nativeEvent: { layout: { width: 330, height: 330 } } }));
+  const caption = tree.root.findAll((node) => node.type === Text && node.props.children === "In the reading corner")[0];
+  expect(caption.props.numberOfLines).toBe(2);
+  act(() => { tree.unmount(); });
+});
+
+test("WizardStepper: uma marca de progresso, compacto com Etapa i de n, próxima e lista que volta", () => {
+  const { WizardStepper } = require("../src");
+  const steps = [{ id: "a", label: "Objetivo" }, { id: "b", label: "Detalhes" }, { id: "c", label: "Formato" }, { id: "d", label: "Revisão", disabled: true }];
+  const changes: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><WizardStepper variant="compact" label="Cadastro" steps={steps} current="b" onStepChange={(id: string) => changes.push(id)} /></RefyProvider>); });
+  const texts = () => tree.root.findAllByType(Text).map((node) => [].concat(node.props.children).join(""));
+  expect(texts()).toEqual(expect.arrayContaining(["Etapa 2 de 4", "Detalhes", "Próxima: Formato", "Todas as etapas"]));
+  expect(tree.root.findAll((node) => node.props.accessibilityRole === "progressbar")).toHaveLength(0);
+  const toggle = tree.root.findAll((node) => node.props.accessibilityRole === "button" && node.props.accessibilityState?.expanded === false)[0];
+  act(() => toggle.props.onPress());
+  const goal = tree.root.findAll((node) => node.props.accessibilityLabel === "Objetivo, concluída" && node.props.onPress)[0];
+  act(() => goal.props.onPress());
+  expect(changes).toEqual(["a"]);
+  act(() => { tree.update(<RefyProvider><WizardStepper variant="horizontal" steps={steps} current="c" /></RefyProvider>); });
+  const review = tree.root.findAll((node) => node.props.accessibilityLabel === "Revisão, indisponível" && node.props.accessibilityState)[0];
+  expect(review.props.accessibilityState.disabled).toBe(true);
 });

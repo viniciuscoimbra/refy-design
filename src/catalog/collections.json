@@ -242,6 +242,12 @@
     "VariantPicker": [
       "commerce"
     ],
+    "InlineEdit": [
+      "operations"
+    ],
+    "SortableList": [
+      "operations"
+    ],
     "TreeView": [
       "operations"
     ],
@@ -252,6 +258,12 @@
       "commerce"
     ],
     "Reactions": [
+      "conversation"
+    ],
+    "EmojiPicker": [
+      "conversation"
+    ],
+    "CommentThread": [
       "conversation"
     ],
     "StoryViewer": [

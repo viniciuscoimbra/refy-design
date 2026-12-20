@@ -25,6 +25,8 @@ export interface CalendarDayInfo {
 export interface CalendarCoreProps {
   /** Content under each day's number, such as the price per night. Return `undefined` for days without it. Without this prop the calendar keeps its usual size. */
   dayInfo?: (date: Date) => CalendarDayInfo | undefined;
+  /** Turns off single days, such as sold-out nights or holidays. Return `true` for a day that cannot be picked: it stays focusable, is read as unavailable and is skipped when clicked. Works with `min` and `max`. */
+  isDateDisabled?: (date: Date) => boolean;
   mode?: CalendarMode;
   value?: Date | null | DateRange;
   defaultValue?: Date | null | DateRange;

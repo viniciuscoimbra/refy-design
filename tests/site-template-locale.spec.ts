@@ -53,6 +53,9 @@ for (const [path, expected] of [
   ["templates/status-page-01", ["Status do serviço", "Atualizado em 18 de dez. de 2026, 14:20", "Incidente parcial: webhooks com atraso", "4 de 5 sistemas operam normalmente.", "Correção no ar", "Receba avisos de incidentes"]],
   ["templates/roadmap-01", ["Time de produto · primeiro trimestre", "Atualizado em 17 de fevereiro de 2027", "9 itens · 2 pedem atenção", "Roadmap do produto"]],
   ["templates/seat-select-01", ["Escolha um assento para cada passageiro", "Sem assento ainda", /Total dos assentos/, /R\$\s0,00/, /Assento 2B, Fileiras da frente, R\$\s119,00, disponível/]],
+  // Relógio fixo no template (18/12/2026): "há 3 dias" sai do Intl no idioma da página.
+  ["templates/discussion-01", ["Exportar para CSV esgota o tempo em espaços grandes", "Bruno Lima abriu esta discussão há 3 dias", "5 comentários", "Fechar discussão", "Detalhes da discussão", "4 pessoas", "Adicionar comentário"]],
+  ["templates/playlist-01", ["Foco de sexta", "6 faixas", "Reordenar Maré baixa", "Tocar Maré baixa, de Lia Duarte"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

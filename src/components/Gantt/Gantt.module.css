@@ -83,6 +83,10 @@
 .unit:first-child {
   border-left: 0;
 }
+.unitText {
+  display: inline-block;
+  flex: none;
+}
 .todayLabel {
   position: absolute;
   bottom: 4px;
@@ -316,10 +320,17 @@
 
 @container (max-width: 520px) {
   .scroller {
-    --gantt-name-width: 132px;
+    --gantt-name-width: 156px;
   }
   .owner {
     display: none;
+  }
+  /* No celular o nome quebra em até duas linhas em vez de virar reticências; a linha continua com 40px. */
+  .label {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    font-size: var(--text-xs);
+    line-height: 1.25;
   }
   .nameCell,
   .nameHead {

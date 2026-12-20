@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Badge, Button, IconButton, Slider } from "../index";
+import { Badge, Button, IconButton, Slider, SortableList } from "../index";
+import type { SortableItem } from "../index";
 import { photos } from "./photos";
 import styles from "./PlaylistBlock.module.css";
 
@@ -35,17 +36,22 @@ const tracks: PlaylistTrack[] = [
 ];
 const clock = (value: number) => `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, "0")}`;
 const total = tracks.reduce((sum, track) => sum + track.seconds, 0);
+const byId = new Map(tracks.map((track) => [track.id, track]));
 
 export function PlaylistBlock() {
-  const [current, setCurrent] = useState(0),
+  // The list order is the play order: dragging a track (or moving it with the keyboard) changes what plays next.
+  const [order, setOrder] = useState(tracks),
+    [currentId, setCurrentId] = useState(tracks[0].id),
     [playing, setPlaying] = useState(false),
     [position, setPosition] = useState(0),
     [volume, setVolume] = useState(70),
     [liked, setLiked] = useState<string[]>(["t3"]),
     [shuffle, setShuffle] = useState(false);
-  const track = tracks[current];
+  const current = Math.max(0, order.findIndex((item) => item.id === currentId));
+  const track = order[current];
   const go = (step: number) => {
-    setCurrent((index) => (shuffle && step > 0 ? (index + 1 + Math.floor(Math.random() * (tracks.length - 1))) % tracks.length : (index + step + tracks.length) % tracks.length));
+    const next = shuffle && step > 0 ? (current + 1 + Math.floor(Math.random() * (order.length - 1))) % order.length : (current + step + order.length) % order.length;
+    setCurrentId(order[next].id);
     setPosition(0);
   };
   // Local clock instead of audio: the template shows the player behaviour without shipping media files.
@@ -60,10 +66,10 @@ export function PlaylistBlock() {
     }, 1000);
     return () => clearInterval(timer);
   });
-  const play = (index: number) => {
-    if (index === current) setPlaying((value) => !value);
+  const play = (id: string) => {
+    if (id === currentId) setPlaying((value) => !value);
     else {
-      setCurrent(index);
+      setCurrentId(id);
       setPosition(0);
       setPlaying(true);
     }
@@ -79,7 +85,7 @@ export function PlaylistBlock() {
           <p>Calm music to close the week without rushing.</p>
           <span className={styles.meta}>Ana Lima · {tracks.length} tracks · {Math.round(total / 60)} min</span>
           <div className={styles.heroActions}>
-            <Button variant="primary" size="lg" leadingIcon={playing ? pauseIcon : playIcon} onClick={() => play(current)}>
+            <Button variant="primary" size="lg" leadingIcon={playing ? pauseIcon : playIcon} onClick={() => play(currentId)}>
               {playing ? "Pause" : "Play"}
             </Button>
             <IconButton aria-label={shuffle ? "Turn shuffle off" : "Turn shuffle on"} aria-pressed={shuffle} variant={shuffle ? "solid" : "outline"} size="lg" icon={shuffleIcon} onClick={() => setShuffle((value) => !value)} />
@@ -94,26 +100,32 @@ export function PlaylistBlock() {
         <span className={styles.album}>Album</span>
         <span className={styles.duration}>Duration</span>
       </div>
-      <ol className={styles.tracks} aria-label="Tracks">
-        {tracks.map((item, index) => {
-          const active = index === current;
-          return (
-            <li key={item.id} className={active ? styles.trackActive : styles.track}>
-              <button type="button" className={styles.trackMain} onClick={() => play(index)} aria-label={`${active && playing ? "Pause" : "Play"} ${item.title}, by ${item.artist}`}>
-                <span className={styles.trackNumber}>{active && playing ? pauseIcon : index + 1}</span>
-                <img className={styles.thumb} src={item.cover} alt="" />
-                <span className={styles.trackText}>
-                  <strong>{item.title}</strong>
-                  <span>{item.artist}</span>
-                </span>
-                <span className={styles.album}>{item.album}</span>
-                <span className={styles.duration}>{clock(item.seconds)}</span>
-              </button>
-              <IconButton aria-label={`${liked.includes(item.id) ? "Unlike" : "Like"} ${item.title}`} aria-pressed={liked.includes(item.id)} icon={liked.includes(item.id) ? icon("M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", true) : heartIcon} onClick={() => toggleLike(item.id)} />
-            </li>
-          );
-        })}
-      </ol>
+      <div className={styles.tracks}>
+        <SortableList
+          label="Tracks"
+          items={order.map((item) => ({ id: item.id, label: item.title }))}
+          onReorder={(items: SortableItem[]) => setOrder(items.map((item) => byId.get(item.id)!))}
+          renderItem={(entry, index) => {
+            const item = byId.get(entry.id)!;
+            const active = item.id === currentId;
+            return (
+              <div className={active ? styles.trackActive : styles.track} data-current={active || undefined}>
+                <button type="button" className={styles.trackMain} onClick={() => play(item.id)} aria-label={`${active && playing ? "Pause" : "Play"} ${item.title}, by ${item.artist}`}>
+                  <span className={styles.trackNumber}>{active && playing ? pauseIcon : index + 1}</span>
+                  <img className={styles.thumb} src={item.cover} alt="" />
+                  <span className={styles.trackText}>
+                    <strong>{item.title}</strong>
+                    <span>{item.artist}</span>
+                  </span>
+                  <span className={styles.album}>{item.album}</span>
+                  <span className={styles.duration}>{clock(item.seconds)}</span>
+                </button>
+                <IconButton aria-label={`${liked.includes(item.id) ? "Unlike" : "Like"} ${item.title}`} aria-pressed={liked.includes(item.id)} icon={liked.includes(item.id) ? icon("M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", true) : heartIcon} onClick={() => toggleLike(item.id)} />
+              </div>
+            );
+          }}
+        />
+      </div>
 
       <section className={styles.player} aria-label="Now playing">
         <div className={styles.now}>

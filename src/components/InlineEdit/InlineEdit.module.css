@@ -1,0 +1,178 @@
+.root {
+  --inline-edit-size: var(--text-md);
+  --inline-edit-weight: var(--weight-medium);
+  position: relative;
+  display: block;
+  min-width: 0;
+  font-family: var(--font-body);
+  color: var(--ink-1);
+}
+.sm {
+  --inline-edit-size: var(--text-sm);
+  --inline-edit-weight: var(--weight-regular);
+}
+.lg {
+  --inline-edit-size: var(--text-h4);
+  --inline-edit-weight: var(--weight-semi);
+}
+
+/* Leitura: o próprio texto é o botão. A borda aparece no hover e no foco, como dica de que edita. */
+.display {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--inline-edit-size);
+  font-weight: var(--inline-edit-weight);
+  line-height: 1.35;
+  text-align: start;
+  cursor: text;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.display:hover:not(:disabled) {
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+.display:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+  border-color: var(--line-strong);
+}
+.display:disabled {
+  cursor: default;
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.multiline .text {
+  white-space: pre-wrap;
+}
+.placeholder .text {
+  color: var(--ink-2);
+  font-style: italic;
+}
+.pencil {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-block-start: 0.2em;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+.display:hover .pencil,
+.display:focus-visible .pencil {
+  opacity: 1;
+}
+
+/* Edição: o campo assume o tamanho do texto que substitui. */
+.editor {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.field {
+  flex: 1;
+  min-width: 0;
+}
+.field input,
+.field textarea {
+  font-size: var(--inline-edit-size);
+  font-weight: var(--inline-edit-weight);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+}
+.action {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-1);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.action:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.action:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.action:disabled {
+  cursor: default;
+  opacity: var(--control-disabled-opacity, 0.5);
+}
+.confirm {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.confirm:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+.action svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line);
+  border-top-color: var(--primary);
+  border-radius: var(--radius-pill);
+  animation: inline-edit-spin 0.8s linear infinite;
+}
+@keyframes inline-edit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .display,
+  .pencil,
+  .action {
+    transition: none;
+  }
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

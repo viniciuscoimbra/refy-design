@@ -87,3 +87,15 @@ export const Celular: Story = {
     </div>
   ),
 };
+
+export const DoisPassageiros: Story = {
+  name: "Two travelers",
+  args: {
+    max: undefined,
+    label: "Seats for 2 travelers",
+    passengers: [
+      { id: "ana", name: "Ana" },
+      { id: "leo", name: "Leo" },
+    ],
+  },
+};

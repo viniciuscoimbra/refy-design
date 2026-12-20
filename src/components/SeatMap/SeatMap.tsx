@@ -1,13 +1,13 @@
 "use client";
 import { forwardRef, useRef, useState } from "react";
 import type { HTMLAttributes, KeyboardEvent } from "react";
-import type { Seat, SeatCategory, SeatCategoryTone, SeatMapCoreProps, SeatMapVariant, SeatRow, SeatStatus } from "../../contracts/seat-map";
+import type { Seat, SeatAssignments, SeatCategory, SeatCategoryTone, SeatMapCoreProps, SeatMapVariant, SeatPassenger, SeatRow, SeatStatus } from "../../contracts/seat-map";
 import { cn } from "../../lib/cn";
 import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import styles from "./SeatMap.module.css";
 
-export type { Seat, SeatCategory, SeatCategoryTone, SeatMapVariant, SeatRow, SeatStatus };
+export type { Seat, SeatAssignments, SeatCategory, SeatCategoryTone, SeatMapVariant, SeatPassenger, SeatRow, SeatStatus };
 
 /** Props for the SeatMap component. */
 export interface SeatMapProps extends SeatMapCoreProps, Omit<HTMLAttributes<HTMLDivElement>, "children" | "onChange" | "defaultValue"> {}
@@ -48,13 +48,37 @@ function columnLabels(rows: SeatRow[]) {
  * de escolhidos é anunciada numa região live.
  */
 export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap(
-  { rows, categories = [], variant = "plane", value, defaultValue, onChange, max, formatPrice, label, className, ...rest },
+  {
+    rows, categories = [], variant = "plane", value, defaultValue, onChange, max, formatPrice, label, className,
+    passengers, assignments, defaultAssignments, onAssignmentsChange, activePassenger, onActivePassengerChange,
+    ...rest
+  },
   ref,
 ) {
   const m = useComponentMessages("seatMap", enMessages.seatMap);
   const locale = useLocale();
   const [inner, setInner] = useState<string[]>(defaultValue ?? []);
-  const selected = value ?? inner;
+  // Com passageiros, a fonte é quem senta onde; os assentos escolhidos saem dela, na ordem dos passageiros.
+  const seated = passengers && passengers.length > 0 ? passengers : null;
+  const [innerAssign, setInnerAssign] = useState<SeatAssignments>(defaultAssignments ?? {});
+  const assigned = assignments ?? innerAssign;
+  const ownerOf = (seatId: string) => seated?.find((p) => assigned[p.id] === seatId);
+  const seatsOf = (map: SeatAssignments) => (seated ?? []).flatMap((p) => (map[p.id] ? [map[p.id]] : []));
+  const firstFree = (map: SeatAssignments, after = -1) => {
+    if (!seated) return undefined;
+    for (let i = 1; i <= seated.length; i++) {
+      const p = seated[(after + i) % seated.length];
+      if (!map[p.id]) return p.id;
+    }
+    return undefined;
+  };
+  const [innerActive, setInnerActive] = useState<string | undefined>(undefined);
+  const activeId = (() => {
+    const wanted = activePassenger ?? innerActive;
+    if (seated?.some((p) => p.id === wanted)) return wanted;
+    return firstFree(assigned) ?? seated?.[0]?.id;
+  })();
+  const selected = seated ? seatsOf(assigned) : (value ?? inner);
   const [notice, setNotice] = useState<string | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const firstSeat = (() => {
@@ -84,7 +108,9 @@ export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap
     const cost = seat.price ?? category?.price;
     if (cost != null) parts.push(price(cost));
     const status = seat.status ?? "available";
-    parts.push(selected.includes(seat.id) ? m.status.selected : m.status[status]);
+    const owner = ownerOf(seat.id);
+    if (owner) parts.push(m.assignedTo(owner.name, seated!.indexOf(owner) + 1));
+    else parts.push(selected.includes(seat.id) ? m.status.selected : m.status[status]);
     return parts.join(", ");
   };
 
@@ -93,8 +119,39 @@ export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap
     setNotice(null);
     onChange?.(next);
   };
+  const setActive = (id: string | undefined) => {
+    if (!id || id === activeId) return;
+    if (activePassenger === undefined) setInnerActive(id);
+    onActivePassengerChange?.(id);
+  };
+  const assign = (next: SeatAssignments, message: string, nextActive?: string) => {
+    if (assignments === undefined) setInnerAssign(next);
+    onAssignmentsChange?.(next);
+    onChange?.(seatsOf(next));
+    setActive(nextActive);
+    setNotice(message);
+  };
+  // Com passageiros: o assento vai para o passageiro ativo (trocando o que ele tinha); o próprio
+  // assento de novo libera; o assento de outro passageiro passa a vez para ele.
+  const pickFor = (seat: Seat) => {
+    const who = seated!.find((p) => p.id === activeId)!;
+    const owner = ownerOf(seat.id);
+    if (owner && owner.id !== who.id) {
+      setActive(owner.id);
+      setNotice(m.choosing(owner.name));
+      return;
+    }
+    const next = { ...assigned };
+    if (owner) {
+      delete next[who.id];
+      return assign(next, m.released(seat.label, who.name));
+    }
+    next[who.id] = seat.id;
+    assign(next, m.assigned(seat.label, who.name), firstFree(next, seated!.indexOf(who)));
+  };
   const toggle = (seat: Seat) => {
     if ((seat.status ?? "available") !== "available") return;
+    if (seated) return pickFor(seat);
     if (selected.includes(seat.id)) return commit(selected.filter((id) => id !== seat.id));
     if (max === 1) return commit([seat.id]);
     if (max != null && selected.length >= max) return setNotice(m.limit(max));
@@ -146,11 +203,51 @@ export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap
     if (next) moveTo(next);
   };
 
+  // Lista de passageiros: radiogroup com setas (um ponto de Tab); escolher marca quem recebe o próximo assento.
+  const onPassengerKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!seated) return;
+    const index = seated.findIndex((p) => p.id === activeId);
+    const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+    const target = event.key === "Home" ? 0 : event.key === "End" ? seated.length - 1 : step ? (index + step + seated.length) % seated.length : -1;
+    if (target < 0) return;
+    event.preventDefault();
+    const id = seated[target].id;
+    setActive(id);
+    event.currentTarget.querySelector<HTMLElement>(`[data-passenger="${CSS.escape(id)}"]`)?.focus();
+  };
+
   const toneOf = (seat: Seat) => byCategory.get(seat.category ?? "")?.tone ?? "neutral";
   const usedTones = categories.length > 0;
 
   return (
     <div ref={ref} className={cn(styles.root, styles[variant], className)} {...rest}>
+      {seated && (
+        <div role="radiogroup" aria-label={m.passengers} className={styles.passengers} onKeyDown={onPassengerKey}>
+          {seated.map((p, i) => {
+            const seatId = assigned[p.id];
+            const seatLabel = seatId ? allSeats.find((s) => s.id === seatId)?.label : undefined;
+            const on = p.id === activeId;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                tabIndex={on ? 0 : -1}
+                data-passenger={p.id}
+                className={cn(styles.passenger, on && styles.passengerOn)}
+                onClick={() => setActive(p.id)}
+              >
+                <span className={cn(styles.badge, seatId && styles.badgeSeated)} aria-hidden="true">{i + 1}</span>
+                <span className={styles.passengerText}>
+                  <span className={styles.passengerName}>{p.name}</span>
+                  <span className={styles.passengerSeat}>{seatLabel ? m.seat(seatLabel) : m.noSeat}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className={styles.scroller}>
         <div className={styles.frame}>
           {variant === "cinema" ? (
@@ -158,7 +255,7 @@ export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap
           ) : (
             <div className={styles.nose}><span>{m.front}</span></div>
           )}
-          <div ref={grid} role="grid" aria-label={label ?? m.label} aria-multiselectable={max !== 1} className={styles.grid} onKeyDown={onKeyDown}>
+          <div ref={grid} role="grid" aria-label={label ?? m.label} aria-multiselectable={seated ? seated.length > 1 : max !== 1} className={styles.grid} onKeyDown={onKeyDown}>
             {/* Letras das colunas só para quem enxerga: o nome de cada assento já traz o rótulo inteiro. */}
             {columns && (
               <div className={styles.row} aria-hidden="true">
@@ -175,6 +272,7 @@ export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap
                   if (!seat) return <span key={`aisle-${c}`} className={styles.aisle} aria-hidden="true" />;
                   const status = seat.status ?? "available";
                   const isSelected = selected.includes(seat.id);
+                  const owner = seated ? ownerOf(seat.id) : undefined;
                   const isActive = active?.row === r && active.col === c;
                   return (
                     <div
@@ -192,7 +290,7 @@ export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap
                         toggle(seat);
                       }}
                     >
-                      {isSelected ? icon("selected") : status === "occupied" ? icon("occupied") : status === "blocked" ? icon("blocked") : <span className={styles.seatText} aria-hidden="true">{seat.label}</span>}
+                      {owner ? <span className={styles.seatText} aria-hidden="true">{seated!.indexOf(owner) + 1}</span> : isSelected ? icon("selected") : status === "occupied" ? icon("occupied") : status === "blocked" ? icon("blocked") : <span className={styles.seatText} aria-hidden="true">{seat.label}</span>}
                     </div>
                   );
                 })}
@@ -202,7 +300,7 @@ export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap
         </div>
       </div>
       <p role="status" className={styles.count}>
-        {notice ?? m.count(selected.length, max, labelsOf(selected))}
+        {notice ?? m.count(selected.length, seated ? seated.length : max, labelsOf(selected))}
       </p>
       <ul className={styles.legend} aria-label={m.legend}>
         {usedTones &&

@@ -105,6 +105,41 @@ test("roadmap-01 cabe no celular sem rolagem lateral, com a gaveta aberta", asyn
   expect(await overflow(), "gaveta").toBeLessThanOrEqual(0);
 });
 
+test("roadmap-01 em 375px: nome das linhas inteiro e nenhum rótulo de mês cortado na borda", async ({ page }) => {
+  test.setTimeout(90000);
+  const { block, frame } = await openBlock(page, "roadmap-01");
+  await toPhone(page, block);
+  const grid = frame.getByRole("treegrid", { name: "Product roadmap" });
+  await expect(grid).toBeVisible();
+  for (const label of await grid.getByRole("rowheader").locator("span[class*='label']").all()) {
+    const box = await label.evaluate((el) => ({ text: el.textContent, sw: el.scrollWidth, cw: el.clientWidth, sh: el.scrollHeight, ch: el.clientHeight }));
+    expect(box.sw, box.text!).toBeLessThanOrEqual(box.cw);
+    expect(box.sh, box.text!).toBeLessThanOrEqual(box.ch);
+  }
+  const labelsFit = () =>
+    grid.evaluate((g) => {
+      const view = g.parentElement!.getBoundingClientRect();
+      const name = g.querySelector("[role='columnheader']")!.getBoundingClientRect();
+      const bad: string[] = [];
+      let shown = 0;
+      for (const unit of g.querySelectorAll<HTMLElement>("[data-unit-start]")) {
+        const text = unit.firstElementChild as HTMLElement;
+        if (getComputedStyle(text).visibility === "hidden") continue;
+        const t = text.getBoundingClientRect();
+        if (t.right <= name.right || t.left >= view.right) continue;
+        shown++;
+        if (t.left < name.right - 0.5 || t.right > view.right + 0.5) bad.push(`${text.textContent} [${Math.round(t.left)}, ${Math.round(t.right)}]`);
+      }
+      return { bad, shown };
+    });
+  const scroller = grid.locator("..");
+  for (const at of [0, 0.15, 0.5, 1]) {
+    await scroller.evaluate((el, f) => { el.scrollLeft = (el.scrollWidth - el.clientWidth) * f; el.dispatchEvent(new Event("scroll")); }, at);
+    await expect.poll(async () => (await labelsFit()).bad, `rolagem ${at}`).toEqual([]);
+    expect((await labelsFit()).shown, `rolagem ${at}`).toBeGreaterThan(0);
+  }
+});
+
 for (const mode of ["light", "dark"] as const) {
   test(`roadmap-01 sem violações do axe no modo ${mode === "light" ? "claro" : "escuro"}, com e sem gaveta`, async ({ page }) => {
     test.setTimeout(90000);
@@ -137,8 +172,13 @@ test("seat-select-01: um assento por passageiro, total em reais e Continuar só 
   await expect(taken).toHaveAttribute("aria-disabled", "true");
   await taken.click({ force: true });
   await expect(total).toHaveText(/^R\$\s0,00$/);
+  // O mapa sabe quem senta onde: começa por Ana e passa a vez para Bruno.
+  const travelers = frame.getByRole("radiogroup", { name: "Passageiros" });
+  await expect(travelers.getByRole("radio", { name: /^Ana Souza/ })).toHaveAttribute("aria-checked", "true");
   await map.getByRole("gridcell", { name: /^Assento 1B,/ }).click();
   await expect(frame.getByText("Seat 1B · Front rows")).toBeVisible();
+  await expect(map.locator("..").locator("..").locator("..").getByRole("status")).toHaveText("Assento 1B para Ana Souza");
+  await expect(travelers.getByRole("radio", { name: /^Bruno Lima/ })).toHaveAttribute("aria-checked", "true");
   await expect(next).toBeDisabled();
   await expect(frame.getByText("Pick 1 more seat to continue.")).toBeVisible();
   // Teclado: do 1B, seta para baixo leva ao 2B (Front rows) e Enter escolhe.
@@ -148,13 +188,15 @@ test("seat-select-01: um assento por passageiro, total em reais e Continuar só 
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(map.getByRole("gridcell", { name: /^Assento 5B, Standard, R\$\s39,00, selecionado$/ })).toBeVisible();
+  await expect(map.getByRole("gridcell", { name: /^Assento 5B, Standard, R\$\s39,00, de Bruno Lima, passageiro 2$/ })).toBeVisible();
   await expect(total).toHaveText(/^R\$\s158,00$/);
   await expect(next).toBeEnabled();
   await expect(frame.getByText("Every traveler has a seat.")).toBeVisible();
-  // Limite = número de passageiros: um terceiro assento não entra e o SeatMap avisa.
+  // Todos com assento: um terceiro troca o assento do passageiro ativo (Bruno) em vez de recusar.
   await map.getByRole("gridcell", { name: /^Assento 7A,/ }).click();
-  await expect(frame.getByText("Você pode escolher até 2 assentos")).toBeVisible();
+  await expect(frame.getByText("Assento 7A para Bruno Lima")).toBeVisible();
+  await expect(map.getByRole("gridcell", { name: /^Assento 5B,.*disponível$/ })).toHaveAttribute("aria-selected", "false");
+  await expect(frame.getByText("Seat 7A · Standard")).toBeVisible();
   await expect(total).toHaveText(/^R\$\s158,00$/);
   await next.click();
   await expect(frame.getByRole("heading", { level: 2, name: "Seats held" })).toBeFocused();
@@ -164,8 +206,11 @@ test("seat-select-01: um assento por passageiro, total em reais e Continuar só 
   await expect(frame.getByRole("heading", { level: 2, name: "Pick a seat for each traveler" })).toBeFocused();
   await expect(total).toHaveText(/^R\$\s158,00$/);
   await expect(frame.getByRole("button", { name: "Continue" })).toBeEnabled();
-  // Largar um assento desabilita Continuar de novo.
+  // Largar um assento desabilita Continuar de novo. Ao voltar, a vez é do primeiro passageiro (Ana):
+  // o assento dela, clicado de novo, fica livre.
+  await expect(frame.getByRole("radiogroup", { name: "Passageiros" }).getByRole("radio", { name: /^Ana Souza/ })).toHaveAttribute("aria-checked", "true");
   await frame.getByRole("grid", { name: "Seats for 2 travelers" }).getByRole("gridcell", { name: /^Assento 1B,/ }).click();
+  await expect(frame.getByText("Assento 1B liberado, Ana Souza está sem assento")).toBeVisible();
   await expect(frame.getByRole("button", { name: "Continue" })).toBeDisabled();
   expect(errors).toEqual([]);
 });

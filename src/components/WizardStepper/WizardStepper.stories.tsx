@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Wizard progress, unrelated to loading. Derives completed/current/future steps, only allows going back to what is already completed and composes `ProgressBar` + `IconButton`. Arrows move focus between navigable steps; Enter or Space open the focused step.",
+          "Wizard progress, unrelated to loading. One progress mark per layout: steps joined by segments when the names fit; otherwise \"Step i of n\", the step name, one segment per step, the next step and a list of all steps. Only allows going back to what is already completed. Arrows move focus between navigable steps; Enter or Space open the focused step.",
       },
     },
   },

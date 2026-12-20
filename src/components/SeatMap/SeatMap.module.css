@@ -216,6 +216,70 @@
   color: var(--on-primary);
 }
 
+/* Passageiros: escolhe quem recebe o próximo assento; o número no assento é o mesmo do crachá. */
+.passengers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.passenger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.passenger:hover {
+  border-color: var(--primary);
+}
+.passenger:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.passengerOn {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.badgeSeated {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.passengerText {
+  display: grid;
+  line-height: 1.25;
+}
+.passengerName {
+  font-weight: var(--weight-medium);
+}
+.passengerSeat {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
 @container (max-width: 420px) {
   .scroller {
     --seat-size: 28px;

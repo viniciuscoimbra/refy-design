@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import styles from "./Calendar.module.css";
 
@@ -43,6 +43,8 @@ export interface CalendarProps {
   monthLabelStyle?: "long" | "compact";
   /** Content under each day's number, such as the price per night. Return `undefined` for days without it. Without this prop the calendar keeps its usual size. */
   dayInfo?: (date: Date) => CalendarDayInfo | undefined;
+  /** Turns off single days, such as sold-out nights or holidays. Return `true` for a day that cannot be picked: it stays focusable, is read as unavailable and is skipped when clicked. Works with `min` and `max`. */
+  isDateDisabled?: (date: Date) => boolean;
   className?: string;
 }
 
@@ -80,6 +82,7 @@ export function Calendar({
   locale: localeProp,
   monthLabelStyle = "long",
   dayInfo,
+  isDateDisabled,
   className,
 }: CalendarProps) {
   const m = useComponentMessages("calendar", enMessages.calendar);
@@ -107,11 +110,24 @@ export function Calendar({
   const view = month ? firstOfMonth(month) : viewInternal;
 
   const [focused, setFocused] = useState<Date>(anchor ?? new Date());
+  // As setas mudam o dia ativo; depois da pintura o foco do teclado vai junto (senão ficava no dia anterior).
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const keyMoved = useRef(false);
+  useEffect(() => {
+    if (!keyMoved.current) return;
+    keyMoved.current = false;
+    // Com dois meses, o mesmo dia aparece apagado no fim do 1º mês: o foco vai para o do mês dele.
+    const cells = [...(wrapRef.current?.querySelectorAll<HTMLElement>('[role="gridcell"][tabindex="0"]') ?? [])];
+    (cells.find((cell) => !cell.classList.contains(styles.outside)) ?? cells[0])?.focus();
+  }, [focused]);
 
   const today = startOfDay(new Date());
   const minD = min ? startOfDay(min) : null;
   const maxD = max ? startOfDay(max) : null;
-  const isDisabled = (d: Date) => (minD && d < minD) || (maxD && d > maxD) || false;
+  const outOfRange = (d: Date) => (minD && d < minD) || (maxD && d > maxD) || false;
+  // Dia desligado pelo consumidor: continua focável (aria-disabled), ao contrário de min/max (disabled nativo).
+  const isOff = (d: Date) => !!isDateDisabled?.(startOfDay(d));
+  const isDisabled = (d: Date) => outOfRange(d) || isOff(d);
 
   const weekdays = useMemo(() => {
     const base = new Date(2024, 0, 7); // domingo
@@ -165,6 +181,7 @@ export function Calendar({
   function moveFocus(deltaDays: number) {
     const next = new Date(focused);
     next.setDate(focused.getDate() + deltaDays);
+    keyMoved.current = true;
     setFocused(next);
     if (next < firstOfMonth(view) || next >= addMonths(view, numberOfMonths)) {
       setView(firstOfMonth(next));
@@ -244,7 +261,8 @@ export function Calendar({
           <div key={row} role="row" className={styles.row}>
           {cells.slice(row * 7, row * 7 + 7).map((d) => {
             const outside = d.getMonth() !== base.getMonth();
-            const disabled = isDisabled(d);
+            const disabled = outOfRange(d);
+            const off = !disabled && isOff(d);
             const isToday = sameDay(d, today);
             const isFocused = sameDay(d, focused);
             const { isSel, isStart, isEnd, inBand } = dayState(d);
@@ -259,6 +277,7 @@ export function Calendar({
                 aria-current={isToday ? "date" : undefined}
                 aria-label={dayName ? (info ? `${d.getDate()}, ${info.label ?? info.text}, ${dayName.format(d)}` : dayName.format(d)) : undefined}
                 disabled={disabled}
+                aria-disabled={off || undefined}
                 className={cn(
                   styles.day,
                   outside && styles.outside,
@@ -267,10 +286,11 @@ export function Calendar({
                   isStart && mode === "range" && styles.rangeStart,
                   isEnd && mode === "range" && styles.rangeEnd,
                   isToday && !isSel && styles.today,
-                  disabled && styles.disabled
+                  (disabled || off) && styles.disabled,
+                  off && styles.unavailable
                 )}
                 onClick={() => select(d)}
-                onMouseEnter={() => mode === "range" && setHover(d)}
+                onMouseEnter={() => mode === "range" && setHover(off ? null : d)}
                 onFocus={() => setFocused(d)}
               >
                 {hasInfo ? (
@@ -297,6 +317,7 @@ export function Calendar({
 
   return (
     <div
+      ref={wrapRef}
       className={cn(styles.wrap, numberOfMonths > 1 && styles.wrapMulti, hasInfo && styles.withInfo, className)}
       onMouseLeave={() => setHover(null)}
     >

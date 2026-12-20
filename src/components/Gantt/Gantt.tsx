@@ -1,5 +1,5 @@
 "use client";
-import { forwardRef, useEffect, useId, useMemo, useRef, useState } from "react";
+import { forwardRef, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, HTMLAttributes, KeyboardEvent } from "react";
 import type { GanttCoreProps, GanttItem, GanttRange, GanttScale, GanttStatus } from "../../contracts/gantt";
 import { cn } from "../../lib/cn";
@@ -207,6 +207,35 @@ export const Gantt = forwardRef<HTMLDivElement, GanttProps>(function Gantt(
     if (todayX > view - 24) el.scrollLeft = Math.max(0, todayX - view / 3);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scale]);
+  // Rótulos de mês/semana/trimestre: ficam no começo da parte visível da coluna (como um sticky dentro
+  // da área que rola) e somem quando não cabem inteiros, em vez de aparecerem cortados na borda.
+  const placeLabels = () => {
+    const el = scroller.current;
+    if (!el) return;
+    const nameWidth = el.querySelector<HTMLElement>("[role='rowheader'], [role='columnheader']")?.offsetWidth ?? 0;
+    const from = el.scrollLeft;
+    const to = from + el.clientWidth - nameWidth;
+    el.querySelectorAll<HTMLElement>("[data-unit-start]").forEach((unit) => {
+      const text = unit.firstElementChild as HTMLElement | null;
+      if (!text) return;
+      const start = Number(unit.dataset.unitStart);
+      const end = start + unit.offsetWidth;
+      const pad = parseFloat(getComputedStyle(unit).paddingLeft) || 0;
+      const room = Math.min(end, to) - Math.max(start, from) - pad * 2;
+      const shift = Math.max(0, Math.min(from - start, unit.offsetWidth - text.offsetWidth - pad * 2));
+      text.style.transform = shift > 0 ? `translateX(${shift}px)` : "";
+      text.style.visibility = room >= text.offsetWidth ? "" : "hidden";
+    });
+  };
+  useLayoutEffect(placeLabels);
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => placeLabels());
+    observer.observe(el);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items.length > 0]);
   const statuses = [...new Set(items.map((i) => i.status ?? "planned"))];
   const statusOrder: GanttStatus[] = ["planned", "on-track", "at-risk", "late", "done"];
 
@@ -231,7 +260,7 @@ export const Gantt = forwardRef<HTMLDivElement, GanttProps>(function Gantt(
       {items.length === 0 ? (
         <p className={styles.empty}>{m.empty}</p>
       ) : (
-        <div ref={scroller} className={styles.scroller}>
+        <div ref={scroller} className={styles.scroller} onScroll={placeLabels}>
           <div
             role="treegrid"
             aria-label={label ?? m.label}
@@ -245,8 +274,8 @@ export const Gantt = forwardRef<HTMLDivElement, GanttProps>(function Gantt(
                 <div role="columnheader" className={styles.nameHead}>{m.items}</div>
                 <div role="columnheader" className={styles.timeHead}>
                   {axis.units.map((unit) => (
-                    <span key={unit.date.getTime()} className={styles.unit} style={{ left: unit.start * dayWidth, width: unit.width * dayWidth }}>
-                      {unitLabel(unit.date)}
+                    <span key={unit.date.getTime()} className={styles.unit} data-unit-start={unit.start * dayWidth} style={{ left: unit.start * dayWidth, width: unit.width * dayWidth }}>
+                      <span className={styles.unitText}>{unitLabel(unit.date)}</span>
                     </span>
                   ))}
                   {todayX != null && (

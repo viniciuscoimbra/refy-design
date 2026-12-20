@@ -6,6 +6,7 @@
       "Put it under a message, comment or post: pass `reactions` with `emoji`, `count` and `reacted`, and update them in `onToggle`. Each one is a toggle button that adds or removes the person's reaction.",
       "Pass `users` so the tooltip says who reacted (\"Ana, Bruno and 3 more\"), and `label` for emojis whose spoken name is unclear.",
       "With `onAdd`, an \"Add reaction\" button opens a grid of common emojis; pass `options` to offer your own set, such as votes.",
+      "Set `picker=\"full\"` to open the EmojiPicker instead, with search, category tabs and recent emoji.",
       "On a busy thread, set `max` so only the first reactions show and the rest stay behind \"+N\". Counts follow the locale (\"1,280\" in English, \"1.280\" in Portuguese).",
       "Use `disabled` to show the reactions without letting people change them, as in an archived thread."
     ],
@@ -44,6 +45,7 @@
   "selected": "Padrao",
   "import": "import { Reactions } from '@refy-design/web';",
   "composition": [
+    "EmojiPicker",
     "Popover",
     "Tooltip"
   ],
@@ -75,6 +77,13 @@
           "type": "string[] | undefined",
           "required": false,
           "description": "Emojis offered by \"Add reaction\". Default: 12 common ones."
+        },
+        {
+          "name": "picker",
+          "defaultValue": "\"grid\"",
+          "type": "ReactionsPicker | undefined",
+          "required": false,
+          "description": "What \"Add reaction\" opens: \"grid\" shows `options`; \"full\" opens the EmojiPicker, with search, tabs and recent emoji. Default \"grid\"."
         },
         {
           "name": "max",

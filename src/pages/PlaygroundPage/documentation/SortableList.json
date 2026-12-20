@@ -1,0 +1,190 @@
+{
+  "id": "SortableList",
+  "description": "A list people reorder by dragging a handle or with the keyboard, like a task board or a playlist, with every move announced.",
+  "usage": {
+    "howToUse": [
+      "Use it when the order is the point: priorities, the steps of a plan, the songs of a playlist, the columns of a board.",
+      "Pass `items` in the current order, each with `id` and `label`, and save the new order from `onReorder`, which also says `from` and `to`.",
+      "People drag the handle with the mouse, a finger or a pen; a line marks where the item lands, and the list scrolls near its edge.",
+      "With the keyboard the handle is a button: Space or Enter picks the item up, the arrows move it, Space or Enter drops it and Escape puts it back. Each step is announced.",
+      "Mark items that must stay put with `disabled`; draw richer rows with `renderItem`. Use `orientation=\"horizontal\"` for a row of tabs or columns."
+    ],
+    "alternatives": [
+      "Moving cards between columns: KanbanBoard.",
+      "Ordering by a value people pick, such as date or name: Table with sorting.",
+      "A nested list of folders: TreeView."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves from one handle to the next."
+      },
+      {
+        "keys": "`Space` / `Enter`",
+        "action": "Picks up the item, or drops it where it is."
+      },
+      {
+        "keys": "`↑` `↓` / `←` `→`",
+        "action": "Moves the picked item one position; `←` `→` when horizontal."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Moves the picked item to the start or the end."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Puts the picked item back where it was."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "SortableList",
+  "selected": "Padrao",
+  "import": "import { SortableList } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "SortableList",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the list, e.g. \"Tasks\"."
+        },
+        {
+          "name": "items",
+          "type": "SortableItem[]",
+          "required": true,
+          "description": "Items in their current order. When this changes, the list follows it."
+        },
+        {
+          "name": "onReorder",
+          "type": "((items: SortableItem[], move: SortableMove) => void) | undefined",
+          "required": false,
+          "description": "Called once per finished move with every item in the new order and the indexes of the move."
+        },
+        {
+          "name": "renderItem",
+          "type": "((item: SortableItem, index: number) => ReactNode) | undefined",
+          "required": false,
+          "description": "Draws each item next to its handle. Default: the label and the description."
+        },
+        {
+          "name": "orientation",
+          "defaultValue": "\"vertical\"",
+          "type": "SortableListOrientation | undefined",
+          "required": false,
+          "description": "\"horizontal\" lays the items in a row and moves them with ← →. Default \"vertical\"."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off reordering for the whole list."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { SortableItem } from '@refy-design/web';\nimport { SortableList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst tasks: SortableItem[] = [\n  { id: 'brief', label: 'Write the brief' },\n  { id: 'research', label: 'Interview five users' },\n  { id: 'sketch', label: 'Sketch the first screens' },\n  { id: 'review', label: 'Review with the team' },\n  { id: 'prototype', label: 'Build the prototype' },\n  { id: 'test', label: 'Run the usability test' },\n  { id: 'report', label: 'Share the findings' },\n  { id: 'plan', label: 'Plan the next sprint' },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof SortableList>, 'label' | 'items'> = {\n    label: 'Tasks',\n    items: tasks,\n  };\n  return <SortableList {...args} />;\n}"
+    },
+    {
+      "id": "Playlist",
+      "label": "Playlist",
+      "description": "",
+      "code": "import type { SortableItem } from '@refy-design/web';\nimport { SortableList } from '@refy-design/web';\nimport { useState } from 'react';\nconst tracks: SortableItem[] = [\n  { id: 't1', label: 'Morning light', description: 'Field Notes · 3:42' },\n  { id: 't2', label: 'Slow river', description: 'Open Air · 4:15' },\n  { id: 't3', label: 'City at night', description: 'Field Notes · 2:58' },\n  { id: 't4', label: 'Long way home', description: 'Quiet Rooms · 5:01' },\n  { id: 't5', label: 'Paper boats', description: 'Open Air · 3:20' },\n];\nfunction PlaylistDemo() {\n  const [items, setItems] = useState(tracks);\n  const [last, setLast] = useState('Drag a song by its handle, or use the keyboard.');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <SortableList\n        label=\"Playlist\"\n        items={items}\n        onReorder={(next, move) => {\n          setItems(next);\n          setLast(`Moved from ${move.from + 1} to ${move.to + 1}.`);\n        }}\n      />\n      <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--ink-2)' }}>\n        {last}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <PlaylistDemo />;\n}"
+    },
+    {
+      "id": "ItensFixos",
+      "label": "Pinned items",
+      "description": "",
+      "code": "import { SortableList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof SortableList>, 'label' | 'items'> = {\n    label: 'Navigation menu',\n    items: [\n      { id: 'home', label: 'Home', description: 'Always first', disabled: true },\n      { id: 'projects', label: 'Projects' },\n      { id: 'calendar', label: 'Calendar' },\n      { id: 'reports', label: 'Reports' },\n      { id: 'settings', label: 'Settings' },\n    ],\n  };\n  return <SortableList {...args} />;\n}"
+    },
+    {
+      "id": "Horizontal",
+      "label": "Horizontal",
+      "description": "",
+      "code": "import { SortableList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SortableList>,\n    'label' | 'items' | 'orientation'\n  > = {\n    label: 'Columns',\n    items: [\n      { id: 'todo', label: 'To do' },\n      { id: 'doing', label: 'In progress' },\n      { id: 'review', label: 'In review' },\n      { id: 'done', label: 'Done' },\n    ],\n    orientation: 'horizontal',\n  };\n  return <SortableList {...args} />;\n}"
+    },
+    {
+      "id": "ListaLonga",
+      "label": "Long list",
+      "description": "",
+      "code": "import type { SortableItem } from '@refy-design/web';\nimport { SortableList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst backlog: SortableItem[] = Array.from({ length: 24 }, (_, index) => ({\n  id: `item-${index + 1}`,\n  label: `Backlog item ${index + 1}`,\n}));\nexport function Example() {\n  const args: Pick<ComponentProps<typeof SortableList>, 'label' | 'items'> = {\n    label: 'Backlog',\n    items: backlog,\n  };\n  return <SortableList {...args} />;\n}"
+    },
+    {
+      "id": "Desligado",
+      "label": "Disabled",
+      "description": "",
+      "code": "import type { SortableItem } from '@refy-design/web';\nimport { SortableList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst tasks: SortableItem[] = [\n  { id: 'brief', label: 'Write the brief' },\n  { id: 'research', label: 'Interview five users' },\n  { id: 'sketch', label: 'Sketch the first screens' },\n  { id: 'review', label: 'Review with the team' },\n  { id: 'prototype', label: 'Build the prototype' },\n  { id: 'test', label: 'Run the usability test' },\n  { id: 'report', label: 'Share the findings' },\n  { id: 'plan', label: 'Plan the next sprint' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SortableList>,\n    'label' | 'items' | 'disabled'\n  > = { label: 'Tasks', items: tasks, disabled: true };\n  return <SortableList {...args} />;\n}"
+    }
+  ]
+}

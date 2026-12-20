@@ -111,3 +111,30 @@
 }
 
 .root, .collapsed { flex-shrink: 0; }
+
+/* Medição (o componente liga e desliga no mesmo quadro, antes da pintura): larguras naturais. */
+.list[data-measuring] > .item { flex-shrink: 0; }
+.list[data-measuring="current"] .current { max-width: none; }
+
+/* Trilha estreita: os níveis à mostra não encolhem; o atual ocupa o resto e quebra linha em vez
+   de ser cortado. */
+.narrow .item { flex-shrink: 0; }
+.narrow .currentItem {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.narrow .wrap {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Alvo de toque do "…" maior que o desenho de 22px, sem mudar o desenho. */
+.collapsed { position: relative; }
+.collapsed::before {
+  content: "";
+  position: absolute;
+  inset: -5px -3px;
+}

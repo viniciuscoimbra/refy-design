@@ -1,0 +1,236 @@
+{
+  "id": "InlineEdit",
+  "description": "Text that turns into a field when clicked, like the title of a task card: Enter saves, Escape cancels, with validation and async saving.",
+  "usage": {
+    "howToUse": [
+      "Use it for text people change often without opening a form: the title of a card, a project name, a short description.",
+      "Give `label` the name of the text (\"Title\"): the button reads \"Edit title: Launch plan\" and the field is named \"Title\".",
+      "Keep the saved text with `value` and `onConfirm`, or start it with `defaultValue`. Return a Promise from `onConfirm` to show \"Saving…\"; if it rejects, the field stays open with the error.",
+      "Block bad text with `validate`, which returns the message to show; it is read aloud and the field stays open.",
+      "Set `multiline` for longer text: Enter adds a line and Ctrl or Cmd + Enter saves. Use `size=\"lg\"` for a page title.",
+      "Leaving the field saves; set `confirmOnBlur={false}` to cancel instead. Without a value it shows `placeholder`."
+    ],
+    "alternatives": [
+      "Several fields saved together: a form with Input and Button.",
+      "Text that is never edited in place: plain text or Truncate.",
+      "Free text with formatting or mentions: Mentions or Textarea."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Enter` / `F2`",
+        "action": "Opens the field on the text in focus."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Saves the text; in `multiline`, adds a line."
+      },
+      {
+        "keys": "`Ctrl` / `Cmd` + `Enter`",
+        "action": "Saves the text in `multiline`."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Cancels, brings back the saved text and returns the focus to it."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "InlineEdit",
+  "selected": "Padrao",
+  "import": "import { InlineEdit } from '@refy-design/web';",
+  "composition": [
+    "Input",
+    "Textarea"
+  ],
+  "api": [
+    {
+      "name": "InlineEdit",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What the text is, e.g. \"Title\". Names the field and the button: \"Edit title: Launch plan\"."
+        },
+        {
+          "name": "value",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Saved text. Use with `onConfirm` to keep it in your state."
+        },
+        {
+          "name": "defaultValue",
+          "defaultValue": "\"\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Starting text when `value` is not controlled."
+        },
+        {
+          "name": "onConfirm",
+          "type": "((value: string) => void | Promise<void>) | undefined",
+          "required": false,
+          "description": "Called with the new text when the person confirms a change. Return a Promise to show \"Saving…\"; if it rejects, the field stays open with the error (a rejected string is shown as is)."
+        },
+        {
+          "name": "onCancel",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called when the person cancels with Esc or the cancel button."
+        },
+        {
+          "name": "validate",
+          "type": "((value: string) => string | undefined) | undefined",
+          "required": false,
+          "description": "Checks the text before it is confirmed. Return a message to block it and show the error, or `undefined` when it is fine."
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text shown when there is no value. Default \"Add title\", from the locale and `label`."
+        },
+        {
+          "name": "multiline",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Edits in a multi-line field: Enter adds a line and Ctrl or Cmd + Enter confirms."
+        },
+        {
+          "name": "confirmOnBlur",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Confirms when the field loses focus. Default `true`; with `false`, leaving the field cancels."
+        },
+        {
+          "name": "showActions",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the confirm and cancel buttons next to the field. Default `true`."
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Longest text allowed, in characters."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "InlineEditSize | undefined",
+          "required": false,
+          "description": "Text size: \"lg\" for a page title, \"sm\" for a table cell. Default \"md\"."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the text without letting it be edited."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof InlineEdit>, 'label' | 'defaultValue'> = {\n    label: 'Title',\n    defaultValue: 'Launch plan for the spring release',\n  };\n  return <InlineEdit {...args} />;\n}"
+    },
+    {
+      "id": "Titulo",
+      "label": "Page title",
+      "description": "",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InlineEdit>,\n    'label' | 'defaultValue' | 'size'\n  > = { label: 'Title', defaultValue: 'Quarterly planning', size: 'lg' };\n  return <InlineEdit {...args} />;\n}"
+    },
+    {
+      "id": "Descricao",
+      "label": "Description",
+      "description": "",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InlineEdit>,\n    'label' | 'defaultValue' | 'multiline'\n  > = {\n    label: 'Description',\n    defaultValue:\n      'Collect feedback from the beta group.\\nShare the summary in the weekly review.',\n    multiline: true,\n  };\n  return <InlineEdit {...args} />;\n}"
+    },
+    {
+      "id": "Vazio",
+      "label": "Empty",
+      "description": "",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof InlineEdit>, 'label' | 'defaultValue'> = {\n    label: 'Due date note',\n    defaultValue: '',\n  };\n  return <InlineEdit {...args} />;\n}"
+    },
+    {
+      "id": "Validacao",
+      "label": "Validation",
+      "description": "",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InlineEdit>,\n    'label' | 'defaultValue' | 'maxLength' | 'validate'\n  > = {\n    label: 'Title',\n    defaultValue: 'Launch plan for the spring release',\n    maxLength: 60,\n    validate: (value: string) =>\n      value.trim() ? undefined : 'The title cannot be empty.',\n  };\n  return <InlineEdit {...args} />;\n}"
+    },
+    {
+      "id": "Salvando",
+      "label": "Saving",
+      "description": "",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport { useState } from 'react';\nfunction SavingDemo() {\n  const [value, setValue] = useState('Weekly sync notes');\n  const [fail, setFail] = useState(false);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <InlineEdit\n        label=\"Title\"\n        value={value}\n        onConfirm={(next) =>\n          new Promise<void>((resolve, reject) => {\n            setTimeout(() => {\n              if (fail) reject('The server did not answer. Try again.');\n              else {\n                setValue(next);\n                resolve();\n              }\n            }, 600);\n          })\n        }\n      />\n      <label\n        style={{\n          display: 'flex',\n          gap: 'var(--space-2)',\n          alignItems: 'center',\n          fontSize: 'var(--text-sm)',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <input\n          type=\"checkbox\"\n          checked={fail}\n          onChange={(event) => setFail(event.currentTarget.checked)}\n        />\n        Make the next save fail\n      </label>\n      <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--ink-2)' }}>\n        Saved value: {value}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <SavingDemo />;\n}"
+    },
+    {
+      "id": "Desligado",
+      "label": "Disabled",
+      "description": "",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InlineEdit>,\n    'label' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Title',\n    defaultValue: 'Launch plan for the spring release',\n    disabled: true,\n  };\n  return <InlineEdit {...args} />;\n}"
+    }
+  ]
+}

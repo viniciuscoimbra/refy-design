@@ -845,6 +845,7 @@ How to use:
 - Put it under a message, comment or post: pass `reactions` with `emoji`, `count` and `reacted`, and update them in `onToggle`. Each one is a toggle button that adds or removes the person's reaction.
 - Pass `users` so the tooltip says who reacted ("Ana, Bruno and 3 more"), and `label` for emojis whose spoken name is unclear.
 - With `onAdd`, an "Add reaction" button opens a grid of common emojis; pass `options` to offer your own set, such as votes.
+- Set `picker="full"` to open the EmojiPicker instead, with search, category tabs and recent emoji.
 - On a busy thread, set `max` so only the first reactions show and the rest stay behind "+N". Counts follow the locale ("1,280" in English, "1.280" in Portuguese).
 - Use `disabled` to show the reactions without letting people change them, as in an archived thread.
 
@@ -937,6 +938,36 @@ Choose something else:
 | `Enter` / `Tab` | Inserts the highlighted suggestion. |
 | `Esc` | Closes the suggestions and keeps the text. |
 | `Backspace` / `Delete` | Inside a mention, removes the whole mention. |
+#### EmojiPicker
+
+[API and examples](../ai/components/EmojiPicker.json)
+
+How to use:
+
+- Put it in a Popover next to a message field or a reaction button and insert the emoji you get in `onSelect`; set `autoFocus` so the search field takes the focus when the popover opens.
+- The search finds emoji by English name and keyword ("party", "celebrate"), ignoring accents and case, and the result count is announced. Without a search, the tabs show one category at a time.
+- Pass `recentKey` to keep recent emoji in local storage between visits; without it they last until the page reloads. The "Recent" tab appears after the first choice.
+- Set `skinTones` to offer the six skin tones for hands and people; `onSelect` gets the emoji with the tone already applied.
+- Pass `categories` to offer your own set, such as votes or status marks, each emoji with a `name` that screen readers read.
+- In Reactions, use `picker="full"` to open it from "Add reaction" in place of the small grid.
+
+Choose something else:
+
+- Reacting to a message with a few common emoji: Reactions.
+- Picking one option among a few fixed ones: Segmented or ToggleGroup.
+- Inserting people or channels in the text: Mentions.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves between the search field, the selected tab, the grid and the skin tones, one stop each. |
+| `↓` in the search | Goes to the grid. |
+| `Enter` in the search | Picks the first result. |
+| `Esc` in the search | Clears the search. |
+| `←` `→` on the tabs | Moves to the previous or next category and shows it. |
+| `←` `→` `↑` `↓` in the grid | Moves between the emoji; `↑` on the first row goes back to the search. |
+| `Home` / `End` | Goes to the first or last emoji of the row; with `Ctrl`, of the grid. |
+| `Enter` or `Space` | Picks the emoji in focus. |
+
 #### PasswordInput
 
 [API and examples](../ai/components/PasswordInput.json)
@@ -1306,6 +1337,7 @@ How to use:
 - Use it when the calendar stays open on the screen: booking, availability, a period for a report.
 - Use `mode="range"` for start and end, with `numberOfMonths={2}` so both fit side by side.
 - Block the days that cannot be chosen with `min` and `max`.
+- Turn off single days, such as sold-out nights or holidays, with `isDateDisabled`; they stay focusable and are read as unavailable.
 - Set `weekStartsOn` and `locale` for the country of the people using it.
 - To show a price per night or another short note under each day, pass `dayInfo`. Write `label` the way it should be read ("R$ 420 per night") and use `tone: "positive"` for the cheapest days.
 
@@ -1430,6 +1462,32 @@ Choose something else:
 | `→` `↓` / `←` `↑` | Moves to the next or previous option and chooses it; a sold-out option only gets the focus. |
 | `Home` / `End` | Goes to the first or last option. |
 | `Space` | Chooses the option in focus. |
+
+#### InlineEdit
+
+[API and examples](../ai/components/InlineEdit.json)
+
+How to use:
+
+- Use it for text people change often without opening a form: the title of a card, a project name, a short description.
+- Give `label` the name of the text ("Title"): the button reads "Edit title: Launch plan" and the field is named "Title".
+- Keep the saved text with `value` and `onConfirm`, or start it with `defaultValue`. Return a Promise from `onConfirm` to show "Saving…"; if it rejects, the field stays open with the error.
+- Block bad text with `validate`, which returns the message to show; it is read aloud and the field stays open.
+- Set `multiline` for longer text: Enter adds a line and Ctrl or Cmd + Enter saves. Use `size="lg"` for a page title.
+- Leaving the field saves; set `confirmOnBlur={false}` to cancel instead. Without a value it shows `placeholder`.
+
+Choose something else:
+
+- Several fields saved together: a form with Input and Button.
+- Text that is never edited in place: plain text or Truncate.
+- Free text with formatting or mentions: Mentions or Textarea.
+
+| Key | What it does |
+|---|---|
+| `Enter` / `F2` | Opens the field on the text in focus. |
+| `Enter` | Saves the text; in `multiline`, adds a line. |
+| `Ctrl` / `Cmd` + `Enter` | Saves the text in `multiline`. |
+| `Esc` | Cancels, brings back the saved text and returns the focus to it. |
 ### Navigation
 
 #### Breadcrumb
@@ -1441,6 +1499,7 @@ How to use:
 - Use it at the top of a page that sits deep in a hierarchy, so people see where they are and go back up: Projects / Refy / Settings.
 - Each level except the last is a link; the last one is the current page.
 - Long paths fold the middle into a menu after `collapseAfter` levels.
+- When the path does not fit its width, as on a phone, the middle levels also go into that menu and the current page wraps to a second line instead of being cut.
 
 Choose something else:
 
@@ -1596,7 +1655,7 @@ How to use:
 
 - Use it at the top of a flow split into steps that follow an order: sign-up, checkout, onboarding.
 - Pass the `steps` and the `current` one. By default people can go back to done steps but not skip ahead; `allowFutureNavigation` lets them.
-- Give the flow a `label` ("Create account"), which is announced with the progress. On narrow screens it turns compact by itself.
+- Give the flow a `label` ("Create account"), which names the progress for screen readers. When the step names no longer fit, it turns compact by itself: "Step 2 of 7", the step name, one segment per step, the next step and a list to go back.
 - Check the fields of a step before moving on: the stepper does not validate.
 
 Choose something else:
@@ -1888,6 +1947,32 @@ Choose something else:
 | `Shift` + `F10` or the menu key | Opens the menu in the area in focus. |
 | `↓` `↑` `Enter` `Escape` | Same as Menu: move, run, close. |
 ### Data
+
+#### SortableList
+
+[API and examples](../ai/components/SortableList.json)
+
+How to use:
+
+- Use it when the order is the point: priorities, the steps of a plan, the songs of a playlist, the columns of a board.
+- Pass `items` in the current order, each with `id` and `label`, and save the new order from `onReorder`, which also says `from` and `to`.
+- People drag the handle with the mouse, a finger or a pen; a line marks where the item lands, and the list scrolls near its edge.
+- With the keyboard the handle is a button: Space or Enter picks the item up, the arrows move it, Space or Enter drops it and Escape puts it back. Each step is announced.
+- Mark items that must stay put with `disabled`; draw richer rows with `renderItem`. Use `orientation="horizontal"` for a row of tabs or columns.
+
+Choose something else:
+
+- Moving cards between columns: KanbanBoard.
+- Ordering by a value people pick, such as date or name: Table with sorting.
+- A nested list of folders: TreeView.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves from one handle to the next. |
+| `Space` / `Enter` | Picks up the item, or drops it where it is. |
+| `↑` `↓` / `←` `→` | Moves the picked item one position; `←` `→` when horizontal. |
+| `Home` / `End` | Moves the picked item to the start or the end. |
+| `Esc` | Puts the picked item back where it was. |
 
 #### Stat
 
@@ -2263,6 +2348,31 @@ Choose something else:
 | `Home` / `End` | Shows only the "after" or only the "before" image. |
 ### Structure and composition
 
+#### OverflowList
+
+[API and examples](../ai/components/OverflowList.json)
+
+How to use:
+
+- Use it for a row that must stay on one line: toolbar actions, tags on a card or a long breadcrumb trail. What does not fit goes into a "+N" button that opens a menu with the hidden items.
+- Leave `collapseFrom="end"` for actions, so the first ones stay; use `"start"` for a breadcrumb trail, so the current page stays and "+N" comes first.
+- Keep the items that must never hide with `minVisible`, and cap the row with `maxVisible` even when there is room.
+- Draw your own items with `renderItem`; the width is measured from what you draw. `renderOverflow` replaces the "+N" button and its menu with your own control and receives the hidden items.
+- The widths are measured once before the first paint and the row follows its container with a ResizeObserver, so nothing jumps; if the item in focus is hidden by a resize, the focus moves to "+N".
+
+Choose something else:
+
+- Every item must stay visible: let the row wrap, or use FilterBar, which scrolls sideways.
+- A long text: Truncate.
+- A set of actions on selected items: BulkActionBar.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the visible items and then the "+N" button. |
+| `Enter` / `Space` | Activates the item in focus, or opens the menu from "+N". |
+| `↓` / `↑` | On "+N", opens the menu on the first or last item; in the menu, moves between items. |
+| `Escape` | Closes the menu and returns the focus to "+N". |
+
 #### PageHeader
 
 [API and examples](../ai/components/PageHeader.json)
@@ -2558,6 +2668,7 @@ How to use:
 - Give seats a `category` and list the `categories` with `label`, `price` and `tone`; the legend shows them with their price. Use `formatPrice` for the currency.
 - Mark seats that cannot be picked with `status` "occupied" (a cross) or "blocked" (a slash); they are read but not selectable.
 - Set `max` for the number of travelers or tickets; with 1, picking another seat swaps them. Keep the choice in `value` and `onChange` to show the total next to it.
+- For a seat per traveler, pass `passengers`: each seat goes to the traveler picked in the list, the map announces who got it, and once everyone has a seat, picking another one moves the active traveler.
 - `variant="cinema"` shows the screen at the top; "plane" shows the front and reads window seats.
 - On a narrow screen the map scrolls inside the component, seats stay at least 28 px, and the page never scrolls sideways.
 
@@ -2877,6 +2988,33 @@ Choose something else:
 | `*` | Opens every folder at the same level. |
 | Letters | Goes to the next item whose name starts with them. |
 
+#### VirtualList
+
+[API and examples](../ai/components/VirtualList.json)
+
+How to use:
+
+- Use it for lists with hundreds or thousands of rows, such as a log, an inbox or a catalog: pass `items`, `renderItem`, `getKey` with a stable id and `label` for screen readers. Only the rows in view, plus `overscan`, are in the page.
+- When every row has the same height, set `itemHeight`: it is the fastest mode and scrolling to a row is exact. When rows differ, leave it out and set `estimateHeight` close to the usual height; each row is measured once it is drawn.
+- Keep each row simple and without its own scroll. With `selectable`, rows become options of a single-choice list, so do not put buttons or links inside them.
+- Load the next page in `onEndReached`: it is called once per length of `items` when the view gets near the end. Set `loading` while it runs, so the list shows and announces it, and `hasMore={false}` when there is nothing left.
+- Use the ref to call `scrollToIndex(index, { align })`, e.g. to bring a chosen row into view. The scroll is smooth unless the person asked for reduced motion.
+- Pass `emptyState` with what to do next when there are no items; without it the list says "Nothing here yet".
+
+Choose something else:
+
+- Up to a few hundred rows with columns, sorting or filters: Table.
+- Pages of results the person moves through on purpose: Pagination.
+- Cards of different heights in columns: Masonry.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the list, onto the last row in focus, and out of it in one step. |
+| `↑` `↓` | Moves to the row above or below; the list scrolls to show it. |
+| `PageUp` / `PageDown` | Moves one screen of rows up or down. |
+| `Home` / `End` | Goes to the first or the last row, even if it was never drawn. |
+| `Enter` / `Space` | Picks the row, when the list is selectable. |
+
 #### Gantt
 
 [API and examples](../ai/components/Gantt.json)
@@ -2890,6 +3028,7 @@ How to use:
 - Choose `scale` "week", "month" or "quarter"; the dates in the header follow the locale. Pass `today` to fix the "Today" line, or `null` to hide it.
 - When `onItemClick` opens the item in a drawer or a side panel, pass its id in `selectedId`: the row stays highlighted and is read as selected.
 - The timeline scrolls sideways inside the component with the names fixed; the page never scrolls sideways, even at 375 px.
+- On a phone the name of each row wraps to two lines instead of being cut, and each date in the header stays at the start of the visible part of its column.
 
 Choose something else:
 
@@ -3035,6 +3174,33 @@ Choose something else:
 |---|---|
 | `Tab` | Moves through the items in their order, then to "Load more". |
 
+#### CommentThread
+
+[API and examples](../ai/components/CommentThread.json)
+
+How to use:
+
+- Use it under an issue, a document or a task: pass `comments`, oldest first, each with `author`, `body` and `createdAt`, and the replies in `replies` (one level).
+- Pass `currentUser` and handle `onReply`, `onEdit`, `onDelete` and `onReact` in your app; the component never changes `comments` by itself. Without `currentUser`, the thread is read only.
+- `onReply` gets the text, the id of the comment answered (`null` for a new comment at the bottom) and the mentions; pass `mentionOptions` to suggest people after "@".
+- Only comments whose author has the id of `currentUser` show Edit and Delete; deleting asks for confirmation first, and the header says "edited" when you set `edited`.
+- Dates show as relative time in the locale ("2 hours ago", "yesterday"), with the full date on hover; pass `now` to fix the reference time.
+- Set `loading` while the comments load; with no comments, the thread says so and keeps the field to write the first one.
+
+Choose something else:
+
+- A chat with messages that arrive live: Message and MessageScroller.
+- A history of events without replies: ActivityItem or EventTimeline.
+- Only reacting to a post, without comments: Reactions.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the reactions, Reply, Edit and Delete of each comment, and the comment field. |
+| `Enter` or `Space` on Reply | Opens the reply field under the comment and puts the focus in it. |
+| `Ctrl` + `Enter` | Sends the reply or the comment, or saves the edit. |
+| `Esc` in a field | Cancels the reply or the edit and puts the focus back on the comment. |
+| `@` | Opens the people suggestions in the field. |
+
 #### StoryViewer
 
 [API and examples](../ai/components/StoryViewer.json)
@@ -3100,6 +3266,29 @@ Choose something else:
 | `Tab` | Moves through the items, in reading order. |
 | `Enter` | Opens the item in focus. |
 | Menus | The workspace and account menus use the keys of WorkspaceSwitcher and Menu. |
+#### BottomNav
+
+[API and examples](../ai/components/BottomNav.json)
+
+How to use:
+
+- Use it for the main destinations of a phone screen, three to five of them, each with an `icon` and a short `label` that are always visible.
+- Give each item an `href` to render links, or leave it out and use `onSelect` to switch screens yourself; pass the current destination in `value`, and it gets `aria-current="page"`.
+- Use `badge: true` for a dot and a number for a counter; screen readers hear "Inbox, 3 new", or your own `badgeLabel`. Counts above `max` show as "99+".
+- Put the main creation action in `action` ("New post"): it sits raised in the middle and the destinations split around it.
+- The bar adds the safe area at the bottom of the screen (`env(safe-area-inset-bottom)`); add `viewport-fit=cover` to the page's viewport meta tag so the browser reports it. `position="fixed"` pins it to the screen; the default `sticky` keeps it at the bottom of the scroll area.
+
+Choose something else:
+
+- Navigation on wide screens: Sidebar or NavigationMenu.
+- Switching views of the same content: Tabs or Segmented.
+- More than five destinations: keep the main ones and move the rest to a "More" screen or a Drawer.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the destinations in visual order, including the middle action. |
+| `Enter` | Opens the destination in focus. |
+| `Space` | Opens the destination in focus when it is a button. |
 #### Topbar
 
 [API and examples](../ai/components/Topbar.json)

@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { ViewProps } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
-import type { Reaction, ReactionsCoreProps, ReactionsSize } from "@refy-design/web/contracts";
+import type { Reaction, ReactionsCoreProps, ReactionsPicker, ReactionsSize } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { hitSlopFor } from "../primitives";
+import { EmojiPicker } from "./EmojiPicker";
 import { Popover } from "./Popover";
 import { Tooltip } from "./Tooltip";
 
-export type { Reaction, ReactionsSize };
+export type { Reaction, ReactionsPicker, ReactionsSize };
 export interface ReactionsProps extends ReactionsCoreProps, Omit<ViewProps, "children"> {}
 
 /** Emojis de "Adicionar reação" quando `options` não é passado; os mesmos da web. */
@@ -37,7 +38,7 @@ export function reactionUsers(r: Reaction) {
  * Reações com emoji e contagem. Cada uma é um botão de liga e desliga; quem reagiu vai para a dica
  * do leitor de tela e para o tooltip do toque longo. "Adicionar reação" abre uma grade de emojis.
  */
-export function Reactions({ reactions, onToggle, onAdd, options = defaultReactionOptions, max, label = "Reações", disabled = false, size = "md", style, ...rest }: ReactionsProps) {
+export function Reactions({ reactions, onToggle, onAdd, options = defaultReactionOptions, picker = "grid", max, label = "Reações", disabled = false, size = "md", style, ...rest }: ReactionsProps) {
   const t = useRefy();
   const [expanded, setExpanded] = useState(false);
   const [picking, setPicking] = useState(false);
@@ -57,7 +58,9 @@ export function Reactions({ reactions, onToggle, onAdd, options = defaultReactio
   const countStyle = (on: boolean) => ({ color: on ? t.pick<string>("--primary-ink") : t.pick<string>("--ink-2"), fontSize, fontVariant: ["tabular-nums" as const], ...t.font("--font-body", "--weight-medium") });
   const ink2 = t.pick<string>("--ink-2");
 
-  const grid = (
+  const grid = picker === "full" ? (
+    <EmojiPicker label="Escolha uma reação" onSelect={(emoji) => { onAdd?.(emoji); setPicking(false); }} />
+  ) : (
     <View accessibilityLabel="Escolha uma reação" style={{ flexDirection: "row", flexWrap: "wrap", width: Math.min(COLUMNS, options.length) * 44 }}>
       {options.map((emoji) => (
         <Pressable

@@ -36,6 +36,7 @@ export const breadcrumb = {
   label: "Breadcrumb",
   home: "Home",
   showHidden: "Show hidden path",
+  hiddenLevels: (n: number) => `Show ${n} hidden ${n === 1 ? "level" : "levels"}`,
 };
 export const calendar = {
   previousMonth: "Previous month",
@@ -527,7 +528,11 @@ export const wizardStepper = {
   current: "current step",
   notStarted: "not started",
   position: (label: string, i: number, n: number) => `${label}: step ${i} of ${n}`,
-  count: (i: number, n: number): string => `${i} of ${n}`,
+  count: (i: number, n: number): string => `Step ${i} of ${n}`,
+  unavailable: "unavailable",
+  next: (label: string): string => `Next: ${label}`,
+  last: "Last step",
+  allSteps: "All steps",
 };
 export const workspaceSwitcher = {
   search: "Search workspace",
@@ -656,6 +661,46 @@ export const reactions = {
   picker: "Pick a reaction",
   more: (n: number) => `Show ${n} more ${n === 1 ? "reaction" : "reactions"}`,
 };
+export const emojiPicker = {
+  label: "Emoji picker",
+  search: "Search emoji",
+  categories: "Emoji categories",
+  category: {
+    recent: "Recent",
+    smileys: "Smileys",
+    people: "People",
+    animals: "Animals and nature",
+    food: "Food and drink",
+    activities: "Activities",
+    travel: "Travel and places",
+    objects: "Objects",
+    symbols: "Symbols",
+  } as Record<string, string>,
+  results: (n: number) => (n === 0 ? "No emoji found" : `${n} emoji found`),
+  resultsLabel: "Search results",
+  skinTone: "Skin tone",
+  tones: ["Default", "Light", "Medium-light", "Medium", "Medium-dark", "Dark"],
+};
+export const commentThread = {
+  label: "Comments",
+  reply: "Reply",
+  edit: "Edit",
+  delete: "Delete",
+  save: "Save",
+  cancel: "Cancel",
+  send: "Comment",
+  sendReply: "Reply",
+  newComment: "Add a comment",
+  replyTo: (name: string) => `Reply to ${name}`,
+  editField: "Edit comment",
+  edited: "edited",
+  empty: "No comments yet",
+  loading: "Loading comments",
+  confirmTitle: "Delete this comment?",
+  confirmText: "The comment will be removed for everyone. This cannot be undone.",
+  deleted: "Comment deleted",
+  justNow: "just now",
+};
 export const storyViewer = {
   list: "Stories",
   ring: (name: string, unseen: number) => (unseen > 0 ? `View stories by ${name}, ${unseen} new` : `View stories by ${name}`),
@@ -707,6 +752,12 @@ export const seatMap = {
   screen: "Screen",
   front: "Front",
   legend: "Legend",
+  passengers: "Travelers",
+  noSeat: "No seat yet",
+  assignedTo: (name: string, n: number) => `assigned to ${name}, traveler ${n}`,
+  assigned: (seat: string, name: string) => `Seat ${seat} assigned to ${name}`,
+  released: (seat: string, name: string) => `Seat ${seat} released, ${name} has no seat`,
+  choosing: (name: string) => `Choosing a seat for ${name}`,
 };
 export const paymentCardInput = {
   label: "Card details",
@@ -738,6 +789,27 @@ export const compareSlider = {
 export const variantPicker = {
   soldOut: "sold out",
   option: (label: string, soldOut: boolean, hint?: string) => [label, soldOut ? "sold out" : "", hint ?? ""].filter(Boolean).join(", "),
+};
+export const inlineEdit = {
+  edit: (label: string, value: string) => `Edit ${label}: ${value}`,
+  empty: (label: string) => `Add ${label}`,
+  hint: "Enter saves, Escape cancels.",
+  hintMultiline: "Ctrl or Cmd + Enter saves, Escape cancels.",
+  save: "Save",
+  cancel: "Cancel",
+  saving: "Saving…",
+  saved: "Saved",
+  saveFailed: "Could not save. Try again.",
+};
+export const sortableList = {
+  handle: (item: string) => `Reorder ${item}`,
+  instructions: "Press Space or Enter to pick up. Use the arrow keys to move, Space or Enter to drop, Escape to cancel.",
+  picked: (item: string, position: number, total: number) => `${item} picked up, position ${position} of ${total}.`,
+  moved: (item: string, position: number, total: number) => `${item} moved to position ${position} of ${total}.`,
+  dropped: (item: string, position: number, total: number) => `${item} dropped at position ${position} of ${total}.`,
+  cancelled: (item: string, position: number, total: number) => `Reorder cancelled. ${item} is back at position ${position} of ${total}.`,
+  moveUp: (item: string) => `Move ${item} up`,
+  moveDown: (item: string) => `Move ${item} down`,
 };
 export const mentions = {
   suggestions: "Suggestions",
@@ -772,5 +844,18 @@ export const uptimeBar = {
     nodata: "No data",
   },
 };
-export const en = { countdown, uptimeBar,mentions, timePicker,paymentCardInput, qrCode, compareSlider, variantPicker, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, storyViewer, diffView };
+export const virtualList = {
+  empty: "Nothing here yet",
+  loading: "Loading more…",
+  added: (n: number) => `${n} more ${n === 1 ? "item" : "items"} loaded`,
+};
+export const bottomNav = {
+  label: "Main",
+  dot: "new",
+  count: (n: number) => `${n} new`,
+};
+export const overflowList = {
+  more: (n: number) => `${n} more ${n === 1 ? "item" : "items"}`,
+};
+export const en = { bottomNav, overflowList, virtualList,countdown, uptimeBar,mentions, timePicker,paymentCardInput, qrCode, compareSlider, variantPicker, inlineEdit, sortableList, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, emojiPicker, commentThread, storyViewer, diffView };
 export type RefyMessages = typeof en;

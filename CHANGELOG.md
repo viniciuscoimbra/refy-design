@@ -6,6 +6,35 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-20
+
+Mobile: `@refy-design/mobile` follows at 1.9.0 with the same seven families and the new stepper.
+
+### Added
+
+- `BottomNav` (Organisms): tab bar at the bottom of the phone for the main destinations, with icon and label always visible, the current one marked for screen readers, a dot or count badge read aloud, an optional center action and room for the safe area, as in banking, delivery and social apps.
+- `InlineEdit` (Molecules): text that turns into a field on click, Enter or F2, as in Jira, Notion and Linear. Enter confirms, Esc brings the old value back, `validate` shows the error and `onConfirm` can return a Promise while it saves.
+- `SortableList` (Molecules): reorder by dragging or by keyboard (Space picks up, arrows move, Space drops, Esc cancels), with each move announced with position and total, as in Trello and playlists.
+- `CommentThread` (Organisms): comments with replies, editing marked as edited, deletion with confirmation, mentions and reactions, dates relative to the page language and focus moved to the new reply, as in GitHub issues and pull requests.
+- `EmojiPicker` (Molecules): emoji grid with search, categories, recents and skin tone, with one Tab stop and arrows, Home and End, as in Slack and GitHub. `Reactions` opens it with `picker="full"`; without the prop it keeps the current grid.
+- `OverflowList` (Molecules): a row of items where what does not fit becomes a "+N" button that opens a Menu with the hidden items, recounted on resize without flicker, as in the action bars of Gmail and GitHub.
+- `VirtualList` (Organisms): lists with thousands of rows that draw only the visible ones, keep the focused row while scrolling, tell position and total, go to a row with `scrollToIndex` and call `onEndReached` near the end.
+- `Calendar`: `isDateDisabled` turns off single days, which stay focusable, are read as unavailable and cannot be chosen. Without the prop nothing changes.
+- `SeatMap`: `passengers` assigns one seat per traveler. With every traveler seated, a new seat replaces the active traveler's seat, and each assignment is announced ("Seat 12C assigned to Ana").
+- Template `discussion-01` (Discussion): an issue page with an editable title, comments with replies, mentions and reactions from the EmojiPicker. Template `playlist-01` reorders tracks with `SortableList`.
+
+### Changed
+
+- `WizardStepper` has a new default look with a single progress mark per layout. When the step names fit, the steps are joined by one segment per gap and there is no progress bar. When they do not fit, it shows "Step 2 of 7", the step name, one segment per step, the next step and an "All steps" list to go back. It switches when each step would get less than 96 px, instead of at a fixed 620 px. The props do not change. The count now reads "Step 2 of 7" and there are four new messages (`next`, `last`, `allSteps`, `unavailable`): anyone passing a full messages object needs to add them.
+- `Breadcrumb` folds the middle levels into a "…" menu when the path does not fit and shows the current level in full. When everything fits it looks the same as before.
+- `Calendar` and `DatePicker`: the keyboard focus follows the active day when the arrows move it.
+
+### Fixed
+
+- `Gantt` shows the whole task name on phones, in up to two lines, and never shows a month label cut at the edge.
+- In the template `stay-search-01`, the price markers on the map take keyboard focus, are read with the stay and the price, and highlight the matching card.
+- `ImageGallery`: the thumbnail caption wraps instead of being cut.
+
 ## [1.17.0] - 2026-12-20
 
 Mobile: `@refy-design/mobile` follows at 1.8.0 with the same eight families.
@@ -25,6 +54,10 @@ Mobile: `@refy-design/mobile` follows at 1.8.0 with the same eight families.
 ### Changed
 
 - `npm run check` also runs the public tree scan (`scripts/public-tree.mjs --check`), so a forbidden term shows up in CI and not only when promoting a version.
+
+### Fixed
+
+- 1.16.0 never reached npm: the public CI runs Chromium on Linux, where the QRCode test's reader (BarcodeDetector) does not exist. The test now compares the drawn code with reference matrices, on every platform. Everything in 1.16.0 (web) and in mobile 1.7.0 is in 1.17.0 and mobile 1.8.0.
 
 ## [1.16.0] - 2026-12-20
 

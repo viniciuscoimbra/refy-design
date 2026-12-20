@@ -1,0 +1,216 @@
+{
+  "id": "CommentThread",
+  "description": "Comments with one level of replies, as in issues and discussions: author with avatar, relative date in the locale, edit with \"edited\", delete with confirmation, @mentions in the reply field and emoji reactions.",
+  "usage": {
+    "howToUse": [
+      "Use it under an issue, a document or a task: pass `comments`, oldest first, each with `author`, `body` and `createdAt`, and the replies in `replies` (one level).",
+      "Pass `currentUser` and handle `onReply`, `onEdit`, `onDelete` and `onReact` in your app; the component never changes `comments` by itself. Without `currentUser`, the thread is read only.",
+      "`onReply` gets the text, the id of the comment answered (`null` for a new comment at the bottom) and the mentions; pass `mentionOptions` to suggest people after \"@\".",
+      "Only comments whose author has the id of `currentUser` show Edit and Delete; deleting asks for confirmation first, and the header says \"edited\" when you set `edited`.",
+      "Dates show as relative time in the locale (\"2 hours ago\", \"yesterday\"), with the full date on hover; pass `now` to fix the reference time.",
+      "Set `loading` while the comments load; with no comments, the thread says so and keeps the field to write the first one."
+    ],
+    "alternatives": [
+      "A chat with messages that arrive live: Message and MessageScroller.",
+      "A history of events without replies: ActivityItem or EventTimeline.",
+      "Only reacting to a post, without comments: Reactions."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the reactions, Reply, Edit and Delete of each comment, and the comment field."
+      },
+      {
+        "keys": "`Enter` or `Space` on Reply",
+        "action": "Opens the reply field under the comment and puts the focus in it."
+      },
+      {
+        "keys": "`Ctrl` + `Enter`",
+        "action": "Sends the reply or the comment, or saves the edit."
+      },
+      {
+        "keys": "`Esc` in a field",
+        "action": "Cancels the reply or the edit and puts the focus back on the comment."
+      },
+      {
+        "keys": "`@`",
+        "action": "Opens the people suggestions in the field."
+      }
+    ]
+  },
+  "collections": [
+    "conversation"
+  ],
+  "publicName": "CommentThread",
+  "selected": "Padrao",
+  "import": "import { CommentThread } from '@refy-design/web';",
+  "composition": [
+    "AlertDialog",
+    "Avatar",
+    "Button",
+    "Mentions",
+    "Reactions",
+    "Skeleton"
+  ],
+  "api": [
+    {
+      "name": "CommentThread",
+      "props": [
+        {
+          "name": "comments",
+          "type": "ThreadComment[]",
+          "required": true,
+          "description": "Comments in order, oldest first, each with its replies."
+        },
+        {
+          "name": "currentUser",
+          "type": "CommentAuthor | undefined",
+          "required": false,
+          "description": "The person using the screen. Without it, the thread is read only."
+        },
+        {
+          "name": "onReply",
+          "type": "((body: string, parentId: string | null, mentions: MentionRef[]) => void) | undefined",
+          "required": false,
+          "description": "Called with the text, the id of the comment being answered (`null` for a new comment) and the mentions in the text. Without it, there is no reply or comment field."
+        },
+        {
+          "name": "onEdit",
+          "type": "((id: string, body: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the id and the new text when the person saves an edit of their own comment."
+        },
+        {
+          "name": "onDelete",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the id after the person confirms deleting their own comment."
+        },
+        {
+          "name": "onReact",
+          "type": "((id: string, emoji: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the id of the comment and the emoji the person added or removed."
+        },
+        {
+          "name": "mentionOptions",
+          "defaultValue": "[]",
+          "type": "MentionOption[] | undefined",
+          "required": false,
+          "description": "People offered after \"@\" in the reply and edit fields."
+        },
+        {
+          "name": "loading",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows placeholders while the comments load."
+        },
+        {
+          "name": "now",
+          "type": "string | number | undefined",
+          "required": false,
+          "description": "Reference time for \"5 minutes ago\". Default: now."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the thread. Default \"Comments\", from the locale."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { CommentAuthor } from '@refy-design/web';\nimport { CommentThread } from '@refy-design/web';\nimport type { MentionOption } from '@refy-design/web';\nimport type { ThreadComment } from '@refy-design/web';\nimport { useState } from 'react';\nconst bruno: CommentAuthor = { id: 'bruno', name: 'Bruno Lima' };\nconst clara: CommentAuthor = { id: 'clara', name: 'Clara Reis' };\nconst ana: CommentAuthor = { id: 'ana', name: 'Ana Souza' };\nconst seed: ThreadComment[] = [\n  {\n    id: 'c1',\n    author: bruno,\n    body: 'The export button times out on files over 50 MB. Can we stream the download instead of building it in memory?',\n    createdAt: '2026-12-20T13:00:00Z',\n    reactions: [\n      { emoji: '👍', count: 3, users: ['Ana Souza', 'Clara Reis', 'Diego'] },\n      { emoji: '👀', count: 1, users: ['Clara Reis'] },\n    ],\n    replies: [\n      {\n        id: 'c2',\n        author: clara,\n        body: 'Agreed. @Ana Souza, does the progress bar still make sense if we stream?',\n        createdAt: '2026-12-20T13:40:00Z',\n      },\n      {\n        id: 'c3',\n        author: ana,\n        body: 'Yes, we can show bytes sent. I will update the mockup today.',\n        createdAt: '2026-12-20T14:10:00Z',\n        edited: true,\n        reactions: [{ emoji: '🙏', count: 1, users: ['Bruno Lima'] }],\n      },\n    ],\n  },\n  {\n    id: 'c4',\n    author: ana,\n    body: 'Added the new empty state to the file. Feedback welcome before Friday.',\n    createdAt: '2026-12-19T11:00:00Z',\n  },\n];\nconst NOW = '2026-12-20T15:00:00Z';\nconst people: MentionOption[] = [\n  { id: 'ana', label: 'Ana Souza', description: 'Design' },\n  { id: 'bruno', label: 'Bruno Lima', description: 'Engineering' },\n  { id: 'clara', label: 'Clara Reis', description: 'Product' },\n];\nlet next = 100;\nconst toggleReaction = (\n  comment: ThreadComment,\n  emoji: string,\n  me: string,\n): ThreadComment => {\n  const list = comment.reactions ?? [];\n  const found = list.find((r) => r.emoji === emoji);\n  const reactions = !found\n    ? [...list, { emoji, count: 1, reacted: true, users: [me] }]\n    : list\n        .map((r) =>\n          r.emoji === emoji\n            ? { ...r, count: r.count + (r.reacted ? -1 : 1), reacted: !r.reacted }\n            : r,\n        )\n        .filter((r) => r.count > 0);\n  return { ...comment, reactions };\n};\nfunction ThreadDemo() {\n  const [comments, setComments] = useState(seed);\n  const map = (fn: (c: ThreadComment) => ThreadComment | null) =>\n    setComments((list) =>\n      list\n        .map((c) => fn(c))\n        .filter((c): c is ThreadComment => c !== null)\n        .map((c) => ({\n          ...c,\n          replies: c.replies\n            ?.map((r) => fn(r))\n            .filter((r): r is ThreadComment => r !== null),\n        })),\n    );\n  return (\n    <div style={{ maxWidth: 640 }}>\n      <CommentThread\n        comments={comments}\n        currentUser={ana}\n        now={NOW}\n        mentionOptions={people}\n        onReply={(body, parentId) => {\n          const comment: ThreadComment = {\n            id: `n${next++}`,\n            author: ana,\n            body,\n            createdAt: NOW,\n          };\n          setComments((list) =>\n            parentId\n              ? list.map((c) =>\n                  c.id === parentId\n                    ? { ...c, replies: [...(c.replies ?? []), comment] }\n                    : c,\n                )\n              : [...list, comment],\n          );\n        }}\n        onEdit={(id, body) =>\n          map((c) => (c.id === id ? { ...c, body, edited: true } : c))\n        }\n        onDelete={(id) => map((c) => (c.id === id ? null : c))}\n        onReact={(id, emoji) =>\n          map((c) => (c.id === id ? toggleReaction(c, emoji, ana.name) : c))\n        }\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <ThreadDemo />;\n}"
+    },
+    {
+      "id": "SoLeitura",
+      "label": "Read only",
+      "description": "",
+      "code": "import type { CommentAuthor } from '@refy-design/web';\nimport { CommentThread } from '@refy-design/web';\nimport type { ThreadComment } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst bruno: CommentAuthor = { id: 'bruno', name: 'Bruno Lima' };\nconst clara: CommentAuthor = { id: 'clara', name: 'Clara Reis' };\nconst ana: CommentAuthor = { id: 'ana', name: 'Ana Souza' };\nconst seed: ThreadComment[] = [\n  {\n    id: 'c1',\n    author: bruno,\n    body: 'The export button times out on files over 50 MB. Can we stream the download instead of building it in memory?',\n    createdAt: '2026-12-20T13:00:00Z',\n    reactions: [\n      { emoji: '👍', count: 3, users: ['Ana Souza', 'Clara Reis', 'Diego'] },\n      { emoji: '👀', count: 1, users: ['Clara Reis'] },\n    ],\n    replies: [\n      {\n        id: 'c2',\n        author: clara,\n        body: 'Agreed. @Ana Souza, does the progress bar still make sense if we stream?',\n        createdAt: '2026-12-20T13:40:00Z',\n      },\n      {\n        id: 'c3',\n        author: ana,\n        body: 'Yes, we can show bytes sent. I will update the mockup today.',\n        createdAt: '2026-12-20T14:10:00Z',\n        edited: true,\n        reactions: [{ emoji: '🙏', count: 1, users: ['Bruno Lima'] }],\n      },\n    ],\n  },\n  {\n    id: 'c4',\n    author: ana,\n    body: 'Added the new empty state to the file. Feedback welcome before Friday.',\n    createdAt: '2026-12-19T11:00:00Z',\n  },\n];\nconst NOW = '2026-12-20T15:00:00Z';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof CommentThread>, 'comments' | 'now'> = {\n    comments: seed,\n    now: NOW,\n  };\n  return <CommentThread {...args} />;\n}"
+    },
+    {
+      "id": "Carregando",
+      "label": "Loading",
+      "description": "",
+      "code": "import { CommentThread } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst NOW = '2026-12-20T15:00:00Z';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof CommentThread>,\n    'comments' | 'now' | 'loading'\n  > = { comments: [], now: NOW, loading: true };\n  return <CommentThread {...args} />;\n}"
+    },
+    {
+      "id": "Vazio",
+      "label": "Empty",
+      "description": "",
+      "code": "import type { CommentAuthor } from '@refy-design/web';\nimport { CommentThread } from '@refy-design/web';\nimport type { ThreadComment } from '@refy-design/web';\nimport { useState } from 'react';\nconst ana: CommentAuthor = { id: 'ana', name: 'Ana Souza' };\nconst NOW = '2026-12-20T15:00:00Z';\nlet next = 100;\nfunction EmptyDemo() {\n  const [comments, setComments] = useState<ThreadComment[]>([]);\n  return (\n    <div style={{ maxWidth: 640 }}>\n      <CommentThread\n        comments={comments}\n        currentUser={ana}\n        now={NOW}\n        onReply={(body) =>\n          setComments((list) => [\n            ...list,\n            { id: `n${next++}`, author: ana, body, createdAt: NOW },\n          ])\n        }\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <EmptyDemo />;\n}"
+    }
+  ]
+}

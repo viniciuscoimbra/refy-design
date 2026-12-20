@@ -7,6 +7,7 @@
       "Give seats a `category` and list the `categories` with `label`, `price` and `tone`; the legend shows them with their price. Use `formatPrice` for the currency.",
       "Mark seats that cannot be picked with `status` \"occupied\" (a cross) or \"blocked\" (a slash); they are read but not selectable.",
       "Set `max` for the number of travelers or tickets; with 1, picking another seat swaps them. Keep the choice in `value` and `onChange` to show the total next to it.",
+      "For a seat per traveler, pass `passengers`: each seat goes to the traveler picked in the list, the map announces who got it, and once everyone has a seat, picking another one moves the active traveler.",
       "`variant=\"cinema\"` shows the screen at the top; \"plane\" shows the front and reads window seats.",
       "On a narrow screen the map scrolls inside the component, seats stay at least 28 px, and the page never scrolls sideways."
     ],
@@ -110,6 +111,42 @@
           "description": "Accessible name of the map. Default \"Seat map\"."
         },
         {
+          "name": "passengers",
+          "type": "SeatPassenger[] | undefined",
+          "required": false,
+          "description": "Travelers, one seat each. The map then shows who sits where, a list to switch the traveler being seated, and announces each change (\"Seat 12C assigned to Ana\"). The limit becomes the number of travelers: once everyone has a seat, picking another seat moves the active traveler. Without this prop the map works as before."
+        },
+        {
+          "name": "assignments",
+          "type": "SeatAssignments | undefined",
+          "required": false,
+          "description": "Seat of each traveler, in controlled state. Used with `passengers`."
+        },
+        {
+          "name": "defaultAssignments",
+          "type": "SeatAssignments | undefined",
+          "required": false,
+          "description": "Seat of each traveler at first, in uncontrolled state. Used with `passengers`."
+        },
+        {
+          "name": "onAssignmentsChange",
+          "type": "((assignments: SeatAssignments) => void) | undefined",
+          "required": false,
+          "description": "Called with the seat of each traveler whenever one changes. `onChange` still gets the seat ids, in the order of the travelers."
+        },
+        {
+          "name": "activePassenger",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the traveler who gets the next seat, in controlled state. Default: the first traveler without a seat."
+        },
+        {
+          "name": "onActivePassengerChange",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "description": "Called when the traveler being seated changes: picked in the list, or the next one after a seat is assigned."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -196,6 +233,12 @@
       "label": "Phone",
       "description": "",
       "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nfunction cinemaRows(letters: string[], seats: number, aisles: number[]): SeatRow[] {\n  return letters.map((row, r) => ({\n    label: row,\n    seats: Array.from({ length: seats + aisles.length }, (_, i) => i).map((i) => {\n      if (aisles.includes(i)) return null;\n      const n = i + 1 - aisles.filter((a) => a < i).length;\n      const id = `${row}${n}`;\n      return {\n        id,\n        label: id,\n        category: r >= letters.length - 2 ? 'vip' : 'standard',\n        status: (r * 7 + n) % 5 === 0 ? 'occupied' : 'available',\n      };\n    }),\n  }));\n}\nconst cinemaCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 14, tone: 'neutral' },\n  { id: 'vip', label: 'Recliner', price: 22, tone: 'primary' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  return (\n    <div style={{ maxWidth: 375 }}>\n      <SeatMap\n        variant=\"cinema\"\n        rows={cinemaRows(['A', 'B', 'C', 'D', 'E', 'F'], 18, [3, 16])}\n        categories={cinemaCategories}\n        formatPrice={usd}\n        max={2}\n        label=\"Choose your seats\"\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "DoisPassageiros",
+      "label": "Two travelers",
+      "description": "",
+      "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst planeTaken = new Set([\n  '1A',\n  '1B',\n  '2F',\n  '3C',\n  '4D',\n  '5A',\n  '5B',\n  '6E',\n  '8C',\n  '8D',\n  '9F',\n  '11A',\n  '12B',\n  '12C',\n]);\nconst planeBlocked = new Set(['10A', '10F']);\nconst plane: SeatRow[] = Array.from({ length: 12 }, (_, i) => {\n  const row = String(i + 1);\n  const category = i < 3 ? 'comfort' : i === 9 || i === 10 ? 'exit' : 'standard';\n  return {\n    label: row,\n    seats: ['A', 'B', 'C', null, 'D', 'E', 'F'].map((letter) => {\n      if (letter === null) return null;\n      const id = `${row}${letter}`;\n      return {\n        id,\n        label: id,\n        category,\n        status: planeTaken.has(id)\n          ? 'occupied'\n          : planeBlocked.has(id)\n            ? 'blocked'\n            : 'available',\n      };\n    }),\n  };\n});\nconst planeCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 12, tone: 'neutral' },\n  { id: 'comfort', label: 'Comfort', price: 45, tone: 'primary' },\n  { id: 'exit', label: 'Emergency exit', price: 30, tone: 'info' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SeatMap>,\n    'rows' | 'categories' | 'formatPrice' | 'max' | 'label' | 'passengers'\n  > = {\n    rows: plane,\n    categories: planeCategories,\n    formatPrice: usd,\n    max: undefined,\n    label: 'Seats for 2 travelers',\n    passengers: [\n      { id: 'ana', name: 'Ana' },\n      { id: 'leo', name: 'Leo' },\n    ],\n  };\n  return <SeatMap {...args} />;\n}"
     }
   ]
 }

@@ -55,7 +55,8 @@
   grid-template-columns: 32px 44px minmax(0, 2fr) minmax(0, 1fr) 56px;
   gap: var(--space-4);
   margin: var(--space-4) var(--space-6) 0;
-  padding: var(--space-2) calc(var(--space-3) + 44px) var(--space-2) var(--space-3);
+  /* Lines up with the rows: item border and padding, reorder handle and gap, then the play button padding. */
+  padding: var(--space-2) calc(var(--space-3) + var(--space-4) + 44px) var(--space-2) calc(1px + var(--space-1) + 32px + var(--space-2) + var(--space-3));
   border-bottom: 1px solid var(--line-soft);
   color: var(--ink-3);
   font-size: var(--text-xs);
@@ -68,26 +69,27 @@
   text-align: end;
 }
 .tracks {
-  list-style: none;
-  margin: 0;
+  min-width: 0;
   padding: var(--space-2) var(--space-6) var(--space-8);
-  display: grid;
-  gap: 2px;
-  align-content: start;
+}
+/* Rows of the SortableList: tighter than its default card, and the playing track tinted. */
+.tracks [data-sortable-item] {
+  padding-block: var(--space-1);
+}
+.tracks [data-sortable-item]:has([data-current]) {
+  background: var(--primary-soft);
 }
 .track,
 .trackActive {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-width: 0;
   padding-right: var(--space-2);
   border-radius: var(--radius-md);
 }
 .track:hover {
   background: var(--surface-2, var(--surface));
-}
-.trackActive {
-  background: var(--primary-soft);
 }
 .trackMain {
   flex: 1;
@@ -219,9 +221,19 @@
   .tracks {
     padding: var(--space-2) var(--space-2) var(--space-6);
   }
+  /* Room for the reorder handle: the cover thumbnail goes and long titles wrap instead of being cut. */
   .trackMain {
-    grid-template-columns: 24px 40px minmax(0, 1fr) 44px;
-    gap: var(--space-3);
+    grid-template-columns: 24px minmax(0, 1fr) 40px;
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+  .trackMain .thumb {
+    display: none;
+  }
+  .trackText strong,
+  .trackText span {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .album,
   .volume,

@@ -6,6 +6,35 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.18.0] - 2026-12-20
+
+Mobile: o `@refy-design/mobile` acompanha na 1.9.0, com as mesmas sete famílias e o stepper novo.
+
+### Adicionado
+
+- `BottomNav` (Organismos): barra de abas no rodapé do celular para os destinos principais, com ícone e rótulo sempre visíveis, o destino atual marcado para leitor de tela, aviso em ponto ou contador lido em voz alta, ação central opcional e espaço para a área segura, como em apps de banco, entrega e redes sociais.
+- `InlineEdit` (Moléculas): texto que vira campo com clique, Enter ou F2, como no Jira, no Notion e no Linear. Enter confirma, Esc devolve o valor anterior, `validate` mostra o erro e `onConfirm` pode devolver uma Promise enquanto salva.
+- `SortableList` (Moléculas): reordenar arrastando ou pelo teclado (Espaço pega, setas movem, Espaço solta, Esc cancela), com cada movimento anunciado com posição e total, como no Trello e em playlists.
+- `CommentThread` (Organismos): comentários com respostas, edição marcada como editada, exclusão com confirmação, menções e reações, datas relativas no idioma da página e foco levado à resposta nova, como nas issues e pull requests do GitHub.
+- `EmojiPicker` (Moléculas): grade de emoji com busca, categorias, recentes e tom de pele, com uma parada de Tab e setas, Home e End, como no Slack e no GitHub. O `Reactions` abre o seletor com `picker="full"`; sem a prop, continua com a grade atual.
+- `OverflowList` (Moléculas): fileira de itens em que o que não cabe vira um botão "+N" que abre um Menu com os itens escondidos, recontado ao mudar de tamanho sem piscar, como nas barras de ação do Gmail e do GitHub.
+- `VirtualList` (Organismos): listas com milhares de linhas que desenham só as visíveis, mantêm a linha com foco durante a rolagem, informam posição e total, vão até uma linha com `scrollToIndex` e chamam `onEndReached` perto do fim.
+- `Calendar`: `isDateDisabled` desliga dias específicos, que continuam focáveis, são lidos como indisponíveis e não podem ser escolhidos. Sem a prop, nada muda.
+- `SeatMap`: `passengers` atribui um assento por viajante. Com todos sentados, um assento novo troca o do viajante ativo, e cada atribuição é anunciada ("Assento 12C para Ana").
+- Template `discussion-01` (Discussão): página de issue com título editável, comentários com respostas, menções e reações pelo EmojiPicker. O template `playlist-01` reordena faixas com a `SortableList`.
+
+### Alterado
+
+- O `WizardStepper` ganha um novo visual padrão, com uma única marca de progresso por layout. Quando os nomes das etapas cabem, as etapas ficam ligadas por um segmento entre cada par e não há barra de progresso. Quando não cabem, ele mostra "Etapa 2 de 7", o nome da etapa, um segmento por etapa, a próxima etapa e a lista "Todas as etapas" para voltar. A troca acontece quando cada etapa ficaria com menos de 96 px, em vez de num corte fixo de 620 px. As props não mudam. A contagem passa a dizer "Etapa 2 de 7" e há quatro mensagens novas (`next`, `last`, `allSteps`, `unavailable`): quem passa um objeto de mensagens completo precisa incluí-las.
+- O `Breadcrumb` recolhe os níveis do meio num menu "…" quando o caminho não cabe e mostra o nível atual inteiro. Quando tudo cabe, fica igual a antes.
+- `Calendar` e `DatePicker`: o foco do teclado acompanha o dia ativo quando as setas o movem.
+
+### Corrigido
+
+- O `Gantt` mostra o nome inteiro da tarefa no celular, em até duas linhas, e nunca mostra um rótulo de mês cortado na borda.
+- No template `stay-search-01`, os marcadores de preço do mapa recebem foco pelo teclado, são lidos com a estadia e o preço e destacam o cartão correspondente.
+- `ImageGallery`: a legenda da miniatura quebra linha em vez de ser cortada.
+
 ## [1.17.0] - 2026-12-20
 
 Mobile: o `@refy-design/mobile` acompanha na 1.8.0 com as mesmas oito famílias.
@@ -25,6 +54,10 @@ Mobile: o `@refy-design/mobile` acompanha na 1.8.0 com as mesmas oito famílias.
 ### Alterado
 
 - O `npm run check` também roda a varredura da árvore pública (`scripts/public-tree.mjs --check`), para um termo proibido aparecer no CI e não só na hora de promover uma versão.
+
+### Corrigido
+
+- A 1.16.0 não chegou ao npm: o CI público roda o Chromium no Linux, onde o leitor que o teste do QRCode usava (BarcodeDetector) não existe. Agora o teste compara o código desenhado com matrizes de referência, em qualquer plataforma. Tudo o que a 1.16.0 (web) e o mobile 1.7.0 trazem está na 1.17.0 e no mobile 1.8.0.
 
 ## [1.16.0] - 2026-12-20
 

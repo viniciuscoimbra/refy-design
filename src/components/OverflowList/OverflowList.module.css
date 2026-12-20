@@ -1,0 +1,73 @@
+/* OverflowList: uma linha só, sem quebra; o que não cabe fica escondido e vai para o "+N". */
+.root {
+  min-width: 0;
+  width: 100%;
+}
+.list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--overflow-list-gap, var(--space-1));
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+.cell {
+  display: flex;
+  flex: none;
+  min-width: 0;
+}
+.cell[hidden] { display: none; }
+/* Medição: por um instante (antes da pintura) todos aparecem para medir a largura natural. */
+.list[data-measuring] > .cell[hidden] { display: flex; }
+
+.item,
+.more {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--overflow-list-item-height, 32px);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--motion-feedback-duration), color var(--motion-feedback-duration);
+}
+.item:hover,
+.more:hover { background: var(--surface-2); }
+.item:focus-visible,
+.more:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.item:disabled { color: var(--ink-3); cursor: not-allowed; background: transparent; }
+.icon { display: inline-grid; place-items: center; width: 16px; height: 16px; }
+.icon > * { width: 100%; height: 100%; }
+.text { overflow: hidden; text-overflow: ellipsis; }
+
+/* "+N": largura mínima para dois dígitos, assim a conta não muda quando N passa de 9. */
+.more {
+  min-width: calc(3ch + var(--space-3) * 2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.more[aria-expanded="true"] { background: var(--surface-2); color: var(--ink-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .more { transition: none; }
+}

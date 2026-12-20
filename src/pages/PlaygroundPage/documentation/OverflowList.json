@@ -1,0 +1,212 @@
+{
+  "id": "OverflowList",
+  "description": "Items in one row where those that do not fit become a \"+N\" button with a menu, as in the action bars of Gmail and GitHub: it follows the width without jumping, and collapses from the end or from the start.",
+  "usage": {
+    "howToUse": [
+      "Use it for a row that must stay on one line: toolbar actions, tags on a card or a long breadcrumb trail. What does not fit goes into a \"+N\" button that opens a menu with the hidden items.",
+      "Leave `collapseFrom=\"end\"` for actions, so the first ones stay; use `\"start\"` for a breadcrumb trail, so the current page stays and \"+N\" comes first.",
+      "Keep the items that must never hide with `minVisible`, and cap the row with `maxVisible` even when there is room.",
+      "Draw your own items with `renderItem`; the width is measured from what you draw. `renderOverflow` replaces the \"+N\" button and its menu with your own control and receives the hidden items.",
+      "The widths are measured once before the first paint and the row follows its container with a ResizeObserver, so nothing jumps; if the item in focus is hidden by a resize, the focus moves to \"+N\"."
+    ],
+    "alternatives": [
+      "Every item must stay visible: let the row wrap, or use FilterBar, which scrolls sideways.",
+      "A long text: Truncate.",
+      "A set of actions on selected items: BulkActionBar."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the visible items and then the \"+N\" button."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Activates the item in focus, or opens the menu from \"+N\"."
+      },
+      {
+        "keys": "`↓` / `↑`",
+        "action": "On \"+N\", opens the menu on the first or last item; in the menu, moves between items."
+      },
+      {
+        "keys": "`Escape`",
+        "action": "Closes the menu and returns the focus to \"+N\"."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "OverflowList",
+  "selected": "Padrao",
+  "import": "import { OverflowList } from '@refy-design/web';",
+  "composition": [
+    "Menu"
+  ],
+  "api": [
+    {
+      "name": "OverflowList",
+      "props": [
+        {
+          "name": "items",
+          "type": "OverflowListItem[]",
+          "required": true,
+          "description": "The items, in order. Those that do not fit go into the \"+N\" menu."
+        },
+        {
+          "name": "collapseFrom",
+          "defaultValue": "\"end\"",
+          "type": "OverflowListCollapse | undefined",
+          "required": false,
+          "description": "Side that collapses first. \"end\" keeps the first items (actions); \"start\" keeps the last ones (breadcrumbs). Default \"end\"."
+        },
+        {
+          "name": "minVisible",
+          "defaultValue": "0",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Items that always stay in the row, even when they do not fit. Default 0."
+        },
+        {
+          "name": "maxVisible",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Upper limit of items in the row, even when there is room. On mobile it sets how many show."
+        },
+        {
+          "name": "renderItem",
+          "type": "((item: OverflowListItem, index: number) => ReactNode) | undefined",
+          "required": false,
+          "description": "Draws one item in the row. Default: a quiet button, or a link with `href`."
+        },
+        {
+          "name": "renderOverflow",
+          "type": "((hidden: OverflowListItem[]) => ReactNode) | undefined",
+          "required": false,
+          "description": "Draws the overflow control in place of the \"+N\" button and its menu. Receives the hidden items."
+        },
+        {
+          "name": "onSelect",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the `id` of the item pressed, in the row or in the menu."
+        },
+        {
+          "name": "onOverflowChange",
+          "type": "((hidden: OverflowListItem[]) => void) | undefined",
+          "required": false,
+          "description": "Called with the hidden items whenever they change."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the list, e.g. \"Actions\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { ReactNode } from 'react';\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nconst actions: OverflowListItem[] = [\n  { id: 'new', label: 'New', icon: Icons.plus },\n  { id: 'search', label: 'Search', icon: Icons.search },\n  { id: 'download', label: 'Download', icon: Icons.download },\n  { id: 'share', label: 'Share', icon: Icons.projects },\n  { id: 'alerts', label: 'Alerts', icon: Icons.bell },\n  { id: 'settings', label: 'Settings', icon: Icons.settings },\n  { id: 'help', label: 'Help', icon: Icons.help },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof OverflowList>, 'items' | 'label'> = {\n    items: actions,\n    label: 'Actions',\n  };\n  return <OverflowList {...args} />;\n}"
+    },
+    {
+      "id": "Escolha",
+      "label": "With selection",
+      "description": "",
+      "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ReactNode } from 'react';\nimport { useState } from 'react';\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nconst actions: OverflowListItem[] = [\n  { id: 'new', label: 'New', icon: Icons.plus },\n  { id: 'search', label: 'Search', icon: Icons.search },\n  { id: 'download', label: 'Download', icon: Icons.download },\n  { id: 'share', label: 'Share', icon: Icons.projects },\n  { id: 'alerts', label: 'Alerts', icon: Icons.bell },\n  { id: 'settings', label: 'Settings', icon: Icons.settings },\n  { id: 'help', label: 'Help', icon: Icons.help },\n];\nfunction ChosenDemo() {\n  const [last, setLast] = useState<string | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <OverflowList items={actions} label=\"Actions\" onSelect={setLast} />\n      <p\n        role=\"status\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {last ? `Chosen: ${last}` : 'Nothing chosen yet'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ChosenDemo />;\n}"
+    },
+    {
+      "id": "Trilha",
+      "label": "Breadcrumb trail",
+      "description": "",
+      "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst trail: OverflowListItem[] = [\n  { id: 'home', label: 'Home', href: '#home' },\n  { id: 'projects', label: 'Projects', href: '#projects' },\n  { id: 'design', label: 'Design system', href: '#design' },\n  { id: 'components', label: 'Components', href: '#components' },\n  { id: 'navigation', label: 'Navigation', href: '#navigation' },\n  { id: 'overflow', label: 'Overflow list', href: '#overflow' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof OverflowList>,\n    'items' | 'label' | 'collapseFrom' | 'minVisible' | 'renderItem'\n  > = {\n    items: trail,\n    label: 'Breadcrumb',\n    collapseFrom: 'start',\n    minVisible: 1,\n    renderItem: (item, index) => (\n      <span\n        style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-1)' }}\n      >\n        <a\n          href={item.href}\n          aria-current={index === trail.length - 1 ? 'page' : undefined}\n          style={{\n            color: index === trail.length - 1 ? 'var(--ink-1)' : 'var(--primary-ink)',\n            fontSize: 'var(--text-sm)',\n            whiteSpace: 'nowrap',\n            padding: 'var(--space-1)',\n          }}\n        >\n          {item.label}\n        </a>\n        {index < trail.length - 1 && (\n          <span aria-hidden=\"true\" style={{ color: 'var(--ink-3)' }}>\n            /\n          </span>\n        )}\n      </span>\n    ),\n  };\n  return <OverflowList {...args} />;\n}"
+    },
+    {
+      "id": "Etiquetas",
+      "label": "Tags",
+      "description": "",
+      "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst tags = [\n  'Design',\n  'Accessibility',\n  'Mobile',\n  'Research',\n  'Prototype',\n  'Usability',\n  'Typography',\n  'Color',\n  'Motion',\n].map((label): OverflowListItem => ({ id: label.toLowerCase(), label }));\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof OverflowList>,\n    'items' | 'label' | 'renderItem'\n  > = {\n    items: tags,\n    label: 'Tags',\n    renderItem: (item) => (\n      <span\n        style={{\n          display: 'inline-flex',\n          alignItems: 'center',\n          minHeight: 24,\n          padding: '0 var(--space-2)',\n          borderRadius: 'var(--radius-pill)',\n          background: 'var(--surface-2)',\n          color: 'var(--ink-1)',\n          fontSize: 'var(--text-xs)',\n          whiteSpace: 'nowrap',\n        }}\n      >\n        {item.label}\n      </span>\n    ),\n  };\n  return <OverflowList {...args} />;\n}"
+    },
+    {
+      "id": "LimiteFixo",
+      "label": "Max visible",
+      "description": "",
+      "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { ReactNode } from 'react';\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nconst actions: OverflowListItem[] = [\n  { id: 'new', label: 'New', icon: Icons.plus },\n  { id: 'search', label: 'Search', icon: Icons.search },\n  { id: 'download', label: 'Download', icon: Icons.download },\n  { id: 'share', label: 'Share', icon: Icons.projects },\n  { id: 'alerts', label: 'Alerts', icon: Icons.bell },\n  { id: 'settings', label: 'Settings', icon: Icons.settings },\n  { id: 'help', label: 'Help', icon: Icons.help },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof OverflowList>,\n    'items' | 'label' | 'maxVisible'\n  > = { items: actions, label: 'Actions', maxVisible: 3 };\n  return <OverflowList {...args} />;\n}"
+    },
+    {
+      "id": "ContadorProprio",
+      "label": "Custom overflow",
+      "description": "",
+      "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst tags = [\n  'Design',\n  'Accessibility',\n  'Mobile',\n  'Research',\n  'Prototype',\n  'Usability',\n  'Typography',\n  'Color',\n  'Motion',\n].map((label): OverflowListItem => ({ id: label.toLowerCase(), label }));\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof OverflowList>,\n    'items' | 'label' | 'renderOverflow'\n  > = {\n    items: tags,\n    label: 'Tags',\n    renderOverflow: (hidden) => (\n      <span\n        title={hidden.map((item) => item.label).join(', ')}\n        style={{\n          color: 'var(--ink-2)',\n          fontSize: 'var(--text-sm)',\n          whiteSpace: 'nowrap',\n          padding: '0 var(--space-2)',\n        }}\n      >\n        {`and ${hidden.length} more`}\n      </span>\n    ),\n  };\n  return <OverflowList {...args} />;\n}"
+    }
+  ]
+}

@@ -41,6 +41,17 @@ export interface SeatCategory {
   tone?: SeatCategoryTone;
 }
 
+/** A traveler who gets one seat of the map. */
+export interface SeatPassenger {
+  /** Unique id. Key of `assignments`. */
+  id: string;
+  /** Name shown in the list of travelers and read with the seat, e.g. "Ana Souza". */
+  name: string;
+}
+
+/** Seat of each traveler: the traveler id points to the seat id. A traveler without a seat is left out. */
+export type SeatAssignments = Record<string, string>;
+
 /** Plane shows the nose at the top and window seats; cinema shows the screen at the top. */
 export type SeatMapVariant = "plane" | "cinema";
 
@@ -64,4 +75,16 @@ export interface SeatMapCoreProps {
   formatPrice?: (price: number) => string;
   /** Accessible name of the map. Default "Seat map". */
   label?: string;
+  /** Travelers, one seat each. The map then shows who sits where, a list to switch the traveler being seated, and announces each change ("Seat 12C assigned to Ana"). The limit becomes the number of travelers: once everyone has a seat, picking another seat moves the active traveler. Without this prop the map works as before. */
+  passengers?: SeatPassenger[];
+  /** Seat of each traveler, in controlled state. Used with `passengers`. */
+  assignments?: SeatAssignments;
+  /** Seat of each traveler at first, in uncontrolled state. Used with `passengers`. */
+  defaultAssignments?: SeatAssignments;
+  /** Called with the seat of each traveler whenever one changes. `onChange` still gets the seat ids, in the order of the travelers. */
+  onAssignmentsChange?: (assignments: SeatAssignments) => void;
+  /** Id of the traveler who gets the next seat, in controlled state. Default: the first traveler without a seat. */
+  activePassenger?: string;
+  /** Called when the traveler being seated changes: picked in the list, or the next one after a seat is assigned. */
+  onActivePassengerChange?: (id: string) => void;
 }

@@ -6,6 +6,7 @@
       "Use it when the calendar stays open on the screen: booking, availability, a period for a report.",
       "Use `mode=\"range\"` for start and end, with `numberOfMonths={2}` so both fit side by side.",
       "Block the days that cannot be chosen with `min` and `max`.",
+      "Turn off single days, such as sold-out nights or holidays, with `isDateDisabled`; they stay focusable and are read as unavailable.",
       "Set `weekStartsOn` and `locale` for the country of the people using it.",
       "To show a price per night or another short note under each day, pass `dayInfo`. Write `label` the way it should be read (\"R$ 420 per night\") and use `tone: \"positive\"` for the cheapest days."
     ],
@@ -139,6 +140,12 @@
           "description": "Content under each day's number, such as the price per night. Return `undefined` for days without it. Without this prop the calendar keeps its usual size."
         },
         {
+          "name": "isDateDisabled",
+          "type": "((date: Date) => boolean) | undefined",
+          "required": false,
+          "description": "Turns off single days, such as sold-out nights or holidays. Return `true` for a day that cannot be picked: it stays focusable, is read as unavailable and is skipped when clicked. Works with `min` and `max`."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -201,6 +208,12 @@
       "label": "Price per night",
       "description": "Price per night under each day, as in Airbnb and Booking. The cheapest nights stand out; days before the minimum stay disabled.",
       "code": "import { Calendar } from '@refy-design/web';\nimport type { DateRange } from '@refy-design/web';\nimport { useState } from 'react';\nconst nightly = (date: Date) => 380 + ((date.getDate() * 7) % 6) * 40;\nconst brl = new Intl.NumberFormat('pt-BR', {\n  style: 'currency',\n  currency: 'BRL',\n  maximumFractionDigits: 0,\n});\nexport function Example() {\n  const args = {};\n  const [range, setRange] = useState<DateRange>({\n    start: new Date(2026, 11, 18),\n    end: new Date(2026, 11, 21),\n  });\n  return (\n    <Calendar\n      {...args}\n      mode=\"range\"\n      numberOfMonths={2}\n      defaultMonth={new Date(2026, 11, 1)}\n      min={new Date(2026, 11, 5)}\n      value={range}\n      onChange={(v) => setRange(v as DateRange)}\n      dayInfo={(date) => {\n        const price = nightly(date);\n        const text = brl.format(price);\n        return {\n          text,\n          label: `${text} per night`,\n          tone: price === 380 ? 'positive' : 'default',\n        };\n      }}\n    />\n  );\n}"
+    },
+    {
+      "id": "UnavailableDays",
+      "label": "Unavailable days",
+      "description": "Single days turned off with `isDateDisabled`, such as holidays: they stay focusable, are read as unavailable and cannot be picked.",
+      "code": "import { Calendar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Calendar>,\n    'mode' | 'defaultMonth' | 'isDateDisabled'\n  > = {\n    mode: 'single',\n    defaultMonth: new Date(2027, 2, 1),\n    isDateDisabled: (date: Date) =>\n      date.getDay() === 0 || [8, 19].includes(date.getDate()),\n  };\n  return <Calendar {...args} />;\n}"
     }
   ]
 }

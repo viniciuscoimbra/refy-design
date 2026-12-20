@@ -101,28 +101,41 @@
   border-radius: var(--radius-xl);
   background: var(--surface);
 }
-.pins text {
-  font: var(--weight-semi) var(--text-xs) / 1 var(--font-body);
-  fill: var(--ink-1);
-  text-anchor: middle;
-  dominant-baseline: central;
+/* Price pins: HTML buttons over the map, placed in % of the drawing so they follow its size. */
+.pinLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 .pin {
-  cursor: default;
+  position: absolute;
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-1);
+  font: var(--weight-semi) var(--text-xs) / 1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
 }
-.pin rect {
-  fill: var(--surface);
-  stroke: var(--line-strong);
-  stroke-width: 1px;
+.pin[data-on] {
+  z-index: 1;
+  border-color: var(--surface);
+  background: var(--ink-1);
+  color: var(--surface);
+  box-shadow: 0 0 0 1px var(--ink-1);
 }
-.pin[data-on] rect {
-  fill: var(--ink-1);
-  stroke: var(--surface);
-  stroke-width: 2px;
+.pin:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
-.pin[data-on] text {
-  fill: var(--surface);
+.card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .priceControl {
   width: min(280px, 100%);

@@ -1,4 +1,47 @@
 {
+  "src/components/VirtualList/VirtualList.stories.tsx": {
+    "Invoice sent": "Factura enviada",
+    "Build finished": "Compilación terminada",
+    "New comment": "Nuevo comentario",
+    "Order shipped": "Pedido enviado",
+    "Password changed": "Contraseña cambiada",
+    "Report ready": "Informe listo",
+    "`Event \u0001 of the activity log": [
+      "Evento ",
+      " del registro de actividad"
+    ],
+    "Activity log": "Registro de actividad",
+    "Default": "Predeterminado",
+    "Can we move the review to Thursday?": "¿Podemos pasar la revisión al jueves?",
+    "The new build is on staging. I checked the sign-in flow, the settings page and the export, and all three work. The only thing left is the empty state of the reports page, which still shows the old illustration.": "La nueva compilación está en preproducción. Revisé el inicio de sesión, la página de ajustes y la exportación, y las tres funcionan. Solo falta el estado vacío de la página de informes, que todavía muestra la ilustración antigua.",
+    "Done.": "Listo.",
+    "I left two comments on the draft: one about the order of the sections and one about the chart colors in dark mode.": "Dejé dos comentarios en el borrador: uno sobre el orden de las secciones y otro sobre los colores del gráfico en modo oscuro.",
+    "Variable height": "Altura variable",
+    "Messages": "Mensajes",
+    "Argentina": "Argentina",
+    "Brazil": "Brasil",
+    "Canada": "Canadá",
+    "France": "Francia",
+    "Germany": "Alemania",
+    "Japan": "Japón",
+    "Mexico": "México",
+    "Spain": "España",
+    "`City \u0001": [
+      "Ciudad ",
+      ""
+    ],
+    "Cities": "Ciudades",
+    "Picked:": "Elegida:",
+    "none": "ninguna",
+    "Selectable": "Seleccionable",
+    "Load more": "Cargar más",
+    "First row": "Primera fila",
+    "Go to row 5,000": "Ir a la fila 5000",
+    "Last row": "Última fila",
+    "Scroll to a row": "Desplazarse a una fila",
+    "Empty": "Vacía",
+    "No events in the last 30 days.": "No hay eventos en los últimos 30 días."
+  },
   "src/_demo/ComponentMatrix.tsx": {
     "All": "Todos",
     "Atomic Design level": "Nivel del Atomic Design",
@@ -950,6 +993,53 @@
     "Unblocks": "Desbloquea",
     "No other item waits on this one.": "Ningún otro elemento depende de este."
   },
+  "src/blocks/DiscussionBlock.tsx": {
+    "Design": "Diseño",
+    "Engineering": "Ingeniería",
+    "Product": "Producto",
+    "Support": "Soporte",
+    "bug": "error",
+    "export": "exportación",
+    "performance": "rendimiento",
+    "Exporting a workspace with more than a million rows stops after 30 seconds and the download never starts.": "Exportar un espacio con más de un millón de filas se detiene a los 30 segundos y la descarga nunca empieza.",
+    "Steps: open Reports, pick a large workspace, choose Export to CSV. Smaller workspaces work as expected.": "Pasos: abre Informes, elige un espacio grande y pulsa Exportar a CSV. Los espacios más pequeños funcionan con normalidad.",
+    "I can reproduce it on a workspace with 1.2 million rows. It stops at 30 seconds every time.": "Lo reproduzco en un espacio con 1,2 millones de filas. Se detiene a los 30 segundos siempre.",
+    "The request builds the whole file in memory before sending it. @Bruno Lima, streaming the rows would fix the timeout and the memory spike.": "La solicitud arma el archivo entero en memoria antes de enviarlo. @Bruno Lima, enviar las filas por partes resolvería el tiempo agotado y el pico de memoria.",
+    "Agreed. I will draft the streaming endpoint this week.": "De acuerdo. Hago un borrador del endpoint por partes esta semana.",
+    "Can we keep a progress bar while the file downloads? Support gets many tickets when people think the export froze.": "¿Podemos mantener una barra de progreso mientras se descarga el archivo? Soporte recibe muchos tickets cuando la gente cree que la exportación se colgó.",
+    "@Clara Reis yes: the browser shows its own progress once the stream starts. I will add a short note to the export dialog.": "@Clara Reis sí: el navegador muestra su propio progreso cuando empieza el envío. Pondré una nota corta en la ventana de exportación.",
+    "Export to CSV times out on large workspaces": "Exportar a CSV agota el tiempo en espacios grandes",
+    "Title": "Título",
+    "Give the discussion a title.": "Ponle un título a la discusión.",
+    "Open": "Abierta",
+    "Closed": "Cerrada",
+    "`\u0001 opened this discussion \u0001": [
+      "",
+      " abrió esta discusión ",
+      ""
+    ],
+    "1 comment": "1 comentario",
+    "`\u0001 comments": [
+      "",
+      " comentarios"
+    ],
+    "Labels": "Etiquetas",
+    "Comments": "Comentarios",
+    "Close discussion": "Cerrar discusión",
+    "Reopen discussion": "Reabrir discusión",
+    "Discussion details": "Detalles de la discusión",
+    "Participants": "Participantes",
+    "1 person": "1 persona",
+    "`\u0001 people": [
+      "",
+      " personas"
+    ],
+    "Notifications": "Avisos",
+    "Unsubscribe": "Dejar de seguir",
+    "Subscribe": "Seguir",
+    "You get an email for new comments here.": "Recibes un correo por cada comentario nuevo aquí.",
+    "You only hear about this when someone mentions you.": "Solo recibes avisos cuando alguien te menciona."
+  },
   "src/blocks/SeatSelectBlock.tsx": {
     "Front rows": "Filas delanteras",
     "Exit row": "Salida de emergencia",
@@ -968,7 +1058,7 @@
     "Duration": "Duración",
     "Adult · 1 carry-on bag": "Adulto · 1 equipaje de mano",
     "Pick a seat for each traveler": "Elige un asiento para cada pasajero",
-    "Use the arrow keys to move between seats and Enter to pick one.": "Usa las flechas para moverte entre los asientos y Enter para elegir.",
+    "Pick the traveler, then a seat. Use the arrow keys to move between seats and Enter to pick one.": "Elige el pasajero y luego el asiento. Usa las flechas para moverte entre los asientos y Enter para elegir.",
     "`Seats for \u0001 travelers": ["Asientos para ", " pasajeros"],
     "Seats held": "Asientos reservados",
     "`Your seats are held for 15 minutes. \u0001 is added to the fare.": ["Tus asientos quedan reservados durante 15 minutos. ", " se suma a la tarifa."],
@@ -1279,7 +1369,13 @@
     "Amenities": "Servicios",
     "Booking options": "Opciones de reserva",
     "Stays on the map": "Alojamientos en el mapa",
-    "Map of the districts with the price of each stay. Use the arrow keys to move between districts.": "Mapa de los barrios con el precio de cada alojamiento. Usa las flechas para pasar de un barrio a otro.",
+    "Map of the districts with the price of each stay. Use the arrow keys to move between districts, then Tab to the prices and Enter to open a stay's card.": "Mapa de los barrios con el precio de cada alojamiento. Usa las flechas para pasar de un barrio a otro, luego Tab para llegar a los precios y Enter para abrir la tarjeta del alojamiento.",
+    "Prices of the stays": "Precios de los alojamientos",
+    "`\u0001, \u0001 per night": [
+      "",
+      ", ",
+      " por noche"
+    ],
     "No stays with these filters": "Ningún alojamiento con estos filtros",
     "`1 stay, \u0001 per night": [
       "1 alojamiento, ",
@@ -1932,6 +2028,62 @@
     "on May 2, 2027": "el 2 may. 2027",
     "retrying in 3 days": "nuevo intento en 3 días"
   },
+  "src/components/BottomNav/BottomNav.stories.tsx": {
+    "Home": "Inicio",
+    "Search": "Buscar",
+    "Inbox": "Bandeja de entrada",
+    "Profile": "Perfil",
+    "Projects": "Proyectos",
+    "Notifications": "Notificaciones",
+    "Settings": "Ajustes",
+    "New post": "Nueva publicación",
+    "Default": "Predeterminado",
+    "Center action": "Acción central",
+    "Buttons": "Botones",
+    "Three destinations": "Tres destinos",
+    "Five destinations": "Cinco destinos"
+  },
+  "src/components/OverflowList/OverflowList.stories.tsx": {
+    "New": "Nuevo",
+    "Search": "Buscar",
+    "Download": "Descargar",
+    "Share": "Compartir",
+    "Alerts": "Alertas",
+    "Settings": "Ajustes",
+    "Help": "Ayuda",
+    "Actions": "Acciones",
+    "Default": "Predeterminado",
+    "`Chosen: \u0001": [
+      "Elegido: ",
+      ""
+    ],
+    "Nothing chosen yet": "Nada elegido todavía",
+    "With selection": "Con elección",
+    "Home": "Inicio",
+    "Projects": "Proyectos",
+    "Design system": "Sistema de diseño",
+    "Components": "Componentes",
+    "Navigation": "Navegación",
+    "Overflow list": "Lista con excedente",
+    "Breadcrumb": "Ruta de navegación",
+    "Breadcrumb trail": "Ruta de navegación",
+    "Design": "Diseño",
+    "Accessibility": "Accesibilidad",
+    "Mobile": "Móvil",
+    "Research": "Investigación",
+    "Prototype": "Prototipo",
+    "Usability": "Usabilidad",
+    "Typography": "Tipografía",
+    "Color": "Color",
+    "Motion": "Movimiento",
+    "Tags": "Etiquetas",
+    "Max visible": "Límite fijo",
+    "`and \u0001 more": [
+      "y ",
+      " más"
+    ],
+    "Custom overflow": "Excedente propio"
+  },
   "src/components/BrandLogo/BrandLogo.stories.tsx": {
     "No animation": "Sin animación",
     "Signature": "Firma",
@@ -1951,6 +2103,7 @@
     "Identity guide": "Guía de identidad",
     "Interactive": "Interactivo",
     "Long label · truncation": "Label largo · truncado",
+    "Narrow width · middle levels in a menu": "Ancho estrecho · niveles del medio en el menú",
     "Projects": "Proyectos",
     "Searches": "Búsquedas",
     "Suggested content": "Contenidos sugeridos",
@@ -2040,7 +2193,8 @@
     "`\u0001 per night": [
       "",
       " por noche"
-    ]
+    ],
+    "Unavailable days": "Días no disponibles"
   },
   "src/components/Callout/Callout.stories.tsx": {
     "120 of 2,500 credits left. New analyses pause when the balance runs out.": "Quedan 120 de 2.500 créditos. Los análisis nuevos se pausan cuando el saldo llegue a cero.",
@@ -3551,6 +3705,70 @@
     "Vase, photo before the edit": "Jarrón, foto antes de la edición",
     "Vase, photo after the edit": "Jarrón, foto después de la edición"
   },
+  "src/components/InlineEdit/InlineEdit.stories.tsx": {
+    "Default": "Predeterminado",
+    "Page title": "Título de página",
+    "Description": "Descripción",
+    "Empty": "Vacío",
+    "Validation": "Validación",
+    "Saving": "Guardando",
+    "Disabled": "Deshabilitado",
+    "Title": "Título",
+    "Launch plan for the spring release": "Plan de lanzamiento de la versión de primavera",
+    "Quarterly planning": "Planificación trimestral",
+    "Collect feedback from the beta group.\nShare the summary in the weekly review.": "Reunir los comentarios del grupo beta.\nCompartir el resumen en la revisión semanal.",
+    "Due date note": "Nota de la fecha límite",
+    "The title cannot be empty.": "El título no puede quedar vacío.",
+    "Weekly sync notes": "Notas de la reunión semanal",
+    "The server did not answer. Try again.": "El servidor no respondió. Inténtalo de nuevo.",
+    "Make the next save fail": "Hacer que el próximo guardado falle",
+    "Saved value:": "Valor guardado:"
+  },
+  "src/components/SortableList/SortableList.stories.tsx": {
+    "Default": "Predeterminado",
+    "Playlist": "Lista de reproducción",
+    "Pinned items": "Elementos fijos",
+    "Horizontal": "Horizontal",
+    "Long list": "Lista larga",
+    "Disabled": "Deshabilitado",
+    "Tasks": "Tareas",
+    "Write the brief": "Escribir el resumen",
+    "Interview five users": "Entrevistar a cinco personas",
+    "Sketch the first screens": "Bocetar las primeras pantallas",
+    "Review with the team": "Revisar con el equipo",
+    "Build the prototype": "Construir el prototipo",
+    "Run the usability test": "Hacer la prueba de usabilidad",
+    "Share the findings": "Compartir los resultados",
+    "Plan the next sprint": "Planificar el próximo sprint",
+    "Morning light": "Luz de la mañana",
+    "Slow river": "Río lento",
+    "City at night": "Ciudad de noche",
+    "Long way home": "Largo camino a casa",
+    "Paper boats": "Barcos de papel",
+    "Drag a song by its handle, or use the keyboard.": "Arrastra una canción por el asa o usa el teclado.",
+    "`Moved from \u0001 to \u0001.": [
+      "Movida de la posición ",
+      " a la ",
+      "."
+    ],
+    "Navigation menu": "Menú de navegación",
+    "Home": "Inicio",
+    "Always first": "Siempre primero",
+    "Projects": "Proyectos",
+    "Calendar": "Calendario",
+    "Reports": "Informes",
+    "Settings": "Configuración",
+    "Columns": "Columnas",
+    "To do": "Por hacer",
+    "In progress": "En curso",
+    "In review": "En revisión",
+    "Done": "Hecho",
+    "Backlog": "Pendientes",
+    "`Backlog item \u0001": [
+      "Pendiente ",
+      ""
+    ]
+  },
   "src/components/VariantPicker/VariantPicker.stories.tsx": {
     "Navy": "Azul marino",
     "White": "Blanco",
@@ -3577,6 +3795,37 @@
     "Clay": "Arcilla",
     "Pattern swatches": "Estampados",
     "Small": "Pequeño"
+  },
+  "src/components/EmojiPicker/EmojiPicker.stories.tsx": {
+    "Picked:": "Elegidos:",
+    "nothing yet": "nada todavía",
+    "Default": "Predeterminado",
+    "Skin tones": "Tonos de piel",
+    "Saved recents": "Recientes guardados",
+    "Votes": "Votos",
+    "agree": "de acuerdo",
+    "disagree": "en desacuerdo",
+    "not sure": "no sé",
+    "Status": "Estado",
+    "done": "hecho",
+    "in progress": "en curso",
+    "blocked": "bloqueado",
+    "Custom set": "Conjunto propio",
+    "You": "Tú",
+    "In Reactions": "En las reacciones"
+  },
+  "src/components/CommentThread/CommentThread.stories.tsx": {
+    "Design": "Diseño",
+    "Engineering": "Ingeniería",
+    "Product": "Producto",
+    "The export button times out on files over 50 MB. Can we stream the download instead of building it in memory?": "El botón de exportar agota el tiempo con archivos de más de 50 MB. ¿Podemos descargar por partes en lugar de armarlo todo en memoria?",
+    "Agreed. @Ana Souza, does the progress bar still make sense if we stream?": "De acuerdo. @Ana Souza, ¿la barra de progreso sigue teniendo sentido si descargamos por partes?",
+    "Yes, we can show bytes sent. I will update the mockup today.": "Sí, podemos mostrar los bytes enviados. Actualizo el prototipo hoy.",
+    "Added the new empty state to the file. Feedback welcome before Friday.": "Añadí el nuevo estado vacío al archivo. Se agradecen comentarios antes del viernes.",
+    "Default": "Predeterminado",
+    "Read only": "Solo lectura",
+    "Loading": "Cargando",
+    "Empty": "Vacío"
   },
   "src/components/Reactions/Reactions.stories.tsx": {
     "thumbs up": "pulgar arriba",
@@ -3620,7 +3869,15 @@
     "Product photos": "Fotos del producto",
     "Landing page": "Página de lanzamiento",
     "Without groups": "Sin grupos",
-    "Phone": "Móvil"
+    "Phone": "Móvil",
+    "Long names on a phone": "Nombres largos en el móvil",
+    "Release plan": "Plan de lanzamiento",
+    "Customer interviews round": "Ronda de entrevistas con clientes",
+    "Discovery and research": "Descubrimiento e investigación",
+    "Accessibility review of checkout": "Revisión de accesibilidad del checkout",
+    "Design system update": "Actualización del design system",
+    "Offline mode for the mobile app": "Modo sin conexión en la app móvil",
+    "Public release": "Lanzamiento público"
   },
   "src/components/SeatMap/SeatMap.stories.tsx": {
     "Standard": "Estándar",
@@ -3634,7 +3891,9 @@
     "Seats for 3 travelers": "Asientos para 3 viajeros",
     "Total:": "Total:",
     "Controlled": "Controlado",
-    "Phone": "Móvil"
+    "Phone": "Móvil",
+    "Two travelers": "Dos pasajeros",
+    "Seats for 2 travelers": "Asientos para 2 pasajeros"
   },
   "src/components/Countdown/Countdown.stories.tsx": {
     "Default": "Predeterminado",

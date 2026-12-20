@@ -1,9 +1,9 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: existe no mobile sem seção no DIVERGENCIAS.md; com-divergencia: existe e tem seção; so-web: não existe no mobile.",
-  "mobileVersion": "1.8.0",
+  "mobileVersion": "1.9.0",
   "summary": {
     "igual": 13,
-    "com-divergencia": 125,
+    "com-divergencia": 132,
     "so-web": 18
   },
   "families": {
@@ -38,6 +38,8 @@
     "QRCode": "com-divergencia",
     "CompareSlider": "com-divergencia",
     "VariantPicker": "com-divergencia",
+    "InlineEdit": "com-divergencia",
+    "SortableList": "com-divergencia",
     "BulkActionBar": "com-divergencia",
     "TreeView": "com-divergencia",
     "Masonry": "com-divergencia",
@@ -47,12 +49,17 @@
     "Mentions": "com-divergencia",
     "FilterBar": "com-divergencia",
     "Reactions": "com-divergencia",
+    "EmojiPicker": "com-divergencia",
+    "CommentThread": "com-divergencia",
     "StoryViewer": "com-divergencia",
     "DiffView": "com-divergencia",
+    "VirtualList": "com-divergencia",
     "Gantt": "com-divergencia",
     "SeatMap": "com-divergencia",
     "Countdown": "com-divergencia",
     "UptimeBar": "com-divergencia",
+    "BottomNav": "com-divergencia",
+    "OverflowList": "com-divergencia",
     "Rating": "com-divergencia",
     "Quote": "com-divergencia",
     "KeyValueList": "igual",

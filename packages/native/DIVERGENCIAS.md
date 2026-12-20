@@ -31,7 +31,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **Tabs.** Sem `id` e `aria-controls` entre aba e painel; o RN não tem essa ligação. A lista rola na horizontal quando não cabe, como o `overflow-x` da web.
 
-**WizardStepper.** `variant="auto"` esconde as etapas abaixo de 620 pt de largura, a mesma regra da container query, medida com `onLayout`. Em celular, `auto` quase sempre fica compacto.
+**WizardStepper.** `variant="auto"` fica compacto quando cada etapa teria menos de 96 pt, a mesma regra da web, medida com `onLayout`. A lista "Todas as etapas" abre dentro do fluxo, abaixo da barra, e não por cima do conteúdo como na web. Sem teclado (setas, Home e End).
 
 **ChoiceCard.** O grid vira linhas com largura calculada pela largura medida. Cards com preview não alinham preview e texto entre si numa mesma linha (a web usa `subgrid`).
 
@@ -220,17 +220,35 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 
 **Gantt.** Sem `treegrid` nem setas: cada linha da coluna de nomes é um botão com o nome completo do item ("Lançamento beta, 3 de março a 21 de março, 60% concluído, atrasado"), e o grupo é um botão com estado aberto ou fechado. As setas de dependência não são desenhadas; "depois de …" vai no nome lido. Sem a porcentagem ao lado da barra e sem a legenda de status. A linha do tempo rola de lado com o dedo, começa rolada até "Hoje" e sai da árvore de acessibilidade (a coluna de nomes já diz tudo). Linhas com 44 pt. Datas e textos fixos em pt-BR.
 
+**VirtualList.** Sobre `FlatList`, com o mesmo contrato. Com `itemHeight`, usa `getItemLayout` e `scrollToIndex` é exato; sem ele, a FlatList mede cada linha sozinha e `estimateHeight` só entra no cálculo da janela e no salto para uma linha ainda não medida (rola até a posição estimada e tenta de novo). `overscan` vira `windowSize`/`initialNumToRender`, contados em telas, não em linhas. `align: "auto"` vira `"start"` (a FlatList não tem "só o necessário"). Sem teclado, roving tabindex e `aria-setsize`/`aria-posinset`: o leitor de tela percorre as linhas com o gesto dele e a lista é `role="list"`. Com `selectable`, cada linha é um botão de no mínimo 44 pt com `accessibilityState` selecionado e "N de total" no `accessibilityHint`, no lugar de `listbox`/`option`. O carregamento é anunciado com `announceForAccessibility` ("Carregando mais…", "Mais 40 itens carregados"). Textos fixos em pt-BR.
+
 **SeatMap.** Sem `grid` e sem setas: cada assento é um botão de 34 pt (alvo de 44 pt com `hitSlop`) que o leitor de tela percorre, com `accessibilityState` selecionado ou desativado. Ocupado e bloqueado ficam desativados (o leitor diz "esmaecido" além de "ocupado"). A contagem vai num texto com `accessibilityLiveRegion`. O mapa rola de lado com o dedo em tela estreita. Bloqueado tem traço, sem as listras da web. Textos fixos em pt-BR e preço no formato pt-BR quando não há `formatPrice`.
 
-**Reactions.** Sem setas no seletor: cada emoji é um botão de 44 pt que o leitor de tela percorre. Quem reagiu vai para o `accessibilityHint` e para o tooltip do toque longo, não para o hover. Sem o movimento da contagem ao mudar. "+N" mostra o resto sem mover o foco. Texto fixo em português e contagem no formato pt-BR.
+**SeatMap com `passengers`.** Mesma regra da web (assento vai para o passageiro ativo, a vez passa para o próximo sem assento, no limite troca o assento do ativo, o próprio assento de novo libera, o de outro passa a vez para ele) e o mesmo anúncio na região live. A lista de passageiros é um `radiogroup` de botões de 44 pt que o leitor percorre, sem setas. Textos fixos em pt-BR.
+
+**Calendar com `isDateDisabled`.** O dia desligado fica `disabled` com o número riscado, como os dias fora de `min`/`max`; o leitor de tela continua passando por ele e diz "esmaecido". Na web ele fica com `aria-disabled` e segue focável pelas setas, enquanto `min`/`max` mantêm o `disabled` nativo.
+
+**Reactions.** Sem setas no seletor: cada emoji é um botão de 44 pt que o leitor de tela percorre. Quem reagiu vai para o `accessibilityHint` e para o tooltip do toque longo, não para o hover. Sem o movimento da contagem ao mudar. "+N" mostra o resto sem mover o foco. Texto fixo em português e contagem no formato pt-BR. Com `picker="full"`, o popover leva o EmojiPicker nativo.
+
+**EmojiPicker.** Sem setas, Home/End e parada única de Tab: cada emoji é um botão de 44 pt que o leitor de tela percorre, e cada aba é um `tab` com estado selecionado. Os recentes ficam só na memória do app, separados por `recentKey`: o pacote não depende de armazenamento persistente (a web grava em `localStorage`). Sem a prévia do emoji em foco no rodapé. A busca escolhe o primeiro resultado pela tecla de enviar do teclado. A contagem da busca vai num texto com `accessibilityLiveRegion`. A lógica pura (dados, busca, tom de pele) é uma cópia idêntica de `src/components/EmojiPicker/emojiData.ts` em `src/pure/emojiData.ts`, conferida pelo teste. Nomes das abas fixos em português; nomes dos emoji em inglês, como na web.
+
+**CommentThread.** Sem `article` nem lista: o cabeçalho de cada comentário é um `header` acessível lido como "Ana Souza, há 2 horas, editado", e recebe o foco do leitor de tela quando o comentário novo chega em `comments`. Responder e editar abrem o Mentions nativo com o teclado; sem Ctrl+Enter e sem Esc (os botões Comentar, Salvar e Cancelar fazem isso). As @menções não ficam destacadas no texto publicado. Data relativa montada sem `Intl.RelativeTimeFormat` ("há 5 minutos", "ontem"), para não depender do Hermes. "Comentário excluído" é anunciado com `announceForAccessibility`, sem mover o foco. Textos fixos em pt-BR.
 
 **Countdown.** Pausa com o app em segundo plano (`AppState`), no lugar da aba oculta da web, e recalcula pelo relógio ao voltar. O rótulo do `accessibilityRole="timer"` muda uma vez por minuto e o fim é anunciado uma vez com `announceForAccessibility`. Sem o movimento dos dígitos ao virar. Texto e plural fixos em português, montados sem `Intl` para não depender do Hermes; no formato em linha o dia sai como "2d".
+
+**BottomNav.** No nativo não há link: todo destino é uma aba (`accessibilityRole="tab"` dentro de `tabbar`, com `selected`) e chama `onSelect`; `href` é ignorado e o app navega pelo seu roteador. A área segura vem da prop `bottomInset` (só no nativo, como no `StickyFooter`), porque o refy não depende de `react-native-safe-area-context`; na web vem de `env(safe-area-inset-bottom)`. `position="sticky"` e `"fixed"` prendem a barra no pé da tela (`position: absolute`), `"static"` a deixa no fluxo. O número do aviso fica escondido do leitor de tela, que ouve "Mensagens, 3 novidades" no rótulo da aba.
+
+**OverflowList.** Não mede a largura: mostra até `maxVisible` itens (padrão 3, nunca menos que `minVisible`) e o resto vai para o "+N", que abre o `Menu` do refy ancorado no botão. Na web a conta segue a largura do contêiner com ResizeObserver e `maxVisible` é só um teto. Item com `href` abre o endereço com `Linking.openURL`.
 
 **UptimeBar.** Sem um alvo de 44 pt por dia, a barra inteira é um controle `adjustable`: o leitor de tela passa de dia em dia deslizando para cima e para baixo e lê data, estado e nota no valor; o toque escolhe o dia pela posição e mostra o mesmo texto embaixo da barra, no lugar do Tooltip e das setas da web. Padrões por estado desenhados com `react-native-svg`. Texto e datas fixos em pt-BR.
 
 **PaymentCardInput.** A lógica pura (bandeira, Luhn, grupos, validade) é uma cópia idêntica de `src/components/PaymentCardInput/card.ts` em `src/pure/card.ts`: o pacote só compartilha os contratos com a web, não código. O teste do pacote reprova se as cópias divergirem. Uma linha ou empilhado pela largura medida no `onLayout` (520 pt), no lugar da container query. O erro de cada campo vai no `accessibilityHint` do campo e no texto abaixo; a bandeira entra no `accessibilityLabel` do número. Textos em pt-BR fixos, como nas outras famílias do Mobile.
 
 **CompareSlider.** Sem `clip-path` no RN: a camada "depois" fica numa caixa com `overflow: hidden` que começa na divisória, e o conteúdo dentro dela mantém a largura medida no `onLayout`. Sem setas, Home/End e PageUp/PageDown: no leitor de tela é um ajustável (`adjustable`) que anda 5% por gesto de deslizar. O toque e o arraste ficam numa camada transparente por cima das imagens; a rolagem da tela pode assumir o gesto até o arraste começar no eixo da divisória. Sem RTL: o "antes" fica sempre à esquerda. Textos padrão em pt-BR ("Antes", "Depois", "Antes e depois").
+
+**InlineEdit.** Sem Enter, F2 e Esc de teclado físico: o toque abre o campo, "Concluído" no teclado confirma o de uma linha e os botões Salvar e Cancelar ficam sempre visíveis no multilinha (sem Ctrl/Cmd + Enter). Tocar em Salvar ou Cancelar não dispara o `confirmOnBlur`. O erro e o "Salvando…"/"Salvo" vão por `announceForAccessibility`, no lugar das regiões live, e o foco do leitor de tela volta ao texto com `setAccessibilityFocus`. Sem o lápis do hover.
+
+**SortableList.** Sem arraste: cada item tem botões de 44 pt "Mover <item> para cima" e "para baixo" (esquerda e direita na horizontal), e o leitor de tela recebe as ações `moveUp`/`moveDown` no próprio item, que é lido como "<item>, posição 2 de 8" e omite a ação que não cabe nas pontas. Sem pegar, soltar e Esc: cada toque já é um movimento concluído, com `onReorder` e o anúncio "<item> movido para a posição 3 de 8". Sem marcador de destino nem rolagem automática.
 
 **VariantPicker.** Sem setas, Home/End e parada única de Tab: cada opção é um rádio que o leitor de tela percorre. A opção esgotada usa `accessibilityState.disabled` (o leitor diz "esmaecido" além de "esgotado"), salvo com `allowUnavailable`. O risco da bolinha esgotada é uma barra girada com borda na cor da superfície, não degradê. "esgotado" fixo em português.
 
@@ -254,7 +272,7 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 
 **Agenda.** Cartão com `title`, `from` e `to` como na web, e o local sem o ícone de alfinete. Texto fixo em português ("Dia todo", "Nada marcado"); `locale` muda só as datas. O agrupamento é o mesmo arquivo da web (`agendaDays.ts`, conferido em `parity.test.tsx`).
 
-**ImageGallery.** A foto ampliada abre numa tela cheia do `Modal` do RN com deslize lateral, no lugar do diálogo com setas do teclado. A grade cai para duas colunas abaixo de 560 pt, medida com `onLayout`. Em `layout="featured"` a grade é a da web: três colunas de fotos quadradas, a primeira em dois por dois e as legendas sobre as fotos.
+**ImageGallery.** A foto ampliada abre numa tela cheia do `Modal` do RN com deslize lateral, no lugar do diálogo com setas do teclado. A grade cai para duas colunas abaixo de 560 pt, medida com `onLayout`. Em `layout="featured"` a grade é a da web: três colunas de fotos quadradas, a primeira em dois por dois e as legendas sobre as fotos. A legenda sobre a foto quebra linha nos dois; no app ela para em duas linhas (`numberOfLines`), porque o RN não mede a altura da miniatura para crescer a faixa, e na web ela segue quebrando.
 
 **Video.** O refy não traz player nativo. O toque chama `onPlay` (só no nativo), para o app tocar com expo-video ou WebView; sem ele, abre o endereço no app do YouTube, do Vimeo ou no navegador. `captions` da web não existe.
 
@@ -272,7 +290,7 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 
 ## Só na web
 
-Estas peças não têm versão nativa, porque dependem de navegador, de página longa ou de mouse e teclado: Direction, Kbd, Prose, Breadcrumb, DeviceFrame, HoverCard, Menubar, NavigationMenu, Resizable, TableOfContents, AppShell, Command, Hero, Section, Sidebar, SiteFooter e Topbar. No app, a navegação vem do roteador do app (abas, pilha, gaveta) e o texto longo vem dos componentes de conteúdo.
+Estas peças não têm versão nativa, porque dependem de navegador, de página longa ou de mouse e teclado: Direction, Kbd, Prose, Breadcrumb, DeviceFrame, HoverCard, Menubar, NavigationMenu, Resizable, TableOfContents, AppShell, Command, Hero, Section, Sidebar, SiteFooter e Topbar. No app, a navegação vem do roteador do app (abas, pilha, gaveta) e o texto longo vem dos componentes de conteúdo. Por isso o recolhimento do Breadcrumb em largura estreita (níveis do meio no menu "…", nível atual inteiro em até duas linhas) existe só na web; no app, o título da tela e o botão de voltar do roteador fazem esse papel.
 
 ## Comparação visual
 

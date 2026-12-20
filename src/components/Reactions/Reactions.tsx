@@ -1,15 +1,16 @@
 "use client";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import type { HTMLAttributes, KeyboardEvent } from "react";
-import type { Reaction, ReactionsCoreProps, ReactionsSize } from "../../contracts/reactions";
+import type { Reaction, ReactionsCoreProps, ReactionsPicker, ReactionsSize } from "../../contracts/reactions";
 import { cn } from "../../lib/cn";
 import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
+import { EmojiPicker } from "../EmojiPicker";
 import { Popover } from "../Popover";
 import { Tooltip } from "../Tooltip";
 import styles from "./Reactions.module.css";
 
-export type { Reaction, ReactionsSize };
+export type { Reaction, ReactionsPicker, ReactionsSize };
 
 /** Props for the Reactions component. */
 export interface ReactionsProps extends ReactionsCoreProps, Omit<HTMLAttributes<HTMLDivElement>, "children" | "onToggle"> {}
@@ -31,7 +32,7 @@ const smile = (
  * "Adicionar reação" abre uma grade de emojis navegável por setas.
  */
 export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(function Reactions(
-  { reactions, onToggle, onAdd, options = defaultReactionOptions, max, label, disabled = false, size = "md", className, ...rest },
+  { reactions, onToggle, onAdd, options = defaultReactionOptions, picker: pickerMode = "grid", max, label, disabled = false, size = "md", className, ...rest },
   ref,
 ) {
   const m = useComponentMessages("reactions", enMessages.reactions);
@@ -95,7 +96,9 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(function Rea
     grid.current?.querySelectorAll<HTMLButtonElement>("button")[next]?.focus();
   };
 
-  const picker = (
+  const picker = pickerMode === "full" ? (
+    <EmojiPicker onSelect={pick} label={m.picker} />
+  ) : (
     <div ref={grid} role="group" aria-label={m.picker} className={styles.grid} style={{ gridTemplateColumns: `repeat(${Math.min(COLUMNS, options.length)}, 1fr)` }} onKeyDown={gridKeys}>
       {options.map((emoji, index) => (
         <button

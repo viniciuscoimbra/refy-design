@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { Button, Callout, PageHeader, SeatMap, WizardStepper, useLocale } from "../index";
-import type { SeatCategory, SeatRow } from "../index";
+import type { SeatAssignments, SeatCategory, SeatRow } from "../index";
 import styles from "./SeatSelectBlock.module.css";
 
 // A fictitious flight. The date is fixed so the page reads the same any day.
@@ -47,7 +47,9 @@ export function SeatSelectBlock() {
   const money = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" });
   const when = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const [step, setStep] = useState("seats");
-  const [selected, setSelected] = useState<string[]>([]);
+  // Who sits where: each traveler id points to a seat id.
+  const [assignments, setAssignments] = useState<SeatAssignments>({});
+  const selected = passengers.flatMap((p) => (assignments[p.id] ? [assignments[p.id]] : []));
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const index = steps.findIndex((s) => s.id === step);
@@ -98,13 +100,13 @@ export function SeatSelectBlock() {
           {step === "seats" && (
             <>
               <h2 id="seat-step" ref={headingRef} tabIndex={-1} className={styles.title}>Pick a seat for each traveler</h2>
-              <p className={styles.muted}>Use the arrow keys to move between seats and Enter to pick one.</p>
+              <p className={styles.muted}>Pick the traveler, then a seat. Use the arrow keys to move between seats and Enter to pick one.</p>
               <SeatMap
                 rows={rows}
                 categories={categories}
-                value={selected}
-                onChange={setSelected}
-                max={passengers.length}
+                passengers={passengers}
+                assignments={assignments}
+                onAssignmentsChange={setAssignments}
                 formatPrice={(n) => money.format(n)}
                 label={`Seats for ${passengers.length} travelers`}
               />
@@ -124,8 +126,8 @@ export function SeatSelectBlock() {
         <aside className={styles.summary} aria-labelledby="seat-summary">
           <h2 id="seat-summary" className={styles.title}>Your seats</h2>
           <ul className={styles.assigned}>
-            {passengers.map((p, i) => {
-              const seat = selected[i];
+            {passengers.map((p) => {
+              const seat = assignments[p.id];
               const category = seat ? categoryOf(seat) : undefined;
               return (
                 <li key={p.id}>

@@ -16,6 +16,7 @@ export interface Reaction {
 }
 
 export type ReactionsSize = "sm" | "md";
+export type ReactionsPicker = "grid" | "full";
 
 /** Props for the Reactions component. */
 export interface ReactionsCoreProps {
@@ -27,6 +28,8 @@ export interface ReactionsCoreProps {
   onAdd?: (emoji: string) => void;
   /** Emojis offered by "Add reaction". Default: 12 common ones. */
   options?: string[];
+  /** What "Add reaction" opens: "grid" shows `options`; "full" opens the EmojiPicker, with search, tabs and recent emoji. Default "grid". */
+  picker?: ReactionsPicker;
   /** How many reactions show before "+N". Default: all. */
   max?: number;
   /** Accessible name of the group. Default "Reactions". */

@@ -45,7 +45,7 @@ export function ImageGallery({ images, label, columns = 3, aspectRatio = 4 / 3, 
       {image.caption != null && (
         <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 8, paddingVertical: 6 }}>
           <View style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, borderBottomLeftRadius: radius, borderBottomRightRadius: radius, backgroundColor: t.pick<string>("--ink-1"), opacity: 0.55 }} />
-          {renderText(image.caption, baseText(t, { size: t.pick<number>("--text-2xs", 10), color: "--bg", weight: "--weight-semi" }), { numberOfLines: 1 })}
+          {renderText(image.caption, baseText(t, { size: t.pick<number>("--text-2xs", 10), color: "--bg", weight: "--weight-semi" }), { numberOfLines: 2 })}
         </View>
       )}
     </View>

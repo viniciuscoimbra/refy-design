@@ -1,0 +1,217 @@
+{
+  "id": "EmojiPicker",
+  "description": "Emoji grid with search by name and keyword, category tabs, recent emoji and optional skin tones, moved through with the arrow keys; it also serves as the full picker of Reactions.",
+  "usage": {
+    "howToUse": [
+      "Put it in a Popover next to a message field or a reaction button and insert the emoji you get in `onSelect`; set `autoFocus` so the search field takes the focus when the popover opens.",
+      "The search finds emoji by English name and keyword (\"party\", \"celebrate\"), ignoring accents and case, and the result count is announced. Without a search, the tabs show one category at a time.",
+      "Pass `recentKey` to keep recent emoji in local storage between visits; without it they last until the page reloads. The \"Recent\" tab appears after the first choice.",
+      "Set `skinTones` to offer the six skin tones for hands and people; `onSelect` gets the emoji with the tone already applied.",
+      "Pass `categories` to offer your own set, such as votes or status marks, each emoji with a `name` that screen readers read.",
+      "In Reactions, use `picker=\"full\"` to open it from \"Add reaction\" in place of the small grid."
+    ],
+    "alternatives": [
+      "Reacting to a message with a few common emoji: Reactions.",
+      "Picking one option among a few fixed ones: Segmented or ToggleGroup.",
+      "Inserting people or channels in the text: Mentions."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves between the search field, the selected tab, the grid and the skin tones, one stop each."
+      },
+      {
+        "keys": "`↓` in the search",
+        "action": "Goes to the grid."
+      },
+      {
+        "keys": "`Enter` in the search",
+        "action": "Picks the first result."
+      },
+      {
+        "keys": "`Esc` in the search",
+        "action": "Clears the search."
+      },
+      {
+        "keys": "`←` `→` on the tabs",
+        "action": "Moves to the previous or next category and shows it."
+      },
+      {
+        "keys": "`←` `→` `↑` `↓` in the grid",
+        "action": "Moves between the emoji; `↑` on the first row goes back to the search."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to the first or last emoji of the row; with `Ctrl`, of the grid."
+      },
+      {
+        "keys": "`Enter` or `Space`",
+        "action": "Picks the emoji in focus."
+      }
+    ]
+  },
+  "collections": [
+    "conversation"
+  ],
+  "publicName": "EmojiPicker",
+  "selected": "Padrao",
+  "import": "import { EmojiPicker } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "EmojiPicker",
+      "props": [
+        {
+          "name": "onSelect",
+          "type": "(emoji: string) => void",
+          "required": true,
+          "description": "Called with the chosen emoji, with the skin tone already applied."
+        },
+        {
+          "name": "categories",
+          "type": "EmojiCategory[] | undefined",
+          "required": false,
+          "description": "Your own set of tabs. Default: about 450 common emoji in eight categories."
+        },
+        {
+          "name": "recentKey",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Saves recent emoji under this key in local storage. Without it, they last until the page reloads."
+        },
+        {
+          "name": "skinTones",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the skin tone choice for hands and people. Default `false`."
+        },
+        {
+          "name": "defaultSkinTone",
+          "defaultValue": "0",
+          "type": "EmojiSkinTone | undefined",
+          "required": false,
+          "description": "Skin tone when the picker opens. Default 0 (yellow)."
+        },
+        {
+          "name": "columns",
+          "defaultValue": "8",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Emoji per row. Default 8."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the picker. Default \"Emoji picker\", from the locale."
+        },
+        {
+          "name": "autoFocus",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Puts the focus on the search field when it appears, e.g. inside a popover. Default `false`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { EmojiCategory } from '@refy-design/web';\nimport { EmojiPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction PickedDemo(props: {\n  skinTones?: boolean;\n  recentKey?: string;\n  categories?: EmojiCategory[];\n  columns?: number;\n}) {\n  const [picked, setPicked] = useState<string[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', justifyItems: 'start' }}>\n      <div\n        style={{\n          border: '1px solid var(--line)',\n          borderRadius: 'var(--radius-lg)',\n          background: 'var(--surface)',\n        }}\n      >\n        <EmojiPicker\n          {...props}\n          onSelect={(emoji) => setPicked((list) => [...list, emoji])}\n        />\n      </div>\n      <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}>\n        Picked: <output>{picked.join(' ') || 'nothing yet'}</output>\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <PickedDemo />;\n}"
+    },
+    {
+      "id": "TonsDePele",
+      "label": "Skin tones",
+      "description": "",
+      "code": "import type { EmojiCategory } from '@refy-design/web';\nimport { EmojiPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction PickedDemo(props: {\n  skinTones?: boolean;\n  recentKey?: string;\n  categories?: EmojiCategory[];\n  columns?: number;\n}) {\n  const [picked, setPicked] = useState<string[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', justifyItems: 'start' }}>\n      <div\n        style={{\n          border: '1px solid var(--line)',\n          borderRadius: 'var(--radius-lg)',\n          background: 'var(--surface)',\n        }}\n      >\n        <EmojiPicker\n          {...props}\n          onSelect={(emoji) => setPicked((list) => [...list, emoji])}\n        />\n      </div>\n      <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}>\n        Picked: <output>{picked.join(' ') || 'nothing yet'}</output>\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <PickedDemo skinTones />;\n}"
+    },
+    {
+      "id": "RecentesSalvos",
+      "label": "Saved recents",
+      "description": "",
+      "code": "import type { EmojiCategory } from '@refy-design/web';\nimport { EmojiPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction PickedDemo(props: {\n  skinTones?: boolean;\n  recentKey?: string;\n  categories?: EmojiCategory[];\n  columns?: number;\n}) {\n  const [picked, setPicked] = useState<string[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', justifyItems: 'start' }}>\n      <div\n        style={{\n          border: '1px solid var(--line)',\n          borderRadius: 'var(--radius-lg)',\n          background: 'var(--surface)',\n        }}\n      >\n        <EmojiPicker\n          {...props}\n          onSelect={(emoji) => setPicked((list) => [...list, emoji])}\n        />\n      </div>\n      <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}>\n        Picked: <output>{picked.join(' ') || 'nothing yet'}</output>\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <PickedDemo recentKey=\"refy-story-emoji-recent\" />;\n}"
+    },
+    {
+      "id": "ConjuntoProprio",
+      "label": "Custom set",
+      "description": "",
+      "code": "import type { EmojiCategory } from '@refy-design/web';\nimport { EmojiPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction PickedDemo(props: {\n  skinTones?: boolean;\n  recentKey?: string;\n  categories?: EmojiCategory[];\n  columns?: number;\n}) {\n  const [picked, setPicked] = useState<string[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', justifyItems: 'start' }}>\n      <div\n        style={{\n          border: '1px solid var(--line)',\n          borderRadius: 'var(--radius-lg)',\n          background: 'var(--surface)',\n        }}\n      >\n        <EmojiPicker\n          {...props}\n          onSelect={(emoji) => setPicked((list) => [...list, emoji])}\n        />\n      </div>\n      <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}>\n        Picked: <output>{picked.join(' ') || 'nothing yet'}</output>\n      </p>\n    </div>\n  );\n}\nconst votes: EmojiCategory[] = [\n  {\n    id: 'votes',\n    label: 'Votes',\n    emojis: [\n      { emoji: '👍', name: 'agree', keywords: ['yes'] },\n      { emoji: '👎', name: 'disagree', keywords: ['no'] },\n      { emoji: '🤔', name: 'not sure', keywords: ['maybe'] },\n    ],\n  },\n  {\n    id: 'status',\n    label: 'Status',\n    emojis: [\n      { emoji: '✅', name: 'done' },\n      { emoji: '🚧', name: 'in progress' },\n      { emoji: '⛔', name: 'blocked' },\n    ],\n  },\n];\nexport function Example() {\n  return <PickedDemo categories={votes} columns={6} />;\n}"
+    },
+    {
+      "id": "NasReacoes",
+      "label": "In Reactions",
+      "description": "",
+      "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ReactionsDemo() {\n  const [reactions, setReactions] = useState<Reaction[]>([\n    { emoji: '👍', count: 4, reacted: true, users: ['Ana', 'Bruno', 'Clara', 'You'] },\n    { emoji: '🎉', count: 2, users: ['Diego', 'Eva'] },\n  ]);\n  const toggle = (emoji: string) =>\n    setReactions((list) => {\n      const found = list.find((r) => r.emoji === emoji);\n      if (!found) return [...list, { emoji, count: 1, reacted: true }];\n      const count = found.count + (found.reacted ? -1 : 1);\n      return count > 0\n        ? list.map((r) =>\n            r.emoji === emoji ? { ...r, count, reacted: !r.reacted } : r,\n          )\n        : list.filter((r) => r.emoji !== emoji);\n    });\n  return (\n    <Reactions reactions={reactions} onToggle={toggle} onAdd={toggle} picker=\"full\" />\n  );\n}\nexport function Example() {\n  return <ReactionsDemo />;\n}"
+    }
+  ]
+}

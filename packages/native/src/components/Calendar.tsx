@@ -53,7 +53,7 @@ const Chevron = ({ d, color }: { d: string; color: string }) => (
  * Calendário de um dia ou de um intervalo. Mesmo contrato e mesmas regras da web; no toque
  * cada dia é um alvo de 44 pt (a web usa 36), então o mês ocupa 308 pt em vez de 252.
  */
-export function Calendar({ mode = "single", value, defaultValue, onChange, numberOfMonths = 1, fixedWeeks = true, month, defaultMonth, onMonthChange, min, max, weekStartsOn = 0, locale = "pt-BR", monthLabelStyle = "long", dayInfo, style }: CalendarProps) {
+export function Calendar({ mode = "single", value, defaultValue, onChange, numberOfMonths = 1, fixedWeeks = true, month, defaultMonth, onMonthChange, min, max, weekStartsOn = 0, locale = "pt-BR", monthLabelStyle = "long", dayInfo, isDateDisabled, style }: CalendarProps) {
   const t = useRefy();
   const [singleInternal, setSingleInternal] = useState<Date | null>(mode === "single" && defaultValue instanceof Date ? defaultValue : null);
   const [rangeInternal, setRangeInternal] = useState<DateRange>(mode === "range" && isRange(defaultValue) ? defaultValue : { start: null, end: null });
@@ -65,7 +65,8 @@ export function Calendar({ mode = "single", value, defaultValue, onChange, numbe
   const today = startOfDay(new Date());
   const minD = min ? startOfDay(min) : null;
   const maxD = max ? startOfDay(max) : null;
-  const isDisabled = (d: Date) => (minD && d < minD) || (maxD && d > maxD) || false;
+  const isDisabled = (d: Date) => (minD && d < minD) || (maxD && d > maxD) || !!isDateDisabled?.(startOfDay(d)) || false;
+  const isOff = (d: Date) => !!isDateDisabled?.(startOfDay(d));
 
   const weekdays = useMemo(() => {
     const base = new Date(2024, 0, 7);
@@ -175,7 +176,7 @@ export function Calendar({ mode = "single", value, defaultValue, onChange, numbe
                   backgroundColor: isSel ? (pressed ? t.pick<string>("--button-primary-background-hover", "--primary-hover") : t.pick<string>("--button-primary-background", "--primary")) : pressed && !disabled ? t.pick<string>("--legacy-neutral-soft", "--surface-2") : "transparent",
                   boxShadow: isToday && !isSel ? `inset 0 0 0 1px ${t.pick<string>("--primary")}` : undefined,
                 }}>
-                  <Text style={{ color, fontSize: sm, fontVariant: ["tabular-nums"], ...t.font("--font-body", isSel || isToday ? 600 : "--weight-regular") }}>{d.getDate()}</Text>
+                  <Text style={{ color, fontSize: sm, fontVariant: ["tabular-nums"], textDecorationLine: isOff(d) ? "line-through" : undefined, ...t.font("--font-body", isSel || isToday ? 600 : "--weight-regular") }}>{d.getDate()}</Text>
                   {dayInfo ? (
                     <Text numberOfLines={1} style={{ minHeight: 13, color: infoColor(info?.tone, { disabled, isSel, inBand }), fontSize: t.pick<number>("--text-2xs", 11), fontVariant: ["tabular-nums"], ...t.font("--font-body", info?.tone === "positive" ? "--weight-semi" : "--weight-medium") }}>
                       {info?.text ?? ""}

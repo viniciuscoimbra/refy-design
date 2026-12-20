@@ -1,0 +1,82 @@
+.root {
+  position: relative;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.scroller {
+  position: relative;
+  height: var(--virtual-list-height, 400px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-default);
+  background: var(--surface);
+}
+
+.list {
+  position: relative;
+  width: 100%;
+}
+
+/* Cada linha fica na própria posição: a ativa pode estar longe da janela sem empurrar as outras. */
+.item {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  box-sizing: border-box;
+  min-height: 24px;
+  outline: none;
+  overflow: hidden;
+}
+.item:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
+}
+
+.selectable {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.selectable:hover { background: var(--surface-2); color: var(--ink-1); }
+.selected,
+.selected:hover {
+  background: var(--primary-soft);
+  color: var(--ink-1);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  color: var(--ink-3);
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  padding: var(--space-6, 32px) var(--space-4);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-default);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selectable { transition: none; }
+}

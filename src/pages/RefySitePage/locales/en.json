@@ -271,7 +271,7 @@
  "Cancelar Plano": "Cancel plan",
  "Cancelar alterações": "Discard changes",
  "Canto da tela. Padrão `bottom-right`.": "Screen corner. Default `bottom-right`.",
- "Capa, faixas e tocador fixo no rodapé. Tocar, pausar, pular, curtir e ajustar o volume funcionam.": "Cover, tracks and a player fixed to the bottom. Play, pause, skip, like and volume all work.",
+ "Capa, faixas que se reordenam e tocador fixo no rodapé, com curtir e volume.": "Cover, tracks you can reorder and a player fixed to the bottom, with like and volume.",
  "Capas": "Covers",
  "Capas abstratas próprias da demonstração, sem álbuns, artistas ou assets externos.": "Abstract covers made for the demo, with no albums, artists or external assets.",
  "Captura original · 23/10/2026": "Original capture · 10/23/2026",
@@ -716,7 +716,7 @@
  "Entendido": "Understood",
  "Entidade (Avatar square)": "Entity (square Avatar)",
  "Entrada de telefone com seleção de país, código internacional e formatação.": "Phone input with country selection, international code and formatting.",
- "Entrada de texto com rótulo, ajuda, prefixos e comunicação de erro.": "Text input with label, help, prefixes and error messaging.",
+ "Entrada de texto para digitação livre numa linha, com rótulo, ajuda, prefixos e comunicação de erro.": "Text input for free typing in one line, with label, help, prefixes and error messaging.",
  "Entrada de texto em múltiplas linhas, com rótulo, ajuda e erro.": "Multi-line text input with label, help and error.",
  "Entrada de um código de verificação, com múltiplas posições e suporte a colar.": "Verification code input, with multiple slots and paste support.",
  "Entrada e cadastro": "Sign-in and sign-up",
@@ -2231,5 +2231,7 @@
  "Escolher assento": "Choose seats",
  "Escolha de assento de voo como nas companhias aéreas: mapa com fileiras de preços diferentes, ocupados e corredor, um assento por passageiro, resumo com o total e etapas da reserva. Continuar só habilita com todos os assentos escolhidos.": "Flight seat selection like airline sites: map with rows at different prices, taken seats and the aisle, one seat per traveler, a summary with the total and the booking steps. Continue only turns on once every seat is picked.",
  "Busca de hospedagem como Airbnb e Booking: pílulas de filtro com faixa de preço e gaveta de mais filtros, calendário com preço por noite, mapa com o preço de cada estadia e cartões com nota e total das noites escolhidas. Cartão e marcador se destacam juntos.": "Stay search like Airbnb and Booking: filter pills with a price range and a drawer with more filters, a calendar with the price per night, a map with the price of each stay and cards with the rating and the total for the chosen nights. Card and pin light up together.",
- "Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos.": "Photo wall in columns like Pinterest and Unsplash: different heights, a topic filter, save with one tap and load more at the end. Tab follows the order of the photos."
+ "Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos.": "Photo wall in columns like Pinterest and Unsplash: different heights, a topic filter, save with one tap and load more at the end. Tab follows the order of the photos.",
+ "Discussão": "Discussion",
+ "Página de discussão de um repositório: título que se edita no lugar, estado aberto ou fechado, rótulos, comentários com respostas, edição, exclusão e reações, campo novo com @menções e coluna de participantes e avisos, que desce para baixo no celular.": "Repository discussion page: a title you edit in place, open or closed state, labels, comments with replies, editing, deleting and reactions, a new comment field with @mentions and a column with participants and notifications that moves below on phones."
 }

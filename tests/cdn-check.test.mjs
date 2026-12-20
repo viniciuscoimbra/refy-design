@@ -34,7 +34,7 @@ test('página Sem bundler mostra o HTML do teste do CDN, na versão do pacote, e
   });
   try {
     const docs = await vite.ssrLoadModule('/src/pages/RefySitePage/SiteDocs.tsx');
-    const { webVersionFor, docVersions, latestVersion } = await vite.ssrLoadModule('/src/pages/RefySitePage/docsVersion.tsx');
+    const { webVersionFor, docVersions, latestVersion, webOnNpm } = await vite.ssrLoadModule('/src/pages/RefySitePage/docsVersion.tsx');
     const { createElement } = await import('react');
     const shownCode = (html) => {
       const pre = /<pre[^>]*>([\s\S]*?)<\/pre>/.exec(html);
@@ -42,12 +42,12 @@ test('página Sem bundler mostra o HTML do teste do CDN, na versão do pacote, e
     };
     // Versão escolhida no seletor da doc (?v=): o trecho segue a versão web daquele release.
     assert.equal(webVersionFor(latestVersion), version, 'na doc atual, a versão do package.json');
-    const older = docVersions.find((item) => item !== latestVersion);
+    // A versão anterior mais recente que chegou ao npm (a 1.16.0, por exemplo, ficou só na tag).
+    const older = docVersions.find((item) => item !== latestVersion && webOnNpm(webVersionFor(item)));
     const olderWeb = webVersionFor(older);
     assert.notEqual(olderWeb, version);
     assert.equal(shownCode(renderToStaticMarkup(createElement(docs.CdnSnippet, { version: olderWeb }))), cdnPage(olderWeb).trim(), `trecho na doc ${older}`);
     // Versão com tag que nunca foi ao npm: aviso no lugar do trecho, que daria 404 no CDN.
-    const { webOnNpm } = await vite.ssrLoadModule('/src/pages/RefySitePage/docsVersion.tsx');
     assert.equal(webOnNpm(version), true, 'versão do package.json mostra o trecho: a página sai junto com a publicação');
     const missing = renderToStaticMarkup(createElement(docs.CdnSnippet, { version: '1.9.0' }));
     assert.equal(webOnNpm('1.9.0'), false);

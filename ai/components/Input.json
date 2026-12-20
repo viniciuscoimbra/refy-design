@@ -1,6 +1,6 @@
 {
   "id": "Input",
-  "description": "Text input with label, help, prefixes and error messaging.",
+  "description": "Text input for free typing in one line, with label, help, prefixes and error messaging.",
   "usage": {
     "howToUse": [
       "Use it for one line of free text: name, e-mail, link, amount.",

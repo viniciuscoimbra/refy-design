@@ -64,6 +64,9 @@ import roadmapCSS from "../../blocks/RoadmapBlock.module.css?raw";
 import { SeatSelectBlock } from "../../blocks/SeatSelectBlock";
 import seatSelect from "../../blocks/SeatSelectBlock.tsx?raw";
 import seatSelectCSS from "../../blocks/SeatSelectBlock.module.css?raw";
+import { DiscussionBlock } from "../../blocks/DiscussionBlock";
+import discussion from "../../blocks/DiscussionBlock.tsx?raw";
+import discussionCSS from "../../blocks/DiscussionBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -149,6 +152,7 @@ function recipe<P extends object>(
     "StatusPageBlock",
     "RoadmapBlock",
     "SeatSelectBlock",
+    "DiscussionBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -194,8 +198,8 @@ export const blockRegistry = [
     category: "media",
     featured: true,
     description:
-      tr("Capa, faixas e tocador fixo no rodapé. Tocar, pausar, pular, curtir e ajustar o volume funcionam."),
-    composition: "Button · IconButton · Slider · Badge",
+      tr("Capa, faixas que se reordenam e tocador fixo no rodapé, com curtir e volume."),
+    composition: "SortableList · Button · IconButton · Slider · Badge",
     ...recipe(PlaylistBlock, "PlaylistBlock", {}, {
       "PlaylistBlock.tsx": playlist,
       "PlaylistBlock.module.css": playlistCSS,
@@ -526,6 +530,15 @@ export const blockRegistry = [
       tr("Roadmap de produto de um trimestre como Linear e Jira: Gantt por área com responsável, progresso, marcos e dependências, filtros por área e por situação, e gaveta com o detalhe do item aberto."),
     composition: "Gantt · Segmented · FilterBar · Drawer · Badge · ProgressBar · PageHeader · EmptyState",
     ...recipe(RoadmapBlock, "RoadmapBlock", {}, { "RoadmapBlock.tsx": roadmap, "RoadmapBlock.module.css": roadmapCSS }),
+  },
+  {
+    id: "discussion-01",
+    title: tr("Discussão"),
+    category: "productivity",
+    description:
+      tr("Página de discussão de um repositório: título que se edita no lugar, estado aberto ou fechado, rótulos, comentários com respostas, edição, exclusão e reações, campo novo com @menções e coluna de participantes e avisos, que desce para baixo no celular."),
+    composition: "CommentThread · InlineEdit · Mentions · Reactions · EmojiPicker · AvatarGroup · Badge · Button",
+    ...recipe(DiscussionBlock, "DiscussionBlock", {}, { "DiscussionBlock.tsx": discussion, "DiscussionBlock.module.css": discussionCSS }),
   },
   {
     id: "inspiration-01",

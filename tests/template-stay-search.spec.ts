@@ -113,6 +113,68 @@ test("stay-search-01: cartão e marcador do mapa se destacam juntos", async ({ p
   await expect(frame.getByRole("article").filter({ hasText: "Loft with a balcony garden" })).toHaveAttribute("data-on", "true");
 });
 
+test("stay-search-01: marcadores de preço do mapa recebem foco, têm nome e Enter leva ao cartão", async ({ page }) => {
+  test.setTimeout(90000);
+  const { frame } = await openBlock(page, "stay-search-01");
+  const prices = frame.getByRole("group", { name: "Prices of the stays" });
+  await expect(prices.getByRole("button")).toHaveCount(6);
+  // A camada dos preços cobre exatamente o desenho do mapa: os marcadores ficam sobre os bairros.
+  const boxes = await prices.evaluate((group) => {
+    const layer = group.parentElement!.getBoundingClientRect();
+    const svg = group.parentElement!.parentElement!.querySelector("svg")!.getBoundingClientRect();
+    return [layer.left - svg.left, layer.top - svg.top, layer.width - svg.width, layer.height - svg.height].map((n) => Math.abs(Math.round(n)));
+  });
+  expect(boxes).toEqual([0, 0, 0, 0]);
+  // Um só ponto de Tab no grupo de preços (roving), depois do mapa.
+  await expect(prices.locator("[tabindex='0']")).toHaveCount(1);
+  await frame.getByRole("img", { name: /^Map of the districts/ }).focus();
+  await page.keyboard.press("Tab");
+  const loftPin = prices.getByRole("button", { name: /^Loft with a balcony garden, R\$\s?[\d.]+ per night$/ });
+  await expect(loftPin).toBeFocused();
+  const loft = frame.getByRole("article").filter({ hasText: "Loft with a balcony garden" });
+  await expect(loft).toHaveAttribute("data-on", "true");
+  await page.keyboard.press("ArrowRight");
+  const studioPin = prices.getByRole("button", { name: /^Bright studio near the square, / });
+  await expect(studioPin).toBeFocused();
+  await expect(prices.locator("[tabindex='0']")).toHaveCount(1);
+  const studio = frame.getByRole("article").filter({ hasText: "Bright studio near the square" });
+  await expect(studio).toHaveAttribute("data-on", "true");
+  await expect(loft).not.toHaveAttribute("data-on", /.*/);
+  await page.keyboard.press("End");
+  await expect(prices.getByRole("button", { name: /^Apartment by the river, / })).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(loftPin).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await expect(studio).toBeFocused();
+  await expect(studio).toHaveAttribute("data-on", "true");
+  // Tab sai do grupo: o próximo Tab não passa pelos outros preços.
+  await studioPin.focus();
+  await page.keyboard.press("Tab");
+  expect(await prices.evaluate((el) => el.contains(document.activeElement))).toBe(false);
+});
+
+// interação: Calendar
+test("stay-search-01: noite esgotada não pode ser entrada, mas serve de saída logo depois de noites livres", async ({ page }) => {
+  test.setTimeout(90000);
+  const { frame } = await openBlock(page, "stay-search-01");
+  await frame.getByRole("button", { name: /^Dates:/ }).click();
+  const dates = frame.getByRole("dialog", { name: "Dates" });
+  const day20 = dates.getByRole("gridcell", { name: /^20, Sold out, / }).first();
+  await expect(day20).toHaveAttribute("aria-disabled", "true");
+  // aria-disabled: o Playwright só clica com force; o clique não escolhe o dia.
+  await expect(day20).toBeInViewport({ ratio: 1 });
+  await day20.click({ force: true });
+  await expect(day20).toHaveAttribute("aria-selected", "false");
+  await expect(day20).toBeFocused();
+  await dates.getByRole("gridcell", { name: /^18, / }).first().click();
+  // Com a entrada no dia 18, o dia 20 vira uma saída válida (noites de 18 e 19).
+  await expect(day20).not.toHaveAttribute("aria-disabled", /.*/);
+  await day20.click();
+  await expect(dates.getByText(/· 2 nights$/)).toBeVisible();
+  await expect(dates.getByRole("gridcell", { name: /^27, Sold out, / }).first()).toHaveAttribute("aria-disabled", "true");
+});
+
 test("stay-search-01 cabe no celular sem rolagem lateral, com mapa recolhível", async ({ page }) => {
   test.setTimeout(90000);
   const { block, frame } = await openBlock(page, "stay-search-01");

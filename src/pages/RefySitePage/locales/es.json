@@ -271,7 +271,7 @@
  "Cancelar Plano": "Cancelar plan",
  "Cancelar alterações": "Cancelar cambios",
  "Canto da tela. Padrão `bottom-right`.": "Esquina de la pantalla. Por defecto `bottom-right`.",
- "Capa, faixas e tocador fixo no rodapé. Tocar, pausar, pular, curtir e ajustar o volume funcionam.": "Portada, canciones y reproductor fijo abajo. Reproducir, pausar, saltar, dar me gusta y ajustar el volumen funcionan.",
+ "Capa, faixas que se reordenam e tocador fixo no rodapé, com curtir e volume.": "Portada, canciones que se pueden reordenar y reproductor fijo abajo, con me gusta y volumen.",
  "Capas": "Portadas",
  "Capas abstratas próprias da demonstração, sem álbuns, artistas ou assets externos.": "Portadas abstractas propias de la demostración, sin álbumes, artistas ni assets externos.",
  "Captura original · 23/10/2026": "Captura original · 23/10/2026",
@@ -716,7 +716,7 @@
  "Entendido": "Entendido",
  "Entidade (Avatar square)": "Entidad (Avatar square)",
  "Entrada de telefone com seleção de país, código internacional e formatação.": "Entrada de teléfono con selección de país, código internacional y formato.",
- "Entrada de texto com rótulo, ajuda, prefixos e comunicação de erro.": "Entrada de texto con etiqueta, ayuda, prefijos y comunicación de error.",
+ "Entrada de texto para digitação livre numa linha, com rótulo, ajuda, prefixos e comunicação de erro.": "Entrada de texto para escritura libre en una línea, con etiqueta, ayuda, prefijos y comunicación de error.",
  "Entrada de texto em múltiplas linhas, com rótulo, ajuda e erro.": "Entrada de texto en varias líneas, con etiqueta, ayuda y error.",
  "Entrada de um código de verificação, com múltiplas posições e suporte a colar.": "Entrada de un código de verificación, con múltiples posiciones y soporte para pegar.",
  "Entrada e cadastro": "Acceso y registro",
@@ -2229,5 +2229,7 @@
  "Escolher assento": "Elegir asiento",
  "Escolha de assento de voo como nas companhias aéreas: mapa com fileiras de preços diferentes, ocupados e corredor, um assento por passageiro, resumo com o total e etapas da reserva. Continuar só habilita com todos os assentos escolhidos.": "Elección de asiento de vuelo como en las aerolíneas: mapa con filas de precios distintos, ocupados y pasillo, un asiento por pasajero, resumen con el total y pasos de la reserva. Continuar solo se activa con todos los asientos elegidos.",
  "Busca de hospedagem como Airbnb e Booking: pílulas de filtro com faixa de preço e gaveta de mais filtros, calendário com preço por noite, mapa com o preço de cada estadia e cartões com nota e total das noites escolhidas. Cartão e marcador se destacam juntos.": "Búsqueda de alojamiento como Airbnb y Booking: píldoras de filtro con rango de precio y cajón con más filtros, calendario con precio por noche, mapa con el precio de cada alojamiento y tarjetas con nota y total de las noches elegidas. Tarjeta y marcador se resaltan juntos.",
- "Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos.": "Muro de fotos en columnas como Pinterest y Unsplash: alturas distintas, filtro por tema, guardar con un toque y cargar más al final. Tab sigue el orden de las fotos."
+ "Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos.": "Muro de fotos en columnas como Pinterest y Unsplash: alturas distintas, filtro por tema, guardar con un toque y cargar más al final. Tab sigue el orden de las fotos.",
+ "Discussão": "Discusión",
+ "Página de discussão de um repositório: título que se edita no lugar, estado aberto ou fechado, rótulos, comentários com respostas, edição, exclusão e reações, campo novo com @menções e coluna de participantes e avisos, que desce para baixo no celular.": "Página de discusión de un repositorio: título que se edita en el lugar, estado abierto o cerrado, etiquetas, comentarios con respuestas, edición, borrado y reacciones, campo nuevo con @menciones y columna de participantes y avisos, que baja al final en el celular."
 }

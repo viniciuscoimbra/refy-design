@@ -76,3 +76,22 @@ export const Celular: Story = {
     </div>
   ),
 };
+
+export const NomesLongos: Story = {
+  name: "Long names on a phone",
+  args: {
+    label: "Release plan",
+    items: [
+      { id: "l-interviews", label: "Customer interviews round", start: "2027-02-01", end: "2027-02-19", group: "Discovery and research", progress: 100, status: "done", owner: "Ana" },
+      { id: "l-a11y", label: "Accessibility review of checkout", start: "2027-02-15", end: "2027-03-12", group: "Discovery and research", progress: 70, status: "on-track", owner: "Bruno", dependsOn: ["l-interviews"] },
+      { id: "l-system", label: "Design system update", start: "2027-03-01", end: "2027-03-26", group: "Build", progress: 40, status: "at-risk", owner: "Clara" },
+      { id: "l-offline", label: "Offline mode for the mobile app", start: "2027-03-08", end: "2027-04-23", group: "Build", progress: 20, status: "late", owner: "Diego", dependsOn: ["l-a11y"] },
+      { id: "l-release", label: "Public release", start: "2027-04-30", end: "2027-04-30", group: "Build", milestone: true, status: "planned", dependsOn: ["l-offline"] },
+    ],
+  },
+  render: (args) => (
+    <div style={{ maxWidth: 375 }}>
+      <Gantt {...args} />
+    </div>
+  ),
+};

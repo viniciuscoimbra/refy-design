@@ -126,6 +126,9 @@
 .disabled { cursor: not-allowed; }
 .disabled .dayNum { color: var(--legacy-line); }
 .disabled:hover .dayNum { background: transparent; }
+/* Dia desligado por isDateDisabled: além da cor apagada, um risco, para não depender só da cor. */
+.unavailable > .dayNum > span:first-child,
+.unavailable > .dayNum:not(.dayNumInfo) { text-decoration: line-through; text-decoration-color: var(--ink-4); }
 
 @media (prefers-reduced-motion: reduce) {
   .nav,

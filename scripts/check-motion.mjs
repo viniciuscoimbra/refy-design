@@ -38,17 +38,17 @@ const purposeGroups = [
   [
     "feedback",
     "Confirmar estado do controle sem deslocar a página",
-    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap",
+    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap InlineEdit",
   ],
   [
     "navigation",
     "Orientar seleção e posição, mantendo conteúdo legível",
-    "Breadcrumb Tabs NavCard SettingsSubnav TableOfContents WizardStepper Calendar Carousel Coverflow PropertyMedia ImageGallery TreeView",
+    "Breadcrumb Tabs NavCard SettingsSubnav TableOfContents WizardStepper Calendar Carousel Coverflow PropertyMedia ImageGallery TreeView BottomNav",
   ],
   [
     "context",
     "Revelar superfície na origem e sair para a mesma origem",
-    "FabMenu Combobox Multiselect WorkspaceSwitcher UserMenu HelpMenu Menu NotificationBell Tooltip Popover HoverCard HelpField ContextMenu DatePicker TimePicker ColorField Menubar NavigationMenu Citation FilterBar Reactions Mentions",
+    "FabMenu Combobox Multiselect WorkspaceSwitcher UserMenu HelpMenu Menu NotificationBell Tooltip Popover HoverCard HelpField ContextMenu DatePicker TimePicker ColorField Menubar NavigationMenu Citation FilterBar Reactions EmojiPicker Mentions OverflowList",
   ],
   [
     "orientation",
@@ -58,7 +58,7 @@ const purposeGroups = [
   [
     "decision",
     "Acompanhar gesto e confirmar destino sem espera fixa",
-    "SwipeDeck KanbanBoard KanbanCard Resizable CompareSlider",
+    "SwipeDeck KanbanBoard KanbanCard Resizable CompareSlider SortableList",
   ],
   [
     "activity",
@@ -68,12 +68,12 @@ const purposeGroups = [
   [
     "data",
     "Manter dados legíveis e evidenciar mudança/seleção local",
-    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry DiffView UptimeBar Gantt",
+    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry DiffView UptimeBar Gantt VirtualList",
   ],
   [
     "conversation",
     "Histórico estável; orientar apenas nova mensagem inserida",
-    "Message MessageScroller",
+    "Message MessageScroller CommentThread",
   ],
   [
     "expansion",
