@@ -1,0 +1,213 @@
+{
+  "id": "Gantt",
+  "description": "Roadmap with the list of items on the left and bars from start to end on the right, as in Linear and GitHub Projects: groups open and close, milestones are diamonds, arrows show dependencies, and the timeline scrolls sideways inside the component.",
+  "usage": {
+    "howToUse": [
+      "Use it for a roadmap or a project plan: pass `items` with `start` and `end` as \"YYYY-MM-DD\", and `label` for screen readers.",
+      "Give items a `group` to put them under a row that opens and closes; `defaultCollapsed` starts some groups closed.",
+      "Set `progress` and `status` to fill part of the bar and color it; the status is also read in the name of the row and shown in the legend.",
+      "Mark a date with `milestone`, and link items with `dependsOn` to draw an arrow from the end of one to the start of the next.",
+      "Choose `scale` \"week\", \"month\" or \"quarter\"; the dates in the header follow the locale. Pass `today` to fix the \"Today\" line, or `null` to hide it.",
+      "When `onItemClick` opens the item in a drawer or a side panel, pass its id in `selectedId`: the row stays highlighted and is read as selected.",
+      "The timeline scrolls sideways inside the component with the names fixed; the page never scrolls sideways, even at 375 px."
+    ],
+    "alternatives": [
+      "Events on a time axis without duration: Timeline.",
+      "Tasks by stage, moved between columns: KanbanBoard.",
+      "Appointments on given days: Agenda or Calendar."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the roadmap, onto the last row in focus, and out of it."
+      },
+      {
+        "keys": "`↑` `↓`",
+        "action": "Moves to the row above or below; the timeline scrolls to show the bar."
+      },
+      {
+        "keys": "`→`",
+        "action": "Opens a closed group; in an open one, goes to its first item."
+      },
+      {
+        "keys": "`←`",
+        "action": "Closes an open group; on an item, goes to its group."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to the first or last row."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Opens the item, or opens or closes the group."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "Gantt",
+  "selected": "Padrao",
+  "import": "import { Gantt } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "Gantt",
+      "props": [
+        {
+          "name": "items",
+          "type": "GanttItem[]",
+          "required": true,
+          "description": "Items in order. Groups appear in the order of their first item."
+        },
+        {
+          "name": "scale",
+          "defaultValue": "\"month\"",
+          "type": "GanttScale | undefined",
+          "required": false,
+          "description": "Width of each column of the timeline. Default \"month\"."
+        },
+        {
+          "name": "range",
+          "type": "GanttRange | undefined",
+          "required": false,
+          "description": "Days the timeline shows. Default: from the first start to the last end, rounded to whole columns."
+        },
+        {
+          "name": "today",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "Day of the \"Today\" line, as \"YYYY-MM-DD\". Default: the current day. `null` hides the line."
+        },
+        {
+          "name": "onItemClick",
+          "type": "((item: GanttItem) => void) | undefined",
+          "required": false,
+          "description": "Called with the item when the person clicks its row or presses Enter on it."
+        },
+        {
+          "name": "defaultCollapsed",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Groups that start closed."
+        },
+        {
+          "name": "selectedId",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the item that is open somewhere else, such as in a drawer. Its row is marked as selected."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the roadmap. Default \"Roadmap\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Gantt } from '@refy-design/web';\nimport type { GanttItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst roadmap: GanttItem[] = [\n  {\n    id: 'research',\n    label: 'User research',\n    start: '2027-01-11',\n    end: '2027-01-29',\n    group: 'Design',\n    progress: 100,\n    status: 'done',\n    owner: 'Ana',\n  },\n  {\n    id: 'wireframes',\n    label: 'Wireframes',\n    start: '2027-01-25',\n    end: '2027-02-12',\n    group: 'Design',\n    progress: 100,\n    status: 'done',\n    owner: 'Bruno',\n    dependsOn: ['research'],\n  },\n  {\n    id: 'visual',\n    label: 'Visual design',\n    start: '2027-02-08',\n    end: '2027-03-05',\n    group: 'Design',\n    progress: 80,\n    status: 'at-risk',\n    owner: 'Clara',\n    dependsOn: ['wireframes'],\n  },\n  {\n    id: 'api',\n    label: 'Payments API',\n    start: '2027-02-01',\n    end: '2027-03-19',\n    group: 'Build',\n    progress: 55,\n    status: 'on-track',\n    owner: 'Diego',\n  },\n  {\n    id: 'app',\n    label: 'Mobile app',\n    start: '2027-02-22',\n    end: '2027-04-16',\n    group: 'Build',\n    progress: 30,\n    status: 'late',\n    owner: 'Eva',\n    dependsOn: ['visual'],\n  },\n  {\n    id: 'beta',\n    label: 'Beta launch',\n    start: '2027-03-03',\n    end: '2027-03-21',\n    group: 'Launch',\n    progress: 60,\n    status: 'late',\n    owner: 'Fábio',\n    dependsOn: ['api'],\n  },\n  {\n    id: 'public',\n    label: 'Public launch',\n    start: '2027-04-30',\n    end: '2027-04-30',\n    group: 'Launch',\n    milestone: true,\n    status: 'planned',\n    dependsOn: ['app', 'beta'],\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Gantt>, 'items' | 'today' | 'label'> = {\n    items: roadmap,\n    today: '2027-03-12',\n    label: 'Product roadmap',\n  };\n  return <Gantt {...args} />;\n}"
+    },
+    {
+      "id": "PorSemana",
+      "label": "By week",
+      "description": "",
+      "code": "import { Gantt } from '@refy-design/web';\nimport type { GanttItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst roadmap: GanttItem[] = [\n  {\n    id: 'research',\n    label: 'User research',\n    start: '2027-01-11',\n    end: '2027-01-29',\n    group: 'Design',\n    progress: 100,\n    status: 'done',\n    owner: 'Ana',\n  },\n  {\n    id: 'wireframes',\n    label: 'Wireframes',\n    start: '2027-01-25',\n    end: '2027-02-12',\n    group: 'Design',\n    progress: 100,\n    status: 'done',\n    owner: 'Bruno',\n    dependsOn: ['research'],\n  },\n  {\n    id: 'visual',\n    label: 'Visual design',\n    start: '2027-02-08',\n    end: '2027-03-05',\n    group: 'Design',\n    progress: 80,\n    status: 'at-risk',\n    owner: 'Clara',\n    dependsOn: ['wireframes'],\n  },\n  {\n    id: 'api',\n    label: 'Payments API',\n    start: '2027-02-01',\n    end: '2027-03-19',\n    group: 'Build',\n    progress: 55,\n    status: 'on-track',\n    owner: 'Diego',\n  },\n  {\n    id: 'app',\n    label: 'Mobile app',\n    start: '2027-02-22',\n    end: '2027-04-16',\n    group: 'Build',\n    progress: 30,\n    status: 'late',\n    owner: 'Eva',\n    dependsOn: ['visual'],\n  },\n  {\n    id: 'beta',\n    label: 'Beta launch',\n    start: '2027-03-03',\n    end: '2027-03-21',\n    group: 'Launch',\n    progress: 60,\n    status: 'late',\n    owner: 'Fábio',\n    dependsOn: ['api'],\n  },\n  {\n    id: 'public',\n    label: 'Public launch',\n    start: '2027-04-30',\n    end: '2027-04-30',\n    group: 'Launch',\n    milestone: true,\n    status: 'planned',\n    dependsOn: ['app', 'beta'],\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Gantt>,\n    'items' | 'today' | 'label' | 'scale'\n  > = { items: roadmap, today: '2027-03-12', label: 'Product roadmap', scale: 'week' };\n  return <Gantt {...args} />;\n}"
+    },
+    {
+      "id": "PorTrimestre",
+      "label": "By quarter",
+      "description": "",
+      "code": "import { Gantt } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Gantt>,\n    'items' | 'today' | 'label' | 'scale'\n  > = {\n    items: [\n      {\n        id: 'q-search',\n        label: 'New search',\n        start: '2027-01-04',\n        end: '2027-03-26',\n        progress: 100,\n        status: 'done',\n        owner: 'Ana',\n      },\n      {\n        id: 'q-checkout',\n        label: 'One-page checkout',\n        start: '2027-02-15',\n        end: '2027-06-25',\n        progress: 40,\n        status: 'on-track',\n        owner: 'Diego',\n        dependsOn: ['q-search'],\n      },\n      {\n        id: 'q-loyalty',\n        label: 'Loyalty program',\n        start: '2027-05-03',\n        end: '2027-09-24',\n        progress: 10,\n        status: 'at-risk',\n        owner: 'Clara',\n      },\n      {\n        id: 'q-ga',\n        label: 'General availability',\n        start: '2027-10-01',\n        end: '2027-10-01',\n        milestone: true,\n        status: 'planned',\n        dependsOn: ['q-checkout', 'q-loyalty'],\n      },\n    ],\n    today: '2027-03-12',\n    label: 'Product roadmap',\n    scale: 'quarter',\n  };\n  return <Gantt {...args} />;\n}"
+    },
+    {
+      "id": "AbrirItem",
+      "label": "Open an item",
+      "description": "",
+      "code": "import { Gantt } from '@refy-design/web';\nimport type { GanttItem } from '@refy-design/web';\nimport { useState } from 'react';\nconst roadmap: GanttItem[] = [\n  {\n    id: 'research',\n    label: 'User research',\n    start: '2027-01-11',\n    end: '2027-01-29',\n    group: 'Design',\n    progress: 100,\n    status: 'done',\n    owner: 'Ana',\n  },\n  {\n    id: 'wireframes',\n    label: 'Wireframes',\n    start: '2027-01-25',\n    end: '2027-02-12',\n    group: 'Design',\n    progress: 100,\n    status: 'done',\n    owner: 'Bruno',\n    dependsOn: ['research'],\n  },\n  {\n    id: 'visual',\n    label: 'Visual design',\n    start: '2027-02-08',\n    end: '2027-03-05',\n    group: 'Design',\n    progress: 80,\n    status: 'at-risk',\n    owner: 'Clara',\n    dependsOn: ['wireframes'],\n  },\n  {\n    id: 'api',\n    label: 'Payments API',\n    start: '2027-02-01',\n    end: '2027-03-19',\n    group: 'Build',\n    progress: 55,\n    status: 'on-track',\n    owner: 'Diego',\n  },\n  {\n    id: 'app',\n    label: 'Mobile app',\n    start: '2027-02-22',\n    end: '2027-04-16',\n    group: 'Build',\n    progress: 30,\n    status: 'late',\n    owner: 'Eva',\n    dependsOn: ['visual'],\n  },\n  {\n    id: 'beta',\n    label: 'Beta launch',\n    start: '2027-03-03',\n    end: '2027-03-21',\n    group: 'Launch',\n    progress: 60,\n    status: 'late',\n    owner: 'Fábio',\n    dependsOn: ['api'],\n  },\n  {\n    id: 'public',\n    label: 'Public launch',\n    start: '2027-04-30',\n    end: '2027-04-30',\n    group: 'Launch',\n    milestone: true,\n    status: 'planned',\n    dependsOn: ['app', 'beta'],\n  },\n];\nfunction OpenItemDemo() {\n  const [open, setOpen] = useState<GanttItem | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <Gantt\n        items={roadmap}\n        today=\"2027-03-12\"\n        label=\"Product roadmap\"\n        defaultCollapsed={['Design']}\n        onItemClick={setOpen}\n        selectedId={open?.id}\n      />\n      <p role=\"status\" style={{ margin: 0, color: 'var(--ink-2)' }}>\n        {open ? `Opened: ${open.label}` : 'Click a row or press Enter to open an item.'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <OpenItemDemo />;\n}"
+    },
+    {
+      "id": "SemGrupos",
+      "label": "Without groups",
+      "description": "",
+      "code": "import { Gantt } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Gantt>,\n    'items' | 'today' | 'label' | 'scale'\n  > = {\n    items: [\n      {\n        id: 's-copy',\n        label: 'Write the copy',\n        start: '2027-03-01',\n        end: '2027-03-10',\n        progress: 100,\n        status: 'done',\n      },\n      {\n        id: 's-photos',\n        label: 'Product photos',\n        start: '2027-03-08',\n        end: '2027-03-19',\n        progress: 50,\n        status: 'on-track',\n      },\n      {\n        id: 's-page',\n        label: 'Landing page',\n        start: '2027-03-15',\n        end: '2027-03-31',\n        progress: 0,\n        status: 'planned',\n        dependsOn: ['s-copy', 's-photos'],\n      },\n    ],\n    today: '2027-03-12',\n    label: 'Product roadmap',\n    scale: 'week',\n  };\n  return <Gantt {...args} />;\n}"
+    },
+    {
+      "id": "Celular",
+      "label": "Phone",
+      "description": "",
+      "code": "import { Gantt } from '@refy-design/web';\nimport type { GanttItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst roadmap: GanttItem[] = [\n  {\n    id: 'research',\n    label: 'User research',\n    start: '2027-01-11',\n    end: '2027-01-29',\n    group: 'Design',\n    progress: 100,\n    status: 'done',\n    owner: 'Ana',\n  },\n  {\n    id: 'wireframes',\n    label: 'Wireframes',\n    start: '2027-01-25',\n    end: '2027-02-12',\n    group: 'Design',\n    progress: 100,\n    status: 'done',\n    owner: 'Bruno',\n    dependsOn: ['research'],\n  },\n  {\n    id: 'visual',\n    label: 'Visual design',\n    start: '2027-02-08',\n    end: '2027-03-05',\n    group: 'Design',\n    progress: 80,\n    status: 'at-risk',\n    owner: 'Clara',\n    dependsOn: ['wireframes'],\n  },\n  {\n    id: 'api',\n    label: 'Payments API',\n    start: '2027-02-01',\n    end: '2027-03-19',\n    group: 'Build',\n    progress: 55,\n    status: 'on-track',\n    owner: 'Diego',\n  },\n  {\n    id: 'app',\n    label: 'Mobile app',\n    start: '2027-02-22',\n    end: '2027-04-16',\n    group: 'Build',\n    progress: 30,\n    status: 'late',\n    owner: 'Eva',\n    dependsOn: ['visual'],\n  },\n  {\n    id: 'beta',\n    label: 'Beta launch',\n    start: '2027-03-03',\n    end: '2027-03-21',\n    group: 'Launch',\n    progress: 60,\n    status: 'late',\n    owner: 'Fábio',\n    dependsOn: ['api'],\n  },\n  {\n    id: 'public',\n    label: 'Public launch',\n    start: '2027-04-30',\n    end: '2027-04-30',\n    group: 'Launch',\n    milestone: true,\n    status: 'planned',\n    dependsOn: ['app', 'beta'],\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Gantt>, 'items' | 'today' | 'label'> = {\n    items: roadmap,\n    today: '2027-03-12',\n    label: 'Product roadmap',\n  };\n  return (\n    <div style={{ maxWidth: 375 }}>\n      <Gantt {...args} />\n    </div>\n  );\n}"
+    }
+  ]
+}

@@ -52,10 +52,11 @@ test("bento-01: a pílula de menu fica no topo ao rolar e marca a seção escolh
   await frame.locator("html").evaluate(() => { window.location.hash = "neighborhoods"; });
   await expect(link("Neighborhoods")).toHaveAttribute("aria-current", "location");
   await expect(link("Method")).not.toHaveAttribute("aria-current", /.+/);
-  // Voltar pelo histórico até o endereço sem hash marca de novo a primeira seção.
-  await frame.locator("html").evaluate(() => { history.back(); });
+  // Voltar pelo histórico até o endereço sem hash marca de novo a primeira seção. O history.back()
+  // vai num setTimeout: chamado dentro do evaluate, a navegação podia prender o evaluate no CI Linux.
+  await frame.locator("html").evaluate(() => { setTimeout(() => history.back()); });
   await expect(link("Method")).toHaveAttribute("aria-current", "location");
-  await frame.locator("html").evaluate(() => { history.back(); });
+  await frame.locator("html").evaluate(() => { setTimeout(() => history.back()); });
   await expect(link("Overview")).toHaveAttribute("aria-current", "location");
 });
 

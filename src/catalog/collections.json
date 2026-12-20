@@ -236,6 +236,12 @@
     "QRCode": [
       "commerce"
     ],
+    "CompareSlider": [
+      "media"
+    ],
+    "VariantPicker": [
+      "commerce"
+    ],
     "TreeView": [
       "operations"
     ],
@@ -247,6 +253,24 @@
     ],
     "Reactions": [
       "conversation"
+    ],
+    "StoryViewer": [
+      "media"
+    ],
+    "DiffView": [
+      "operations"
+    ],
+    "Gantt": [
+      "operations"
+    ],
+    "SeatMap": [
+      "commerce"
+    ],
+    "Countdown": [
+      "commerce"
+    ],
+    "UptimeBar": [
+      "analytics"
     ],
     "Mentions": [
       "conversation"

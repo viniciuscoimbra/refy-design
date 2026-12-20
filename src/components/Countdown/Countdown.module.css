@@ -1,0 +1,139 @@
+.root {
+  --countdown-ink: var(--ink-1);
+  --countdown-box: var(--surface-2);
+  --countdown-line: var(--line);
+  --countdown-size: var(--text-md);
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: var(--countdown-size);
+  line-height: var(--leading-snug, 1.3);
+}
+.sm {
+  --countdown-size: var(--text-sm);
+}
+.lg {
+  --countdown-size: var(--text-h5);
+}
+
+.success {
+  --countdown-ink: var(--good-ink);
+  --countdown-box: var(--good-soft);
+  --countdown-line: var(--good-soft);
+}
+.info {
+  --countdown-ink: var(--info-ink);
+  --countdown-box: var(--info-soft);
+  --countdown-line: var(--info-soft);
+}
+.warn {
+  --countdown-ink: var(--weak-ink);
+  --countdown-box: var(--weak-soft);
+  --countdown-line: var(--weak-soft);
+}
+.danger {
+  --countdown-ink: var(--critical-ink);
+  --countdown-box: var(--critical-soft);
+  --countdown-line: var(--critical-soft);
+}
+
+.label {
+  color: var(--ink-2);
+}
+.visual {
+  display: inline-flex;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  color: var(--countdown-ink);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.clock {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.days {
+  white-space: nowrap;
+}
+
+.boxed {
+  align-items: center;
+}
+.boxes {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+.box {
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 3.6em;
+  padding: var(--space-2) var(--space-2);
+  border: 1px solid var(--countdown-line);
+  border-radius: var(--radius-md);
+  background: var(--countdown-box);
+  color: var(--countdown-ink);
+  overflow: hidden;
+}
+.digits {
+  font-family: var(--font-heading);
+  font-size: 1.6em;
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  min-width: 2ch;
+  text-align: center;
+  animation: tick var(--duration-fast) var(--ease-out);
+}
+.unit {
+  display: grid;
+  justify-items: center;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  line-height: 1.2;
+}
+.unit > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.unit > [data-active] {
+  visibility: visible;
+}
+.sm .unit {
+  font-size: var(--text-2xs);
+}
+
+.ended {
+  color: var(--ink-2);
+  font-weight: var(--weight-medium);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes tick {
+  from {
+    translate: 0 -30%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digits {
+    animation: none;
+  }
+}

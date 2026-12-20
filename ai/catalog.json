@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.16.0",
-  "sourceSha256": "65bb0680bd8ab22e51de134222d82ae166c15a810896ef74fefcacddc57312cb",
+  "packageVersion": "1.17.0",
+  "sourceSha256": "ee04a0db035d5a9ff3a0a5204d347a5f9b4fdf77172fa78e6305ce0ffae6ad47",
   "collections": [
     {
       "id": "core",
@@ -31,7 +31,7 @@
         "álbuns",
         "entretenimento"
       ],
-      "count": 8
+      "count": 10
     },
     {
       "id": "geolocation",
@@ -79,7 +79,7 @@
         "dados",
         "análise"
       ],
-      "count": 4
+      "count": 5
     },
     {
       "id": "operations",
@@ -95,7 +95,7 @@
         "colaboração",
         "equipe"
       ],
-      "count": 8
+      "count": 10
     },
     {
       "id": "commerce",
@@ -109,7 +109,7 @@
         "compra",
         "comércio"
       ],
-      "count": 9
+      "count": 12
     },
     {
       "id": "finance",
@@ -797,6 +797,8 @@
     "--space-7",
     "--space-8",
     "--split-control-size",
+    "--story-ring-gradient",
+    "--story-viewer-background",
     "--subnav-active-background",
     "--subnav-active-color",
     "--subnav-active-shadow",
@@ -2828,6 +2830,100 @@
       "document": "components/QRCode.json"
     },
     {
+      "id": "CompareSlider",
+      "label": "CompareSlider",
+      "level": "Moléculas",
+      "area": "content",
+      "storyId": "components-molecules-compareslider--padrao",
+      "collections": [
+        "media"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "CompareSlider",
+      "description": "Before and after on top of each other, split by a divider you drag with the mouse, a finger or the arrow keys, for renovation photos and image edits.",
+      "usage": [],
+      "howToUse": [
+        "Pass the two versions as `before` and `after`, usually two `<img>` of the same size with their own `alt`; set `aspectRatio` so the frame does not jump while they load.",
+        "People drag the divider with the mouse, a finger or a pen, click anywhere to move it there, or use the arrow keys. `position` goes from 0 to 100 and says how much of the frame shows `before`.",
+        "Use `orientation=\"vertical\"` for tall images, and `beforeLabel` and `afterLabel` for words other than \"Before\" and \"After\" (\"Original\" and \"Edited\"); `showLabels={false}` hides the tags.",
+        "Control it with `position` and `onPositionChange` to add buttons such as \"Show after\"."
+      ],
+      "alternatives": [
+        "Several photos to browse one at a time: ImageGallery or Carousel.",
+        "Two options side by side with their features: ComparisonTable."
+      ],
+      "composition": [],
+      "hooks": [
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--legacy-black",
+        "--legacy-white",
+        "--primary-ink",
+        "--radius-md",
+        "--radius-pill",
+        "--shadow-2",
+        "--space-2",
+        "--space-3",
+        "--surface-2",
+        "--text-xs",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/CompareSlider.json"
+    },
+    {
+      "id": "VariantPicker",
+      "label": "VariantPicker",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-variantpicker--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "VariantPicker",
+      "description": "Color and size of a product as one-stop radio groups: color swatches or size boxes, the chosen value in the title, and sold-out options crossed out.",
+      "usage": [],
+      "howToUse": [
+        "Use one per attribute on a product page: `type=\"swatch\"` for colors, with `color` (or `image` for a pattern) from the product data, and the default `type=\"text\"` for sizes.",
+        "Keep the choice in state with `value` and `onChange`; the title shows it next to `label` (\"Color: Navy\").",
+        "Mark out-of-stock options with `unavailable`: they stay in the list, crossed out, focusable and read as \"sold out\", but cannot be chosen.",
+        "For color and size together, work out the sold-out combinations in your app from the chosen color, and clear the size when it no longer exists.",
+        "Set `allowUnavailable` to let people pick a sold-out option and offer \"notify me\"; use `hint` for short notes such as \"Only 2 left\"."
+      ],
+      "alternatives": [
+        "Picking a plan or an option with a description: ChoiceCard.",
+        "A few fixed options that are not product variants: Segmented or RadioGroup.",
+        "Many sizes or variants in a long list: Select."
+      ],
+      "composition": [],
+      "hooks": [
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--line-strong",
+        "--primary-ink",
+        "--radius-pill",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--surface",
+        "--surface-2",
+        "--text-sm",
+        "--text-xs",
+        "--weight-medium",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/VariantPicker.json"
+    },
+    {
       "id": "BulkActionBar",
       "label": "BulkActionBar",
       "level": "Moléculas",
@@ -3313,6 +3409,375 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/Reactions.json"
+    },
+    {
+      "id": "StoryViewer",
+      "label": "StoryViewer",
+      "level": "Organismos",
+      "area": "content",
+      "storyId": "components-organisms-storyviewer--padrao",
+      "collections": [
+        "media"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "StoryViewer",
+      "description": "Stories as in Instagram: a row of rings that open a full-screen viewer with progress bars, auto-advance, tap to move, hold to pause and visible buttons for every gesture.",
+      "usage": [],
+      "howToUse": [
+        "Use it for short photo and video posts that expire, as in Instagram: StoryRing shows a row of rings, one per person, and opens the viewer with `startUserId` in `onSelect`.",
+        "Each person has `items`; a photo stays 5 seconds (`duration` changes it) and a video plays to its end. At the end of a person the viewer moves to the next one, and after the last one it closes.",
+        "Mark items as seen in `onSeen`: the ring counts only new items in its name (\"View stories by Ana, 3 new\") and turns gray when everything was seen.",
+        "Tap the left half to go back and the right half to go forward, hold to pause and swipe down to close; the pause, previous, next and close buttons do the same for people who do not use gestures. With reduced motion the viewer opens paused."
+      ],
+      "alternatives": [
+        "Photos that stay and open one by one: ImageGallery.",
+        "One featured item at a time inside the page: Carousel or Coverflow.",
+        "A single video: Video."
+      ],
+      "composition": [],
+      "hooks": [
+        "--bg",
+        "--brand-gradient",
+        "--control-focus-outline",
+        "--duration-fast",
+        "--duration-mid",
+        "--ease-out",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--legacy-black",
+        "--legacy-white",
+        "--line-strong",
+        "--motion-ease-enter",
+        "--motion-orientation-duration",
+        "--primary-ink",
+        "--radius-lg",
+        "--radius-md",
+        "--radius-pill",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--space-6",
+        "--space-8",
+        "--story-ring-gradient",
+        "--story-viewer-background",
+        "--surface-2",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semi",
+        "--z-modal"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/StoryViewer.json"
+    },
+    {
+      "id": "DiffView",
+      "label": "DiffView",
+      "level": "Organismos",
+      "area": "data",
+      "storyId": "components-organisms-diffview--padrao",
+      "collections": [
+        "operations"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "DiffView",
+      "description": "Text diff as in GitHub: lines added and removed, with the changed words marked, in one column or side by side, line numbers and unchanged runs folded into \"Show N lines\".",
+      "usage": [],
+      "howToUse": [
+        "Use it to review a change, as in a GitHub pull request: pass `oldText` and `newText` and the diff is computed line by line, or pass `hunks` that a server or `git diff` already produced.",
+        "`mode=\"unified\"` shows one column with removed lines above added ones; `mode=\"split\"` shows old and new side by side. On a phone, keep unified.",
+        "Unchanged runs longer than `context` lines around each change fold into \"Show N lines\". Set `filename` so the header and the table have a name.",
+        "Added and removed lines are announced as \"added\" and \"removed\", not only by color; the changed words inside a line are marked with `ins` and `del`."
+      ],
+      "alternatives": [
+        "A single block of code with no comparison: CodeBlock.",
+        "Two versions of a value or a short field: KeyValueList or ComparisonTable.",
+        "A before and after image: CompareSlider."
+      ],
+      "composition": [],
+      "hooks": [
+        "--code-font-size",
+        "--code-line-height",
+        "--code-radius",
+        "--control-focus-outline",
+        "--critical",
+        "--critical-ink",
+        "--critical-soft",
+        "--font-body",
+        "--font-mono",
+        "--good",
+        "--good-ink",
+        "--good-soft",
+        "--ink-1",
+        "--ink-2",
+        "--legacy-danger-ink",
+        "--line",
+        "--on-good",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-lg-token",
+        "--radius-sm",
+        "--radius-xs",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--surface-2",
+        "--text-sm",
+        "--type-code-line",
+        "--weight-medium",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/DiffView.json"
+    },
+    {
+      "id": "Gantt",
+      "label": "Gantt",
+      "level": "Organismos",
+      "area": "data",
+      "storyId": "components-organisms-gantt--padrao",
+      "collections": [
+        "operations"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "Gantt",
+      "description": "Roadmap with the list of items on the left and bars from start to end on the right, as in Linear and GitHub Projects: groups open and close, milestones are diamonds, arrows show dependencies, and the timeline scrolls sideways inside the component.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a roadmap or a project plan: pass `items` with `start` and `end` as \"YYYY-MM-DD\", and `label` for screen readers.",
+        "Give items a `group` to put them under a row that opens and closes; `defaultCollapsed` starts some groups closed.",
+        "Set `progress` and `status` to fill part of the bar and color it; the status is also read in the name of the row and shown in the legend.",
+        "Mark a date with `milestone`, and link items with `dependsOn` to draw an arrow from the end of one to the start of the next.",
+        "Choose `scale` \"week\", \"month\" or \"quarter\"; the dates in the header follow the locale. Pass `today` to fix the \"Today\" line, or `null` to hide it.",
+        "When `onItemClick` opens the item in a drawer or a side panel, pass its id in `selectedId`: the row stays highlighted and is read as selected.",
+        "The timeline scrolls sideways inside the component with the names fixed; the page never scrolls sideways, even at 375 px."
+      ],
+      "alternatives": [
+        "Events on a time axis without duration: Timeline.",
+        "Tasks by stage, moved between columns: KanbanBoard.",
+        "Appointments on given days: Agenda or Calendar."
+      ],
+      "composition": [],
+      "hooks": [
+        "--critical-ink",
+        "--critical-soft",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--good-ink",
+        "--good-soft",
+        "--info",
+        "--info-soft",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--line",
+        "--line-soft",
+        "--on-primary",
+        "--primary",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-md",
+        "--radius-pill",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--space-6",
+        "--surface",
+        "--surface-2",
+        "--text-2xs",
+        "--text-sm",
+        "--text-xs",
+        "--weak-ink",
+        "--weak-soft",
+        "--weight-medium",
+        "--weight-regular",
+        "--weight-semibold"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/Gantt.json"
+    },
+    {
+      "id": "SeatMap",
+      "label": "SeatMap",
+      "level": "Organismos",
+      "area": "forms",
+      "storyId": "components-organisms-seatmap--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "SeatMap",
+      "description": "Plane or cinema seat map, as in airline and ticket sites: rows and aisles, categories with price and legend, occupied seats marked and not selectable, arrows that skip the aisle, and the selected count announced.",
+      "usage": [],
+      "howToUse": [
+        "Use it to pick seats on a flight, in a cinema or at a show: pass `rows`, each with `label` and `seats`, and `null` where the aisle is.",
+        "Give seats a `category` and list the `categories` with `label`, `price` and `tone`; the legend shows them with their price. Use `formatPrice` for the currency.",
+        "Mark seats that cannot be picked with `status` \"occupied\" (a cross) or \"blocked\" (a slash); they are read but not selectable.",
+        "Set `max` for the number of travelers or tickets; with 1, picking another seat swaps them. Keep the choice in `value` and `onChange` to show the total next to it.",
+        "`variant=\"cinema\"` shows the screen at the top; \"plane\" shows the front and reads window seats.",
+        "On a narrow screen the map scrolls inside the component, seats stay at least 28 px, and the page never scrolls sideways."
+      ],
+      "alternatives": [
+        "A few fixed options with a price each: ChoiceCard or RadioGroup.",
+        "Picking a day and a time: SchedulePicker.",
+        "Size or color of a product: VariantPicker."
+      ],
+      "composition": [],
+      "hooks": [
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--good",
+        "--good-soft",
+        "--info",
+        "--info-soft",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--line",
+        "--line-soft",
+        "--line-strong",
+        "--on-primary",
+        "--primary",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-lg",
+        "--radius-md",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--surface-2",
+        "--text-2xs",
+        "--text-sm",
+        "--text-xs",
+        "--weak-ink",
+        "--weak-soft",
+        "--weight-medium"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/SeatMap.json"
+    },
+    {
+      "id": "Countdown",
+      "label": "Countdown",
+      "level": "Moléculas",
+      "area": "data",
+      "storyId": "components-molecules-countdown--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "Countdown",
+      "description": "Countdown to the end of an offer or a launch, as in Amazon and Mercado Livre: inline or in boxes with the unit names, screen readers hear the time left once a minute, and the end is announced once.",
+      "usage": [],
+      "howToUse": [
+        "Use it for an offer, a launch or a reservation that ends at a set time: pass `to` as a Date, an ISO string or a timestamp, and `label` with what ends (\"Offer ends in\").",
+        "`variant=\"boxes\"` puts each unit in a box with its name below (\"3 days\", \"1 hour\"), in the plural of the locale; `inline` fits a line of text or a product card.",
+        "`format=\"auto\"` shows days only while one day or more is left; `hms` and `ms` keep the same units until the end.",
+        "Screen readers do not hear every second: the timer's name says \"Ends in 2 hours and 5 minutes\" and changes once a minute, and the end is announced once with `completedLabel`.",
+        "Use `onComplete` to hide the offer or release the reservation. It also runs when `to` is already in the past.",
+        "When the page is rendered on the server, pass `now` with the same time on both sides so the first render matches; the clock takes over in the browser."
+      ],
+      "alternatives": [
+        "How long ago something happened, or a date: show it as text with the date.",
+        "Progress of a task with a known end: ProgressBar."
+      ],
+      "composition": [],
+      "hooks": [
+        "--critical-ink",
+        "--critical-soft",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--font-heading",
+        "--good-ink",
+        "--good-soft",
+        "--info-ink",
+        "--info-soft",
+        "--ink-1",
+        "--ink-2",
+        "--leading-snug",
+        "--line",
+        "--radius-md",
+        "--space-2",
+        "--surface-2",
+        "--text-2xs",
+        "--text-h5",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--weak-ink",
+        "--weak-soft",
+        "--weight-bold",
+        "--weight-medium",
+        "--weight-semibold"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/Countdown.json"
+    },
+    {
+      "id": "UptimeBar",
+      "label": "UptimeBar",
+      "level": "Moléculas",
+      "area": "data",
+      "storyId": "components-molecules-uptimebar--padrao",
+      "collections": [
+        "analytics"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "UptimeBar",
+      "description": "Daily uptime bar, as on the status pages of GitHub and Vercel: one mark per day with a color and pattern per status, the uptime percentage, and a tooltip with the date, status and note on each day.",
+      "usage": [],
+      "howToUse": [
+        "Use it on a status page, one per service: pass `days` from oldest to newest with `date` and `status`, `label` with the service name and `status` with its state now.",
+        "Add `note` to days with an incident (\"API unavailable for 79 minutes\"); the tooltip and screen readers get the date, the status and the note.",
+        "The uptime percentage is calculated from the days shown: maintenance and days without data do not count, and a partial outage counts as half a day. Pass `uptime` per day, or for the whole bar, when you measure it in minutes.",
+        "Each status has its own pattern besides the color, so the bar still reads without telling colors apart.",
+        "With `responsive`, narrow screens show the last 60 or 30 days, and the legend follows; the page never scrolls sideways."
+      ],
+      "alternatives": [
+        "A single value against a limit: UsageMeter.",
+        "A trend over time: Sparkline or a line chart.",
+        "The current state alone: StatusDot or Badge."
+      ],
+      "composition": [
+        "StatusDot",
+        "Tooltip"
+      ],
+      "hooks": [
+        "--control-focus-outline",
+        "--critical",
+        "--font-body",
+        "--good",
+        "--info",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--line-strong",
+        "--primary-ink",
+        "--radius-xs",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--weak",
+        "--weak-ink",
+        "--weight-semibold"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/UptimeBar.json"
     },
     {
       "id": "Rating",

@@ -1,0 +1,209 @@
+{
+  "id": "DiffView",
+  "description": "Text diff as in GitHub: lines added and removed, with the changed words marked, in one column or side by side, line numbers and unchanged runs folded into \"Show N lines\".",
+  "usage": {
+    "howToUse": [
+      "Use it to review a change, as in a GitHub pull request: pass `oldText` and `newText` and the diff is computed line by line, or pass `hunks` that a server or `git diff` already produced.",
+      "`mode=\"unified\"` shows one column with removed lines above added ones; `mode=\"split\"` shows old and new side by side. On a phone, keep unified.",
+      "Unchanged runs longer than `context` lines around each change fold into \"Show N lines\". Set `filename` so the header and the table have a name.",
+      "Added and removed lines are announced as \"added\" and \"removed\", not only by color; the changed words inside a line are marked with `ins` and `del`."
+    ],
+    "alternatives": [
+      "A single block of code with no comparison: CodeBlock.",
+      "Two versions of a value or a short field: KeyValueList or ComparisonTable.",
+      "A before and after image: CompareSlider."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves to the code block, then to each \"Show N lines\" button."
+      },
+      {
+        "keys": "`←` `→`",
+        "action": "With the code block in focus, scrolls long lines sideways."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "On \"Show N lines\", opens the hidden lines and moves the focus to the first of them."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "DiffView",
+  "selected": "Padrao",
+  "import": "import { DiffView } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "DiffView",
+      "props": [
+        {
+          "name": "oldText",
+          "defaultValue": "\"\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text before the change. Used with `newText`; the diff is computed line by line."
+        },
+        {
+          "name": "newText",
+          "defaultValue": "\"\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text after the change."
+        },
+        {
+          "name": "hunks",
+          "type": "DiffHunk[] | undefined",
+          "required": false,
+          "description": "Hunks already computed, e.g. from a server or `git diff`. Takes the place of `oldText` and `newText`."
+        },
+        {
+          "name": "filename",
+          "type": "string | undefined",
+          "required": false,
+          "description": "File name shown in the header, e.g. \"src/app.ts\"."
+        },
+        {
+          "name": "mode",
+          "defaultValue": "\"unified\"",
+          "type": "DiffViewMode | undefined",
+          "required": false,
+          "description": "Layout. Default \"unified\". Mobile has only \"unified\"."
+        },
+        {
+          "name": "context",
+          "defaultValue": "3",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Unchanged lines kept around each change; longer runs fold into \"Show N lines\". Default 3."
+        },
+        {
+          "name": "wordDiff",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Marks the words that changed inside a changed line. Default true."
+        },
+        {
+          "name": "lineNumbers",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the line number columns. Default true."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the diff when there is no `filename`. Default \"Changes\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { DiffView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst before = `import { formatPrice } from \"./money\";\n\nexport function cartTotal(items) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.qty;\n  }\n  return total;\n}\n\nexport function cartCount(items) {\n  return items.length;\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items[items.length - 1];\n}\n\nexport function label(items) {\n  return formatPrice(cartTotal(items));\n}\n`;\nconst after = `import { formatPrice } from \"./money\";\nimport { taxFor } from \"./tax\";\n\nexport function cartTotal(items, region) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.quantity;\n  }\n  return total + taxFor(total, region);\n}\n\nexport function cartCount(items) {\n  return items.reduce((sum, item) => sum + item.quantity, 0);\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items.at(-1);\n}\n\nexport function label(items, region) {\n  return formatPrice(cartTotal(items, region));\n}\n`;\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DiffView>,\n    'oldText' | 'newText' | 'filename'\n  > = { oldText: before, newText: after, filename: 'src/cart.ts' };\n  return <DiffView {...args} />;\n}"
+    },
+    {
+      "id": "LadoALado",
+      "label": "Split",
+      "description": "",
+      "code": "import { DiffView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst before = `import { formatPrice } from \"./money\";\n\nexport function cartTotal(items) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.qty;\n  }\n  return total;\n}\n\nexport function cartCount(items) {\n  return items.length;\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items[items.length - 1];\n}\n\nexport function label(items) {\n  return formatPrice(cartTotal(items));\n}\n`;\nconst after = `import { formatPrice } from \"./money\";\nimport { taxFor } from \"./tax\";\n\nexport function cartTotal(items, region) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.quantity;\n  }\n  return total + taxFor(total, region);\n}\n\nexport function cartCount(items) {\n  return items.reduce((sum, item) => sum + item.quantity, 0);\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items.at(-1);\n}\n\nexport function label(items, region) {\n  return formatPrice(cartTotal(items, region));\n}\n`;\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DiffView>,\n    'oldText' | 'newText' | 'filename' | 'mode'\n  > = { oldText: before, newText: after, filename: 'src/cart.ts', mode: 'split' };\n  return <DiffView {...args} />;\n}"
+    },
+    {
+      "id": "SemContexto",
+      "label": "No context",
+      "description": "",
+      "code": "import { DiffView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst before = `import { formatPrice } from \"./money\";\n\nexport function cartTotal(items) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.qty;\n  }\n  return total;\n}\n\nexport function cartCount(items) {\n  return items.length;\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items[items.length - 1];\n}\n\nexport function label(items) {\n  return formatPrice(cartTotal(items));\n}\n`;\nconst after = `import { formatPrice } from \"./money\";\nimport { taxFor } from \"./tax\";\n\nexport function cartTotal(items, region) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.quantity;\n  }\n  return total + taxFor(total, region);\n}\n\nexport function cartCount(items) {\n  return items.reduce((sum, item) => sum + item.quantity, 0);\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items.at(-1);\n}\n\nexport function label(items, region) {\n  return formatPrice(cartTotal(items, region));\n}\n`;\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DiffView>,\n    'oldText' | 'newText' | 'filename' | 'context'\n  > = { oldText: before, newText: after, filename: 'src/cart.ts', context: 0 };\n  return <DiffView {...args} />;\n}"
+    },
+    {
+      "id": "SemPalavras",
+      "label": "Without word highlight",
+      "description": "",
+      "code": "import { DiffView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst before = `import { formatPrice } from \"./money\";\n\nexport function cartTotal(items) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.qty;\n  }\n  return total;\n}\n\nexport function cartCount(items) {\n  return items.length;\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items[items.length - 1];\n}\n\nexport function label(items) {\n  return formatPrice(cartTotal(items));\n}\n`;\nconst after = `import { formatPrice } from \"./money\";\nimport { taxFor } from \"./tax\";\n\nexport function cartTotal(items, region) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.quantity;\n  }\n  return total + taxFor(total, region);\n}\n\nexport function cartCount(items) {\n  return items.reduce((sum, item) => sum + item.quantity, 0);\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items.at(-1);\n}\n\nexport function label(items, region) {\n  return formatPrice(cartTotal(items, region));\n}\n`;\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DiffView>,\n    'oldText' | 'newText' | 'filename' | 'wordDiff' | 'lineNumbers'\n  > = {\n    oldText: before,\n    newText: after,\n    filename: 'src/cart.ts',\n    wordDiff: false,\n    lineNumbers: false,\n  };\n  return <DiffView {...args} />;\n}"
+    },
+    {
+      "id": "TrechosProntos",
+      "label": "Precomputed hunks",
+      "description": "",
+      "code": "import type { DiffHunk } from '@refy-design/web';\nimport { DiffView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst hunks: DiffHunk[] = [\n  {\n    oldStart: 12,\n    oldLines: 3,\n    newStart: 12,\n    newLines: 4,\n    lines: [\n      { type: 'context', text: '## Install' },\n      { type: 'remove', text: 'npm install refy' },\n      { type: 'add', text: 'npm install @refy-design/web' },\n      { type: 'add', text: 'npx -p @refy-design/web refy init' },\n      { type: 'context', text: '' },\n    ],\n  },\n  {\n    oldStart: 40,\n    oldLines: 2,\n    newStart: 41,\n    newLines: 2,\n    lines: [\n      { type: 'remove', text: 'Licensed under MIT.' },\n      { type: 'add', text: 'Licensed under the MIT License.' },\n      { type: 'context', text: 'Made with care.' },\n    ],\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DiffView>,\n    'oldText' | 'newText' | 'filename' | 'hunks'\n  > = { oldText: undefined, newText: undefined, filename: 'README.md', hunks };\n  return <DiffView {...args} />;\n}"
+    },
+    {
+      "id": "Celular",
+      "label": "Phone",
+      "description": "",
+      "code": "import { DiffView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst before = `import { formatPrice } from \"./money\";\n\nexport function cartTotal(items) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.qty;\n  }\n  return total;\n}\n\nexport function cartCount(items) {\n  return items.length;\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items[items.length - 1];\n}\n\nexport function label(items) {\n  return formatPrice(cartTotal(items));\n}\n`;\nconst after = `import { formatPrice } from \"./money\";\nimport { taxFor } from \"./tax\";\n\nexport function cartTotal(items, region) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.quantity;\n  }\n  return total + taxFor(total, region);\n}\n\nexport function cartCount(items) {\n  return items.reduce((sum, item) => sum + item.quantity, 0);\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items.at(-1);\n}\n\nexport function label(items, region) {\n  return formatPrice(cartTotal(items, region));\n}\n`;\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DiffView>,\n    'oldText' | 'newText' | 'filename'\n  > = { oldText: before, newText: after, filename: 'src/cart.ts' };\n  return (\n    <div style={{ maxWidth: 360 }}>\n      <DiffView {...args} />\n    </div>\n  );\n}"
+    }
+  ]
+}

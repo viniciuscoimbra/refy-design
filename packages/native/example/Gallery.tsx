@@ -15,7 +15,7 @@ import {
   Calendar, DatePicker, HelpField, PhoneInput, PostalCodeInput, TimePicker,
   Combobox, Multiselect,
   BillingCard, Carousel, CodeBlock, DangerZone, DangerZoneRow, Message, MessageScroller, PlanCard,
-  Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, PaymentCardInput, QRCode, Truncate, PasswordInput, TagsInput,Mentions, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
+  Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, StoryRing, StoryViewer, DiffView, Countdown, UptimeBar, Gantt, SeatMap,PaymentCardInput, QRCode, CompareSlider, VariantPicker, Truncate, PasswordInput, TagsInput,Mentions, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
   Table, KanbanBoard, SwipeDeck, Questionnaire, GuidedTour, GuidedTourAnchor, Coverflow, ApprovalWorkbench, Trace, LineChart, AreaChart, BarChart, DonutChart, Sparkline, VisitSchedulePicker, GeoAreaPicker, IntentComposer, FileUpload, VoiceRecorder, AlertDialog, Drawer, Timeline, EventTimeline, PropertyCard, Matrix2x2, HelpMenu, KanbanCard, NotificationBell, PropertyActionGroup, PropertyMedia, SettingsSubnav, UserMenu, WorkspaceSwitcher,
 } from "../src";
 import type { KanbanColumnItem, NotificationItem, PropertyAction } from "../src";
@@ -33,6 +33,11 @@ const statSizes: StatSize[] = ["sm", "md", "lg"];
 const providers: OAuthProvider[] = ["google", "facebook", "linkedin", "spotify", "github", "x", "apple", "microsoft"];
 const prices = [112, 119, 115, 109, 121, 104].map((y, i) => ({ x: new Date(Date.UTC(2023, 6 + i, 1)), y }));
 const demo = (file: string) => `https://refy.design/demo/${file}`;
+const galleryStories = [
+  { id: "ana", name: "Ana", avatar: demo("pessoa-ana.webp"), items: [{ id: "a1", type: "image" as const, src: demo("ape-varanda.webp"), alt: "Varanda cheia de plantas" }, { id: "a2", type: "image" as const, src: demo("capa-domingo.webp"), alt: "Janela aberta num domingo" }] },
+  { id: "bruno", name: "Bruno", avatar: demo("pessoa-bruno.webp"), items: [{ id: "b1", type: "image" as const, src: demo("capa-neon.webp"), alt: "Cidade à noite" }] },
+  { id: "clara", name: "Clara", avatar: demo("pessoa-clara.webp"), seen: true, items: [{ id: "c1", type: "image" as const, src: demo("loja-bule.webp"), alt: "Bule de ferro no balcão" }] },
+];
 const money = (value: unknown) => `R$ ${Number(value).toLocaleString("pt-BR")}`;
 
 // Com `only`, a galeria mostra uma seção só: o site usa isso como prévia de um componente.
@@ -97,6 +102,7 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
   const [picked, setPicked] = useState(3);
   const [stayFilters, setStayFilters] = useState<string[]>(["gratis"]);
   const [thumbs, setThumbs] = useState(false);
+  const [storyOpen, setStoryOpen] = useState<string | undefined>();
   return (
     <OnlySection.Provider value={only}>
     <View style={{ flex: 1, backgroundColor: t.pick<string>("--bg", "--surface") }}>
@@ -653,6 +659,61 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
             onAdd={() => setThumbs(true)}
           />
         </Section>
+        <Section title="StoryViewer">
+          <StoryRing users={galleryStories} onSelect={setStoryOpen} />
+          <StoryViewer users={galleryStories} open={storyOpen != null} startUserId={storyOpen} onOpenChange={(open) => { if (!open) setStoryOpen(undefined); }} />
+        </Section>
+        <Section title="DiffView">
+          <DiffView
+            filename="carrinho.ts"
+            oldText={"export function total(itens) {\n  let soma = 0;\n  for (const item of itens) soma += item.preco * item.qtd;\n  return soma;\n}\n"}
+            newText={"export function total(itens, frete = 0) {\n  let soma = 0;\n  for (const item of itens) soma += item.preco * item.quantidade;\n  return soma + frete;\n}\n"}
+          />
+        </Section>
+        <Section title="Countdown">
+          <Countdown to={Date.now() + 2 * 3600_000 + 5 * 60_000} label="A oferta termina em" />
+          <Countdown to={Date.now() + 3 * 86400_000 + 4 * 3600_000} variant="boxes" format="dhms" label="Lançamento em" />
+          <Countdown to={Date.now() + 45 * 60_000} variant="boxes" format="hms" tone="danger" size="sm" label="Oferta relâmpago" />
+        </Section>
+        <Section title="UptimeBar">
+          <UptimeBar
+            label="API"
+            status="operational"
+            days={Array.from({ length: 90 }, (_, i) => {
+              const date = new Date(2026, 11, 19 - (89 - i));
+              const ago = 89 - i;
+              if (ago === 3) return { date, status: "partial" as const, uptime: 98.38, note: "Erros em 4% das requisições por 23 minutos" };
+              if (ago === 21) return { date, status: "maintenance" as const, note: "Atualização do banco de dados" };
+              if (ago === 40) return { date, status: "degraded" as const, note: "Respostas lentas em uma região" };
+              if (ago === 64) return { date, status: "major" as const, uptime: 94.5, note: "API fora do ar por 79 minutos" };
+              return { date, status: "operational" as const };
+            })}
+          />
+        </Section>
+        <Section title="Gantt">
+          <Gantt
+            label="Roadmap do produto"
+            today="2027-03-12"
+            items={[
+              { id: "pesquisa", label: "Pesquisa", start: "2027-01-11", end: "2027-01-29", group: "Design", progress: 100, status: "done", owner: "Ana" },
+              { id: "visual", label: "Visual", start: "2027-02-01", end: "2027-03-05", group: "Design", progress: 80, status: "at-risk", owner: "Clara", dependsOn: ["pesquisa"] },
+              { id: "api", label: "API de pagamentos", start: "2027-02-01", end: "2027-03-19", group: "Construção", progress: 55, status: "on-track", owner: "Diego" },
+              { id: "beta", label: "Lançamento beta", start: "2027-03-03", end: "2027-03-21", group: "Construção", progress: 60, status: "late", dependsOn: ["api"] },
+              { id: "publico", label: "Lançamento público", start: "2027-04-30", end: "2027-04-30", milestone: true, dependsOn: ["beta"] },
+            ]}
+          />
+        </Section>
+        <Section title="SeatMap">
+          <SeatMap
+            max={2}
+            formatPrice={(n) => `R$ ${n}`}
+            categories={[{ id: "padrao", label: "Padrão", price: 12 }, { id: "conforto", label: "Conforto", price: 45, tone: "primary" }]}
+            rows={["1", "2", "3", "4"].map((row, r) => ({
+              label: row,
+              seats: ["A", "B", "C", null, "D", "E", "F"].map((letter) => (letter === null ? null : { id: `${row}${letter}`, label: `${row}${letter}`, category: r < 2 ? "conforto" : "padrao", status: (r + letter.charCodeAt(0)) % 4 === 0 ? ("occupied" as const) : ("available" as const) })),
+            }))}
+          />
+        </Section>
         <Section title="Masonry">
           <Masonry label="Inspiração" minColumnWidth={140}>
             {[["ape-varanda.webp", 1.33], ["loja-caneca.webp", 1], ["capa-neon.webp", 1.5], ["loja-luminaria.webp", 1.25], ["capa-litoral.webp", 1.33], ["loja-bule.webp", 1]].map(([file, ratio]) => (
@@ -662,6 +723,31 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
         </Section>
         <Section title="PaymentCardInput">
           <PaymentCardInput showName hint="Cartão de teste: 4242 4242 4242 4242, qualquer data futura." />
+        </Section>
+        <Section title="CompareSlider">
+          <CompareSlider
+            aspectRatio={4 / 3}
+            beforeLabel="Original"
+            afterLabel="Editada"
+            before={<Image source={{ uri: demo("ape-varanda.webp") }} blurRadius={6} accessibilityLabel="Varanda, foto original" style={{ width: "100%", height: "100%" }} />}
+            after={<Image source={{ uri: demo("ape-varanda.webp") }} accessibilityLabel="Varanda, foto editada" style={{ width: "100%", height: "100%" }} />}
+          />
+        </Section>
+        <Section title="VariantPicker">
+          <View style={{ gap: 16 }}>
+            <VariantPicker
+              label="Cor"
+              type="swatch"
+              defaultValue="navy"
+              options={[
+                { value: "navy", label: "Azul-marinho", color: "#1f2a44" },
+                { value: "branco", label: "Branco", color: "#ffffff" },
+                { value: "salvia", label: "Sálvia", color: "#9caf88" },
+                { value: "terracota", label: "Terracota", color: "#c56a4a", unavailable: true },
+              ]}
+            />
+            <VariantPicker label="Tamanho" options={[{ value: "p", label: "P" }, { value: "m", label: "M" }, { value: "g", label: "G", unavailable: true }, { value: "gg", label: "GG", hint: "Só 2 no estoque" }]} />
+          </View>
         </Section>
         <Section title="QRCode">
           <QRCode value="00020126370014br.gov.bcb.pix0115pix@example.com520400005303986540510.005802BR5912Loja Exemplo6009Sao Paulo62130509PEDIDO12363047004" label="QR Code Pix para pagar R$ 10,00 à Loja Exemplo" size={200} caption="Abra o app do banco, escolha Pix e leia o código" />

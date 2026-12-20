@@ -11,11 +11,20 @@ import type { MasonryProps } from "../components/Masonry/Masonry";
 import type { MentionsProps } from "../components/Mentions/Mentions";
 import type { FilterBarProps } from "../components/FilterBar/FilterBar";
 import type { ReactionsProps } from "../components/Reactions/Reactions";
+import type { StoryViewerProps } from "../components/StoryViewer/StoryViewer";
+import type { StoryRingProps } from "../components/StoryViewer/StoryRing";
+import type { DiffViewProps } from "../components/DiffView/DiffView";
+import type { GanttProps } from "../components/Gantt/Gantt";
+import type { SeatMapProps } from "../components/SeatMap/SeatMap";
 import type { PaymentCardInputProps } from "../components/PaymentCardInput/PaymentCardInput";
 import type { QRCodeProps } from "../components/QRCode/QRCode";
+import type { CompareSliderProps } from "../components/CompareSlider/CompareSlider";
+import type { VariantPickerProps } from "../components/VariantPicker/VariantPicker";
 import type { TruncateProps } from "../components/Truncate/Truncate";
 import type { PasswordInputProps } from "../components/PasswordInput/PasswordInput";
 import type { TagsInputProps } from "../components/TagsInput/TagsInput";
+import type { CountdownProps } from "../components/Countdown/Countdown";
+import type { UptimeBarProps } from "../components/UptimeBar/UptimeBar";
 import type { QuoteProps } from "../components/Quote/Quote";
 import type { KeyValueListProps } from "../components/KeyValueList/KeyValueList";
 import type { ComparisonTableProps } from "../components/ComparisonTable/ComparisonTable";
@@ -375,11 +384,20 @@ export type ContractConformance = [
   Expect<Equal<Pick<MentionsProps, keyof C.MentionsCoreProps>, C.MentionsCoreProps>>,
   Expect<Equal<Pick<FilterBarProps, keyof C.FilterBarCoreProps>, C.FilterBarCoreProps>>,
   Expect<Equal<Pick<ReactionsProps, keyof C.ReactionsCoreProps>, C.ReactionsCoreProps>>,
+  Expect<Equal<Pick<StoryViewerProps, keyof C.StoryViewerCoreProps>, C.StoryViewerCoreProps>>,
+  Expect<Equal<Pick<StoryRingProps, keyof C.StoryRingCoreProps>, C.StoryRingCoreProps>>,
+  Expect<Equal<Pick<DiffViewProps, keyof C.DiffViewCoreProps>, C.DiffViewCoreProps>>,
+  Expect<Equal<Pick<GanttProps, keyof C.GanttCoreProps>, C.GanttCoreProps>>,
+  Expect<Equal<Pick<SeatMapProps, keyof C.SeatMapCoreProps>, C.SeatMapCoreProps>>,
   Expect<Equal<Pick<PaymentCardInputProps, keyof C.PaymentCardInputCoreProps>, C.PaymentCardInputCoreProps>>,
   Expect<Equal<Pick<QRCodeProps, keyof C.QRCodeCoreProps>, C.QRCodeCoreProps>>,
+  Expect<Equal<Pick<CompareSliderProps, keyof C.CompareSliderCoreProps>, C.CompareSliderCoreProps>>,
+  Expect<Equal<Pick<VariantPickerProps, keyof C.VariantPickerCoreProps>, C.VariantPickerCoreProps>>,
   Expect<Equal<Pick<TruncateProps, keyof C.TruncateCoreProps>, C.TruncateCoreProps>>,
   Expect<Equal<Pick<PasswordInputProps, keyof C.PasswordInputCoreProps>, C.PasswordInputCoreProps>>,
   Expect<Equal<Pick<TagsInputProps, keyof C.TagsInputCoreProps>, C.TagsInputCoreProps>>,
+  Expect<Equal<Pick<CountdownProps, keyof C.CountdownCoreProps>, C.CountdownCoreProps>>,
+  Expect<Equal<Pick<UptimeBarProps, keyof C.UptimeBarCoreProps>, C.UptimeBarCoreProps>>,
   Expect<Equal<Pick<QuoteProps, keyof C.QuoteCoreProps>, C.QuoteCoreProps>>,
   Expect<Equal<Pick<KeyValueListProps, keyof C.KeyValueListCoreProps>, C.KeyValueListCoreProps>>,
   Expect<Equal<Pick<ComparisonTableProps, keyof C.ComparisonTableCoreProps>, C.ComparisonTableCoreProps>>,

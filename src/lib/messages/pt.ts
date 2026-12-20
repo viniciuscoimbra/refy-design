@@ -1,6 +1,32 @@
 // Textos prontos dos componentes. Toda chave existe nas três línguas; o tipo sai de en.ts.
 import type { RefyMessages } from "./en";
 export const pt: RefyMessages = {
+countdown: {
+  remaining: (duration: string) => `Termina em ${duration}`,
+  lessThanMinute: "menos de um minuto",
+  completed: "Encerrado",
+  units: {
+    day: { one: "dia", other: "dias" },
+    hour: { one: "hora", other: "horas" },
+    minute: { one: "minuto", other: "minutos" },
+    second: { one: "segundo", other: "segundos" },
+  },
+},
+uptimeBar: {
+  label: "Disponibilidade",
+  grid: (name: string, n: number) => `${name}, últimos ${n} dias`,
+  ago: (n: number) => `${n} dias atrás`,
+  today: "Hoje",
+  uptime: (percent: string) => `${percent} de disponibilidade`,
+  status: {
+    operational: "Operacional",
+    degraded: "Desempenho degradado",
+    partial: "Interrupção parcial",
+    major: "Interrupção grave",
+    maintenance: "Manutenção",
+    nodata: "Sem dados",
+  },
+},
   mentions: {
     suggestions: "Sugestões",
     loading: "Carregando…",
@@ -28,6 +54,16 @@ export const pt: RefyMessages = {
   },
   qrCode: {
     tooLong: "Este conteúdo é longo demais para um QR Code.",
+  },
+  compareSlider: {
+    label: "Antes e depois",
+    before: "Antes",
+    after: "Depois",
+    value: (before: string, beforeShare: number, after: string, afterShare: number) => `${before} ${beforeShare}%, ${after} ${afterShare}%`,
+  },
+  variantPicker: {
+    soldOut: "esgotado",
+    option: (label: string, soldOut: boolean, hint?: string) => [label, soldOut ? "esgotado" : "", hint ?? ""].filter(Boolean).join(", "),
   },
   activityTimeline: {
     title: "Atividades",
@@ -674,6 +710,34 @@ export const pt: RefyMessages = {
     showResults: (n: number, count: string) => `Mostrar ${count} ${n === 1 ? "resultado" : "resultados"}`,
     showAll: "Mostrar resultados",
   },
+  gantt: {
+    label: "Roadmap",
+    items: "Itens",
+    today: "Hoje",
+    quarter: (quarter: number, year: number) => `${quarter}º tri ${year}`,
+    range: (start: string, end: string) => `${start} a ${end}`,
+    progress: (n: number) => `${n}% concluído`,
+    milestone: "marco",
+    owner: (name: string) => `responsável ${name}`,
+    after: (names: string[]) => `depois de ${names.length > 1 ? `${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}` : names[0]}`,
+    group: (name: string, n: number) => `${name}, ${n} ${n === 1 ? "item" : "itens"}`,
+    status: { planned: "planejado", "on-track": "no prazo", "at-risk": "em risco", late: "atrasado", done: "concluído" },
+    legend: "Situação",
+    empty: "Nenhum item para mostrar",
+  },
+  seatMap: {
+    label: "Mapa de assentos",
+    seat: (label: string) => `Assento ${label}`,
+    aisle: "corredor",
+    window: "janela",
+    status: { available: "disponível", occupied: "ocupado", blocked: "bloqueado", selected: "selecionado" },
+    count: (n: number, max: number | undefined, labels: string[]) =>
+      n === 0 ? "Nenhum assento selecionado" : `${max ? `${n} de ${max}` : n} ${(max ?? n) === 1 ? "assento selecionado" : "assentos selecionados"}: ${labels.join(", ")}`,
+    limit: (max: number) => `Você pode escolher até ${max} ${max === 1 ? "assento" : "assentos"}`,
+    screen: "Tela",
+    front: "Frente",
+    legend: "Legenda",
+  },
   reactions: {
     label: "Reações",
     reaction: (name: string, n: number, count: string, reacted: boolean) => `${name} ${count} ${n === 1 ? "reação" : "reações"}${reacted ? ", você reagiu" : ""}`,
@@ -682,5 +746,29 @@ export const pt: RefyMessages = {
     add: "Adicionar reação",
     picker: "Escolha uma reação",
     more: (n: number) => `Mostrar mais ${n} ${n === 1 ? "reação" : "reações"}`,
+  },
+  storyViewer: {
+    list: "Stories",
+    ring: (name: string, unseen: number) => (unseen > 0 ? `Ver stories de ${name}, ${unseen} ${unseen === 1 ? "novo" : "novos"}` : `Ver stories de ${name}`),
+    viewer: (name: string) => `Stories de ${name}`,
+    position: (name: string, index: number, total: number) => `${name}, story ${index} de ${total}`,
+    pause: "Pausar",
+    previous: "Story anterior",
+    next: "Próximo story",
+    close: "Fechar stories",
+    paused: "Pausado",
+  },
+  diffView: {
+    label: "Alterações",
+    added: "adicionada",
+    removed: "removida",
+    stats: (additions: number, deletions: number) => `${additions} ${additions === 1 ? "adição" : "adições"}, ${deletions} ${deletions === 1 ? "remoção" : "remoções"}`,
+    oldLine: "Linha antiga",
+    newLine: "Linha nova",
+    code: "Código",
+    oldCode: "Código antigo",
+    newCode: "Código novo",
+    showLines: (n: number) => `Mostrar ${n} ${n === 1 ? "linha" : "linhas"}`,
+    noChanges: "Sem alterações",
   },
 };

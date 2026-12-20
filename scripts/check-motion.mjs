@@ -38,7 +38,7 @@ const purposeGroups = [
   [
     "feedback",
     "Confirmar estado do controle sem deslocar a página",
-    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput",
+    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap",
   ],
   [
     "navigation",
@@ -53,22 +53,22 @@ const purposeGroups = [
   [
     "orientation",
     "Transferir foco ou reorganizar espaço conforme a geometria real",
-    "Modal Drawer Command AlertDialog Sidebar GuidedTour",
+    "Modal Drawer Command AlertDialog Sidebar GuidedTour StoryViewer",
   ],
   [
     "decision",
     "Acompanhar gesto e confirmar destino sem espera fixa",
-    "SwipeDeck KanbanBoard KanbanCard Resizable",
+    "SwipeDeck KanbanBoard KanbanCard Resizable CompareSlider",
   ],
   [
     "activity",
     "Indicar trabalho em curso ou progresso, não entrada decorativa",
-    "Skeleton Spinner ProgressBar StatusDot VoiceRecorder UsageMeter AudioPlayer Video",
+    "Skeleton Spinner ProgressBar StatusDot VoiceRecorder UsageMeter AudioPlayer Video Countdown",
   ],
   [
     "data",
     "Manter dados legíveis e evidenciar mudança/seleção local",
-    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry",
+    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry DiffView UptimeBar Gantt",
   ],
   [
     "conversation",

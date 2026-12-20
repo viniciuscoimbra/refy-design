@@ -1,0 +1,135 @@
+import { useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import type { ViewProps } from "react-native";
+import Svg, { Path } from "react-native-svg";
+import type { Seat, SeatCategory, SeatCategoryTone, SeatMapCoreProps, SeatMapVariant, SeatRow, SeatStatus } from "@refy-design/web/contracts";
+import { useRefy } from "../theme";
+import { baseText, hitSlopFor } from "../primitives";
+
+export type { Seat, SeatCategory, SeatCategoryTone, SeatMapVariant, SeatRow, SeatStatus };
+export interface SeatMapProps extends SeatMapCoreProps, Omit<ViewProps, "children"> {}
+
+const SIZE = 34;
+const TONES: Record<SeatCategoryTone, [string, string]> = {
+  neutral: ["--surface", "--line-strong"],
+  primary: ["--primary-soft", "--primary"],
+  info: ["--info-soft", "--info"],
+  good: ["--good-soft", "--good"],
+  weak: ["--weak-soft", "--weak-ink"],
+};
+const STATUS: Record<SeatStatus | "selected", string> = { available: "disponível", occupied: "ocupado", blocked: "bloqueado", selected: "selecionado" };
+const number = new Intl.NumberFormat("pt-BR");
+const ICONS = { occupied: "m5 5 10 10M15 5 5 15", blocked: "M4.5 15.5 15.5 4.5", selected: "m4.5 10.5 3.5 3.5 7.5-8" };
+
+/** "Assento 12C, corredor, Conforto, R$ 45, disponível": o mesmo texto da web em português. */
+export function seatMapSeatLabel(seat: Seat, row: SeatRow, col: number, options: { variant?: SeatMapVariant; categories?: SeatCategory[]; selected?: boolean; formatPrice?: (n: number) => string } = {}) {
+  const parts = [`Assento ${seat.label}`];
+  if ((options.variant ?? "plane") === "plane" && (col === 0 || col === row.seats.length - 1)) parts.push("janela");
+  else if (row.seats[col - 1] === null || row.seats[col + 1] === null) parts.push("corredor");
+  const category = options.categories?.find((c) => c.id === seat.category);
+  if (category) parts.push(category.label);
+  const cost = seat.price ?? category?.price;
+  if (cost != null) parts.push(options.formatPrice ? options.formatPrice(cost) : number.format(cost));
+  parts.push(options.selected ? STATUS.selected : STATUS[seat.status ?? "available"]);
+  return parts.join(", ");
+}
+
+/** "2 de 4 assentos selecionados: 12C, 12D", anunciado a cada escolha. */
+export function seatMapCount(n: number, max: number | undefined, labels: string[]) {
+  if (n === 0) return "Nenhum assento selecionado";
+  return `${max ? `${n} de ${max}` : n} ${(max ?? n) === 1 ? "assento selecionado" : "assentos selecionados"}: ${labels.join(", ")}`;
+}
+
+/**
+ * Mapa de assentos de avião ou de cinema. Cada assento é um botão de 34 pt (alvo de 44 pt) com nome
+ * completo e estado selecionado ou desativado; ocupado tem um X e bloqueado um traço, além da cor.
+ * A contagem de escolhidos vai numa região live. Em tela estreita o mapa rola de lado por dentro.
+ */
+export function SeatMap({ rows, categories = [], variant = "plane", value, defaultValue, onChange, max, formatPrice, label = "Mapa de assentos", style, ...rest }: SeatMapProps) {
+  const t = useRefy();
+  const [inner, setInner] = useState<string[]>(defaultValue ?? []);
+  const [notice, setNotice] = useState<string | null>(null);
+  const selected = value ?? inner;
+  const seats = rows.flatMap((r) => r.seats.filter((s): s is Seat => Boolean(s)));
+  const commit = (next: string[]) => { if (value === undefined) setInner(next); setNotice(null); onChange?.(next); };
+  const toggle = (seat: Seat) => {
+    if ((seat.status ?? "available") !== "available") return;
+    if (selected.includes(seat.id)) return commit(selected.filter((id) => id !== seat.id));
+    if (max === 1) return commit([seat.id]);
+    if (max != null && selected.length >= max) return setNotice(`Você pode escolher até ${max} ${max === 1 ? "assento" : "assentos"}`);
+    commit([...selected, seat.id]);
+  };
+  const small = baseText(t, { size: t.pick<number>("--text-xs", 12), color: "--ink-3" });
+  const price = (n: number) => (formatPrice ? formatPrice(n) : number.format(n));
+  const glyph = (kind: keyof typeof ICONS, color: string, size = 18) => (
+    <Svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><Path d={ICONS[kind]} /></Svg>
+  );
+
+  return (
+    <View accessibilityLabel={label} {...rest} style={[{ gap: 12 }, style]}>
+      <ScrollView horizontal contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}>
+        <View style={{ gap: 6, padding: 8 }}>
+          {variant === "cinema" ? (
+            <View style={{ alignItems: "center", borderTopWidth: 4, borderTopColor: t.pick<string>("--line-strong"), borderRadius: 12, paddingTop: 4, marginBottom: 12 }}>
+              <Text style={small}>TELA</Text>
+            </View>
+          ) : (
+            <View style={{ alignItems: "center", justifyContent: "center", height: 48, borderTopLeftRadius: 200, borderTopRightRadius: 200, borderWidth: 1, borderBottomWidth: 0, borderColor: t.pick<string>("--line"), backgroundColor: t.pick<string>("--surface-2") }}>
+              <Text style={small}>FRENTE</Text>
+            </View>
+          )}
+          {rows.map((row, r) => (
+            <View key={row.label + r} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <Text style={{ ...small, width: 22, textAlign: "center" }}>{row.label}</Text>
+              {row.seats.map((seat, c) => {
+                if (!seat) return <View key={`aisle-${c}`} style={{ width: SIZE * 0.6 }} />;
+                const status = seat.status ?? "available";
+                const on = selected.includes(seat.id);
+                const [soft, edge] = status === "available" ? TONES[categories.find((k) => k.id === seat.category)?.tone ?? "neutral"] : ["--surface-2", "--line"];
+                return (
+                  <Pressable
+                    key={seat.id}
+                    accessibilityRole="button"
+                    accessibilityLabel={seatMapSeatLabel(seat, row, c, { variant, categories, selected: on, formatPrice })}
+                    accessibilityState={{ selected: on, disabled: status !== "available" }}
+                    disabled={status !== "available"}
+                    hitSlop={hitSlopFor(SIZE, SIZE)}
+                    onPress={() => toggle(seat)}
+                    style={({ pressed }) => ({ width: SIZE, height: SIZE, alignItems: "center", justifyContent: "center", borderWidth: 1, borderTopLeftRadius: 8, borderTopRightRadius: 8, borderBottomLeftRadius: 3, borderBottomRightRadius: 3, borderColor: t.pick<string>(on ? "--primary" : edge), backgroundColor: on ? t.pick<string>("--primary") : pressed ? t.pick<string>("--primary-soft") : t.pick<string>(soft) })}
+                  >
+                    {on ? glyph("selected", t.pick<string>("--on-primary"))
+                      : status === "occupied" ? glyph("occupied", t.pick<string>("--ink-3"))
+                        : status === "blocked" ? glyph("blocked", t.pick<string>("--ink-3"))
+                          : <Text style={baseText(t, { size: t.pick<number>("--text-2xs", 11), weight: "--weight-medium" })}>{seat.label}</Text>}
+                  </Pressable>
+                );
+              })}
+            </View>
+          ))}
+        </View>
+      </ScrollView>
+      <Text accessibilityLiveRegion="polite" style={baseText(t, { size: t.pick<number>("--text-sm", 13), weight: "--weight-medium" })}>
+        {notice ?? seatMapCount(selected.length, max, seats.filter((s) => selected.includes(s.id)).map((s) => s.label))}
+      </Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
+        {categories.map((c) => {
+          const [soft, edge] = TONES[c.tone ?? "neutral"];
+          return (
+            <View key={c.id} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <View style={{ width: 16, height: 16, borderRadius: 4, borderWidth: 1, borderColor: t.pick<string>(edge), backgroundColor: t.pick<string>(soft) }} />
+              <Text style={small}>{c.price != null ? `${c.label} ${price(c.price)}` : c.label}</Text>
+            </View>
+          );
+        })}
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <View style={{ width: 16, height: 16, borderRadius: 4, alignItems: "center", justifyContent: "center", backgroundColor: t.pick<string>("--primary") }}>{glyph("selected", t.pick<string>("--on-primary"), 12)}</View>
+          <Text style={small}>Selecionado</Text>
+        </View>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <View style={{ width: 16, height: 16, borderRadius: 4, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: t.pick<string>("--line"), backgroundColor: t.pick<string>("--surface-2") }}>{glyph("occupied", t.pick<string>("--ink-3"), 12)}</View>
+          <Text style={small}>Ocupado</Text>
+        </View>
+      </View>
+    </View>
+  );
+}

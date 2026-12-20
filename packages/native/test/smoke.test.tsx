@@ -1174,6 +1174,64 @@ test("FilterBar liga a pílula, mostra o valor no rótulo e abre a gaveta com Mo
   act(() => { tree.unmount(); });
 });
 
+test("Countdown lê o tempo restante por minuto, para em segundo plano e anuncia o fim uma vez", () => {
+  jest.useFakeTimers({ now: new Date("2026-12-19T15:00:00Z") });
+  const { Countdown, countdownDuration, countdownUnit } = require("../src");
+  const { AccessibilityInfo, AppState } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  let appState: (state: string) => void = () => {};
+  jest.spyOn(AppState, "addEventListener").mockImplementation((...args: unknown[]) => { appState = args[1] as (state: string) => void; return { remove: () => {} }; });
+  const done: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Countdown to={Date.now() + 61_000} label="Oferta termina em" format="ms" completedLabel="Oferta encerrada" onComplete={() => done.push("fim")} /></RefyProvider>); });
+  const timer = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "timer");
+  const texts = () => tree.root.findAllByType(Text).map((n) => n.props.children);
+  expect(timer().props.accessibilityLabel).toBe("Oferta termina em 1 minuto");
+  expect(texts()).toContain("01:01");
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(texts()).toContain("01:00");
+  expect(timer().props.accessibilityLabel).toBe("Oferta termina em 1 minuto");
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(timer().props.accessibilityLabel).toBe("Oferta termina em menos de um minuto");
+  // Em segundo plano o relógio para; ao voltar, recalcula pelo relógio e não pelo número de tiques.
+  act(() => { appState("background"); jest.advanceTimersByTime(10_000); });
+  expect(texts()).toContain("00:59");
+  act(() => { appState("active"); });
+  expect(texts()).toContain("00:49");
+  act(() => { jest.advanceTimersByTime(60_000); });
+  expect(timer().props.accessibilityLabel).toBe("Oferta encerrada");
+  expect(done).toEqual(["fim"]);
+  expect(announce).toHaveBeenCalledTimes(1);
+  expect(announce).toHaveBeenCalledWith("Oferta encerrada");
+  expect(countdownDuration(2 * 3600 + 5 * 60 + 9)).toBe("2 horas e 5 minutos");
+  expect(countdownDuration(86400 + 3600 + 60)).toBe("1 dia, 1 hora e 1 minuto");
+  expect([countdownUnit("day", 1), countdownUnit("second", 0), countdownUnit("second", 2)]).toEqual(["dia", "segundo", "segundos"]);
+  act(() => { tree.unmount(); });
+  jest.restoreAllMocks();
+  jest.useRealTimers();
+});
+
+test("UptimeBar calcula a disponibilidade, passa de dia em dia pelo leitor de tela e encolhe para 30 dias", () => {
+  const { UptimeBar } = require("../src");
+  const days = Array.from({ length: 90 }, (_, i) => ({ date: new Date(2026, 11, 19 - (89 - i)), status: "operational", uptime: undefined as number | undefined, note: undefined as string | undefined }));
+  days[86] = { ...days[86], status: "partial", uptime: 98.38, note: "Erros em 4% das requisições" };
+  days[68] = { ...days[68], status: "maintenance" };
+  days[25] = { ...days[25], status: "major", uptime: 94.5 };
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><UptimeBar label="API" status="operational" days={days} /></RefyProvider>); });
+  const bar = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "adjustable");
+  const texts = () => tree.root.findAllByType(Text).map((n) => n.props.children);
+  expect(texts()).toEqual(expect.arrayContaining(["API", "99,92% de disponibilidade", "90 dias atrás", "Hoje"]));
+  expect(bar().props.accessibilityLabel).toBe("API, últimos 90 dias");
+  expect(bar().props.accessibilityValue.text).toBe("19 de dez. de 2026: Operacional");
+  for (let i = 0; i < 3; i++) act(() => { bar().props.onAccessibilityAction({ nativeEvent: { actionName: "decrement" } }); });
+  expect(bar().props.accessibilityValue.text).toBe("16 de dez. de 2026: Interrupção parcial. 98,38% de disponibilidade. Erros em 4% das requisições");
+  act(() => { bar().props.onLayout({ nativeEvent: { layout: { width: 200 } } }); });
+  expect(bar().props.accessibilityLabel).toBe("API, últimos 30 dias");
+  expect(texts()).toContain("30 dias atrás");
+  act(() => { tree.unmount(); });
+});
+
 test("Reactions anuncia contagem e quem reagiu, alterna, esconde além do max e adiciona pelo seletor", () => {
   const { Reactions, reactionUsers } = require("../src");
   const log: string[] = [];
@@ -1197,6 +1255,108 @@ test("Reactions anuncia contagem e quem reagiu, alterna, esconde além do max e 
   act(() => { byLabel("🚀").props.onClick({}); });
   expect(log).toEqual(["toggle 🎉", "add 🚀"]);
   expect(reactionUsers({ emoji: "x", count: 1, users: ["Ana"] })).toBe("Ana");
+  act(() => { tree.unmount(); });
+});
+
+test("CompareSlider é um ajustável com valor falado, anda pelas ações e recorta a camada depois na divisória", () => {
+  const { CompareSlider, positionAt, compareValueText } = require("../src");
+  const log: number[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><CompareSlider before={<Text>A</Text>} after={<Text>B</Text>} aspectRatio={4 / 3} defaultPosition={60} onPositionChange={(p: number) => log.push(p)} /></RefyProvider>); });
+  const slider = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "adjustable");
+  expect(slider().props.accessibilityLabel).toBe("Antes e depois");
+  expect(slider().props.accessibilityValue).toEqual({ min: 0, max: 100, now: 60, text: "Antes 60%, Depois 40%" });
+  act(() => { tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.onLayout === "function")[0].props.onLayout({ nativeEvent: { layout: { width: 400, height: 300 } } }); });
+  const clip = tree.root.findAll((n) => typeof n.type === "string" && n.props.style?.overflow === "hidden" && n.props.style?.position === "absolute")[0];
+  expect(clip.props.style.left).toBe(240);
+  act(() => { slider().props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  expect(slider().props.accessibilityValue.now).toBe(65);
+  act(() => { slider().props.onAccessibilityAction({ nativeEvent: { actionName: "decrement" } }); });
+  act(() => { slider().props.onAccessibilityAction({ nativeEvent: { actionName: "decrement" } }); });
+  expect(log).toEqual([65, 60, 55]);
+  expect(positionAt(100, 400)).toBe(25);
+  expect(positionAt(-20, 400)).toBe(0);
+  expect(compareValueText("Original", 30.4, "Editada")).toBe("Original 30%, Editada 70%");
+  act(() => { tree.unmount(); });
+});
+
+test("VariantPicker mostra a escolha no título, lê esgotado e só escolhe a esgotada com allowUnavailable", () => {
+  const { VariantPicker } = require("../src");
+  const picked: string[] = [];
+  const options = [
+    { value: "navy", label: "Azul-marinho", color: "#1f2a44" },
+    { value: "terra", label: "Terracota", color: "#c56a4a", unavailable: true },
+    { value: "mostarda", label: "Mostarda", color: "#d9a520", hint: "Só 2 no estoque" },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><VariantPicker label="Cor" type="swatch" options={options} defaultValue="navy" onChange={(v: string) => picked.push(v)} /></RefyProvider>); });
+  const radios = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "radio");
+  const text = () => tree.root.findAllByType(Text).map((n) => [].concat(n.props.children).filter((c) => typeof c === "string").join("")).join("|");
+  expect(tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "radiogroup").props.accessibilityLabel).toBe("Cor");
+  expect(radios().map((r) => r.props.accessibilityLabel)).toEqual(["Azul-marinho", "Terracota, esgotado", "Mostarda, Só 2 no estoque"]);
+  expect(radios()[0].props.accessibilityState).toEqual({ checked: true, disabled: false });
+  expect(radios()[1].props.accessibilityState.disabled).toBe(true);
+  expect(text()).toContain(": Azul-marinho");
+  act(() => { radios()[2].props.onClick({}); });
+  expect(picked).toEqual(["mostarda"]);
+  expect(text()).toContain(": Mostarda");
+  act(() => { tree.update(<RefyProvider><VariantPicker label="Tamanho" options={[{ value: "g", label: "G", unavailable: true }]} allowUnavailable onChange={(v: string) => picked.push(v)} /></RefyProvider>); });
+  expect(radios()[0].props.accessibilityState.disabled).toBe(false);
+  act(() => { radios()[0].props.onClick({}); });
+  expect(picked).toEqual(["mostarda", "g"]);
+  act(() => { tree.unmount(); });
+});
+
+test("Gantt lê o item por extenso, abre e fecha grupos no toque e abre o item", () => {
+  const { Gantt, ganttItemLabel } = require("../src");
+  const opened: string[] = [];
+  const items = [
+    { id: "api", label: "API", start: "2027-02-01", end: "2027-03-19", group: "Construção", progress: 55, status: "on-track", owner: "Diego" },
+    { id: "beta", label: "Lançamento beta", start: "2027-03-03", end: "2027-03-21", group: "Construção", progress: 60, status: "late", dependsOn: ["api"] },
+    { id: "ga", label: "Lançamento", start: "2027-04-30", end: "2027-04-30", milestone: true },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Gantt items={items} today="2027-03-12" onItemClick={(i: { id: string }) => opened.push(i.id)} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const beta = "Lançamento beta, 3 de março a 21 de março, 60% concluído, atrasado, depois de API";
+  expect(byLabel(beta)).toHaveLength(1);
+  expect(byLabel("Lançamento, marco, 30 de abril, planejado")).toHaveLength(1);
+  const group = byLabel("Construção, 2 itens")[0];
+  expect(group.props.accessibilityState.expanded).toBe(true);
+  act(() => { byLabel(beta)[0].props.onClick({}); });
+  expect(opened).toEqual(["beta"]);
+  act(() => { group.props.onClick({}); });
+  expect(byLabel("Construção, 2 itens")[0].props.accessibilityState.expanded).toBe(false);
+  expect(byLabel(beta)).toHaveLength(0);
+  // selectedId marca a linha aberta em outro lugar (uma gaveta) como selecionada; as outras ficam "não".
+  act(() => { tree.unmount(); tree = create(<RefyProvider><Gantt items={items} today="2027-03-12" selectedId="api" /></RefyProvider>); });
+  const api = tree.root.findAll((n) => typeof n.type === "string" && String(n.props.accessibilityLabel ?? "").startsWith("API, "));
+  expect(api[0].props.accessibilityState).toMatchObject({ selected: true });
+  expect(byLabel(beta)[0].props.accessibilityState).toMatchObject({ selected: false });
+  expect(ganttItemLabel({ id: "x", label: "Virada", start: "2026-12-20", end: "2027-01-10", owner: "Ana" })).toBe("Virada, 20 de dezembro de 2026 a 10 de janeiro de 2027, planejado, responsável Ana");
+  act(() => { tree.unmount(); });
+});
+
+test("SeatMap anuncia assento por extenso, não escolhe ocupado, respeita max e conta na região live", () => {
+  const { SeatMap } = require("../src");
+  const changes: string[][] = [];
+  const rows = [
+    { label: "12", seats: [{ id: "12A", label: "12A", category: "c" }, { id: "12B", label: "12B", status: "occupied" }, null, { id: "12C", label: "12C", category: "c" }, { id: "12D", label: "12D" }] },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><SeatMap rows={rows} max={2} categories={[{ id: "c", label: "Conforto", price: 45 }]} formatPrice={(n: number) => `R$ ${n}`} onChange={(v: string[]) => changes.push(v)} /></RefyProvider>); });
+  const seat = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const live = () => tree.root.find((n) => n.type === Text && n.props.accessibilityLiveRegion === "polite").props.children;
+  expect(live()).toBe("Nenhum assento selecionado");
+  const taken = seat("Assento 12B, corredor, ocupado");
+  expect(taken.props.accessibilityState).toEqual({ selected: false, disabled: true });
+  act(() => { seat("Assento 12C, corredor, Conforto, R$ 45, disponível").props.onClick({}); });
+  expect(live()).toBe("1 de 2 assentos selecionados: 12C");
+  expect(seat("Assento 12C, corredor, Conforto, R$ 45, selecionado").props.accessibilityState.selected).toBe(true);
+  act(() => { seat("Assento 12A, janela, Conforto, R$ 45, disponível").props.onClick({}); });
+  act(() => { seat("Assento 12D, janela, disponível").props.onClick({}); });
+  expect(live()).toBe("Você pode escolher até 2 assentos");
+  expect(changes).toEqual([["12C"], ["12C", "12A"]]);
   act(() => { tree.unmount(); });
 });
 
@@ -1230,4 +1390,103 @@ test("Mentions abre a lista no @, filtra sem acento, insere no toque e apaga a m
   act(() => { input().props.onChangeText("Oi @xyz"); });
   expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("Ninguém encontrado");
   act(() => { tree.unmount(); });
+});
+
+const storyUsers = [
+  { id: "ana", name: "Ana", items: [{ id: "a1", type: "image", src: "https://x.test/a1.jpg", alt: "Varanda" }, { id: "a2", type: "image", src: "https://x.test/a2.jpg", alt: "Janela", seen: true }, { id: "a3", type: "image", src: "https://x.test/a3.jpg", alt: "Sala", duration: 8 }] },
+  { id: "bruno", name: "Bruno", items: [{ id: "b1", type: "video", src: "https://x.test/b1.mp4", alt: "Cores do tema" }] },
+  { id: "diego", name: "Diego", seen: true, items: [{ id: "d1", type: "image", src: "https://x.test/d1.jpg", alt: "Campo" }] },
+];
+
+test("StoryRing diz quantos itens são novos, fica cinza quando tudo foi visto e chama onSelect", () => {
+  const { StoryRing } = require("../src");
+  const picked: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><StoryRing users={storyUsers} onSelect={(id: string) => picked.push(id)} /></RefyProvider>); });
+  const buttons = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button").map((n) => n.props.accessibilityLabel);
+  expect(buttons).toEqual(["Ver stories de Ana, 2 novos", "Ver stories de Bruno, 1 novo", "Ver stories de Diego"]);
+  act(() => { tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Ver stories de Diego").props.onClick({}); });
+  expect(picked).toEqual(["diego"]);
+  act(() => { tree.unmount(); });
+});
+
+test("StoryViewer avança sozinho com a foto carregada, pausa no botão e ao segurar, navega no toque e fecha ao deslizar para baixo", () => {
+  jest.useFakeTimers({ now: new Date("2026-12-20T10:00:00Z") });
+  const { StoryViewer } = require("../src");
+  const seen: string[] = [];
+  const opened: boolean[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><StoryViewer users={storyUsers} open startUserId="ana" onSeen={(u: string, i: string) => seen.push(`${u}/${i}`)} onOpenChange={(v: boolean) => opened.push(v)} /></RefyProvider>); });
+  const host = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const photo = (alt: string) => tree.root.findAll((n) => n.props.accessibilityLabel === alt && typeof n.props.onLoad === "function")[0];
+  const stage = () => tree.root.find((n) => typeof n.type === "string" && n.props.testID === "story-stage");
+  const tap = (x: number, y = 300, toY = y) => {
+    act(() => { stage().props.onResponderGrant({ nativeEvent: { pageX: x, pageY: y, locationX: x } }); });
+    act(() => { stage().props.onResponderRelease({ nativeEvent: { pageX: x, pageY: toY, locationX: x } }); });
+  };
+  expect(seen).toEqual(["ana/a1"]);
+  act(() => { stage().props.onLayout({ nativeEvent: { layout: { width: 300, height: 600 } } }); });
+  // Sem carregar, a foto não conta tempo.
+  act(() => { jest.advanceTimersByTime(6000); });
+  expect(photo("Varanda")).toBeTruthy();
+  act(() => { photo("Varanda").props.onLoad(); });
+  act(() => { jest.advanceTimersByTime(5100); });
+  expect(photo("Janela")).toBeTruthy();
+  act(() => { photo("Janela").props.onLoad(); });
+  const pause = host("Pausar");
+  expect(pause.props.accessibilityState.checked).toBe(false);
+  act(() => { pause.props.onClick({}); });
+  expect(host("Pausar").props.accessibilityState.checked).toBe(true);
+  act(() => { jest.advanceTimersByTime(20000); });
+  expect(photo("Janela")).toBeTruthy();
+  act(() => { host("Pausar").props.onClick({}); });
+  // Segurar (mais de 250 ms) pausa; soltar não navega.
+  act(() => { stage().props.onResponderGrant({ nativeEvent: { pageX: 250, pageY: 300, locationX: 250 } }); });
+  act(() => { jest.advanceTimersByTime(300); });
+  act(() => { jest.advanceTimersByTime(9000); });
+  act(() => { stage().props.onResponderRelease({ nativeEvent: { pageX: 250, pageY: 300, locationX: 250 } }); });
+  expect(photo("Janela")).toBeTruthy();
+  // Metade direita avança, esquerda volta.
+  tap(250);
+  expect(photo("Sala")).toBeTruthy();
+  tap(50);
+  expect(photo("Janela")).toBeTruthy();
+  act(() => { host("Próximo story").props.onClick({}); });
+  act(() => { host("Próximo story").props.onClick({}); });
+  // Vídeo sem player: mostra o alt e dura 5 s.
+  expect(host("Cores do tema")).toBeTruthy();
+  expect(seen).toEqual(["ana/a1", "ana/a2", "ana/a3", "ana/a2", "ana/a3", "bruno/b1"]);
+  act(() => { jest.advanceTimersByTime(5100); });
+  expect(photo("Campo")).toBeTruthy();
+  tap(150, 200, 360);
+  expect(opened).toEqual([false]);
+  act(() => { tree.unmount(); });
+  jest.useRealTimers();
+});
+
+test("DiffView mostra linhas adicionadas e removidas com texto, conta e abre as linhas recolhidas", () => {
+  const { DiffView } = require("../src");
+  const old = Array.from({ length: 20 }, (_, i) => `linha ${i + 1}`).join("\n");
+  const next = old.replace("linha 3", "linha três").replace("linha 18", "linha 18\nnova");
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><DiffView oldText={old} newText={next} filename="notas.txt" mode="split" /></RefyProvider>); });
+  const labels = () => tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.accessibilityLabel === "string").map((n) => n.props.accessibilityLabel);
+  expect(labels()).toContain("2 adições, 1 remoção");
+  expect(labels()).toContain("removida, linha 3: linha 3");
+  expect(labels()).toContain("adicionada, linha 3: linha três");
+  expect(labels()).toContain("adicionada, linha 19: nova");
+  const expand = tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Mostrar 9 linhas");
+  expect(labels()).not.toContain("sem mudança, linha 10: linha 10");
+  act(() => { expand.props.onClick({}); });
+  expect(labels()).toContain("sem mudança, linha 10: linha 10");
+  // Destaque por palavra: só "três" ganha fundo.
+  const marked = tree.root.findAll((n) => n.type === Text && n.props.style?.backgroundColor && n.props.children === "três");
+  expect(marked.length).toBeGreaterThan(0);
+  act(() => { tree.unmount(); });
+});
+
+test("a lógica pura do DiffView é cópia idêntica da web", () => {
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  expect(readFileSync(join(__dirname, "../src/pure/diff.ts"), "utf8")).toBe(readFileSync(join(__dirname, "../../../src/components/DiffView/diff.ts"), "utf8"));
 });

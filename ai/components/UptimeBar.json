@@ -1,0 +1,197 @@
+{
+  "id": "UptimeBar",
+  "description": "Daily uptime bar, as on the status pages of GitHub and Vercel: one mark per day with a color and pattern per status, the uptime percentage, and a tooltip with the date, status and note on each day.",
+  "usage": {
+    "howToUse": [
+      "Use it on a status page, one per service: pass `days` from oldest to newest with `date` and `status`, `label` with the service name and `status` with its state now.",
+      "Add `note` to days with an incident (\"API unavailable for 79 minutes\"); the tooltip and screen readers get the date, the status and the note.",
+      "The uptime percentage is calculated from the days shown: maintenance and days without data do not count, and a partial outage counts as half a day. Pass `uptime` per day, or for the whole bar, when you measure it in minutes.",
+      "Each status has its own pattern besides the color, so the bar still reads without telling colors apart.",
+      "With `responsive`, narrow screens show the last 60 or 30 days, and the legend follows; the page never scrolls sideways."
+    ],
+    "alternatives": [
+      "A single value against a limit: UsageMeter.",
+      "A trend over time: Sparkline or a line chart.",
+      "The current state alone: StatusDot or Badge."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Enters the bar on the selected day (today at first) and leaves it in one step."
+      },
+      {
+        "keys": "`←` `→`",
+        "action": "Moves to the previous or next day and shows its tooltip."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to the first day or to today."
+      }
+    ]
+  },
+  "collections": [
+    "analytics"
+  ],
+  "publicName": "UptimeBar",
+  "selected": "Padrao",
+  "import": "import { UptimeBar } from '@refy-design/web';",
+  "composition": [
+    "StatusDot",
+    "Tooltip"
+  ],
+  "api": [
+    {
+      "name": "UptimeBar",
+      "props": [
+        {
+          "name": "days",
+          "type": "UptimeDay[]",
+          "required": true,
+          "description": "Days from oldest to newest; the last one is today. Missing older days show as \"nodata\"."
+        },
+        {
+          "name": "range",
+          "defaultValue": "90",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many days the bar shows. Default 90."
+        },
+        {
+          "name": "responsive",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "On narrow screens, shows only the last 60 or 30 days instead of scrolling sideways. Default `true`."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Name of the service, shown above the bar, e.g. \"API\"."
+        },
+        {
+          "name": "status",
+          "type": "UptimeStatus | undefined",
+          "required": false,
+          "description": "Current state of the service, shown next to the name."
+        },
+        {
+          "name": "uptime",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Uptime percentage to show, from 0 to 100. Without it, it is calculated from the days shown: maintenance and \"nodata\" days do not count, \"partial\" counts as half a day."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { UptimeBar } from '@refy-design/web';\nimport type { UptimeDay } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction history(\n  count: number,\n  incidents: Record<number, Omit<UptimeDay, 'date'>> = {},\n): UptimeDay[] {\n  return Array.from({ length: count }, (_, i) => {\n    const day = new Date(2026, 11, 19 - (count - 1 - i));\n    const date = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;\n    return { date, ...(incidents[count - 1 - i] ?? { status: 'operational' }) };\n  });\n}\nconst api = history(90, {\n  3: {\n    status: 'partial',\n    uptime: 98.38,\n    note: 'Errors on 4% of requests for 23 minutes',\n  },\n  21: { status: 'maintenance', note: 'Database upgrade, announced a week before' },\n  40: { status: 'degraded', note: 'Slow responses in one region' },\n  64: { status: 'major', uptime: 94.5, note: 'API unavailable for 79 minutes' },\n});\nexport function Example() {\n  const args: Pick<ComponentProps<typeof UptimeBar>, 'days' | 'label' | 'status'> = {\n    days: api,\n    label: 'API',\n    status: 'operational',\n  };\n  return <UptimeBar {...args} />;\n}"
+    },
+    {
+      "id": "PaginaDeStatus",
+      "label": "Status page",
+      "description": "",
+      "code": "import { UptimeBar } from '@refy-design/web';\nimport type { UptimeDay } from '@refy-design/web';\nfunction history(\n  count: number,\n  incidents: Record<number, Omit<UptimeDay, 'date'>> = {},\n): UptimeDay[] {\n  return Array.from({ length: count }, (_, i) => {\n    const day = new Date(2026, 11, 19 - (count - 1 - i));\n    const date = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;\n    return { date, ...(incidents[count - 1 - i] ?? { status: 'operational' }) };\n  });\n}\nconst api = history(90, {\n  3: {\n    status: 'partial',\n    uptime: 98.38,\n    note: 'Errors on 4% of requests for 23 minutes',\n  },\n  21: { status: 'maintenance', note: 'Database upgrade, announced a week before' },\n  40: { status: 'degraded', note: 'Slow responses in one region' },\n  64: { status: 'major', uptime: 94.5, note: 'API unavailable for 79 minutes' },\n});\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-6)', maxWidth: 760 }}>\n      <UptimeBar label=\"API\" status=\"operational\" days={api} />\n      <UptimeBar\n        label=\"Dashboard\"\n        status=\"degraded\"\n        days={history(90, {\n          0: { status: 'degraded', note: 'Charts load slowly' },\n          12: { status: 'degraded', uptime: 99.6 },\n        })}\n      />\n      <UptimeBar label=\"Webhooks\" status=\"operational\" days={history(90)} />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "IncidenteAtual",
+      "label": "Ongoing incident",
+      "description": "",
+      "code": "import { UptimeBar } from '@refy-design/web';\nimport type { UptimeDay } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction history(\n  count: number,\n  incidents: Record<number, Omit<UptimeDay, 'date'>> = {},\n): UptimeDay[] {\n  return Array.from({ length: count }, (_, i) => {\n    const day = new Date(2026, 11, 19 - (count - 1 - i));\n    const date = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;\n    return { date, ...(incidents[count - 1 - i] ?? { status: 'operational' }) };\n  });\n}\nexport function Example() {\n  const args: Pick<ComponentProps<typeof UptimeBar>, 'days' | 'label' | 'status'> = {\n    days: history(90, {\n      0: { status: 'major', uptime: 91.2, note: 'Card payments failing since 14:05' },\n      1: { status: 'partial', uptime: 99.1 },\n    }),\n    label: 'Payments',\n    status: 'major',\n  };\n  return <UptimeBar {...args} />;\n}"
+    },
+    {
+      "id": "SemHistorico",
+      "label": "New service",
+      "description": "",
+      "code": "import { UptimeBar } from '@refy-design/web';\nimport type { UptimeDay } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction history(\n  count: number,\n  incidents: Record<number, Omit<UptimeDay, 'date'>> = {},\n): UptimeDay[] {\n  return Array.from({ length: count }, (_, i) => {\n    const day = new Date(2026, 11, 19 - (count - 1 - i));\n    const date = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;\n    return { date, ...(incidents[count - 1 - i] ?? { status: 'operational' }) };\n  });\n}\nexport function Example() {\n  const args: Pick<ComponentProps<typeof UptimeBar>, 'days' | 'label' | 'status'> = {\n    days: history(18),\n    label: 'Search',\n    status: 'operational',\n  };\n  return <UptimeBar {...args} />;\n}"
+    },
+    {
+      "id": "TrintaDias",
+      "label": "30 days",
+      "description": "",
+      "code": "import { UptimeBar } from '@refy-design/web';\nimport type { UptimeDay } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction history(\n  count: number,\n  incidents: Record<number, Omit<UptimeDay, 'date'>> = {},\n): UptimeDay[] {\n  return Array.from({ length: count }, (_, i) => {\n    const day = new Date(2026, 11, 19 - (count - 1 - i));\n    const date = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;\n    return { date, ...(incidents[count - 1 - i] ?? { status: 'operational' }) };\n  });\n}\nconst api = history(90, {\n  3: {\n    status: 'partial',\n    uptime: 98.38,\n    note: 'Errors on 4% of requests for 23 minutes',\n  },\n  21: { status: 'maintenance', note: 'Database upgrade, announced a week before' },\n  40: { status: 'degraded', note: 'Slow responses in one region' },\n  64: { status: 'major', uptime: 94.5, note: 'API unavailable for 79 minutes' },\n});\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof UptimeBar>,\n    'days' | 'label' | 'status' | 'range'\n  > = { days: api, label: 'API', status: 'operational', range: 30 };\n  return <UptimeBar {...args} />;\n}"
+    },
+    {
+      "id": "TodosOsEstados",
+      "label": "Every status",
+      "description": "",
+      "code": "import { UptimeBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof UptimeBar>,\n    'days' | 'label' | 'status' | 'range' | 'responsive'\n  > = {\n    days: [\n      { date: '2026-12-14', status: 'operational' },\n      { date: '2026-12-15', status: 'degraded' },\n      { date: '2026-12-16', status: 'partial' },\n      { date: '2026-12-17', status: 'major' },\n      { date: '2026-12-18', status: 'maintenance' },\n      { date: '2026-12-19', status: 'nodata' },\n    ],\n    label: 'Legend',\n    status: undefined,\n    range: 6,\n    responsive: false,\n  };\n  return <UptimeBar {...args} />;\n}"
+    },
+    {
+      "id": "Idiomas",
+      "label": "Languages",
+      "description": "",
+      "code": "import { LocaleProvider } from '@refy-design/web';\nimport { UptimeBar } from '@refy-design/web';\nimport type { UptimeDay } from '@refy-design/web';\nfunction history(\n  count: number,\n  incidents: Record<number, Omit<UptimeDay, 'date'>> = {},\n): UptimeDay[] {\n  return Array.from({ length: count }, (_, i) => {\n    const day = new Date(2026, 11, 19 - (count - 1 - i));\n    const date = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;\n    return { date, ...(incidents[count - 1 - i] ?? { status: 'operational' }) };\n  });\n}\nconst api = history(90, {\n  3: {\n    status: 'partial',\n    uptime: 98.38,\n    note: 'Errors on 4% of requests for 23 minutes',\n  },\n  21: { status: 'maintenance', note: 'Database upgrade, announced a week before' },\n  40: { status: 'degraded', note: 'Slow responses in one region' },\n  64: { status: 'major', uptime: 94.5, note: 'API unavailable for 79 minutes' },\n});\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-6)', maxWidth: 760 }}>\n      <LocaleProvider locale=\"pt-BR\">\n        <UptimeBar label=\"API\" status=\"operational\" days={api} />\n      </LocaleProvider>\n      <LocaleProvider locale=\"es\">\n        <UptimeBar label=\"API\" status=\"operational\" days={api} />\n      </LocaleProvider>\n    </div>\n  );\n}"
+    }
+  ]
+}

@@ -1405,6 +1405,31 @@ Choose something else:
 | `Home` or `End` | With the list open, goes to the first or last time; closed, moves the cursor in the text. |
 | `Enter` | Applies the time in focus in the list, or the typed time. |
 | `Esc` | Closes the list and drops what was typed. |
+
+#### VariantPicker
+
+[API and examples](../ai/components/VariantPicker.json)
+
+How to use:
+
+- Use one per attribute on a product page: `type="swatch"` for colors, with `color` (or `image` for a pattern) from the product data, and the default `type="text"` for sizes.
+- Keep the choice in state with `value` and `onChange`; the title shows it next to `label` ("Color: Navy").
+- Mark out-of-stock options with `unavailable`: they stay in the list, crossed out, focusable and read as "sold out", but cannot be chosen.
+- For color and size together, work out the sold-out combinations in your app from the chosen color, and clear the size when it no longer exists.
+- Set `allowUnavailable` to let people pick a sold-out option and offer "notify me"; use `hint` for short notes such as "Only 2 left".
+
+Choose something else:
+
+- Picking a plan or an option with a description: ChoiceCard.
+- A few fixed options that are not product variants: Segmented or RadioGroup.
+- Many sizes or variants in a long list: Select.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the group, on the chosen option, and out of it in one stop. |
+| `→` `↓` / `←` `↑` | Moves to the next or previous option and chooses it; a sold-out option only gets the focus. |
+| `Home` / `End` | Goes to the first or last option. |
+| `Space` | Chooses the option in focus. |
 ### Navigation
 
 #### Breadcrumb
@@ -1938,6 +1963,50 @@ Choose something else:
 |---|---|
 | `Tab` | Moves to the title, which opens the card, and to the actions. |
 | `Enter` or `Space` | Opens the card or runs the action in focus. |
+#### Countdown
+
+[API and examples](../ai/components/Countdown.json)
+
+How to use:
+
+- Use it for an offer, a launch or a reservation that ends at a set time: pass `to` as a Date, an ISO string or a timestamp, and `label` with what ends ("Offer ends in").
+- `variant="boxes"` puts each unit in a box with its name below ("3 days", "1 hour"), in the plural of the locale; `inline` fits a line of text or a product card.
+- `format="auto"` shows days only while one day or more is left; `hms` and `ms` keep the same units until the end.
+- Screen readers do not hear every second: the timer's name says "Ends in 2 hours and 5 minutes" and changes once a minute, and the end is announced once with `completedLabel`.
+- Use `onComplete` to hide the offer or release the reservation. It also runs when `to` is already in the past.
+- When the page is rendered on the server, pass `now` with the same time on both sides so the first render matches; the clock takes over in the browser.
+
+Choose something else:
+
+- How long ago something happened, or a date: show it as text with the date.
+- Progress of a task with a known end: ProgressBar.
+
+| Key | What it does |
+|---|---|
+| — | The countdown does not receive focus; it is read with the text around it. |
+#### UptimeBar
+
+[API and examples](../ai/components/UptimeBar.json)
+
+How to use:
+
+- Use it on a status page, one per service: pass `days` from oldest to newest with `date` and `status`, `label` with the service name and `status` with its state now.
+- Add `note` to days with an incident ("API unavailable for 79 minutes"); the tooltip and screen readers get the date, the status and the note.
+- The uptime percentage is calculated from the days shown: maintenance and days without data do not count, and a partial outage counts as half a day. Pass `uptime` per day, or for the whole bar, when you measure it in minutes.
+- Each status has its own pattern besides the color, so the bar still reads without telling colors apart.
+- With `responsive`, narrow screens show the last 60 or 30 days, and the legend follows; the page never scrolls sideways.
+
+Choose something else:
+
+- A single value against a limit: UsageMeter.
+- A trend over time: Sparkline or a line chart.
+- The current state alone: StatusDot or Badge.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Enters the bar on the selected day (today at first) and leaves it in one step. |
+| `←` `→` | Moves to the previous or next day and shows its tooltip. |
+| `Home` / `End` | Goes to the first day or to today. |
 ### Content and identity
 
 #### AvatarGroup
@@ -2169,6 +2238,29 @@ Choose something else:
 | `Tab` | Moves focus to the area. |
 | `↓` `↑` `PageDown` `PageUp` | Scroll the messages. |
 | `Enter` or `Space` on the button | Goes back to the latest messages. |
+
+#### CompareSlider
+
+[API and examples](../ai/components/CompareSlider.json)
+
+How to use:
+
+- Pass the two versions as `before` and `after`, usually two `<img>` of the same size with their own `alt`; set `aspectRatio` so the frame does not jump while they load.
+- People drag the divider with the mouse, a finger or a pen, click anywhere to move it there, or use the arrow keys. `position` goes from 0 to 100 and says how much of the frame shows `before`.
+- Use `orientation="vertical"` for tall images, and `beforeLabel` and `afterLabel` for words other than "Before" and "After" ("Original" and "Edited"); `showLabels={false}` hides the tags.
+- Control it with `position` and `onPositionChange` to add buttons such as "Show after".
+
+Choose something else:
+
+- Several photos to browse one at a time: ImageGallery or Carousel.
+- Two options side by side with their features: ComparisonTable.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves focus to the divider. |
+| `→` `↑` / `←` `↓` | Moves the divider 1% (10% with `Shift`); when vertical, `↓` moves it down. |
+| `PageUp` / `PageDown` | Moves the divider 10%. |
+| `Home` / `End` | Shows only the "after" or only the "before" image. |
 ### Structure and composition
 
 #### PageHeader
@@ -2455,6 +2547,34 @@ Choose something else:
 | `Tab` | Moves through the pills, "Clear" and "More filters"; the row scrolls to show the pill in focus. |
 | `Enter` or `Space` | Turns a filter on or off, or opens its popover. |
 | `Esc` | Closes the popover or the drawer and puts the focus back where it was. |
+
+#### SeatMap
+
+[API and examples](../ai/components/SeatMap.json)
+
+How to use:
+
+- Use it to pick seats on a flight, in a cinema or at a show: pass `rows`, each with `label` and `seats`, and `null` where the aisle is.
+- Give seats a `category` and list the `categories` with `label`, `price` and `tone`; the legend shows them with their price. Use `formatPrice` for the currency.
+- Mark seats that cannot be picked with `status` "occupied" (a cross) or "blocked" (a slash); they are read but not selectable.
+- Set `max` for the number of travelers or tickets; with 1, picking another seat swaps them. Keep the choice in `value` and `onChange` to show the total next to it.
+- `variant="cinema"` shows the screen at the top; "plane" shows the front and reads window seats.
+- On a narrow screen the map scrolls inside the component, seats stay at least 28 px, and the page never scrolls sideways.
+
+Choose something else:
+
+- A few fixed options with a price each: ChoiceCard or RadioGroup.
+- Picking a day and a time: SchedulePicker.
+- Size or color of a product: VariantPicker.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the map, onto the last seat in focus, and out of it. |
+| `←` `→` | Moves to the seat beside, skipping the aisle. |
+| `↑` `↓` | Moves to the seat in front or behind, in the same column or the nearest one. |
+| `Home` / `End` | Goes to the first or last seat of the row. |
+| `Ctrl` + `Home` / `End` | Goes to the first or last seat of the map. |
+| `Enter` / `Space` | Picks or drops the seat. |
 ### Feedback and states
 
 #### GuidedTour
@@ -2757,6 +2877,58 @@ Choose something else:
 | `*` | Opens every folder at the same level. |
 | Letters | Goes to the next item whose name starts with them. |
 
+#### Gantt
+
+[API and examples](../ai/components/Gantt.json)
+
+How to use:
+
+- Use it for a roadmap or a project plan: pass `items` with `start` and `end` as "YYYY-MM-DD", and `label` for screen readers.
+- Give items a `group` to put them under a row that opens and closes; `defaultCollapsed` starts some groups closed.
+- Set `progress` and `status` to fill part of the bar and color it; the status is also read in the name of the row and shown in the legend.
+- Mark a date with `milestone`, and link items with `dependsOn` to draw an arrow from the end of one to the start of the next.
+- Choose `scale` "week", "month" or "quarter"; the dates in the header follow the locale. Pass `today` to fix the "Today" line, or `null` to hide it.
+- When `onItemClick` opens the item in a drawer or a side panel, pass its id in `selectedId`: the row stays highlighted and is read as selected.
+- The timeline scrolls sideways inside the component with the names fixed; the page never scrolls sideways, even at 375 px.
+
+Choose something else:
+
+- Events on a time axis without duration: Timeline.
+- Tasks by stage, moved between columns: KanbanBoard.
+- Appointments on given days: Agenda or Calendar.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the roadmap, onto the last row in focus, and out of it. |
+| `↑` `↓` | Moves to the row above or below; the timeline scrolls to show the bar. |
+| `→` | Opens a closed group; in an open one, goes to its first item. |
+| `←` | Closes an open group; on an item, goes to its group. |
+| `Home` / `End` | Goes to the first or last row. |
+| `Enter` / `Space` | Opens the item, or opens or closes the group. |
+
+#### DiffView
+
+[API and examples](../ai/components/DiffView.json)
+
+How to use:
+
+- Use it to review a change, as in a GitHub pull request: pass `oldText` and `newText` and the diff is computed line by line, or pass `hunks` that a server or `git diff` already produced.
+- `mode="unified"` shows one column with removed lines above added ones; `mode="split"` shows old and new side by side. On a phone, keep unified.
+- Unchanged runs longer than `context` lines around each change fold into "Show N lines". Set `filename` so the header and the table have a name.
+- Added and removed lines are announced as "added" and "removed", not only by color; the changed words inside a line are marked with `ins` and `del`.
+
+Choose something else:
+
+- A single block of code with no comparison: CodeBlock.
+- Two versions of a value or a short field: KeyValueList or ComparisonTable.
+- A before and after image: CompareSlider.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves to the code block, then to each "Show N lines" button. |
+| `←` `→` | With the code block in focus, scrolls long lines sideways. |
+| `Enter` / `Space` | On "Show N lines", opens the hidden lines and moves the focus to the first of them. |
+
 ### Content and identity
 
 #### Coverflow
@@ -2862,6 +3034,31 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | `Tab` | Moves through the items in their order, then to "Load more". |
+
+#### StoryViewer
+
+[API and examples](../ai/components/StoryViewer.json)
+
+How to use:
+
+- Use it for short photo and video posts that expire, as in Instagram: StoryRing shows a row of rings, one per person, and opens the viewer with `startUserId` in `onSelect`.
+- Each person has `items`; a photo stays 5 seconds (`duration` changes it) and a video plays to its end. At the end of a person the viewer moves to the next one, and after the last one it closes.
+- Mark items as seen in `onSeen`: the ring counts only new items in its name ("View stories by Ana, 3 new") and turns gray when everything was seen.
+- Tap the left half to go back and the right half to go forward, hold to pause and swipe down to close; the pause, previous, next and close buttons do the same for people who do not use gestures. With reduced motion the viewer opens paused.
+
+Choose something else:
+
+- Photos that stay and open one by one: ImageGallery.
+- One featured item at a time inside the page: Carousel or Coverflow.
+- A single video: Video.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the rings; inside the viewer, through pause, close, previous and next, without leaving it. |
+| `Enter` | On a ring, opens that person's stories. |
+| `→` / `←` | Goes to the next or the previous item. |
+| `Space` | Pauses or resumes. |
+| `Escape` | Closes the viewer and returns the focus to the ring. |
 
 ### Structure and composition
 

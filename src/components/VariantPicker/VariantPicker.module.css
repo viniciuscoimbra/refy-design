@@ -1,0 +1,155 @@
+.root {
+  --variant-size: 36px;
+  --variant-text-height: 40px;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  font-family: var(--font-body);
+}
+.sm {
+  --variant-size: 28px;
+  --variant-text-height: 32px;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-1);
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+.label {
+  font-weight: var(--weight-semi);
+}
+.colon {
+  margin-inline-start: calc(var(--space-1) * -1);
+  font-weight: var(--weight-semi);
+}
+.value {
+  color: var(--ink-2);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.swatch,
+.text {
+  position: relative;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+.swatch:focus-visible,
+.text:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.swatch[aria-disabled="true"],
+.text[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.disabled .swatch,
+.disabled .text {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* Bolinha: a cor vem do produto. O anel em volta é do tema, para a branca aparecer no fundo branco. */
+.swatch {
+  display: grid;
+  place-items: center;
+  width: calc(var(--variant-size) + 8px);
+  height: calc(var(--variant-size) + 8px);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+.swatch:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--line-strong);
+}
+.swatch.checked,
+.swatch.checked:hover {
+  border-color: var(--ink-1);
+}
+.chip {
+  position: relative;
+  display: block;
+  width: var(--variant-size);
+  height: var(--variant-size);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background-color: var(--variant-swatch, var(--surface-2));
+  background-image: var(--variant-image, none);
+  background-position: center;
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.unavailable .chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 2.5px),
+    var(--surface) calc(50% - 2.5px),
+    var(--surface) calc(50% - 1px),
+    var(--ink-2) calc(50% - 1px),
+    var(--ink-2) calc(50% + 1px),
+    var(--surface) calc(50% + 1px),
+    var(--surface) calc(50% + 2.5px),
+    transparent calc(50% + 2.5px)
+  );
+}
+
+/* Caixa com o rótulo: tamanhos P, M, G ou 38, 39, 40. */
+.text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--variant-text-height) + 8px);
+  height: var(--variant-text-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sm .text {
+  padding: 0 var(--space-2);
+  font-size: var(--text-xs);
+}
+.text:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--ink-2);
+}
+.text.checked,
+.text.checked:hover {
+  border-color: var(--ink-1);
+  box-shadow: inset 0 0 0 1px var(--ink-1);
+  font-weight: var(--weight-semi);
+}
+.text.unavailable {
+  border-style: dashed;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch,
+  .text {
+    transition: none;
+  }
+}

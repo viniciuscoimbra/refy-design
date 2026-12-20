@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 test.use({ screenshot: "off", trace: "off" });
 const axe = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 const story = (page: Page, id: string, mode = "light", args = "") =>
@@ -14,12 +15,45 @@ async function noAxeViolations(page: Page) {
   expect(violations).toEqual([]);
 }
 
-/** Reads a rendered QR code from real pixels: screenshot of the element, decoded by Chromium's BarcodeDetector. */
-async function decode(page: Page, target: Locator): Promise<string[]> {
+const FIXTURE = JSON.parse(readFileSync("tests/fixtures/qrcode-matrices.json", "utf8")).cases as Record<string, { version: number; level: string; mask: number; size: number; sha256: string; rows?: string[] }>;
+const fixtureKey = (value: string, level: string) => `${level}:${value === PIX ? "PIX" : value.length > 80 ? `a×${value.length}` : value}`;
+
+/**
+ * Checks the drawn code without a reader, the same on every platform: rebuilds the module grid from
+ * the SVG path, requires a 4-module quiet zone, and compares the grid with the reference matrix in
+ * tests/fixtures/qrcode-matrices.json (version, level and SHA-256 of the rows). Where Chromium has
+ * BarcodeDetector (macOS), it also reads the pixels back, icon included.
+ */
+async function checkDrawn(page: Page, img: Locator, value: string, readFrom: Locator = img) {
+  const figure = img.locator("xpath=ancestor::figure");
+  const level = (await figure.getAttribute("data-level"))!;
+  const ref = FIXTURE[fixtureKey(value, level)];
+  expect(ref, `referência para ${fixtureKey(value, level).slice(0, 40)}`).toBeTruthy();
+  expect(Number(await figure.getAttribute("data-version"))).toBe(ref.version);
+  const drawn = await img.evaluate((svg) => ({ box: svg.getAttribute("viewBox"), d: svg.querySelector("path")!.getAttribute("d")! }));
+  const box = Number(drawn.box!.split(" ")[2]);
+  const quiet = (box - ref.size) / 2;
+  expect(quiet).toBe(4);
+  const grid = Array.from({ length: ref.size }, () => new Array<string>(ref.size).fill("0"));
+  for (const [, x, y, w] of drawn.d.matchAll(/M(\d+) (\d+)h(\d+)v1h-\d+z/g)) {
+    const [cx, cy, cw] = [Number(x) - quiet, Number(y) - quiet, Number(w)];
+    // Nenhum módulo escuro na zona de silêncio.
+    expect(cx >= 0 && cy >= 0 && cx + cw <= ref.size && cy < ref.size).toBe(true);
+    for (let i = 0; i < cw; i++) grid[cy][cx + i] = "1";
+  }
+  const rows = grid.map((r) => r.join(""));
+  if (ref.rows) expect(rows).toEqual(ref.rows);
+  expect(createHash("sha256").update(rows.join("\n")).digest("hex")).toBe(ref.sha256);
+  const read = await decode(page, readFrom);
+  if (read) expect(read).toEqual([value]);
+}
+
+/** Reads the pixels back with Chromium's BarcodeDetector; null where the platform has none (Linux). */
+async function decode(page: Page, target: Locator): Promise<string[] | null> {
+  if (!(await page.evaluate(() => "BarcodeDetector" in window))) return null;
   const png = await target.screenshot({ animations: "disabled" });
   return page.evaluate(async (b64) => {
-    const Detector = (window as unknown as { BarcodeDetector?: new (o: object) => { detect: (s: ImageBitmap) => Promise<{ rawValue: string }[]> } }).BarcodeDetector;
-    if (!Detector) throw new Error("BarcodeDetector is not available in this Chromium");
+    const Detector = (window as unknown as { BarcodeDetector: new (o: object) => { detect: (s: ImageBitmap) => Promise<{ rawValue: string }[]> } }).BarcodeDetector;
     const blob = await (await fetch(`data:image/png;base64,${b64}`)).blob();
     const found = await new Detector({ formats: ["qr_code"] }).detect(await createImageBitmap(blob));
     return found.map((f) => f.rawValue);
@@ -30,7 +64,7 @@ const PIX = /const PIX = "([^"]+)"/.exec(readFileSync("src/components/QRCode/QRC
 
 for (const mode of ["light", "dark"]) {
   // interação: QRCode
-  test(`QRCode: o código desenhado lê de volta o mesmo texto, com ícone e UTF-8 (${mode})`, async ({ page }) => {
+  test(`QRCode: o código desenhado bate com a matriz de referência e lê de volta, com ícone e UTF-8 (${mode})`, async ({ page }) => {
     const cases: Array<[string, string, string]> = [
       ["components-atoms-qrcode--padrao", "QR code that opens refy.design", "https://refy.design"],
       ["components-atoms-qrcode--pix", "Pix QR code to pay R$ 10.00 to Loja Exemplo", PIX],
@@ -42,7 +76,7 @@ for (const mode of ["light", "dark"]) {
       const img = page.getByRole("img", { name });
       await expect(img).toBeVisible();
       // O quadro inclui o ícone central quando há: a leitura é da imagem como a pessoa vê.
-      expect(await decode(page, img.locator(".."))).toEqual([value]);
+      await checkDrawn(page, img, value, img.locator(".."));
     }
     // Módulos escuros sobre placa clara mesmo no tema escuro.
     const fills = await page.getByRole("img").first().evaluate((svg) => [...svg.children].map((el) => getComputedStyle(el).fill));
@@ -51,18 +85,18 @@ for (const mode of ["light", "dark"]) {
   });
 }
 
-test("QRCode: os quatro níveis de correção leem; o ícone força o nível H", async ({ page }) => {
+test("QRCode: os quatro níveis de correção batem com a referência e leem; o ícone força o nível H", async ({ page }) => {
   await story(page, "components-atoms-qrcode--niveis");
   for (const level of ["L", "M", "Q", "H"]) {
     const img = page.getByRole("img", { name: `QR code at level ${level}` });
     await expect(img.locator("xpath=ancestor::figure")).toHaveAttribute("data-level", level);
-    expect(await decode(page, img)).toEqual(["https://refy.design/docs/components/qrcode"]);
+    await checkDrawn(page, img, "https://refy.design/docs/components/qrcode");
   }
   await story(page, "components-atoms-qrcode--ingresso");
   await expect(page.locator("figure")).toHaveAttribute("data-level", "H");
 });
 
-test("QRCode: conteúdo longo sobe de versão (10+ e perto da 25) e continua lendo", async ({ page }) => {
+test("QRCode: conteúdo longo sobe de versão (10+ e perto da 25), bate com a referência e continua lendo", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 1000 });
   for (const [length, level, min] of [[200, "M", 10], [990, "M", 25], [1200, "L", 24]] as const) {
     const value = "a".repeat(length);
@@ -71,7 +105,7 @@ test("QRCode: conteúdo longo sobe de versão (10+ e perto da 25) e continua len
     const version = Number(await figure.getAttribute("data-version"));
     expect(version).toBeGreaterThanOrEqual(min);
     expect(version).toBeLessThanOrEqual(25);
-    expect(await decode(page, page.getByRole("img", { name: "Long" }))).toEqual([value]);
+    await checkDrawn(page, page.getByRole("img", { name: "Long" }), value);
   }
   // Além da capacidade da versão 25, avisa em vez de quebrar.
   await story(page, "components-atoms-qrcode--padrao", "light", `value:${"a".repeat(1300)};level:H`);

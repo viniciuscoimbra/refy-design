@@ -1,0 +1,277 @@
+{
+  "id": "StoryViewer",
+  "description": "Stories as in Instagram: a row of rings that open a full-screen viewer with progress bars, auto-advance, tap to move, hold to pause and visible buttons for every gesture.",
+  "usage": {
+    "howToUse": [
+      "Use it for short photo and video posts that expire, as in Instagram: StoryRing shows a row of rings, one per person, and opens the viewer with `startUserId` in `onSelect`.",
+      "Each person has `items`; a photo stays 5 seconds (`duration` changes it) and a video plays to its end. At the end of a person the viewer moves to the next one, and after the last one it closes.",
+      "Mark items as seen in `onSeen`: the ring counts only new items in its name (\"View stories by Ana, 3 new\") and turns gray when everything was seen.",
+      "Tap the left half to go back and the right half to go forward, hold to pause and swipe down to close; the pause, previous, next and close buttons do the same for people who do not use gestures. With reduced motion the viewer opens paused."
+    ],
+    "alternatives": [
+      "Photos that stay and open one by one: ImageGallery.",
+      "One featured item at a time inside the page: Carousel or Coverflow.",
+      "A single video: Video."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the rings; inside the viewer, through pause, close, previous and next, without leaving it."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "On a ring, opens that person's stories."
+      },
+      {
+        "keys": "`→` / `←`",
+        "action": "Goes to the next or the previous item."
+      },
+      {
+        "keys": "`Space`",
+        "action": "Pauses or resumes."
+      },
+      {
+        "keys": "`Escape`",
+        "action": "Closes the viewer and returns the focus to the ring."
+      }
+    ]
+  },
+  "collections": [
+    "media"
+  ],
+  "publicName": "StoryViewer",
+  "selected": "Padrao",
+  "import": "import { StoryViewer } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "StoryViewer",
+      "props": [
+        {
+          "name": "users",
+          "type": "StoryUser[]",
+          "required": true,
+          "description": "People and their items, in the order the viewer moves through them."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "The viewer is open, full screen."
+        },
+        {
+          "name": "startUserId",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Person whose stories open first. Default: the first one."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called with false when the viewer closes: Esc, the close button, a swipe down or the end of the last item."
+        },
+        {
+          "name": "onSeen",
+          "type": "((userId: string, itemId: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the person's id and the item's id each time an item shows. Mark it as seen there."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    },
+    {
+      "name": "StoryRing",
+      "props": [
+        {
+          "name": "users",
+          "type": "StoryUser[]",
+          "required": true,
+          "description": "People in order. Each one is a button named \"View stories by Ana, 3 new\"."
+        },
+        {
+          "name": "onSelect",
+          "type": "((userId: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the person's id when their ring is pressed. Open the StoryViewer there."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "StoryRingSize | undefined",
+          "required": false,
+          "description": "Ring size. Default \"md\"."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the row. Default \"Stories\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { StoryRing } from '@refy-design/web';\nimport type { StoryUser } from '@refy-design/web';\nimport { StoryViewer } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst media = {\n  gradient: 'https://refy.design/demo/degrade.webm',\n};\nconst people: StoryUser[] = [\n  {\n    id: 'ana',\n    name: 'Ana',\n    avatar: photos.personAna,\n    items: [\n      {\n        id: 'ana-1',\n        type: 'image',\n        src: photos.homeBalcony,\n        alt: 'Balcony full of plants in the morning light',\n      },\n      {\n        id: 'ana-2',\n        type: 'image',\n        src: photos.coverSunday,\n        alt: 'Open window with plants on a Sunday',\n      },\n      {\n        id: 'ana-3',\n        type: 'image',\n        src: photos.homeQuiet,\n        alt: 'Living room facing the trees',\n      },\n    ],\n  },\n  {\n    id: 'bruno',\n    name: 'Bruno',\n    avatar: photos.personBruno,\n    items: [\n      {\n        id: 'bruno-1',\n        type: 'image',\n        src: photos.coverNeon,\n        alt: 'City lights at night',\n      },\n      {\n        id: 'bruno-2',\n        type: 'video',\n        src: media.gradient,\n        alt: 'Theme colors flowing into each other',\n      },\n    ],\n  },\n  {\n    id: 'clara',\n    name: 'Clara',\n    avatar: photos.personClara,\n    items: [\n      {\n        id: 'clara-1',\n        type: 'image',\n        src: photos.shopTeapot,\n        alt: 'Cast iron teapot on the counter',\n        duration: 8,\n      },\n      {\n        id: 'clara-2',\n        type: 'image',\n        src: photos.shopMug,\n        alt: 'White mug with fresh coffee',\n      },\n    ],\n  },\n  {\n    id: 'diego',\n    name: 'Diego Lima',\n    seen: true,\n    items: [\n      {\n        id: 'diego-1',\n        type: 'image',\n        src: photos.coverCoast,\n        alt: 'Dry field under a white sky',\n      },\n    ],\n  },\n];\nfunction Feed({\n  users: initial = people,\n  size,\n  startOpen,\n}: {\n  users?: StoryUser[];\n  size?: 'sm' | 'md' | 'lg';\n  startOpen?: string;\n}) {\n  const [users, setUsers] = useState(initial);\n  const [current, setCurrent] = useState<string | undefined>(startOpen);\n  const markSeen = (userId: string, itemId: string) =>\n    setUsers((list) =>\n      list.map((u) => {\n        if (u.id !== userId) return u;\n        const items = u.items.map((item) =>\n          item.id === itemId ? { ...item, seen: true } : item,\n        );\n        return { ...u, items, seen: items.every((item) => item.seen) };\n      }),\n    );\n  return (\n    <div style={{ maxWidth: 480 }}>\n      <StoryRing users={users} size={size} onSelect={setCurrent} />\n      <StoryViewer\n        users={users}\n        open={current != null}\n        startUserId={current}\n        onOpenChange={(open) => !open && setCurrent(undefined)}\n        onSeen={markSeen}\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <Feed />;\n}"
+    },
+    {
+      "id": "Aberto",
+      "label": "Open",
+      "description": "",
+      "code": "import { StoryRing } from '@refy-design/web';\nimport type { StoryUser } from '@refy-design/web';\nimport { StoryViewer } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst media = {\n  gradient: 'https://refy.design/demo/degrade.webm',\n};\nconst people: StoryUser[] = [\n  {\n    id: 'ana',\n    name: 'Ana',\n    avatar: photos.personAna,\n    items: [\n      {\n        id: 'ana-1',\n        type: 'image',\n        src: photos.homeBalcony,\n        alt: 'Balcony full of plants in the morning light',\n      },\n      {\n        id: 'ana-2',\n        type: 'image',\n        src: photos.coverSunday,\n        alt: 'Open window with plants on a Sunday',\n      },\n      {\n        id: 'ana-3',\n        type: 'image',\n        src: photos.homeQuiet,\n        alt: 'Living room facing the trees',\n      },\n    ],\n  },\n  {\n    id: 'bruno',\n    name: 'Bruno',\n    avatar: photos.personBruno,\n    items: [\n      {\n        id: 'bruno-1',\n        type: 'image',\n        src: photos.coverNeon,\n        alt: 'City lights at night',\n      },\n      {\n        id: 'bruno-2',\n        type: 'video',\n        src: media.gradient,\n        alt: 'Theme colors flowing into each other',\n      },\n    ],\n  },\n  {\n    id: 'clara',\n    name: 'Clara',\n    avatar: photos.personClara,\n    items: [\n      {\n        id: 'clara-1',\n        type: 'image',\n        src: photos.shopTeapot,\n        alt: 'Cast iron teapot on the counter',\n        duration: 8,\n      },\n      {\n        id: 'clara-2',\n        type: 'image',\n        src: photos.shopMug,\n        alt: 'White mug with fresh coffee',\n      },\n    ],\n  },\n  {\n    id: 'diego',\n    name: 'Diego Lima',\n    seen: true,\n    items: [\n      {\n        id: 'diego-1',\n        type: 'image',\n        src: photos.coverCoast,\n        alt: 'Dry field under a white sky',\n      },\n    ],\n  },\n];\nfunction Feed({\n  users: initial = people,\n  size,\n  startOpen,\n}: {\n  users?: StoryUser[];\n  size?: 'sm' | 'md' | 'lg';\n  startOpen?: string;\n}) {\n  const [users, setUsers] = useState(initial);\n  const [current, setCurrent] = useState<string | undefined>(startOpen);\n  const markSeen = (userId: string, itemId: string) =>\n    setUsers((list) =>\n      list.map((u) => {\n        if (u.id !== userId) return u;\n        const items = u.items.map((item) =>\n          item.id === itemId ? { ...item, seen: true } : item,\n        );\n        return { ...u, items, seen: items.every((item) => item.seen) };\n      }),\n    );\n  return (\n    <div style={{ maxWidth: 480 }}>\n      <StoryRing users={users} size={size} onSelect={setCurrent} />\n      <StoryViewer\n        users={users}\n        open={current != null}\n        startUserId={current}\n        onOpenChange={(open) => !open && setCurrent(undefined)}\n        onSeen={markSeen}\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <Feed startOpen=\"ana\" />;\n}"
+    },
+    {
+      "id": "SoAneis",
+      "label": "Ring row",
+      "description": "",
+      "code": "import { StoryRing } from '@refy-design/web';\nimport type { StoryUser } from '@refy-design/web';\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst media = {\n  gradient: 'https://refy.design/demo/degrade.webm',\n};\nconst people: StoryUser[] = [\n  {\n    id: 'ana',\n    name: 'Ana',\n    avatar: photos.personAna,\n    items: [\n      {\n        id: 'ana-1',\n        type: 'image',\n        src: photos.homeBalcony,\n        alt: 'Balcony full of plants in the morning light',\n      },\n      {\n        id: 'ana-2',\n        type: 'image',\n        src: photos.coverSunday,\n        alt: 'Open window with plants on a Sunday',\n      },\n      {\n        id: 'ana-3',\n        type: 'image',\n        src: photos.homeQuiet,\n        alt: 'Living room facing the trees',\n      },\n    ],\n  },\n  {\n    id: 'bruno',\n    name: 'Bruno',\n    avatar: photos.personBruno,\n    items: [\n      {\n        id: 'bruno-1',\n        type: 'image',\n        src: photos.coverNeon,\n        alt: 'City lights at night',\n      },\n      {\n        id: 'bruno-2',\n        type: 'video',\n        src: media.gradient,\n        alt: 'Theme colors flowing into each other',\n      },\n    ],\n  },\n  {\n    id: 'clara',\n    name: 'Clara',\n    avatar: photos.personClara,\n    items: [\n      {\n        id: 'clara-1',\n        type: 'image',\n        src: photos.shopTeapot,\n        alt: 'Cast iron teapot on the counter',\n        duration: 8,\n      },\n      {\n        id: 'clara-2',\n        type: 'image',\n        src: photos.shopMug,\n        alt: 'White mug with fresh coffee',\n      },\n    ],\n  },\n  {\n    id: 'diego',\n    name: 'Diego Lima',\n    seen: true,\n    items: [\n      {\n        id: 'diego-1',\n        type: 'image',\n        src: photos.coverCoast,\n        alt: 'Dry field under a white sky',\n      },\n    ],\n  },\n];\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)', maxWidth: 360 }}>\n      <StoryRing users={people} size=\"sm\" label=\"Friends\" />\n      <StoryRing users={people} size=\"lg\" label=\"Close friends\" />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ComVideo",
+      "label": "With video",
+      "description": "",
+      "code": "import { StoryRing } from '@refy-design/web';\nimport type { StoryUser } from '@refy-design/web';\nimport { StoryViewer } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst media = {\n  gradient: 'https://refy.design/demo/degrade.webm',\n};\nconst people: StoryUser[] = [\n  {\n    id: 'ana',\n    name: 'Ana',\n    avatar: photos.personAna,\n    items: [\n      {\n        id: 'ana-1',\n        type: 'image',\n        src: photos.homeBalcony,\n        alt: 'Balcony full of plants in the morning light',\n      },\n      {\n        id: 'ana-2',\n        type: 'image',\n        src: photos.coverSunday,\n        alt: 'Open window with plants on a Sunday',\n      },\n      {\n        id: 'ana-3',\n        type: 'image',\n        src: photos.homeQuiet,\n        alt: 'Living room facing the trees',\n      },\n    ],\n  },\n  {\n    id: 'bruno',\n    name: 'Bruno',\n    avatar: photos.personBruno,\n    items: [\n      {\n        id: 'bruno-1',\n        type: 'image',\n        src: photos.coverNeon,\n        alt: 'City lights at night',\n      },\n      {\n        id: 'bruno-2',\n        type: 'video',\n        src: media.gradient,\n        alt: 'Theme colors flowing into each other',\n      },\n    ],\n  },\n  {\n    id: 'clara',\n    name: 'Clara',\n    avatar: photos.personClara,\n    items: [\n      {\n        id: 'clara-1',\n        type: 'image',\n        src: photos.shopTeapot,\n        alt: 'Cast iron teapot on the counter',\n        duration: 8,\n      },\n      {\n        id: 'clara-2',\n        type: 'image',\n        src: photos.shopMug,\n        alt: 'White mug with fresh coffee',\n      },\n    ],\n  },\n  {\n    id: 'diego',\n    name: 'Diego Lima',\n    seen: true,\n    items: [\n      {\n        id: 'diego-1',\n        type: 'image',\n        src: photos.coverCoast,\n        alt: 'Dry field under a white sky',\n      },\n    ],\n  },\n];\nfunction Feed({\n  users: initial = people,\n  size,\n  startOpen,\n}: {\n  users?: StoryUser[];\n  size?: 'sm' | 'md' | 'lg';\n  startOpen?: string;\n}) {\n  const [users, setUsers] = useState(initial);\n  const [current, setCurrent] = useState<string | undefined>(startOpen);\n  const markSeen = (userId: string, itemId: string) =>\n    setUsers((list) =>\n      list.map((u) => {\n        if (u.id !== userId) return u;\n        const items = u.items.map((item) =>\n          item.id === itemId ? { ...item, seen: true } : item,\n        );\n        return { ...u, items, seen: items.every((item) => item.seen) };\n      }),\n    );\n  return (\n    <div style={{ maxWidth: 480 }}>\n      <StoryRing users={users} size={size} onSelect={setCurrent} />\n      <StoryViewer\n        users={users}\n        open={current != null}\n        startUserId={current}\n        onOpenChange={(open) => !open && setCurrent(undefined)}\n        onSeen={markSeen}\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <Feed startOpen=\"bruno\" />;\n}"
+    },
+    {
+      "id": "SemFoto",
+      "label": "Without photos",
+      "description": "",
+      "code": "import { StoryRing } from '@refy-design/web';\nimport type { StoryUser } from '@refy-design/web';\nimport { StoryViewer } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst media = {\n  gradient: 'https://refy.design/demo/degrade.webm',\n};\nconst people: StoryUser[] = [\n  {\n    id: 'ana',\n    name: 'Ana',\n    avatar: photos.personAna,\n    items: [\n      {\n        id: 'ana-1',\n        type: 'image',\n        src: photos.homeBalcony,\n        alt: 'Balcony full of plants in the morning light',\n      },\n      {\n        id: 'ana-2',\n        type: 'image',\n        src: photos.coverSunday,\n        alt: 'Open window with plants on a Sunday',\n      },\n      {\n        id: 'ana-3',\n        type: 'image',\n        src: photos.homeQuiet,\n        alt: 'Living room facing the trees',\n      },\n    ],\n  },\n  {\n    id: 'bruno',\n    name: 'Bruno',\n    avatar: photos.personBruno,\n    items: [\n      {\n        id: 'bruno-1',\n        type: 'image',\n        src: photos.coverNeon,\n        alt: 'City lights at night',\n      },\n      {\n        id: 'bruno-2',\n        type: 'video',\n        src: media.gradient,\n        alt: 'Theme colors flowing into each other',\n      },\n    ],\n  },\n  {\n    id: 'clara',\n    name: 'Clara',\n    avatar: photos.personClara,\n    items: [\n      {\n        id: 'clara-1',\n        type: 'image',\n        src: photos.shopTeapot,\n        alt: 'Cast iron teapot on the counter',\n        duration: 8,\n      },\n      {\n        id: 'clara-2',\n        type: 'image',\n        src: photos.shopMug,\n        alt: 'White mug with fresh coffee',\n      },\n    ],\n  },\n  {\n    id: 'diego',\n    name: 'Diego Lima',\n    seen: true,\n    items: [\n      {\n        id: 'diego-1',\n        type: 'image',\n        src: photos.coverCoast,\n        alt: 'Dry field under a white sky',\n      },\n    ],\n  },\n];\nfunction Feed({\n  users: initial = people,\n  size,\n  startOpen,\n}: {\n  users?: StoryUser[];\n  size?: 'sm' | 'md' | 'lg';\n  startOpen?: string;\n}) {\n  const [users, setUsers] = useState(initial);\n  const [current, setCurrent] = useState<string | undefined>(startOpen);\n  const markSeen = (userId: string, itemId: string) =>\n    setUsers((list) =>\n      list.map((u) => {\n        if (u.id !== userId) return u;\n        const items = u.items.map((item) =>\n          item.id === itemId ? { ...item, seen: true } : item,\n        );\n        return { ...u, items, seen: items.every((item) => item.seen) };\n      }),\n    );\n  return (\n    <div style={{ maxWidth: 480 }}>\n      <StoryRing users={users} size={size} onSelect={setCurrent} />\n      <StoryViewer\n        users={users}\n        open={current != null}\n        startUserId={current}\n        onOpenChange={(open) => !open && setCurrent(undefined)}\n        onSeen={markSeen}\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return (\n    <Feed\n      users={[\n        {\n          id: 'eva',\n          name: 'Eva Souza',\n          items: [\n            {\n              id: 'eva-1',\n              type: 'image',\n              src: photos.shopLamp,\n              alt: 'Desk lamp with a wooden base',\n            },\n          ],\n        },\n        {\n          id: 'fabio',\n          name: 'Fábio',\n          items: [\n            { id: 'fabio-1', type: 'image', src: photos.shopVase, alt: 'Clay vase' },\n          ],\n        },\n      ]}\n    />\n  );\n}"
+    }
+  ]
+}

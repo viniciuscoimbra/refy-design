@@ -656,6 +656,58 @@ export const reactions = {
   picker: "Pick a reaction",
   more: (n: number) => `Show ${n} more ${n === 1 ? "reaction" : "reactions"}`,
 };
+export const storyViewer = {
+  list: "Stories",
+  ring: (name: string, unseen: number) => (unseen > 0 ? `View stories by ${name}, ${unseen} new` : `View stories by ${name}`),
+  viewer: (name: string) => `Stories by ${name}`,
+  position: (name: string, index: number, total: number) => `${name}, story ${index} of ${total}`,
+  pause: "Pause",
+  previous: "Previous story",
+  next: "Next story",
+  close: "Close stories",
+  paused: "Paused",
+};
+export const diffView = {
+  label: "Changes",
+  added: "added",
+  removed: "removed",
+  stats: (additions: number, deletions: number) => `${additions} ${additions === 1 ? "addition" : "additions"}, ${deletions} ${deletions === 1 ? "deletion" : "deletions"}`,
+  oldLine: "Old line",
+  newLine: "New line",
+  code: "Code",
+  oldCode: "Old code",
+  newCode: "New code",
+  showLines: (n: number) => `Show ${n} ${n === 1 ? "line" : "lines"}`,
+  noChanges: "No changes",
+};
+export const gantt = {
+  label: "Roadmap",
+  items: "Items",
+  today: "Today",
+  quarter: (quarter: number, year: number) => `Q${quarter} ${year}`,
+  range: (start: string, end: string) => `${start} to ${end}`,
+  progress: (n: number) => `${n}% complete`,
+  milestone: "milestone",
+  owner: (name: string) => `owner ${name}`,
+  after: (names: string[]) => `after ${names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0]}`,
+  group: (name: string, n: number) => `${name}, ${n} ${n === 1 ? "item" : "items"}`,
+  status: { planned: "planned", "on-track": "on track", "at-risk": "at risk", late: "late", done: "done" },
+  legend: "Status",
+  empty: "No items to show",
+};
+export const seatMap = {
+  label: "Seat map",
+  seat: (label: string) => `Seat ${label}`,
+  aisle: "aisle",
+  window: "window",
+  status: { available: "available", occupied: "occupied", blocked: "blocked", selected: "selected" },
+  count: (n: number, max: number | undefined, labels: string[]) =>
+    n === 0 ? "No seats selected" : `${max ? `${n} of ${max}` : n} ${(max ?? n) === 1 ? "seat" : "seats"} selected: ${labels.join(", ")}`,
+  limit: (max: number) => `You can pick up to ${max} ${max === 1 ? "seat" : "seats"}`,
+  screen: "Screen",
+  front: "Front",
+  legend: "Legend",
+};
 export const paymentCardInput = {
   label: "Card details",
   number: "Card number",
@@ -677,6 +729,16 @@ export const paymentCardInput = {
 export const qrCode = {
   tooLong: "This content is too long for a QR code.",
 };
+export const compareSlider = {
+  label: "Before and after",
+  before: "Before",
+  after: "After",
+  value: (before: string, beforeShare: number, after: string, afterShare: number) => `${before} ${beforeShare}%, ${after} ${afterShare}%`,
+};
+export const variantPicker = {
+  soldOut: "sold out",
+  option: (label: string, soldOut: boolean, hint?: string) => [label, soldOut ? "sold out" : "", hint ?? ""].filter(Boolean).join(", "),
+};
 export const mentions = {
   suggestions: "Suggestions",
   loading: "Loading…",
@@ -684,5 +746,31 @@ export const mentions = {
   count: (n: number) => `${n} ${n === 1 ? "suggestion" : "suggestions"}`,
   counter: (used: number, max: number) => `${used} of ${max}`,
 };
-export const en = { mentions, timePicker,paymentCardInput, qrCode, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions };
+export const countdown = {
+  remaining: (duration: string) => `Ends in ${duration}`,
+  lessThanMinute: "less than a minute",
+  completed: "Ended",
+  units: {
+    day: { one: "day", other: "days" },
+    hour: { one: "hour", other: "hours" },
+    minute: { one: "minute", other: "minutes" },
+    second: { one: "second", other: "seconds" },
+  },
+};
+export const uptimeBar = {
+  label: "Uptime",
+  grid: (name: string, n: number) => `${name}, last ${n} days`,
+  ago: (n: number) => `${n} days ago`,
+  today: "Today",
+  uptime: (percent: string) => `${percent} uptime`,
+  status: {
+    operational: "Operational",
+    degraded: "Degraded performance",
+    partial: "Partial outage",
+    major: "Major outage",
+    maintenance: "Maintenance",
+    nodata: "No data",
+  },
+};
+export const en = { countdown, uptimeBar,mentions, timePicker,paymentCardInput, qrCode, compareSlider, variantPicker, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, storyViewer, diffView };
 export type RefyMessages = typeof en;

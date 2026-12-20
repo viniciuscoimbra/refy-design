@@ -1,0 +1,201 @@
+{
+  "id": "SeatMap",
+  "description": "Plane or cinema seat map, as in airline and ticket sites: rows and aisles, categories with price and legend, occupied seats marked and not selectable, arrows that skip the aisle, and the selected count announced.",
+  "usage": {
+    "howToUse": [
+      "Use it to pick seats on a flight, in a cinema or at a show: pass `rows`, each with `label` and `seats`, and `null` where the aisle is.",
+      "Give seats a `category` and list the `categories` with `label`, `price` and `tone`; the legend shows them with their price. Use `formatPrice` for the currency.",
+      "Mark seats that cannot be picked with `status` \"occupied\" (a cross) or \"blocked\" (a slash); they are read but not selectable.",
+      "Set `max` for the number of travelers or tickets; with 1, picking another seat swaps them. Keep the choice in `value` and `onChange` to show the total next to it.",
+      "`variant=\"cinema\"` shows the screen at the top; \"plane\" shows the front and reads window seats.",
+      "On a narrow screen the map scrolls inside the component, seats stay at least 28 px, and the page never scrolls sideways."
+    ],
+    "alternatives": [
+      "A few fixed options with a price each: ChoiceCard or RadioGroup.",
+      "Picking a day and a time: SchedulePicker.",
+      "Size or color of a product: VariantPicker."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the map, onto the last seat in focus, and out of it."
+      },
+      {
+        "keys": "`←` `→`",
+        "action": "Moves to the seat beside, skipping the aisle."
+      },
+      {
+        "keys": "`↑` `↓`",
+        "action": "Moves to the seat in front or behind, in the same column or the nearest one."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to the first or last seat of the row."
+      },
+      {
+        "keys": "`Ctrl` + `Home` / `End`",
+        "action": "Goes to the first or last seat of the map."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Picks or drops the seat."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "SeatMap",
+  "selected": "Padrao",
+  "import": "import { SeatMap } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "SeatMap",
+      "props": [
+        {
+          "name": "rows",
+          "type": "SeatRow[]",
+          "required": true,
+          "description": "Rows from the front to the back."
+        },
+        {
+          "name": "categories",
+          "defaultValue": "[]",
+          "type": "SeatCategory[] | undefined",
+          "required": false,
+          "description": "Kinds of seat, shown in the legend with their price."
+        },
+        {
+          "name": "variant",
+          "defaultValue": "\"plane\"",
+          "type": "SeatMapVariant | undefined",
+          "required": false,
+          "description": "\"plane\" or \"cinema\". Default \"plane\"."
+        },
+        {
+          "name": "value",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Ids of the selected seats, in controlled state."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Ids selected at first, in uncontrolled state."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string[]) => void) | undefined",
+          "required": false,
+          "description": "Called with the ids of the selected seats whenever one is picked or dropped."
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Most seats that can be picked. With 1, picking another seat swaps them. Default: no limit."
+        },
+        {
+          "name": "formatPrice",
+          "type": "((price: number) => string) | undefined",
+          "required": false,
+          "description": "Turns a price into text, e.g. \"$45\". Default: the number in the locale format."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the map. Default \"Seat map\"."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst planeTaken = new Set([\n  '1A',\n  '1B',\n  '2F',\n  '3C',\n  '4D',\n  '5A',\n  '5B',\n  '6E',\n  '8C',\n  '8D',\n  '9F',\n  '11A',\n  '12B',\n  '12C',\n]);\nconst planeBlocked = new Set(['10A', '10F']);\nconst plane: SeatRow[] = Array.from({ length: 12 }, (_, i) => {\n  const row = String(i + 1);\n  const category = i < 3 ? 'comfort' : i === 9 || i === 10 ? 'exit' : 'standard';\n  return {\n    label: row,\n    seats: ['A', 'B', 'C', null, 'D', 'E', 'F'].map((letter) => {\n      if (letter === null) return null;\n      const id = `${row}${letter}`;\n      return {\n        id,\n        label: id,\n        category,\n        status: planeTaken.has(id)\n          ? 'occupied'\n          : planeBlocked.has(id)\n            ? 'blocked'\n            : 'available',\n      };\n    }),\n  };\n});\nconst planeCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 12, tone: 'neutral' },\n  { id: 'comfort', label: 'Comfort', price: 45, tone: 'primary' },\n  { id: 'exit', label: 'Emergency exit', price: 30, tone: 'info' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SeatMap>,\n    'rows' | 'categories' | 'formatPrice' | 'max' | 'label'\n  > = {\n    rows: plane,\n    categories: planeCategories,\n    formatPrice: usd,\n    max: 2,\n    label: 'Choose your seats',\n  };\n  return <SeatMap {...args} />;\n}"
+    },
+    {
+      "id": "Cinema",
+      "label": "Cinema",
+      "description": "",
+      "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction cinemaRows(letters: string[], seats: number, aisles: number[]): SeatRow[] {\n  return letters.map((row, r) => ({\n    label: row,\n    seats: Array.from({ length: seats + aisles.length }, (_, i) => i).map((i) => {\n      if (aisles.includes(i)) return null;\n      const n = i + 1 - aisles.filter((a) => a < i).length;\n      const id = `${row}${n}`;\n      return {\n        id,\n        label: id,\n        category: r >= letters.length - 2 ? 'vip' : 'standard',\n        status: (r * 7 + n) % 5 === 0 ? 'occupied' : 'available',\n      };\n    }),\n  }));\n}\nconst cinema = cinemaRows(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], 12, [2, 11]);\nconst cinemaCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 14, tone: 'neutral' },\n  { id: 'vip', label: 'Recliner', price: 22, tone: 'primary' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SeatMap>,\n    'rows' | 'categories' | 'formatPrice' | 'max' | 'label' | 'variant'\n  > = {\n    rows: cinema,\n    categories: cinemaCategories,\n    formatPrice: usd,\n    max: 4,\n    label: 'Choose your seats',\n    variant: 'cinema',\n  };\n  return <SeatMap {...args} />;\n}"
+    },
+    {
+      "id": "UmAssento",
+      "label": "One seat",
+      "description": "",
+      "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst planeTaken = new Set([\n  '1A',\n  '1B',\n  '2F',\n  '3C',\n  '4D',\n  '5A',\n  '5B',\n  '6E',\n  '8C',\n  '8D',\n  '9F',\n  '11A',\n  '12B',\n  '12C',\n]);\nconst planeBlocked = new Set(['10A', '10F']);\nconst plane: SeatRow[] = Array.from({ length: 12 }, (_, i) => {\n  const row = String(i + 1);\n  const category = i < 3 ? 'comfort' : i === 9 || i === 10 ? 'exit' : 'standard';\n  return {\n    label: row,\n    seats: ['A', 'B', 'C', null, 'D', 'E', 'F'].map((letter) => {\n      if (letter === null) return null;\n      const id = `${row}${letter}`;\n      return {\n        id,\n        label: id,\n        category,\n        status: planeTaken.has(id)\n          ? 'occupied'\n          : planeBlocked.has(id)\n            ? 'blocked'\n            : 'available',\n      };\n    }),\n  };\n});\nconst planeCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 12, tone: 'neutral' },\n  { id: 'comfort', label: 'Comfort', price: 45, tone: 'primary' },\n  { id: 'exit', label: 'Emergency exit', price: 30, tone: 'info' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SeatMap>,\n    'rows' | 'categories' | 'formatPrice' | 'max' | 'label' | 'defaultValue'\n  > = {\n    rows: plane,\n    categories: planeCategories,\n    formatPrice: usd,\n    max: 1,\n    label: 'Choose your seats',\n    defaultValue: ['7C'],\n  };\n  return <SeatMap {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "",
+      "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nimport { useState } from 'react';\nconst planeTaken = new Set([\n  '1A',\n  '1B',\n  '2F',\n  '3C',\n  '4D',\n  '5A',\n  '5B',\n  '6E',\n  '8C',\n  '8D',\n  '9F',\n  '11A',\n  '12B',\n  '12C',\n]);\nconst planeBlocked = new Set(['10A', '10F']);\nconst plane: SeatRow[] = Array.from({ length: 12 }, (_, i) => {\n  const row = String(i + 1);\n  const category = i < 3 ? 'comfort' : i === 9 || i === 10 ? 'exit' : 'standard';\n  return {\n    label: row,\n    seats: ['A', 'B', 'C', null, 'D', 'E', 'F'].map((letter) => {\n      if (letter === null) return null;\n      const id = `${row}${letter}`;\n      return {\n        id,\n        label: id,\n        category,\n        status: planeTaken.has(id)\n          ? 'occupied'\n          : planeBlocked.has(id)\n            ? 'blocked'\n            : 'available',\n      };\n    }),\n  };\n});\nconst planeCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 12, tone: 'neutral' },\n  { id: 'comfort', label: 'Comfort', price: 45, tone: 'primary' },\n  { id: 'exit', label: 'Emergency exit', price: 30, tone: 'info' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nfunction CheckoutDemo() {\n  const [seats, setSeats] = useState<string[]>([]);\n  const prices = new Map(\n    plane.flatMap((row) =>\n      row.seats.flatMap((seat) =>\n        seat\n          ? [\n              [\n                seat.id,\n                planeCategories.find((c) => c.id === seat.category)?.price ?? 0,\n              ] as const,\n            ]\n          : [],\n      ),\n    ),\n  );\n  const total = seats.reduce((sum, id) => sum + (prices.get(id) ?? 0), 0);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 420 }}>\n      <SeatMap\n        rows={plane}\n        categories={planeCategories}\n        formatPrice={usd}\n        max={3}\n        value={seats}\n        onChange={setSeats}\n        label=\"Seats for 3 travelers\"\n      />\n      <p style={{ margin: 0 }}>\n        <strong>Total:</strong> {usd(total)}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <CheckoutDemo />;\n}"
+    },
+    {
+      "id": "Celular",
+      "label": "Phone",
+      "description": "",
+      "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nfunction cinemaRows(letters: string[], seats: number, aisles: number[]): SeatRow[] {\n  return letters.map((row, r) => ({\n    label: row,\n    seats: Array.from({ length: seats + aisles.length }, (_, i) => i).map((i) => {\n      if (aisles.includes(i)) return null;\n      const n = i + 1 - aisles.filter((a) => a < i).length;\n      const id = `${row}${n}`;\n      return {\n        id,\n        label: id,\n        category: r >= letters.length - 2 ? 'vip' : 'standard',\n        status: (r * 7 + n) % 5 === 0 ? 'occupied' : 'available',\n      };\n    }),\n  }));\n}\nconst cinemaCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 14, tone: 'neutral' },\n  { id: 'vip', label: 'Recliner', price: 22, tone: 'primary' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  return (\n    <div style={{ maxWidth: 375 }}>\n      <SeatMap\n        variant=\"cinema\"\n        rows={cinemaRows(['A', 'B', 'C', 'D', 'E', 'F'], 18, [3, 16])}\n        categories={cinemaCategories}\n        formatPrice={usd}\n        max={2}\n        label=\"Choose your seats\"\n      />\n    </div>\n  );\n}"
+    }
+  ]
+}

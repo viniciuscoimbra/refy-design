@@ -1,0 +1,233 @@
+"use client";
+import { forwardRef, useRef, useState } from "react";
+import type { HTMLAttributes, KeyboardEvent } from "react";
+import type { Seat, SeatCategory, SeatCategoryTone, SeatMapCoreProps, SeatMapVariant, SeatRow, SeatStatus } from "../../contracts/seat-map";
+import { cn } from "../../lib/cn";
+import { useComponentMessages, useLocale } from "../../lib/locale";
+import * as enMessages from "../../lib/messages/en";
+import styles from "./SeatMap.module.css";
+
+export type { Seat, SeatCategory, SeatCategoryTone, SeatMapVariant, SeatRow, SeatStatus };
+
+/** Props for the SeatMap component. */
+export interface SeatMapProps extends SeatMapCoreProps, Omit<HTMLAttributes<HTMLDivElement>, "children" | "onChange" | "defaultValue"> {}
+
+type Position = { row: number; col: number };
+
+const icons = {
+  occupied: <path d="m5 5 10 10M15 5 5 15" />,
+  blocked: <path d="M4.5 15.5 15.5 4.5" />,
+  selected: <path d="m4.5 10.5 3.5 3.5 7.5-8" />,
+};
+const icon = (kind: keyof typeof icons) => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={styles.icon}>
+    {icons[kind]}
+  </svg>
+);
+
+/** Column names taken from the seat labels of the first row that has a seat there ("12C" in row "12" gives "C"). */
+function columnLabels(rows: SeatRow[]) {
+  const width = Math.max(0, ...rows.map((r) => r.seats.length));
+  const labels: (string | null)[] = [];
+  for (let col = 0; col < width; col++) {
+    const row = rows.find((r) => r.seats[col]);
+    if (!row) { labels.push(null); continue; }
+    const seat = row.seats[col]!;
+    const rest = seat.label.startsWith(row.label) ? seat.label.slice(row.label.length) : seat.label.endsWith(row.label) ? seat.label.slice(0, -row.label.length) : "";
+    if (!rest) return null;
+    labels.push(rest);
+  }
+  return labels;
+}
+
+/**
+ * SeatMap: assentos de avião ou de cinema, com corredores, fileiras, categorias com preço e legenda.
+ * É um `grid` com um só ponto de Tab: as setas andam entre os assentos e pulam o corredor, Enter ou
+ * Espaço escolhe. Cada assento tem nome completo ("Assento 12C, corredor, Conforto, R$ 45,
+ * disponível"); ocupado e bloqueado têm marca, além da cor, e não podem ser escolhidos. A contagem
+ * de escolhidos é anunciada numa região live.
+ */
+export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap(
+  { rows, categories = [], variant = "plane", value, defaultValue, onChange, max, formatPrice, label, className, ...rest },
+  ref,
+) {
+  const m = useComponentMessages("seatMap", enMessages.seatMap);
+  const locale = useLocale();
+  const [inner, setInner] = useState<string[]>(defaultValue ?? []);
+  const selected = value ?? inner;
+  const [notice, setNotice] = useState<string | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const firstSeat = (() => {
+    for (let row = 0; row < rows.length; row++) {
+      const col = rows[row].seats.findIndex(Boolean);
+      if (col >= 0) return { row, col };
+    }
+    return null;
+  })();
+  const [focus, setFocus] = useState<Position | null>(null);
+  const active = focus && rows[focus.row]?.seats[focus.col] ? focus : firstSeat;
+
+  const byCategory = new Map(categories.map((c) => [c.id, c]));
+  const price = (n: number) => (formatPrice ? formatPrice(n) : new Intl.NumberFormat(locale).format(n));
+  const allSeats = rows.flatMap((r) => r.seats.filter((s): s is Seat => Boolean(s)));
+  const labelsOf = (ids: string[]) => allSeats.filter((s) => ids.includes(s.id)).map((s) => s.label);
+  const columns = columnLabels(rows);
+
+  const seatName = (seat: Seat, row: SeatRow, col: number) => {
+    const parts = [m.seat(seat.label)];
+    const aisle = row.seats[col - 1] === null || row.seats[col + 1] === null;
+    const window = variant === "plane" && (col === 0 || col === row.seats.length - 1);
+    if (window) parts.push(m.window);
+    else if (aisle) parts.push(m.aisle);
+    const category = seat.category ? byCategory.get(seat.category) : undefined;
+    if (category) parts.push(category.label);
+    const cost = seat.price ?? category?.price;
+    if (cost != null) parts.push(price(cost));
+    const status = seat.status ?? "available";
+    parts.push(selected.includes(seat.id) ? m.status.selected : m.status[status]);
+    return parts.join(", ");
+  };
+
+  const commit = (next: string[]) => {
+    if (value === undefined) setInner(next);
+    setNotice(null);
+    onChange?.(next);
+  };
+  const toggle = (seat: Seat) => {
+    if ((seat.status ?? "available") !== "available") return;
+    if (selected.includes(seat.id)) return commit(selected.filter((id) => id !== seat.id));
+    if (max === 1) return commit([seat.id]);
+    if (max != null && selected.length >= max) return setNotice(m.limit(max));
+    commit([...selected, seat.id]);
+  };
+
+  const moveTo = (pos: Position) => {
+    setFocus(pos);
+    grid.current?.querySelector<HTMLElement>(`[data-pos="${pos.row}-${pos.col}"]`)?.focus();
+  };
+  const seatCols = (row: number) => rows[row].seats.flatMap((s, i) => (s ? [i] : []));
+  const nearest = (row: number, col: number) => seatCols(row).reduce((best, c) => (Math.abs(c - col) < Math.abs(best - col) ? c : best), Infinity);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!active) return;
+    const { row, col } = active;
+    const cols = seatCols(row);
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    const key = rtl && event.key === "ArrowRight" ? "ArrowLeft" : rtl && event.key === "ArrowLeft" ? "ArrowRight" : event.key;
+    let next: Position | null = null;
+    const vertical = (step: number) => {
+      for (let r = row + step; r >= 0 && r < rows.length; r += step) if (seatCols(r).length) return { row: r, col: nearest(r, col) };
+      return null;
+    };
+    switch (key) {
+      case "ArrowRight": { const c = cols.find((c) => c > col); if (c != null) next = { row, col: c }; break; }
+      case "ArrowLeft": { const c = [...cols].reverse().find((c) => c < col); if (c != null) next = { row, col: c }; break; }
+      case "ArrowDown": next = vertical(1); break;
+      case "ArrowUp": next = vertical(-1); break;
+      case "Home":
+        if (event.ctrlKey || event.metaKey) next = firstSeat;
+        else next = { row, col: cols[0] };
+        break;
+      case "End":
+        if (event.ctrlKey || event.metaKey) {
+          for (let r = rows.length - 1; r >= 0; r--) { const c = seatCols(r); if (c.length) { next = { row: r, col: c[c.length - 1] }; break; } }
+        } else next = { row, col: cols[cols.length - 1] };
+        break;
+      case "Enter":
+      case " ": {
+        const seat = rows[row].seats[col];
+        if (seat) toggle(seat);
+        break;
+      }
+      default:
+        return;
+    }
+    event.preventDefault();
+    if (next) moveTo(next);
+  };
+
+  const toneOf = (seat: Seat) => byCategory.get(seat.category ?? "")?.tone ?? "neutral";
+  const usedTones = categories.length > 0;
+
+  return (
+    <div ref={ref} className={cn(styles.root, styles[variant], className)} {...rest}>
+      <div className={styles.scroller}>
+        <div className={styles.frame}>
+          {variant === "cinema" ? (
+            <div className={styles.screen}><span>{m.screen}</span></div>
+          ) : (
+            <div className={styles.nose}><span>{m.front}</span></div>
+          )}
+          <div ref={grid} role="grid" aria-label={label ?? m.label} aria-multiselectable={max !== 1} className={styles.grid} onKeyDown={onKeyDown}>
+            {/* Letras das colunas só para quem enxerga: o nome de cada assento já traz o rótulo inteiro. */}
+            {columns && (
+              <div className={styles.row} aria-hidden="true">
+                <span className={styles.rowLabel} />
+                {columns.map((col, i) =>
+                  col == null ? <span key={`aisle-${i}`} className={styles.aisle} /> : <span key={col + i} className={styles.columnLabel}>{col}</span>,
+                )}
+              </div>
+            )}
+            {rows.map((row, r) => (
+              <div key={row.label + r} role="row" className={styles.row}>
+                <span role="rowheader" className={styles.rowLabel}>{row.label}</span>
+                {row.seats.map((seat, c) => {
+                  if (!seat) return <span key={`aisle-${c}`} className={styles.aisle} aria-hidden="true" />;
+                  const status = seat.status ?? "available";
+                  const isSelected = selected.includes(seat.id);
+                  const isActive = active?.row === r && active.col === c;
+                  return (
+                    <div
+                      key={seat.id}
+                      role="gridcell"
+                      data-pos={`${r}-${c}`}
+                      tabIndex={isActive ? 0 : -1}
+                      aria-label={seatName(seat, row, c)}
+                      aria-selected={isSelected}
+                      aria-disabled={status !== "available" || undefined}
+                      className={cn(styles.seat, styles[toneOf(seat)], styles[status], isSelected && styles.selected)}
+                      onFocus={() => setFocus({ row: r, col: c })}
+                      onClick={() => {
+                        setFocus({ row: r, col: c });
+                        toggle(seat);
+                      }}
+                    >
+                      {isSelected ? icon("selected") : status === "occupied" ? icon("occupied") : status === "blocked" ? icon("blocked") : <span className={styles.seatText} aria-hidden="true">{seat.label}</span>}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <p role="status" className={styles.count}>
+        {notice ?? m.count(selected.length, max, labelsOf(selected))}
+      </p>
+      <ul className={styles.legend} aria-label={m.legend}>
+        {usedTones &&
+          categories.map((c) => (
+            <li key={c.id} className={styles.legendItem}>
+              <span className={cn(styles.swatch, styles[c.tone ?? "neutral"])} aria-hidden="true" />
+              <span>{c.label}</span>
+              {c.price != null && <span className={styles.legendPrice}>{price(c.price)}</span>}
+            </li>
+          ))}
+        <li className={styles.legendItem}>
+          <span className={cn(styles.swatch, styles.neutral, styles.selected)} aria-hidden="true">{icon("selected")}</span>
+          <span className={styles.legendText}>{m.status.selected}</span>
+        </li>
+        <li className={styles.legendItem}>
+          <span className={cn(styles.swatch, styles.occupied)} aria-hidden="true">{icon("occupied")}</span>
+          <span className={styles.legendText}>{m.status.occupied}</span>
+        </li>
+        {allSeats.some((s) => s.status === "blocked") && (
+          <li className={styles.legendItem}>
+            <span className={cn(styles.swatch, styles.blocked)} aria-hidden="true">{icon("blocked")}</span>
+            <span className={styles.legendText}>{m.status.blocked}</span>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+});

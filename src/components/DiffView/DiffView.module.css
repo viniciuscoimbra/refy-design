@@ -1,0 +1,203 @@
+.root {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--code-radius, var(--radius-lg-token));
+  background: var(--surface);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+}
+.file {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semi);
+}
+.stats {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.plus {
+  color: var(--good-ink, var(--on-good));
+}
+.minus {
+  color: var(--critical-ink, var(--legacy-danger-ink));
+}
+
+/* Rola de lado dentro do bloco, nunca a página. */
+.scroll {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.scroll:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
+}
+
+.table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--font-mono);
+  font-size: var(--code-font-size, var(--text-sm));
+  line-height: var(--code-line-height, var(--type-code-line, 1.6));
+}
+.table td {
+  padding: 0;
+  vertical-align: top;
+}
+.table tr:focus {
+  outline: none;
+}
+.table tr:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
+}
+
+.number {
+  width: 1px;
+  min-width: 5ch;
+  padding: 0 var(--space-2) !important;
+  color: var(--ink-2);
+  text-align: end;
+  white-space: nowrap;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+.divide {
+  border-inline-start: 1px solid var(--line);
+}
+
+.code {
+  padding-inline-end: var(--space-4) !important;
+  white-space: pre;
+}
+.sign {
+  display: inline-block;
+  width: 2ch;
+  text-align: center;
+  user-select: none;
+}
+.text {
+  white-space: pre;
+}
+
+.add,
+tr.add td,
+td.add {
+  background: var(--good-soft);
+}
+.remove,
+tr.remove td,
+td.remove {
+  background: var(--critical-soft);
+}
+.add .sign,
+td.add .sign {
+  color: var(--good-ink, var(--on-good));
+}
+.remove .sign,
+td.remove .sign {
+  color: var(--critical-ink, var(--legacy-danger-ink));
+}
+.empty {
+  background: var(--surface-2);
+}
+
+.word {
+  border-radius: var(--radius-xs);
+  color: inherit;
+  text-decoration: none;
+}
+ins.word {
+  background: color-mix(in srgb, var(--good) 24%, var(--good-soft));
+}
+del.word {
+  background: color-mix(in srgb, var(--critical) 22%, var(--critical-soft));
+}
+
+.gap td,
+.hunk td {
+  background: var(--primary-soft);
+  color: var(--ink-2);
+}
+.hunk td {
+  padding: var(--space-1) var(--space-3);
+}
+.expand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--primary-ink);
+  font: inherit;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  position: sticky;
+  inset-inline-start: 0;
+}
+.expand svg {
+  width: 16px;
+  height: 16px;
+}
+.expand:hover {
+  text-decoration: underline;
+}
+.expand:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.none {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .add .sign,
+  .remove .sign {
+    color: CanvasText;
+  }
+  ins.word,
+  del.word {
+    outline: 1px solid CanvasText;
+  }
+}

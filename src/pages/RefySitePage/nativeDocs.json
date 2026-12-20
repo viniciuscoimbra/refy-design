@@ -1788,6 +1788,80 @@
     "example": "<Combobox label=\"Corretor\" defaultOpen inputValue=\"an\" options={[{ value: \"ana\", label: \"Ana Souza\", description: \"CRECI 34.512\", avatar: { name: \"Ana Souza\" }, group: \"Equipe\" }, { value: \"jan\", label: \"Janaína Reis\", description: \"CRECI 18.003\", avatar: { name: \"Janaína Reis\" }, group: \"Equipe\" }, { value: \"and\", label: \"Anderson Lima\", meta: \"parceiro\", group: \"Parceiros\", lead: \"AL\" }, { value: \"x\", label: \"Banco Andrade\", group: \"Parceiros\", disabled: true }]} />",
     "section": "Combobox / Multiselect"
   },
+  "CompareSlider": {
+    "byType": false,
+    "props": [
+      {
+        "name": "after",
+        "type": "ReactNode",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "before",
+        "type": "ReactNode",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "afterLabel",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "aspectRatio",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "beforeLabel",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultPosition",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onPositionChange",
+        "type": "((position: number) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "orientation",
+        "type": "CompareSliderOrientation",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "position",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "showLabels",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<CompareSlider\n  aspectRatio={4 / 3}\n  beforeLabel=\"Original\"\n  afterLabel=\"Editada\"\n  before={<Image source={{ uri: demo(\"ape-varanda.webp\") }} blurRadius={6} accessibilityLabel=\"Varanda, foto original\" style={{ width: \"100%\", height: \"100%\" }} />}\n  after={<Image source={{ uri: demo(\"ape-varanda.webp\") }} accessibilityLabel=\"Varanda, foto editada\" style={{ width: \"100%\", height: \"100%\" }} />}\n/>",
+    "section": "CompareSlider"
+  },
   "ComparisonTable": {
     "byType": false,
     "props": [
@@ -1919,6 +1993,68 @@
     "onlyWeb": [],
     "example": "<ContextMenu label=\"Relatório anual\" entries={[{ id: \"open\", label: \"Abrir\" }, { id: \"fav\", label: \"Favoritar\" }, { type: \"separator\" }, { id: \"del\", label: \"Remover\", danger: true }]}>\n  <View style={{ padding: 16, borderRadius: 8, borderWidth: 1, borderStyle: \"dashed\", borderColor: t.pick<string>(\"--line\") }}>\n    <Text style={{ color: t.pick<string>(\"--ink-2\") }}>Toque e segure aqui</Text>\n  </View>\n</ContextMenu>",
     "section": "Popover / Menu / Tooltip"
+  },
+  "Countdown": {
+    "byType": false,
+    "props": [
+      {
+        "name": "to",
+        "type": "string | number | Date",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "completedLabel",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "format",
+        "type": "CountdownFormat",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "now",
+        "type": "string | number | Date",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onComplete",
+        "type": "(() => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "size",
+        "type": "CountdownSize",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "tone",
+        "type": "CountdownTone",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "variant",
+        "type": "CountdownVariant",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<Countdown to={Date.now() + 2 * 3600_000 + 5 * 60_000} label=\"A oferta termina em\" />",
+    "section": "Countdown"
   },
   "Coverflow": {
     "byType": false,
@@ -2382,6 +2518,68 @@
     "onlyWeb": [],
     "example": "<DatePicker label=\"Data da revisão\" defaultValue={new Date(2026, 10, 20)} />",
     "section": "Calendar / DatePicker"
+  },
+  "DiffView": {
+    "byType": false,
+    "props": [
+      {
+        "name": "context",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hunks",
+        "type": "DiffHunk[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "lineNumbers",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "mode",
+        "type": "DiffViewMode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "newText",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "oldText",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "wordDiff",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<DiffView\n  filename=\"carrinho.ts\"\n  oldText={\"export function total(itens) {\\n  let soma = 0;\\n  for (const item of itens) soma += item.preco * item.qtd;\\n  return soma;\\n}\\n\"}\n  newText={\"export function total(itens, frete = 0) {\\n  let soma = 0;\\n  for (const item of itens) soma += item.preco * item.quantidade;\\n  return soma + frete;\\n}\\n\"}\n/>",
+    "section": "DiffView"
   },
   "Divider": {
     "byType": false,
@@ -3072,6 +3270,62 @@
     "onlyWeb": [],
     "example": "<FollowUp suggestions={[\"Comparar com o mês passado\", \"Só pedidos pagos\", { label: \"Exportar em tabela\", message: \"Exporte estes pedidos em tabela\" }]} onSelect={() => {}} />",
     "section": "FollowUp"
+  },
+  "Gantt": {
+    "byType": false,
+    "props": [
+      {
+        "name": "items",
+        "type": "GanttItem[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultCollapsed",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onItemClick",
+        "type": "((item: GanttItem) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "range",
+        "type": "GanttRange",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "scale",
+        "type": "GanttScale",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "selectedId",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "today",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<Gantt\n  label=\"Roadmap do produto\"\n  today=\"2027-03-12\"\n  items={[\n    { id: \"pesquisa\", label: \"Pesquisa\", start: \"2027-01-11\", end: \"2027-01-29\", group: \"Design\", progress: 100, status: \"done\", owner: \"Ana\" },\n    { id: \"visual\", label: \"Visual\", start: \"2027-02-01\", end: \"2027-03-05\", group: \"Design\", progress: 80, status: \"at-risk\", owner: \"Clara\", dependsOn: [\"pesquisa\"] },\n    { id: \"api\", label: \"API de pagamentos\", start: \"2027-02-01\", end: \"2027-03-19\", group: \"Construção\", progress: 55, status: \"on-track\", owner: \"Diego\" },\n    { id: \"beta\", label: \"Lançamento beta\", start: \"2027-03-03\", end: \"2027-03-21\", group: \"Construção\", progress: 60, status: \"late\", dependsOn: [\"api\"] },\n    { id: \"publico\", label: \"Lançamento público\", start: \"2027-04-30\", end: \"2027-04-30\", milestone: true, dependsOn: [\"beta\"] },\n  ]}\n/>",
+    "section": "Gantt"
   },
   "GeoAreaPicker": {
     "byType": false,
@@ -6386,6 +6640,68 @@
     "example": "<ScrollArea maxHeight={120}>{Array.from({ length: 12 }, (_, i) => <Text key={i}>Linha {i + 1}</Text>)}</ScrollArea>",
     "section": "ScrollArea"
   },
+  "SeatMap": {
+    "byType": false,
+    "props": [
+      {
+        "name": "rows",
+        "type": "SeatRow[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "categories",
+        "type": "SeatCategory[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "formatPrice",
+        "type": "((price: number) => string)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: string[]) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "variant",
+        "type": "SeatMapVariant",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<SeatMap\n  max={2}\n  formatPrice={(n) => `R$ ${n}`}\n  categories={[{ id: \"padrao\", label: \"Padrão\", price: 12 }, { id: \"conforto\", label: \"Conforto\", price: 45, tone: \"primary\" }]}\n  rows={[\"1\", \"2\", \"3\", \"4\"].map((row, r) => ({\n    label: row,\n    seats: [\"A\", \"B\", \"C\", null, \"D\", \"E\", \"F\"].map((letter) => (letter === null ? null : { id: `${row}${letter}`, label: `${row}${letter}`, category: r < 2 ? \"conforto\" : \"padrao\", status: (r + letter.charCodeAt(0)) % 4 === 0 ? (\"occupied\" as const) : (\"available\" as const) })),\n  }))}\n/>",
+    "section": "SeatMap"
+  },
   "SectionHeader": {
     "byType": false,
     "props": [
@@ -7158,6 +7474,82 @@
     ],
     "example": "<StickyFooter start=\"3 arquivos selecionados\"><Button size=\"sm\">Cancelar</Button><Button size=\"sm\" variant=\"primary\">Revisar</Button></StickyFooter>",
     "section": "UsageMeter / ScoreGauge / Sticky"
+  },
+  "StoryRing": {
+    "byType": false,
+    "props": [
+      {
+        "name": "users",
+        "type": "StoryUser[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSelect",
+        "type": "((userId: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "size",
+        "type": "StoryRingSize",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<StoryRing users={galleryStories} onSelect={setStoryOpen} />",
+    "section": "StoryViewer"
+  },
+  "StoryViewer": {
+    "byType": false,
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "users",
+        "type": "StoryUser[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "onOpenChange",
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSeen",
+        "type": "((userId: string, itemId: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "renderVideo",
+        "type": "((item: StoryItem, state: { paused: boolean; onEnd: () => void; onDuration: (seconds: number) => void; }) => ReactNode)",
+        "required": false,
+        "onlyMobile": true
+      },
+      {
+        "name": "startUserId",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<StoryViewer users={galleryStories} open={storyOpen != null} startUserId={storyOpen} onOpenChange={(open) => { if (!open) setStoryOpen(undefined); }} />",
+    "section": "StoryViewer"
   },
   "SwipeDeck": {
     "byType": false,
@@ -8073,6 +8465,50 @@
     "example": "<Truncate lines={2} fade>\n  Apartamento claro de dois quartos numa rua tranquila, a cinco minutos do metrô. A sala abre para uma varanda com sol da tarde, a cozinha foi reformada no ano passado e os dois quartos cabem cama de casal. O prédio tem portaria, bicicletário e uma academia pequena.\n</Truncate>",
     "section": "Truncate"
   },
+  "UptimeBar": {
+    "byType": false,
+    "props": [
+      {
+        "name": "days",
+        "type": "UptimeDay[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "range",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "responsive",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "status",
+        "type": "UptimeStatus",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "uptime",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<UptimeBar\n  label=\"API\"\n  status=\"operational\"\n  days={Array.from({ length: 90 }, (_, i) => {\n    const date = new Date(2026, 11, 19 - (89 - i));\n    const ago = 89 - i;\n    if (ago === 3) return { date, status: \"partial\" as const, uptime: 98.38, note: \"Erros em 4% das requisições por 23 minutos\" };\n    if (ago === 21) return { date, status: \"maintenance\" as const, note: \"Atualização do banco de dados\" };\n    if (ago === 40) return { date, status: \"degraded\" as const, note: \"Respostas lentas em uma região\" };\n    if (ago === 64) return { date, status: \"major\" as const, uptime: 94.5, note: \"API fora do ar por 79 minutos\" };\n    return { date, status: \"operational\" as const };\n  })}\n/>",
+    "section": "UptimeBar"
+  },
   "UsageMeter": {
     "byType": false,
     "props": [
@@ -8200,6 +8636,68 @@
     ],
     "example": "<UserMenu compact user={{ name: \"Ana Souza\", initials: \"AS\", seed: \"ana\" }} />",
     "section": "UserMenu / HelpMenu / NotificationBell"
+  },
+  "VariantPicker": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "options",
+        "type": "VariantOption[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "allowUnavailable",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "size",
+        "type": "VariantPickerSize",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "type",
+        "type": "VariantPickerType",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<VariantPicker\n  label=\"Cor\"\n  type=\"swatch\"\n  defaultValue=\"navy\"\n  options={[\n    { value: \"navy\", label: \"Azul-marinho\", color: \"#1f2a44\" },\n    { value: \"branco\", label: \"Branco\", color: \"#ffffff\" },\n    { value: \"salvia\", label: \"Sálvia\", color: \"#9caf88\" },\n    { value: \"terracota\", label: \"Terracota\", color: \"#c56a4a\", unavailable: true },\n  ]}\n/>",
+    "section": "VariantPicker"
   },
   "Video": {
     "byType": false,

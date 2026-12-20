@@ -1,0 +1,80 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 920px;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6);
+  min-width: 0;
+}
+.card {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.components {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.components li {
+  min-width: 0;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.components li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.components li:last-child {
+  padding-bottom: 0;
+}
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.field {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+/* The button lines up with the field, below the label. */
+.form > button {
+  margin-top: calc(var(--field-label-size, var(--text-eyebrow)) * var(--leading-snug) + var(--field-label-gap, 6px));
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: var(--space-6) var(--space-4);
+  }
+  .card {
+    padding: var(--space-4);
+  }
+  .form > button {
+    margin-top: 0;
+    width: 100%;
+  }
+}

@@ -1,0 +1,105 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6);
+  min-width: 0;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  min-width: 0;
+}
+.filters > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.count {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+/* The timeline scrolls sideways inside the Gantt; the page never does. */
+.gantt {
+  min-width: 0;
+  max-width: 100%;
+}
+.detail {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.goal {
+  margin: 0;
+  color: var(--ink-1);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+}
+.facts dt {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.facts dd {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+}
+.progress dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.links {
+  display: grid;
+  gap: var(--space-2);
+}
+.links h3 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.links ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.links li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: var(--space-6) var(--space-4);
+  }
+}

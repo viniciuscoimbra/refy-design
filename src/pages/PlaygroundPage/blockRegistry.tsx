@@ -52,6 +52,18 @@ import staySearchCSS from "../../blocks/StaySearchBlock.module.css?raw";
 import { CheckoutBlock } from "../../blocks/CheckoutBlock";
 import checkout from "../../blocks/CheckoutBlock.tsx?raw";
 import checkoutCSS from "../../blocks/CheckoutBlock.module.css?raw";
+import { ProductPageBlock } from "../../blocks/ProductPageBlock";
+import productPage from "../../blocks/ProductPageBlock.tsx?raw";
+import productPageCSS from "../../blocks/ProductPageBlock.module.css?raw";
+import { StatusPageBlock } from "../../blocks/StatusPageBlock";
+import statusPage from "../../blocks/StatusPageBlock.tsx?raw";
+import statusPageCSS from "../../blocks/StatusPageBlock.module.css?raw";
+import { RoadmapBlock } from "../../blocks/RoadmapBlock";
+import roadmap from "../../blocks/RoadmapBlock.tsx?raw";
+import roadmapCSS from "../../blocks/RoadmapBlock.module.css?raw";
+import { SeatSelectBlock } from "../../blocks/SeatSelectBlock";
+import seatSelect from "../../blocks/SeatSelectBlock.tsx?raw";
+import seatSelectCSS from "../../blocks/SeatSelectBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -133,6 +145,10 @@ function recipe<P extends object>(
     "InspirationBlock",
     "StaySearchBlock",
     "CheckoutBlock",
+    "ProductPageBlock",
+    "StatusPageBlock",
+    "RoadmapBlock",
+    "SeatSelectBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -280,6 +296,24 @@ export const blockRegistry = [
       tr("Pagamento de pedido como Stripe e Mercado Pago: resumo com quantidades, subtotal, frete e total, e escolha entre cartão e Pix com QR Code e copiar código. Pagar só habilita com o cartão completo; nada é cobrado nem enviado."),
     composition: "PaymentCardInput · QRCode · NumberInput · Segmented · Button · PageHeader · Callout · ToastRegion",
     ...recipe(CheckoutBlock, "CheckoutBlock", {}, { "CheckoutBlock.tsx": checkout, "CheckoutBlock.module.css": checkoutCSS }),
+  },
+  {
+    id: "product-page-01",
+    title: tr("Página de produto"),
+    category: "store",
+    description:
+      tr("Página de um produto como Amazon e Shopify: fotos, preço em oferta com contagem regressiva, acabamento com amostra de cor e tamanho com opção esgotada, antes e depois do dimmer, sacola, detalhes e avaliações."),
+    composition: "ImageGallery · VariantPicker · CompareSlider · Countdown · Rating · Tabs · Accordion · Button · Badge · Avatar · ToastRegion",
+    ...recipe(ProductPageBlock, "ProductPageBlock", {}, { "ProductPageBlock.tsx": productPage, "ProductPageBlock.module.css": productPageCSS }),
+  },
+  {
+    id: "seat-select-01",
+    title: tr("Escolher assento"),
+    category: "store",
+    description:
+      tr("Escolha de assento de voo como nas companhias aéreas: mapa com fileiras de preços diferentes, ocupados e corredor, um assento por passageiro, resumo com o total e etapas da reserva. Continuar só habilita com todos os assentos escolhidos."),
+    composition: "SeatMap · WizardStepper · Button · PageHeader · Callout",
+    ...recipe(SeatSelectBlock, "SeatSelectBlock", {}, { "SeatSelectBlock.tsx": seatSelect, "SeatSelectBlock.module.css": seatSelectCSS }),
   },
   {
     id: "order-01",
@@ -485,6 +519,15 @@ export const blockRegistry = [
     ...recipe(FilesBlock, "FilesBlock", {}, { "FilesBlock.tsx": files, "FilesBlock.module.css": filesCSS }),
   },
   {
+    id: "roadmap-01",
+    title: tr("Roadmap"),
+    category: "productivity",
+    description:
+      tr("Roadmap de produto de um trimestre como Linear e Jira: Gantt por área com responsável, progresso, marcos e dependências, filtros por área e por situação, e gaveta com o detalhe do item aberto."),
+    composition: "Gantt · Segmented · FilterBar · Drawer · Badge · ProgressBar · PageHeader · EmptyState",
+    ...recipe(RoadmapBlock, "RoadmapBlock", {}, { "RoadmapBlock.tsx": roadmap, "RoadmapBlock.module.css": roadmapCSS }),
+  },
+  {
     id: "inspiration-01",
     title: tr("Mural de inspiração"),
     category: "discovery",
@@ -517,6 +560,15 @@ export const blockRegistry = [
       "BentoBlock.tsx": bento,
       "BentoBlock.module.css": bentoCSS,
     }),
+  },
+  {
+    id: "status-page-01",
+    title: tr("Status do serviço"),
+    category: "dashboards",
+    description:
+      tr("Página de status como as do GitHub e da Atlassian: resumo no topo, disponibilidade de 90 dias por sistema (30 ou 60 no celular), incidente em andamento com as atualizações e inscrição por e-mail para avisos."),
+    composition: "UptimeBar · ActivityTimeline · Callout · PageHeader · Badge · Input · Button",
+    ...recipe(StatusPageBlock, "StatusPageBlock", {}, { "StatusPageBlock.tsx": statusPage, "StatusPageBlock.module.css": statusPageCSS }),
   },
   ...(["inline", "drawer"] as const).map((presentation, index) => ({
     id: `conversation-0${index + 1}`,

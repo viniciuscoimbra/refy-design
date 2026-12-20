@@ -6,6 +6,26 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-20
+
+Mobile: `@refy-design/mobile` follows at 1.8.0 with the same eight families.
+
+### Added
+
+- `CompareSlider` (Molecules): before and after comparison with a divider moved by dragging, clicking or keyboard, horizontal or vertical, as in photo editors and renovation stores. The value text says the share of both sides.
+- `VariantPicker` (Molecules): variant choice with color swatch, image or text, with the sold out option crossed out, focusable and read as sold out, as in Amazon, Nike and Shopify.
+- `Countdown` (Molecules): countdown to a date with tabular digits that do not change width, the end announced once and `now` for the same first render on the server and in the browser, as in Amazon and Mercado Livre.
+- `UptimeBar` (Molecules): availability bar with one cell per day, a distinct pattern per state besides color, keyboard navigation and a tooltip per day, as in the status pages of GitHub and Atlassian Statuspage. On narrow screens it shows 60 or 30 days.
+- `StoryViewer` (Organisms) with `StoryRing`: row of people with a ring that tells seen from new and a viewer in a modal dialog with progress per item, auto advance that pauses with Space, while held and when the tab is hidden, as in Instagram and WhatsApp.
+- `Gantt` (Organisms): roadmap in a tree grid with bars by date, progress, milestones, dependencies and the today line, week, month or quarter scale and `selectedId` for the open item, as in Linear, Jira and GitHub Projects.
+- `SeatMap` (Organisms): seat map in a grid where the arrows skip the aisle, with occupied and blocked seats announced and not chosen, a limit and the chosen count announced politely, as in airlines and cinemas.
+- `DiffView` (Organisms): text difference computed locally (lines and changed words) or from ready hunks, with both line numbers, + and − marks besides color, unified or side by side, and long context folded into a button, as in GitHub.
+- Template `product-page-01` (Product page): gallery, variant choice, before and after comparison and an offer with countdown. Template `status-page-01` (Service status): availability per system for 90 days and a recent incident. Template `roadmap-01` (Roadmap): quarter in a Gantt with filters and the item detail in a drawer. Template `seat-select-01` (Choose a seat): seat map with the order summary and the total in the language of the page.
+
+### Changed
+
+- `npm run check` also runs the public tree scan (`scripts/public-tree.mjs --check`), so a forbidden term shows up in CI and not only when promoting a version.
+
 ## [1.16.0] - 2026-12-20
 
 Mobile: `@refy-design/mobile` follows at 1.7.0 with the same nine families and the content per day of `Calendar`.
@@ -461,7 +481,9 @@ First public version.
 
 - `ContentCard` (and its old name `PropertyCard`): `address`, `price` and `priceSuffix` still work and may be removed from 2.0.0 on. Use `subtitle`, `value` and `valueSuffix`.
 
-[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.1...HEAD
+[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.17.0...HEAD
+[1.17.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.16.0...v1.17.0
+[1.16.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.1...v1.16.0
 [1.15.1]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.0...v1.15.1
 [1.15.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.0...v1.14.1

@@ -70,9 +70,17 @@ export type { GalleryImage, ImageGalleryCoreProps, VideoCoreProps, AudioPlayerCo
 export type { NumberInputSize, NumberInputCoreProps, TreeNode, TreeViewCoreProps, BulkAction, BulkActionBarPlacement, BulkActionBarCoreProps, MasonryGap, MasonryCoreProps } from "./curated";
 export type { FilterBarItem, FilterBarCoreProps } from "./filter-bar";
 export type { Reaction, ReactionsSize, ReactionsCoreProps } from "./reactions";
+export type { StoryItemType, StoryItem, StoryUser, StoryRingSize, StoryRingCoreProps, StoryViewerCoreProps } from "./story-viewer";
+export type { DiffLineType, DiffLine, DiffHunk, DiffViewMode, DiffViewCoreProps } from "./diff-view";
+export type { GanttScale, GanttStatus, GanttItem, GanttRange, GanttCoreProps } from "./gantt";
+export type { SeatStatus, Seat, SeatRow, SeatCategoryTone, SeatCategory, SeatMapVariant, SeatMapCoreProps } from "./seat-map";
 export type { PaymentCardBrand, PaymentCardField, PaymentCardError, PaymentCardLayout, PaymentCardValue, PaymentCardInputCoreProps } from "./payment-card-input";
 export type { QRCodeLevel, QRCodeCoreProps } from "./qr-code";
+export type { CompareSliderOrientation, CompareSliderCoreProps } from "./compare-slider";
+export type { VariantOption, VariantPickerType, VariantPickerSize, VariantPickerCoreProps } from "./variant-picker";
 export type { TruncateCoreProps } from "./truncate";
 export type { PasswordStrengthLevel, PasswordRule, PasswordStrengthResult, PasswordInputCoreProps } from "./password-input";
 export type { TagsInputCoreProps } from "./tags-input";
 export type { MentionOption, MentionRef, MentionsCoreProps } from "./mentions";
+export type { CountdownFormat, CountdownVariant, CountdownSize, CountdownTone, CountdownCoreProps } from "./countdown";
+export type { UptimeStatus, UptimeDay, UptimeBarCoreProps } from "./uptime-bar";

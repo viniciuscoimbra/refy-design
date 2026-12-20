@@ -1126,6 +1126,42 @@
       "storyId": "components-molecules-reactions--padrao"
     },
     {
+      "id": "StoryViewer",
+      "label": "StoryViewer",
+      "story": "Padrao",
+      "storyId": "components-organisms-storyviewer--padrao"
+    },
+    {
+      "id": "DiffView",
+      "label": "DiffView",
+      "story": "Padrao",
+      "storyId": "components-organisms-diffview--padrao"
+    },
+    {
+      "id": "Gantt",
+      "label": "Gantt",
+      "story": "Padrao",
+      "storyId": "components-organisms-gantt--padrao"
+    },
+    {
+      "id": "SeatMap",
+      "label": "SeatMap",
+      "story": "Padrao",
+      "storyId": "components-organisms-seatmap--padrao"
+    },
+    {
+      "id": "Countdown",
+      "label": "Countdown",
+      "story": "Padrao",
+      "storyId": "components-molecules-countdown--padrao"
+    },
+    {
+      "id": "UptimeBar",
+      "label": "UptimeBar",
+      "story": "Padrao",
+      "storyId": "components-molecules-uptimebar--padrao"
+    },
+    {
       "id": "PaymentCardInput",
       "label": "PaymentCardInput",
       "story": "Padrao",
@@ -1136,6 +1172,18 @@
       "label": "QRCode",
       "story": "Padrao",
       "storyId": "components-atoms-qrcode--padrao"
+    },
+    {
+      "id": "CompareSlider",
+      "label": "CompareSlider",
+      "story": "Padrao",
+      "storyId": "components-molecules-compareslider--padrao"
+    },
+    {
+      "id": "VariantPicker",
+      "label": "VariantPicker",
+      "story": "Padrao",
+      "storyId": "components-molecules-variantpicker--padrao"
     },
     {
       "id": "TreeView",

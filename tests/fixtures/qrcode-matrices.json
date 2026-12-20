@@ -1,0 +1,109 @@
+{
+  "comment": "Matrizes de referência do QRCode (src/lib/qr.ts), gravadas em 2026-12-20. Cada uma foi desenhada pelo componente e lida de volta pelo BarcodeDetector do Chromium no macOS na mesma data (tests/curated-payment-qrcode.spec.ts). O teste compara o SVG desenhado com estas matrizes em qualquer plataforma; onde o BarcodeDetector existe, também lê o código.",
+  "cases": {
+    "M:https://refy.design": {
+      "version": 2,
+      "level": "M",
+      "mask": 6,
+      "size": 25,
+      "sha256": "1973ee6ee000a35f33bd42aecb088c368cc47bb12678a9d38bfa994b40cb7a0e",
+      "rows": [
+        "1111111010000110001111111",
+        "1000001011001000101000001",
+        "1011101010010111101011101",
+        "1011101001010101101011101",
+        "1011101010000110101011101",
+        "1000001001110110001000001",
+        "1111111010101010101111111",
+        "0000000000101111000000000",
+        "1001111110110101010010111",
+        "1100110011010111000111110",
+        "1111001000101101101001001",
+        "0110010101000100001001111",
+        "0100001101001101101000001",
+        "1011100011100111100010010",
+        "1100001111011101111011111",
+        "1010000101010000000101101",
+        "1001011111100011111110110",
+        "0000000011111110100010110",
+        "1111111011110000101010001",
+        "1000001010101011100010010",
+        "1011101011001111111110001",
+        "1011101010100010011000011",
+        "1011101001101010100011111",
+        "1000001001000010010110111",
+        "1111111011100111101001001"
+      ]
+    },
+    "M:PIX": {
+      "version": 8,
+      "level": "M",
+      "mask": 2,
+      "size": 49,
+      "sha256": "f72bc8b6b4771961c24f42a94bb4de38c876ccb64323b494ccb3a8da5354dd23"
+    },
+    "H:TICKET · Seat A14 · São Paulo · 2026-12-20 · 7F3K9Q": {
+      "version": 6,
+      "level": "H",
+      "mask": 1,
+      "size": 41,
+      "sha256": "cd4ea4f192b5e8ec452493d52cd68e6f2e50bebd5de25cc9832cd2a87f3d14ba"
+    },
+    "M:https://refy.design/login?code=K7P2-Q9XM": {
+      "version": 3,
+      "level": "M",
+      "mask": 2,
+      "size": 29,
+      "sha256": "d656c6e04ea7e6cef250a5fbaec9a490bb1636b0d4b9602de89934986d4670e1"
+    },
+    "L:https://refy.design/docs/components/qrcode": {
+      "version": 3,
+      "level": "L",
+      "mask": 5,
+      "size": 29,
+      "sha256": "72235c98516bde2e613529fcd9d5e3202bbdbb2eb3255bd1949eef363acff3cf"
+    },
+    "M:https://refy.design/docs/components/qrcode": {
+      "version": 3,
+      "level": "M",
+      "mask": 3,
+      "size": 29,
+      "sha256": "139d78594b1385a6e13a5724f9196200a526547c183dc6d34c4505535cc05eba"
+    },
+    "Q:https://refy.design/docs/components/qrcode": {
+      "version": 4,
+      "level": "Q",
+      "mask": 0,
+      "size": 33,
+      "sha256": "582d9e6702f3bf4306c3ccb1a88a580f1397ce3dfc695dfc13f235e60d7dad04"
+    },
+    "H:https://refy.design/docs/components/qrcode": {
+      "version": 5,
+      "level": "H",
+      "mask": 5,
+      "size": 37,
+      "sha256": "21b00b5462a5a95fbe0b3306824116bddfd679d5ebf06524e9bf373ad2959f61"
+    },
+    "M:a×200": {
+      "version": 10,
+      "level": "M",
+      "mask": 1,
+      "size": 57,
+      "sha256": "7fc27d216fc2a9d2f9527ab2573d685e606a89440863f52af3ed0c15cde401c2"
+    },
+    "M:a×990": {
+      "version": 25,
+      "level": "M",
+      "mask": 4,
+      "size": 117,
+      "sha256": "eecd919bbb462c7849f9f22573756c4f6427bfda303c0d1efb7286ed2b1def07"
+    },
+    "L:a×1200": {
+      "version": 25,
+      "level": "L",
+      "mask": 1,
+      "size": 117,
+      "sha256": "2b814275e7e63e8713c2e09ac86257240e2cdd9fd127e7323f5d24ac7aef316b"
+    }
+  }
+}

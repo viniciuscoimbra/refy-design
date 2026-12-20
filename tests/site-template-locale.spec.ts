@@ -48,6 +48,11 @@ for (const [path, expected] of [
   ["templates/store-01", [/R\$\s59,00/]],
   ["templates/stay-search-01", ["Onde ficar", "Datas: 12 de fev. – 15 de fev.", /R\$\s1\.420 por 3 noites/, /R\$\s473 por noite/]],
   ["templates/checkout-01", ["Resumo do pedido", /Pagar R\$\s402,30/, /R\$\s59,00 cada/]],
+  // A oferta conta a partir da abertura da página; o teste confere só textos e datas fixas.
+  ["templates/product-page-01", ["Luminária de mesa Lume", "Acabamento", "Tamanho", /Adicionar à sacola · R\$\s\d{3},00/, "Carvalho natural, acesa"]],
+  ["templates/status-page-01", ["Status do serviço", "Atualizado em 18 de dez. de 2026, 14:20", "Incidente parcial: webhooks com atraso", "4 de 5 sistemas operam normalmente.", "Correção no ar", "Receba avisos de incidentes"]],
+  ["templates/roadmap-01", ["Time de produto · primeiro trimestre", "Atualizado em 17 de fevereiro de 2027", "9 itens · 2 pedem atenção", "Roadmap do produto"]],
+  ["templates/seat-select-01", ["Escolha um assento para cada passageiro", "Sem assento ainda", /Total dos assentos/, /R\$\s0,00/, /Assento 2B, Fileiras da frente, R\$\s119,00, disponível/]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

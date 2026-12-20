@@ -6,6 +6,26 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.17.0] - 2026-12-20
+
+Mobile: `@refy-design/mobile` acompaña en la 1.8.0 con las mismas ocho familias.
+
+### Añadido
+
+- `CompareSlider` (Moléculas): comparación de antes y después con un divisor que se mueve arrastrando, haciendo clic o con el teclado, en horizontal o en vertical, como en editores de fotos y tiendas de reformas. El texto del valor dice la parte de cada lado.
+- `VariantPicker` (Moléculas): elección de variante con muestra de color, imagen o texto, con la opción agotada tachada, que recibe el foco y se lee como agotada, como en Amazon, Nike y Shopify.
+- `Countdown` (Moléculas): cuenta atrás hasta una fecha con dígitos tabulares que no cambian de ancho, el final anunciado una vez y `now` para que el primer render sea igual en el servidor y en el navegador, como en Amazon y Mercado Libre.
+- `UptimeBar` (Moléculas): barra de disponibilidad con una celda por día, un patrón distinto por estado además del color, navegación con el teclado y una sugerencia por día, como en las páginas de estado de GitHub y Atlassian Statuspage. En pantallas estrechas muestra 60 o 30 días.
+- `StoryViewer` (Organismos) con `StoryRing`: fila de personas con un anillo que distingue lo visto de lo nuevo y un visor en un diálogo modal con progreso por elemento y avance automático que se pausa con Espacio, mientras se mantiene pulsado y con la pestaña oculta, como en Instagram y WhatsApp.
+- `Gantt` (Organismos): roadmap en una cuadrícula de árbol con barras por fecha, progreso, hitos, dependencias y la línea de hoy, escala de semana, mes o trimestre y `selectedId` para el elemento abierto, como en Linear, Jira y GitHub Projects.
+- `SeatMap` (Organismos): mapa de asientos en una cuadrícula en la que las flechas saltan el pasillo, con asientos ocupados y bloqueados anunciados y sin elección, un límite y el recuento elegido anunciado con calma, como en aerolíneas y cines.
+- `DiffView` (Organismos): diferencia de texto calculada en el propio dispositivo (líneas y palabras cambiadas) o a partir de fragmentos listos, con los números de las dos versiones, marcas + y − además del color, modo unificado o lado a lado y el contexto largo plegado en un botón, como en GitHub.
+- Plantilla `product-page-01` (Página de producto): galería, elección de variante, comparación de antes y después y oferta con cuenta atrás. Plantilla `status-page-01` (Estado del servicio): disponibilidad de cada sistema en 90 días y un incidente reciente. Plantilla `roadmap-01` (Roadmap): trimestre en un Gantt con filtros y el detalle del elemento en un cajón. Plantilla `seat-select-01` (Elegir asiento): mapa de asientos con el resumen del pedido y el total en el idioma de la página.
+
+### Cambiado
+
+- `npm run check` también ejecuta el escaneo del árbol público (`scripts/public-tree.mjs --check`), para que un término prohibido aparezca en el CI y no solo al promover una versión.
+
 ## [1.16.0] - 2026-12-20
 
 Mobile: `@refy-design/mobile` acompaña en 1.7.0 con las mismas nueve familias y el contenido por día de `Calendar`.
@@ -461,7 +481,9 @@ Primera versión pública.
 
 - `ContentCard` (y su nombre anterior `PropertyCard`): `address`, `price` y `priceSuffix` siguen funcionando y pueden salir a partir de la 2.0.0. Usa `subtitle`, `value` y `valueSuffix`.
 
-[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.1...HEAD
+[Unreleased]: https://github.com/viniciuscoimbra/refy-design/compare/v1.17.0...HEAD
+[1.17.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.16.0...v1.17.0
+[1.16.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.1...v1.16.0
 [1.15.1]: https://github.com/viniciuscoimbra/refy-design/compare/v1.15.0...v1.15.1
 [1.15.0]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/viniciuscoimbra/refy-design/compare/v1.14.0...v1.14.1

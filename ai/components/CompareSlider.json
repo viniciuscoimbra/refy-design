@@ -1,0 +1,215 @@
+{
+  "id": "CompareSlider",
+  "description": "Before and after on top of each other, split by a divider you drag with the mouse, a finger or the arrow keys, for renovation photos and image edits.",
+  "usage": {
+    "howToUse": [
+      "Pass the two versions as `before` and `after`, usually two `<img>` of the same size with their own `alt`; set `aspectRatio` so the frame does not jump while they load.",
+      "People drag the divider with the mouse, a finger or a pen, click anywhere to move it there, or use the arrow keys. `position` goes from 0 to 100 and says how much of the frame shows `before`.",
+      "Use `orientation=\"vertical\"` for tall images, and `beforeLabel` and `afterLabel` for words other than \"Before\" and \"After\" (\"Original\" and \"Edited\"); `showLabels={false}` hides the tags.",
+      "Control it with `position` and `onPositionChange` to add buttons such as \"Show after\"."
+    ],
+    "alternatives": [
+      "Several photos to browse one at a time: ImageGallery or Carousel.",
+      "Two options side by side with their features: ComparisonTable."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves focus to the divider."
+      },
+      {
+        "keys": "`→` `↑` / `←` `↓`",
+        "action": "Moves the divider 1% (10% with `Shift`); when vertical, `↓` moves it down."
+      },
+      {
+        "keys": "`PageUp` / `PageDown`",
+        "action": "Moves the divider 10%."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Shows only the \"after\" or only the \"before\" image."
+      }
+    ]
+  },
+  "collections": [
+    "media"
+  ],
+  "publicName": "CompareSlider",
+  "selected": "Padrao",
+  "import": "import { CompareSlider } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "CompareSlider",
+      "props": [
+        {
+          "name": "before",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The \"before\" layer, usually an image. It sits on the start side (left, or top when vertical)."
+        },
+        {
+          "name": "after",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The \"after\" layer, the same size as `before`. It sits on the end side (right, or bottom when vertical)."
+        },
+        {
+          "name": "position",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Where the divider is, from 0 to 100: how much of the frame shows `before`. Use with `onPositionChange`."
+        },
+        {
+          "name": "defaultPosition",
+          "defaultValue": "50",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Starting position when `position` is not controlled. Default 50."
+        },
+        {
+          "name": "onPositionChange",
+          "type": "((position: number) => void) | undefined",
+          "required": false,
+          "description": "Called with the new position, from 0 to 100, while the divider is dragged, clicked or moved with the keys."
+        },
+        {
+          "name": "orientation",
+          "defaultValue": "\"horizontal\"",
+          "type": "CompareSliderOrientation | undefined",
+          "required": false,
+          "description": "\"vertical\" splits top and bottom. Default \"horizontal\"."
+        },
+        {
+          "name": "beforeLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Tag on the \"before\" side and in the spoken value. Default \"Before\", from the locale."
+        },
+        {
+          "name": "afterLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Tag on the \"after\" side and in the spoken value. Default \"After\", from the locale."
+        },
+        {
+          "name": "showLabels",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the two tags over the images. Default `true`."
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Width divided by height, e.g. 4 / 3. Without it, the frame takes the height of `before`."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the divider. Default \"Before and after\", from the locale."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { CompareSlider } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst raw = { filter: 'grayscale(0.85) brightness(0.8) contrast(0.9)' };\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof CompareSlider>,\n    'before' | 'after' | 'aspectRatio'\n  > = {\n    before: (\n      <img src={photos.homeBalcony} alt=\"Balcony, photo before the edit\" style={raw} />\n    ),\n    after: <img src={photos.homeBalcony} alt=\"Balcony, photo after the edit\" />,\n    aspectRatio: 4 / 3,\n  };\n  return <CompareSlider {...args} />;\n}"
+    },
+    {
+      "id": "Vertical",
+      "label": "Vertical",
+      "description": "",
+      "code": "import { CompareSlider } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst raw = { filter: 'grayscale(0.85) brightness(0.8) contrast(0.9)' };\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof CompareSlider>,\n    'before' | 'after' | 'aspectRatio' | 'orientation'\n  > = {\n    before: (\n      <img src={photos.coverCoast} alt=\"Coast, photo before the edit\" style={raw} />\n    ),\n    after: <img src={photos.coverCoast} alt=\"Coast, photo after the edit\" />,\n    aspectRatio: 1,\n    orientation: 'vertical',\n  };\n  return <CompareSlider {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { CompareSlider } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst raw = { filter: 'grayscale(0.85) brightness(0.8) contrast(0.9)' };\nfunction ControlledDemo() {\n  const [position, setPosition] = useState(50);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <CompareSlider\n        before={\n          <img\n            src={photos.homeStudio}\n            alt=\"Studio, photo before the edit\"\n            style={raw}\n          />\n        }\n        after={<img src={photos.homeStudio} alt=\"Studio, photo after the edit\" />}\n        aspectRatio={4 / 3}\n        position={position}\n        onPositionChange={setPosition}\n      />\n      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setPosition(0)}>\n          Show after\n        </Button>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setPosition(50)}>\n          Reset\n        </Button>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setPosition(100)}>\n          Show before\n        </Button>\n        <output\n          style={{ marginInlineStart: 'auto', fontVariantNumeric: 'tabular-nums' }}\n        >\n          {Math.round(position)}%\n        </output>\n      </div>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledDemo />;\n}"
+    },
+    {
+      "id": "RotulosProprios",
+      "label": "Custom labels",
+      "description": "",
+      "code": "import { CompareSlider } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst raw = { filter: 'grayscale(0.85) brightness(0.8) contrast(0.9)' };\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof CompareSlider>,\n    | 'before'\n    | 'after'\n    | 'aspectRatio'\n    | 'beforeLabel'\n    | 'afterLabel'\n    | 'defaultPosition'\n  > = {\n    before: (\n      <img src={photos.homePenthouse} alt=\"Penthouse, original photo\" style={raw} />\n    ),\n    after: <img src={photos.homePenthouse} alt=\"Penthouse, edited photo\" />,\n    aspectRatio: 16 / 9,\n    beforeLabel: 'Original',\n    afterLabel: 'Edited',\n    defaultPosition: 30,\n  };\n  return <CompareSlider {...args} />;\n}"
+    },
+    {
+      "id": "SemRotulos",
+      "label": "Without labels",
+      "description": "",
+      "code": "import { CompareSlider } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst raw = { filter: 'grayscale(0.85) brightness(0.8) contrast(0.9)' };\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof CompareSlider>,\n    'before' | 'after' | 'aspectRatio' | 'showLabels'\n  > = {\n    before: <img src={photos.shopVase} alt=\"Vase, photo before the edit\" style={raw} />,\n    after: <img src={photos.shopVase} alt=\"Vase, photo after the edit\" />,\n    aspectRatio: 1,\n    showLabels: false,\n  };\n  return <CompareSlider {...args} />;\n}"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "id": "VariantPicker",
+  "description": "Color and size of a product as one-stop radio groups: color swatches or size boxes, the chosen value in the title, and sold-out options crossed out.",
+  "usage": {
+    "howToUse": [
+      "Use one per attribute on a product page: `type=\"swatch\"` for colors, with `color` (or `image` for a pattern) from the product data, and the default `type=\"text\"` for sizes.",
+      "Keep the choice in state with `value` and `onChange`; the title shows it next to `label` (\"Color: Navy\").",
+      "Mark out-of-stock options with `unavailable`: they stay in the list, crossed out, focusable and read as \"sold out\", but cannot be chosen.",
+      "For color and size together, work out the sold-out combinations in your app from the chosen color, and clear the size when it no longer exists.",
+      "Set `allowUnavailable` to let people pick a sold-out option and offer \"notify me\"; use `hint` for short notes such as \"Only 2 left\"."
+    ],
+    "alternatives": [
+      "Picking a plan or an option with a description: ChoiceCard.",
+      "A few fixed options that are not product variants: Segmented or RadioGroup.",
+      "Many sizes or variants in a long list: Select."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the group, on the chosen option, and out of it in one stop."
+      },
+      {
+        "keys": "`→` `↓` / `←` `↑`",
+        "action": "Moves to the next or previous option and chooses it; a sold-out option only gets the focus."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to the first or last option."
+      },
+      {
+        "keys": "`Space`",
+        "action": "Chooses the option in focus."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "VariantPicker",
+  "selected": "Padrao",
+  "import": "import { VariantPicker } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "VariantPicker",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the group, shown above it with the chosen value: \"Color: Navy\"."
+        },
+        {
+          "name": "options",
+          "type": "VariantOption[]",
+          "required": true,
+          "description": "The choices, in order."
+        },
+        {
+          "name": "type",
+          "defaultValue": "\"text\"",
+          "type": "VariantPickerType | undefined",
+          "required": false,
+          "description": "\"swatch\" draws color circles; \"text\" draws boxes with the label, for sizes. Default \"text\"."
+        },
+        {
+          "name": "value",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "Chosen `value`, or `null` for none. Use with `onChange`."
+        },
+        {
+          "name": "defaultValue",
+          "defaultValue": "null",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "Starting choice when `value` is not controlled."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the `value` of the option the person chose."
+        },
+        {
+          "name": "allowUnavailable",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Lets the person choose a sold-out option, e.g. to sign up for \"notify me\". Default `false`."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the whole group."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "VariantPickerSize | undefined",
+          "required": false,
+          "description": "Option size. \"sm\" fits a product card. Default \"md\"."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { VariantOption } from '@refy-design/web';\nimport { VariantPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst colors: VariantOption[] = [\n  { value: 'navy', label: 'Navy', color: '#1f2a44' },\n  { value: 'white', label: 'White', color: '#ffffff' },\n  { value: 'sage', label: 'Sage', color: '#9caf88' },\n  { value: 'terracotta', label: 'Terracotta', color: '#c56a4a', unavailable: true },\n  { value: 'mustard', label: 'Mustard', color: '#d9a520', hint: 'Only 2 left' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VariantPicker>,\n    'label' | 'type' | 'options' | 'defaultValue'\n  > = { label: 'Color', type: 'swatch', options: colors, defaultValue: 'navy' };\n  return <VariantPicker {...args} />;\n}"
+    },
+    {
+      "id": "Tamanhos",
+      "label": "Sizes",
+      "description": "",
+      "code": "import type { VariantOption } from '@refy-design/web';\nimport { VariantPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst sizes: VariantOption[] = [\n  { value: 'pp', label: 'XS' },\n  { value: 'p', label: 'S' },\n  { value: 'm', label: 'M' },\n  { value: 'g', label: 'L', unavailable: true },\n  { value: 'gg', label: 'XL' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VariantPicker>,\n    'label' | 'type' | 'options' | 'defaultValue'\n  > = { label: 'Size', type: 'text', options: sizes, defaultValue: null };\n  return <VariantPicker {...args} />;\n}"
+    },
+    {
+      "id": "CorETamanho",
+      "label": "Color and size",
+      "description": "",
+      "code": "import type { VariantOption } from '@refy-design/web';\nimport { VariantPicker } from '@refy-design/web';\nimport { useState } from 'react';\nconst stock: Record<string, string[]> = {\n  navy: ['38', '39', '40', '42'],\n  white: ['39', '40', '41'],\n  sage: ['38', '41', '42'],\n};\nconst shoeColors: VariantOption[] = [\n  { value: 'navy', label: 'Navy', color: '#1f2a44' },\n  { value: 'white', label: 'White', color: '#ffffff' },\n  { value: 'sage', label: 'Sage', color: '#9caf88' },\n];\nfunction ColorAndSizeDemo() {\n  const [color, setColor] = useState<string | null>('navy');\n  const [size, setSize] = useState<string | null>(null);\n  const available = color ? stock[color] : [];\n  const shoeSizes: VariantOption[] = ['38', '39', '40', '41', '42'].map((n) => ({\n    value: n,\n    label: n,\n    unavailable: !available.includes(n),\n  }));\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-5)', maxWidth: 360 }}>\n      <VariantPicker\n        label=\"Color\"\n        type=\"swatch\"\n        options={shoeColors}\n        value={color}\n        onChange={(next) => {\n          setColor(next);\n          if (size && !stock[next].includes(size)) setSize(null);\n        }}\n      />\n      <VariantPicker label=\"Size\" options={shoeSizes} value={size} onChange={setSize} />\n    </div>\n  );\n}\nexport function Example() {\n  return <ColorAndSizeDemo />;\n}"
+    },
+    {
+      "id": "AviseMe",
+      "label": "Notify me",
+      "description": "",
+      "code": "import type { VariantOption } from '@refy-design/web';\nimport { VariantPicker } from '@refy-design/web';\nimport { useState } from 'react';\nconst sizes: VariantOption[] = [\n  { value: 'pp', label: 'XS' },\n  { value: 'p', label: 'S' },\n  { value: 'm', label: 'M' },\n  { value: 'g', label: 'L', unavailable: true },\n  { value: 'gg', label: 'XL' },\n];\nfunction NotifyDemo() {\n  const [size, setSize] = useState<string | null>('m');\n  const soldOut = sizes.find((option) => option.value === size)?.unavailable;\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 360 }}>\n      <VariantPicker\n        label=\"Size\"\n        options={sizes}\n        value={size}\n        onChange={setSize}\n        allowUnavailable\n      />\n      <p\n        role=\"status\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {soldOut\n          ? 'Sold out in this size. We can email you when it is back.'\n          : 'In stock, ships tomorrow.'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <NotifyDemo />;\n}"
+    },
+    {
+      "id": "Estampas",
+      "label": "Pattern swatches",
+      "description": "",
+      "code": "import { VariantPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  shopNotebook: 'https://refy.design/demo/loja-caderno.webp',\n  shopBlanket: 'https://refy.design/demo/loja-manta.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VariantPicker>,\n    'label' | 'type' | 'options' | 'defaultValue'\n  > = {\n    label: 'Fabric',\n    type: 'swatch',\n    options: [\n      { value: 'blanket', label: 'Woven', image: photos.shopBlanket },\n      { value: 'notebook', label: 'Linen', image: photos.shopNotebook },\n      { value: 'vase', label: 'Clay', image: photos.shopVase, unavailable: true },\n    ],\n    defaultValue: 'blanket',\n  };\n  return <VariantPicker {...args} />;\n}"
+    },
+    {
+      "id": "Pequeno",
+      "label": "Small",
+      "description": "",
+      "code": "import type { VariantOption } from '@refy-design/web';\nimport { VariantPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst colors: VariantOption[] = [\n  { value: 'navy', label: 'Navy', color: '#1f2a44' },\n  { value: 'white', label: 'White', color: '#ffffff' },\n  { value: 'sage', label: 'Sage', color: '#9caf88' },\n  { value: 'terracotta', label: 'Terracotta', color: '#c56a4a', unavailable: true },\n  { value: 'mustard', label: 'Mustard', color: '#d9a520', hint: 'Only 2 left' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VariantPicker>,\n    'label' | 'type' | 'options' | 'defaultValue' | 'size'\n  > = {\n    label: 'Color',\n    type: 'swatch',\n    options: colors,\n    defaultValue: 'navy',\n    size: 'sm',\n  };\n  return <VariantPicker {...args} />;\n}"
+    }
+  ]
+}

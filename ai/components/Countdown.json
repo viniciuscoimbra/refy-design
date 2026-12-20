@@ -1,0 +1,200 @@
+{
+  "id": "Countdown",
+  "description": "Countdown to the end of an offer or a launch, as in Amazon and Mercado Livre: inline or in boxes with the unit names, screen readers hear the time left once a minute, and the end is announced once.",
+  "usage": {
+    "howToUse": [
+      "Use it for an offer, a launch or a reservation that ends at a set time: pass `to` as a Date, an ISO string or a timestamp, and `label` with what ends (\"Offer ends in\").",
+      "`variant=\"boxes\"` puts each unit in a box with its name below (\"3 days\", \"1 hour\"), in the plural of the locale; `inline` fits a line of text or a product card.",
+      "`format=\"auto\"` shows days only while one day or more is left; `hms` and `ms` keep the same units until the end.",
+      "Screen readers do not hear every second: the timer's name says \"Ends in 2 hours and 5 minutes\" and changes once a minute, and the end is announced once with `completedLabel`.",
+      "Use `onComplete` to hide the offer or release the reservation. It also runs when `to` is already in the past.",
+      "When the page is rendered on the server, pass `now` with the same time on both sides so the first render matches; the clock takes over in the browser."
+    ],
+    "alternatives": [
+      "How long ago something happened, or a date: show it as text with the date.",
+      "Progress of a task with a known end: ProgressBar."
+    ],
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "The countdown does not receive focus; it is read with the text around it."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "Countdown",
+  "selected": "Padrao",
+  "import": "import { Countdown } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "Countdown",
+      "props": [
+        {
+          "name": "to",
+          "type": "string | number | Date",
+          "required": true,
+          "description": "When the countdown ends: a Date, an ISO string or a timestamp in milliseconds."
+        },
+        {
+          "name": "now",
+          "type": "string | number | Date | undefined",
+          "required": false,
+          "description": "The current time for the first render, so server and browser show the same value. The clock takes over after mounting."
+        },
+        {
+          "name": "format",
+          "defaultValue": "\"auto\"",
+          "type": "CountdownFormat | undefined",
+          "required": false,
+          "description": "Units shown. Default \"auto\"."
+        },
+        {
+          "name": "variant",
+          "defaultValue": "\"inline\"",
+          "type": "CountdownVariant | undefined",
+          "required": false,
+          "description": "Default \"inline\"."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text before the time, also read by screen readers, e.g. \"Offer ends in\"."
+        },
+        {
+          "name": "completedLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text shown and announced once when the time is up. Default \"Ended\"."
+        },
+        {
+          "name": "onComplete",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called once when the time is up, also when `to` is already in the past."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "CountdownSize | undefined",
+          "required": false,
+          "description": "Default \"md\"."
+        },
+        {
+          "name": "tone",
+          "defaultValue": "\"neutral\"",
+          "type": "CountdownTone | undefined",
+          "required": false,
+          "description": "Color of the digits or boxes. Default \"neutral\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Countdown } from '@refy-design/web';\nconst inFromNow = (ms: number) => new Date(Date.now() + ms);\nconst HOUR = 3600 * 1000;\nexport function Example() {\n  return (\n    <Countdown to={inFromNow(2 * HOUR + 5 * 60 * 1000 + 9000)} label=\"Offer ends in\" />\n  );\n}"
+    },
+    {
+      "id": "Caixas",
+      "label": "Boxes",
+      "description": "",
+      "code": "import { Countdown } from '@refy-design/web';\nconst inFromNow = (ms: number) => new Date(Date.now() + ms);\nconst HOUR = 3600 * 1000;\nexport function Example() {\n  return (\n    <Countdown\n      to={inFromNow(3 * 24 * HOUR + 4 * HOUR + 12 * 60 * 1000)}\n      variant=\"boxes\"\n      format=\"dhms\"\n      label=\"Launch in\"\n    />\n  );\n}"
+    },
+    {
+      "id": "OfertaRelampago",
+      "label": "Flash deal",
+      "description": "",
+      "code": "import { Countdown } from '@refy-design/web';\nconst inFromNow = (ms: number) => new Date(Date.now() + ms);\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)', maxWidth: 360 }}>\n      <strong>Wireless headphones · 40% off</strong>\n      <Countdown\n        to={inFromNow(45 * 60 * 1000 + 30 * 1000)}\n        format=\"hms\"\n        variant=\"boxes\"\n        tone=\"danger\"\n        size=\"sm\"\n        label=\"Deal ends in\"\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "AoTerminar",
+      "label": "When it ends",
+      "description": "",
+      "code": "import { Countdown } from '@refy-design/web';\nimport { useState } from 'react';\nconst inFromNow = (ms: number) => new Date(Date.now() + ms);\nfunction EndingDemo() {\n  const [to] = useState(() => inFromNow(8000));\n  const [open, setOpen] = useState(true);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>\n      <Countdown\n        to={to}\n        format=\"ms\"\n        tone=\"warn\"\n        label=\"Reserved for\"\n        completedLabel=\"Reservation expired\"\n        onComplete={() => setOpen(false)}\n      />\n      <span>\n        {open\n          ? 'Your seats are held until the timer ends.'\n          : 'The seats went back on sale.'}\n      </span>\n    </div>\n  );\n}\nexport function Example() {\n  return <EndingDemo />;\n}"
+    },
+    {
+      "id": "Tamanhos",
+      "label": "Sizes",
+      "description": "",
+      "code": "import { Countdown } from '@refy-design/web';\nconst inFromNow = (ms: number) => new Date(Date.now() + ms);\nconst HOUR = 3600 * 1000;\nexport function Example() {\n  const to = inFromNow(26 * HOUR);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <Countdown to={to} size=\"sm\" />\n      <Countdown to={to} />\n      <Countdown to={to} size=\"lg\" tone=\"success\" />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Idiomas",
+      "label": "Languages",
+      "description": "",
+      "code": "import { Countdown } from '@refy-design/web';\nimport { LocaleProvider } from '@refy-design/web';\nconst inFromNow = (ms: number) => new Date(Date.now() + ms);\nconst HOUR = 3600 * 1000;\nexport function Example() {\n  const to = inFromNow(25 * HOUR + 61 * 1000);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      {['en', 'pt-BR', 'es'].map((locale) => (\n        <LocaleProvider key={locale} locale={locale}>\n          <Countdown to={to} variant=\"boxes\" data-locale={locale} />\n        </LocaleProvider>\n      ))}\n    </div>\n  );\n}"
+    }
+  ]
+}

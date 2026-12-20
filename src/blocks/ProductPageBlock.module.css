@@ -1,0 +1,193 @@
+.page {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-6) var(--space-10);
+  min-width: 0;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-1);
+}
+.bag svg {
+  width: 20px;
+  height: 20px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  min-width: 0;
+}
+.media,
+.compare,
+.buy {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.compare {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-6);
+  align-items: center;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+.compareText {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-width: 0;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The "before" side simulates the dimmer at its lowest setting on the same photo. */
+.dimmed {
+  filter: brightness(0.45) saturate(0.85);
+}
+.brand {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  line-height: 1.15;
+  color: var(--ink-1);
+}
+.subtitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  color: var(--ink-1);
+}
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.price {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+.was {
+  color: var(--ink-2);
+  font-size: var(--text-md);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.text {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.details {
+  display: grid;
+  gap: var(--space-5);
+}
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  max-width: 640px;
+}
+.specs div {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.specs dt {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+.specs dd {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+}
+.reviews {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 720px;
+}
+.review {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+.reviewText {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.reviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+}
+
+/* Photos first, then the buy box, in the same order as Tab. */
+@media (max-width: 860px) {
+  .layout,
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .page {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+    gap: var(--space-6);
+  }
+  .specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
