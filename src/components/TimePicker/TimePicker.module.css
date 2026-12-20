@@ -1,0 +1,118 @@
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--field-label-gap, 6px);
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-body);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.time {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-label-gap, 6px);
+  width: 16ch;
+  min-width: 0;
+  max-width: 100%;
+}
+.sm .time { width: 14ch; }
+
+.shell {
+  position: relative;
+  width: 100%;
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: calc(var(--field-height, 38px) - 2 * var(--field-border-width, 1px));
+  padding: 0 var(--space-3);
+}
+.sm .inputWrap { height: calc(var(--button-height-sm, 28px) - 2 * var(--field-border-width, 1px)); padding: 0 var(--space-2); }
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sm .icon { width: 14px; height: 14px; }
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink-1);
+  font-family: var(--field-font-family, var(--font-body));
+  font-size: var(--field-font-size, var(--text-sm));
+  font-variant-numeric: tabular-nums;
+}
+.input:disabled { cursor: not-allowed; }
+
+/* A lista mede a si mesma: offsetTop das opções conta a partir dela. */
+.list {
+  position: relative;
+  max-height: 232px;
+  overscroll-behavior: contain;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--duration-instant) var(--ease-out);
+}
+.active { background: var(--surface-2, var(--surface-container-high)); }
+.selected { color: var(--primary-ink); font-weight: var(--weight-semi); }
+.check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zone { min-width: 0; max-width: 100%; }
+
+.help,
+.local {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+.helpError { color: var(--critical); }
+/* A região viva existe desde o início para anunciar; vazia, a margem negativa anula o gap. */
+.local:empty { margin-top: calc(-1 * var(--field-label-gap, 6px)); }
+.local { color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .option { transition: none; }
+}

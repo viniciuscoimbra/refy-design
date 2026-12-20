@@ -533,6 +533,25 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | — | The logo does not receive focus. When it links to the home page, the link receives it. |
+#### QRCode
+
+[API and examples](../ai/components/QRCode.json)
+
+How to use:
+
+- Use it for a Pix BR Code, a ticket, a boarding pass or a link to continue on the phone. `value` is the text to encode; `label` says what scanning it does ("Pix QR code to pay R$ 10.00").
+- The code is dark on a light plate in every theme, with a quiet zone of `margin` modules (4 by default). Keep it at 160 px or more on screens that people scan from a distance.
+- With `icon`, the level goes to H and a light plate in the center holds the mark; keep it small and high contrast.
+- Next to a Pix code, also show the copy-and-paste text with a copy button: many people pay on the same phone that shows the code.
+
+Choose something else:
+
+- A link that people tap on the same device: a Button or a link.
+- A short code people type: show it as text, with Kbd or CodeBlock.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Passes over the code: it is an image, not a control. |
 #### Kbd
 
 [API and examples](../ai/components/Kbd.json)
@@ -599,6 +618,27 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | — | Prose does not receive focus. Its links do. |
+#### Truncate
+
+[API and examples](../ai/components/Truncate.json)
+
+How to use:
+
+- Use it for a long description, review or bio inside a card or a page, where the first lines are enough to decide: pass the text as `children` and `lines` (default 3).
+- The "Show more" button only appears when the text really goes past `lines`; short text shows whole with no button. On the server it renders without the button until the browser measures.
+- Use `moreLabel` and `lessLabel` to name what opens ("Read the full review"), and `fade` to soften the end of the last line.
+- With links or bold inside, use `as="div"` when the text has blocks; a hidden link that gets the focus while closed opens the text.
+
+Choose something else:
+
+- Sections with a title that open and close: Accordion or Collapsible.
+- A whole article: Prose, with no cut.
+- A single line with an ellipsis, such as a file name: CSS `text-overflow` and a Tooltip with the full name.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Goes to "Show more" or "Show less". |
+| `Enter` / `Space` | Opens or closes the text; the focus stays on the button. |
 ### Structure and composition
 
 #### Divider
@@ -796,6 +836,32 @@ Choose something else:
 | `Enter` / `Space` | Runs the focused action. |
 | `Esc` | Clears the selection, the same as "Clear selection". |
 
+#### Reactions
+
+[API and examples](../ai/components/Reactions.json)
+
+How to use:
+
+- Put it under a message, comment or post: pass `reactions` with `emoji`, `count` and `reacted`, and update them in `onToggle`. Each one is a toggle button that adds or removes the person's reaction.
+- Pass `users` so the tooltip says who reacted ("Ana, Bruno and 3 more"), and `label` for emojis whose spoken name is unclear.
+- With `onAdd`, an "Add reaction" button opens a grid of common emojis; pass `options` to offer your own set, such as votes.
+- On a busy thread, set `max` so only the first reactions show and the rest stay behind "+N". Counts follow the locale ("1,280" in English, "1.280" in Portuguese).
+- Use `disabled` to show the reactions without letting people change them, as in an archived thread.
+
+Choose something else:
+
+- A score from one to five: Rating.
+- Picking one option among a few fixed ones: Segmented or ToggleGroup.
+- A short follow-up question after an answer: FollowUp.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the reactions, "+N" and "Add reaction". |
+| `Enter` or `Space` | Adds or removes your reaction, or opens the emoji picker. |
+| `←` `→` `↑` `↓` in the picker | Moves between the emojis. |
+| `Home` / `End` | Goes to the first or last emoji of the row in the picker. |
+| `Esc` | Closes the picker and puts the focus back on "Add reaction". |
+
 ### Forms and choices
 
 #### Combobox
@@ -846,6 +912,76 @@ Choose something else:
 | `Enter` | Selects or clears the highlighted option. |
 | `Backspace` | With the search empty, removes the last choice. |
 | `Escape` or `Tab` | Closes the list. |
+#### Mentions
+
+[API and examples](../ai/components/Mentions.json)
+
+How to use:
+
+- Use it for comments, messages and notes where people tag someone: pass `options` with `id` and `label`, and the list opens when `@` is typed at the start of a word.
+- For a big directory, pass `onSearch(query, trigger)` instead of `options`; it may return a Promise, and the list shows "Loading…" until it settles.
+- For people and channels in the same field, pass `trigger={["@", "#"]}` and answer each trigger in `onSearch`.
+- Save the mentions from `onChange(value, mentions)`: each one has the option `id` and its `start` and `end` in the text, ready to notify or to link.
+- To edit a saved comment, pass the text in `defaultValue` with the same `options`: the names already in it come back highlighted.
+
+Choose something else:
+
+- One person picked from a list, with no free text: Combobox.
+- Several people picked as chips: Multiselect.
+- Free text with no mentions: Textarea.
+
+| Key | What it does |
+|---|---|
+| `@` | Opens the suggestions; what follows filters them, ignoring accents and case. |
+| `↓` `↑` | Moves between suggestions. |
+| `Enter` / `Tab` | Inserts the highlighted suggestion. |
+| `Esc` | Closes the suggestions and keeps the text. |
+| `Backspace` / `Delete` | Inside a mention, removes the whole mention. |
+#### PasswordInput
+
+[API and examples](../ai/components/PasswordInput.json)
+
+How to use:
+
+- Use it for every password field. To sign in, the default is enough: `autoComplete` is "current-password" and password managers fill it.
+- To create or change a password, add `showStrength` and the `rules` your service requires ("At least 8 characters", "One number"); `autoComplete` becomes "new-password" and each rule shows as met or not while typing.
+- The strength comes from `passwordStrength`, a local function with no dependency: length, kinds of characters, repeats and common passwords. Use it on the server too, but keep the real check there.
+- The eye button shows the password without taking the focus from the field, and a warning appears while Caps Lock is on. Screen readers hear the strength after a pause in typing, not on every key.
+
+Choose something else:
+
+- A one-time code sent by SMS or email: Otp.
+- Any other text: Input.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Goes from the field to the eye button. |
+| `Enter` / `Space` | On the eye button, shows or hides the password. |
+#### TagsInput
+
+[API and examples](../ai/components/TagsInput.json)
+
+How to use:
+
+- Use it for labels, topics, skills or a list of emails: each entry becomes a tag with Enter, comma or Tab, and pasting "a, b, c" creates three.
+- Pass `validate` to refuse a tag with a message (an invalid email, for example); refused text stays in the field to fix. Duplicates are refused unless `allowDuplicates`, and `max` limits how many.
+- With `suggestions`, a filtered list opens under the field; tags already added leave the list and new ones are still accepted.
+- Keep the list in `value` with `onChange` to save it; screen readers hear "design added" and "design removed".
+
+Choose something else:
+
+- Choices only from a fixed list: Multiselect.
+- One choice from a list: Combobox or Select.
+- Filters that turn on and off above a list: Chip.
+
+| Key | What it does |
+|---|---|
+| `Enter` / `,` / `Tab` | Turns the typed text into a tag; on an open list, Enter adds the highlighted suggestion. |
+| `Backspace` | With the field empty, goes to the last tag; pressed again, removes it. |
+| `←` `→` | Moves between the tags and back to the field. |
+| `Delete` | Removes the focused tag. |
+| `↓` `↑` | Opens the suggestions and moves between them. |
+| `Esc` | Closes the suggestions. |
 #### PhoneInput
 
 [API and examples](../ai/components/PhoneInput.json)
@@ -864,6 +1000,27 @@ Choose something else:
 |---|---|
 | `Tab` | Moves from the country to the number. |
 | `↓` or `↑` on the country | Changes the country, as in a browser select. |
+#### PaymentCardInput
+
+[API and examples](../ai/components/PaymentCardInput.json)
+
+How to use:
+
+- Use it on a checkout page for card number, expiry and security code. Read `complete` and the digits in `onChange`, and hand them to your payment provider's tokenization; the component stores nothing, calls nothing and its inputs have no `name`, so a form does not post them.
+- The brand comes from the first digits and sets the grouping (Amex 4-6-5) and the code length (Amex 4 digits). Luhn and the expiry date are checked on the device; errors appear only after leaving a field.
+- Add `showName` when your provider asks for the name on the card. Put the amount and the pay button outside, and show the provider's refusal in `error`.
+- In stories and tests, use only public test numbers such as 4242 4242 4242 4242.
+
+Choose something else:
+
+- A one-time code sent by SMS or e-mail: Otp.
+- Pix, boleto or another method without card data: ChoiceCard to pick the method, and QRCode for the Pix code.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through number, expiry, code and name. |
+| `Backspace` in an empty field | Goes back to the previous field. |
+| Typing the last digit | Moves on to the next field when the field is complete and valid. |
 #### PostalCodeInput
 
 [API and examples](../ai/components/PostalCodeInput.json)
@@ -1150,6 +1307,7 @@ How to use:
 - Use `mode="range"` for start and end, with `numberOfMonths={2}` so both fit side by side.
 - Block the days that cannot be chosen with `min` and `max`.
 - Set `weekStartsOn` and `locale` for the country of the people using it.
+- To show a price per night or another short note under each day, pass `dayInfo`. Write `label` the way it should be read ("R$ 420 per night") and use `tone: "positive"` for the cheapest days.
 
 Choose something else:
 
@@ -1223,6 +1381,30 @@ Choose something else:
 | `Enter` or `Space` | Opens the calendar. |
 | Calendar keys | Same as Calendar. Choosing a day closes it and returns focus to the field. |
 | `Escape` | Closes the calendar without changing the date. |
+#### TimePicker
+
+[API and examples](../ai/components/TimePicker.json)
+
+How to use:
+
+- Use it for a time inside a form: start of a meeting, pickup time, opening hours.
+- The value is always `"HH:mm"` in 24h; the field shows it as the language writes it, `21:00` in pt-BR and `9:00 PM` in en.
+- People can type `9`, `930`, `9:30` or `21h`, or pick from the list. Set `step` for the gap between times in the list and `min` and `max` for the allowed range.
+- For meetings across countries, pass `timeZone` and `timeZones`: the list shows each zone with its name and offset, such as `GMT-3`. Turn on `showLocalTime` to show the same time in the zone of the person's device.
+
+Choose something else:
+
+- Only a date: DatePicker or Calendar.
+- Day and time of a booking, with the free slots: SchedulePicker.
+- A duration, such as 30 minutes: NumberInput or Select.
+
+| Key | What it does |
+|---|---|
+| `↓` or `↑` | Opens the list on the current time, then moves one time. |
+| `PageUp` or `PageDown` | With the list open, moves one hour. |
+| `Home` or `End` | With the list open, goes to the first or last time; closed, moves the cursor in the text. |
+| `Enter` | Applies the time in focus in the list, or the typed time. |
+| `Esc` | Closes the list and drops what was typed. |
 ### Navigation
 
 #### Breadcrumb
@@ -2249,6 +2431,30 @@ Choose something else:
 | `Tab` | Moves through the answers and the back and next buttons. |
 | `↓` or `↑` | Changes the answer, as in RadioGroup. |
 | `Enter` | Goes to the next question. |
+
+#### FilterBar
+
+[API and examples](../ai/components/FilterBar.json)
+
+How to use:
+
+- Put it above search results with the filters people use most: a pill without `content` is a toggle ("Free cancellation"); a pill with `content` opens a popover, such as a price range.
+- Pass `value` with the chosen value in words; the pill shows "Price: up to $500" and counts as active.
+- Put the full set of filters in `moreFilters`: "More filters" shows how many are on and opens a drawer with "Clear all" and "Show N results". Keep `resultCount` up to date while people change the filters.
+- With `onClear`, a "Clear" button appears while a filter is on. Use `sticky` on long result pages so the bar stays at the top.
+- The row scrolls sideways when the pills do not fit; the page itself never scrolls sideways, even at 375 px.
+
+Choose something else:
+
+- A single choice among a few options that changes the whole view: Segmented or Tabs.
+- Filters inside a data table: the column filters of Table.
+- A search box that suggests filters while typing: IntentComposer.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the pills, "Clear" and "More filters"; the row scrolls to show the pill in focus. |
+| `Enter` or `Space` | Turns a filter on or off, or opens its popover. |
+| `Esc` | Closes the popover or the drawer and puts the focus back where it was. |
 ### Feedback and states
 
 #### GuidedTour

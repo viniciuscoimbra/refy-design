@@ -6,7 +6,8 @@
       "Use it when the calendar stays open on the screen: booking, availability, a period for a report.",
       "Use `mode=\"range\"` for start and end, with `numberOfMonths={2}` so both fit side by side.",
       "Block the days that cannot be chosen with `min` and `max`.",
-      "Set `weekStartsOn` and `locale` for the country of the people using it."
+      "Set `weekStartsOn` and `locale` for the country of the people using it.",
+      "To show a price per night or another short note under each day, pass `dayInfo`. Write `label` the way it should be read (\"R$ 420 per night\") and use `tone: \"positive\"` for the cheapest days."
     ],
     "alternatives": [
       "A date inside a form, where the calendar opens from a field: DatePicker.",
@@ -132,6 +133,12 @@
           "description": "Month label: \"long\" uses the language format (\"October 2026\"); \"compact\" joins only month and year (\"October 2026\"). Default \"long\"."
         },
         {
+          "name": "dayInfo",
+          "type": "((date: Date) => CalendarDayInfo | undefined) | undefined",
+          "required": false,
+          "description": "Content under each day's number, such as the price per night. Return `undefined` for days without it. Without this prop the calendar keeps its usual size."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -188,6 +195,12 @@
       "label": "Compact month label",
       "description": "Compact month label: month and year only, without the connector the long format adds in some languages.",
       "code": "import { Calendar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Calendar>,\n    'mode' | 'locale' | 'monthLabelStyle' | 'defaultValue'\n  > = {\n    mode: 'single',\n    locale: 'pt-BR',\n    monthLabelStyle: 'compact',\n    defaultValue: new Date(2026, 9, 14),\n  };\n  return <Calendar {...args} />;\n}"
+    },
+    {
+      "id": "PricePerNight",
+      "label": "Price per night",
+      "description": "Price per night under each day, as in Airbnb and Booking. The cheapest nights stand out; days before the minimum stay disabled.",
+      "code": "import { Calendar } from '@refy-design/web';\nimport type { DateRange } from '@refy-design/web';\nimport { useState } from 'react';\nconst nightly = (date: Date) => 380 + ((date.getDate() * 7) % 6) * 40;\nconst brl = new Intl.NumberFormat('pt-BR', {\n  style: 'currency',\n  currency: 'BRL',\n  maximumFractionDigits: 0,\n});\nexport function Example() {\n  const args = {};\n  const [range, setRange] = useState<DateRange>({\n    start: new Date(2026, 11, 18),\n    end: new Date(2026, 11, 21),\n  });\n  return (\n    <Calendar\n      {...args}\n      mode=\"range\"\n      numberOfMonths={2}\n      defaultMonth={new Date(2026, 11, 1)}\n      min={new Date(2026, 11, 5)}\n      value={range}\n      onChange={(v) => setRange(v as DateRange)}\n      dayInfo={(date) => {\n        const price = nightly(date);\n        const text = brl.format(price);\n        return {\n          text,\n          label: `${text} per night`,\n          tone: price === 380 ? 'positive' : 'default',\n        };\n      }}\n    />\n  );\n}"
     }
   ]
 }

@@ -6,6 +6,28 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.16.0] - 2026-12-20
+
+Mobile: o `@refy-design/mobile` acompanha na 1.7.0 com as mesmas nove famílias e o conteúdo por dia do `Calendar`.
+
+### Adicionado
+
+- `Truncate` (Átomos): texto longo cortado depois de algumas linhas, com "Ver mais" e "Ver menos", como no Airbnb e na Amazon. O botão só aparece quando o texto passa de fato do limite, e um link escondido pelo corte abre o texto quando recebe o foco.
+- `PasswordInput` (Moléculas): campo de senha com mostrar e ocultar, aviso de Caps Lock, regras e medidor de força, como no Stripe e na Shopify. A força é calculada no próprio aparelho (`passwordStrength`) e anunciada com calma quando muda.
+- `TimePicker` (Moléculas): campo de horário no formato do idioma ativo (24 h ou AM/PM) que aceita "930" ou "21h", com seletor de fuso opcional, nome e deslocamento tirados do `Intl`, e o equivalente no horário local, como no Calendly e no Linear.
+- `FilterBar` (Organismos): linha de pílulas de filtro com o valor escolhido no rótulo e "Mais filtros" numa gaveta com a contagem de resultados, como no Airbnb, na Amazon e no Booking.
+- `PaymentCardInput` (Moléculas): número do cartão com bandeira, validade e CVV, como no Stripe. Agrupa pela bandeira, confere o Luhn, avança sozinho entre os campos, mostra erro só depois de sair do campo e não põe `name` nos campos; nada é enviado nem guardado.
+- `TagsInput` (Moléculas): texto digitado vira etiqueta com Enter, vírgula ou colando, com sugestões, validação, limite e remoção pelo teclado, como no GitHub e no Linear.
+- `Mentions` (Moléculas): campo de texto em que `@` (ou outro gatilho, como `#`) abre a lista de pessoas para mencionar, filtrada sem acento; a menção fica destacada e sai inteira ao apagar, como no Slack e no GitHub.
+- `Reactions` (Moléculas): reações com emoji e contagem, quem reagiu numa dica e um seletor para adicionar, como no Slack e no GitHub.
+- `QRCode` (Átomos): QR Code em SVG para Pix, ingresso e login, com codificador próprio (níveis L, M, Q e H, versões 1 a 25), zona de silêncio e ícone opcional no centro; módulos escuros sobre fundo claro em todo tema.
+- O `Calendar` ganha `dayInfo`: conteúdo curto embaixo de cada dia, como o preço por noite, que também entra no nome acessível do dia, como no Airbnb e no Booking. Sem a prop, o calendário não muda.
+- Template `stay-search-01` (Busca de estadia): barra de filtros, calendário com preço por noite, mapa e cards das estadias. Template `checkout-01` (Checkout): resumo do pedido com quantidades, pagamento com cartão e Pix com QR Code.
+
+### Alterado
+
+- O deploy do site (`promote.mjs publicar`) e o workflow do MCP remoto usam o login da Cloudflare do refy guardado em `~/.refy-wrangler`, e não o login global da máquina.
+
 ## [1.15.1] - 2026-12-19
 
 Mobile: o `@refy-design/mobile` não acompanha e segue na 1.6.0; só na web: o idioma da prévia dos templates no site.

@@ -1,0 +1,237 @@
+{
+  "id": "Mentions",
+  "description": "Text field where @ opens suggestions at the cursor, as in Slack and GitHub: the chosen name becomes a highlighted mention, and deleting into it removes the whole mention.",
+  "usage": {
+    "howToUse": [
+      "Use it for comments, messages and notes where people tag someone: pass `options` with `id` and `label`, and the list opens when `@` is typed at the start of a word.",
+      "For a big directory, pass `onSearch(query, trigger)` instead of `options`; it may return a Promise, and the list shows \"Loading…\" until it settles.",
+      "For people and channels in the same field, pass `trigger={[\"@\", \"#\"]}` and answer each trigger in `onSearch`.",
+      "Save the mentions from `onChange(value, mentions)`: each one has the option `id` and its `start` and `end` in the text, ready to notify or to link.",
+      "To edit a saved comment, pass the text in `defaultValue` with the same `options`: the names already in it come back highlighted."
+    ],
+    "alternatives": [
+      "One person picked from a list, with no free text: Combobox.",
+      "Several people picked as chips: Multiselect.",
+      "Free text with no mentions: Textarea."
+    ],
+    "keyboard": [
+      {
+        "keys": "`@`",
+        "action": "Opens the suggestions; what follows filters them, ignoring accents and case."
+      },
+      {
+        "keys": "`↓` `↑`",
+        "action": "Moves between suggestions."
+      },
+      {
+        "keys": "`Enter` / `Tab`",
+        "action": "Inserts the highlighted suggestion."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Closes the suggestions and keeps the text."
+      },
+      {
+        "keys": "`Backspace` / `Delete`",
+        "action": "Inside a mention, removes the whole mention."
+      }
+    ]
+  },
+  "collections": [
+    "conversation"
+  ],
+  "publicName": "Mentions",
+  "selected": "Padrao",
+  "import": "import { Mentions } from '@refy-design/web';",
+  "composition": [
+    "Avatar"
+  ],
+  "api": [
+    {
+      "name": "Mentions",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the outer wrapper."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label above the field, also its accessible name. E.g. \"Comment\"."
+        },
+        {
+          "name": "value",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Controlled text."
+        },
+        {
+          "name": "defaultValue",
+          "defaultValue": "\"\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Initial text (uncontrolled). Mentions of known `options` in it are recognized."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string, mentions: MentionRef[]) => void) | undefined",
+          "required": false,
+          "description": "Called on every change with the text and the mentions it holds, in order."
+        },
+        {
+          "name": "trigger",
+          "defaultValue": "\"@\"",
+          "type": "string | string[] | undefined",
+          "required": false,
+          "description": "Characters that open the list. Default \"@\". Pass a list for more, e.g. `[\"@\", \"#\"]`."
+        },
+        {
+          "name": "options",
+          "type": "MentionOption[] | undefined",
+          "required": false,
+          "description": "Fixed suggestions, filtered by what follows the trigger, ignoring accents and case."
+        },
+        {
+          "name": "onSearch",
+          "type": "((query: string, trigger: string) => MentionOption[] | Promise<MentionOption[]>) | undefined",
+          "required": false,
+          "description": "Looks up suggestions for the typed text and trigger; may return a Promise. Takes the place of `options`."
+        },
+        {
+          "name": "maxSuggestions",
+          "defaultValue": "8",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Most suggestions shown at once. Default 8."
+        },
+        {
+          "name": "rows",
+          "defaultValue": "3",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Visible lines before the field scrolls. Default 3."
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Most characters. Shows a counter; a mention that does not fit is not inserted."
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text shown while the field is empty."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text below the field."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error below the field; colors the border."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the field."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { MentionOption } from '@refy-design/web';\nimport { Mentions } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst people: MentionOption[] = [\n  {\n    id: 'ana',\n    label: 'Ana Souza',\n    description: '@ana · Design',\n    avatar: photos.personAna,\n  },\n  {\n    id: 'bruno',\n    label: 'Bruno Lima',\n    description: '@bruno · Frontend',\n    avatar: photos.personBruno,\n  },\n  {\n    id: 'clara',\n    label: 'Clara Mendes',\n    description: '@clara · Product',\n    avatar: photos.personClara,\n  },\n  { id: 'joao', label: 'João Pereira', description: '@joao · Backend' },\n  { id: 'mariana', label: 'Mariana Costa', description: '@mariana · Support' },\n  { id: 'pedro', label: 'Pedro Alves', description: '@pedro · Data' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Mentions>,\n    'label' | 'options' | 'placeholder'\n  > = { label: 'Comment', options: people, placeholder: 'Type @ to mention someone' };\n  return <Mentions {...args} />;\n}"
+    },
+    {
+      "id": "ComentarioPR",
+      "label": "Pull request comment",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport type { MentionOption } from '@refy-design/web';\nimport type { MentionRef } from '@refy-design/web';\nimport { Mentions } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst people: MentionOption[] = [\n  {\n    id: 'ana',\n    label: 'Ana Souza',\n    description: '@ana · Design',\n    avatar: photos.personAna,\n  },\n  {\n    id: 'bruno',\n    label: 'Bruno Lima',\n    description: '@bruno · Frontend',\n    avatar: photos.personBruno,\n  },\n  {\n    id: 'clara',\n    label: 'Clara Mendes',\n    description: '@clara · Product',\n    avatar: photos.personClara,\n  },\n  { id: 'joao', label: 'João Pereira', description: '@joao · Backend' },\n  { id: 'mariana', label: 'Mariana Costa', description: '@mariana · Support' },\n  { id: 'pedro', label: 'Pedro Alves', description: '@pedro · Data' },\n];\nexport function Example() {\n  const [mentions, setMentions] = useState<MentionRef[]>([\n    { id: 'ana', label: 'Ana Souza', trigger: '@', start: 0, end: 10 },\n    { id: 'bruno', label: 'Bruno Lima', trigger: '@', start: 15, end: 26 },\n  ]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 560 }}>\n      <Mentions\n        label=\"Review comment\"\n        options={people}\n        rows={4}\n        maxLength={500}\n        hint=\"Mentioned people get a notification.\"\n        defaultValue=\"@Ana Souza and @Bruno Lima, the empty state still shows the old copy. Can you take a look before we merge?\"\n        onChange={(_, refs) => setMentions(refs)}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        Notified: {mentions.length ? mentions.map((m) => m.label).join(', ') : 'nobody'}\n      </p>\n      <div>\n        <Button size=\"sm\">Post comment</Button>\n      </div>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "DoisGatilhos",
+      "label": "People and channels",
+      "description": "",
+      "code": "import type { MentionOption } from '@refy-design/web';\nimport { Mentions } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst channels: MentionOption[] = [\n  { id: 'design', label: 'design', description: 'Reviews and critiques' },\n  { id: 'frontend', label: 'frontend', description: 'Web and mobile' },\n  { id: 'releases', label: 'releases', description: 'What shipped' },\n  { id: 'support', label: 'support', description: 'Customer questions' },\n];\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst people: MentionOption[] = [\n  {\n    id: 'ana',\n    label: 'Ana Souza',\n    description: '@ana · Design',\n    avatar: photos.personAna,\n  },\n  {\n    id: 'bruno',\n    label: 'Bruno Lima',\n    description: '@bruno · Frontend',\n    avatar: photos.personBruno,\n  },\n  {\n    id: 'clara',\n    label: 'Clara Mendes',\n    description: '@clara · Product',\n    avatar: photos.personClara,\n  },\n  { id: 'joao', label: 'João Pereira', description: '@joao · Backend' },\n  { id: 'mariana', label: 'Mariana Costa', description: '@mariana · Support' },\n  { id: 'pedro', label: 'Pedro Alves', description: '@pedro · Data' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Mentions>,\n    'label' | 'options' | 'placeholder' | 'trigger' | 'hint' | 'onSearch'\n  > = {\n    label: 'Message',\n    options: undefined,\n    placeholder: 'Type @ for people or # for channels',\n    trigger: ['@', '#'],\n    hint: '@ mentions a person; # links a channel.',\n    onSearch: (query: string, trigger: string) => {\n      const list = trigger === '#' ? channels : people;\n      const q = query\n        .normalize('NFD')\n        .replace(/\\p{Diacritic}/gu, '')\n        .toLowerCase();\n      return list.filter((item) =>\n        item.label\n          .normalize('NFD')\n          .replace(/\\p{Diacritic}/gu, '')\n          .toLowerCase()\n          .includes(q),\n      );\n    },\n  };\n  return <Mentions {...args} />;\n}"
+    },
+    {
+      "id": "BuscaRemota",
+      "label": "Remote search",
+      "description": "",
+      "code": "import type { MentionOption } from '@refy-design/web';\nimport { Mentions } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst people: MentionOption[] = [\n  {\n    id: 'ana',\n    label: 'Ana Souza',\n    description: '@ana · Design',\n    avatar: photos.personAna,\n  },\n  {\n    id: 'bruno',\n    label: 'Bruno Lima',\n    description: '@bruno · Frontend',\n    avatar: photos.personBruno,\n  },\n  {\n    id: 'clara',\n    label: 'Clara Mendes',\n    description: '@clara · Product',\n    avatar: photos.personClara,\n  },\n  { id: 'joao', label: 'João Pereira', description: '@joao · Backend' },\n  { id: 'mariana', label: 'Mariana Costa', description: '@mariana · Support' },\n  { id: 'pedro', label: 'Pedro Alves', description: '@pedro · Data' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Mentions>,\n    'label' | 'options' | 'placeholder' | 'rows' | 'onSearch'\n  > = {\n    label: 'Assign to',\n    options: undefined,\n    placeholder: 'Type @ and a name',\n    rows: 2,\n    onSearch: (query: string) =>\n      new Promise<MentionOption[]>((resolve) => {\n        const q = query\n          .normalize('NFD')\n          .replace(/\\p{Diacritic}/gu, '')\n          .toLowerCase();\n        setTimeout(\n          () =>\n            resolve(\n              people.filter((p) =>\n                p.label\n                  .normalize('NFD')\n                  .replace(/\\p{Diacritic}/gu, '')\n                  .toLowerCase()\n                  .includes(q),\n              ),\n            ),\n          600,\n        );\n      }),\n  };\n  return <Mentions {...args} />;\n}"
+    },
+    {
+      "id": "Estados",
+      "label": "States",
+      "description": "",
+      "code": "import type { MentionOption } from '@refy-design/web';\nimport { Mentions } from '@refy-design/web';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst people: MentionOption[] = [\n  {\n    id: 'ana',\n    label: 'Ana Souza',\n    description: '@ana · Design',\n    avatar: photos.personAna,\n  },\n  {\n    id: 'bruno',\n    label: 'Bruno Lima',\n    description: '@bruno · Frontend',\n    avatar: photos.personBruno,\n  },\n  {\n    id: 'clara',\n    label: 'Clara Mendes',\n    description: '@clara · Product',\n    avatar: photos.personClara,\n  },\n  { id: 'joao', label: 'João Pereira', description: '@joao · Backend' },\n  { id: 'mariana', label: 'Mariana Costa', description: '@mariana · Support' },\n  { id: 'pedro', label: 'Pedro Alves', description: '@pedro · Data' },\n];\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)', maxWidth: 560 }}>\n      <Mentions\n        label=\"Reply\"\n        options={people}\n        defaultValue=\"Thanks @Clara Mendes\"\n        maxLength={30}\n      />\n      <Mentions\n        label=\"Note\"\n        options={people}\n        defaultValue=\"\"\n        error=\"Write a note before sending.\"\n      />\n      <Mentions\n        label=\"Locked comment\"\n        options={people}\n        defaultValue=\"Approved by @Pedro Alves\"\n        disabled\n      />\n    </div>\n  );\n}"
+    }
+  ]
+}

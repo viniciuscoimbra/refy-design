@@ -1,0 +1,237 @@
+{
+  "id": "TagsInput",
+  "description": "Field where typed text becomes tags with Enter, comma or Tab, as in GitHub and Linear: paste a list, remove with Backspace, limit, check each tag and offer suggestions.",
+  "usage": {
+    "howToUse": [
+      "Use it for labels, topics, skills or a list of emails: each entry becomes a tag with Enter, comma or Tab, and pasting \"a, b, c\" creates three.",
+      "Pass `validate` to refuse a tag with a message (an invalid email, for example); refused text stays in the field to fix. Duplicates are refused unless `allowDuplicates`, and `max` limits how many.",
+      "With `suggestions`, a filtered list opens under the field; tags already added leave the list and new ones are still accepted.",
+      "Keep the list in `value` with `onChange` to save it; screen readers hear \"design added\" and \"design removed\"."
+    ],
+    "alternatives": [
+      "Choices only from a fixed list: Multiselect.",
+      "One choice from a list: Combobox or Select.",
+      "Filters that turn on and off above a list: Chip."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Enter` / `,` / `Tab`",
+        "action": "Turns the typed text into a tag; on an open list, Enter adds the highlighted suggestion."
+      },
+      {
+        "keys": "`Backspace`",
+        "action": "With the field empty, goes to the last tag; pressed again, removes it."
+      },
+      {
+        "keys": "`←` `→`",
+        "action": "Moves between the tags and back to the field."
+      },
+      {
+        "keys": "`Delete`",
+        "action": "Removes the focused tag."
+      },
+      {
+        "keys": "`↓` `↑`",
+        "action": "Opens the suggestions and moves between them."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Closes the suggestions."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "TagsInput",
+  "selected": "Padrao",
+  "import": "import { TagsInput } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "TagsInput",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the outer wrapper."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label above the field, also its accessible name. E.g. \"Labels\"."
+        },
+        {
+          "name": "hideLabel",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Hides `label` from the screen and keeps it for screen readers."
+        },
+        {
+          "name": "value",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Controlled list of tags."
+        },
+        {
+          "name": "defaultValue",
+          "defaultValue": "[]",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Tags at first (uncontrolled). Default `[]`."
+        },
+        {
+          "name": "onChange",
+          "type": "((tags: string[]) => void) | undefined",
+          "required": false,
+          "description": "Called with the new list when a tag is added or removed."
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text inside the empty field, e.g. \"Add a label\"."
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Most tags allowed. Past it the field says the limit was reached."
+        },
+        {
+          "name": "allowDuplicates",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Accepts the same tag twice. Default `false` (comparison ignores case)."
+        },
+        {
+          "name": "validate",
+          "type": "((tag: string) => string | undefined) | undefined",
+          "required": false,
+          "description": "Checks a tag before it is added; return a message to refuse it and show the message."
+        },
+        {
+          "name": "suggestions",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Known tags offered in a list under the field; the field still accepts new ones."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text below the field."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error below the field; colors the border."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the field and the remove buttons."
+        },
+        {
+          "name": "type",
+          "type": "HTMLInputTypeAttribute | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { TagsInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof TagsInput>,\n    'label' | 'placeholder' | 'defaultValue'\n  > = {\n    label: 'Labels',\n    placeholder: 'Add a label',\n    defaultValue: ['design', 'accessibility'],\n  };\n  return <TagsInput {...args} />;\n}"
+    },
+    {
+      "id": "Sugestoes",
+      "label": "Suggestions",
+      "description": "",
+      "code": "import { TagsInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst labels = [\n  'bug',\n  'design',\n  'documentation',\n  'accessibility',\n  'performance',\n  'good first issue',\n  'help wanted',\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof TagsInput>,\n    'label' | 'placeholder' | 'defaultValue' | 'suggestions' | 'hint'\n  > = {\n    label: 'Labels',\n    placeholder: 'Add a label',\n    defaultValue: ['bug'],\n    suggestions: labels,\n    hint: 'Pick a known label or type a new one.',\n  };\n  return <TagsInput {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "",
+      "code": "import { TagsInput } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [tags, setTags] = useState<string[]>(['react', 'css']);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>\n      <TagsInput\n        label=\"Skills\"\n        value={tags}\n        onChange={setTags}\n        placeholder=\"Type and press Enter\"\n      />\n      <p style={{ margin: 0 }}>Tags: {tags.length ? tags.join(', ') : 'none'}</p>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Validacao",
+      "label": "Validation and limit",
+      "description": "",
+      "code": "import { TagsInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof TagsInput>,\n    'label' | 'placeholder' | 'defaultValue' | 'max' | 'hint' | 'validate'\n  > = {\n    label: 'Invite by email',\n    placeholder: 'name@example.com',\n    defaultValue: ['ana@example.com'],\n    max: 3,\n    hint: 'Up to 3 people. Paste a list separated by commas.',\n    validate: (tag: string) =>\n      /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tag)\n        ? undefined\n        : `${tag} is not a valid email`,\n  };\n  return <TagsInput {...args} />;\n}"
+    },
+    {
+      "id": "Estados",
+      "label": "States",
+      "description": "",
+      "code": "import { TagsInput } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <TagsInput\n        label=\"Topics\"\n        defaultValue={['travel']}\n        error=\"Add at least two topics\"\n      />\n      <TagsInput label=\"Locked\" defaultValue={['finance', 'q4']} disabled />\n    </div>\n  );\n}"
+    }
+  ]
+}

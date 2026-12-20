@@ -204,6 +204,10 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com leitor de tela, o gráfico é `adjustable`: deslizar para cima ou para baixo anda item a item e lê o valor; tocar duas vezes seleciona. A tabela "Ver dados de" abre num Collapsible nas famílias novas; `dataTable="screen-reader"` não mostra a tabela, porque o nativo não tem tabela só para leitor de tela.
 
+**TimePicker.** Sem setas, PageUp, PageDown, Home, End e Esc: o campo aceita digitação ("9", "930", "21h") e um botão ao lado abre a lista de horários, rolada até o atual, em que cada horário é um botão de 44 pt. Exibição em pt-BR (24h) por padrão; `locale` muda o relógio. O fuso usa o Select nativo (folha modal). As regras de leitura, formato e fuso (`src/pure/time.ts`) são cópia de `src/components/TimePicker/time.ts`, e o teste falha se divergirem. O nome do fuso vem de `timeZoneName: "longGeneric"` do `Intl`; num motor sem essa opção (Hermes antigo), cai na cidade do id ("Sao Paulo").
+
+**Calendar com `dayInfo`.** A célula passa de 44 para 58 pt de altura e o círculo vira um retângulo arredondado com o número e o texto. O leitor de tela ouve a data por extenso e depois o `label` ("sexta-feira, 18 de dezembro de 2026, R$ 380 por noite"); na web o nome começa pelo número e pelo texto visíveis (WCAG 2.5.3). Sem a prop, nada muda.
+
 **NumberInput.** Sem PageUp, PageDown, Home e End: no leitor de tela o campo é ajustável e deslizar para cima ou para baixo muda um passo. O texto segue o pt-BR (vírgula decimal), não o locale do aparelho. `hideLabel` tira o rótulo da tela e o deixa no `accessibilityLabel`.
 
 **TreeView.** Sem setas, `*` e busca ao digitar: cada linha é um botão que abre a pasta e escolhe o item, e o leitor de tela ouve nome, nível, posição, aberto ou fechado e selecionado. Linhas com 44 pt de altura para o toque.
@@ -211,6 +215,22 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 **BulkActionBar.** Sem Esc e sem `returnFocusRef`: o RN não tem foco de teclado para devolver. `placement="floating"` fica no rodapé do pai (posição absoluta), não da tela.
 
 **Masonry.** Cada item mede a própria altura e vai para a coluna mais baixa; a web usa a grade com linhas de 4 px. "Carregar mais" não leva o foco ao primeiro item novo.
+
+**FilterBar.** A linha rola com o dedo, sem as setas e a sombra das bordas da web. A gaveta abre sempre de baixo (`side="bottom"`), e "Limpar" fica só nela quando há `moreFilters`. A pílula com `content` mostra "▾" no texto e é botão para o leitor de tela; o "Mais filtros" leva o número no texto ("Mais filtros · 2"). Texto fixo em português e número no formato pt-BR.
+
+**Reactions.** Sem setas no seletor: cada emoji é um botão de 44 pt que o leitor de tela percorre. Quem reagiu vai para o `accessibilityHint` e para o tooltip do toque longo, não para o hover. Sem o movimento da contagem ao mudar. "+N" mostra o resto sem mover o foco. Texto fixo em português e contagem no formato pt-BR.
+
+**PaymentCardInput.** A lógica pura (bandeira, Luhn, grupos, validade) é uma cópia idêntica de `src/components/PaymentCardInput/card.ts` em `src/pure/card.ts`: o pacote só compartilha os contratos com a web, não código. O teste do pacote reprova se as cópias divergirem. Uma linha ou empilhado pela largura medida no `onLayout` (520 pt), no lugar da container query. O erro de cada campo vai no `accessibilityHint` do campo e no texto abaixo; a bandeira entra no `accessibilityLabel` do número. Textos em pt-BR fixos, como nas outras famílias do Mobile.
+
+**QRCode.** O codificador é uma cópia idêntica de `src/lib/qr.ts` em `src/pure/qr.ts`, conferida pelo teste do pacote. Desenho com `react-native-svg`, sem `shape-rendering` (o RN não tem a propriedade). O ícone central fica numa `View` sobre o SVG e sai da árvore de acessibilidade; o leitor de tela ouve só `label` como imagem.
+
+**Truncate.** Corta com `numberOfLines`; uma cópia invisível e sem limite (fora da acessibilidade) mede as linhas com `onTextLayout`, que no iOS e no Android responde diferente com o texto cortado. Sem `as`. O esmaecido é um degradê até `--surface` por cima da última linha, não máscara: em fundo de outra cor, troque o fundo ou desligue `fade`. Textos "Ver mais" e "Ver menos" em pt-BR.
+
+**PasswordInput.** Sem aviso de Caps Lock: o RN não informa o estado da tecla. O olho é `togglebutton` com `checked` e nome fixo "Mostrar senha", como o `aria-pressed` da web. A força usa a mesma função da web (`passwordStrength.ts`, cópia conferida em `parity.test.tsx`) e é anunciada por `announceForAccessibility` depois de 800 ms sem digitar. `autoComplete` vira também `textContentType` (`password` ou `newPassword`) para o iOS. Textos em pt-BR.
+
+**TagsInput.** Sem Tab e sem setas entre etiquetas: o teclado do celular não tem essas teclas. "Enter" do teclado (`onSubmitEditing`) e vírgula criam; apagar com o campo vazio marca a última e, de novo, remove. As sugestões são botões abaixo do campo (até 6), sem `listbox`. "Adicionada" e "removida" saem por `announceForAccessibility`. Textos em pt-BR.
+
+**Mentions.** Sem setas, Enter, Tab e Esc: a lista abre acima do campo (o teclado ocupa a parte de baixo) e cada sugestão é uma opção que se toca. A contagem sai por `accessibilityLiveRegion` e, no iOS, por `announceForAccessibility`. A menção fica destacada no próprio TextInput (filhos `Text`), sem camada espelho; o estado aberto vai em `accessibilityState.expanded`, já que o RN não tem `aria-activedescendant`. Textos em pt-BR.
 
 **Rating.** Sem setas, Home e End: cada estrela é um rádio que o leitor de tela percorre. Sem o aumento da estrela no hover.
 

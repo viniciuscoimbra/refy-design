@@ -38,7 +38,7 @@ const purposeGroups = [
   [
     "feedback",
     "Confirmar estado do controle sem deslocar a página",
-    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar",
+    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput",
   ],
   [
     "navigation",
@@ -48,7 +48,7 @@ const purposeGroups = [
   [
     "context",
     "Revelar superfície na origem e sair para a mesma origem",
-    "FabMenu Combobox Multiselect WorkspaceSwitcher UserMenu HelpMenu Menu NotificationBell Tooltip Popover HoverCard HelpField ContextMenu DatePicker ColorField Menubar NavigationMenu Citation",
+    "FabMenu Combobox Multiselect WorkspaceSwitcher UserMenu HelpMenu Menu NotificationBell Tooltip Popover HoverCard HelpField ContextMenu DatePicker TimePicker ColorField Menubar NavigationMenu Citation FilterBar Reactions Mentions",
   ],
   [
     "orientation",
@@ -93,7 +93,7 @@ const purposeGroups = [
   [
     "stable",
     "Apresentação estável; sem efeito de entrada obrigatório",
-    "Badge Avatar BrandLogo Kbd Divider AspectRatio Bubble Direction Label Marker ScrollArea Prose AvatarGroup PersonCell Card EmptyState CodeBlock PageHeader SectionHeader StickyBar StickyFooter PlanCard BillingCard ConnectorCard DangerZone Item Quote EntityCard LinkCard",
+    "Badge Avatar BrandLogo Kbd Divider AspectRatio Bubble Direction Label Marker ScrollArea Prose AvatarGroup PersonCell Card EmptyState CodeBlock PageHeader SectionHeader StickyBar StickyFooter PlanCard BillingCard ConnectorCard DangerZone Item Quote EntityCard LinkCard QRCode Truncate",
   ],
 ];
 const purposes = new Map();

@@ -4,7 +4,7 @@ import type { ViewProps } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import type { BulkAction, BulkActionBarCoreProps, BulkActionBarPlacement } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
-import { baseText } from "../primitives";
+import { baseText, hitSlopFor } from "../primitives";
 import { Button } from "./Button";
 import { IconButton } from "./IconButton";
 import { Menu } from "./Menu";
@@ -37,7 +37,7 @@ export function BulkActionBar({ count, total, actions, onAction, onClear, onSele
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", gap: 12, flexShrink: 1 }}>
         <Text accessibilityLiveRegion="polite" style={baseText(t, { size: t.pick<number>("--text-sm"), color: "--ink-1", weight: "--weight-semi" })}>{selected(count)}</Text>
         {onSelectAll && total != null && count < total && (
-          <Pressable accessibilityRole="button" onPress={onSelectAll} hitSlop={12}>
+          <Pressable accessibilityRole="button" onPress={onSelectAll} hitSlop={hitSlopFor(24)} style={{ minHeight: 24, justifyContent: "center" }}>
             <Text style={{ ...baseText(t, { size: t.pick<number>("--text-sm"), color: "--primary-ink", weight: "--weight-medium" }), textDecorationLine: "underline" }}>Selecionar todos os {total}</Text>
           </Pressable>
         )}

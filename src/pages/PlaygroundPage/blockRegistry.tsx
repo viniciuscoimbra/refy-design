@@ -46,6 +46,12 @@ import filesCSS from "../../blocks/FilesBlock.module.css?raw";
 import { InspirationBlock } from "../../blocks/InspirationBlock";
 import inspiration from "../../blocks/InspirationBlock.tsx?raw";
 import inspirationCSS from "../../blocks/InspirationBlock.module.css?raw";
+import { StaySearchBlock } from "../../blocks/StaySearchBlock";
+import staySearch from "../../blocks/StaySearchBlock.tsx?raw";
+import staySearchCSS from "../../blocks/StaySearchBlock.module.css?raw";
+import { CheckoutBlock } from "../../blocks/CheckoutBlock";
+import checkout from "../../blocks/CheckoutBlock.tsx?raw";
+import checkoutCSS from "../../blocks/CheckoutBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -125,6 +131,8 @@ function recipe<P extends object>(
     "BentoBlock",
     "FilesBlock",
     "InspirationBlock",
+    "StaySearchBlock",
+    "CheckoutBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -263,6 +271,15 @@ export const blockRegistry = [
       tr("Vitrine com filtro por categoria e sacola lateral: quantidades, frete grátis a partir de R$ 300 e total."),
     composition: "PageHeader · Card · Drawer · Segmented · Button · IconButton · Badge · EmptyState",
     ...recipe(StoreBlock, "StoreBlock", {}, { "StoreBlock.tsx": store, "StoreBlock.module.css": storeCSS }),
+  },
+  {
+    id: "checkout-01",
+    title: tr("Checkout"),
+    category: "store",
+    description:
+      tr("Pagamento de pedido como Stripe e Mercado Pago: resumo com quantidades, subtotal, frete e total, e escolha entre cartão e Pix com QR Code e copiar código. Pagar só habilita com o cartão completo; nada é cobrado nem enviado."),
+    composition: "PaymentCardInput · QRCode · NumberInput · Segmented · Button · PageHeader · Callout · ToastRegion",
+    ...recipe(CheckoutBlock, "CheckoutBlock", {}, { "CheckoutBlock.tsx": checkout, "CheckoutBlock.module.css": checkoutCSS }),
   },
   {
     id: "order-01",
@@ -475,6 +492,19 @@ export const blockRegistry = [
       tr("Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos."),
     composition: "Masonry · Segmented · IconButton · Avatar",
     ...recipe(InspirationBlock, "InspirationBlock", {}, { "InspirationBlock.tsx": inspiration, "InspirationBlock.module.css": inspirationCSS }),
+  },
+  {
+    id: "stay-search-01",
+    title: tr("Busca de estadia"),
+    category: "discovery",
+    description:
+      tr("Busca de hospedagem como Airbnb e Booking: pílulas de filtro com faixa de preço e gaveta de mais filtros, calendário com preço por noite, mapa com o preço de cada estadia e cartões com nota e total das noites escolhidas. Cartão e marcador se destacam juntos."),
+    composition: "FilterBar · Calendar · D3Chart (geo) · EntityCard · Range · Drawer · Segmented · Checkbox",
+    ...recipe(StaySearchBlock, "StaySearchBlock", {}, {
+      "StaySearchBlock.tsx": staySearch,
+      "StaySearchBlock.module.css": staySearchCSS,
+      "neighborhoods.geojson.ts": neighborhoods,
+    }),
   },
   {
     id: "bento-01",

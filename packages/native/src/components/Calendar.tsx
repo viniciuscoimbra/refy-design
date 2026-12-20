@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import Svg, { Path } from "react-native-svg";
-import type { CalendarCoreProps, CalendarMode, DateRange } from "@refy-design/web/contracts";
+import type { CalendarCoreProps, CalendarDayInfo, CalendarDayTone, CalendarMode, DateRange } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { hitSlopFor } from "../primitives";
 
-export type { CalendarMode, DateRange };
+export type { CalendarDayInfo, CalendarDayTone, CalendarMode, DateRange };
 export interface CalendarProps extends CalendarCoreProps {
   style?: StyleProp<ViewStyle>;
 }
@@ -53,7 +53,7 @@ const Chevron = ({ d, color }: { d: string; color: string }) => (
  * Calendário de um dia ou de um intervalo. Mesmo contrato e mesmas regras da web; no toque
  * cada dia é um alvo de 44 pt (a web usa 36), então o mês ocupa 308 pt em vez de 252.
  */
-export function Calendar({ mode = "single", value, defaultValue, onChange, numberOfMonths = 1, fixedWeeks = true, month, defaultMonth, onMonthChange, min, max, weekStartsOn = 0, locale = "pt-BR", monthLabelStyle = "long", style }: CalendarProps) {
+export function Calendar({ mode = "single", value, defaultValue, onChange, numberOfMonths = 1, fixedWeeks = true, month, defaultMonth, onMonthChange, min, max, weekStartsOn = 0, locale = "pt-BR", monthLabelStyle = "long", dayInfo, style }: CalendarProps) {
   const t = useRefy();
   const [singleInternal, setSingleInternal] = useState<Date | null>(mode === "single" && defaultValue instanceof Date ? defaultValue : null);
   const [rangeInternal, setRangeInternal] = useState<DateRange>(mode === "range" && isRange(defaultValue) ? defaultValue : { start: null, end: null });
@@ -98,9 +98,20 @@ export function Calendar({ mode = "single", value, defaultValue, onChange, numbe
   const navSize = t.pick<number>("--calendar-nav-size", 30);
   const daySize = t.pick<number>("--calendar-day-size", 30);
   const cell = 44;
+  // Com `dayInfo` a célula cresce para caber o texto abaixo do número; sem ele, nada muda.
+  const cellHeight = dayInfo ? 58 : cell;
   const sm = t.pick<number>("--text-sm", 13);
   const soft = t.pick<string>("--primary-soft");
   const line = t.pick<string>("--line");
+
+  // Cor do texto do dia: no intervalo e no selecionado segue o número; "positive" usa --ok-ink.
+  const infoColor = (tone: CalendarDayTone | undefined, s: { disabled: boolean; isSel: boolean; inBand: boolean }) =>
+    s.disabled ? t.pick<string>("--legacy-line", "--line")
+      : s.isSel ? t.pick<string>("--button-primary-foreground", "--on-primary")
+      : s.inBand ? t.pick<string>("--primary-ink")
+      : tone === "positive" ? t.pick<string>("--ok-ink")
+      : tone === "muted" ? t.pick<string>("--ink-3")
+      : t.pick<string>("--ink-2");
 
   const nav = (label: string, d: string, onPress: () => void) => (
     <Pressable
@@ -142,28 +153,34 @@ export function Calendar({ mode = "single", value, defaultValue, onChange, numbe
           const disabled = isDisabled(d);
           const isToday = sameDay(d, today);
           const { isSel, isStart, isEnd, inBand } = dayState(d);
+          const info = dayInfo && !outside ? dayInfo(d) : undefined;
           const color = disabled ? t.pick<string>("--legacy-line", "--line") : isSel ? t.pick<string>("--button-primary-foreground", "--on-primary") : inBand || isToday ? t.pick<string>("--primary-ink") : outside ? t.pick<string>("--ink-4") : ink1;
           return (
             <Pressable
               key={d.toISOString()}
               accessibilityRole="button"
-              accessibilityLabel={dayName.format(d)}
+              accessibilityLabel={info ? `${dayName.format(d)}, ${info.label ?? info.text}` : dayName.format(d)}
               accessibilityState={{ selected: isSel, disabled }}
               disabled={disabled}
               onPress={() => select(d)}
-              style={{ width: `${100 / 7}%`, height: cell, alignItems: "center", justifyContent: "center" }}
+              style={{ width: `${100 / 7}%`, height: cellHeight, alignItems: "center", justifyContent: "center" }}
             >
               {({ pressed }) => (<>
                 {(inBand || (isStart && !!range.end) || isEnd) && !(isStart && isEnd) && (
-                  <View style={{ position: "absolute", top: (cell - daySize) / 2, bottom: (cell - daySize) / 2, left: isStart ? "50%" : 0, right: isEnd ? "50%" : 0, backgroundColor: soft }} />
+                  <View style={{ position: "absolute", top: dayInfo ? 2 : (cell - daySize) / 2, bottom: dayInfo ? 2 : (cell - daySize) / 2, left: isStart ? "50%" : 0, right: isEnd ? "50%" : 0, backgroundColor: soft }} />
                 )}
                 <View style={{
-                  width: daySize, height: daySize, alignItems: "center", justifyContent: "center",
-                  borderRadius: t.pick<number>("--calendar-day-radius", "--radius-pill"),
+                  width: dayInfo ? cell - 4 : daySize, height: dayInfo ? cellHeight - 4 : daySize, alignItems: "center", justifyContent: "center",
+                  borderRadius: dayInfo ? t.pick<number>("--radius-md", 10) : t.pick<number>("--calendar-day-radius", "--radius-pill"),
                   backgroundColor: isSel ? (pressed ? t.pick<string>("--button-primary-background-hover", "--primary-hover") : t.pick<string>("--button-primary-background", "--primary")) : pressed && !disabled ? t.pick<string>("--legacy-neutral-soft", "--surface-2") : "transparent",
                   boxShadow: isToday && !isSel ? `inset 0 0 0 1px ${t.pick<string>("--primary")}` : undefined,
                 }}>
                   <Text style={{ color, fontSize: sm, fontVariant: ["tabular-nums"], ...t.font("--font-body", isSel || isToday ? 600 : "--weight-regular") }}>{d.getDate()}</Text>
+                  {dayInfo ? (
+                    <Text numberOfLines={1} style={{ minHeight: 13, color: infoColor(info?.tone, { disabled, isSel, inBand }), fontSize: t.pick<number>("--text-2xs", 11), fontVariant: ["tabular-nums"], ...t.font("--font-body", info?.tone === "positive" ? "--weight-semi" : "--weight-medium") }}>
+                      {info?.text ?? ""}
+                    </Text>
+                  ) : null}
                 </View>
               </>)}
             </Pressable>

@@ -1,6 +1,7 @@
 name: Publicar MCP remoto
 # Publica o Worker do MCP remoto (https://refy.design/mcp) pelo runner próprio do Mac, com o
-# login do wrangler que já está nele. Dispara com push numa branch publicar/mcp*; não gasta
+# login do wrangler guardado em ~/.refy-wrangler (conta do projeto refy-design). O login global
+# do Mac é de outra conta e não serve. Dispara com push numa branch publicar/mcp*; não gasta
 # minuto do GitHub. O Worker cabe no plano gratuito da Cloudflare (workers/mcp/build.mjs barra
 # acima de 3 MB comprimido).
 on:
@@ -38,7 +39,11 @@ jobs:
           node workers/mcp/build.mjs
           shasum -a 256 workers/mcp/dist/worker.js
       - name: Publicar na Cloudflare
-        run: npx -y wrangler@4.157.0 deploy -c workers/mcp/wrangler.jsonc
+        # HOME trocado só neste passo: o wrangler lê o login de $HOME/.wrangler.
+        run: |
+          WRANGLER_HOME="${REFY_WRANGLER_HOME:-$HOME/.refy-wrangler}"
+          test -f "$WRANGLER_HOME/.wrangler/config/default.toml" || { echo "falta o login do refy em $WRANGLER_HOME"; exit 1; }
+          HOME="$WRANGLER_HOME" npx -y wrangler@4.157.0 deploy -c workers/mcp/wrangler.jsonc
       - name: Prova no ar
         run: |
           for i in $(seq 1 12); do

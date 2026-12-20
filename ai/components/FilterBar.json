@@ -1,0 +1,216 @@
+{
+  "id": "FilterBar",
+  "description": "Row of filter pills that scrolls sideways, as in Airbnb and Booking: each pill turns a filter on or opens a popover with its value, and \"More filters\" opens a drawer with everything and \"Show N results\".",
+  "usage": {
+    "howToUse": [
+      "Put it above search results with the filters people use most: a pill without `content` is a toggle (\"Free cancellation\"); a pill with `content` opens a popover, such as a price range.",
+      "Pass `value` with the chosen value in words; the pill shows \"Price: up to $500\" and counts as active.",
+      "Put the full set of filters in `moreFilters`: \"More filters\" shows how many are on and opens a drawer with \"Clear all\" and \"Show N results\". Keep `resultCount` up to date while people change the filters.",
+      "With `onClear`, a \"Clear\" button appears while a filter is on. Use `sticky` on long result pages so the bar stays at the top.",
+      "The row scrolls sideways when the pills do not fit; the page itself never scrolls sideways, even at 375 px."
+    ],
+    "alternatives": [
+      "A single choice among a few options that changes the whole view: Segmented or Tabs.",
+      "Filters inside a data table: the column filters of Table.",
+      "A search box that suggests filters while typing: IntentComposer."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the pills, \"Clear\" and \"More filters\"; the row scrolls to show the pill in focus."
+      },
+      {
+        "keys": "`Enter` or `Space`",
+        "action": "Turns a filter on or off, or opens its popover."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Closes the popover or the drawer and puts the focus back where it was."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "FilterBar",
+  "selected": "Padrao",
+  "import": "import { FilterBar } from '@refy-design/web';",
+  "composition": [
+    "Button",
+    "Chip",
+    "Drawer",
+    "Popover"
+  ],
+  "api": [
+    {
+      "name": "FilterBar",
+      "props": [
+        {
+          "name": "moreFiltersOpen",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Drawer open (controlled). Without it, the bar opens and closes the drawer by itself."
+        },
+        {
+          "name": "onMoreFiltersOpenChange",
+          "type": "((open: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called when the drawer opens or closes."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the group of filters. E.g. \"Filter stays\"."
+        },
+        {
+          "name": "filters",
+          "type": "FilterBarItem[]",
+          "required": true,
+          "description": "Pills in order. The row scrolls sideways when they do not fit."
+        },
+        {
+          "name": "onToggle",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the id of a toggle pill when it is pressed."
+        },
+        {
+          "name": "moreFilters",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Full set of filters for the drawer. Without it, there is no \"More filters\" button."
+        },
+        {
+          "name": "activeCount",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many filters are on, shown on \"More filters\". Default: the pills with `active` or `value`."
+        },
+        {
+          "name": "resultCount",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Results with the current filters, for \"Show N results\" at the bottom of the drawer."
+        },
+        {
+          "name": "onClear",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Turns every filter off. Shows \"Clear\" while a filter is on, and \"Clear all\" in the drawer."
+        },
+        {
+          "name": "onApply",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called by \"Show N results\" before the drawer closes."
+        },
+        {
+          "name": "sticky",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Keeps the bar at the top while the page scrolls. Default `false`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { FilterBar } from '@refy-design/web';\nimport type { FilterBarItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"1.9\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst basic: FilterBarItem[] = [\n  { id: 'free-cancel', label: 'Free cancellation', active: true },\n  {\n    id: 'price',\n    label: 'Price',\n    value: 'up to $500',\n    content: <p style={{ margin: 0 }}>Price range goes here.</p>,\n  },\n  { id: 'instant', label: 'Instant book' },\n  {\n    id: 'wifi',\n    label: 'Wi-Fi',\n    icon: icon(\n      'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01',\n    ),\n  },\n  { id: 'pool', label: 'Pool' },\n  { id: 'pets', label: 'Pets allowed' },\n  { id: 'parking', label: 'Free parking' },\n  { id: 'kitchen', label: 'Kitchen' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof FilterBar>,\n    'label' | 'filters' | 'onToggle' | 'onClear' | 'moreFilters' | 'resultCount'\n  > = {\n    label: 'Filter stays',\n    filters: basic,\n    onToggle: () => {},\n    onClear: () => {},\n    moreFilters: <p style={{ margin: 0 }}>All filters go here.</p>,\n    resultCount: 128,\n  };\n  return <FilterBar {...args} />;\n}"
+    },
+    {
+      "id": "Estadias",
+      "label": "Stays",
+      "description": "",
+      "code": "import { Checkbox } from '@refy-design/web';\nimport { FilterBar } from '@refy-design/web';\nimport type { FilterBarItem } from '@refy-design/web';\nimport { Range } from '@refy-design/web';\nimport { Segmented } from '@refy-design/web';\nimport { useState } from 'react';\nconst money = (n: number) => `$${n}`;\nfunction StaysDemo() {\n  const [toggles, setToggles] = useState<string[]>(['free-cancel']);\n  const [price, setPrice] = useState<[number, number]>([0, 1000]);\n  const [type, setType] = useState('any');\n  const [amenities, setAmenities] = useState<string[]>([]);\n  const priced = price[0] > 0 || price[1] < 1000;\n  const typeLabels: Record<string, string> = {\n    any: 'Any type',\n    room: 'Room',\n    home: 'Entire home',\n  };\n  const toggle = (id: string) =>\n    setToggles((ids) =>\n      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],\n    );\n  const amenity = (id: string) =>\n    setAmenities((ids) =>\n      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],\n    );\n  const clear = () => {\n    setToggles([]);\n    setPrice([0, 1000]);\n    setType('any');\n    setAmenities([]);\n  };\n  const active =\n    toggles.length + (priced ? 1 : 0) + (type !== 'any' ? 1 : 0) + amenities.length;\n  const results = Math.max(0, 312 - active * 41);\n  const typeControl = (\n    <Segmented\n      label=\"Type of place\"\n      value={type}\n      onChange={setType}\n      options={[\n        { value: 'any', label: 'Any type' },\n        { value: 'room', label: 'Room' },\n        { value: 'home', label: 'Entire home' },\n      ]}\n    />\n  );\n  const filters: FilterBarItem[] = [\n    {\n      id: 'free-cancel',\n      label: 'Free cancellation',\n      active: toggles.includes('free-cancel'),\n    },\n    {\n      id: 'price',\n      label: 'Price',\n      value: priced\n        ? price[0] > 0\n          ? `${money(price[0])}–${money(price[1])}`\n          : `up to ${money(price[1])}`\n        : undefined,\n      content: (\n        <div style={{ width: 260 }}>\n          <Range\n            label=\"Price per night\"\n            min={0}\n            max={1000}\n            step={10}\n            value={price}\n            onChange={setPrice}\n            formatValue={money}\n            showValue\n          />\n        </div>\n      ),\n    },\n    {\n      id: 'type',\n      label: 'Type of place',\n      value: type !== 'any' ? typeLabels[type] : undefined,\n      content: typeControl,\n    },\n    { id: 'instant', label: 'Instant book', active: toggles.includes('instant') },\n    { id: 'superhost', label: 'Superhost', active: toggles.includes('superhost') },\n    { id: 'pets', label: 'Pets allowed', active: toggles.includes('pets') },\n    { id: 'parking', label: 'Free parking', active: toggles.includes('parking') },\n  ];\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <FilterBar\n        label=\"Filter stays\"\n        filters={filters}\n        onToggle={toggle}\n        activeCount={active}\n        resultCount={results}\n        onClear={clear}\n        onApply={() => {}}\n        moreFilters={\n          <div style={{ display: 'grid', gap: 'var(--space-5)' }}>\n            <section style={{ display: 'grid', gap: 'var(--space-3)' }}>\n              <h3 style={{ margin: 0, fontSize: 'var(--text-md)' }}>Price per night</h3>\n              <Range\n                label=\"Price per night\"\n                min={0}\n                max={1000}\n                step={10}\n                value={price}\n                onChange={setPrice}\n                formatValue={money}\n                showValue\n              />\n            </section>\n            <section style={{ display: 'grid', gap: 'var(--space-3)' }}>\n              <h3 style={{ margin: 0, fontSize: 'var(--text-md)' }}>Type of place</h3>\n              {typeControl}\n            </section>\n            <section style={{ display: 'grid', gap: 'var(--space-2)' }}>\n              <h3 style={{ margin: 0, fontSize: 'var(--text-md)' }}>Amenities</h3>\n              {['Wi-Fi', 'Kitchen', 'Washer', 'Air conditioning', 'Pool'].map(\n                (name) => (\n                  <Checkbox\n                    key={name}\n                    label={name}\n                    checked={amenities.includes(name)}\n                    onChange={() => amenity(name)}\n                  />\n                ),\n              )}\n            </section>\n          </div>\n        }\n      />\n      <p\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n        aria-live=\"polite\"\n      >{`${results} stays`}</p>\n    </div>\n  );\n}\nexport function Example() {\n  return <StaysDemo />;\n}"
+    },
+    {
+      "id": "Celular",
+      "label": "Phone",
+      "description": "",
+      "code": "import { Checkbox } from '@refy-design/web';\nimport { FilterBar } from '@refy-design/web';\nimport type { FilterBarItem } from '@refy-design/web';\nimport { Range } from '@refy-design/web';\nimport { Segmented } from '@refy-design/web';\nimport { useState } from 'react';\nconst money = (n: number) => `$${n}`;\nfunction StaysDemo() {\n  const [toggles, setToggles] = useState<string[]>(['free-cancel']);\n  const [price, setPrice] = useState<[number, number]>([0, 1000]);\n  const [type, setType] = useState('any');\n  const [amenities, setAmenities] = useState<string[]>([]);\n  const priced = price[0] > 0 || price[1] < 1000;\n  const typeLabels: Record<string, string> = {\n    any: 'Any type',\n    room: 'Room',\n    home: 'Entire home',\n  };\n  const toggle = (id: string) =>\n    setToggles((ids) =>\n      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],\n    );\n  const amenity = (id: string) =>\n    setAmenities((ids) =>\n      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],\n    );\n  const clear = () => {\n    setToggles([]);\n    setPrice([0, 1000]);\n    setType('any');\n    setAmenities([]);\n  };\n  const active =\n    toggles.length + (priced ? 1 : 0) + (type !== 'any' ? 1 : 0) + amenities.length;\n  const results = Math.max(0, 312 - active * 41);\n  const typeControl = (\n    <Segmented\n      label=\"Type of place\"\n      value={type}\n      onChange={setType}\n      options={[\n        { value: 'any', label: 'Any type' },\n        { value: 'room', label: 'Room' },\n        { value: 'home', label: 'Entire home' },\n      ]}\n    />\n  );\n  const filters: FilterBarItem[] = [\n    {\n      id: 'free-cancel',\n      label: 'Free cancellation',\n      active: toggles.includes('free-cancel'),\n    },\n    {\n      id: 'price',\n      label: 'Price',\n      value: priced\n        ? price[0] > 0\n          ? `${money(price[0])}–${money(price[1])}`\n          : `up to ${money(price[1])}`\n        : undefined,\n      content: (\n        <div style={{ width: 260 }}>\n          <Range\n            label=\"Price per night\"\n            min={0}\n            max={1000}\n            step={10}\n            value={price}\n            onChange={setPrice}\n            formatValue={money}\n            showValue\n          />\n        </div>\n      ),\n    },\n    {\n      id: 'type',\n      label: 'Type of place',\n      value: type !== 'any' ? typeLabels[type] : undefined,\n      content: typeControl,\n    },\n    { id: 'instant', label: 'Instant book', active: toggles.includes('instant') },\n    { id: 'superhost', label: 'Superhost', active: toggles.includes('superhost') },\n    { id: 'pets', label: 'Pets allowed', active: toggles.includes('pets') },\n    { id: 'parking', label: 'Free parking', active: toggles.includes('parking') },\n  ];\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <FilterBar\n        label=\"Filter stays\"\n        filters={filters}\n        onToggle={toggle}\n        activeCount={active}\n        resultCount={results}\n        onClear={clear}\n        onApply={() => {}}\n        moreFilters={\n          <div style={{ display: 'grid', gap: 'var(--space-5)' }}>\n            <section style={{ display: 'grid', gap: 'var(--space-3)' }}>\n              <h3 style={{ margin: 0, fontSize: 'var(--text-md)' }}>Price per night</h3>\n              <Range\n                label=\"Price per night\"\n                min={0}\n                max={1000}\n                step={10}\n                value={price}\n                onChange={setPrice}\n                formatValue={money}\n                showValue\n              />\n            </section>\n            <section style={{ display: 'grid', gap: 'var(--space-3)' }}>\n              <h3 style={{ margin: 0, fontSize: 'var(--text-md)' }}>Type of place</h3>\n              {typeControl}\n            </section>\n            <section style={{ display: 'grid', gap: 'var(--space-2)' }}>\n              <h3 style={{ margin: 0, fontSize: 'var(--text-md)' }}>Amenities</h3>\n              {['Wi-Fi', 'Kitchen', 'Washer', 'Air conditioning', 'Pool'].map(\n                (name) => (\n                  <Checkbox\n                    key={name}\n                    label={name}\n                    checked={amenities.includes(name)}\n                    onChange={() => amenity(name)}\n                  />\n                ),\n              )}\n            </section>\n          </div>\n        }\n      />\n      <p\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n        aria-live=\"polite\"\n      >{`${results} stays`}</p>\n    </div>\n  );\n}\nexport function Example() {\n  return <StaysDemo />;\n}"
+    },
+    {
+      "id": "SoPilulas",
+      "label": "Pills only",
+      "description": "",
+      "code": "import { FilterBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof FilterBar>,\n    'label' | 'filters' | 'onToggle' | 'onClear' | 'moreFilters' | 'resultCount'\n  > = {\n    label: 'Filter products',\n    filters: [\n      { id: 'prime', label: 'Free delivery', active: true },\n      { id: 'rating', label: '4 stars & up' },\n      { id: 'new', label: 'New' },\n      { id: 'deal', label: \"Today's deals\" },\n    ],\n    onToggle: () => {},\n    onClear: () => {},\n    moreFilters: undefined,\n    resultCount: undefined,\n  };\n  return <FilterBar {...args} />;\n}"
+    },
+    {
+      "id": "Fixa",
+      "label": "Sticky",
+      "description": "",
+      "code": "import { FilterBar } from '@refy-design/web';\nimport type { FilterBarItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"1.9\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst basic: FilterBarItem[] = [\n  { id: 'free-cancel', label: 'Free cancellation', active: true },\n  {\n    id: 'price',\n    label: 'Price',\n    value: 'up to $500',\n    content: <p style={{ margin: 0 }}>Price range goes here.</p>,\n  },\n  { id: 'instant', label: 'Instant book' },\n  {\n    id: 'wifi',\n    label: 'Wi-Fi',\n    icon: icon(\n      'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01',\n    ),\n  },\n  { id: 'pool', label: 'Pool' },\n  { id: 'pets', label: 'Pets allowed' },\n  { id: 'parking', label: 'Free parking' },\n  { id: 'kitchen', label: 'Kitchen' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof FilterBar>,\n    | 'label'\n    | 'filters'\n    | 'onToggle'\n    | 'onClear'\n    | 'moreFilters'\n    | 'resultCount'\n    | 'sticky'\n  > = {\n    label: 'Filter stays',\n    filters: basic,\n    onToggle: () => {},\n    onClear: () => {},\n    moreFilters: <p style={{ margin: 0 }}>All filters go here.</p>,\n    resultCount: 128,\n    sticky: true,\n  };\n  return <FilterBar {...args} />;\n}"
+    }
+  ]
+}

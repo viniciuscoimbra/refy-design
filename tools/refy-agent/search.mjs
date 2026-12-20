@@ -257,7 +257,7 @@ export function expandQuery(query) {
 const FAMILY_NAMES = {
   botao: "Button", boton: "Button", tabela: "Table", tabla: "Table", planilha: "Table",
   formulario: "Input", form: "Input", campo: "Input", campos: "Input", nome: "Input",
-  senha: "Input", contrasena: "Input", password: "Input",
+  senha: "PasswordInput", contrasena: "PasswordInput", password: "PasswordInput",
   cartao: "Card", tarjeta: "Card", secao: "Section", seccion: "Section", mensaje: "Message",
   login: "OAuthButton", sign_in: "OAuthButton", inicio_de_sesion: "OAuthButton",
   entrar: "OAuthButton", logar: "OAuthButton", sesion: "OAuthButton",

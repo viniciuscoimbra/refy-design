@@ -12,10 +12,10 @@ import {
   AspectRatio, Bubble, GoogleButton, Marker, Otp, Pagination, Range, Slider, ToggleGroup,
   Checkbox, Divider, Label, RadioGroup, Skeleton, Spinner, StatusDot, Switch,
   ContextMenu, FabMenu, Menu, Popover, Snackbar, SplitButton, Tooltip,
-  Calendar, DatePicker, HelpField, PhoneInput, PostalCodeInput,
+  Calendar, DatePicker, HelpField, PhoneInput, PostalCodeInput, TimePicker,
   Combobox, Multiselect,
   BillingCard, Carousel, CodeBlock, DangerZone, DangerZoneRow, Message, MessageScroller, PlanCard,
-  Rating, NumberInput, TreeView, BulkActionBar, Masonry, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
+  Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, PaymentCardInput, QRCode, Truncate, PasswordInput, TagsInput,Mentions, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
   Table, KanbanBoard, SwipeDeck, Questionnaire, GuidedTour, GuidedTourAnchor, Coverflow, ApprovalWorkbench, Trace, LineChart, AreaChart, BarChart, DonutChart, Sparkline, VisitSchedulePicker, GeoAreaPicker, IntentComposer, FileUpload, VoiceRecorder, AlertDialog, Drawer, Timeline, EventTimeline, PropertyCard, Matrix2x2, HelpMenu, KanbanCard, NotificationBell, PropertyActionGroup, PropertyMedia, SettingsSubnav, UserMenu, WorkspaceSwitcher,
 } from "../src";
 import type { KanbanColumnItem, NotificationItem, PropertyAction } from "../src";
@@ -95,6 +95,8 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
   const [rating, setRating] = useState(3);
   const [qty, setQty] = useState<number | null>(2);
   const [picked, setPicked] = useState(3);
+  const [stayFilters, setStayFilters] = useState<string[]>(["gratis"]);
+  const [thumbs, setThumbs] = useState(false);
   return (
     <OnlySection.Provider value={only}>
     <View style={{ flex: 1, backgroundColor: t.pick<string>("--bg", "--surface") }}>
@@ -347,6 +349,26 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
           <Calendar defaultValue={new Date(2026, 10, 12)} defaultMonth={new Date(2026, 10, 1)} />
           <Calendar mode="range" monthLabelStyle="compact" weekStartsOn={1} fixedWeeks={false} defaultValue={{ start: new Date(2026, 10, 9), end: new Date(2026, 10, 14) }} min={new Date(2026, 10, 3)} />
           <DatePicker label="Data da revisão" defaultValue={new Date(2026, 10, 20)} />
+          <Calendar
+            mode="range"
+            defaultMonth={new Date(2026, 11, 1)}
+            min={new Date(2026, 11, 5)}
+            defaultValue={{ start: new Date(2026, 11, 18), end: new Date(2026, 11, 21) }}
+            dayInfo={(d) => {
+              const price = 380 + ((d.getDate() * 7) % 6) * 40;
+              return { text: `R$ ${price}`, label: `R$ ${price} por noite`, tone: price === 380 ? "positive" : "default" };
+            }}
+          />
+        </Section>
+        <Section title="TimePicker">
+          <TimePicker label="Início" defaultValue="09:30" />
+          <TimePicker
+            label="Horário da reunião"
+            defaultValue="14:00"
+            timeZones={["America/Sao_Paulo", { value: "Europe/Lisbon", label: "Lisboa" }, { value: "Asia/Tokyo", label: "Tóquio" }]}
+            showLocalTime
+          />
+          <TimePicker label="Retirada" min="08:00" max="18:00" step={30} hint="A cada 30 minutos, no horário comercial" size="sm" />
         </Section>
         <Section title="PhoneInput / PostalCodeInput / HelpField">
           <PhoneInput label="Celular" hint="Só para avisos de revisão." country={country} onCountryChange={(c) => setCountry(c.code)} value={phone} onChangeText={setPhone} />
@@ -586,11 +608,50 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
           <NumberInput label="Quantidade" value={qty} onChange={setQty} min={1} max={10} />
           <NumberInput label="Peso (kg)" defaultValue={1.5} step={0.5} min={0} formatOptions={{ maximumFractionDigits: 1 }} size="sm" />
         </Section>
+        <Section title="Truncate">
+          <Truncate lines={2} fade>
+            Apartamento claro de dois quartos numa rua tranquila, a cinco minutos do metrô. A sala abre para uma varanda com sol da tarde, a cozinha foi reformada no ano passado e os dois quartos cabem cama de casal. O prédio tem portaria, bicicletário e uma academia pequena.
+          </Truncate>
+        </Section>
+        <Section title="PasswordInput">
+          <PasswordInput label="Senha atual" />
+          <PasswordInput label="Nova senha" showStrength rules={[{ id: "tamanho", label: "Pelo menos 8 caracteres", test: (v) => v.length >= 8 }, { id: "maiuscula", label: "Uma letra maiúscula", test: (v) => /[A-Z]/.test(v) }, { id: "numero", label: "Um número", test: (v) => /[0-9]/.test(v) }]} />
+        </Section>
+        <Section title="TagsInput">
+          <TagsInput label="Etiquetas" placeholder="Adicione uma etiqueta" defaultValue={["design", "acessibilidade"]} suggestions={["bug", "documentação", "desempenho", "design"]} max={5} />
+        </Section>
         <Section title="TreeView">
           <TreeView label="Arquivos do projeto" defaultExpanded={["src"]} defaultSelected="src/index.ts" items={[{ id: "src", label: "src", children: [{ id: "src/components", label: "components", children: [{ id: "src/components/Button.tsx", label: "Button.tsx", meta: "4 KB" }] }, { id: "src/index.ts", label: "index.ts", meta: "2 KB" }] }, { id: "package.json", label: "package.json", meta: "2 KB" }]} />
         </Section>
         <Section title="BulkActionBar">
           <BulkActionBar count={picked} total={24} onSelectAll={() => setPicked(24)} onClear={() => setPicked(0)} onAction={() => setPicked(0)} actions={[{ id: "arquivar", label: "Arquivar" }, { id: "mover", label: "Mover" }, { id: "rotulo", label: "Rótulo" }, { id: "excluir", label: "Excluir", tone: "danger" }]} />
+        </Section>
+        <Section title="FilterBar">
+          <FilterBar
+            label="Filtrar estadias"
+            filters={[
+              { id: "gratis", label: "Cancelamento grátis", active: stayFilters.includes("gratis") },
+              { id: "preco", label: "Preço", value: "até R$ 500", content: <Text>Faixa de preço por noite</Text> },
+              { id: "imediata", label: "Reserva imediata", active: stayFilters.includes("imediata") },
+              { id: "pets", label: "Aceita pets", active: stayFilters.includes("pets") },
+            ]}
+            onToggle={(id) => setStayFilters((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))}
+            activeCount={stayFilters.length + 1}
+            resultCount={312 - stayFilters.length * 41}
+            onClear={() => setStayFilters([])}
+            moreFilters={<Text>Comodidades, tipo de lugar e faixa de preço</Text>}
+          />
+        </Section>
+        <Section title="Reactions">
+          <Reactions
+            reactions={[
+              { emoji: "👍", count: 12 + (thumbs ? 1 : 0), reacted: thumbs, label: "joinha", users: ["Ana", "Bruno", "Clara", "Diego"] },
+              { emoji: "🎉", count: 4, users: ["Bruno", "Clara", "Fábio", "Gil"] },
+              { emoji: "❤️", count: 2, users: ["Ana", "Eva"] },
+            ]}
+            onToggle={(emoji) => { if (emoji === "👍") setThumbs((v) => !v); }}
+            onAdd={() => setThumbs(true)}
+          />
         </Section>
         <Section title="Masonry">
           <Masonry label="Inspiração" minColumnWidth={140}>
@@ -598,6 +659,26 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
               <Image key={String(file)} source={{ uri: demo(String(file)) }} accessibilityLabel={String(file).replace(".webp", "")} style={{ width: "100%", aspectRatio: 1 / Number(ratio), borderRadius: 12 }} />
             ))}
           </Masonry>
+        </Section>
+        <Section title="PaymentCardInput">
+          <PaymentCardInput showName hint="Cartão de teste: 4242 4242 4242 4242, qualquer data futura." />
+        </Section>
+        <Section title="QRCode">
+          <QRCode value="00020126370014br.gov.bcb.pix0115pix@example.com520400005303986540510.005802BR5912Loja Exemplo6009Sao Paulo62130509PEDIDO12363047004" label="QR Code Pix para pagar R$ 10,00 à Loja Exemplo" size={200} caption="Abra o app do banco, escolha Pix e leia o código" />
+        </Section>
+        <Section title="Mentions">
+          <Mentions
+            label="Comentário"
+            trigger={["@", "#"]}
+            placeholder="Digite @ para mencionar ou # para um canal"
+            defaultValue="@Ana Souza, dá uma olhada no texto do estado vazio?"
+            maxLength={280}
+            onSearch={(query: string, mark: string) => {
+              const pool = mark === "#" ? [{ id: "design", label: "design" }, { id: "lancamentos", label: "lançamentos" }] : [{ id: "ana", label: "Ana Souza", description: "@ana · Design", avatar: demo("pessoa-ana.webp") }, { id: "bruno", label: "Bruno Lima", description: "@bruno · Frontend", avatar: demo("pessoa-bruno.webp") }, { id: "joao", label: "João Pereira", description: "@joao · Backend" }];
+              const q = query.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+              return pool.filter((item) => item.label.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().includes(q));
+            }}
+          />
         </Section>
         <Section title="Quote">
           <Quote author="Ana Ribeiro" source="Produto, Horizonte">Trocamos o arquivo do tema numa sexta e o app inteiro acompanhou, com botões, gráficos e e-mails.</Quote>

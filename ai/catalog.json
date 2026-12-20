@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.15.1",
-  "sourceSha256": "61970d9cb1b86b10fefbded20186e2a94e747771878e2098f95e1f6e9261e948",
+  "packageVersion": "1.16.0",
+  "sourceSha256": "65bb0680bd8ab22e51de134222d82ae166c15a810896ef74fefcacddc57312cb",
   "collections": [
     {
       "id": "core",
@@ -14,7 +14,7 @@
         "fundação",
         "interface"
       ],
-      "count": 104
+      "count": 106
     },
     {
       "id": "media",
@@ -63,7 +63,7 @@
         "assistente",
         "inteligência artificial"
       ],
-      "count": 6
+      "count": 8
     },
     {
       "id": "analytics",
@@ -95,7 +95,7 @@
         "colaboração",
         "equipe"
       ],
-      "count": 7
+      "count": 8
     },
     {
       "id": "commerce",
@@ -109,7 +109,7 @@
         "compra",
         "comércio"
       ],
-      "count": 6
+      "count": 9
     },
     {
       "id": "finance",
@@ -139,7 +139,7 @@
         "aprendizagem",
         "leitura"
       ],
-      "count": 5
+      "count": 6
     }
   ],
   "maturity": [
@@ -722,6 +722,9 @@
     "--prose-quote-padding",
     "--prose-quote-size",
     "--prose-size",
+    "--qr-background",
+    "--qr-foreground",
+    "--qr-radius",
     "--radius-default",
     "--radius-full-token",
     "--radius-lg",
@@ -1703,6 +1706,10 @@
       "description": "Text input with label, help, prefixes and error messaging.",
       "usage": [
         {
+          "need": "Digitação livre de texto numa linha",
+          "reason": "Texto sem formato, sem máscara nem lista de opções"
+        },
+        {
           "need": "Erro de um campo",
           "reason": "Erro fica junto do dado que precisa ser corrigido"
         }
@@ -2672,6 +2679,155 @@
       "document": "components/NumberInput.json"
     },
     {
+      "id": "TimePicker",
+      "label": "TimePicker",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-timepicker--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "TimePicker",
+      "description": "Time field that accepts typing and a list of times, shown in 12h or 24h by language, with an optional time zone and the same time where the person is.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a time inside a form: start of a meeting, pickup time, opening hours.",
+        "The value is always `\"HH:mm\"` in 24h; the field shows it as the language writes it, `21:00` in pt-BR and `9:00 PM` in en.",
+        "People can type `9`, `930`, `9:30` or `21h`, or pick from the list. Set `step` for the gap between times in the list and `min` and `max` for the allowed range.",
+        "For meetings across countries, pass `timeZone` and `timeZones`: the list shows each zone with its name and offset, such as `GMT-3`. Turn on `showLocalTime` to show the same time in the zone of the person's device."
+      ],
+      "alternatives": [
+        "Only a date: DatePicker or Calendar.",
+        "Day and time of a booking, with the free slots: SchedulePicker.",
+        "A duration, such as 30 minutes: NumberInput or Select."
+      ],
+      "composition": [
+        "Select"
+      ],
+      "hooks": [
+        "--button-height-sm",
+        "--critical",
+        "--duration-instant",
+        "--ease-out",
+        "--field-border-width",
+        "--field-font-family",
+        "--field-font-size",
+        "--field-height",
+        "--field-label-gap",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--leading-snug",
+        "--primary-ink",
+        "--radius-md",
+        "--space-2",
+        "--space-3",
+        "--surface-2",
+        "--surface-container-high",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/TimePicker.json"
+    },
+    {
+      "id": "PaymentCardInput",
+      "label": "PaymentCardInput",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-paymentcardinput--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "PaymentCardInput",
+      "description": "Card number with brand, expiry and security code, as in Stripe: groups digits by brand, checks them on the device and stores or sends nothing.",
+      "usage": [],
+      "howToUse": [
+        "Use it on a checkout page for card number, expiry and security code. Read `complete` and the digits in `onChange`, and hand them to your payment provider's tokenization; the component stores nothing, calls nothing and its inputs have no `name`, so a form does not post them.",
+        "The brand comes from the first digits and sets the grouping (Amex 4-6-5) and the code length (Amex 4 digits). Luhn and the expiry date are checked on the device; errors appear only after leaving a field.",
+        "Add `showName` when your provider asks for the name on the card. Put the amount and the pay button outside, and show the provider's refusal in `error`.",
+        "In stories and tests, use only public test numbers such as 4242 4242 4242 4242."
+      ],
+      "alternatives": [
+        "A one-time code sent by SMS or e-mail: Otp.",
+        "Pix, boleto or another method without card data: ChoiceCard to pick the method, and QRCode for the Pix code."
+      ],
+      "composition": [],
+      "hooks": [
+        "--critical",
+        "--duration-fast",
+        "--ease-out",
+        "--field-font-family",
+        "--field-font-size",
+        "--field-height",
+        "--field-label-gap",
+        "--field-padding-inline",
+        "--font-body",
+        "--font-mono",
+        "--ink-1",
+        "--ink-3",
+        "--leading-snug",
+        "--line",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--surface-2",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/PaymentCardInput.json"
+    },
+    {
+      "id": "QRCode",
+      "label": "QRCode",
+      "level": "Átomos",
+      "area": "content",
+      "storyId": "components-atoms-qrcode--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "QRCode",
+      "description": "QR code drawn in SVG from any text, such as a Pix code, a ticket or a sign-in link: dark on light in every theme, with an optional center icon.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a Pix BR Code, a ticket, a boarding pass or a link to continue on the phone. `value` is the text to encode; `label` says what scanning it does (\"Pix QR code to pay R$ 10.00\").",
+        "The code is dark on a light plate in every theme, with a quiet zone of `margin` modules (4 by default). Keep it at 160 px or more on screens that people scan from a distance.",
+        "With `icon`, the level goes to H and a light plate in the center holds the mark; keep it small and high contrast.",
+        "Next to a Pix code, also show the copy-and-paste text with a copy button: many people pay on the same phone that shows the code."
+      ],
+      "alternatives": [
+        "A link that people tap on the same device: a Button or a link.",
+        "A short code people type: show it as text, with Kbd or CodeBlock."
+      ],
+      "composition": [],
+      "hooks": [
+        "--critical",
+        "--font-body",
+        "--ink-2",
+        "--leading-snug",
+        "--legacy-black",
+        "--legacy-white",
+        "--line",
+        "--qr-background",
+        "--qr-foreground",
+        "--qr-radius",
+        "--radius-default",
+        "--radius-sm",
+        "--space-2",
+        "--space-3",
+        "--text-sm"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/QRCode.json"
+    },
+    {
       "id": "BulkActionBar",
       "label": "BulkActionBar",
       "level": "Moléculas",
@@ -2815,6 +2971,348 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/Masonry.json"
+    },
+    {
+      "id": "Truncate",
+      "label": "Truncate",
+      "level": "Átomos",
+      "area": "content",
+      "storyId": "components-atoms-truncate--padrao",
+      "collections": [
+        "content"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "Truncate",
+      "description": "Long text cut to a few lines with \"Show more\" and \"Show less\", as in Airbnb and GitHub; the button only appears when the text really overflows.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a long description, review or bio inside a card or a page, where the first lines are enough to decide: pass the text as `children` and `lines` (default 3).",
+        "The \"Show more\" button only appears when the text really goes past `lines`; short text shows whole with no button. On the server it renders without the button until the browser measures.",
+        "Use `moreLabel` and `lessLabel` to name what opens (\"Read the full review\"), and `fade` to soften the end of the last line.",
+        "With links or bold inside, use `as=\"div\"` when the text has blocks; a hidden link that gets the focus while closed opens the text."
+      ],
+      "alternatives": [
+        "Sections with a title that open and close: Accordion or Collapsible.",
+        "A whole article: Prose, with no cut.",
+        "A single line with an ellipsis, such as a file name: CSS `text-overflow` and a Tooltip with the full name."
+      ],
+      "composition": [],
+      "hooks": [
+        "--font-body",
+        "--leading-normal",
+        "--primary",
+        "--primary-ink",
+        "--radius-sm",
+        "--space-1",
+        "--text-sm",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/Truncate.json"
+    },
+    {
+      "id": "PasswordInput",
+      "label": "PasswordInput",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-passwordinput--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "PasswordInput",
+      "description": "Password field with a show and hide button that keeps the focus, a Caps Lock warning and, when creating a password, a strength meter and a list of requirements.",
+      "usage": [
+        {
+          "need": "Senha (password, contraseña) com mostrar e ocultar, regras ou força",
+          "reason": "Campo de senha com botão de olho e aviso de Caps Lock; não valida nem guarda a senha"
+        }
+      ],
+      "howToUse": [
+        "Use it for every password field. To sign in, the default is enough: `autoComplete` is \"current-password\" and password managers fill it.",
+        "To create or change a password, add `showStrength` and the `rules` your service requires (\"At least 8 characters\", \"One number\"); `autoComplete` becomes \"new-password\" and each rule shows as met or not while typing.",
+        "The strength comes from `passwordStrength`, a local function with no dependency: length, kinds of characters, repeats and common passwords. Use it on the server too, but keep the real check there.",
+        "The eye button shows the password without taking the focus from the field, and a warning appears while Caps Lock is on. Screen readers hear the strength after a pause in typing, not on every key."
+      ],
+      "alternatives": [
+        "A one-time code sent by SMS or email: Otp.",
+        "Any other text: Input."
+      ],
+      "composition": [],
+      "hooks": [
+        "--critical",
+        "--critical-ink",
+        "--duration-fast",
+        "--ease-out",
+        "--field-font-family",
+        "--field-font-size",
+        "--field-height",
+        "--field-label-gap",
+        "--field-padding-inline",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--ink-4",
+        "--leading-snug",
+        "--line",
+        "--ok",
+        "--ok-ink",
+        "--primary",
+        "--primary-ink",
+        "--radius-pill",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--surface-2",
+        "--text-sm",
+        "--text-xs",
+        "--weak",
+        "--weak-ink",
+        "--weight-medium"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/PasswordInput.json"
+    },
+    {
+      "id": "TagsInput",
+      "label": "TagsInput",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-tagsinput--padrao",
+      "collections": [
+        "operations"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "TagsInput",
+      "description": "Field where typed text becomes tags with Enter, comma or Tab, as in GitHub and Linear: paste a list, remove with Backspace, limit, check each tag and offer suggestions.",
+      "usage": [
+        {
+          "need": "Lista de etiquetas digitadas (tags)",
+          "reason": "Cada termo vira etiqueta removível"
+        }
+      ],
+      "howToUse": [
+        "Use it for labels, topics, skills or a list of emails: each entry becomes a tag with Enter, comma or Tab, and pasting \"a, b, c\" creates three.",
+        "Pass `validate` to refuse a tag with a message (an invalid email, for example); refused text stays in the field to fix. Duplicates are refused unless `allowDuplicates`, and `max` limits how many.",
+        "With `suggestions`, a filtered list opens under the field; tags already added leave the list and new ones are still accepted.",
+        "Keep the list in `value` with `onChange` to save it; screen readers hear \"design added\" and \"design removed\"."
+      ],
+      "alternatives": [
+        "Choices only from a fixed list: Multiselect.",
+        "One choice from a list: Combobox or Select.",
+        "Filters that turn on and off above a list: Chip."
+      ],
+      "composition": [],
+      "hooks": [
+        "--critical",
+        "--duration-fast",
+        "--ease-out",
+        "--field-border-width",
+        "--field-font-family",
+        "--field-font-size",
+        "--field-height",
+        "--field-label-gap",
+        "--field-radius",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--ink-4",
+        "--leading-snug",
+        "--line",
+        "--outline",
+        "--primary",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-default",
+        "--radius-lg",
+        "--radius-sm",
+        "--shadow-2",
+        "--space-1",
+        "--space-2",
+        "--surface",
+        "--surface-2",
+        "--text-sm",
+        "--text-xs",
+        "--z-dropdown"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/TagsInput.json"
+    },
+    {
+      "id": "Mentions",
+      "label": "Mentions",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-mentions--padrao",
+      "collections": [
+        "conversation"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "Mentions",
+      "description": "Text field where @ opens suggestions at the cursor, as in Slack and GitHub: the chosen name becomes a highlighted mention, and deleting into it removes the whole mention.",
+      "usage": [],
+      "howToUse": [
+        "Use it for comments, messages and notes where people tag someone: pass `options` with `id` and `label`, and the list opens when `@` is typed at the start of a word.",
+        "For a big directory, pass `onSearch(query, trigger)` instead of `options`; it may return a Promise, and the list shows \"Loading…\" until it settles.",
+        "For people and channels in the same field, pass `trigger={[\"@\", \"#\"]}` and answer each trigger in `onSearch`.",
+        "Save the mentions from `onChange(value, mentions)`: each one has the option `id` and its `start` and `end` in the text, ready to notify or to link.",
+        "To edit a saved comment, pass the text in `defaultValue` with the same `options`: the names already in it come back highlighted."
+      ],
+      "alternatives": [
+        "One person picked from a list, with no free text: Combobox.",
+        "Several people picked as chips: Multiselect.",
+        "Free text with no mentions: Textarea."
+      ],
+      "composition": [
+        "Avatar"
+      ],
+      "hooks": [
+        "--critical",
+        "--duration-fast",
+        "--ease-out",
+        "--elev-3",
+        "--field-border-width",
+        "--field-font-size",
+        "--field-label-gap",
+        "--field-padding-inline",
+        "--field-radius",
+        "--font-body",
+        "--font-mono",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--ink-4",
+        "--interface-detail-font",
+        "--leading-normal",
+        "--leading-snug",
+        "--line",
+        "--primary",
+        "--primary-ink",
+        "--radius-default",
+        "--radius-lg",
+        "--radius-md",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--surface",
+        "--surface-2",
+        "--text-2xs",
+        "--text-sm",
+        "--text-xs",
+        "--weight-bold",
+        "--weight-regular"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/Mentions.json"
+    },
+    {
+      "id": "FilterBar",
+      "label": "FilterBar",
+      "level": "Organismos",
+      "area": "forms",
+      "storyId": "components-organisms-filterbar--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "FilterBar",
+      "description": "Row of filter pills that scrolls sideways, as in Airbnb and Booking: each pill turns a filter on or opens a popover with its value, and \"More filters\" opens a drawer with everything and \"Show N results\".",
+      "usage": [],
+      "howToUse": [
+        "Put it above search results with the filters people use most: a pill without `content` is a toggle (\"Free cancellation\"); a pill with `content` opens a popover, such as a price range.",
+        "Pass `value` with the chosen value in words; the pill shows \"Price: up to $500\" and counts as active.",
+        "Put the full set of filters in `moreFilters`: \"More filters\" shows how many are on and opens a drawer with \"Clear all\" and \"Show N results\". Keep `resultCount` up to date while people change the filters.",
+        "With `onClear`, a \"Clear\" button appears while a filter is on. Use `sticky` on long result pages so the bar stays at the top.",
+        "The row scrolls sideways when the pills do not fit; the page itself never scrolls sideways, even at 375 px."
+      ],
+      "alternatives": [
+        "A single choice among a few options that changes the whole view: Segmented or Tabs.",
+        "Filters inside a data table: the column filters of Table.",
+        "A search box that suggests filters while typing: IntentComposer."
+      ],
+      "composition": [
+        "Button",
+        "Chip",
+        "Drawer",
+        "Popover"
+      ],
+      "hooks": [
+        "--duration-fast",
+        "--ease-out",
+        "--elev-1",
+        "--font-body",
+        "--ink-1",
+        "--line",
+        "--line-soft",
+        "--line-strong",
+        "--radius-pill",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-8",
+        "--surface",
+        "--text-xs",
+        "--weight-semi",
+        "--z-sticky"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/FilterBar.json"
+    },
+    {
+      "id": "Reactions",
+      "label": "Reactions",
+      "level": "Moléculas",
+      "area": "actions",
+      "storyId": "components-molecules-reactions--padrao",
+      "collections": [
+        "conversation"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "Reactions",
+      "description": "Emoji reactions with a count, as in Slack and GitHub: each one turns the person's reaction on or off, the tooltip says who reacted, and \"Add reaction\" opens a small emoji picker.",
+      "usage": [],
+      "howToUse": [
+        "Put it under a message, comment or post: pass `reactions` with `emoji`, `count` and `reacted`, and update them in `onToggle`. Each one is a toggle button that adds or removes the person's reaction.",
+        "Pass `users` so the tooltip says who reacted (\"Ana, Bruno and 3 more\"), and `label` for emojis whose spoken name is unclear.",
+        "With `onAdd`, an \"Add reaction\" button opens a grid of common emojis; pass `options` to offer your own set, such as votes.",
+        "On a busy thread, set `max` so only the first reactions show and the rest stay behind \"+N\". Counts follow the locale (\"1,280\" in English, \"1.280\" in Portuguese).",
+        "Use `disabled` to show the reactions without letting people change them, as in an archived thread."
+      ],
+      "alternatives": [
+        "A score from one to five: Rating.",
+        "Picking one option among a few fixed ones: Segmented or ToggleGroup.",
+        "A short follow-up question after an answer: FollowUp."
+      ],
+      "composition": [
+        "Popover",
+        "Tooltip"
+      ],
+      "hooks": [
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--line",
+        "--line-strong",
+        "--primary",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-pill",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--weight-medium"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/Reactions.json"
     },
     {
       "id": "Rating",
@@ -3486,7 +3984,8 @@
         "Use it when the calendar stays open on the screen: booking, availability, a period for a report.",
         "Use `mode=\"range\"` for start and end, with `numberOfMonths={2}` so both fit side by side.",
         "Block the days that cannot be chosen with `min` and `max`.",
-        "Set `weekStartsOn` and `locale` for the country of the people using it."
+        "Set `weekStartsOn` and `locale` for the country of the people using it.",
+        "To show a price per night or another short note under each day, pass `dayInfo`. Write `label` the way it should be read (\"R$ 420 per night\") and use `tone: \"positive\"` for the cheapest days."
       ],
       "alternatives": [
         "A date inside a form, where the calendar opens from a field: DatePicker.",
@@ -3526,12 +4025,14 @@
         "--ink-4",
         "--interface-label-tracking",
         "--interface-label-transform",
+        "--leading-tight",
         "--legacy-line",
         "--legacy-line-strong",
         "--legacy-neutral-soft",
         "--legacy-surface-hover",
         "--line",
         "--motion-context-duration",
+        "--ok-ink",
         "--on-primary",
         "--primary",
         "--primary-hover",
@@ -3541,8 +4042,11 @@
         "--radius-pill",
         "--surface",
         "--surface-border-width",
+        "--text-2xs",
         "--text-base",
-        "--text-sm"
+        "--text-sm",
+        "--weight-medium",
+        "--weight-semi"
       ],
       "mobile": "com-divergencia",
       "document": "components/Calendar.json"

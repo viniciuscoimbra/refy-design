@@ -23,7 +23,7 @@ const firstFamily = [
   ["botao", "Button"], ["botão", "Button"], ["botón", "Button"], ["button", "Button"],
   ["formulário", "Input"], ["formulario", "Input"], ["form", "Input"],
   ["gráfico de barras", "Charts"], ["gráfica de barras", "Charts"], ["bar chart", "Charts"],
-  ["senha", "Input"], ["contraseña", "Input"], ["password", "Input"],
+  ["senha", "PasswordInput"], ["contraseña", "PasswordInput"], ["password", "PasswordInput"],
   ["upload de arquivo", "FileUpload"], ["subir archivo", "FileUpload"], ["file upload", "FileUpload"],
   ["login", "OAuthButton"], ["inicio de sesión", "OAuthButton"], ["sign in", "OAuthButton"],
   // Vizinhos que a tradução dos nomes não pode estragar.

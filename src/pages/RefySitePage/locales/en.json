@@ -2217,7 +2217,11 @@
  "Formulário e apresentação lado a lado. No celular, foco no formulário.": "Form and introduction side by side. On a phone, the form takes the screen.",
  "Formulário centralizado com recuperação e verificação no mesmo fluxo.": "Centered form with recovery and verification in the same flow.",
  "Arquivos com pastas": "Files with folders",
+ "Checkout": "Checkout",
+ "Pagamento de pedido como Stripe e Mercado Pago: resumo com quantidades, subtotal, frete e total, e escolha entre cartão e Pix com QR Code e copiar código. Pagar só habilita com o cartão completo; nada é cobrado nem enviado.": "Order payment like Stripe and Mercado Pago: a summary with quantities, subtotal, shipping and total, and a choice between card and Pix with a QR code and copy code. Pay only turns on once the card is complete; nothing is charged or sent.",
  "Gerenciador de arquivos como Drive e GitHub: árvore de pastas à esquerda, tabela com caixas de seleção e barra de ações em massa quando há arquivos marcados. Excluir tira da lista; o resto só avisa.": "File manager like Drive and GitHub: a folder tree on the left, a table with checkboxes and a bulk action bar when files are checked. Delete removes them from the list; the rest only shows a notice.",
  "Mural de inspiração": "Inspiration wall",
+ "Busca de estadia": "Stay search",
+ "Busca de hospedagem como Airbnb e Booking: pílulas de filtro com faixa de preço e gaveta de mais filtros, calendário com preço por noite, mapa com o preço de cada estadia e cartões com nota e total das noites escolhidas. Cartão e marcador se destacam juntos.": "Stay search like Airbnb and Booking: filter pills with a price range and a drawer with more filters, a calendar with the price per night, a map with the price of each stay and cards with the rating and the total for the chosen nights. Card and pin light up together.",
  "Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos.": "Photo wall in columns like Pinterest and Unsplash: different heights, a topic filter, save with one tap and load more at the end. Tab follows the order of the photos."
 }

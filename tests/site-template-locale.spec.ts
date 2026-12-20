@@ -46,6 +46,8 @@ for (const [path, expected] of [
   ["templates/files-01", ["12 de dez.", "4,2 MB"]],
   ["templates/inspiration-01", ["Casas, objetos e lugares salvos pela comunidade. 1 salvo por você."]],
   ["templates/store-01", [/R\$\s59,00/]],
+  ["templates/stay-search-01", ["Onde ficar", "Datas: 12 de fev. – 15 de fev.", /R\$\s1\.420 por 3 noites/, /R\$\s473 por noite/]],
+  ["templates/checkout-01", ["Resumo do pedido", /Pagar R\$\s402,30/, /R\$\s59,00 cada/]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

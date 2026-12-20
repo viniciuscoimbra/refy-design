@@ -1,0 +1,138 @@
+.root {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  line-height: var(--leading-snug);
+}
+
+/* O contêiner mede a largura disponível: uma linha quando cabe, empilhado quando estreito. */
+.body {
+  container: payment-card / inline-size;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.number,
+.name {
+  grid-column: 1 / -1;
+}
+
+@container payment-card (min-width: 34rem) {
+  .auto .grid {
+    grid-template-columns: minmax(0, 1fr) 7.5rem 7rem;
+  }
+  .auto .number {
+    grid-column: auto;
+  }
+}
+.inline .grid {
+  grid-template-columns: minmax(0, 1fr) 7.5rem 7rem;
+}
+.inline .number {
+  grid-column: auto;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-label-gap, 6px);
+  min-width: 0;
+}
+
+.shell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--field-height, 38px);
+  padding: 0 var(--field-padding-inline, var(--space-3));
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink-1);
+  font-family: var(--field-font-family, var(--font-body));
+  font-size: var(--field-font-size, var(--text-sm));
+  font-variant-numeric: tabular-nums;
+}
+.input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.badge {
+  flex: none;
+  width: 32px;
+  height: 22px;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+.badgePlate {
+  fill: var(--surface-2);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.badgeLine {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.badgeText {
+  fill: var(--ink-1);
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semi);
+  letter-spacing: 0.02em;
+}
+
+.messages:empty {
+  display: none;
+}
+.messages {
+  display: grid;
+  gap: var(--space-1);
+}
+.help {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+.helpError {
+  color: var(--critical);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+}

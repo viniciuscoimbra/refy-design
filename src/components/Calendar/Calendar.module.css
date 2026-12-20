@@ -133,3 +133,32 @@
 }
 
 .nav:focus-visible { outline: var(--control-focus-outline, 2px solid var(--primary)); outline-offset: var(--control-focus-offset, 2px); }
+
+/* Conteúdo por dia (`dayInfo`, ex.: preço por noite). Só vale com .withInfo no contêiner:
+   sem a prop o calendário fica exatamente como antes. Todas as células crescem juntas, com ou
+   sem texto, para as linhas manterem a mesma altura. */
+.withInfo .month { width: calc(var(--calendar-month-width, 252px) * 4 / 3); }
+.withInfo .day {
+  aspect-ratio: auto;
+  height: calc(var(--calendar-day-size, 30px) + 22px);
+}
+.withInfo .dayNumInfo {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: var(--radius-md, 10px);
+  line-height: var(--leading-tight, 1.15);
+}
+.info {
+  min-height: 1em;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium, 500);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.infoPositive { color: var(--ok-ink); font-weight: var(--weight-semi, 600); }
+.infoMuted { color: var(--ink-3); }
+.withInfo .inBand .info { color: var(--primary-ink); }
+.withInfo .selected .info { color: inherit; }
+.withInfo .disabled .info { color: var(--legacy-line); }

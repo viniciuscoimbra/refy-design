@@ -6,6 +6,28 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-20
+
+Mobile: `@refy-design/mobile` follows at 1.7.0 with the same nine families and the content per day of `Calendar`.
+
+### Added
+
+- `Truncate` (Atoms): long text cut after a number of lines with "Show more" and "Show less", as in Airbnb and Amazon. The button only appears when the text really overflows, and a link hidden by the cut opens the text when it gets focus.
+- `PasswordInput` (Molecules): password field with show and hide, Caps Lock warning, rules and strength meter, as in Stripe and Shopify. The strength is computed locally (`passwordStrength`) and announced politely when it changes.
+- `TimePicker` (Molecules): time field in the format of the active language (24 h or AM/PM) that accepts "930" or "21h", with an optional time zone picker named and offset by `Intl` and the equivalent in the local time, as in Calendly and Linear.
+- `FilterBar` (Organisms): row of filter pills with the chosen value in the label and "More filters" in a drawer with the result count, as in Airbnb, Amazon and Booking.
+- `PaymentCardInput` (Molecules): card number with brand, expiry and CVV, as in Stripe. Grouping by brand, Luhn check, auto advance between fields, errors after leaving the field and no `name` on the fields; nothing is sent or stored.
+- `TagsInput` (Molecules): typed text becomes a tag with Enter, comma or paste, with suggestions, validation, limit and removal by keyboard, as in GitHub and Linear.
+- `Mentions` (Molecules): text field where `@` (or another trigger such as `#`) opens a list of people to mention, filtered without accents; a mention is highlighted and deleted as a whole, as in Slack and GitHub.
+- `Reactions` (Molecules): emoji reactions with count, who reacted in a tooltip and a picker to add one, as in Slack and GitHub.
+- `QRCode` (Atoms): QR Code in SVG for Pix, tickets and login, with its own encoder (levels L, M, Q and H, versions 1 to 25), quiet zone and optional icon in the center; dark modules on a light background in every theme.
+- `Calendar` gets `dayInfo`: short content under each day, such as the price per night, which also goes into the accessible name of the day, as in Airbnb and Booking. Without the prop the calendar does not change.
+- Template `stay-search-01` (Stay search): filter bar, calendar with the price per night, map and cards of stays. Template `checkout-01` (Checkout): order summary with quantities, card payment and Pix with a QR Code.
+
+### Changed
+
+- The site deploy (`promote.mjs publicar`) and the remote MCP workflow use the refy Cloudflare login kept in `~/.refy-wrangler`, not the global login of the machine.
+
 ## [1.15.1] - 2026-12-19
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.6.0; web only: the language of the template previews on the site.

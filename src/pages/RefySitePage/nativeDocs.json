@@ -952,6 +952,12 @@
     "byType": false,
     "props": [
       {
+        "name": "dayInfo",
+        "type": "((date: Date) => CalendarDayInfo | undefined)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "defaultMonth",
         "type": "Date",
         "required": false,
@@ -2955,6 +2961,80 @@
     "example": "<FileUpload multiple pickFiles={async () => [{ name: \"nota-fiscal-lote-12.pdf\", size: 182_400, type: \"application/pdf\" }]} defaultFiles={[\n  { name: \"capa-relatorio.jpg\", size: 412_000, type: \"image/jpeg\", uri: \"https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=200\" },\n  { name: \"inventario.csv\", size: 9_800, type: \"text/csv\" },\n]} />",
     "section": "FileUpload / VoiceRecorder"
   },
+  "FilterBar": {
+    "byType": false,
+    "props": [
+      {
+        "name": "filters",
+        "type": "FilterBarItem[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "activeCount",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "moreFilters",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "moreFiltersOpen",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onApply",
+        "type": "(() => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onClear",
+        "type": "(() => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onMoreFiltersOpenChange",
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onToggle",
+        "type": "((id: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "resultCount",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<FilterBar\n  label=\"Filtrar estadias\"\n  filters={[\n    { id: \"gratis\", label: \"Cancelamento grátis\", active: stayFilters.includes(\"gratis\") },\n    { id: \"preco\", label: \"Preço\", value: \"até R$ 500\", content: <Text>Faixa de preço por noite</Text> },\n    { id: \"imediata\", label: \"Reserva imediata\", active: stayFilters.includes(\"imediata\") },\n    { id: \"pets\", label: \"Aceita pets\", active: stayFilters.includes(\"pets\") },\n  ]}\n  onToggle={(id) => setStayFilters((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))}\n  activeCount={stayFilters.length + 1}\n  resultCount={312 - stayFilters.length * 41}\n  onClear={() => setStayFilters([])}\n  moreFilters={<Text>Comodidades, tipo de lugar e faixa de preço</Text>}\n/>",
+    "section": "FilterBar"
+  },
   "FollowUp": {
     "byType": false,
     "props": [
@@ -4257,6 +4337,104 @@
     "example": "<Matrix2x2 style={{ marginTop: 16 }} height={380} quadrants={{ topLeft: \"Fazer já\", topRight: \"Planejar\", bottomLeft: \"Encaixar\", bottomRight: \"Deixar para depois\" }} points={[\n  { id: \"p1\", label: \"Corrigir busca por artista\", x: 22, y: 82, prioritized: true },\n  { id: \"p2\", label: \"Importar do Drive\", x: 70, y: 74 },\n  { id: \"p3\", label: \"Tema escuro\", x: 30, y: 30 },\n  { id: \"p4\", label: \"Exportar PDF\", x: 78, y: 22 },\n]} defaultSelectedId=\"p2\" />",
     "section": "PropertyCard / Matrix2x2"
   },
+  "Mentions": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "maxSuggestions",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: string, mentions: MentionRef[]) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSearch",
+        "type": "((query: string, trigger: string) => MentionOption[] | Promise<MentionOption[]>)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "options",
+        "type": "MentionOption[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<TextStyle>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "trigger",
+        "type": "string | string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<Mentions\n  label=\"Comentário\"\n  trigger={[\"@\", \"#\"]}\n  placeholder=\"Digite @ para mencionar ou # para um canal\"\n  defaultValue=\"@Ana Souza, dá uma olhada no texto do estado vazio?\"\n  maxLength={280}\n  onSearch={(query: string, mark: string) => {\n    const pool = mark === \"#\" ? [{ id: \"design\", label: \"design\" }, { id: \"lancamentos\", label: \"lançamentos\" }] : [{ id: \"ana\", label: \"Ana Souza\", description: \"@ana · Design\", avatar: demo(\"pessoa-ana.webp\") }, { id: \"bruno\", label: \"Bruno Lima\", description: \"@bruno · Frontend\", avatar: demo(\"pessoa-bruno.webp\") }, { id: \"joao\", label: \"João Pereira\", description: \"@joao · Backend\" }];\n    const q = query.normalize(\"NFD\").replace(/\\p{Diacritic}/gu, \"\").toLowerCase();\n    return pool.filter((item) => item.label.normalize(\"NFD\").replace(/\\p{Diacritic}/gu, \"\").toLowerCase().includes(q));\n  }}\n/>",
+    "section": "Mentions"
+  },
   "Menu": {
     "byType": false,
     "props": [
@@ -5003,6 +5181,136 @@
     "example": "<Pagination page={page} pageCount={12} onPageChange={setPage} />",
     "section": "ToggleGroup / Pagination / Otp"
   },
+  "PasswordInput": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "autoComplete",
+        "type": "\"current-password\" | \"new-password\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "rules",
+        "type": "PasswordRule[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "showStrength",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<PasswordInput label=\"Senha atual\" />",
+    "section": "PasswordInput"
+  },
+  "PaymentCardInput": {
+    "byType": false,
+    "props": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "layout",
+        "type": "PaymentCardLayout",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: PaymentCardValue) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "showName",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<PaymentCardInput showName hint=\"Cartão de teste: 4242 4242 4242 4242, qualquer data futura.\" />",
+    "section": "PaymentCardInput"
+  },
   "PersonCell": {
     "byType": false,
     "props": [
@@ -5577,6 +5885,56 @@
     "example": "<PropertyMedia items={[\n  { src: \"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900\", alt: \"Fachada de casa com jardim\" },\n  { src: \"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900\", alt: \"Quarto com cama de casal\" },\n  { src: \"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900\", alt: \"Casa com piscina\" },\n]} />",
     "section": "PropertyActionGroup / PropertyMedia"
   },
+  "QRCode": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "caption",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "level",
+        "type": "QRCodeLevel",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "margin",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<QRCode value=\"00020126370014br.gov.bcb.pix0115pix@example.com520400005303986540510.005802BR5912Loja Exemplo6009Sao Paulo62130509PEDIDO12363047004\" label=\"QR Code Pix para pagar R$ 10,00 à Loja Exemplo\" size={200} caption=\"Abra o app do banco, escolha Pix e leia o código\" />",
+    "section": "QRCode"
+  },
   "Questionnaire": {
     "byType": false,
     "props": [
@@ -5843,6 +6201,62 @@
     "onlyWeb": [],
     "example": "<Rating label=\"Nota do restaurante\" readOnly value={4.5} count={128} />",
     "section": "Rating"
+  },
+  "Reactions": {
+    "byType": false,
+    "props": [
+      {
+        "name": "reactions",
+        "type": "Reaction[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onAdd",
+        "type": "((emoji: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onToggle",
+        "type": "((emoji: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "options",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "size",
+        "type": "ReactionsSize",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<Reactions\n  reactions={[\n    { emoji: \"👍\", count: 12 + (thumbs ? 1 : 0), reacted: thumbs, label: \"joinha\", users: [\"Ana\", \"Bruno\", \"Clara\", \"Diego\"] },\n    { emoji: \"🎉\", count: 4, users: [\"Bruno\", \"Clara\", \"Fábio\", \"Gil\"] },\n    { emoji: \"❤️\", count: 2, users: [\"Ana\", \"Eva\"] },\n  ]}\n  onToggle={(emoji) => { if (emoji === \"👍\") setThumbs((v) => !v); }}\n  onAdd={() => setThumbs(true)}\n/>",
+    "section": "Reactions"
   },
   "SchedulePicker": {
     "byType": false,
@@ -7025,6 +7439,92 @@
     "example": "<Tabs items={[{ id: \"a\", label: \"Ofertas\", badge: 3, content: <Text>Ofertas</Text> }, { id: \"b\", label: \"Histórico\", status: \"complete\" }, { id: \"c\", label: \"Alertas\", status: \"warning\" }, { id: \"d\", label: \"Off\", disabled: true }]} />",
     "section": "Tabs"
   },
+  "TagsInput": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "allowDuplicates",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((tags: string[]) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "suggestions",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "validate",
+        "type": "((tag: string) => string | undefined)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<TagsInput label=\"Etiquetas\" placeholder=\"Adicione uma etiqueta\" defaultValue={[\"design\", \"acessibilidade\"]} suggestions={[\"bug\", \"documentação\", \"desempenho\", \"design\"]} max={5} />",
+    "section": "TagsInput"
+  },
   "Textarea": {
     "byType": false,
     "props": [
@@ -7074,6 +7574,110 @@
     "onlyWeb": [],
     "example": "<Textarea label=\"Observação\" placeholder=\"Algo sobre a versão\" />",
     "section": "Input / Textarea / Select"
+  },
+  "TimePicker": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: string | null) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onTimeZoneChange",
+        "type": "((timeZone: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "showLocalTime",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "size",
+        "type": "TimePickerSize",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "timeZones",
+        "type": "(string | TimeZoneOption)[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": "<TimePicker label=\"Início\" defaultValue=\"09:30\" />",
+    "section": "TimePicker"
   },
   "Timeline": {
     "byType": false,
@@ -7410,6 +8014,64 @@
     "onlyWeb": [],
     "example": "<TreeView label=\"Arquivos do projeto\" defaultExpanded={[\"src\"]} defaultSelected=\"src/index.ts\" items={[{ id: \"src\", label: \"src\", children: [{ id: \"src/components\", label: \"components\", children: [{ id: \"src/components/Button.tsx\", label: \"Button.tsx\", meta: \"4 KB\" }] }, { id: \"src/index.ts\", label: \"index.ts\", meta: \"2 KB\" }] }, { id: \"package.json\", label: \"package.json\", meta: \"2 KB\" }]} />",
     "section": "TreeView"
+  },
+  "Truncate": {
+    "byType": false,
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultExpanded",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "fade",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "lessLabel",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "lines",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "moreLabel",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onExpandedChange",
+        "type": "((expanded: boolean) => void)",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [
+      "as"
+    ],
+    "example": "<Truncate lines={2} fade>\n  Apartamento claro de dois quartos numa rua tranquila, a cinco minutos do metrô. A sala abre para uma varanda com sol da tarde, a cozinha foi reformada no ano passado e os dois quartos cabem cama de casal. O prédio tem portaria, bicicletário e uma academia pequena.\n</Truncate>",
+    "section": "Truncate"
   },
   "UsageMeter": {
     "byType": false,

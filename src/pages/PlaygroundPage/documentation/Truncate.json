@@ -1,0 +1,197 @@
+{
+  "id": "Truncate",
+  "description": "Long text cut to a few lines with \"Show more\" and \"Show less\", as in Airbnb and GitHub; the button only appears when the text really overflows.",
+  "usage": {
+    "howToUse": [
+      "Use it for a long description, review or bio inside a card or a page, where the first lines are enough to decide: pass the text as `children` and `lines` (default 3).",
+      "The \"Show more\" button only appears when the text really goes past `lines`; short text shows whole with no button. On the server it renders without the button until the browser measures.",
+      "Use `moreLabel` and `lessLabel` to name what opens (\"Read the full review\"), and `fade` to soften the end of the last line.",
+      "With links or bold inside, use `as=\"div\"` when the text has blocks; a hidden link that gets the focus while closed opens the text."
+    ],
+    "alternatives": [
+      "Sections with a title that open and close: Accordion or Collapsible.",
+      "A whole article: Prose, with no cut.",
+      "A single line with an ellipsis, such as a file name: CSS `text-overflow` and a Tooltip with the full name."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Goes to \"Show more\" or \"Show less\"."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Opens or closes the text; the focus stays on the button."
+      }
+    ]
+  },
+  "collections": [
+    "content"
+  ],
+  "publicName": "Truncate",
+  "selected": "Padrao",
+  "import": "import { Truncate } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "Truncate",
+      "props": [
+        {
+          "name": "as",
+          "defaultValue": "\"p\"",
+          "type": "\"p\" | \"div\" | undefined",
+          "required": false,
+          "description": "Element that holds the text. Default \"p\"; use \"div\" when the text has blocks inside."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The long text. Plain text and inline elements such as links or bold."
+        },
+        {
+          "name": "lines",
+          "defaultValue": "3",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many lines show while closed. Default 3."
+        },
+        {
+          "name": "expanded",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultExpanded",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Open at first (uncontrolled). Default `false`."
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called when \"Show more\" or \"Show less\" is pressed."
+        },
+        {
+          "name": "moreLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text of the button that opens. Default from the messages: \"Show more\"."
+        },
+        {
+          "name": "lessLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text of the button that closes. Default from the messages: \"Show less\"."
+        },
+        {
+          "name": "fade",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Fades the last line out while closed. Default `false`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Truncate } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst listing =\n  'Bright two-bedroom apartment on a quiet street, five minutes from the metro. The living room opens to a balcony with afternoon sun, the kitchen was renovated last year and both bedrooms fit a double bed. The building has a doorman, a bike room and a small gym. Pets are welcome. Check-in is after 3 pm and check-out before 11 am; early arrival can be arranged when the calendar allows.';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Truncate>, 'children' | 'lines'> = {\n    children: listing,\n    lines: 3,\n  };\n  return <Truncate {...args} />;\n}"
+    },
+    {
+      "id": "Esmaecido",
+      "label": "Fade",
+      "description": "",
+      "code": "import { Truncate } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst listing =\n  'Bright two-bedroom apartment on a quiet street, five minutes from the metro. The living room opens to a balcony with afternoon sun, the kitchen was renovated last year and both bedrooms fit a double bed. The building has a doorman, a bike room and a small gym. Pets are welcome. Check-in is after 3 pm and check-out before 11 am; early arrival can be arranged when the calendar allows.';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Truncate>, 'children' | 'lines' | 'fade'> = {\n    children: listing,\n    lines: 2,\n    fade: true,\n  };\n  return <Truncate {...args} />;\n}"
+    },
+    {
+      "id": "Curto",
+      "label": "Short text",
+      "description": "",
+      "code": "import { Truncate } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Truncate>, 'children' | 'lines'> = {\n    children: 'Two bedrooms, five minutes from the metro.',\n    lines: 3,\n  };\n  return <Truncate {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "",
+      "code": "import { Truncate } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>\n      <Truncate\n        lines={2}\n        expanded={open}\n        onExpandedChange={setOpen}\n        moreLabel=\"Read the full review\"\n        lessLabel=\"Collapse review\"\n      >\n        The host answered within minutes and the place matched the photos. The bed was\n        comfortable, the street stayed quiet at night and the bakery on the corner opens\n        at seven. Only the shower took a while to warm up.\n      </Truncate>\n      <p style={{ margin: 0 }}>Open: {open ? 'yes' : 'no'}</p>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ComLinks",
+      "label": "With links",
+      "description": "",
+      "code": "import { Truncate } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Truncate>, 'children' | 'lines' | 'as'> = {\n    children: (\n      <>\n        <strong>Release notes.</strong> The field now follows the locale, the list keeps\n        focus while it loads and <a href=\"#changelog\">the changelog</a> lists every\n        change since the last version, including the fixes for screen readers and the\n        new keyboard shortcuts in the table.\n      </>\n    ),\n    lines: 2,\n    as: 'div',\n  };\n  return <Truncate {...args} />;\n}"
+    }
+  ]
+}

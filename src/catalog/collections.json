@@ -230,14 +230,35 @@
     "NumberInput": [
       "commerce"
     ],
+    "PaymentCardInput": [
+      "commerce"
+    ],
+    "QRCode": [
+      "commerce"
+    ],
     "TreeView": [
       "operations"
     ],
     "BulkActionBar": [
       "operations"
     ],
+    "FilterBar": [
+      "commerce"
+    ],
+    "Reactions": [
+      "conversation"
+    ],
+    "Mentions": [
+      "conversation"
+    ],
     "Masonry": [
       "media"
+    ],
+    "Truncate": [
+      "content"
+    ],
+    "TagsInput": [
+      "operations"
     ]
   }
 }

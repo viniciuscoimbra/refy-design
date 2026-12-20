@@ -2215,7 +2215,11 @@
  "Formulário e apresentação lado a lado. No celular, foco no formulário.": "Formulario y presentación lado a lado. En el móvil, el formulario ocupa la pantalla.",
  "Formulário centralizado com recuperação e verificação no mesmo fluxo.": "Formulario centrado con recuperación y verificación en el mismo flujo.",
  "Arquivos com pastas": "Archivos con carpetas",
+ "Checkout": "Finalizar compra",
+ "Pagamento de pedido como Stripe e Mercado Pago: resumo com quantidades, subtotal, frete e total, e escolha entre cartão e Pix com QR Code e copiar código. Pagar só habilita com o cartão completo; nada é cobrado nem enviado.": "Pago de pedido como Stripe y Mercado Pago: resumen con cantidades, subtotal, envío y total, y elección entre tarjeta y Pix con código QR y copiar código. Pagar solo se habilita con la tarjeta completa; no se cobra ni se envía nada.",
  "Gerenciador de arquivos como Drive e GitHub: árvore de pastas à esquerda, tabela com caixas de seleção e barra de ações em massa quando há arquivos marcados. Excluir tira da lista; o resto só avisa.": "Gestor de archivos como Drive y GitHub: árbol de carpetas a la izquierda, tabla con casillas y barra de acciones en lote cuando hay archivos marcados. Eliminar los quita de la lista; el resto solo avisa.",
  "Mural de inspiração": "Muro de inspiración",
+ "Busca de estadia": "Búsqueda de alojamiento",
+ "Busca de hospedagem como Airbnb e Booking: pílulas de filtro com faixa de preço e gaveta de mais filtros, calendário com preço por noite, mapa com o preço de cada estadia e cartões com nota e total das noites escolhidas. Cartão e marcador se destacam juntos.": "Búsqueda de alojamiento como Airbnb y Booking: píldoras de filtro con rango de precio y cajón con más filtros, calendario con precio por noche, mapa con el precio de cada alojamiento y tarjetas con nota y total de las noches elegidas. Tarjeta y marcador se resaltan juntos.",
  "Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos.": "Muro de fotos en columnas como Pinterest y Unsplash: alturas distintas, filtro por tema, guardar con un toque y cargar más al final. Tab sigue el orden de las fotos."
 }

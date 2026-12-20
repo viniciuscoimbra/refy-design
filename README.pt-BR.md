@@ -116,7 +116,7 @@ O refy está no [Glama](https://glama.ai/mcp/servers/viniciuscoimbra/refy-design
 
 ## O que há no catálogo
 
-- **Componentes:** 139 famílias (36 átomos, 72 moléculas e 31 organismos), com uso, API, exemplos interativos e código copiável. Os 589 trechos tirados das fontes compilam contra a API pública.
+- **Componentes:** 148 famílias (38 átomos, 78 moléculas e 32 organismos), com uso, API, exemplos interativos e código copiável. Os 636 trechos tirados das fontes compilam contra a API pública.
 - **Templates** (`Block` no código): telas inteiras por finalidade, com prévia responsiva. [Guia](docs/BLOCKS.md).
 - **Charts:** catálogo D3 com 24 tipos, eixos, legendas, tooltip, zoom, brush e streaming. [Contratos](docs/CHARTS.md).
 - **Coleções:** mídia, geolocalização, conversação, dados, colaboração, comércio, financeiro e conteúdo. [Coleções](docs/COLLECTIONS.md).

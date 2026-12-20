@@ -5,6 +5,8 @@ import styles from "./Calendar.module.css";
 
 import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
+import type { CalendarDayInfo, CalendarDayTone } from "../../contracts/calendar";
+export type { CalendarDayInfo, CalendarDayTone };
 export type CalendarMode = "single" | "range";
 
 /** Intervalo de datas (modo `range`). */
@@ -39,6 +41,8 @@ export interface CalendarProps {
   locale?: string;
   /** Month label: "long" uses the language format ("October 2026"); "compact" joins only month and year ("October 2026"). Default "long". */
   monthLabelStyle?: "long" | "compact";
+  /** Content under each day's number, such as the price per night. Return `undefined` for days without it. Without this prop the calendar keeps its usual size. */
+  dayInfo?: (date: Date) => CalendarDayInfo | undefined;
   className?: string;
 }
 
@@ -75,6 +79,7 @@ export function Calendar({
   weekStartsOn = 0,
   locale: localeProp,
   monthLabelStyle = "long",
+  dayInfo,
   className,
 }: CalendarProps) {
   const m = useComponentMessages("calendar", enMessages.calendar);
@@ -116,6 +121,18 @@ export function Calendar({
       return new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(d);
     });
   }, [locale, weekStartsOn]);
+
+  // Só com `dayInfo`: o nome do dia começa pelo que se vê (número e conteúdo, WCAG 2.5.3) e termina na data por extenso.
+  const hasInfo = typeof dayInfo === "function";
+  const dayName = useMemo(
+    () => (hasInfo ? new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : null),
+    [locale, hasInfo]
+  );
+  const toneClass: Record<CalendarDayTone, string | undefined> = {
+    default: undefined,
+    positive: styles.infoPositive,
+    muted: styles.infoMuted,
+  };
 
   function setView(next: Date) {
     if (!month) setViewInternal(next);
@@ -231,6 +248,7 @@ export function Calendar({
             const isToday = sameDay(d, today);
             const isFocused = sameDay(d, focused);
             const { isSel, isStart, isEnd, inBand } = dayState(d);
+            const info = dayInfo && !outside ? dayInfo(d) : undefined;
             return (
               <button
                 key={d.toISOString()}
@@ -239,6 +257,7 @@ export function Calendar({
                 tabIndex={isFocused ? 0 : -1}
                 aria-selected={isSel}
                 aria-current={isToday ? "date" : undefined}
+                aria-label={dayName ? (info ? `${d.getDate()}, ${info.label ?? info.text}, ${dayName.format(d)}` : dayName.format(d)) : undefined}
                 disabled={disabled}
                 className={cn(
                   styles.day,
@@ -254,7 +273,16 @@ export function Calendar({
                 onMouseEnter={() => mode === "range" && setHover(d)}
                 onFocus={() => setFocused(d)}
               >
-                <span className={styles.dayNum}>{d.getDate()}</span>
+                {hasInfo ? (
+                  <span className={cn(styles.dayNum, styles.dayNumInfo)}>
+                    <span>{d.getDate()}</span>{" "}
+                    <span className={cn(styles.info, info && toneClass[info.tone ?? "default"])} aria-hidden="true">
+                      {info?.text}
+                    </span>
+                  </span>
+                ) : (
+                  <span className={styles.dayNum}>{d.getDate()}</span>
+                )}
               </button>
             );
           })}
@@ -269,7 +297,7 @@ export function Calendar({
 
   return (
     <div
-      className={cn(styles.wrap, numberOfMonths > 1 && styles.wrapMulti, className)}
+      className={cn(styles.wrap, numberOfMonths > 1 && styles.wrapMulti, hasInfo && styles.withInfo, className)}
       onMouseLeave={() => setHover(null)}
     >
       {months.map((m, i) => renderMonth(m, i))}

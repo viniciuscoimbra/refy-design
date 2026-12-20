@@ -1,0 +1,212 @@
+{
+  "id": "Reactions",
+  "description": "Emoji reactions with a count, as in Slack and GitHub: each one turns the person's reaction on or off, the tooltip says who reacted, and \"Add reaction\" opens a small emoji picker.",
+  "usage": {
+    "howToUse": [
+      "Put it under a message, comment or post: pass `reactions` with `emoji`, `count` and `reacted`, and update them in `onToggle`. Each one is a toggle button that adds or removes the person's reaction.",
+      "Pass `users` so the tooltip says who reacted (\"Ana, Bruno and 3 more\"), and `label` for emojis whose spoken name is unclear.",
+      "With `onAdd`, an \"Add reaction\" button opens a grid of common emojis; pass `options` to offer your own set, such as votes.",
+      "On a busy thread, set `max` so only the first reactions show and the rest stay behind \"+N\". Counts follow the locale (\"1,280\" in English, \"1.280\" in Portuguese).",
+      "Use `disabled` to show the reactions without letting people change them, as in an archived thread."
+    ],
+    "alternatives": [
+      "A score from one to five: Rating.",
+      "Picking one option among a few fixed ones: Segmented or ToggleGroup.",
+      "A short follow-up question after an answer: FollowUp."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the reactions, \"+N\" and \"Add reaction\"."
+      },
+      {
+        "keys": "`Enter` or `Space`",
+        "action": "Adds or removes your reaction, or opens the emoji picker."
+      },
+      {
+        "keys": "`←` `→` `↑` `↓` in the picker",
+        "action": "Moves between the emojis."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Goes to the first or last emoji of the row in the picker."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Closes the picker and puts the focus back on \"Add reaction\"."
+      }
+    ]
+  },
+  "collections": [
+    "conversation"
+  ],
+  "publicName": "Reactions",
+  "selected": "Padrao",
+  "import": "import { Reactions } from '@refy-design/web';",
+  "composition": [
+    "Popover",
+    "Tooltip"
+  ],
+  "api": [
+    {
+      "name": "Reactions",
+      "props": [
+        {
+          "name": "reactions",
+          "type": "Reaction[]",
+          "required": true,
+          "description": "Reactions in order. Each one is a toggle button."
+        },
+        {
+          "name": "onToggle",
+          "type": "((emoji: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the emoji when the person adds or removes their reaction."
+        },
+        {
+          "name": "onAdd",
+          "type": "((emoji: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the emoji picked in \"Add reaction\". Without it, there is no add button."
+        },
+        {
+          "name": "options",
+          "defaultValue": "defaultReactionOptions",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Emojis offered by \"Add reaction\". Default: 12 common ones."
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many reactions show before \"+N\". Default: all."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the group. Default \"Reactions\"."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off every button: the reactions are only read."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "ReactionsSize | undefined",
+          "required": false,
+          "description": "Button size. \"sm\" fits a dense chat. Default \"md\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst sample: Reaction[] = [\n  {\n    emoji: '👍',\n    count: 12,\n    reacted: true,\n    label: 'thumbs up',\n    users: ['Ana', 'Bruno', 'Clara', 'Diego', 'Eva'],\n  },\n  { emoji: '🎉', count: 4, users: ['Bruno', 'Clara', 'Fábio', 'Gil'] },\n  { emoji: '❤️', count: 2, users: ['Ana', 'Eva'] },\n  { emoji: '👀', count: 1, users: ['Diego'] },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Reactions>,\n    'reactions' | 'onToggle' | 'onAdd'\n  > = { reactions: sample, onToggle: () => {}, onAdd: () => {} };\n  return <Reactions {...args} />;\n}"
+    },
+    {
+      "id": "NaMensagem",
+      "label": "In a message",
+      "description": "",
+      "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport { useState } from 'react';\nconst ME = 'You';\nfunction useReactions(initial: Reaction[]) {\n  const [list, setList] = useState(initial);\n  const toggle = (emoji: string) =>\n    setList((items) =>\n      items\n        .map((r) =>\n          r.emoji === emoji\n            ? {\n                ...r,\n                reacted: !r.reacted,\n                count: r.count + (r.reacted ? -1 : 1),\n                users: r.reacted\n                  ? r.users?.filter((u) => u !== ME)\n                  : [ME, ...(r.users ?? [])],\n              }\n            : r,\n        )\n        .filter((r) => r.count > 0),\n    );\n  const add = (emoji: string) =>\n    setList((items) =>\n      items.some((r) => r.emoji === emoji)\n        ? items.map((r) =>\n            r.emoji === emoji && !r.reacted\n              ? {\n                  ...r,\n                  reacted: true,\n                  count: r.count + 1,\n                  users: [ME, ...(r.users ?? [])],\n                }\n              : r,\n          )\n        : [...items, { emoji, count: 1, reacted: true, users: [ME] }],\n    );\n  return { list, toggle, add };\n}\nconst sample: Reaction[] = [\n  {\n    emoji: '👍',\n    count: 12,\n    reacted: true,\n    label: 'thumbs up',\n    users: ['Ana', 'Bruno', 'Clara', 'Diego', 'Eva'],\n  },\n  { emoji: '🎉', count: 4, users: ['Bruno', 'Clara', 'Fábio', 'Gil'] },\n  { emoji: '❤️', count: 2, users: ['Ana', 'Eva'] },\n  { emoji: '👀', count: 1, users: ['Diego'] },\n];\nfunction MessageDemo() {\n  const { list, toggle, add } = useReactions(sample);\n  return (\n    <article style={{ display: 'grid', gap: 'var(--space-2)', maxWidth: 480 }}>\n      <p style={{ margin: 0 }}>\n        <strong>Clara</strong> The new release is live. Thanks, everyone!\n      </p>\n      <Reactions reactions={list} onToggle={toggle} onAdd={add} />\n    </article>\n  );\n}\nexport function Example() {\n  return <MessageDemo />;\n}"
+    },
+    {
+      "id": "ComLimite",
+      "label": "With max",
+      "description": "",
+      "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport { useState } from 'react';\nconst ME = 'You';\nfunction useReactions(initial: Reaction[]) {\n  const [list, setList] = useState(initial);\n  const toggle = (emoji: string) =>\n    setList((items) =>\n      items\n        .map((r) =>\n          r.emoji === emoji\n            ? {\n                ...r,\n                reacted: !r.reacted,\n                count: r.count + (r.reacted ? -1 : 1),\n                users: r.reacted\n                  ? r.users?.filter((u) => u !== ME)\n                  : [ME, ...(r.users ?? [])],\n              }\n            : r,\n        )\n        .filter((r) => r.count > 0),\n    );\n  const add = (emoji: string) =>\n    setList((items) =>\n      items.some((r) => r.emoji === emoji)\n        ? items.map((r) =>\n            r.emoji === emoji && !r.reacted\n              ? {\n                  ...r,\n                  reacted: true,\n                  count: r.count + 1,\n                  users: [ME, ...(r.users ?? [])],\n                }\n              : r,\n          )\n        : [...items, { emoji, count: 1, reacted: true, users: [ME] }],\n    );\n  return { list, toggle, add };\n}\nfunction ManyDemo() {\n  const { list, toggle, add } = useReactions([\n    { emoji: '🚀', count: 1280, users: ['Ana', 'Bruno'] },\n    { emoji: '👍', count: 342, reacted: true },\n    { emoji: '🎉', count: 57 },\n    { emoji: '❤️', count: 21 },\n    { emoji: '😂', count: 9 },\n    { emoji: '🔥', count: 3 },\n    { emoji: '👏', count: 2 },\n  ]);\n  return <Reactions reactions={list} onToggle={toggle} onAdd={add} max={4} />;\n}\nexport function Example() {\n  return <ManyDemo />;\n}"
+    },
+    {
+      "id": "Pequeno",
+      "label": "Small",
+      "description": "",
+      "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst sample: Reaction[] = [\n  {\n    emoji: '👍',\n    count: 12,\n    reacted: true,\n    label: 'thumbs up',\n    users: ['Ana', 'Bruno', 'Clara', 'Diego', 'Eva'],\n  },\n  { emoji: '🎉', count: 4, users: ['Bruno', 'Clara', 'Fábio', 'Gil'] },\n  { emoji: '❤️', count: 2, users: ['Ana', 'Eva'] },\n  { emoji: '👀', count: 1, users: ['Diego'] },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Reactions>,\n    'reactions' | 'onToggle' | 'onAdd' | 'size'\n  > = { reactions: sample, onToggle: () => {}, onAdd: () => {}, size: 'sm' };\n  return <Reactions {...args} />;\n}"
+    },
+    {
+      "id": "SoLeitura",
+      "label": "Read only",
+      "description": "",
+      "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst sample: Reaction[] = [\n  {\n    emoji: '👍',\n    count: 12,\n    reacted: true,\n    label: 'thumbs up',\n    users: ['Ana', 'Bruno', 'Clara', 'Diego', 'Eva'],\n  },\n  { emoji: '🎉', count: 4, users: ['Bruno', 'Clara', 'Fábio', 'Gil'] },\n  { emoji: '❤️', count: 2, users: ['Ana', 'Eva'] },\n  { emoji: '👀', count: 1, users: ['Diego'] },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Reactions>,\n    'reactions' | 'onToggle' | 'onAdd' | 'disabled'\n  > = { reactions: sample, onToggle: () => {}, onAdd: undefined, disabled: true };\n  return <Reactions {...args} />;\n}"
+    },
+    {
+      "id": "OpcoesProprias",
+      "label": "Custom options",
+      "description": "",
+      "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport { useState } from 'react';\nconst ME = 'You';\nfunction useReactions(initial: Reaction[]) {\n  const [list, setList] = useState(initial);\n  const toggle = (emoji: string) =>\n    setList((items) =>\n      items\n        .map((r) =>\n          r.emoji === emoji\n            ? {\n                ...r,\n                reacted: !r.reacted,\n                count: r.count + (r.reacted ? -1 : 1),\n                users: r.reacted\n                  ? r.users?.filter((u) => u !== ME)\n                  : [ME, ...(r.users ?? [])],\n              }\n            : r,\n        )\n        .filter((r) => r.count > 0),\n    );\n  const add = (emoji: string) =>\n    setList((items) =>\n      items.some((r) => r.emoji === emoji)\n        ? items.map((r) =>\n            r.emoji === emoji && !r.reacted\n              ? {\n                  ...r,\n                  reacted: true,\n                  count: r.count + 1,\n                  users: [ME, ...(r.users ?? [])],\n                }\n              : r,\n          )\n        : [...items, { emoji, count: 1, reacted: true, users: [ME] }],\n    );\n  return { list, toggle, add };\n}\nexport function Example() {\n  const { list, toggle, add } = useReactions([\n    { emoji: '✅', count: 3, users: ['Ana', 'Bruno', 'Clara'] },\n  ]);\n  return (\n    <Reactions\n      reactions={list}\n      onToggle={toggle}\n      onAdd={add}\n      options={['✅', '❌', '👀', '🙋']}\n      label=\"Votes\"\n    />\n  );\n}"
+    }
+  ]
+}

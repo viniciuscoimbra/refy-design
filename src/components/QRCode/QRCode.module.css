@@ -1,0 +1,64 @@
+/* Módulos escuros sobre placa clara em todos os temas: QR invertido falha em muitos leitores. */
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--qr-radius, var(--radius-sm));
+  overflow: hidden;
+  background: var(--qr-background, var(--legacy-white));
+}
+
+.code {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.light { fill: var(--qr-background, var(--legacy-white)); }
+.dark { fill: var(--qr-foreground, var(--legacy-black)); }
+
+.icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3%;
+  box-sizing: border-box;
+  border-radius: var(--radius-sm);
+  background: var(--qr-background, var(--legacy-white));
+  color: var(--qr-foreground, var(--legacy-black));
+}
+.icon > :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.caption {
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  text-align: center;
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-default);
+  color: var(--critical);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  box-sizing: border-box;
+}

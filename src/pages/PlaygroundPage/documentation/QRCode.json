@@ -1,0 +1,179 @@
+{
+  "id": "QRCode",
+  "description": "QR code drawn in SVG from any text, such as a Pix code, a ticket or a sign-in link: dark on light in every theme, with an optional center icon.",
+  "usage": {
+    "howToUse": [
+      "Use it for a Pix BR Code, a ticket, a boarding pass or a link to continue on the phone. `value` is the text to encode; `label` says what scanning it does (\"Pix QR code to pay R$ 10.00\").",
+      "The code is dark on a light plate in every theme, with a quiet zone of `margin` modules (4 by default). Keep it at 160 px or more on screens that people scan from a distance.",
+      "With `icon`, the level goes to H and a light plate in the center holds the mark; keep it small and high contrast.",
+      "Next to a Pix code, also show the copy-and-paste text with a copy button: many people pay on the same phone that shows the code."
+    ],
+    "alternatives": [
+      "A link that people tap on the same device: a Button or a link.",
+      "A short code people type: show it as text, with Kbd or CodeBlock."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Passes over the code: it is an image, not a control."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "QRCode",
+  "selected": "Padrao",
+  "import": "import { QRCode } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "QRCode",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the outer figure."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Text to encode, e.g. a Pix BR Code, a ticket id or a login link. UTF-8, up to about 1,000 bytes at level M."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the image, e.g. \"Pix QR code for R$ 10.00\". Say what scanning it does."
+        },
+        {
+          "name": "size",
+          "defaultValue": "192",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Width and height in px, quiet zone included. Default 192."
+        },
+        {
+          "name": "level",
+          "defaultValue": "\"M\"",
+          "type": "QRCodeLevel | undefined",
+          "required": false,
+          "description": "Error correction level. Default \"M\"; `icon` forces \"H\"."
+        },
+        {
+          "name": "margin",
+          "defaultValue": "4",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Quiet zone around the code, in modules. Default 4, the minimum most readers need."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Small mark in the center, on a light plate. Forces level \"H\" so the code still reads."
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text below the code, e.g. \"Scan with your bank app\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { QRCode } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof QRCode>, 'value' | 'label'> = {\n    value: 'https://refy.design',\n    label: 'QR code that opens refy.design',\n  };\n  return <QRCode {...args} />;\n}"
+    },
+    {
+      "id": "Pix",
+      "label": "Pix payment",
+      "description": "",
+      "code": "import { QRCode } from '@refy-design/web';\nconst PIX =\n  '00020126370014br.gov.bcb.pix0115pix@example.com520400005303986540510.005802BR5912Loja Exemplo6009Sao Paulo62130509PEDIDO12363047004';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gap: 'var(--space-3)',\n        justifyItems: 'center',\n        maxWidth: 320,\n      }}\n    >\n      <QRCode\n        value={PIX}\n        label=\"Pix QR code to pay R$ 10.00 to Loja Exemplo\"\n        size={224}\n        caption=\"Open your bank app, choose Pix and scan the code\"\n      />\n      <code\n        style={{\n          fontSize: 'var(--text-xs)',\n          wordBreak: 'break-all',\n          color: 'var(--ink-2)',\n        }}\n      >\n        {PIX}\n      </code>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Ingresso",
+      "label": "Ticket with icon",
+      "description": "",
+      "code": "import { QRCode } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst ticketIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={2}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z\" />\n    <path d=\"M9 6v12\" strokeDasharray=\"2 2\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof QRCode>,\n    'value' | 'label' | 'icon' | 'caption' | 'size'\n  > = {\n    value: 'TICKET · Seat A14 · São Paulo · 2026-12-20 · 7F3K9Q',\n    label: 'Ticket QR code for seat A14',\n    icon: ticketIcon,\n    caption: 'Seat A14 · Gate 3',\n    size: 200,\n  };\n  return <QRCode {...args} />;\n}"
+    },
+    {
+      "id": "Login",
+      "label": "Sign in on phone",
+      "description": "",
+      "code": "import { QRCode } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof QRCode>,\n    'value' | 'label' | 'size' | 'caption'\n  > = {\n    value: 'https://refy.design/login?code=K7P2-Q9XM',\n    label: 'QR code to sign in on your phone',\n    size: 160,\n    caption: 'Scan with your phone camera to sign in',\n  };\n  return <QRCode {...args} />;\n}"
+    },
+    {
+      "id": "Niveis",
+      "label": "Error correction levels",
+      "description": "",
+      "code": "import { QRCode } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--space-4)',\n        alignItems: 'start',\n      }}\n    >\n      {(['L', 'M', 'Q', 'H'] as const).map((level) => (\n        <QRCode\n          key={level}\n          value=\"https://refy.design/docs/components/qrcode\"\n          label={`QR code at level ${level}`}\n          level={level}\n          size={140}\n          caption={`Level ${level}`}\n        />\n      ))}\n    </div>\n  );\n}"
+    }
+  ]
+}

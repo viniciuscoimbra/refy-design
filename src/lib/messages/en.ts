@@ -601,10 +601,88 @@ export const bulkActionBar = {
   clear: "Clear selection",
   more: "More actions",
 };
+export const timePicker = {
+  timeZone: "Time zone",
+  localTime: (time: string, place: string, local: string) => `${time} in ${place} = ${local} here`,
+  nextDay: "(next day)",
+  previousDay: "(previous day)",
+};
 export const masonry = {
   loadMore: "Load more",
   loading: "Loading…",
   added: (n: number) => `${n} ${n === 1 ? "item" : "items"} added`,
 };
-export const en = { activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, treeView, bulkActionBar, masonry };
+export const truncate = {
+  more: "Show more",
+  less: "Show less",
+};
+export const passwordInput = {
+  show: "Show password",
+  strength: (level: string) => `Password strength: ${level}`,
+  weak: "weak",
+  medium: "medium",
+  strong: "strong",
+  requirements: "Password requirements",
+  met: "met",
+  unmet: "not met",
+  rulesMet: (met: number, total: number) => `${met} of ${total} requirements met`,
+  capsLock: "Caps Lock is on",
+};
+export const tagsInput = {
+  list: "Added tags",
+  remove: (tag: string) => `Remove ${tag}`,
+  added: (tag: string) => `${tag} added`,
+  removed: (tag: string) => `${tag} removed`,
+  duplicate: (tag: string) => `${tag} is already in the list`,
+  limit: (max: number) => `Limit of ${max} ${max === 1 ? "tag" : "tags"} reached`,
+  suggestions: "Suggestions",
+};
+export const filterBar = {
+  withValue: (label: string, value: string) => `${label}: ${value}`,
+  moreFilters: "More filters",
+  active: (n: number) => `${n} active`,
+  clear: "Clear",
+  clearAll: "Clear all",
+  title: "Filters",
+  showResults: (n: number, count: string) => `Show ${count} ${n === 1 ? "result" : "results"}`,
+  showAll: "Show results",
+};
+export const reactions = {
+  label: "Reactions",
+  reaction: (name: string, n: number, count: string, reacted: boolean) => `${name} ${count} ${n === 1 ? "reaction" : "reactions"}${reacted ? ", you reacted" : ""}`,
+  users: (names: string[], more: number) =>
+    more > 0 ? `${names.join(", ")} and ${more} more` : names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : (names[0] ?? ""),
+  add: "Add reaction",
+  picker: "Pick a reaction",
+  more: (n: number) => `Show ${n} more ${n === 1 ? "reaction" : "reactions"}`,
+};
+export const paymentCardInput = {
+  label: "Card details",
+  number: "Card number",
+  expiry: "Expiry date",
+  cvc: "Security code",
+  name: "Name on card",
+  numberPlaceholder: "1234 1234 1234 1234",
+  expiryPlaceholder: "MM/YY",
+  cvcPlaceholder: "CVC",
+  brand: (name: string) => `Card brand: ${name}`,
+  numberIncomplete: "The card number is incomplete.",
+  numberInvalid: "The card number is invalid.",
+  expiryIncomplete: "The expiry date is incomplete.",
+  expiryInvalid: "The expiry date is invalid.",
+  expiryExpired: "The card has expired.",
+  cvcIncomplete: "The security code is incomplete.",
+  nameIncomplete: "Enter the name as printed on the card.",
+};
+export const qrCode = {
+  tooLong: "This content is too long for a QR code.",
+};
+export const mentions = {
+  suggestions: "Suggestions",
+  loading: "Loading…",
+  empty: "No one found",
+  count: (n: number) => `${n} ${n === 1 ? "suggestion" : "suggestions"}`,
+  counter: (used: number, max: number) => `${used} of ${max}`,
+};
+export const en = { mentions, timePicker,paymentCardInput, qrCode, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions };
 export type RefyMessages = typeof en;

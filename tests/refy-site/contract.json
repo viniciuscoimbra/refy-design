@@ -904,6 +904,12 @@
       "storyId": "components-molecules-datepicker--interativo"
     },
     {
+      "id": "TimePicker",
+      "label": "TimePicker",
+      "story": "Padrao",
+      "storyId": "components-molecules-timepicker--padrao"
+    },
+    {
       "id": "Direction",
       "label": "Direction",
       "story": "Interativo",
@@ -1108,6 +1114,30 @@
       "storyId": "components-molecules-bulkactionbar--padrao"
     },
     {
+      "id": "FilterBar",
+      "label": "FilterBar",
+      "story": "Padrao",
+      "storyId": "components-organisms-filterbar--padrao"
+    },
+    {
+      "id": "Reactions",
+      "label": "Reactions",
+      "story": "Padrao",
+      "storyId": "components-molecules-reactions--padrao"
+    },
+    {
+      "id": "PaymentCardInput",
+      "label": "PaymentCardInput",
+      "story": "Padrao",
+      "storyId": "components-molecules-paymentcardinput--padrao"
+    },
+    {
+      "id": "QRCode",
+      "label": "QRCode",
+      "story": "Padrao",
+      "storyId": "components-atoms-qrcode--padrao"
+    },
+    {
       "id": "TreeView",
       "label": "TreeView",
       "story": "Padrao",
@@ -1118,6 +1148,30 @@
       "label": "Masonry",
       "story": "Padrao",
       "storyId": "components-organisms-masonry--padrao"
+    },
+    {
+      "id": "Truncate",
+      "label": "Truncate",
+      "story": "Padrao",
+      "storyId": "components-atoms-truncate--padrao"
+    },
+    {
+      "id": "PasswordInput",
+      "label": "PasswordInput",
+      "story": "Padrao",
+      "storyId": "components-molecules-passwordinput--padrao"
+    },
+    {
+      "id": "TagsInput",
+      "label": "TagsInput",
+      "story": "Padrao",
+      "storyId": "components-molecules-tagsinput--padrao"
+    },
+    {
+      "id": "Mentions",
+      "label": "Mentions",
+      "story": "Padrao",
+      "storyId": "components-molecules-mentions--padrao"
     }
   ],
   "coverage": {

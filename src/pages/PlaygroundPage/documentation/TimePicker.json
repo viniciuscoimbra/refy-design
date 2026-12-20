@@ -1,0 +1,254 @@
+{
+  "id": "TimePicker",
+  "description": "Time field that accepts typing and a list of times, shown in 12h or 24h by language, with an optional time zone and the same time where the person is.",
+  "usage": {
+    "howToUse": [
+      "Use it for a time inside a form: start of a meeting, pickup time, opening hours.",
+      "The value is always `\"HH:mm\"` in 24h; the field shows it as the language writes it, `21:00` in pt-BR and `9:00 PM` in en.",
+      "People can type `9`, `930`, `9:30` or `21h`, or pick from the list. Set `step` for the gap between times in the list and `min` and `max` for the allowed range.",
+      "For meetings across countries, pass `timeZone` and `timeZones`: the list shows each zone with its name and offset, such as `GMT-3`. Turn on `showLocalTime` to show the same time in the zone of the person's device."
+    ],
+    "alternatives": [
+      "Only a date: DatePicker or Calendar.",
+      "Day and time of a booking, with the free slots: SchedulePicker.",
+      "A duration, such as 30 minutes: NumberInput or Select."
+    ],
+    "keyboard": [
+      {
+        "keys": "`↓` or `↑`",
+        "action": "Opens the list on the current time, then moves one time."
+      },
+      {
+        "keys": "`PageUp` or `PageDown`",
+        "action": "With the list open, moves one hour."
+      },
+      {
+        "keys": "`Home` or `End`",
+        "action": "With the list open, goes to the first or last time; closed, moves the cursor in the text."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Applies the time in focus in the list, or the typed time."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Closes the list and drops what was typed."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "TimePicker",
+  "selected": "Padrao",
+  "import": "import { TimePicker } from '@refy-design/web';",
+  "composition": [
+    "Select"
+  ],
+  "api": [
+    {
+      "name": "TimePicker",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the outer wrapper."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label above the field, also its accessible name. E.g. \"Start time\"."
+        },
+        {
+          "name": "value",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "Controlled value as \"HH:mm\" (24h), whatever the display. `null` is an empty field."
+        },
+        {
+          "name": "defaultValue",
+          "defaultValue": "null",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "Initial value (uncontrolled), as \"HH:mm\". Default `null`."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string | null) => void) | undefined",
+          "required": false,
+          "description": "Called with \"HH:mm\" when a time is picked from the list or typed and confirmed (Enter or leaving the field)."
+        },
+        {
+          "name": "step",
+          "defaultValue": "15",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minutes between the times in the list. Default 15. Typed times do not need to fall on a step."
+        },
+        {
+          "name": "min",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Earliest time, as \"HH:mm\". Default \"00:00\"."
+        },
+        {
+          "name": "max",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Latest time, as \"HH:mm\". Default \"23:59\"."
+        },
+        {
+          "name": "timeZone",
+          "type": "string | undefined",
+          "required": false,
+          "description": "IANA time zone of the value, e.g. \"America/Sao_Paulo\". Default: the device's zone."
+        },
+        {
+          "name": "onTimeZoneChange",
+          "type": "((timeZone: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the IANA id chosen in the time zone list."
+        },
+        {
+          "name": "timeZones",
+          "type": "(string | TimeZoneOption)[] | undefined",
+          "required": false,
+          "description": "Zones offered next to the field. When passed, shows a time zone list with each name and offset (\"GMT-3\"), both from `Intl`."
+        },
+        {
+          "name": "showLocalTime",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "When `timeZone` differs from the device's zone, shows the same time in the device's zone below the field (\"14:00 in Lisbon = 10:00 here\")."
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Language of the display: 24h in pt-BR and es, 12h with AM/PM in en. Default: the active language."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text below the field."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error below the field; colors the border."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the field and the time zone list."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "TimePickerSize | undefined",
+          "required": false,
+          "description": "Field size. Default \"md\"."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { TimePicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof TimePicker>, 'label' | 'defaultValue'> = {\n    label: 'Start time',\n    defaultValue: '09:30',\n  };\n  return <TimePicker {...args} />;\n}"
+    },
+    {
+      "id": "ComFuso",
+      "label": "With time zone",
+      "description": "",
+      "code": "import { TimePicker } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [time, setTime] = useState<string | null>('14:00');\n  const [zone, setZone] = useState('Europe/Lisbon');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', justifyItems: 'start' }}>\n      <TimePicker\n        label=\"Meeting time\"\n        value={time}\n        onChange={setTime}\n        timeZone={zone}\n        onTimeZoneChange={setZone}\n        timeZones={[\n          'America/Sao_Paulo',\n          { value: 'Europe/Lisbon', label: 'Lisbon' },\n          { value: 'Asia/Tokyo', label: 'Tokyo' },\n          'America/New_York',\n        ]}\n        showLocalTime\n      />\n      <code\n        style={{\n          fontFamily: 'var(--font-mono)',\n          fontSize: 'var(--text-xs)',\n          color: 'var(--ink-2)',\n        }}\n      >\n        {time ?? 'no time'} · {zone}\n      </code>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Idiomas",
+      "label": "12h and 24h",
+      "description": "",
+      "code": "import { LocaleProvider } from '@refy-design/web';\nimport { TimePicker } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--space-5)',\n        alignItems: 'start',\n      }}\n    >\n      <LocaleProvider locale=\"en\">\n        <TimePicker label=\"English\" defaultValue=\"21:00\" />\n      </LocaleProvider>\n      <LocaleProvider locale=\"pt-BR\">\n        <TimePicker label=\"Portuguese\" defaultValue=\"21:00\" />\n      </LocaleProvider>\n      <LocaleProvider locale=\"es\">\n        <TimePicker label=\"Spanish\" defaultValue=\"21:00\" />\n      </LocaleProvider>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Expediente",
+      "label": "Business hours",
+      "description": "",
+      "code": "import { TimePicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof TimePicker>,\n    'label' | 'defaultValue' | 'min' | 'max' | 'step' | 'hint'\n  > = {\n    label: 'Pickup time',\n    defaultValue: null,\n    min: '08:00',\n    max: '18:00',\n    step: 30,\n    hint: 'Every 30 minutes, during business hours',\n  };\n  return <TimePicker {...args} />;\n}"
+    },
+    {
+      "id": "Estados",
+      "label": "States",
+      "description": "",
+      "code": "import { TimePicker } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--space-4)',\n        alignItems: 'start',\n      }}\n    >\n      <TimePicker\n        label=\"Ends at\"\n        defaultValue=\"08:00\"\n        error=\"Must be after the start time\"\n      />\n      <TimePicker label=\"Locked\" defaultValue=\"10:00\" disabled />\n      <TimePicker label=\"Compact\" defaultValue=\"16:45\" size=\"sm\" />\n    </div>\n  );\n}"
+    }
+  ]
+}

@@ -52,7 +52,8 @@ export type {
   PopoverSide, PopoverAlign, PopoverCoreProps, TooltipCoreProps, MenuEntry, MenuCoreProps, ContextMenuCoreProps,
   SnackbarCoreProps, SplitButtonOption, SplitButtonVariant, SplitButtonCoreProps, FabMenuAction, FabMenuCoreProps,
 } from "./overlay";
-export type { CalendarMode, DateRange, CalendarCoreProps, DatePickerCoreProps } from "./calendar";
+export type { CalendarMode, DateRange, CalendarDayInfo, CalendarDayTone, CalendarCoreProps, DatePickerCoreProps } from "./calendar";
+export type { TimePickerSize, TimeZoneOption, TimePickerCoreProps } from "./time-picker";
 export type { PhoneCountry, PhoneInputCoreProps, PostalCodeAddress, PostalCodeInputCoreProps, HelpFieldCoreProps } from "./form-fields";
 export type { ComboboxOptionAvatar, ComboboxOption, ComboboxCoreProps, MultiselectOption, MultiselectCoreProps } from "./combobox";
 export type { CarouselItem, CarouselCoreProps, MessageCoreProps, MessageScrollerCoreProps, CodeBlockCoreProps, BillingCardCoreProps, PlanCardCoreProps, DangerZoneCoreProps, DangerZoneRowCoreProps } from "./content";
@@ -67,3 +68,11 @@ export type { ChartTone, LineSeries, LineChartCoreProps, AreaChartCoreProps, Bar
 export type { RatingSize, RatingCoreProps, QuoteVariant, QuoteCoreProps, KeyValueItem, KeyValueListLayout, KeyValueListCoreProps, ComparisonValue, ComparisonRow, ComparisonTableCoreProps, AgendaTone, AgendaEvent, AgendaCoreProps, EntityCardLayout, EntityCardBadgeTone, EntityCardAction, EntityCardCoreProps } from "./display";
 export type { GalleryImage, ImageGalleryCoreProps, VideoCoreProps, AudioPlayerCoreProps, LinkCardLayout, LinkCardCoreProps, CitationSource, CitationCoreProps, FollowUpSuggestion, FollowUpLayout, FollowUpCoreProps } from "./media-links";
 export type { NumberInputSize, NumberInputCoreProps, TreeNode, TreeViewCoreProps, BulkAction, BulkActionBarPlacement, BulkActionBarCoreProps, MasonryGap, MasonryCoreProps } from "./curated";
+export type { FilterBarItem, FilterBarCoreProps } from "./filter-bar";
+export type { Reaction, ReactionsSize, ReactionsCoreProps } from "./reactions";
+export type { PaymentCardBrand, PaymentCardField, PaymentCardError, PaymentCardLayout, PaymentCardValue, PaymentCardInputCoreProps } from "./payment-card-input";
+export type { QRCodeLevel, QRCodeCoreProps } from "./qr-code";
+export type { TruncateCoreProps } from "./truncate";
+export type { PasswordStrengthLevel, PasswordRule, PasswordStrengthResult, PasswordInputCoreProps } from "./password-input";
+export type { TagsInputCoreProps } from "./tags-input";
+export type { MentionOption, MentionRef, MentionsCoreProps } from "./mentions";

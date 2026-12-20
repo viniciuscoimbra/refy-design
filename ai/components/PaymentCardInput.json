@@ -1,0 +1,188 @@
+{
+  "id": "PaymentCardInput",
+  "description": "Card number with brand, expiry and security code, as in Stripe: groups digits by brand, checks them on the device and stores or sends nothing.",
+  "usage": {
+    "howToUse": [
+      "Use it on a checkout page for card number, expiry and security code. Read `complete` and the digits in `onChange`, and hand them to your payment provider's tokenization; the component stores nothing, calls nothing and its inputs have no `name`, so a form does not post them.",
+      "The brand comes from the first digits and sets the grouping (Amex 4-6-5) and the code length (Amex 4 digits). Luhn and the expiry date are checked on the device; errors appear only after leaving a field.",
+      "Add `showName` when your provider asks for the name on the card. Put the amount and the pay button outside, and show the provider's refusal in `error`.",
+      "In stories and tests, use only public test numbers such as 4242 4242 4242 4242."
+    ],
+    "alternatives": [
+      "A one-time code sent by SMS or e-mail: Otp.",
+      "Pix, boleto or another method without card data: ChoiceCard to pick the method, and QRCode for the Pix code."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through number, expiry, code and name."
+      },
+      {
+        "keys": "`Backspace` in an empty field",
+        "action": "Goes back to the previous field."
+      },
+      {
+        "keys": "Typing the last digit",
+        "action": "Moves on to the next field when the field is complete and valid."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "PaymentCardInput",
+  "selected": "Padrao",
+  "import": "import { PaymentCardInput } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "PaymentCardInput",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the outer fieldset."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Title of the group, also its accessible name. Default \"Card details\"."
+        },
+        {
+          "name": "hideLabel",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Hides `label` from the screen and keeps it for screen readers."
+        },
+        {
+          "name": "showName",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Adds the \"Name on card\" field, required when shown. Default `false`."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: PaymentCardValue) => void) | undefined",
+          "required": false,
+          "description": "Called on every change with the digits, the brand, `complete` and the errors. Nothing is stored or sent."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text below the fields."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error from outside, e.g. \"Card declined\"; shown below the fields and colors the border."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off every field."
+        },
+        {
+          "name": "layout",
+          "defaultValue": "\"auto\"",
+          "type": "PaymentCardLayout | undefined",
+          "required": false,
+          "description": "\"auto\" (default) follows the container width; \"inline\" or \"stacked\" fix the layout."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLFieldSetElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLFieldSetElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLFieldSetElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLFieldSetElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { PaymentCardInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof PaymentCardInput>, 'hint'> = {\n    hint: 'Test card: 4242 4242 4242 4242, any future date, any 3 digits.',\n  };\n  return <PaymentCardInput {...args} />;\n}"
+    },
+    {
+      "id": "Checkout",
+      "label": "Checkout with name",
+      "description": "",
+      "code": "import { PaymentCardInput } from '@refy-design/web';\nimport type { PaymentCardValue } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [card, setCard] = useState<PaymentCardValue | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 640 }}>\n      <PaymentCardInput showName label=\"Pay by card\" onChange={setCard} />\n      <p>\n        Brand: {card?.brand ?? 'unknown'} · Complete: {card?.complete ? 'yes' : 'no'}\n      </p>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Estreito",
+      "label": "Narrow container",
+      "description": "",
+      "code": "import { PaymentCardInput } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ width: 320 }}>\n      <PaymentCardInput showName hint=\"Fields stack when the container is narrow.\" />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Recusado",
+      "label": "Declined",
+      "description": "",
+      "code": "import { PaymentCardInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof PaymentCardInput>, 'hint' | 'error'> = {\n    hint: undefined,\n    error: 'Card declined. Try another card.',\n  };\n  return <PaymentCardInput {...args} />;\n}"
+    },
+    {
+      "id": "Desligado",
+      "label": "Disabled",
+      "description": "",
+      "code": "import { PaymentCardInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof PaymentCardInput>, 'hint' | 'disabled'> = {\n    hint: undefined,\n    disabled: true,\n  };\n  return <PaymentCardInput {...args} />;\n}"
+    }
+  ]
+}

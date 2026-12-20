@@ -3,6 +3,14 @@ import { Text, TextInput } from "react-native";
 import { Badge, RefyProvider } from "../src";
 import refySite from "../../../src/themes/refy-site.json";
 
+// O preset do react-native já troca AccessibilityInfo.announceForAccessibility por um jest.fn():
+// jest.spyOn devolve esse mesmo mock, com as chamadas dos testes anteriores. Cada teste começa limpo,
+// e relógio falso de um teste que falhou no meio não vaza para o próximo.
+afterEach(() => {
+  jest.clearAllMocks();
+  jest.useRealTimers();
+});
+
 test("Badge renderiza com tema de produto", () => {
   let tree!: ReturnType<typeof create>;
   act(() => { tree = create(<RefyProvider theme={refySite as never} mode="dark"><Badge tone="success" dot>Sincronizado</Badge></RefyProvider>); });
@@ -880,6 +888,65 @@ test("Agenda agrupa por dia no fuso pedido e põe o dia todo primeiro", () => {
   expect(days.map((d: { key: string; events: { event: { id: string } }[] }) => [d.key, d.events.map((e) => e.event.id)])).toEqual([["2026-11-24", ["dia", "manha", "tarde"]]]);
 });
 
+test("TimePicker lê 9, 930 e 21h, abre a lista no horário atual, respeita min/max e mostra o fuso", () => {
+  const { TimePicker, parseTime, convertTime, offsetLabel, timeZoneOffset } = require("../src");
+  expect(["9", "930", "9:30", "21h", "9pm", "9:30 p. m.", "abc"].map(parseTime)).toEqual(["09:00", "09:30", "09:30", "21:00", "21:00", "21:30", null]);
+  expect(convertTime("14:00", "Asia/Tokyo", "America/Sao_Paulo", new Date(2026, 11, 20))).toEqual({ value: "02:00", dayShift: 0 });
+  expect(convertTime("08:00", "Asia/Tokyo", "America/Sao_Paulo", new Date(2026, 11, 20))).toEqual({ value: "20:00", dayShift: -1 });
+  expect(offsetLabel(timeZoneOffset("Asia/Kolkata"))).toBe("GMT+5:30");
+  // pure/time.ts é cópia da web, fora a primeira linha (comentário de origem).
+  const source = (file: string) => require("fs").readFileSync(require("path").join(__dirname, file), "utf8").split("\n").slice(1).join("\n");
+  expect(source("../src/pure/time.ts")).toBe(source("../../../src/components/TimePicker/time.ts"));
+  const changes: (string | null)[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><TimePicker label="Início" defaultValue="09:30" min="08:00" max="18:00" step={30} onChange={(v: string | null) => changes.push(v)} /></RefyProvider>); });
+  const input = () => tree.root.findAll((n) => n.type === TextInput && n.props.accessibilityLabel === "Início")[0];
+  expect(input().props.value).toBe("09:30");
+  act(() => { input().props.onChangeText("21h"); });
+  act(() => { input().props.onSubmitEditing(); });
+  expect(changes).toEqual([]); // 21h passa do máximo: volta ao valor
+  act(() => { input().props.onChangeText("1530"); });
+  act(() => { input().props.onSubmitEditing(); });
+  expect(changes).toEqual(["15:30"]);
+  const toggle = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Horários de Início")[0];
+  act(() => { toggle.props.onClick({}); });
+  const options = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && typeof n.props.accessibilityState?.selected === "boolean");
+  expect(options).toHaveLength(21);
+  expect(options.find((o) => o.props.accessibilityState.selected)).toBeTruthy();
+  act(() => { options[0].props.onClick({}); });
+  expect(changes).toEqual(["15:30", "08:00"]);
+  act(() => { tree.unmount(); });
+
+  act(() => { tree = create(<RefyProvider><TimePicker label="Reunião" defaultValue="14:00" timeZone="Asia/Tokyo" timeZones={["America/Sao_Paulo", { value: "Asia/Tokyo", label: "Tóquio" }]} showLocalTime /></RefyProvider>); });
+  const all = JSON.stringify(tree.toJSON());
+  expect(all).toContain("Fuso horário");
+  expect(all).toContain("(GMT+9) Tóquio");
+  if (timeZoneOffset("Asia/Tokyo") !== timeZoneOffset(Intl.DateTimeFormat().resolvedOptions().timeZone)) expect(all).toMatch(/14:00 em Tóquio = \d{2}:\d{2} aqui/);
+  act(() => { tree.unmount(); });
+});
+
+test("Calendar com dayInfo: texto sob o dia, nome com o preço e célula mais alta; sem a prop, igual", () => {
+  const { Calendar } = require("../src");
+  let tree!: ReturnType<typeof create>;
+  const info = (d: Date) => ({ text: `R$ ${400 + d.getDate()}`, label: `R$ ${400 + d.getDate()} por noite`, tone: d.getDate() === 12 ? "positive" : "default" });
+  act(() => { tree = create(<RefyProvider><Calendar mode="range" defaultMonth={new Date(2026, 11, 1)} min={new Date(2026, 11, 5)} dayInfo={info} /></RefyProvider>); });
+  const days = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && /2026/.test(n.props.accessibilityLabel ?? ""));
+  const day = (n: number) => days().find((d) => d.props.accessibilityLabel.includes(` ${n} de dezembro`))!;
+  expect(day(12).props.accessibilityLabel).toMatch(/12 de dezembro de 2026, R\$ 412 por noite$/);
+  expect(day(4).props.accessibilityState.disabled).toBe(true);
+  expect(JSON.stringify(tree.toJSON())).toContain("R$ 412");
+  const tall = day(12).props.style.height;
+  act(() => { day(10).props.onClick({}); });
+  act(() => { day(14).props.onClick({}); });
+  expect(day(14).props.accessibilityState.selected).toBe(true);
+  act(() => { tree.unmount(); });
+  act(() => { tree = create(<RefyProvider><Calendar defaultMonth={new Date(2026, 11, 1)} /></RefyProvider>); });
+  expect(day(12).props.accessibilityLabel).not.toMatch(/por noite/);
+  expect(day(12).props.style.height).toBe(44);
+  expect(tall).toBeGreaterThan(44);
+  act(() => { tree.unmount(); });
+});
+
 test("NumberInput sobe e desce no toque, para no limite e lê o valor no formato pt-BR", () => {
   const { NumberInput } = require("../src");
   const changes: (number | null)[] = [];
@@ -897,6 +964,149 @@ test("NumberInput sobe e desce no toque, para no limite e lê o valor no formato
   expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "adjustable")[1].props.accessibilityValue.now).toBe(2);
   expect(buttons().length).toBeGreaterThan(0);
   act(() => { tree.unmount(); });
+});
+
+test("PaymentCardInput formata pela bandeira, valida no aparelho e mostra o erro só depois de sair do campo", () => {
+  const { PaymentCardInput } = require("../src");
+  const changes: { brand: string; complete: boolean; number: string; expiry: string; errors: object }[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><PaymentCardInput showName onChange={(v: (typeof changes)[number]) => changes.push(v)} /></RefyProvider>); });
+  const field = (label: string) => tree.root.findAll((n) => n.type === TextInput && String(n.props.accessibilityLabel).startsWith(label))[0];
+  expect(field("Número do cartão").props.autoComplete).toBe("cc-number");
+  expect(field("Validade").props.autoComplete).toBe("cc-exp");
+  expect(field("Código de segurança").props.autoComplete).toBe("cc-csc");
+  expect(field("Nome no cartão").props.autoComplete).toBe("cc-name");
+  act(() => { field("Número do cartão").props.onChangeText("3782822463100059"); });
+  expect(field("Número do cartão").props.value).toBe("3782 822463 10005");
+  expect(field("Número do cartão").props.accessibilityLabel).toBe("Número do cartão, bandeira American Express");
+  expect(field("Código de segurança").props.maxLength).toBe(4);
+  act(() => { field("Número do cartão").props.onChangeText("4242"); });
+  expect(field("Número do cartão").props.accessibilityHint).toBeUndefined();
+  act(() => { field("Número do cartão").props.onBlur(); });
+  expect(field("Número do cartão").props.accessibilityHint).toBe("O número do cartão está incompleto.");
+  expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("O número do cartão está incompleto.");
+  act(() => { field("Número do cartão").props.onChangeText("4242424242424242"); });
+  act(() => { field("Validade").props.onChangeText("1230"); });
+  act(() => { field("Código de segurança").props.onChangeText("123"); });
+  expect(changes.at(-1)).toMatchObject({ brand: "visa", number: "4242424242424242", expiry: "12/30", complete: false, errors: { name: "incomplete" } });
+  act(() => { field("Nome no cartão").props.onChangeText("ANA SOUZA"); });
+  expect(changes.at(-1)).toMatchObject({ complete: true, errors: {} });
+  act(() => { field("Validade").props.onChangeText("0120"); field("Validade").props.onBlur(); });
+  expect(field("Validade").props.accessibilityHint).toBe("O cartão está vencido.");
+  act(() => { tree.unmount(); });
+});
+
+test("QRCode desenha o mesmo símbolo da web, força o nível H com ícone e avisa quando não cabe", () => {
+  const { QRCode, encodeQR, qrPath } = require("../src");
+  const { Path } = require("react-native-svg");
+  const value = "00020126370014br.gov.bcb.pix0115pix@example.com520400005303986540510.005802BR5912Loja Exemplo6009Sao Paulo62130509PEDIDO12363047004";
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><QRCode value={value} label="Pix de R$ 10,00" /><QRCode value={value} label="Com ícone" icon={<Text>R</Text>} /><QRCode value={"a".repeat(1300)} label="Longo" level="H" /></RefyProvider>); });
+  const images = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "image");
+  expect(images.map((n) => n.props.accessibilityLabel)).toEqual(["Pix de R$ 10,00", "Com ícone"]);
+  const paths = tree.root.findAllByType(Path).map((n) => n.props.d);
+  expect(paths[0]).toBe(qrPath(encodeQR(value, "M"), 4));
+  expect(paths[1]).toBe(qrPath(encodeQR(value, "H"), 4));
+  expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("Este conteúdo é longo demais para um QR Code.");
+  act(() => { tree.unmount(); });
+});
+
+test("a lógica pura do QRCode e do PaymentCardInput é cópia idêntica da web", () => {
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  const root = join(__dirname, "../../..");
+  expect(readFileSync(join(__dirname, "../src/pure/qr.ts"), "utf8")).toBe(readFileSync(join(root, "src/lib/qr.ts"), "utf8"));
+  expect(readFileSync(join(__dirname, "../src/pure/card.ts"), "utf8")).toBe(readFileSync(join(root, "src/components/PaymentCardInput/card.ts"), "utf8"));
+});
+
+test("Truncate mostra Ver mais só quando o texto passa das linhas e alterna aberto e fechado", () => {
+  const { Truncate } = require("../src");
+  const changes: boolean[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Truncate lines={2} onExpandedChange={(v: boolean) => changes.push(v)}>Apartamento claro com varanda, perto do metrô e da padaria da esquina.</Truncate></RefyProvider>); });
+  const buttons = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button");
+  const measure = () => tree.root.findAll((n) => n.props.testID === "truncate-measure" && typeof n.props.onTextLayout === "function")[0];
+  const shown = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.testID !== "truncate-measure" && typeof n.props.children === "string" && n.props.children.startsWith("Apartamento"))[0];
+  expect(buttons()).toHaveLength(0);
+  expect(measure().props.accessibilityElementsHidden).toBe(true);
+  act(() => { measure().props.onTextLayout({ nativeEvent: { lines: [{}, {}, {}] } }); });
+  expect(buttons()).toHaveLength(1);
+  expect(buttons()[0].props.accessibilityState).toMatchObject({ expanded: false });
+  expect(shown().props.numberOfLines).toBe(2);
+  act(() => { buttons()[0].props.onClick({}); });
+  expect(changes).toEqual([true]);
+  expect(buttons()[0].props.accessibilityState).toMatchObject({ expanded: true });
+  expect(shown().props.numberOfLines).toBeUndefined();
+  expect(tree.root.findAll((n) => n.props.children === "Ver menos").length).toBeGreaterThan(0);
+  act(() => { measure().props.onTextLayout({ nativeEvent: { lines: [{}] } }); });
+  expect(buttons()).toHaveLength(0);
+  act(() => { tree.unmount(); });
+});
+
+test("PasswordInput alterna o olho, mede a força igual à web e anuncia depois da pausa", () => {
+  const { PasswordInput, passwordStrength } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  expect(passwordStrength("").level).toBe("empty");
+  expect(passwordStrength("password123").level).toBe("weak");
+  expect(passwordStrength("lemonade-river").level).toBe("medium");
+  expect(passwordStrength("Sunny-Harbor-42!").level).toBe("strong");
+  const rule = { id: "upper", label: "Uma maiúscula", test: (v: string) => /[A-Z]/.test(v) };
+  expect(passwordStrength("sunny-harbor-42!-x", [rule])).toMatchObject({ level: "medium", passed: [] });
+  const spy = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  jest.useFakeTimers();
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><PasswordInput label="Senha" showStrength rules={[rule]} /><PasswordInput label="Atual" /></RefyProvider>); });
+  const fields = () => tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.onChangeText === "function");
+  expect(fields()[0].props.secureTextEntry).toBe(true);
+  expect(fields()[0].props.autoComplete).toBe("new-password");
+  expect(fields()[1].props.autoComplete).toBe("current-password");
+  act(() => { fields()[0].props.onChangeText("Sunny-Harbor-42!"); });
+  expect(tree.root.findAll((n) => n.props.children === "Força da senha: forte").length).toBeGreaterThan(0);
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Uma maiúscula, cumprido").length).toBe(1);
+  expect(spy).not.toHaveBeenCalled();
+  act(() => { jest.advanceTimersByTime(900); });
+  expect(spy).toHaveBeenCalledWith("Força da senha: forte. 1 de 1 requisitos cumpridos");
+  const eye = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "togglebutton")[0];
+  expect(eye.props.accessibilityLabel).toBe("Mostrar senha");
+  act(() => { eye.props.onClick({}); });
+  expect(fields()[0].props.secureTextEntry).toBe(false);
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "togglebutton")[0].props.accessibilityState).toMatchObject({ checked: true });
+  act(() => { tree.unmount(); });
+  jest.useRealTimers();
+  spy.mockRestore();
+});
+
+test("TagsInput cria por vírgula e Enter, recusa duplicada, apaga em dois toques e usa sugestões", () => {
+  const { TagsInput } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const spy = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  const changes: string[][] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><TagsInput label="Etiquetas" defaultValue={["viagem"]} suggestions={["design", "desenvolvimento"]} onChange={(v: string[]) => changes.push(v)} /></RefyProvider>); });
+  const field = () => tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.onKeyPress === "function")[0];
+  act(() => { field().props.onChangeText("praia, serra,"); });
+  expect(changes.at(-1)).toEqual(["viagem", "praia", "serra"]);
+  expect(spy).toHaveBeenLastCalledWith("praia, serra adicionada");
+  act(() => { field().props.onChangeText("Praia"); });
+  act(() => { field().props.onSubmitEditing(); });
+  expect(tree.root.findAll((n) => n.props.children === "Praia já está na lista").length).toBeGreaterThan(0);
+  expect(field().props.value).toBe("Praia");
+  act(() => { field().props.onChangeText(""); });
+  act(() => { field().props.onKeyPress({ nativeEvent: { key: "Backspace" } }); });
+  expect(changes).toHaveLength(1);
+  act(() => { field().props.onKeyPress({ nativeEvent: { key: "Backspace" } }); });
+  expect(changes.at(-1)).toEqual(["viagem", "praia"]);
+  expect(spy).toHaveBeenLastCalledWith("serra removida");
+  const remove = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Remover viagem")[0];
+  act(() => { remove.props.onClick({}); });
+  expect(changes.at(-1)).toEqual(["praia"]);
+  act(() => { field().props.onChangeText("des"); });
+  const option = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && n.props.accessibilityHint === "Adiciona a etiqueta");
+  expect(option).toHaveLength(2);
+  act(() => { option[0].props.onClick({}); });
+  expect(changes.at(-1)).toEqual(["praia", "design"]);
+  act(() => { tree.unmount(); });
+  spy.mockRestore();
 });
 
 test("TreeView abre a pasta no toque, escolhe o item e carrega filhos sob demanda", async () => {
@@ -932,8 +1142,92 @@ test("BulkActionBar some sem seleção, mostra a contagem e chama as ações", (
   act(() => { tree.unmount(); });
 });
 
+test("FilterBar liga a pílula, mostra o valor no rótulo e abre a gaveta com Mostrar N resultados", () => {
+  const { FilterBar } = require("../src");
+  const log: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => {
+    tree = create(<RefyProvider><FilterBar
+      label="Filtrar estadias"
+      filters={[{ id: "gratis", label: "Cancelamento grátis", active: true }, { id: "preco", label: "Preço", value: "até R$ 500", content: <Text>Faixa</Text> }, { id: "pets", label: "Aceita pets" }]}
+      onToggle={(id: string) => log.push(id)}
+      onClear={() => log.push("limpar")}
+      onApply={() => log.push("aplicar")}
+      resultCount={1280}
+      moreFilters={<Text>Tudo</Text>}
+    /></RefyProvider>);
+  });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  expect(byLabel("Cancelamento grátis").props.accessibilityState.selected).toBe(true);
+  expect(byLabel("Aceita pets").props.accessibilityRole).toBe("togglebutton");
+  expect(byLabel("Preço: até R$ 500 ▾").props.accessibilityRole).toBe("button");
+  act(() => { byLabel("Aceita pets").props.onClick({}); });
+  expect(log).toEqual(["pets"]);
+  const more = byLabel("Mais filtros, 2 ativos");
+  act(() => { more.props.onClick({}); });
+  const texts = () => tree.root.findAllByType(Text).map((n) => n.props.children).flat().join(" ");
+  expect(texts()).toContain("Mostrar 1.280 resultados");
+  const button = (text: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button").find((n) => n.findAllByType(Text).some((t) => t.props.children === text))!;
+  act(() => { button("Limpar tudo").props.onClick({}); });
+  act(() => { button("Mostrar 1.280 resultados").props.onClick({}); });
+  expect(log).toEqual(["pets", "limpar", "aplicar"]);
+  act(() => { tree.unmount(); });
+});
+
+test("Reactions anuncia contagem e quem reagiu, alterna, esconde além do max e adiciona pelo seletor", () => {
+  const { Reactions, reactionUsers } = require("../src");
+  const log: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  const list = [
+    { emoji: "👍", count: 1280, reacted: true, label: "joinha", users: ["Ana", "Bruno", "Clara"] },
+    { emoji: "🎉", count: 2, users: ["Ana", "Bruno"] },
+    { emoji: "👀", count: 1 },
+  ];
+  act(() => { tree = create(<RefyProvider><Reactions reactions={list} max={2} onToggle={(e: string) => log.push(`toggle ${e}`)} onAdd={(e: string) => log.push(`add ${e}`)} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const thumbs = byLabel("joinha 1.280 reações, você reagiu");
+  expect(thumbs.props.accessibilityState.selected).toBe(true);
+  expect(thumbs.props.accessibilityHint).toBe("Ana, Bruno e mais 1278");
+  expect(byLabel("🎉 2 reações").props.accessibilityHint).toBe("Ana e Bruno");
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === "👀 1 reação")).toHaveLength(0);
+  act(() => { byLabel("🎉 2 reações").props.onClick({}); });
+  act(() => { byLabel("Mostrar mais 1 reação").props.onClick({}); });
+  expect(byLabel("👀 1 reação")).toBeTruthy();
+  act(() => { byLabel("Adicionar reação").props.onClick({}); });
+  act(() => { byLabel("🚀").props.onClick({}); });
+  expect(log).toEqual(["toggle 🎉", "add 🚀"]);
+  expect(reactionUsers({ emoji: "x", count: 1, users: ["Ana"] })).toBe("Ana");
+  act(() => { tree.unmount(); });
+});
+
 test("Masonry põe cada item na coluna mais baixa, na ordem dos filhos", () => {
   const { placeInColumns } = require("../src/components/Masonry");
   expect(placeInColumns([300, 100, 200, 100, 100], 2)).toEqual([[0, 3], [1, 2, 4]]);
   expect(placeInColumns([1, 1, 1], 1)).toEqual([[0, 1, 2]]);
+});
+
+test("Mentions abre a lista no @, filtra sem acento, insere no toque e apaga a menção inteira", () => {
+  const { Mentions } = require("../src");
+  const changes: [string, { label: string }[]][] = [];
+  const people = [{ id: "ana", label: "Ana Souza" }, { id: "joao", label: "João Pereira", description: "@joao" }];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Mentions label="Comentário" options={people} onChange={(v: string, refs: { label: string }[]) => changes.push([v, refs])} /></RefyProvider>); });
+  const input = () => tree.root.findByType(TextInput);
+  const options = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.role === "option");
+  act(() => { input().props.onChangeText("Oi @jo"); });
+  expect(options().map((o) => o.props.accessibilityLabel)).toEqual(["João Pereira, @joao"]);
+  act(() => { input().props.onChangeText("Oi @joa"); });
+  expect(tree.root.findAll((n) => n.props.accessibilityLiveRegion === "polite" && n.type === Text).map((n) => n.props.children)).toContain("1 sugestão");
+  act(() => { options()[0].props.onClick({}); });
+  expect(changes.at(-1)![0]).toBe("Oi @João Pereira ");
+  expect(changes.at(-1)![1].map((m) => m.label)).toEqual(["João Pereira"]);
+  expect(options()).toHaveLength(0);
+  // A menção aparece destacada dentro do campo.
+  expect(input().findAllByType(Text).map((n) => n.props.children)).toContain("@João Pereira");
+  // Apagar a última letra da menção apaga a menção inteira.
+  act(() => { input().props.onChangeText("Oi @João Pereir "); });
+  expect(changes.at(-1)).toEqual(["Oi  ", []]);
+  act(() => { input().props.onChangeText("Oi @xyz"); });
+  expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("Ninguém encontrado");
+  act(() => { tree.unmount(); });
 });

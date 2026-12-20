@@ -129,6 +129,8 @@ test("agrupamento da Agenda, leitura de vídeo e domínio são cópia fiel da we
     ["src/components/Agenda/agendaDays.ts", "packages/native/src/components/agendaDays.ts", (s) => s.replace('"../../contracts/display"', '"@refy-design/web/contracts"')],
     ["src/components/Video/source.ts", "packages/native/src/components/videoSource.ts", (s) => s],
     ["src/components/LinkCard/domain.ts", "packages/native/src/components/domain.ts", (s) => s],
+    ["src/components/PasswordInput/strength.ts", "packages/native/src/components/passwordStrength.ts", (s) => s.replace('"../../contracts/password-input"', '"@refy-design/web/contracts"')],
+    ["src/components/Mentions/mentionText.ts", "packages/native/src/components/mentionText.ts", (s) => s.replace('"../../contracts/mentions"', '"@refy-design/web/contracts"')],
   ];
   for (const [web, native, adapt] of pairs) expect(readFileSync(join(root, native), "utf8")).toBe(adapt(readFileSync(join(root, web), "utf8")));
 });

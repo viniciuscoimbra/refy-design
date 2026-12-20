@@ -8,8 +8,23 @@ export interface DateRange {
   end: Date | null;
 }
 
+/** Color of the text under a day: "positive" marks the best option, such as the cheapest night. */
+export type CalendarDayTone = "default" | "positive" | "muted";
+
+/** Short content under the number of a day, such as the price per night. */
+export interface CalendarDayInfo {
+  /** Short text under the number, e.g. "R$ 420". Keep it to a few characters. */
+  text: string;
+  /** Joins the day's accessible name, e.g. "R$ 420 per night". Start it with `text`, so the name keeps what is on screen. Default: `text`. */
+  label?: string;
+  /** Color of the text. Default "default". */
+  tone?: CalendarDayTone;
+}
+
 /** Props for the Calendar date picker. */
 export interface CalendarCoreProps {
+  /** Content under each day's number, such as the price per night. Return `undefined` for days without it. Without this prop the calendar keeps its usual size. */
+  dayInfo?: (date: Date) => CalendarDayInfo | undefined;
   mode?: CalendarMode;
   value?: Date | null | DateRange;
   defaultValue?: Date | null | DateRange;

@@ -804,6 +804,72 @@
       ""
     ]
   },
+  "src/blocks/CheckoutBlock.tsx": {
+    "Linen throw": "Manta de linho",
+    "Stoneware mug": "Caneca de cerâmica",
+    "Scented candle": "Vela perfumada",
+    "Sand · 130 × 170 cm": "Areia · 130 × 170 cm",
+    "Moss green · 350 ml": "Verde-musgo · 350 ml",
+    "Fig leaf · 200 g": "Folha de figo · 200 g",
+    "Pix code copied": "Código Pix copiado",
+    "Paste it in your bank app.": "Cole no app do seu banco.",
+    "Could not copy": "Não foi possível copiar",
+    "Select the code below and copy it by hand.": "Selecione o código abaixo e copie manualmente.",
+    "Checkout": "Finalizar compra",
+    "1 item · delivery in 3 to 5 business days": "1 item · entrega em 3 a 5 dias úteis",
+    "Payment confirmed": "Pagamento confirmado",
+    "A receipt is on its way to your email. In this demo nothing was charged.": "O recibo está a caminho do seu e-mail. Nesta demonstração nada foi cobrado.",
+    "Back to checkout": "Voltar ao pagamento",
+    "Payment": "Pagamento",
+    "Payment method": "Forma de pagamento",
+    "Card": "Cartão",
+    "Card details": "Dados do cartão",
+    "Test card: 4242 4242 4242 4242, any future date, any 3 digits.": "Cartão de teste: 4242 4242 4242 4242, qualquer data futura, quaisquer 3 dígitos.",
+    "Open your bank app, choose Pix and scan the code.": "Abra o app do banco, escolha Pix e leia o código.",
+    "Or copy the Pix code and paste it in your bank app.": "Ou copie o código Pix e cole no app do seu banco.",
+    "Copy code": "Copiar código",
+    "The code expires in 30 minutes.": "O código expira em 30 minutos.",
+    "I've paid": "Já paguei",
+    "Fill in the card to pay.": "Preencha o cartão para pagar.",
+    "Order summary": "Resumo do pedido",
+    "Subtotal": "Subtotal",
+    "Shipping": "Frete",
+    "Total": "Total",
+    "Secure payment": "Pagamento seguro",
+    "Card details stay on this page. Nothing is stored or sent.": "Os dados do cartão ficam nesta página. Nada é guardado nem enviado.",
+    "`Order #\u0001": [
+      "Pedido nº ",
+      ""
+    ],
+    "`\u0001 items · delivery in 3 to 5 business days": [
+      "",
+      " itens · entrega em 3 a 5 dias úteis"
+    ],
+    "`\u0001 paid with Pix.": [
+      "",
+      " pagos com Pix."
+    ],
+    "`\u0001 paid by card.": [
+      "",
+      " pagos no cartão."
+    ],
+    "`Pix QR code to pay \u0001 to Casa Lume": [
+      "QR Code Pix para pagar ",
+      " a Casa Lume"
+    ],
+    "`Pay \u0001": [
+      "Pagar ",
+      ""
+    ],
+    "`\u0001 each": [
+      "",
+      " cada"
+    ],
+    "`Quantity of \u0001": [
+      "Quantidade de ",
+      ""
+    ]
+  },
   "src/blocks/FilesBlock.tsx": {
     "My files": "Meus arquivos",
     "Projects": "Projetos",
@@ -962,6 +1028,122 @@
       "Salvar: ",
       ""
     ]
+  },
+  "src/blocks/StaySearchBlock.tsx": {
+    "Old Town": "Centro Histórico",
+    "Lakeside": "Beira-Lago",
+    "Hillside": "Encosta",
+    "Garden District": "Bairro dos Jardins",
+    "Riverside": "Beira-Rio",
+    "Loft with a balcony garden": "Loft com varanda-jardim",
+    "Balcony full of plants": "Varanda cheia de plantas",
+    "Entire home": "Espaço inteiro",
+    "Private room": "Quarto privativo",
+    "Bright studio near the square": "Estúdio claro perto da praça",
+    "Studio with a bed, a table and a large window": "Estúdio com cama, mesa e uma janela grande",
+    "Penthouse with a pool terrace": "Cobertura com piscina no terraço",
+    "Terrace with a view over the rooftops": "Terraço com vista para os telhados",
+    "Quiet room facing the trees": "Quarto silencioso de frente para as árvores",
+    "Living room with a window onto trees": "Sala com janela para as árvores",
+    "House with a garden and pool": "Casa com jardim e piscina",
+    "Open window over a garden": "Janela aberta para um jardim",
+    "Cottage next to the park": "Chalé ao lado do parque",
+    "Green field after the rain": "Campo verde depois da chuva",
+    "Room in a shared house": "Quarto em casa compartilhada",
+    "Bright room with a bed and a table": "Quarto claro com cama e mesa",
+    "Apartment by the river": "Apartamento perto do rio",
+    "Living room with plants by the window": "Sala com plantas perto da janela",
+    "Wi-Fi": "Wi-Fi",
+    "Kitchen": "Cozinha",
+    "Air conditioning": "Ar-condicionado",
+    "Washer": "Máquina de lavar",
+    "Sold out": "Esgotado",
+    "`\u0001 per night": [
+      "",
+      " por noite"
+    ],
+    "That night is sold out. Pick another check-in date.": "Essa noite está esgotada. Escolha outra data de entrada.",
+    "There is a sold-out night before that date. Pick another check-out date.": "Há uma noite esgotada antes dessa data. Escolha outra data de saída.",
+    "`\u0001 – check-out?": [
+      "",
+      " – saída?"
+    ],
+    "Add dates": "Escolher datas",
+    "1 night": "1 noite",
+    "`\u0001 nights": [
+      "",
+      " noites"
+    ],
+    "`\u0001 for 1 night": [
+      "",
+      " por 1 noite"
+    ],
+    "`\u0001 for \u0001 nights": [
+      "",
+      " por ",
+      " noites"
+    ],
+    "`up to \u0001": [
+      "até ",
+      ""
+    ],
+    "Price per night": "Preço por noite",
+    "Free cancellation": "Cancelamento grátis",
+    "Price": "Preço",
+    "Pool": "Piscina",
+    "Pets allowed": "Aceita pets",
+    "Type of place": "Tipo de lugar",
+    "Any type": "Qualquer tipo",
+    "Bedrooms": "Quartos",
+    "Any": "Qualquer",
+    "Amenities": "Comodidades",
+    "Booking options": "Opções de reserva",
+    "Stays on the map": "Estadias no mapa",
+    "Map of the districts with the price of each stay. Use the arrow keys to move between districts.": "Mapa dos bairros com o preço de cada estadia. Use as setas para passar de um bairro a outro.",
+    "No stays with these filters": "Nenhuma estadia com estes filtros",
+    "`1 stay, \u0001 per night": [
+      "1 estadia, ",
+      " por noite"
+    ],
+    "`\u0001 stays, from \u0001 per night": [
+      "",
+      " estadias, a partir de ",
+      " por noite"
+    ],
+    "Places to stay": "Onde ficar",
+    "Prices per night for the dates you pick. The total includes every night.": "Preços por noite nas datas escolhidas. O total soma todas as noites.",
+    "`Dates: \u0001": [
+      "Datas: ",
+      ""
+    ],
+    "Filter stays": "Filtrar estadias",
+    "Search stays": "Buscar estadias",
+    "1 stay": "1 estadia",
+    "`\u0001 stays": [
+      "",
+      " estadias"
+    ],
+    "Pick dates to see the total": "Escolha as datas para ver o total",
+    "Hide map": "Esconder mapa",
+    "Show map": "Mostrar mapa",
+    "Map": "Mapa",
+    "1 bedroom": "1 quarto",
+    "`\u0001 bedrooms": [
+      "",
+      " quartos"
+    ],
+    "Pick dates for the total": "Escolha as datas para ver o total",
+    "Show on map": "Ver no mapa",
+    "No stays match these filters.": "Nenhuma estadia atende a estes filtros.",
+    "Clear filters": "Limpar filtros",
+    "Dates": "Datas",
+    "Pick a check-out date": "Escolha a data de saída",
+    "Show 1 stay": "Mostrar 1 estadia",
+    "`Show \u0001 stays": [
+      "Mostrar ",
+      " estadias"
+    ],
+    "The price under each day is the lowest per night among the stays that match. Sold-out nights show a dash.": "O preço sob cada dia é o menor por noite entre as estadias que atendem aos filtros. Noites esgotadas mostram um traço."
   },
   "src/blocks/LibraryBlock.tsx": {
     "A selection of references for the next project.": "Uma seleção de referências para o próximo projeto.",
@@ -1673,7 +1855,12 @@
     "Single · default": "Single · padrão",
     "Week starts Monday": "Semana na segunda",
     "With minimum limit": "Com limite mínimo",
-    "no date": "nenhuma data"
+    "no date": "nenhuma data",
+    "Price per night": "Preço por noite",
+    "`\u0001 per night": [
+      "",
+      " por noite"
+    ]
   },
   "src/components/Callout/Callout.stories.tsx": {
     "120 of 2,500 credits left. New analyses pause when the balance runs out.": "Restam 120 de 2.500 créditos. Análises novas ficam pausadas quando o saldo zerar.",
@@ -2321,6 +2508,51 @@
     "power-of-attorney.docx": "procuracao.docx",
     "sample-document.pdf": "documento-exemplo.pdf"
   },
+  "src/components/FilterBar/FilterBar.stories.tsx": {
+    "Free cancellation": "Cancelamento grátis",
+    "Price": "Preço",
+    "up to $500": "até R$ 500",
+    "Price range goes here.": "A faixa de preço vai aqui.",
+    "Instant book": "Reserva imediata",
+    "Wi-Fi": "Wi-Fi",
+    "Pool": "Piscina",
+    "Pets allowed": "Aceita pets",
+    "Free parking": "Estacionamento grátis",
+    "Kitchen": "Cozinha",
+    "Filter stays": "Filtrar estadias",
+    "All filters go here.": "Todos os filtros vão aqui.",
+    "Default": "Padrão",
+    "Any type": "Qualquer tipo",
+    "Room": "Quarto",
+    "Entire home": "Espaço inteiro",
+    "Type of place": "Tipo de lugar",
+    "Price per night": "Preço por noite",
+    "`up to \u0001": [
+      "até ",
+      ""
+    ],
+    "Superhost": "Superhost",
+    "Amenities": "Comodidades",
+    "Washer": "Máquina de lavar",
+    "Air conditioning": "Ar-condicionado",
+    "`\u0001 stays": [
+      "",
+      " estadias"
+    ],
+    "Stays": "Estadias",
+    "Phone": "Celular",
+    "Pills only": "Só pílulas",
+    "Filter products": "Filtrar produtos",
+    "Free delivery": "Frete grátis",
+    "4 stars & up": "4 estrelas ou mais",
+    "New": "Novo",
+    "Today's deals": "Ofertas do dia",
+    "Sticky": "Fixa",
+    "`Result \u0001": [
+      "Resultado ",
+      ""
+    ]
+  },
   "src/components/FollowUp/FollowUp.stories.tsx": {
     "Compare with last month": "Comparar com o mês passado",
     "Default": "Padrão",
@@ -2765,6 +2997,44 @@
     ],
     "refy.com.br: 84 pages, 12 critical.": "refy.com.br: 84 páginas, 12 críticos."
   },
+  "src/components/PaymentCardInput/PaymentCardInput.stories.tsx": {
+    "Test card: 4242 4242 4242 4242, any future date, any 3 digits.": "Cartão de teste: 4242 4242 4242 4242, qualquer data futura, quaisquer 3 dígitos.",
+    "Default": "Padrão",
+    "Checkout with name": "Checkout com nome",
+    "Pay by card": "Pagar com cartão",
+    "Brand:": "Bandeira:",
+    "· Complete:": "· Completo:",
+    "unknown": "desconhecida",
+    "yes": "sim",
+    "no": "não",
+    "Narrow container": "Contêiner estreito",
+    "Fields stack when the container is narrow.": "Os campos se empilham quando o contêiner é estreito.",
+    "Declined": "Recusado",
+    "Card declined. Try another card.": "Cartão recusado. Tente outro cartão.",
+    "Disabled": "Desligado"
+  },
+  "src/components/QRCode/QRCode.stories.tsx": {
+    "QR code that opens refy.design": "QR Code que abre o refy.design",
+    "Default": "Padrão",
+    "Pix payment": "Pagamento com Pix",
+    "Pix QR code to pay R$ 10.00 to Loja Exemplo": "QR Code Pix para pagar R$ 10,00 à Loja Exemplo",
+    "Open your bank app, choose Pix and scan the code": "Abra o app do banco, escolha Pix e leia o código",
+    "Ticket with icon": "Ingresso com ícone",
+    "Ticket QR code for seat A14": "QR Code do ingresso do assento A14",
+    "Seat A14 · Gate 3": "Assento A14 · Portão 3",
+    "Sign in on phone": "Entrar pelo celular",
+    "QR code to sign in on your phone": "QR Code para entrar pelo celular",
+    "Scan with your phone camera to sign in": "Leia com a câmera do celular para entrar",
+    "Error correction levels": "Níveis de correção de erro",
+    "`QR code at level \u0001": [
+      "QR Code no nível ",
+      ""
+    ],
+    "`Level \u0001": [
+      "Nível ",
+      ""
+    ]
+  },
   "src/components/NumberInput/NumberInput.stories.tsx": {
     "Quantity": "Quantidade",
     "Default": "Padrão",
@@ -2784,6 +3054,76 @@
     "Only 10 seats left": "Só restam 10 lugares",
     "Locked": "Travado",
     "Read only": "Só leitura"
+  },
+  "src/components/Truncate/Truncate.stories.tsx": {
+    "Bright two-bedroom apartment on a quiet street, five minutes from the metro. The living room opens to a balcony with afternoon sun, the kitchen was renovated last year and both bedrooms fit a double bed. The building has a doorman, a bike room and a small gym. Pets are welcome. Check-in is after 3 pm and check-out before 11 am; early arrival can be arranged when the calendar allows.": "Apartamento claro de dois quartos numa rua tranquila, a cinco minutos do metrô. A sala abre para uma varanda com sol da tarde, a cozinha foi reformada no ano passado e os dois quartos cabem cama de casal. O prédio tem portaria, bicicletário e uma academia pequena. Aceita animais. Entrada depois das 15h e saída até as 11h; dá para chegar mais cedo quando a agenda permite.",
+    "Default": "Padrão",
+    "Fade": "Esmaecido",
+    "Short text": "Texto curto",
+    "Two bedrooms, five minutes from the metro.": "Dois quartos, a cinco minutos do metrô.",
+    "Controlled": "Controlado",
+    "Read the full review": "Ler a avaliação inteira",
+    "Collapse review": "Recolher avaliação",
+    "The host answered within minutes and the place matched the photos. The bed was comfortable, the street stayed quiet at night and the bakery on the corner opens at seven. Only the shower took a while to warm up.": "O anfitrião respondeu em minutos e o lugar era igual às fotos. A cama era confortável, a rua ficava quieta à noite e a padaria da esquina abre às sete. Só o chuveiro demorava a esquentar.",
+    "Open:": "Aberto:",
+    "yes": "sim",
+    "no": "não",
+    "With links": "Com links",
+    "Release notes.": "Notas da versão.",
+    "The field now follows the locale, the list keeps focus while it loads and": "O campo agora segue o idioma, a lista mantém o foco enquanto carrega e",
+    "the changelog": "o changelog",
+    "lists every change since the last version, including the fixes for screen readers and the new keyboard shortcuts in the table.": "lista cada mudança desde a última versão, incluindo as correções para leitores de tela e os novos atalhos de teclado na tabela."
+  },
+  "src/components/PasswordInput/PasswordInput.stories.tsx": {
+    "At least 8 characters": "Pelo menos 8 caracteres",
+    "One uppercase letter": "Uma letra maiúscula",
+    "One number": "Um número",
+    "One symbol": "Um símbolo",
+    "Password": "Senha",
+    "Default": "Padrão",
+    "New password": "Nova senha",
+    "Length:": "Tamanho:",
+    "Strength only": "Só a força",
+    "Choose a password": "Escolha uma senha",
+    "Sign in": "Entrar",
+    "Email": "E-mail",
+    "Use the password you created when signing up.": "Use a senha que você criou no cadastro.",
+    "States": "Estados",
+    "Current password": "Senha atual",
+    "Wrong password. Try again or reset it.": "Senha errada. Tente de novo ou redefina.",
+    "Locked": "Travado"
+  },
+  "src/components/TagsInput/TagsInput.stories.tsx": {
+    "bug": "bug",
+    "design": "design",
+    "documentation": "documentação",
+    "accessibility": "acessibilidade",
+    "performance": "desempenho",
+    "good first issue": "boa para começar",
+    "help wanted": "precisa de ajuda",
+    "Labels": "Rótulos",
+    "Add a label": "Adicione um rótulo",
+    "Default": "Padrão",
+    "Suggestions": "Sugestões",
+    "Pick a known label or type a new one.": "Escolha um rótulo conhecido ou digite um novo.",
+    "Controlled": "Controlado",
+    "Skills": "Habilidades",
+    "Type and press Enter": "Digite e aperte Enter",
+    "Tags:": "Etiquetas:",
+    "none": "nenhuma",
+    "Validation and limit": "Validação e limite",
+    "Invite by email": "Convidar por e-mail",
+    "Up to 3 people. Paste a list separated by commas.": "Até 3 pessoas. Cole uma lista separada por vírgulas.",
+    "`\u0001 is not a valid email": [
+      "",
+      " não é um e-mail válido"
+    ],
+    "States": "Estados",
+    "Topics": "Assuntos",
+    "travel": "viagem",
+    "Add at least two topics": "Adicione pelo menos dois assuntos",
+    "Locked": "Travado",
+    "finance": "finanças"
   },
   "src/components/OAuthButton/OAuthButton.stories.tsx": {
     "Choose a provider. Local demo.": "Escolha um provedor. Demonstração local.",
@@ -3008,6 +3348,19 @@
     "Value:": "Nota:",
     "With visible label": "Com rótulo visível",
     "Your rating": "Sua nota"
+  },
+  "src/components/Reactions/Reactions.stories.tsx": {
+    "thumbs up": "joinha",
+    "Default": "Padrão",
+    "You": "Você",
+    "Clara": "Clara",
+    "The new release is live. Thanks, everyone!": "A nova versão está no ar. Obrigada, pessoal!",
+    "In a message": "Na mensagem",
+    "With max": "Com limite",
+    "Small": "Pequeno",
+    "Read only": "Só leitura",
+    "Custom options": "Opções próprias",
+    "Votes": "Votos"
   },
   "src/components/Resizable/Resizable.stories.tsx": {
     "Interactive": "Interativo"
@@ -3478,6 +3831,27 @@
     "We got the team together and set the project's first goals.": "Reunimos a equipe e definimos os primeiros objetivos do projeto.",
     "We reviewed the details and organized the materials for the next step.": "Revisamos os detalhes e organizamos os materiais para a próxima etapa."
   },
+  "src/components/TimePicker/TimePicker.stories.tsx": {
+    "Start time": "Horário de início",
+    "Default": "Padrão",
+    "With time zone": "Com fuso",
+    "Meeting time": "Horário da reunião",
+    "Lisbon": "Lisboa",
+    "Tokyo": "Tóquio",
+    "no time": "sem horário",
+    "12h and 24h": "12h e 24h",
+    "English": "Inglês",
+    "Portuguese": "Português",
+    "Spanish": "Espanhol",
+    "Business hours": "Horário comercial",
+    "Pickup time": "Horário de retirada",
+    "Every 30 minutes, during business hours": "A cada 30 minutos, no horário comercial",
+    "States": "Estados",
+    "Ends at": "Termina às",
+    "Must be after the start time": "Precisa ser depois do início",
+    "Locked": "Travado",
+    "Compact": "Compacto"
+  },
   "src/components/Toast/Toast.stories.tsx": {
     "84 pages crawled, 12 critical.": "84 páginas rastreadas, 12 críticos.",
     "84 pages crawled.": "84 páginas rastreadas.",
@@ -3682,5 +4056,40 @@
     "See the font in use": "Veja a fonte em uso",
     "Type roles": "Papéis tipográficos",
     "Type set": "Conjunto tipográfico"
+  },
+  "src/components/Mentions/Mentions.stories.tsx": {
+    "Default": "Padrão",
+    "Pull request comment": "Comentário de pull request",
+    "People and channels": "Pessoas e canais",
+    "Remote search": "Busca remota",
+    "States": "Estados",
+    "Comment": "Comentário",
+    "Type @ to mention someone": "Digite @ para mencionar alguém",
+    "@clara · Product": "@clara · Produto",
+    "@mariana · Support": "@mariana · Suporte",
+    "@pedro · Data": "@pedro · Dados",
+    "releases": "lançamentos",
+    "support": "suporte",
+    "Reviews and critiques": "Revisões e críticas",
+    "Web and mobile": "Web e mobile",
+    "What shipped": "O que foi lançado",
+    "Customer questions": "Dúvidas de clientes",
+    "Review comment": "Comentário da revisão",
+    "Mentioned people get a notification.": "Quem for mencionado recebe uma notificação.",
+    "@Ana Souza and @Bruno Lima, the empty state still shows the old copy. Can you take a look before we merge?": "@Ana Souza e @Bruno Lima, o estado vazio ainda mostra o texto antigo. Podem dar uma olhada antes do merge?",
+    "Notified:": "Notificados:",
+    "nobody": "ninguém",
+    "Post comment": "Publicar comentário",
+    "Message": "Mensagem",
+    "Type @ for people or # for channels": "Digite @ para pessoas ou # para canais",
+    "@ mentions a person; # links a channel.": "@ menciona uma pessoa; # liga um canal.",
+    "Assign to": "Atribuir a",
+    "Type @ and a name": "Digite @ e um nome",
+    "Reply": "Resposta",
+    "Thanks @Clara Mendes": "Valeu, @Clara Mendes",
+    "Note": "Observação",
+    "Write a note before sending.": "Escreva uma observação antes de enviar.",
+    "Locked comment": "Comentário travado",
+    "Approved by @Pedro Alves": "Aprovado por @Pedro Alves"
   }
 }

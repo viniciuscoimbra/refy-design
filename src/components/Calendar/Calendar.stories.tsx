@@ -103,3 +103,31 @@ export const CompactMonthLabel: Story = {
   name: "Compact month label",
   args: { mode: "single", locale: "pt-BR", monthLabelStyle: "compact", defaultValue: new Date(2026, 9, 14) },
 };
+
+const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+// Preço fixo por data, para o exemplo não mudar a cada visita.
+const nightly = (date: Date) => 380 + ((date.getDate() * 7) % 6) * 40;
+
+/** Price per night under each day, as in Airbnb and Booking. The cheapest nights stand out; days before the minimum stay disabled. */
+export const PricePerNight: Story = {
+  name: "Price per night",
+  render: (args) => {
+    const [range, setRange] = useState<DateRange>({ start: new Date(2026, 11, 18), end: new Date(2026, 11, 21) });
+    return (
+      <Calendar
+        {...args}
+        mode="range"
+        numberOfMonths={2}
+        defaultMonth={new Date(2026, 11, 1)}
+        min={new Date(2026, 11, 5)}
+        value={range}
+        onChange={(v) => setRange(v as DateRange)}
+        dayInfo={(date) => {
+          const price = nightly(date);
+          const text = brl.format(price);
+          return { text, label: `${text} per night`, tone: price === 380 ? "positive" : "default" };
+        }}
+      />
+    );
+  },
+};

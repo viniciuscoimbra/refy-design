@@ -40,6 +40,8 @@ export function NumberInput({ label, hideLabel = false, value: valueProp, defaul
   const format = (n: number) => new Intl.NumberFormat("pt-BR", formatOptions).format(n);
   const locked = disabled || readOnly;
   const height = size === "sm" ? t.pick<number>("--button-height-sm", 28) : t.pick<number>("--field-height", 38);
+  // Altura por dentro da borda do campo: é o que o − , o + e o texto ocupam de fato.
+  const innerH = height - 2 * t.pick<number>("--field-border-width", 1);
 
   const commit = (next: number | null) => {
     let clean = next;
@@ -83,8 +85,8 @@ export function NumberInput({ label, hideLabel = false, value: valueProp, defaul
         disabled={off2}
         onPressIn={() => hold(direction)}
         onPressOut={stop}
-        hitSlop={hitSlopFor(height, height)}
-        style={({ pressed }) => ({ width: height, alignSelf: "stretch", alignItems: "center", justifyContent: "center", backgroundColor: pressed ? t.pick<string>("--surface-2") : "transparent", [direction > 0 ? "borderLeftWidth" : "borderRightWidth"]: 1, borderColor: t.pick<string>("--line") })}
+        hitSlop={hitSlopFor(innerH, height)}
+        style={({ pressed }) => ({ width: height, height: innerH, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? t.pick<string>("--surface-2") : "transparent", [direction > 0 ? "borderLeftWidth" : "borderRightWidth"]: 1, borderColor: t.pick<string>("--line") })}
       >
         <Svg width={size === "sm" ? 14 : 16} height={size === "sm" ? 14 : 16} viewBox="0 0 24 24">
           <Path d={direction > 0 ? "M12 5v14M5 12h14" : "M5 12h14"} stroke={off2 ? off : ink} strokeWidth={1.9} strokeLinecap="round" fill="none" />
@@ -108,13 +110,14 @@ export function NumberInput({ label, hideLabel = false, value: valueProp, defaul
             onAccessibilityAction={(event) => stepBy(event.nativeEvent.actionName === "increment" ? 1 : -1)}
             accessibilityState={{ disabled }}
             editable={!locked}
+            hitSlop={hitSlopFor(innerH, size === "sm" ? 40 : 56)}
             keyboardType={precision > 0 ? "decimal-pad" : "number-pad"}
             value={draft ?? (value === null ? "" : format(value))}
             onChangeText={setDraft}
             onFocus={() => { setFocused(true); if (value !== null) setDraft(String(value).replace(".", ",")); }}
             onBlur={() => { setFocused(false); if (draft !== null) commit(parseNumber(draft)); setDraft(null); }}
             onSubmitEditing={() => { if (draft !== null) commit(parseNumber(draft)); setDraft(null); }}
-            style={{ minWidth: size === "sm" ? 40 : 56, paddingHorizontal: 8, textAlign: "center", color: t.pick<string>("--ink-1"), fontSize: t.pick<number>("--field-font-size", "--text-sm"), fontVariant: ["tabular-nums"], ...t.font("--font-body", "--weight-regular") }}
+            style={{ height: innerH, minWidth: size === "sm" ? 40 : 56, paddingHorizontal: 8, textAlign: "center", color: t.pick<string>("--ink-1"), fontSize: t.pick<number>("--field-font-size", "--text-sm"), fontVariant: ["tabular-nums"], ...t.font("--font-body", "--weight-regular") }}
           />
           {!readOnly && button(1)}
         </View>

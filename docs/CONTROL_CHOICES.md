@@ -1,6 +1,6 @@
 # Escolher e compor controles
 
-[Orientação das 139 famílias](COMPONENT_USAGE.md): usos, alternativas e teclado por Atomic Design.
+[Orientação das 148 famílias](COMPONENT_USAGE.md): usos, alternativas e teclado por Atomic Design.
 
 | Necessidade | Componente | Razão / limite |
 |---|---|---|
@@ -13,6 +13,9 @@
 | Filtros independentes acima da lista, em chips | ChipGroup (`mode="multiple"`) + Chip | Cada chip liga e desliga com `aria-pressed`; o grupo dá o rótulo de campo |
 | Alternar opções independentes sempre visíveis | ToggleGroup | API de múltiplos valores (`string[]`); cada botão liga/desliga sua opção |
 | Escolher cards com texto ou mídia | ChoiceCardGroup + ChoiceCard | ChoiceCard exige o contexto do grupo; `single` usa uma opção e `multiple` aceita várias |
+| Digitação livre de texto numa linha | Input | Texto sem formato, sem máscara nem lista de opções |
+| Senha (password, contraseña) com mostrar e ocultar, regras ou força | PasswordInput | Campo de senha com botão de olho e aviso de Caps Lock; não valida nem guarda a senha |
+| Lista de etiquetas digitadas (tags) | TagsInput | Cada termo vira etiqueta removível |
 | Escolher data sem digitação livre | DatePicker | Botão com calendário e limpeza; formato digitado, parsing e validação textual exigem outra composição |
 | Captura ou transcrição de voz | VoiceRecorder + integração do produto | O componente controla apresentação/estados; MediaRecorder/Web Speech e permissões pertencem à aplicação |
 | Confirmação que interrompe a tarefa | Modal | Foco fica na decisão até confirmar/cancelar |

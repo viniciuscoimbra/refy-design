@@ -1405,6 +1405,9 @@
   --prose-quote-padding: initial;
   --prose-quote-size: initial;
   --prose-size: initial;
+  --qr-background: initial;
+  --qr-foreground: initial;
+  --qr-radius: initial;
   --section-columns: initial;
   --section-columns-gap: initial;
   --section-gap: initial;
