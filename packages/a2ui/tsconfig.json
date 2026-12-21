@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
@@ -12,7 +16,30 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "types": ["react", "node", "vite/client"]
+    "types": [
+      "react",
+      "node",
+      "vite/client"
+    ],
+    "paths": {
+      "@refy-design/web": [
+        "../../src/index.ts"
+      ],
+      "@refy-design/web/contracts": [
+        "../../src/contracts/index.ts"
+      ],
+      "@refy-design/mobile": [
+        "../native/src/index.ts"
+      ],
+      "@refy/tokens": [
+        "../tokens/dist/index.d.ts"
+      ]
+    }
   },
-  "include": ["src", "demo", "test", "vite.config.ts"]
+  "include": [
+    "src",
+    "demo",
+    "test",
+    "vite.config.ts"
+  ]
 }

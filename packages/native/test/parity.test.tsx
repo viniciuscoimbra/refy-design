@@ -131,7 +131,10 @@ test("agrupamento da Agenda, leitura de vídeo e domínio são cópia fiel da we
     ["src/components/LinkCard/domain.ts", "packages/native/src/components/domain.ts", (s) => s],
     ["src/components/PasswordInput/strength.ts", "packages/native/src/components/passwordStrength.ts", (s) => s.replace('"../../contracts/password-input"', '"@refy-design/web/contracts"')],
     ["src/components/Mentions/mentionText.ts", "packages/native/src/components/mentionText.ts", (s) => s.replace('"../../contracts/mentions"', '"@refy-design/web/contracts"')],
+    ["src/components/RichTextEditor/richText.ts", "packages/native/src/components/richText.ts", (s) => s],
+    ["src/components/SlashMenu/slashText.ts", "packages/native/src/components/slashText.ts", (s) => s.replace('"../../contracts/slash-menu"', '"@refy-design/web/contracts"').replace('"../Mentions/mentionText"', '"./mentionText"')],
     ["src/components/Countdown/countdownTime.ts", "packages/native/src/components/countdownTime.ts", (s) => s.replace('"../../contracts/countdown"', '"@refy-design/web/contracts"')],
+    ["src/components/MaskedValue/format.ts", "packages/native/src/components/maskedFormat.ts", (s) => s],
     ["src/components/UptimeBar/uptime.ts", "packages/native/src/components/uptime.ts", (s) => s.replace('"../../contracts/uptime-bar"', '"@refy-design/web/contracts"')],
   ];
   for (const [web, native, adapt] of pairs) expect(readFileSync(join(root, native), "utf8")).toBe(adapt(readFileSync(join(root, web), "utf8")));

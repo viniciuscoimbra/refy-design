@@ -217,6 +217,9 @@
     "AudioPlayer": [
       "media"
     ],
+    "MiniPlayer": [
+      "media"
+    ],
     "LinkCard": [
       "content"
     ],
@@ -242,8 +245,14 @@
     "VariantPicker": [
       "commerce"
     ],
+    "InstallmentPicker": [
+      "commerce"
+    ],
     "InlineEdit": [
       "operations"
+    ],
+    "MaskedValue": [
+      "finance"
     ],
     "SortableList": [
       "operations"
@@ -266,6 +275,13 @@
     "CommentThread": [
       "conversation"
     ],
+    "RichTextEditor": [
+      "content",
+      "conversation"
+    ],
+    "SlashMenu": [
+      "content"
+    ],
     "StoryViewer": [
       "media"
     ],
@@ -283,6 +299,10 @@
     ],
     "UptimeBar": [
       "analytics"
+    ],
+    "DeliveryTracker": [
+      "commerce",
+      "geolocation"
     ],
     "Mentions": [
       "conversation"

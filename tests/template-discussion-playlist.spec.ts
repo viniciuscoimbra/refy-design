@@ -1,8 +1,7 @@
-import { readFileSync } from "node:fs";
 import { test, expect, type Frame, type FrameLocator, type Page } from "@playwright/test";
+import { axeSource } from "./support/axe";
 test.use({ screenshot: "off", trace: "off" });
 const story = (mode: "light" | "dark") => `/iframe.html?id=fundamentos-playground--blocks&viewMode=story&globals=theme:refy;mode:${mode}`;
-const axeSource = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 
 type Id = "discussion-01" | "playlist-01";
 

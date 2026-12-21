@@ -938,6 +938,31 @@ Choose something else:
 | `Enter` / `Tab` | Inserts the highlighted suggestion. |
 | `Esc` | Closes the suggestions and keeps the text. |
 | `Backspace` / `Delete` | Inside a mention, removes the whole mention. |
+
+#### SlashMenu
+
+[API and examples](../ai/components/SlashMenu.json)
+
+How to use:
+
+- Use it where people write structured notes in a plain field: "/" at the start of a line, or after a space, opens the list of blocks.
+- Pass the entries in `items`. An entry with `block` becomes its markdown ("## " for a heading, "- " for a list); give `insert` for your own text, such as a date or a signature.
+- Group entries with `group` and add `keywords` so "/title" also finds "Heading". The search ignores accents and case.
+- React to the choice with `onSelect`; keep the text with `value` and `onChange`, or start it with `defaultValue`.
+- Inside a formatted editor, pass the same entries to `slashItems` of RichTextEditor, which applies the block itself.
+
+Choose something else:
+
+- Formatting with bold, links and lists as people type: RichTextEditor.
+- People or channels after "@": Mentions.
+- A palette of app commands opened from anywhere: Command.
+
+| Key | What it does |
+|---|---|
+| `/` | Opens the list at the start of a line or after a space; what follows filters it. |
+| `↓` `↑` | Moves between entries. |
+| `Enter` / `Tab` | Puts the highlighted entry in place of "/text". |
+| `Esc` | Closes the list and keeps the text. |
 #### EmojiPicker
 
 [API and examples](../ai/components/EmojiPicker.json)
@@ -1463,6 +1488,30 @@ Choose something else:
 | `Home` / `End` | Goes to the first or last option. |
 | `Space` | Chooses the option in focus. |
 
+#### InstallmentPicker
+
+[API and examples](../ai/components/InstallmentPicker.json)
+
+How to use:
+
+- Use it at checkout to choose how many installments to pay: each option shows the installment ("12x of R$ 41.58"), whether it is interest-free or the monthly rate, and the total.
+- Pass `amount` with `monthlyRate`, `interestFreeUpTo` and `maxInstallments` to compute the options with the Price table, or pass the `options` your payment provider returns.
+- `computeInstallments` is exported and works in cents: interest-free installments round down and the first one takes the remainder, so the total is the exact amount; with interest, the installment rounds to the nearest cent and the total is installment × count.
+- Leave out installments that are too small with `minInstallmentAmount`, and set `currency` for amounts other than reais; the amounts follow the page locale.
+- Use `variant="compact"` in a narrow column or an order summary: the options become a select.
+
+Choose something else:
+
+- Picking a plan or a payment method with a description: ChoiceCard.
+- Typing an amount: NumberInput.
+- Card details: PaymentCardInput.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the group, on the chosen option, and out of it in one stop. |
+| `→` `↓` / `←` `↑` | Moves to the next or previous option and chooses it. |
+| `Space` | Chooses the option in focus. |
+
 #### InlineEdit
 
 [API and examples](../ai/components/InlineEdit.json)
@@ -1947,6 +1996,30 @@ Choose something else:
 | `Shift` + `F10` or the menu key | Opens the menu in the area in focus. |
 | `↓` `↑` `Enter` `Escape` | Same as Menu: move, run, close. |
 ### Data
+
+#### MaskedValue
+
+[API and examples](../ai/components/MaskedValue.json)
+
+How to use:
+
+- Use it for a value people may not want others to see on their screen: an account balance, a card number, an income figure.
+- Give `label` the name of the value ("balance"): the eye button reads "Show balance" and is pressed while the value shows.
+- Pass a number with `currency` to format it as money in the page locale; the mask keeps the symbol ("R$ ••••"). A string is shown as is; set `mask` for a card ("•••• 4242").
+- While hidden, the value is not on the page at all and screen readers hear "Value hidden". The width stays the same in both states.
+- Keep the state with `visible` and `onVisibleChange` to remember it between visits, or start it with `defaultVisible`.
+- Wrap several values in MaskedValueGroup to hide and show them with one button; the values inside drop their own button.
+
+Choose something else:
+
+- A password being typed: PasswordInput.
+- A number that is never secret: Stat or plain text.
+- A long text shortened until people ask for more: Truncate.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves to the eye button. |
+| `Enter` / `Space` | Shows or hides the value. |
 
 #### SortableList
 
@@ -2575,6 +2648,33 @@ Choose something else:
 
 ### Forms and choices
 
+#### RichTextEditor
+
+[API and examples](../ai/components/RichTextEditor.json)
+
+How to use:
+
+- Use it for text that needs a little formatting: a task description, a support reply, a release note. Give `label` the name of the text.
+- Read `onChange`: it gives `html`, already cleaned, and `markdown`. Store one of them; show the HTML as is, or send the markdown to tools that read it.
+- Start with `defaultValue` or keep it in your state with `value`. Both take HTML, which is cleaned first: scripts, event attributes and links that are not http, https or mailto are removed. Pasted text is cleaned the same way.
+- Choose the buttons with `formats`; pass `mentionOptions` for "@" and `slashItems` for "/" at the start of a line, as in SlashMenu.
+- Use `readOnly` to show saved text with the same look, and `disabled` while it cannot be changed. Show problems with `error`.
+
+Choose something else:
+
+- Plain text with no formatting: Textarea.
+- Plain text with "@" mentions only: Mentions.
+- A short title edited in place: InlineEdit.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves from the toolbar to the text, in one stop each. |
+| `←` `→` / `Home` `End` | Moves between the toolbar buttons. |
+| `Ctrl` / `Cmd` + `B` | Turns bold on or off for the selection. |
+| `Ctrl` / `Cmd` + `I` | Turns italic on or off for the selection. |
+| `Ctrl` / `Cmd` + `K` | Opens the link field; `Enter` applies it and `Esc` goes back to the text. |
+| `@` / `/` | Opens the people or the blocks; `↓` `↑` move, `Enter` or `Tab` choose and `Esc` closes. |
+
 #### VisitSchedulePicker
 
 [API and examples](../ai/components/VisitSchedulePicker.json)
@@ -2687,6 +2787,29 @@ Choose something else:
 | `Ctrl` + `Home` / `End` | Goes to the first or last seat of the map. |
 | `Enter` / `Space` | Picks or drops the seat. |
 ### Feedback and states
+
+#### SetupChecklist
+
+[API and examples](../ai/components/SetupChecklist.json)
+
+How to use:
+
+- Use it on the home screen of a new account to list the steps that make it ready: verify the email, add business details, connect a bank.
+- Pass `items` in order, each with `id`, `title`, `description` and an `action`; mark finished steps with `done`. The header shows "3 of 5 completed" and the bar.
+- The first step not done starts open. Use `type="multiple"` to let several steps stay open, and `value` with `onChange` to control which are open.
+- When a step turns `done`, it is announced politely ("Step completed: Add a bank account. 3 of 5 completed."), and a finished step is read as "completed".
+- People fold the steps away with the arrow button, leaving the title and the progress; set `collapsible={false}` to keep them open. Pass `onDismiss` to show the dismiss button, and hide the list in your state.
+
+Choose something else:
+
+- A step-by-step form that collects data: WizardStepper or Questionnaire.
+- A tour that points at parts of the screen: GuidedTour.
+- Sections of text that open and close: Accordion.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the fold and dismiss buttons, the steps and the actions of the open step. |
+| `Enter` / `Space` | Opens or closes the step in focus, or runs the button in focus. |
 
 #### GuidedTour
 
@@ -3045,6 +3168,29 @@ Choose something else:
 | `Home` / `End` | Goes to the first or last row. |
 | `Enter` / `Space` | Opens the item, or opens or closes the group. |
 
+#### DeliveryTracker
+
+[API and examples](../ai/components/DeliveryTracker.json)
+
+How to use:
+
+- Use it to follow an order after checkout, as in food and parcel apps: pass `stages` in order and the id of the stage it is in now in `current`. The ids "placed", "preparing", "out-for-delivery", "arriving" and "delivered" get a translated label; any other id needs its own `label`.
+- Give each stage that already happened a `time`; it shows as the hour in the page locale. Pass `timeZone` when the hours must follow the store or the customer and not the device.
+- Pass `eta` with `from` and `to` for the arrival window. Set `status` to "delayed" with a `note` saying why, "cancelled" to stop at the stage reached, or "delivered" to close every stage and show the delivery time.
+- Add `map` with `destination`, `courier` and `route` as [longitude, latitude]. Nothing is fetched: update the props as the courier moves. The courier and the destination are buttons that screen readers read with the distance, and a sentence under the map says the same in text.
+- Each change of `current` or `status` is announced once to screen readers; the first render says nothing. Leave the map out on screens where the stages are enough.
+
+Choose something else:
+
+- Milestones of a longer journey with descriptions: Timeline.
+- Steps the person moves through and can go back to: WizardStepper.
+- A history of what happened and who did it: EventTimeline.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves to the map, then to the destination and the courier markers. |
+| `Enter` / `Space` | On a marker, calls `onMarkerSelect` with "destination" or "courier". |
+
 #### DiffView
 
 [API and examples](../ai/components/DiffView.json)
@@ -3225,6 +3371,28 @@ Choose something else:
 | `→` / `←` | Goes to the next or the previous item. |
 | `Space` | Pauses or resumes. |
 | `Escape` | Closes the viewer and returns the focus to the ring. |
+
+#### MiniPlayer
+
+[API and examples](../ai/components/MiniPlayer.json)
+
+How to use:
+
+- Use it to keep audio playing while people move between screens, as in music and podcast apps: cover, title and artist, play and pause, and a thin progress bar.
+- With `track.src` it plays the file itself; when your app plays the audio, leave `src` out and drive `playing`, `onPlayingChange` and `currentTime`.
+- Pass `onPrevious` and `onNext` for a queue and `onExpand` to open the full player; each button only shows when its callback exists. When a track with `src` ends, `onNext` is called.
+- A new `track.id` is announced to screen readers ("Now playing: title, artist"); the first track is not.
+- The default `position="sticky"` keeps it at the bottom of the scroll area and `"fixed"` at the bottom of the screen; it adds the safe area at the bottom. With a BottomNav, set `aboveBottomNav` and render it right before the BottomNav: it sits on top of the bar, offset by `--bottom-nav-height`, and never covers it.
+
+Choose something else:
+
+- A player inside the page content, with seeking and 15-second skips: AudioPlayer.
+- A video: Video.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through previous, play, next and open, in visual order. |
+| `Enter` / `Space` | Activates the button in focus. |
 
 ### Structure and composition
 

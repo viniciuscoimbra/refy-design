@@ -2,7 +2,9 @@
 // português. Sem prefixo e sem escolha guardada, a pessoa vai para o idioma do navegador; robô de
 // busca fica no endereço que pediu, para cada idioma ser indexado no próprio endereço.
 import { createContext, useContext, useEffect, useState } from "react";
-import { LocaleProvider } from "../../lib/locale";
+import { LocaleScopeProvider } from "../../lib/locale";
+import type { RefyMessages } from "../../lib/locale";
+import { en as enMessages } from "../../lib/messages/en";
 import type { ReactNode } from "react";
 import styles from "./RefySitePage.module.css";
 import { whenSettled } from "./whenSettled";
@@ -99,9 +101,29 @@ export function detectLocale(): Locale {
 interface LocaleState { locale: Locale; setLocale: (locale: Locale) => void }
 const LocaleContext = createContext<LocaleState | null>(null);
 
+// Textos prontos dos componentes no idioma da página. O inglês já vem com cada componente; pt e es
+// baixam com o texto do site (loadSiteText), em vez de os três idiomas irem juntos na primeira carga.
+const componentMessages: Partial<Record<Locale, RefyMessages>> = { en: enMessages };
+const messageLoaders: Record<Exclude<Locale, "en">, () => Promise<RefyMessages>> = {
+  pt: () => import("../../lib/messages/pt").then((module) => module.pt),
+  es: () => import("../../lib/messages/es").then((module) => module.es),
+};
+export async function loadComponentMessages(locale: Locale): Promise<RefyMessages> {
+  return (componentMessages[locale] ??= await messageLoaders[locale as Exclude<Locale, "en">]());
+}
+
 export function SiteLocaleProvider({ initial, children }: { initial?: Locale; children: ReactNode }) {
   const [locale] = useState<Locale>(() => initial ?? activeLocale);
   activeLocale = locale;
+  // O site espera os textos antes de montar (site/main.tsx); fora dele (Storybook, iframe de template)
+  // eles chegam aqui e a árvore troca para o idioma certo.
+  const [messages, setMessages] = useState(() => componentMessages[locale]);
+  useEffect(() => {
+    if (messages) return;
+    let live = true;
+    loadComponentMessages(locale).then((loaded) => { if (live) setMessages(loaded); });
+    return () => { live = false; };
+  }, [locale, messages]);
   useEffect(() => { document.documentElement.lang = htmlLang[locale]; }, [locale]);
   // Links internos escritos como /docs/... ganham o prefixo do idioma, para quem abre em nova aba
   // e para o robô seguir a versão certa. O clique continua no roteador da página.
@@ -132,7 +154,7 @@ export function SiteLocaleProvider({ initial, children }: { initial?: Locale; ch
   };
   return (
     <LocaleContext.Provider value={{ locale, setLocale }}>
-      <LocaleProvider locale={htmlLang[locale]}>{children}</LocaleProvider>
+      <LocaleScopeProvider locale={htmlLang[locale]} messages={messages}>{children}</LocaleScopeProvider>
     </LocaleContext.Provider>
   );
 }
@@ -205,6 +227,7 @@ export function registerLocaleLoaders(next: LocaleLoaders) {
 }
 /** Texto do próprio site (menus, home, rodapé). Em português não há o que baixar. */
 export async function loadSiteText(locale: Locale): Promise<void> {
+  await loadComponentMessages(locale);
   if (locale === "pt" || dictionaries[locale]) return;
   const load = loaders.site[locale];
   if (load) dictionaries[locale] ??= { ...(await load()).default };

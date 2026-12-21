@@ -102,10 +102,17 @@ export function PreviewDocument() {
       const next = event.data.state as PreviewState;
       if (!next || !views.includes(next.view) || typeof next.theme?.name !== "string" || !modes.includes(next.mode)) return;
       setState(next);
+      window.clearInterval(asking);
     };
     window.addEventListener("message", receive);
-    window.parent.postMessage({ type: "refy:view-ready" }, window.location.origin);
-    return () => window.removeEventListener("message", receive);
+    // Repete o aviso até o estado chegar: o anfitrião pode ainda não estar ouvindo.
+    const announce = () => window.parent.postMessage({ type: "refy:view-ready" }, window.location.origin);
+    const asking = window.setInterval(announce, 250);
+    announce();
+    return () => {
+      window.removeEventListener("message", receive);
+      window.clearInterval(asking);
+    };
   }, []);
   if (!state) return null;
   const emit = (event: PreviewEvent) => window.parent.postMessage({ type: "refy:view-event", event }, window.location.origin);

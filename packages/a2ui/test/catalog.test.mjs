@@ -22,14 +22,19 @@ after(async () => browser?.close());
 const render = (components, dataModel = {}) =>
   page.evaluate(([c, d]) => window.a2uiRender(c, d), [components, dataModel]);
 
-test("catálogo tem id próprio, protocolo 1.0 e as 12 peças", async () => {
+const BASIC = ["Button", "Card", "CheckBox", "ChoicePicker", "Column", "Divider", "Image", "List", "Row", "Slider", "Text", "TextField"];
+const CURATED = [
+  "NumberInput", "TreeView", "BulkActionBar", "Masonry",
+  "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar",
+  "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap",
+  "InlineEdit", "SortableList", "EmojiPicker", "OverflowList",
+];
+
+test("catálogo tem id próprio, protocolo 1.0 e as 36 peças", async () => {
   const catalog = await page.evaluate(() => window.a2uiCatalog);
   assert.equal(catalog.id, "https://refy.design/a2ui/v1");
   assert.equal(catalog.protocolVersion, "1.0");
-  assert.deepEqual(catalog.components.sort(), [
-    "Button", "Card", "CheckBox", "ChoicePicker", "Column", "Divider",
-    "Image", "List", "Row", "Slider", "Text", "TextField",
-  ]);
+  assert.deepEqual(catalog.components.sort(), [...BASIC, ...CURATED].sort());
 });
 
 const cases = [
@@ -46,6 +51,31 @@ const cases = [
   ["CheckBox", [v({ id: "root", component: "CheckBox", label: "Me avise", value: true })], /type="checkbox".*Me avise/s],
   ["ChoicePicker", [v({ id: "root", component: "ChoicePicker", label: "Dia", displayStyle: "chips", variant: "mutuallyExclusive", options: [{ label: "Qui 13", value: "q" }], value: [] })], /Dia.*Qui 13/s],
   ["Slider", [v({ id: "root", component: "Slider", label: "Quartos", min: 1, max: 5, value: 2 })], /Quartos.*role="slider"[^>]*aria-valuemin="1" aria-valuemax="5" aria-valuenow="2"/s],
+  // Famílias da curadoria (lotes 1 a 4).
+  ["NumberInput", [v({ id: "root", component: "NumberInput", label: "Hóspedes", value: 2, min: 1, max: 6 })], /Hóspedes.*<input[^>]*value="2"/s],
+  ["TreeView", [v({ id: "root", component: "TreeView", label: "Arquivos", items: [{ id: "src", label: "src", children: [{ id: "app", label: "app.tsx" }] }] })], /role="tree"[^>]*aria-label="Arquivos".*src/s],
+  ["BulkActionBar", [v({ id: "root", component: "BulkActionBar", count: 3, actions: [{ id: "arquivar", label: "Arquivar", action: { event: { name: "arquivar" } } }], clear: { event: { name: "limpar" } } })], /3.*Arquivar/s],
+  ["Masonry", [v({ id: "root", component: "Masonry", label: "Fotos", children: ["a", "b"] }), v({ id: "a", component: "Text", text: "um" }), v({ id: "b", component: "Text", text: "dois" })], /aria-label="Fotos".*um.*dois/s],
+  ["Truncate", [v({ id: "root", component: "Truncate", text: "Texto longo do anúncio", lines: 2 })], /Texto longo do anúncio/],
+  ["PasswordInput", [v({ id: "root", component: "PasswordInput", label: "Senha", value: "x", showStrength: true })], /Senha.*type="password"/s],
+  ["TimePicker", [v({ id: "root", component: "TimePicker", label: "Horário", value: "14:30" })], /Horário/],
+  ["TagsInput", [v({ id: "root", component: "TagsInput", label: "Etiquetas", value: ["praia", "pet"] })], /Etiquetas.*praia.*pet/s],
+  ["QRCode", [v({ id: "root", component: "QRCode", value: "https://refy.design", label: "Link do site", caption: "Aponte a câmera" })], /<svg[^>]*>.*Aponte a câmera/s],
+  ["Reactions", [v({ id: "root", component: "Reactions", value: [{ emoji: "🎉", count: 2 }] })], /🎉.*2/s],
+  ["Mentions", [v({ id: "root", component: "Mentions", label: "Comentário", value: "oi @", options: [{ id: "ana", label: "Ana" }] })], /Comentário.*<textarea/s],
+  ["Calendar", [v({ id: "root", component: "Calendar", value: "2026-12-24", days: { "2026-12-24": { text: "R$ 320", tone: "positive" } } })], /R\$ 320/],
+  ["FilterBar", [v({ id: "root", component: "FilterBar", label: "Filtros", filters: [{ id: "pet", label: "Aceita pet" }], value: ["pet"] })], /Aceita pet/],
+  ["CompareSlider", [v({ id: "root", component: "CompareSlider", beforeUrl: "/a.webp", afterUrl: "/b.webp", beforeDescription: "Sala antes", afterDescription: "Sala depois" })], /alt="Sala antes".*alt="Sala depois".*role="slider"|role="slider".*alt="Sala antes"/s],
+  ["VariantPicker", [v({ id: "root", component: "VariantPicker", label: "Tamanho", options: [{ value: "p", label: "P" }, { value: "m", label: "M", unavailable: true }], value: "p" })], /Tamanho.*P.*M/s],
+  ["Countdown", [v({ id: "root", component: "Countdown", to: "2099-01-01T00:00:00Z", label: "Oferta termina em" })], /Oferta termina em/],
+  ["UptimeBar", [v({ id: "root", component: "UptimeBar", label: "API", days: [{ date: "2026-12-19", status: "operational" }, { date: "2026-12-20", status: "degraded" }], range: 2 })], /API/],
+  ["Gantt", [v({ id: "root", component: "Gantt", label: "Obra", items: [{ id: "f", label: "Fundação", start: "2026-01-05", end: "2026-02-10" }] })], /Fundação/],
+  ["DiffView", [v({ id: "root", component: "DiffView", oldText: "preço 100", newText: "preço 120", filename: "tabela.txt" })], /tabela\.txt.*120/s],
+  ["SeatMap", [v({ id: "root", component: "SeatMap", label: "Assentos", rows: [{ label: "1", seats: [{ id: "1A", label: "1A" }, null, { id: "1B", label: "1B", status: "occupied" }] }], value: [] })], /1A.*1B/s],
+  ["InlineEdit", [v({ id: "root", component: "InlineEdit", label: "Título", value: "Casa na praia" })], /Casa na praia/],
+  ["SortableList", [v({ id: "root", component: "SortableList", label: "Prioridades", items: [{ id: "a", label: "Pintura" }, { id: "b", label: "Telhado" }] })], /Pintura.*Telhado/s],
+  ["EmojiPicker", [v({ id: "root", component: "EmojiPicker", label: "Emoji" })], /Emoji/],
+  ["OverflowList", [v({ id: "root", component: "OverflowList", label: "Ações", items: [{ id: "a", label: "Editar" }, { id: "b", label: "Duplicar" }] })], /Editar.*Duplicar/s],
 ];
 
 for (const [name, components, pattern] of cases) {
@@ -89,6 +119,86 @@ test("Slider com steps anda em divisões da faixa", async () => {
   await page.keyboard.press("ArrowRight");
   await new Promise((resolve) => setTimeout(resolve, 50));
   assert.equal(await page.getAttribute('[role="slider"]', "aria-valuenow"), "0.1");
+});
+
+// O que a pessoa faz nas famílias da curadoria volta ao modelo de dados e, quando pedido, ao agente.
+const wait = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms));
+const data = (path) => page.evaluate((p) => window.a2uiData(p), path);
+const actions = () => page.evaluate(() => window.a2uiSent);
+
+test("NumberInput grava o número no caminho ligado", async () => {
+  await render([v({ id: "root", component: "NumberInput", label: "Hóspedes", value: { "@path": "/n" }, min: 1, max: 6 })], { n: 2 });
+  await page.focus("input");
+  await page.keyboard.press("ArrowUp");
+  await wait();
+  assert.equal(await data("/n"), 3);
+});
+
+test("TreeView grava o nó escolhido e manda a ação com ele", async () => {
+  await render(
+    [v({ id: "root", component: "TreeView", label: "Arquivos", selected: { "@path": "/pasta" }, items: [{ id: "docs", label: "docs" }, { id: "src", label: "src" }], action: { event: { name: "abrir", context: { id: { "@path": "/pasta" } } } } })],
+    { pasta: "" },
+  );
+  await page.click('[role="treeitem"]:has-text("src")');
+  await wait();
+  assert.equal(await data("/pasta"), "src");
+  assert.deepEqual(await actions(), [{ name: "abrir", context: { id: "src" } }]);
+});
+
+test("BulkActionBar manda o evento da ação clicada", async () => {
+  await render([v({ id: "root", component: "BulkActionBar", count: 2, actions: [{ id: "arquivar", label: "Arquivar", action: { event: { name: "arquivar" } } }], clear: { event: { name: "limpar" } } })]);
+  await page.click('button:has-text("Arquivar")');
+  await wait();
+  assert.deepEqual((await actions()).map((action) => action.name), ["arquivar"]);
+});
+
+test("FilterBar liga o filtro no caminho e manda apply com os ativos", async () => {
+  await render(
+    [v({ id: "root", component: "FilterBar", label: "Filtros", filters: [{ id: "pet", label: "Aceita pet" }, { id: "wifi", label: "Wi-Fi" }], value: { "@path": "/ativos" }, apply: { event: { name: "filtrar", context: { ativos: { "@path": "/ativos" } } } } })],
+    { ativos: [] },
+  );
+  await page.click('button:has-text("Wi-Fi")');
+  await wait();
+  assert.deepEqual(await data("/ativos"), ["wifi"]);
+  assert.deepEqual(await actions(), [{ name: "filtrar", context: { ativos: ["wifi"] } }]);
+});
+
+test("Reactions soma a reação da pessoa na lista ligada", async () => {
+  await render([v({ id: "root", component: "Reactions", value: { "@path": "/r" }, action: { event: { name: "reagiu" } } })], { r: [{ emoji: "🎉", count: 2 }] });
+  await page.click('button:has-text("🎉")');
+  await wait();
+  assert.deepEqual(await data("/r"), [{ emoji: "🎉", count: 3, reacted: true }]);
+  assert.equal((await actions())[0].name, "reagiu");
+});
+
+test("Calendar grava o dia como YYYY-MM-DD", async () => {
+  await render([v({ id: "root", component: "Calendar", value: { "@path": "/dia" }, month: "2026-12-01" })], { dia: "" });
+  await page.click('button:has-text("25")');
+  await wait();
+  assert.equal(await data("/dia"), "2026-12-25");
+});
+
+test("SortableList grava a ordem nova pelo teclado", async () => {
+  await render(
+    [v({ id: "root", component: "SortableList", label: "Prioridades", items: { "@path": "/itens" } })],
+    { itens: [{ id: "a", label: "Pintura" }, { id: "b", label: "Telhado" }] },
+  );
+  await page.locator('[aria-roledescription], [role="listitem"] button, li button').first().focus();
+  await page.keyboard.press("Space");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Space");
+  await wait();
+  assert.deepEqual((await data("/itens")).map((item) => item.id), ["b", "a"]);
+});
+
+test("cena reserva desenha calendário, hóspedes e quarto sem erro", async () => {
+  const { reserva } = await import("../scenarios/reserva.ts");
+  const { createSurface } = reserva("pt", (file) => file).steps[1].messages[0];
+  const { html, errors } = await render(createSurface.components, createSurface.dataModel);
+  assert.deepEqual(errors, []);
+  assert.match(html, /R\$ 320/);
+  assert.match(html, /Hóspedes/);
+  assert.match(html, /Vista mar/);
 });
 
 test("Video fica fora do catálogo: erro de resolução e nada desenhado", async () => {

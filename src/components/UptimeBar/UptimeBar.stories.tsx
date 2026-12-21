@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { LocaleProvider } from "../../lib/locale";
+import { LocaleProvider } from "../../lib/localeProvider";
 import { UptimeBar } from "./UptimeBar";
 import type { UptimeDay } from "./UptimeBar";
 

@@ -86,9 +86,15 @@ test("bento-01: Tab mostra o foco nos links e as setas trocam o período", async
 test("bento-01: uma coluna no celular, sem rolagem lateral, também no tema Refy", async ({ page }) => {
   test.setTimeout(90000);
   for (const theme of ["vidro", "refy-site"]) {
-    const { block, frame } = await openBento(page, theme);
+    const { frame } = await openBento(page, theme);
     await page.getByRole("radiogroup", { name: "Largura da prévia", exact: true }).getByRole("radio", { name: "Celular", exact: true }).click();
-    await expect.poll(() => block.locator("iframe").evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(375);
+    // Espera na própria página, sem uma leitura por vez de fora: com a máquina ocupada, uma
+    // leitura de fora ficava presa além dos 5 s da sonda, mesmo com a prévia já em 375 px.
+    await page.waitForFunction((name) => {
+      const region = [...document.querySelectorAll("section[aria-label]")].find((el) => el.getAttribute("aria-label") === name);
+      const iframe = region?.querySelector("iframe");
+      return !!iframe && Math.round(iframe.getBoundingClientRect().width) === 375;
+    }, "Template: bento-01");
     const grid = frame.getByTestId("bento-grid");
     const tracks = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
     expect(tracks).toBe(1);

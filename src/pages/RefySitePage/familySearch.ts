@@ -5,13 +5,21 @@ import { normalizeSearchText } from "../PlaygroundPage/collections";
 
 export type RankFamilies = (query: string) => string[];
 
+// As descrições das famílias (familyDescriptions.ts) saíram da primeira carga da home: baixam junto com
+// o índice de busca. Até lá `describe` devolve "", e a busca já casa pelo nome e pelo índice.
+let describeLoaded: ((id: string) => string) | null = null;
+export const describe = (id: string) => describeLoaded?.(id) ?? "";
+
 /** Carrega o índice de busca na primeira vez que `enabled` fica verdadeiro; até lá devolve null. */
 export function useFamilySearch(enabled = true): RankFamilies | null {
   const [rank, setRank] = useState<RankFamilies | null>(null);
   useEffect(() => {
     if (!enabled || rank) return;
     let live = true;
-    import("./familyIndex").then((module) => { if (live) setRank(() => module.rankFamilies); });
+    Promise.all([import("./familyIndex"), import("./familyDescriptions")]).then(([module, descriptions]) => {
+      describeLoaded = descriptions.describeFamily;
+      if (live) setRank(() => module.rankFamilies);
+    });
     return () => { live = false; };
   }, [enabled, rank]);
   return rank;

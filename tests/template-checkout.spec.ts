@@ -1,8 +1,7 @@
-import { readFileSync } from "node:fs";
 import { test, expect, type Frame, type Page } from "@playwright/test";
+import { axeSource } from "./support/axe";
 test.use({ screenshot: "off", trace: "off" });
 const story = `/iframe.html?id=fundamentos-playground--blocks&viewMode=story&globals=theme:refy;mode:light`;
-const axeSource = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 
 // Abre o checkout-01 na vitrine. Os textos do template ficam em inglês; as mensagens dos componentes
 // e os valores em reais seguem o idioma do navegador (pt-BR nos testes). Só cartão de teste público.

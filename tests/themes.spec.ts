@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
+import { axeSource } from "./support/axe";
 
 test("identidades lado a lado, escopo aninhado e troca preservam valor e menu", async ({ page }) => {
   await page.goto('/iframe.html?id=fundacao-temas-por-aplicacao--instancias&viewMode=story');
@@ -32,7 +31,7 @@ for (const mode of ['claro', 'escuro', 'editorial']) {
       expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
       expect(await scope.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
       await scope.getByLabel('Nome').fill('Nome completo com conteúdo');
-      await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+      await page.addScriptTag({ content: axeSource });
       const violations = await page.evaluate(async () => {
         const axe = (window as unknown as { axe: { run: (context: string, options: unknown) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } }).axe;
         return (await axe.run('[data-testid="default"]', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } })).violations.map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) }));

@@ -1,0 +1,271 @@
+{
+  "id": "InstallmentPicker",
+  "description": "Choice of how many installments to pay, as in Brazilian checkouts: each option shows \"12x of R$ 41.58\", whether it is interest-free and the total, in the page locale; options come ready or are computed from the amount and the monthly rate, and a compact select fits tight spaces.",
+  "usage": {
+    "howToUse": [
+      "Use it at checkout to choose how many installments to pay: each option shows the installment (\"12x of R$ 41.58\"), whether it is interest-free or the monthly rate, and the total.",
+      "Pass `amount` with `monthlyRate`, `interestFreeUpTo` and `maxInstallments` to compute the options with the Price table, or pass the `options` your payment provider returns.",
+      "`computeInstallments` is exported and works in cents: interest-free installments round down and the first one takes the remainder, so the total is the exact amount; with interest, the installment rounds to the nearest cent and the total is installment × count.",
+      "Leave out installments that are too small with `minInstallmentAmount`, and set `currency` for amounts other than reais; the amounts follow the page locale.",
+      "Use `variant=\"compact\"` in a narrow column or an order summary: the options become a select."
+    ],
+    "alternatives": [
+      "Picking a plan or a payment method with a description: ChoiceCard.",
+      "Typing an amount: NumberInput.",
+      "Card details: PaymentCardInput."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the group, on the chosen option, and out of it in one stop."
+      },
+      {
+        "keys": "`→` `↓` / `←` `↑`",
+        "action": "Moves to the next or previous option and chooses it."
+      },
+      {
+        "keys": "`Space`",
+        "action": "Chooses the option in focus."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "InstallmentPicker",
+  "selected": "Padrao",
+  "import": "import { InstallmentPicker } from '@refy-design/web';",
+  "composition": [
+    "Select"
+  ],
+  "api": [
+    {
+      "name": "InstallmentPicker",
+      "props": [
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Name of the group, shown above it and read aloud. Default from the locale messages (\"Installments\")."
+        },
+        {
+          "name": "options",
+          "type": "InstallmentOption[] | undefined",
+          "required": false,
+          "description": "Ready options, as your payment provider returns them. When given, `amount` and the rates are ignored."
+        },
+        {
+          "name": "amount",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Amount to split, in currency units. The options are computed with `computeInstallments`."
+        },
+        {
+          "name": "monthlyRate",
+          "defaultValue": "0",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Monthly interest rate as a fraction (0.0199 = 1.99%), applied after `interestFreeUpTo` with the Price table. Default 0."
+        },
+        {
+          "name": "maxInstallments",
+          "defaultValue": "12",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Largest number of installments. Default 12."
+        },
+        {
+          "name": "interestFreeUpTo",
+          "defaultValue": "1",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Options up to this count are interest-free. Default 1."
+        },
+        {
+          "name": "minInstallmentAmount",
+          "defaultValue": "0",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Options whose installment would fall below this amount are left out, e.g. 5 for \"minimum installment R$ 5\"."
+        },
+        {
+          "name": "currency",
+          "defaultValue": "\"BRL\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "ISO 4217 currency code used to format the amounts in the page locale. Default \"BRL\"."
+        },
+        {
+          "name": "value",
+          "type": "number | null | undefined",
+          "required": false,
+          "description": "Chosen number of installments, or `null` for none. Use with `onChange`."
+        },
+        {
+          "name": "defaultValue",
+          "defaultValue": "null",
+          "type": "number | null | undefined",
+          "required": false,
+          "description": "Starting choice when `value` is not controlled."
+        },
+        {
+          "name": "onChange",
+          "type": "((count: number) => void) | undefined",
+          "required": false,
+          "description": "Called with the number of installments the person chose."
+        },
+        {
+          "name": "variant",
+          "defaultValue": "\"list\"",
+          "type": "InstallmentPickerVariant | undefined",
+          "required": false,
+          "description": "\"list\" shows every option as a radio card; \"compact\" is a select for tight spaces. Default \"list\"."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the whole group."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    },
+    {
+      "name": "computeInstallments",
+      "props": [
+        {
+          "name": "amount",
+          "type": "number",
+          "required": true,
+          "description": "Amount to split, in currency units (e.g. 499 or 499.9)."
+        },
+        {
+          "name": "monthlyRate",
+          "defaultValue": "0",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Monthly interest rate as a fraction (0.0199 = 1.99%). Default 0."
+        },
+        {
+          "name": "maxInstallments",
+          "defaultValue": "12",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Largest number of installments. Default 12."
+        },
+        {
+          "name": "interestFreeUpTo",
+          "defaultValue": "1",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Options up to this count are interest-free. Default 1 (only the single payment)."
+        },
+        {
+          "name": "minInstallmentAmount",
+          "defaultValue": "0",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Options whose installment would fall below this amount are left out. Default 0."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "R$ 499,00: interest-free up to 6, then 1.99% a month up to 12.",
+      "code": "import { InstallmentPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InstallmentPicker>,\n    | 'label'\n    | 'amount'\n    | 'monthlyRate'\n    | 'interestFreeUpTo'\n    | 'maxInstallments'\n    | 'defaultValue'\n  > = {\n    label: 'Pay in installments',\n    amount: 499,\n    monthlyRate: 0.0199,\n    interestFreeUpTo: 6,\n    maxInstallments: 12,\n    defaultValue: 1,\n  };\n  return <InstallmentPicker {...args} />;\n}"
+    },
+    {
+      "id": "OpcoesProntas",
+      "label": "Ready options",
+      "description": "Ready options from the payment provider, in US dollars.",
+      "code": "import { InstallmentPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InstallmentPicker>,\n    | 'label'\n    | 'amount'\n    | 'monthlyRate'\n    | 'interestFreeUpTo'\n    | 'maxInstallments'\n    | 'defaultValue'\n    | 'currency'\n    | 'options'\n  > = {\n    label: 'Monthly payments',\n    amount: undefined,\n    monthlyRate: 0.0199,\n    interestFreeUpTo: 6,\n    maxInstallments: 12,\n    defaultValue: 3,\n    currency: 'USD',\n    options: [\n      { count: 1, amount: 1200 },\n      { count: 3, amount: 400 },\n      { count: 6, amount: 200 },\n      { count: 12, amount: 108.5, total: 1302, rate: 0.0149 },\n      { count: 24, amount: 58.2, total: 1396.8, rate: 0.0149, disabled: true },\n    ],\n  };\n  return <InstallmentPicker {...args} />;\n}"
+    },
+    {
+      "id": "ParcelaMinima",
+      "label": "Minimum installment",
+      "description": "Minimum installment of R$ 50: options below it are left out.",
+      "code": "import { InstallmentPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InstallmentPicker>,\n    | 'label'\n    | 'amount'\n    | 'monthlyRate'\n    | 'interestFreeUpTo'\n    | 'maxInstallments'\n    | 'defaultValue'\n    | 'minInstallmentAmount'\n  > = {\n    label: 'Pay in installments',\n    amount: 240,\n    monthlyRate: 0.0199,\n    interestFreeUpTo: 10,\n    maxInstallments: 10,\n    defaultValue: null,\n    minInstallmentAmount: 50,\n  };\n  return <InstallmentPicker {...args} />;\n}"
+    },
+    {
+      "id": "Compacto",
+      "label": "Compact",
+      "description": "Compact select for a checkout summary or a narrow column.",
+      "code": "import { InstallmentPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InstallmentPicker>,\n    | 'label'\n    | 'amount'\n    | 'monthlyRate'\n    | 'interestFreeUpTo'\n    | 'maxInstallments'\n    | 'defaultValue'\n    | 'variant'\n  > = {\n    label: 'Pay in installments',\n    amount: 499,\n    monthlyRate: 0.0199,\n    interestFreeUpTo: 6,\n    maxInstallments: 12,\n    defaultValue: 6,\n    variant: 'compact',\n  };\n  return <InstallmentPicker {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "Controlled with `value` and `onChange`.",
+      "code": "import { InstallmentPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ControlledExample() {\n  const [count, setCount] = useState<number | null>(10);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <InstallmentPicker\n        label=\"Installments\"\n        amount={1899.9}\n        monthlyRate={0.0249}\n        interestFreeUpTo={10}\n        value={count}\n        onChange={setCount}\n      />\n      <p\n        role=\"status\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {count ? `Chosen: ${count} installments` : 'Nothing chosen'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledExample />;\n}"
+    },
+    {
+      "id": "Localizado",
+      "label": "Page locale (pt-BR)",
+      "description": "Inside `LocaleProvider` with \"pt-BR\": texts and amounts follow the page locale.",
+      "code": "import { InstallmentPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InstallmentPicker>,\n    | 'label'\n    | 'amount'\n    | 'monthlyRate'\n    | 'interestFreeUpTo'\n    | 'maxInstallments'\n    | 'defaultValue'\n  > = {\n    label: undefined,\n    amount: 499,\n    monthlyRate: 0.0199,\n    interestFreeUpTo: 6,\n    maxInstallments: 12,\n    defaultValue: 1,\n  };\n  return <InstallmentPicker {...args} />;\n}"
+    }
+  ]
+}

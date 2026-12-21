@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { axeSource } from "./support/axe";
 // Fuso fixo: as datas da UptimeBar e o relógio falso do Countdown não mudam com a máquina.
 test.use({ screenshot: "off", trace: "off", timezoneId: "America/Sao_Paulo", locale: "en-US" });
-const axe = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
+const axe = axeSource;
 const story = (page: Page, id: string, mode = "light") =>
   page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:refy;mode:${mode}`);
 async function noAxeViolations(page: Page) {

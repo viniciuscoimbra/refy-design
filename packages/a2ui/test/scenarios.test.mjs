@@ -19,6 +19,7 @@ const { createRefyValidator } = mod;
 const actions = {
   busca: [["buscar", { preco: 8000, metro: false }], ["buscar", { preco: 2000, metro: true }], ["ver_imovel", { id: "studio" }]],
   visita: [["agendar_visita", { dia: [], hora: [], nome: "" }], ["agendar_visita", { dia: ["sexta"], hora: ["14h"], nome: "Ana", lembrete: true }], ["remarcar", {}], ["depois", {}]],
+  reserva: [["reservar", { dia: "", hospedes: 2, quarto: "" }], ["reservar", { dia: "2027-03-06", hospedes: 2, quarto: "vista" }], ["reservar", { dia: "2027-03-10", hospedes: 2, quarto: "" }], ["reservar", { dia: "2027-03-10", hospedes: 3, quarto: "suite" }], ["mudar", {}]],
   loja: [["ver_total", { cor: [], qtd: 1, cep: "" }], ["ver_total", { cor: ["areia"], qtd: 2, presente: true, cep: "01310100" }], ["mudar", {}], ["fechar_pedido", { cor: ["areia"], qtd: 2, presente: true, cep: "01310-100" }]],
 };
 
@@ -77,6 +78,18 @@ test("Mudar clicado durante o fechamento reabre o formulário", () => {
   for (const step of [...loja.steps, ...queue]) if (step.messages) processor.processMessages(step.messages);
 });
 
+test("reserva recusa noite ocupada e fecha com resumo e QRCode de check-in", () => {
+  const reserva = mod.scenarios.map((factory) => factory("pt", (file) => file)).find((scenario) => scenario.id === "reserva");
+  const ocupada = reserva.reply("reservar", { dia: "2027-03-06", hospedes: 2, quarto: "vista" });
+  assert.equal(ocupada[0].messages[0].updateDataModel.path, "/aviso");
+  const feita = reserva.reply("reservar", { dia: "2027-03-10", hospedes: 3, quarto: "suite" });
+  const pecas = feita[0].messages[0].updateComponents.components;
+  assert.ok(pecas.some((c) => c.component === "QRCode"));
+  assert.ok(pecas.some((c) => c.text === "R$ 500"), "320 da noite + 180 da suíte");
+  const formulario = reserva.steps[1].messages[0].createSurface.components;
+  assert.deepEqual(formulario.filter((c) => ["Calendar", "NumberInput", "VariantPicker"].includes(c.component)).map((c) => c.component), ["Calendar", "NumberInput", "VariantPicker"]);
+});
+
 test("respostas a ações diferentes saem na ordem dos cliques", () => {
   const loja = mod.scenarios[2]("pt", (file) => file);
   const ctx = { cor: ["areia"], qtd: 1, presente: true, cep: "01310100" };
@@ -91,6 +104,7 @@ test("a instrução leva o catálogo e o exemplo, e a resposta colada volta como
   const prompt = mod.buildAgentPrompt("pt", example);
   assert.match(prompt, /https:\/\/refy\.design\/a2ui\/v1/);
   assert.match(prompt, /"ChoicePicker"/);
+  assert.match(prompt, /"Calendar"/);
   assert.match(prompt, /Brazilian Portuguese/);
   const answer = `Claro.\n<a2ui-json>\n${JSON.stringify(example)}\n</a2ui-json>\nQualquer coisa me fala.`;
   assert.deepEqual(mod.extractMessages(answer), example);

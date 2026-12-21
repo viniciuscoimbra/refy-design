@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
+import { axeSource } from "./support/axe";
 
 function url(mode = 'light', surface = 'modal', before = true, portalled = true) {
   return `/iframe.html?id=verificacao-contratos-essenciais--camadas&viewMode=story&args=mode:${mode};surface:${surface};before:${before};portalled:${portalled}`;
@@ -116,7 +115,7 @@ for (const mode of ['light']) for (const surface of ['modal', 'drawer']) {
     await page.goto(url(mode, surface)); await page.getByRole('button', { name: 'Abrir fluxo' }).click();
     await page.getByRole('button', { name: 'Ações do fluxo' }).click();
     await expect(page.getByRole('menu')).toBeVisible();
-    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    await page.addScriptTag({ content: axeSource });
     const violations = await page.evaluate(async () => {
       const axe = (window as unknown as { axe: { run: (context: string, options: unknown) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } }).axe;
       return (await axe.run('[data-testid="core-lab"]', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } })).violations.map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) }));

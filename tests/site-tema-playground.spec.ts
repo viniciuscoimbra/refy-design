@@ -1,36 +1,28 @@
 import { expect, test } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
-import { spawn } from "node:child_process";
-import type { ChildProcess } from "node:child_process";
+import { serveBuiltSite } from "./support/builtSite";
 
 // O tema escolhido e o editor de tema no site de verdade (site/app.tsx), não na story: a escolha
 // sobreviver ao recarregar é coisa da página do site, que o Storybook não monta.
 // Issues viniciuscoimbra/refy-design#8 e #10.
-const port = Number(process.env.REFY_SITE_TEST_PORT || 5391);
-const siteURL = `http://127.0.0.1:${port}`;
-let server: ChildProcess | undefined;
+// O site construído (npm run build:site), como vai para o ar. Antes era o servidor de desenvolvimento
+// do Vite: no CI do Linux, a primeira visita ao Playground esperava o Vite transformar o estúdio e as
+// stories, e o passo do botão "Continuar" estourava os 30 s do teste (CI público da 1.18.0).
+let site: Awaited<ReturnType<typeof serveBuiltSite>>;
 
 test.describe.configure({ mode: "serial" });
-test.use({ baseURL: siteURL, viewport: { width: 1440, height: 900 } });
+test.use({ viewport: { width: 1440, height: 900 } });
 
-test.beforeAll(async () => {
-  test.setTimeout(120000);
-  server = spawn("node_modules/.bin/vite", ["--config", "vite.site.config.ts", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { stdio: "ignore" });
-  for (let started = Date.now(); Date.now() - started < 90000; await new Promise((done) => setTimeout(done, 500))) {
-    if (await fetch(siteURL).then((response) => response.ok, () => false)) return;
-  }
-  throw Error(`O site não subiu em ${siteURL}.`);
-});
-test.afterAll(() => {
-  server?.kill();
-});
+test.beforeAll(async () => { site = await serveBuiltSite(); });
+test.afterAll(async () => { await site?.close(); });
+const open = (page: Page, path: string) => page.goto(new URL(path, site.url).href);
 
 // O botão primário pinta a cor principal do tema que o envolve: a do site no cabeçalho e a da prévia no iframe.
 const primary = (selector: Locator) =>
   selector.evaluate((element) => getComputedStyle(element).getPropertyValue("--primary").trim());
 
 async function chooseTerracotaAtHome(page: Page) {
-  await page.goto("/");
+  await open(page, "/");
   const themes = page.getByRole("radiogroup", { name: "Tema do site" });
   // O seletor só habilita depois que as fontes dos temas chegam.
   await expect(themes.getByRole("radio", { name: "Terracota" })).toBeEnabled({ timeout: 30000 });
@@ -84,7 +76,7 @@ test("#10: trocar a prévia em Temas não muda o tema do site, e o reload volta 
 });
 
 test("#8: ação principal amarela com texto branco avisa o contraste ao lado do campo e sugere texto preto", async ({ page }) => {
-  await page.goto("/temas");
+  await open(page, "/temas");
   await page.getByRole("button", { name: "Personalizar tema" }).click();
   const editor = page.getByRole("dialog", { name: "Personalizar tema" });
   await editor.getByLabel("Editar cores do modo").selectOption("dark");

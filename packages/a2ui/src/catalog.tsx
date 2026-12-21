@@ -33,6 +33,7 @@ import {
 } from "@refy-design/web";
 
 import { REFY_CATALOG_ID, REFY_VALIDATION } from "./definition.js";
+import { createCuratedComponents } from "./curated-web.js";
 
 export { REFY_CATALOG_ID, REFY_VALIDATION } from "./definition.js";
 
@@ -252,6 +253,8 @@ export const REFY_COMPONENTS = [
   RefyCheckBox,
   RefyChoicePicker,
   RefySlider,
+  // Famílias da curadoria (lotes 1 a 4): contrato em curated.ts, desenho em curated-web.tsx.
+  ...createCuratedComponents({ ButtonApi, CheckBoxApi, ChoicePickerApi, RowApi, SliderApi, TextFieldApi }),
 ];
 
 /** A2UI 1.0 não carrega tema: a aparência vem do ThemeProvider do refy em volta da superfície. */

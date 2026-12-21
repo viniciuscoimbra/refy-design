@@ -1,0 +1,164 @@
+/* MiniPlayer: barra no rodapé, acima do conteúdo. O deslocamento vem de --mini-player-offset;
+   com aboveBottomNav ele vira a altura do BottomNav mais a área segura (que o BottomNav já soma). */
+.bar {
+  z-index: var(--mini-player-z, 6);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--mini-player-background, var(--surface));
+  border-top: var(--mini-player-border-width, 1px) solid var(--mini-player-border, var(--line));
+  box-shadow: var(--mini-player-shadow, var(--elev-2));
+  font-family: var(--font-body);
+}
+.sticky {
+  position: sticky;
+  bottom: var(--mini-player-offset, 0px);
+}
+.fixed {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--mini-player-offset, 0px);
+}
+.static {
+  position: relative;
+}
+/* Acima do BottomNav: a área segura fica com a barra de baixo, então aqui não se repete. */
+.aboveNav {
+  --mini-player-offset: calc(var(--bottom-nav-height, 64px) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 0;
+}
+
+.progress {
+  height: var(--mini-player-progress-height, 2px);
+  background: linear-gradient(
+    to right,
+    var(--mini-player-progress-color, var(--primary)) var(--mini-player-progress, 0%),
+    var(--mini-player-track-color, var(--surface-container-high, var(--line))) var(--mini-player-progress, 0%)
+  );
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--mini-player-height, 64px);
+  padding: var(--space-2) var(--space-3);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+}
+.clickable {
+  cursor: pointer;
+}
+
+.artwork {
+  flex: 0 0 auto;
+  width: var(--mini-player-artwork-size, 44px);
+  height: var(--mini-player-artwork-size, 44px);
+  border-radius: var(--mini-player-artwork-radius, var(--radius-sm));
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.title,
+.artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.title {
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+}
+.artist {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-1);
+  cursor: pointer;
+  transition: background-color var(--motion-feedback-duration);
+}
+.button svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.button:hover {
+  background: var(--surface-2);
+}
+.button:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
+}
+.play {
+  background: var(--mini-player-play-background, var(--primary));
+  color: var(--mini-player-play-ink, var(--on-primary));
+}
+.play:hover {
+  background: var(--mini-player-play-background, var(--primary-hover, var(--primary)));
+}
+.play:focus-visible {
+  outline-offset: 2px;
+}
+.expand svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .row {
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+  .button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

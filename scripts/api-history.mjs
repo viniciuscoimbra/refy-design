@@ -22,6 +22,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const docsDir = "src/pages/PlaygroundPage/documentation";
 const nativeDir = "packages/native/src";
 const output = join(root, "src/catalog/versions.json");
+// Desde quando cada propriedade existe fica num arquivo à parte: só a ficha de cada família o usa, e
+// versions.json entra na primeira carga da home do site (docs/PACKAGE_COST.md, 20/12/2026).
+const propsOutput = join(root, "src/catalog/version-props.json");
 const check = process.argv.includes("--check");
 
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
@@ -211,7 +214,10 @@ function build() {
 }
 
 const text = (data) => JSON.stringify(data, null, 2) + "\n";
-const result = build();
+const built = build();
+const { props: propVersions, ...webRest } = built.web ?? {};
+const result = built.web ? { ...built, web: webRest } : built;
+const propsText = text({ $comment: "Gerado por scripts/api-history.mjs a partir das tags de release. Não edite à mão.", props: propVersions });
 if (result.missing) {
   // Clone sem as tags: sem histórico a trava de SemVer não roda. No CI isso é falha, porque o
   // ci.yml busca as tags; fora dele, o aviso diz o que deixou de ser conferido.
@@ -224,18 +230,21 @@ if (result.missing) {
   }
   console.warn(message);
   assert(existsSync(output), "src/catalog/versions.json ausente e sem tags para gerar");
+  assert(existsSync(propsOutput), "src/catalog/version-props.json ausente e sem tags para gerar");
   const saved = JSON.parse(readFileSync(output, "utf8"));
   assert.equal(saved.current, current, `versions.json diz ${saved.current} e o package.json diz ${current}: rode node scripts/api-history.mjs num clone com as tags`);
   console.log("Sem as tags de release neste clone: conferido só que versions.json acompanha o package.json.");
 } else if (check) {
   const saved = existsSync(output) ? readFileSync(output, "utf8") : "";
-  if (saved !== text(result)) {
-    console.error("src/catalog/versions.json desatualizado: rode node scripts/api-history.mjs");
+  const savedProps = existsSync(propsOutput) ? readFileSync(propsOutput, "utf8") : "";
+  if (saved !== text(result) || savedProps !== propsText) {
+    console.error("src/catalog/versions.json ou version-props.json desatualizado: rode node scripts/api-history.mjs");
     process.exit(1);
   }
   console.log(`OK: histórico da API de ${result.releases.length} versões confere com as tags.`);
 } else {
   writeFileSync(output, text(result));
+  writeFileSync(propsOutput, propsText);
   const count = Object.keys(result.web.deprecated).length;
   console.log(`versions.json: ${result.releases.length} versões, ${count} propriedades obsoletas, ${Object.keys(result.web.removed).length} removidas.`);
 }

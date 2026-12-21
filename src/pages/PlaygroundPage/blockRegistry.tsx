@@ -67,6 +67,18 @@ import seatSelectCSS from "../../blocks/SeatSelectBlock.module.css?raw";
 import { DiscussionBlock } from "../../blocks/DiscussionBlock";
 import discussion from "../../blocks/DiscussionBlock.tsx?raw";
 import discussionCSS from "../../blocks/DiscussionBlock.module.css?raw";
+import { DocumentBlock } from "../../blocks/DocumentBlock";
+import documentBlock from "../../blocks/DocumentBlock.tsx?raw";
+import documentCSS from "../../blocks/DocumentBlock.module.css?raw";
+import { AccountSetupBlock } from "../../blocks/AccountSetupBlock";
+import accountSetup from "../../blocks/AccountSetupBlock.tsx?raw";
+import accountSetupCSS from "../../blocks/AccountSetupBlock.module.css?raw";
+import { BankBlock } from "../../blocks/BankBlock";
+import bank from "../../blocks/BankBlock.tsx?raw";
+import bankCSS from "../../blocks/BankBlock.module.css?raw";
+import { DeliveryBlock } from "../../blocks/DeliveryBlock";
+import delivery from "../../blocks/DeliveryBlock.tsx?raw";
+import deliveryCSS from "../../blocks/DeliveryBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -153,6 +165,10 @@ function recipe<P extends object>(
     "RoadmapBlock",
     "SeatSelectBlock",
     "DiscussionBlock",
+    "DocumentBlock",
+    "AccountSetupBlock",
+    "BankBlock",
+    "DeliveryBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -539,6 +555,42 @@ export const blockRegistry = [
       tr("Página de discussão de um repositório: título que se edita no lugar, estado aberto ou fechado, rótulos, comentários com respostas, edição, exclusão e reações, campo novo com @menções e coluna de participantes e avisos, que desce para baixo no celular."),
     composition: "CommentThread · InlineEdit · Mentions · Reactions · EmojiPicker · AvatarGroup · Badge · Button",
     ...recipe(DiscussionBlock, "DiscussionBlock", {}, { "DiscussionBlock.tsx": discussion, "DiscussionBlock.module.css": discussionCSS }),
+  },
+  {
+    id: "document-01",
+    title: tr("Documento"),
+    category: "productivity",
+    description:
+      tr("Página de documento como nos editores de equipe: título, barra com o estado Salvo e quem participa, texto com negrito, listas e links, \"/\" no começo da linha para títulos, listas e citações, e @ para mencionar pessoas."),
+    composition: "RichTextEditor · SlashMenu · Mentions · AvatarGroup · Badge · Button",
+    ...recipe(DocumentBlock, "DocumentBlock", {}, { "DocumentBlock.tsx": documentBlock, "DocumentBlock.module.css": documentCSS }),
+  },
+  {
+    id: "account-setup-01",
+    title: tr("Configurar conta"),
+    category: "account",
+    description:
+      tr("Primeiros passos de uma conta nova: perfil, equipe, pagamento, domínio e convites, com progresso, a ação de cada passo e o próximo passo aberto ao concluir. A lista se recolhe ou se dispensa."),
+    composition: "SetupChecklist · ProgressBar · Card · Button",
+    ...recipe(AccountSetupBlock, "AccountSetupBlock", {}, { "AccountSetupBlock.tsx": accountSetup, "AccountSetupBlock.module.css": accountSetupCSS }),
+  },
+  {
+    id: "bank-01",
+    title: tr("Banco"),
+    category: "dashboards",
+    description:
+      tr("Tela inicial de conta bancária: saldo e fatura do cartão que um só olho oculta junto com as movimentações, atalhos para transferir, pagar e cobrar, e lista de movimentações com valores no idioma da página e sinal de entrada ou saída."),
+    composition: "MaskedValueGroup · MaskedValue · Stat · ActivityItem · Card · Button",
+    ...recipe(BankBlock, "BankBlock", {}, { "BankBlock.tsx": bank, "BankBlock.module.css": bankCSS }),
+  },
+  {
+    id: "delivery-01",
+    title: tr("Acompanhar entrega"),
+    category: "store",
+    description:
+      tr("Acompanhamento de pedido como nos apps de comida: mapa com entregador e destino, previsão de chegada, etapas com a atual destacada, contato do entregador e resumo do pedido com o total."),
+    composition: "DeliveryTracker · D3Chart (geo) · Card · Avatar · Button",
+    ...recipe(DeliveryBlock, "DeliveryBlock", {}, { "DeliveryBlock.tsx": delivery, "DeliveryBlock.module.css": deliveryCSS }),
   },
   {
     id: "inspiration-01",

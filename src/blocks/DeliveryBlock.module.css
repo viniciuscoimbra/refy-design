@@ -1,0 +1,147 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6);
+  color: var(--ink-1);
+}
+.header {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  line-height: 1.2;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.main {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.courier {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.courierRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.courierText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.cardTitle {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.contact {
+  display: flex;
+  gap: var(--space-2);
+}
+.notice {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.notice:empty {
+  display: none;
+}
+.aside {
+  min-width: 0;
+}
+.summary {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.items {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+}
+.lineName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quantity {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.price {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.totals {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+.total {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+}
+
+/* Phone and narrow tablet: one column; the contact buttons go under the courier's name. */
+@media (max-width: 860px) {
+  .page {
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .courierRow {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .contact {
+    grid-column: 1 / -1;
+  }
+  .contact > * {
+    flex: 1 1 0;
+  }
+}

@@ -56,6 +56,12 @@ for (const [path, expected] of [
   // Relógio fixo no template (18/12/2026): "há 3 dias" sai do Intl no idioma da página.
   ["templates/discussion-01", ["Exportar para CSV esgota o tempo em espaços grandes", "Bruno Lima abriu esta discussão há 3 dias", "5 comentários", "Fechar discussão", "Detalhes da discussão", "4 pessoas", "Adicionar comentário"]],
   ["templates/playlist-01", ["Foco de sexta", "6 faixas", "Reordenar Maré baixa", "Tocar Maré baixa, de Lia Duarte"]],
+  // Data e hora fixas no template, no fuso de São Paulo; o HTML inicial do editor também é traduzido.
+  ["templates/document-01", ["Lançamento da página de relatórios", "Salvo", "Editado em 18 de dez. de 2026, 16:20", "Conteúdo da página", "Responsáveis", "Compartilhar"]],
+  ["templates/account-setup-01", ["Boas-vindas, Clara", "Configure sua conta", "1 de 5 concluídos", "Crie sua equipe", "Criar equipe", "Dispensar guia"]],
+  // Os valores começam à mostra; o olho do grupo leva o nome traduzido.
+  ["templates/bank-01", ["Saldo disponível", "Fatura do cartão", /R\$\s8\.421,37/, /\+R\$\s6\.850,00/, /-R\$\s184,32/, "Mostrar saldos", "Transferir", "Cobrar", "Movimentações recentes"]],
+  ["templates/delivery-01", ["Seu pedido está a caminho", "Saiu para entrega", "Chega entre 19:40 e 19:50", /Rafael está a [\d,]+ (km|m) de Rua das Acácias, 120\./, "Resumo do pedido", /R\$\s116,29/]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

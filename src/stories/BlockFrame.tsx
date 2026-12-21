@@ -4,8 +4,8 @@ import "../tokens/tokens.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import { ThemeProvider } from "../lib/ThemeProvider";
-import { LocaleProvider } from "../lib/locale";
-import { currentLocale, htmlLang } from "../pages/RefySitePage/i18n";
+import { LocaleScopeProvider } from "../lib/locale";
+import { currentLocale, htmlLang, loadComponentMessages } from "../pages/RefySitePage/i18n";
 import type { RefyTheme, ThemeMode } from "../lib/ThemeProvider";
 import { blockRegistry } from "../pages/PlaygroundPage/blockRegistry";
 import { PreviewDocument } from "../pages/PlaygroundPage/PreviewFrame";
@@ -36,13 +36,23 @@ function Preview() {
       setTheme(data.theme);
       setMode(data.mode);
       setReady(true);
+      window.clearInterval(asking);
     };
     window.addEventListener("message", receive);
-    window.parent.postMessage(
-      { type: "refy:block-ready" },
-      window.location.origin,
-    );
-    return () => window.removeEventListener("message", receive);
+    // O anfitrião pode ainda não estar ouvindo quando este aviso sai (o "load" dele também
+    // já pode ter passado): sem resposta, a prévia ficaria invisível para sempre. Repete o
+    // aviso até o tema chegar.
+    const announce = () =>
+      window.parent.postMessage(
+        { type: "refy:block-ready" },
+        window.location.origin,
+      );
+    const asking = window.parent === window ? undefined : window.setInterval(announce, 250);
+    announce();
+    return () => {
+      window.removeEventListener("message", receive);
+      window.clearInterval(asking);
+    };
   }, []);
   const params = new URLSearchParams(window.location.search);
   // ?refy-component=<id>&refy-story=<story>: the web example of one component, alone in the frame.
@@ -74,6 +84,8 @@ function Preview() {
 }
 // ?refy-view=<view> is the Playground preview (PreviewFrame); ?refy-block=<id> stays the template preview.
 const playgroundView = new URLSearchParams(window.location.search).has("refy-view");
-createRoot(document.getElementById("root")!).render(
-  <LocaleProvider locale={htmlLang[currentLocale()]}>{playgroundView ? <PreviewDocument /> : <Preview />}</LocaleProvider>,
-);
+// Os textos prontos dos componentes chegam antes de montar, só no idioma da página.
+const locale = currentLocale();
+loadComponentMessages(locale).then((messages) => createRoot(document.getElementById("root")!).render(
+  <LocaleScopeProvider locale={htmlLang[locale]} messages={messages}>{playgroundView ? <PreviewDocument /> : <Preview />}</LocaleScopeProvider>,
+));

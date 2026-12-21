@@ -1138,6 +1138,18 @@
       "storyId": "components-organisms-commentthread--padrao"
     },
     {
+      "id": "RichTextEditor",
+      "label": "RichTextEditor",
+      "story": "Padrao",
+      "storyId": "components-organisms-richtexteditor--padrao"
+    },
+    {
+      "id": "SlashMenu",
+      "label": "SlashMenu",
+      "story": "Padrao",
+      "storyId": "components-molecules-slashmenu--padrao"
+    },
+    {
       "id": "StoryViewer",
       "label": "StoryViewer",
       "story": "Padrao",
@@ -1180,6 +1192,12 @@
       "storyId": "components-molecules-uptimebar--padrao"
     },
     {
+      "id": "DeliveryTracker",
+      "label": "DeliveryTracker",
+      "story": "Padrao",
+      "storyId": "components-organisms-deliverytracker--padrao"
+    },
+    {
       "id": "BottomNav",
       "label": "BottomNav",
       "story": "Padrao",
@@ -1190,6 +1208,18 @@
       "label": "OverflowList",
       "story": "Padrao",
       "storyId": "components-molecules-overflowlist--padrao"
+    },
+    {
+      "id": "InstallmentPicker",
+      "label": "InstallmentPicker",
+      "story": "Padrao",
+      "storyId": "components-molecules-installmentpicker--padrao"
+    },
+    {
+      "id": "MiniPlayer",
+      "label": "MiniPlayer",
+      "story": "Padrao",
+      "storyId": "components-organisms-miniplayer--padrao"
     },
     {
       "id": "PaymentCardInput",
@@ -1220,6 +1250,18 @@
       "label": "InlineEdit",
       "story": "Padrao",
       "storyId": "components-molecules-inlineedit--padrao"
+    },
+    {
+      "id": "SetupChecklist",
+      "label": "SetupChecklist",
+      "story": "Padrao",
+      "storyId": "components-organisms-setupchecklist--padrao"
+    },
+    {
+      "id": "MaskedValue",
+      "label": "MaskedValue",
+      "story": "Padrao",
+      "storyId": "components-molecules-maskedvalue--padrao"
     },
     {
       "id": "SortableList",

@@ -17,6 +17,8 @@ declare global {
       dataModel?: Record<string, unknown>,
     ) => Promise<{ html: string; errors: string[] }>;
     a2uiUpdate: (path: string, value: unknown) => Promise<string>;
+    a2uiData: (path: string) => unknown;
+    a2uiSent: { name: string; context: Record<string, unknown> }[];
   }
 }
 
@@ -34,7 +36,11 @@ window.a2uiRender = async (components, dataModel = {}) => {
   document.body.innerHTML = "";
   const host = document.createElement("div");
   document.body.append(host);
-  const processor = createRefyProcessor();
+  window.a2uiSent = [];
+  const processor = createRefyProcessor((action) => {
+    const { name, context } = action;
+    window.a2uiSent.push({ name, context });
+  });
   current = processor;
   const errors: string[] = [];
   try {
@@ -60,3 +66,7 @@ window.a2uiUpdate = async (path, value) => {
   await new Promise((resolve) => setTimeout(resolve, 50));
   return document.body.innerHTML;
 };
+
+// O que a pessoa mudou na tela, lido do modelo de dados da superfície.
+window.a2uiData = (path) => current?.model.surfacesMap.get("s")?.dataModel.get(path);
+window.a2uiSent = [];

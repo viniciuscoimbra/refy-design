@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
+import { axeSource } from "./support/axe";
+const axe = axeSource;
 const story = (id: string, mode: string, theme = 'refy', font = 'humanist') => `/iframe.html?id=${id}&viewMode=story&globals=theme:${theme};mode:${mode};fonts:${font}`;
 
 for (const mode of ['light']) {

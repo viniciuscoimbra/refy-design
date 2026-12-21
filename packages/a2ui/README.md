@@ -3,8 +3,8 @@
 Refy components as an [A2UI](https://a2ui.org) 1.0 catalog. An agent sends A2UI messages; your React app (web or React Native) draws them with Refy's components and your Refy theme.
 
 - Catalog id: `https://refy.design/a2ui/v1`
-- 12 components: Text, Image, Row, Column, List, Card, Divider, Button, TextField, CheckBox, ChoicePicker, Slider. They use the A2UI basic catalog v1 schemas.
-- Web (React 19, `@refy-design/web`) and React Native (`@refy-design/mobile`): the same messages draw the same 12 components on both.
+- 36 components. 12 use the A2UI basic catalog v1 schemas: Text, Image, Row, Column, List, Card, Divider, Button, TextField, CheckBox, ChoicePicker, Slider. 24 are Refy families with their own schemas (see [Refy families](#refy-families)).
+- Web (React 19, `@refy-design/web` 1.18 or newer) and React Native (`@refy-design/mobile` 1.9 or newer): the same messages draw the same 36 components on both.
 - Playground: [refy.design/en/for-ai/a2ui](https://refy.design/en/for-ai/a2ui) plays recorded scenarios, redraws edited messages and builds an instruction for any AI.
 - Experimental (0.x): the A2UI libraries are pinned at 0.15.0 and the API may change between minor versions.
 
@@ -75,6 +75,31 @@ import { createRefyValidator } from "@refy-design/a2ui/definition";
 const validator = createRefyValidator();
 validator.processMessages(messagesFromAgent); // throws A2uiValidationError on a bad message
 ```
+
+## Refy families
+
+Besides the basic pieces, the catalog has 24 Refy families whose data and actions fit in JSON:
+
+| Group | Components |
+| --- | --- |
+| Inputs | NumberInput, PasswordInput, TimePicker (`HH:mm`), TagsInput, Mentions, Calendar (`YYYY-MM-DD`, with text per day), VariantPicker, InlineEdit, EmojiPicker |
+| Choice and order | TreeView, FilterBar, SeatMap, SortableList, OverflowList, Reactions |
+| Display | Truncate, QRCode, CompareSlider, Countdown, UptimeBar, Gantt, DiffView |
+| Layout and selection | Masonry (children by id), BulkActionBar |
+
+They follow the inputs of the basic catalog: bind `value` (TreeView and Gantt: `selected`; SortableList: `items`) to the data model with `{"@path": "/field"}`, and the person's change is written there. The optional `action` is sent right after the change, so its context reads the new value:
+
+```json
+{ "id": "night", "component": "Calendar", "value": { "@path": "/night" },
+  "days": { "2027-03-10": { "text": "R$ 320", "tone": "positive" } }, "disabledDates": ["2027-03-06"],
+  "action": { "event": { "name": "pick_night", "context": { "night": { "@path": "/night" } } } } }
+```
+
+BulkActionBar gives each action its own event, plus `clear` and `selectAll`; FilterBar sends `apply` after each toggle and `clear` after emptying the filters; Countdown sends `action` once when the time is up.
+
+These stay out of the catalog because they depend on app code or state: PaymentCardInput (card data must not go through the agent's data model), StoryViewer (full-screen player with timers), BottomNav (an icon per item and the app's own navigation), CommentThread (reply, edit and delete need the signed-in user) and VirtualList (`renderItem` code and thousands of rows). `REFY_CURATED_LEFT_OUT` in `@refy-design/a2ui/definition` lists them with the reason.
+
+PasswordInput keeps the password in the surface's data model: do not put its path in an action context that goes to the agent.
 
 ## Rules
 

@@ -2,43 +2,22 @@
 import { createContext, useContext, useMemo } from "react";
 import type { ReactNode } from "react";
 import { en } from "./messages/en";
-import { pt } from "./messages/pt";
-import { es } from "./messages/es";
 import type { RefyMessages } from "./messages/en";
 
 export type { RefyMessages };
-type DeepPartial<T> = { [K in keyof T]?: T[K] extends (...args: never[]) => unknown ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K] };
-
-/** Textos que os componentes trazem prontos, por idioma. Outro idioma entra por `messages`. */
-export const builtInMessages: Record<"en" | "pt" | "es", RefyMessages> = { en, pt, es };
 
 // Sem provider não há dicionário no contexto: cada componente cai no próprio texto em inglês, que
 // ele importa sozinho. Assim uma tela sem LocaleProvider não leva os textos dos outros componentes.
 interface LocaleScope { locale: string; messages?: RefyMessages }
 const Context = createContext<LocaleScope>({ locale: "en" });
 
-export interface LocaleProviderProps {
-  /** Tag BCP 47, como "en", "pt-BR" ou "es". Define os textos prontos e a formatação de datas e números. */
-  locale: string;
-  /** Substitui textos prontos, parcial ou inteiro. Para um idioma sem tradução embutida, passe o objeto completo. */
-  messages?: DeepPartial<RefyMessages>;
-  children: ReactNode;
-}
-
-function merge<T>(base: T, patch: unknown): T {
-  if (!patch || typeof patch !== "object") return base;
-  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
-  for (const [key, value] of Object.entries(patch as Record<string, unknown>)) {
-    const current = out[key];
-    out[key] = value && typeof value === "object" && current && typeof current === "object" ? merge(current, value) : value ?? current;
-  }
-  return out as T;
-}
-
-/** Idioma dos componentes abaixo dele. Sem provider, vale inglês. */
-export function LocaleProvider({ locale, messages, children }: LocaleProviderProps) {
-  const base = builtInMessages[locale.toLowerCase().split("-")[0] as "en" | "pt" | "es"] ?? en;
-  const value = useMemo(() => ({ locale, messages: merge(base, messages) }), [locale, base, messages]);
+/**
+ * Uso interno (fora de src/index.ts): o contexto de idioma com o dicionário completo já em mãos. O
+ * LocaleProvider (localeProvider.tsx) monta o dicionário e passa por aqui. Os três idiomas embutidos
+ * moram em localeProvider.tsx: quem só usa este provider (o site refy.design) baixa só o idioma da página.
+ */
+export function LocaleScopeProvider({ locale, messages, children }: { locale: string; messages?: RefyMessages; children: ReactNode }) {
+  const value = useMemo(() => ({ locale, messages }), [locale, messages]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 

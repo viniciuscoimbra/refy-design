@@ -447,6 +447,8 @@ function versionsPage(locale: Locale): DocPage {
 // Código conferido contra packages/a2ui (index.ts, definition.ts, native.tsx e README).
 export const a2uiCatalogId = "https://refy.design/a2ui/v1";
 export const a2uiPieces = ["Text", "Image", "Row", "Column", "List", "Card", "Divider", "Button", "TextField", "CheckBox", "ChoicePicker", "Slider"];
+// Famílias da curadoria no catálogo desde o @refy-design/a2ui 0.3.0 (packages/a2ui/src/curated.ts).
+export const a2uiCuratedPieces = ["NumberInput", "TreeView", "BulkActionBar", "Masonry", "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar", "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap", "InlineEdit", "SortableList", "EmojiPicker", "OverflowList"];
 export const a2uiInstallWeb = "npm install @refy-design/a2ui @a2ui/react@0.15.0 @refy-design/web react react-dom";
 export const a2uiInstallNative = "npx expo install @refy-design/a2ui @refy-design/mobile react-native-svg";
 export const a2uiWebCode = (comment: string) => `import { ThemeProvider } from "@refy-design/web";
@@ -516,7 +518,7 @@ const a2uiText: Record<Locale, A2uiText> = {
     description: "O agente manda mensagens A2UI e o app desenha a tela com os componentes e o tema do refy, na web e no React Native.",
     sections: { "o-que-e": "O que é", instalar: "Instalar", web: "Web", mobile: "Mobile", servidor: "Validar no servidor", regras: "Regras", requisitos: "Requisitos" },
     what: <><code>@refy-design/a2ui</code> é um catálogo <a href="https://a2ui.org">A2UI</a> 1.0. O agente descreve a tela em mensagens A2UI; o app desenha cada peça com o componente do refy e o tema que ele já usa. Id do catálogo: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length} peças, com os esquemas do catálogo básico v1 do A2UI: {a2uiPieces.join(", ")}. As mesmas mensagens desenham as mesmas peças na web e no mobile. Para ver as peças em uso, abra o <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} peças. {a2uiPieces.length} com os esquemas do catálogo básico v1 do A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} famílias do refy, com dados e ações declarados no JSON: {a2uiCuratedPieces.join(", ")}. As mesmas mensagens desenham as mesmas peças na web e no mobile. Para ver as peças em uso, abra o <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
     experimental: <>Experimental (0.x): as bibliotecas do A2UI estão fixas na 0.15.0 e a API pode mudar entre versões menores.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Cada plataforma instala só o próprio renderizador: <code>@a2ui/react</code> e <code>react-dom</code> são dependências opcionais, e o app React Native não as recebe.</>,
@@ -539,7 +541,7 @@ const a2uiText: Record<Locale, A2uiText> = {
     description: "The agent sends A2UI messages and the app draws the screen with refy's components and theme, on the web and in React Native.",
     sections: { "o-que-e": "What it is", instalar: "Install", web: "Web", mobile: "Mobile", servidor: "Validate on the server", regras: "Rules", requisitos: "Requirements" },
     what: <><code>@refy-design/a2ui</code> is an <a href="https://a2ui.org">A2UI</a> 1.0 catalog. The agent describes the screen in A2UI messages; the app draws each piece with the refy component and the theme it already uses. Catalog id: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length} pieces, with the A2UI basic catalog v1 schemas: {a2uiPieces.join(", ")}. The same messages draw the same pieces on the web and on mobile. To see the pieces in use, open the <a href="/para-ias/a2ui">A2UI playground</a>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} pieces. {a2uiPieces.length} with the A2UI basic catalog v1 schemas: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} refy families, with data and actions declared in the JSON: {a2uiCuratedPieces.join(", ")}. The same messages draw the same pieces on the web and on mobile. To see the pieces in use, open the <a href="/para-ias/a2ui">A2UI playground</a>.</>,
     experimental: <>Experimental (0.x): the A2UI libraries are pinned at 0.15.0 and the API may change between minor versions.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Each platform installs only its own renderer: <code>@a2ui/react</code> and <code>react-dom</code> are optional peers, so a React Native app does not get them.</>,
@@ -562,7 +564,7 @@ const a2uiText: Record<Locale, A2uiText> = {
     description: "El agente envía mensajes A2UI y la app dibuja la pantalla con los componentes y el tema de refy, en la web y en React Native.",
     sections: { "o-que-e": "Qué es", instalar: "Instalar", web: "Web", mobile: "Móvil", servidor: "Validar en el servidor", regras: "Reglas", requisitos: "Requisitos" },
     what: <><code>@refy-design/a2ui</code> es un catálogo <a href="https://a2ui.org">A2UI</a> 1.0. El agente describe la pantalla en mensajes A2UI; la app dibuja cada pieza con el componente de refy y el tema que ya usa. Id del catálogo: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length} piezas, con los esquemas del catálogo básico v1 de A2UI: {a2uiPieces.join(", ")}. Los mismos mensajes dibujan las mismas piezas en la web y en el móvil. Para ver las piezas en uso, abre el <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} piezas. {a2uiPieces.length} con los esquemas del catálogo básico v1 de A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} familias de refy, con datos y acciones declarados en el JSON: {a2uiCuratedPieces.join(", ")}. Los mismos mensajes dibujan las mismas piezas en la web y en el móvil. Para ver las piezas en uso, abre el <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
     experimental: <>Experimental (0.x): las bibliotecas de A2UI están fijadas en 0.15.0 y la API puede cambiar entre versiones menores.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Cada plataforma instala solo su propio renderizador: <code>@a2ui/react</code> y <code>react-dom</code> son dependencias opcionales, y la app React Native no las recibe.</>,

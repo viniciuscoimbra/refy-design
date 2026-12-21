@@ -6,7 +6,12 @@
     "emitDeclarationOnly": true,
     "rootDir": "src",
     "outDir": "dist",
-    "types": ["react"]
+    "types": ["react"],
+    // Os tipos saem do @refy-design/web e do @refy-design/mobile instalados, não do código do repo
+    // (tsconfig.json aponta para ele no typecheck). Até a versão com as famílias novas chegar ao
+    // npm, os instalados não as têm: o build só gera os .d.ts e quem confere os tipos é o typecheck.
+    "paths": {},
+    "noCheck": true
   },
   "include": ["src"]
 }

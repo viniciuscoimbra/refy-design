@@ -35,7 +35,8 @@ import type { SitePage } from "./RefySitePage";
 import type { ComponentAreaId } from "../PlaygroundPage/catalog";
 import { useTr } from "./i18n";
 import { searchFamilies, useFamilySearch } from "./familySearch";
-import { ComponentNav, Heading, SideNav, Toc, ana, areaIcons, describe, leo, levelIcons, levelSingular, levels, lia, people, purposeLabels, rui, stroke } from "./SiteCatalog";
+import { ComponentNav, Heading, SideNav, Toc, ana, areaIcons, leo, levelIcons, levelSingular, levels, lia, people, purposeLabels, rui, stroke } from "./SiteCatalog";
+import { describeFamily as describe } from "./familyDescriptions";
 
 
 export const faqFor = (tr: (text: string) => string) => [

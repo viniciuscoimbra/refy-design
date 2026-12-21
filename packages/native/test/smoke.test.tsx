@@ -1494,6 +1494,116 @@ test("BottomNav lê aviso no rótulo, marca a aba atual, troca no toque, põe a 
   act(() => { tree.unmount(); });
 });
 
+test("DeliveryTracker marca a etapa atual, lê hora e distância, anuncia cada mudança uma vez e tira o entregador ao entregar", () => {
+  const { DeliveryTracker, deliveryDistanceKm, deliveryDistanceText } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  expect(deliveryDistanceText(deliveryDistanceKm([-46.6532, -23.5611], [-46.6468, -23.5652]))).toBe("800 m");
+  expect(deliveryDistanceText(1.26)).toBe("1,3 km");
+  expect(deliveryDistanceText(0.97)).toBe("1 km");
+  const spy = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  const at = (time: string) => `2027-03-12T${time}:00-03:00`;
+  const stages = [
+    { id: "placed", time: at("19:02") },
+    { id: "preparing", time: at("19:06") },
+    { id: "out-for-delivery", time: at("19:24") },
+    { id: "arriving" },
+    { id: "delivered" },
+  ];
+  const map = { courier: [-46.6532, -23.5611], destination: [-46.6468, -23.5652], route: [[-46.6588, -23.5614], [-46.6532, -23.5611], [-46.6468, -23.5652]], courierLabel: "Sam", destinationLabel: "Rua das Flores, 12" };
+  const eta = { from: at("19:40"), to: at("19:50") };
+  const picked: string[] = [];
+  const view = (props: Record<string, unknown>) => <RefyProvider><DeliveryTracker stages={stages} eta={eta} map={map} timeZone="America/Sao_Paulo" onMarkerSelect={(kind: string) => picked.push(kind)} {...props} /></RefyProvider>;
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(view({ current: "out-for-delivery" })); });
+  const byLabel = (label: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const texts = () => tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.children === "string").map((n) => n.props.children);
+  expect(texts()).toContain("Chega entre 19:40 e 19:50");
+  expect(byLabel("Saiu para entrega, etapa atual, 19:24")[0].props.accessibilityState).toMatchObject({ selected: true });
+  expect(byLabel("Pedido feito, concluída, 19:02")).toHaveLength(1);
+  expect(byLabel("Chegando, ainda não começou")).toHaveLength(1);
+  // O mapa só desenha depois de medir; a frase em texto vale desde o início.
+  expect(texts()).toContain("Sam está a 800 m de Rua das Flores, 12.");
+  const mapBox = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Mapa da entrega. Sam está a 800 m de Rua das Flores, 12.")[0];
+  act(() => { mapBox.props.onLayout({ nativeEvent: { layout: { width: 320, height: 200 } } }); });
+  const courier = tree.root.findAll((n) => n.props.accessibilityRole === "button" && n.props.accessibilityLabel === "Sam, a 800 m do destino" && typeof n.props.onPress === "function")[0];
+  act(() => { courier.props.onPress(); });
+  expect(picked).toEqual(["courier"]);
+  expect(spy).not.toHaveBeenCalled();
+  act(() => { tree.update(view({ current: "arriving" })); });
+  expect(spy).toHaveBeenCalledTimes(1);
+  expect(spy).toHaveBeenLastCalledWith("Chegando. Chega entre 19:40 e 19:50");
+  act(() => { tree.update(view({ current: "arriving" })); });
+  expect(spy).toHaveBeenCalledTimes(1);
+  act(() => { tree.update(view({ current: "arriving", status: "delayed", eta: { from: at("19:55"), to: at("20:10") } })); });
+  expect(spy).toHaveBeenLastCalledWith("Chegando. Agora chega entre 19:55 e 20:10");
+  act(() => { tree.update(view({ current: "delivered", status: "delivered", stages: stages.map((stage, i) => ({ id: stage.id, time: at(["19:02", "19:06", "19:24", "19:38", "19:47"][i]) })) })); });
+  expect(spy).toHaveBeenLastCalledWith("Entregue às 19:47");
+  expect(spy).toHaveBeenCalledTimes(3);
+  expect(tree.root.findAll((n) => n.props.accessibilityRole === "button" && String(n.props.accessibilityLabel).startsWith("Sam,"))).toHaveLength(0);
+  expect(byLabel("Entregue, concluída, 19:47")[0].props.accessibilityState).toMatchObject({ selected: true });
+  act(() => { tree.update(view({ current: "preparing", status: "cancelled" })); });
+  expect(spy).toHaveBeenLastCalledWith("Este pedido foi cancelado");
+  expect(byLabel("Saiu para entrega, não alcançada, 19:24")).toHaveLength(1);
+  act(() => { tree.unmount(); });
+  spy.mockRestore();
+});
+
+test("InstallmentPicker calcula pela tabela Price, lê a opção inteira, marca no toque e o cálculo é cópia idêntica da web", () => {
+  const { InstallmentPicker, computeInstallments } = require("../src");
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  expect(readFileSync(join(__dirname, "../src/pure/installments.ts"), "utf8")).toBe(readFileSync(join(__dirname, "../../../src/components/InstallmentPicker/installments.ts"), "utf8"));
+  expect(computeInstallments({ amount: 499, monthlyRate: 0.0199, interestFreeUpTo: 6 })[11]).toEqual({ count: 12, amount: 47.16, total: 565.92, rate: 0.0199 });
+  const picked: number[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><InstallmentPicker amount={499} monthlyRate={0.0199} interestFreeUpTo={6} maxInstallments={8} defaultValue={1} onChange={(n: number) => picked.push(n)} /></RefyProvider>); });
+  const group = tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "radiogroup");
+  expect(group.props.accessibilityLabel).toBe("Parcelamento");
+  const radios = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "radio");
+  expect(radios()).toHaveLength(8);
+  const plain = (s: string) => s.replace(/\s/g, " ");
+  expect(plain(radios()[5].props.accessibilityLabel)).toBe("6x de R$ 83,16, sem juros, Total R$ 499,00, 1ª parcela R$ 83,20");
+  expect(plain(radios()[7].props.accessibilityLabel)).toBe("8x de R$ 68,09, com juros, 1,99% ao mês, Total R$ 544,72");
+  expect(radios()[0].props.accessibilityState).toEqual({ checked: true, disabled: false });
+  act(() => { radios()[6].props.onClick({}); });
+  expect(picked).toEqual([7]);
+  expect(radios()[6].props.accessibilityState.checked).toBe(true);
+  expect(radios()[0].props.accessibilityState.checked).toBe(false);
+  act(() => { tree.unmount(); });
+  act(() => { tree = create(<RefyProvider><InstallmentPicker variant="compact" amount={499} defaultValue={2} /></RefyProvider>); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "radio")).toHaveLength(0);
+  expect(tree.root.findAllByType(Text).map((n) => plain(String(n.props.children)))).toContain("2x de R$ 249,50 · sem juros · Total R$ 499,00");
+  act(() => { tree.unmount(); });
+});
+
+test("MiniPlayer mostra a faixa, alterna tocar e pausar, chama anterior, próxima e abrir, anuncia a faixa nova e sobe acima do BottomNav", () => {
+  const { MiniPlayer } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const calls: string[] = [];
+  const track = { id: "a", title: "Quatro tons", artist: "Teste de som", duration: 200 };
+  const props = { onPrevious: () => calls.push("prev"), onNext: () => calls.push("next"), onExpand: () => calls.push("expand"), onPlayingChange: (p: boolean) => calls.push(p ? "play" : "pause") };
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><MiniPlayer track={track} currentTime={50} aboveBottomNav bottomInset={34} {...props} /></RefyProvider>); });
+  expect(announce).not.toHaveBeenCalled();
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const bar = byLabel("Player");
+  expect([].concat(bar.props.style).flat().find((s: { bottom?: number } | null) => s && s.bottom !== undefined)).toMatchObject({ position: "absolute", bottom: 64 + 34 });
+  expect(byLabel("Posição da reprodução").props.accessibilityValue).toMatchObject({ now: 50, max: 200, text: "0:50 de 3:20" });
+  act(() => { byLabel("Tocar Quatro tons").props.onClick({}); });
+  act(() => { byLabel("Pausar Quatro tons").props.onClick({}); });
+  act(() => { byLabel("Faixa anterior").props.onClick({}); });
+  act(() => { byLabel("Próxima faixa").props.onClick({}); });
+  act(() => { byLabel("Abrir player: Quatro tons").props.onClick({}); });
+  expect(calls).toEqual(["play", "pause", "prev", "next", "expand"]);
+  act(() => { tree.update(<RefyProvider><MiniPlayer track={{ id: "b", title: "Planalto", artist: "Gravações de campo" }} {...props} /></RefyProvider>); });
+  expect(announce).toHaveBeenCalledWith("Tocando agora: Planalto, Gravações de campo");
+  // Sem onPrevious/onNext/onExpand, só o botão de tocar.
+  act(() => { tree.update(<RefyProvider><MiniPlayer track={track} /></RefyProvider>); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button").map((n) => n.props.accessibilityLabel)).toEqual(["Tocar Quatro tons"]);
+  act(() => { tree.unmount(); });
+});
+
 test("OverflowList mostra até maxVisible, o +N abre o Menu com os escondidos e colapsa do início", () => {
   const { OverflowList } = require("../src");
   const chosen: string[] = [];
@@ -1514,6 +1624,88 @@ test("OverflowList mostra até maxVisible, o +N abre o Menu com os escondidos e 
   expect(chosen).toEqual(["arquivar", "novo"]);
   act(() => { tree.update(<RefyProvider><OverflowList label="Trilha" items={items} maxVisible={2} collapseFrom="start" /></RefyProvider>); });
   expect(buttons()).toEqual(["mais 3 itens", "Arquivar", "Ajuda"]);
+  act(() => { tree.unmount(); });
+});
+
+test("SetupChecklist mostra o progresso, abre um passo por vez, lê o concluído, anuncia ao concluir, recolhe e dispensa", () => {
+  const { SetupChecklist } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const opened: string[][] = [];
+  const pressed: string[] = [];
+  let dismissed = 0;
+  const steps = (done: string[]) => [
+    { id: "email", title: "Confirmar e-mail", description: "Abra o link.", done: done.includes("email") },
+    { id: "bank", title: "Adicionar conta", description: "Para os repasses.", done: done.includes("bank"), action: { label: "Adicionar", onSelect: () => pressed.push("bank") } },
+    { id: "pay", title: "Primeiro pagamento", done: done.includes("pay") },
+  ];
+  let tree!: ReturnType<typeof create>;
+  const element = (done: string[], props: Record<string, unknown> = {}) => (
+    <RefyProvider><SetupChecklist title="Configure sua conta" items={steps(done)} onChange={(o: string[]) => opened.push(o)} onDismiss={() => { dismissed += 1; }} {...props} /></RefyProvider>
+  );
+  act(() => { tree = create(element(["email"])); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const texts = () => tree.root.findAllByType(Text).map((n) => n.props.children);
+  expect(texts()).toContain("1 de 3 concluídos");
+  expect(tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "progressbar").props.accessibilityValue).toEqual({ min: 0, max: 100, now: 33 });
+  // O concluído é lido como "concluído"; o primeiro pendente começa aberto, com a ação.
+  expect(byLabel("Confirmar e-mail, concluído").props.accessibilityState).toEqual({ expanded: false });
+  expect(byLabel("Adicionar conta").props.accessibilityState).toEqual({ expanded: true });
+  act(() => { byLabel("Adicionar").props.onClick({}); });
+  expect(pressed).toEqual(["bank"]);
+  // single: abrir outro fecha o primeiro. Passo sem nada dentro não é botão.
+  act(() => { byLabel("Confirmar e-mail, concluído").props.onClick({}); });
+  expect(opened.at(-1)).toEqual(["email"]);
+  expect(byLabel("Adicionar conta").props.accessibilityState).toEqual({ expanded: false });
+  expect(byLabel("Primeiro pagamento").props.accessibilityRole).toBeUndefined();
+  // Nada é anunciado na primeira pintura; concluir anuncia o passo e o progresso.
+  expect(announce).not.toHaveBeenCalled();
+  act(() => { tree.update(element(["email", "bank"])); });
+  expect(announce).toHaveBeenCalledWith("Passo concluído: Adicionar conta. 2 de 3 concluídos.");
+  act(() => { tree.update(element(["email", "bank", "pay"])); });
+  expect(announce).toHaveBeenLastCalledWith("Passo concluído: Primeiro pagamento. Todos os passos concluídos.");
+  // Recolher deixa o título e o progresso; dispensar chama onDismiss.
+  act(() => { byLabel("Passos").props.onClick({}); });
+  expect(byLabel("Passos").props.accessibilityState).toEqual({ expanded: false });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Primeiro pagamento, concluído")).toHaveLength(0);
+  expect(texts()).toContain("3 de 3 concluídos");
+  act(() => { byLabel("Dispensar guia").props.onClick({}); });
+  expect(dismissed).toBe(1);
+  // multiple: abrir outro mantém o primeiro aberto.
+  act(() => { tree.unmount(); });
+  act(() => { tree = create(element([], { type: "multiple" })); });
+  act(() => { byLabel("Adicionar conta").props.onClick({}); });
+  expect(opened.at(-1)).toEqual(["email", "bank"]);
+  act(() => { tree.unmount(); });
+});
+
+test("MaskedValue oculta sem desenhar o valor, formata no locale, alterna pelo olho e o grupo controla todos", () => {
+  const { MaskedValue, MaskedValueGroup } = require("../src");
+  const changes: boolean[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><MaskedValue value={1234.56} currency="BRL" label="saldo" onVisibleChange={(v: boolean) => changes.push(v)} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const all = () => tree.root.findAllByType(Text).map((n) => String(n.props.children)).join("|");
+  const eye = () => byLabel("Mostrar saldo");
+  expect(eye().props.accessibilityRole).toBe("togglebutton");
+  expect(eye().props.accessibilityState).toEqual({ checked: false });
+  expect(byLabel("Valor oculto")).toBeTruthy();
+  expect(all()).toContain("R$\u00a0••••");
+  expect(all()).not.toMatch(/[1-9]/);
+  act(() => { eye().props.onClick({}); });
+  expect(changes).toEqual([true]);
+  expect(eye().props.accessibilityState).toEqual({ checked: true });
+  expect(byLabel("R$\u00a01.234,56")).toBeTruthy();
+  act(() => { tree.unmount(); });
+  // Grupo: um olho só, e cada valor segue o grupo.
+  act(() => { tree = create(<RefyProvider><MaskedValueGroup label="saldos"><MaskedValue value={10} currency="BRL" label="corrente" /><MaskedValue value={-20} currency="BRL" label="poupança" /></MaskedValueGroup></RefyProvider>); });
+  const toggles = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "togglebutton");
+  expect(toggles().map((n) => n.props.accessibilityLabel)).toEqual(["Mostrar saldos"]);
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Valor oculto")).toHaveLength(2);
+  expect(all()).not.toContain("-");
+  act(() => { toggles()[0].props.onClick({}); });
+  expect(byLabel("R$\u00a010,00")).toBeTruthy();
+  expect(byLabel("-R$\u00a020,00")).toBeTruthy();
   act(() => { tree.unmount(); });
 });
 
@@ -1728,6 +1920,91 @@ test("Mentions abre a lista no @, filtra sem acento, insere no toque e apaga a m
   expect(changes.at(-1)).toEqual(["Oi  ", []]);
   act(() => { input().props.onChangeText("Oi @xyz"); });
   expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("Ninguém encontrado");
+  act(() => { tree.unmount(); });
+});
+
+test("RichTextEditor escreve markdown pela barra, limpa o HTML de entrada, insere @menção e bloco do / e recusa link perigoso", () => {
+  const { RichTextEditor } = require("../src");
+  const changes: { html: string; markdown: string }[] = [];
+  const people = [{ id: "ana", label: "Ana Souza" }, { id: "bruno", label: "Bruno Lima" }];
+  const blocks = [{ id: "h", label: "Título", block: "heading" }, { id: "q", label: "Citação", block: "quote" }];
+  let tree!: ReturnType<typeof create>;
+  act(() => {
+    tree = create(<RefyProvider><RichTextEditor label="Descrição" defaultValue={'<p>Oi <b>time</b><script>alert(1)</script><img src=x onerror=alert(1)> <a href="javascript:alert(1)">ruim</a></p>'} mentionOptions={people} slashItems={blocks} onChange={(v: { html: string; markdown: string }) => changes.push(v)} /></RefyProvider>);
+  });
+  const field = () => tree.root.findAll((n) => n.type === TextInput).find((n) => n.props.accessibilityLabel === "Descrição")!;
+  const tool = (name: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "togglebutton" && n.props.accessibilityLabel === name);
+  expect(field().props.value).toBe("Oi **time** ruim");
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.role === "toolbar")).toHaveLength(1);
+  // Negrito na seleção vira **…**; o botão fica marcado.
+  act(() => { field().props.onSelectionChange({ nativeEvent: { selection: { start: 0, end: 2 } } }); });
+  act(() => { tool("Negrito").props.onClick({}); });
+  expect(changes.at(-1)!.markdown).toBe("**Oi** **time** ruim");
+  expect(changes.at(-1)!.html).toBe("<p><strong>Oi</strong> <strong>time</strong> ruim</p>");
+  expect(tool("Negrito").props.accessibilityState.checked).toBe(true);
+  // Lista com marcadores liga "- " na linha.
+  act(() => { tool("Lista com marcadores").props.onClick({}); });
+  expect(changes.at(-1)!.markdown).toBe("- **Oi** **time** ruim");
+  expect(changes.at(-1)!.html).toBe("<ul><li><strong>Oi</strong> <strong>time</strong> ruim</li></ul>");
+  // @ abre as pessoas acima do campo; tocar insere a menção, que vira span no HTML.
+  act(() => { field().props.onChangeText("- **Oi** **time** ruim\nObrigado @an"); });
+  const options = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.role === "option");
+  expect(options().map((o) => o.props.accessibilityLabel)).toEqual(["Ana Souza"]);
+  expect(tree.root.findAll((n) => n.type === Text && n.props.accessibilityLiveRegion === "polite").map((n) => n.props.children)).toContain("1 sugestão");
+  act(() => { options()[0].props.onClick({}); });
+  expect(changes.at(-1)!.markdown).toBe("- **Oi** **time** ruim\nObrigado @Ana Souza ");
+  expect(changes.at(-1)!.html).toContain('<span data-mention-id="ana">@Ana Souza</span>');
+  // "/" no começo da linha abre os blocos; tocar troca pelo markdown do bloco.
+  act(() => { field().props.onChangeText("- **Oi** **time** ruim\nObrigado @Ana Souza \n\n/tít"); });
+  expect(options().map((o) => o.props.accessibilityLabel)).toEqual(["Título"]);
+  act(() => { options()[0].props.onClick({}); });
+  act(() => { field().props.onChangeText(`${changes.at(-1)!.markdown}Plano`); });
+  expect(changes.at(-1)!.html).toContain("<h2>Plano</h2>");
+  // Link: javascript: é recusado com erro; endereço sem protocolo ganha https://.
+  act(() => { field().props.onSelectionChange({ nativeEvent: { selection: { start: 0, end: 0 } } }); });
+  act(() => { tool("Link").props.onClick({}); });
+  const address = () => tree.root.findAll((n) => n.type === TextInput).find((n) => n.props.accessibilityLabel === "Endereço do link")!;
+  act(() => { address().props.onChangeText("javascript:alert(1)"); });
+  act(() => { address().props.onSubmitEditing(); });
+  expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("Use um endereço da web ou um e-mail, como https://exemplo.com.");
+  act(() => { address().props.onChangeText("exemplo.com"); });
+  act(() => { address().props.onSubmitEditing(); });
+  expect(changes.at(-1)!.markdown.startsWith("[https://exemplo.com](https://exemplo.com)")).toBe(true);
+  expect(changes.at(-1)!.html).toContain('<a href="https://exemplo.com">');
+  for (const change of changes) expect(change.html).not.toMatch(/script|onerror|javascript:|<img/);
+  act(() => { tree.unmount(); });
+  // Somente leitura: sem barra e sem edição.
+  act(() => { tree = create(<RefyProvider><RichTextEditor label="Nota" readOnly defaultValue="<p>Fixo</p>" /></RefyProvider>); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.role === "toolbar")).toHaveLength(0);
+  expect(tree.root.findByType(TextInput).props.editable).toBe(false);
+  act(() => { tree.unmount(); });
+});
+
+test("SlashMenu abre os blocos no /, filtra sem acento, troca pelo markdown no toque e não abre no meio da palavra", () => {
+  const { SlashMenu } = require("../src");
+  const values: string[] = [];
+  const chosen: string[] = [];
+  const items = [{ id: "h", label: "Título", block: "heading", keywords: "heading" }, { id: "l", label: "Lista", block: "bulletList" }, { id: "d", label: "Data de hoje", insert: "20/12 " }];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><SlashMenu label="Notas" items={items} onChange={(v: string) => values.push(v)} onSelect={(item: { id: string }) => chosen.push(item.id)} /></RefyProvider>); });
+  const input = () => tree.root.findByType(TextInput);
+  const options = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.role === "option");
+  act(() => { input().props.onChangeText("/"); });
+  expect(options()).toHaveLength(3);
+  expect(tree.root.findAll((n) => n.type === Text && n.props.accessibilityLiveRegion === "polite").map((n) => n.props.children)).toContain("3 blocos");
+  act(() => { input().props.onChangeText("/titu"); });
+  expect(options().map((o) => o.props.accessibilityLabel)).toEqual(["Título"]);
+  act(() => { options()[0].props.onClick({}); });
+  expect(values.at(-1)).toBe("## ");
+  expect(chosen).toEqual(["h"]);
+  expect(options()).toHaveLength(0);
+  act(() => { input().props.onChangeText("## e/ou"); });
+  expect(options()).toHaveLength(0);
+  act(() => { input().props.onChangeText("## e/ou /data"); });
+  act(() => { options()[0].props.onClick({}); });
+  expect(values.at(-1)).toBe("## e/ou 20/12 ");
+  act(() => { input().props.onChangeText("## e/ou 20/12 /zzz"); });
+  expect(tree.root.findAllByType(Text).map((n) => n.props.children)).toContain("Nenhum bloco encontrado");
   act(() => { tree.unmount(); });
 });
 

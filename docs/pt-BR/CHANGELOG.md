@@ -6,6 +6,26 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.19.0] - 2026-12-20
+
+Mobile: o `@refy-design/mobile` acompanha na 1.10.0, com as mesmas sete famílias. O `@refy-design/a2ui` vai para 0.3.0.
+
+### Adicionado
+
+- `RichTextEditor` (Organismos): editor de texto com negrito, itálico, listas, link e @menções, com a barra de ferramentas numa parada de Tab e Ctrl ou Cmd+B, I e K, como no Notion e no GitHub. Tudo o que entra ou sai, HTML colado inclusive, passa pela mesma lista branca, e o `onChange` devolve `{ html, markdown }`.
+- `SlashMenu` (Moléculas): "/" no começo da linha abre uma lista de blocos filtrada pelo que se digita, com setas, Enter e Esc e a quantidade de resultados anunciada, como no Notion. Funciona com o `RichTextEditor` ou sozinho sobre um campo de texto.
+- `SetupChecklist` (Organismos): primeiros passos de uma conta com progresso em texto e barra, passos que abrem com descrição e ação, passos concluídos marcados para leitor de tela e um anúncio polido por passo concluído, como nos guias de configuração de painéis de pagamento.
+- `MaskedValue` (Moléculas) com `MaskedValueGroup`: valor sensível, como um saldo, com um botão de olho que oculta e mostra. Oculto, os algarismos saem da página, o leitor de tela ouve "valor oculto" e a largura não pula; um olho no grupo oculta todos os valores dentro dele, como em apps de banco.
+- `InstallmentPicker` (Moléculas): escolha de parcelamento com parcela, juros e total de cada opção formatados no idioma da página, numa parada de Tab, e modo compacto com `Select`, como em lojas on-line no Brasil. `computeInstallments` é exportada e conta em centavos: o total é exato sem juros e segue a tabela Price com juros.
+- `MiniPlayer` (Organismos): player fixo no rodapé com capa, título, tocar e pausar, anterior e próxima e uma barra de progresso fina, que anuncia a faixa nova uma vez e fica acima do `BottomNav`, como em apps de música.
+- `DeliveryTracker` (Organismos): etapas da entrega com horário e a atual marcada, a janela de chegada no idioma da página e um mapa opcional com marcadores focáveis e alternativa em texto, como em apps de comida e de encomendas. Cada mudança de etapa é anunciada uma vez.
+- Templates `document-01` (Documento), `account-setup-01` (Configurar conta), `bank-01` (Banco) e `delivery-01` (Acompanhar entrega).
+- `@refy-design/a2ui` 0.3.0: o catálogo A2UI vai de 12 para 36 peças com 24 famílias da curadoria (NumberInput, TreeView, BulkActionBar, Masonry, Truncate, PasswordInput, TimePicker, TagsInput, QRCode, Reactions, Mentions, Calendar, FilterBar, CompareSlider, VariantPicker, Countdown, UptimeBar, Gantt, DiffView, SeatMap, InlineEdit, SortableList, EmojiPicker, OverflowList), na web e no React Native. Os valores se ligam ao modelo de dados com `{"@path"}` e a `action` opcional sai depois da mudança. PaymentCardInput, StoryViewer, BottomNav, CommentThread e VirtualList ficam de fora porque dependem de código do app. O playground A2UI ganha o cenário "Reservar uma estadia". Pede `@refy-design/web` 1.18 ou posterior e `@refy-design/mobile` 1.9 ou posterior.
+
+### Corrigido
+
+- A prévia de template no site e no Playground não fica mais em branco: ela repete o aviso de pronto até a página mandar o tema, em vez de avisar uma vez e esperar para sempre quando a página ainda não ouvia.
+
 ## [1.18.0] - 2026-12-20
 
 Mobile: o `@refy-design/mobile` acompanha na 1.9.0, com as mesmas sete famílias e o stepper novo.

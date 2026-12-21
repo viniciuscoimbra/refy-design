@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.18.0",
-  "sourceSha256": "65b1db5dda7695db4e1b259c63fb828bdc53c323ad93251861dc0e84ae447cb0",
+  "packageVersion": "1.19.0",
+  "sourceSha256": "8cc4129c8d82b2230755a8e5c5b6de990488d15edc4a19788b9203be40efa1f0",
   "collections": [
     {
       "id": "core",
@@ -14,7 +14,7 @@
         "fundação",
         "interface"
       ],
-      "count": 109
+      "count": 110
     },
     {
       "id": "media",
@@ -31,7 +31,7 @@
         "álbuns",
         "entretenimento"
       ],
-      "count": 10
+      "count": 11
     },
     {
       "id": "geolocation",
@@ -47,7 +47,7 @@
         "região",
         "geografia"
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "conversation",
@@ -63,7 +63,7 @@
         "assistente",
         "inteligência artificial"
       ],
-      "count": 10
+      "count": 11
     },
     {
       "id": "analytics",
@@ -109,7 +109,7 @@
         "compra",
         "comércio"
       ],
-      "count": 12
+      "count": 14
     },
     {
       "id": "finance",
@@ -123,7 +123,7 @@
         "financeiro",
         "finanças"
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "content",
@@ -139,7 +139,7 @@
         "aprendizagem",
         "leitura"
       ],
-      "count": 6
+      "count": 8
     }
   ],
   "maturity": [
@@ -593,6 +593,12 @@
     "--input-icon-prefix-border",
     "--input-icon-prefix-gap",
     "--input-prefix-color",
+    "--installment-picker-free-background",
+    "--installment-picker-free-ink",
+    "--installment-picker-gap",
+    "--installment-picker-option-height",
+    "--installment-picker-radius",
+    "--installment-picker-selected-background",
     "--interface-detail-font",
     "--interface-label-tracking",
     "--interface-label-transform",
@@ -649,6 +655,19 @@
     "--menu-item-weight",
     "--menu-min-width",
     "--menu-radius",
+    "--mini-player-artwork-radius",
+    "--mini-player-artwork-size",
+    "--mini-player-background",
+    "--mini-player-border",
+    "--mini-player-border-width",
+    "--mini-player-height",
+    "--mini-player-play-background",
+    "--mini-player-play-ink",
+    "--mini-player-progress-color",
+    "--mini-player-progress-height",
+    "--mini-player-shadow",
+    "--mini-player-track-color",
+    "--mini-player-z",
     "--motion-context-duration",
     "--motion-context-exit-duration",
     "--motion-context-x",
@@ -3003,6 +3022,116 @@
       "document": "components/InlineEdit.json"
     },
     {
+      "id": "SetupChecklist",
+      "label": "SetupChecklist",
+      "level": "Organismos",
+      "area": "feedback",
+      "storyId": "components-organisms-setupchecklist--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "SetupChecklist",
+      "description": "First steps of a new account with progress, like the setup guide of a payments dashboard: steps open with a description and an action, finished ones are checked and announced.",
+      "usage": [],
+      "howToUse": [
+        "Use it on the home screen of a new account to list the steps that make it ready: verify the email, add business details, connect a bank.",
+        "Pass `items` in order, each with `id`, `title`, `description` and an `action`; mark finished steps with `done`. The header shows \"3 of 5 completed\" and the bar.",
+        "The first step not done starts open. Use `type=\"multiple\"` to let several steps stay open, and `value` with `onChange` to control which are open.",
+        "When a step turns `done`, it is announced politely (\"Step completed: Add a bank account. 3 of 5 completed.\"), and a finished step is read as \"completed\".",
+        "People fold the steps away with the arrow button, leaving the title and the progress; set `collapsible={false}` to keep them open. Pass `onDismiss` to show the dismiss button, and hide the list in your state."
+      ],
+      "alternatives": [
+        "A step-by-step form that collects data: WizardStepper or Questionnaire.",
+        "A tour that points at parts of the screen: GuidedTour.",
+        "Sections of text that open and close: Accordion."
+      ],
+      "composition": [
+        "Button",
+        "ProgressBar"
+      ],
+      "hooks": [
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--font-heading",
+        "--ink-1",
+        "--ink-2",
+        "--line",
+        "--line-strong",
+        "--on-primary",
+        "--primary",
+        "--primary-ink",
+        "--radius-lg",
+        "--radius-pill",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--surface-2",
+        "--text-h5",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--weight-medium",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/SetupChecklist.json"
+    },
+    {
+      "id": "MaskedValue",
+      "label": "MaskedValue",
+      "level": "Moléculas",
+      "area": "data",
+      "storyId": "components-molecules-maskedvalue--padrao",
+      "collections": [
+        "finance"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "MaskedValue",
+      "description": "A sensitive value, such as a balance or a card number, with an eye button that hides and shows it, alone or for a whole group, without the width jumping.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a value people may not want others to see on their screen: an account balance, a card number, an income figure.",
+        "Give `label` the name of the value (\"balance\"): the eye button reads \"Show balance\" and is pressed while the value shows.",
+        "Pass a number with `currency` to format it as money in the page locale; the mask keeps the symbol (\"R$ ••••\"). A string is shown as is; set `mask` for a card (\"•••• 4242\").",
+        "While hidden, the value is not on the page at all and screen readers hear \"Value hidden\". The width stays the same in both states.",
+        "Keep the state with `visible` and `onVisibleChange` to remember it between visits, or start it with `defaultVisible`.",
+        "Wrap several values in MaskedValueGroup to hide and show them with one button; the values inside drop their own button."
+      ],
+      "alternatives": [
+        "A password being typed: PasswordInput.",
+        "A number that is never secret: Stat or plain text.",
+        "A long text shortened until people ask for more: Truncate."
+      ],
+      "composition": [],
+      "hooks": [
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--primary-ink",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--surface-2",
+        "--text-h3",
+        "--text-md",
+        "--text-sm",
+        "--weight-medium",
+        "--weight-regular",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/MaskedValue.json"
+    },
+    {
       "id": "SortableList",
       "label": "SortableList",
       "level": "Moléculas",
@@ -3436,6 +3565,132 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/Mentions.json"
+    },
+    {
+      "id": "SlashMenu",
+      "label": "SlashMenu",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-slashmenu--padrao",
+      "collections": [
+        "content"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "SlashMenu",
+      "description": "Menu of blocks opened by \"/\" at the start of a line, as in document editors: it filters as you type, moves with the arrow keys and works over a plain field or inside RichTextEditor.",
+      "usage": [],
+      "howToUse": [
+        "Use it where people write structured notes in a plain field: \"/\" at the start of a line, or after a space, opens the list of blocks.",
+        "Pass the entries in `items`. An entry with `block` becomes its markdown (\"## \" for a heading, \"- \" for a list); give `insert` for your own text, such as a date or a signature.",
+        "Group entries with `group` and add `keywords` so \"/title\" also finds \"Heading\". The search ignores accents and case.",
+        "React to the choice with `onSelect`; keep the text with `value` and `onChange`, or start it with `defaultValue`.",
+        "Inside a formatted editor, pass the same entries to `slashItems` of RichTextEditor, which applies the block itself."
+      ],
+      "alternatives": [
+        "Formatting with bold, links and lists as people type: RichTextEditor.",
+        "People or channels after \"@\": Mentions.",
+        "A palette of app commands opened from anywhere: Command."
+      ],
+      "composition": [],
+      "hooks": [
+        "--duration-fast",
+        "--ease-out",
+        "--elev-3",
+        "--field-border-width",
+        "--field-font-size",
+        "--field-label-gap",
+        "--field-padding-inline",
+        "--field-radius",
+        "--font-body",
+        "--ink-1",
+        "--ink-3",
+        "--ink-4",
+        "--leading-normal",
+        "--leading-snug",
+        "--line",
+        "--radius-default",
+        "--radius-lg",
+        "--space-1",
+        "--space-3",
+        "--surface",
+        "--text-sm",
+        "--text-xs"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/SlashMenu.json"
+    },
+    {
+      "id": "RichTextEditor",
+      "label": "RichTextEditor",
+      "level": "Organismos",
+      "area": "forms",
+      "storyId": "components-organisms-richtexteditor--padrao",
+      "collections": [
+        "content",
+        "conversation"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "RichTextEditor",
+      "description": "Text editor with bold, italic, lists, links and @mentions, as in issue trackers and help desks: a toolbar moved through with the arrow keys, Ctrl or Cmd + B, I and K, and output in clean HTML and in markdown.",
+      "usage": [],
+      "howToUse": [
+        "Use it for text that needs a little formatting: a task description, a support reply, a release note. Give `label` the name of the text.",
+        "Read `onChange`: it gives `html`, already cleaned, and `markdown`. Store one of them; show the HTML as is, or send the markdown to tools that read it.",
+        "Start with `defaultValue` or keep it in your state with `value`. Both take HTML, which is cleaned first: scripts, event attributes and links that are not http, https or mailto are removed. Pasted text is cleaned the same way.",
+        "Choose the buttons with `formats`; pass `mentionOptions` for \"@\" and `slashItems` for \"/\" at the start of a line, as in SlashMenu.",
+        "Use `readOnly` to show saved text with the same look, and `disabled` while it cannot be changed. Show problems with `error`."
+      ],
+      "alternatives": [
+        "Plain text with no formatting: Textarea.",
+        "Plain text with \"@\" mentions only: Mentions.",
+        "A short title edited in place: InlineEdit."
+      ],
+      "composition": [
+        "Avatar",
+        "Button",
+        "Input"
+      ],
+      "hooks": [
+        "--critical",
+        "--duration-instant",
+        "--ease-out",
+        "--field-background",
+        "--field-border-width",
+        "--field-font-size",
+        "--field-label-gap",
+        "--field-padding-inline",
+        "--field-radius",
+        "--font-body",
+        "--font-heading",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--ink-4",
+        "--leading-normal",
+        "--leading-snug",
+        "--line",
+        "--line-soft",
+        "--primary",
+        "--primary-ink",
+        "--radius-default",
+        "--radius-lg",
+        "--radius-md",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-5",
+        "--surface",
+        "--surface-2",
+        "--text-h4",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--weight-bold",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/RichTextEditor.json"
     },
     {
       "id": "FilterBar",
@@ -4079,6 +4334,71 @@
       "document": "components/UptimeBar.json"
     },
     {
+      "id": "DeliveryTracker",
+      "label": "DeliveryTracker",
+      "level": "Organismos",
+      "area": "data",
+      "storyId": "components-organisms-deliverytracker--padrao",
+      "collections": [
+        "commerce",
+        "geolocation"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "DeliveryTracker",
+      "description": "Delivery tracking as in food and parcel apps: each stage with its time and the current one marked, the arrival window in the page locale, an optional map with the courier and the destination that also reads as text, and each change announced once.",
+      "usage": [],
+      "howToUse": [
+        "Use it to follow an order after checkout, as in food and parcel apps: pass `stages` in order and the id of the stage it is in now in `current`. The ids \"placed\", \"preparing\", \"out-for-delivery\", \"arriving\" and \"delivered\" get a translated label; any other id needs its own `label`.",
+        "Give each stage that already happened a `time`; it shows as the hour in the page locale. Pass `timeZone` when the hours must follow the store or the customer and not the device.",
+        "Pass `eta` with `from` and `to` for the arrival window. Set `status` to \"delayed\" with a `note` saying why, \"cancelled\" to stop at the stage reached, or \"delivered\" to close every stage and show the delivery time.",
+        "Add `map` with `destination`, `courier` and `route` as [longitude, latitude]. Nothing is fetched: update the props as the courier moves. The courier and the destination are buttons that screen readers read with the distance, and a sentence under the map says the same in text.",
+        "Each change of `current` or `status` is announced once to screen readers; the first render says nothing. Leave the map out on screens where the stages are enough."
+      ],
+      "alternatives": [
+        "Milestones of a longer journey with descriptions: Timeline.",
+        "Steps the person moves through and can go back to: WizardStepper.",
+        "A history of what happened and who did it: EventTimeline."
+      ],
+      "composition": [
+        "Badge",
+        "D3Chart",
+        "StatusDot"
+      ],
+      "hooks": [
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--font-headline",
+        "--font-mono",
+        "--good",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--line",
+        "--on-good",
+        "--on-primary",
+        "--primary",
+        "--primary-ink",
+        "--radius-lg",
+        "--radius-md",
+        "--radius-pill",
+        "--radius-sm",
+        "--shadow-1",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--surface-container-high",
+        "--text-h4",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/DeliveryTracker.json"
+    },
+    {
       "id": "BottomNav",
       "label": "BottomNav",
       "level": "Organismos",
@@ -4203,6 +4523,135 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/OverflowList.json"
+    },
+    {
+      "id": "InstallmentPicker",
+      "label": "InstallmentPicker",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-installmentpicker--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "InstallmentPicker",
+      "description": "Choice of how many installments to pay, as in Brazilian checkouts: each option shows \"12x of R$ 41.58\", whether it is interest-free and the total, in the page locale; options come ready or are computed from the amount and the monthly rate, and a compact select fits tight spaces.",
+      "usage": [],
+      "howToUse": [
+        "Use it at checkout to choose how many installments to pay: each option shows the installment (\"12x of R$ 41.58\"), whether it is interest-free or the monthly rate, and the total.",
+        "Pass `amount` with `monthlyRate`, `interestFreeUpTo` and `maxInstallments` to compute the options with the Price table, or pass the `options` your payment provider returns.",
+        "`computeInstallments` is exported and works in cents: interest-free installments round down and the first one takes the remainder, so the total is the exact amount; with interest, the installment rounds to the nearest cent and the total is installment × count.",
+        "Leave out installments that are too small with `minInstallmentAmount`, and set `currency` for amounts other than reais; the amounts follow the page locale.",
+        "Use `variant=\"compact\"` in a narrow column or an order summary: the options become a select."
+      ],
+      "alternatives": [
+        "Picking a plan or a payment method with a description: ChoiceCard.",
+        "Typing an amount: NumberInput.",
+        "Card details: PaymentCardInput."
+      ],
+      "composition": [
+        "Select"
+      ],
+      "hooks": [
+        "--control-border-width",
+        "--control-focus-outline",
+        "--font-body",
+        "--good-ink",
+        "--good-soft",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--installment-picker-free-background",
+        "--installment-picker-free-ink",
+        "--installment-picker-gap",
+        "--installment-picker-option-height",
+        "--installment-picker-radius",
+        "--installment-picker-selected-background",
+        "--line",
+        "--motion-feedback-duration",
+        "--primary",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-md",
+        "--radius-pill",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--surface",
+        "--surface-2",
+        "--text-2xs",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/InstallmentPicker.json"
+    },
+    {
+      "id": "MiniPlayer",
+      "label": "MiniPlayer",
+      "level": "Organismos",
+      "area": "content",
+      "storyId": "components-organisms-miniplayer--padrao",
+      "collections": [
+        "media"
+      ],
+      "maturity": "nao-avaliado",
+      "publicName": "MiniPlayer",
+      "description": "Player pinned to the bottom while people browse, as in music and podcast apps: cover, title and artist, previous, play and next, a thin progress bar and a button that opens the full player; it sits above the BottomNav and announces each new track.",
+      "usage": [],
+      "howToUse": [
+        "Use it to keep audio playing while people move between screens, as in music and podcast apps: cover, title and artist, play and pause, and a thin progress bar.",
+        "With `track.src` it plays the file itself; when your app plays the audio, leave `src` out and drive `playing`, `onPlayingChange` and `currentTime`.",
+        "Pass `onPrevious` and `onNext` for a queue and `onExpand` to open the full player; each button only shows when its callback exists. When a track with `src` ends, `onNext` is called.",
+        "A new `track.id` is announced to screen readers (\"Now playing: title, artist\"); the first track is not.",
+        "The default `position=\"sticky\"` keeps it at the bottom of the scroll area and `\"fixed\"` at the bottom of the screen; it adds the safe area at the bottom. With a BottomNav, set `aboveBottomNav` and render it right before the BottomNav: it sits on top of the bar, offset by `--bottom-nav-height`, and never covers it."
+      ],
+      "alternatives": [
+        "A player inside the page content, with seeking and 15-second skips: AudioPlayer.",
+        "A video: Video."
+      ],
+      "composition": [],
+      "hooks": [
+        "--bottom-nav-height",
+        "--control-focus-outline",
+        "--elev-2",
+        "--font-body",
+        "--ink-1",
+        "--ink-3",
+        "--line",
+        "--mini-player-artwork-radius",
+        "--mini-player-artwork-size",
+        "--mini-player-background",
+        "--mini-player-border",
+        "--mini-player-border-width",
+        "--mini-player-height",
+        "--mini-player-play-background",
+        "--mini-player-play-ink",
+        "--mini-player-progress-color",
+        "--mini-player-progress-height",
+        "--mini-player-shadow",
+        "--mini-player-track-color",
+        "--mini-player-z",
+        "--motion-feedback-duration",
+        "--on-primary",
+        "--primary",
+        "--primary-hover",
+        "--primary-ink",
+        "--radius-pill",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--surface",
+        "--surface-2",
+        "--surface-container-high",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/MiniPlayer.json"
     },
     {
       "id": "Rating",

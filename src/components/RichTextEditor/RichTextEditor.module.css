@@ -1,0 +1,179 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-label-gap, 6px);
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-body);
+}
+
+/* Sem overflow: a lista de @ e de / sai da caixa. */
+.surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: min(var(--field-radius, var(--radius-default)), var(--radius-lg, 16px));
+}
+
+.readOnly {
+  background: var(--surface-2, var(--field-background, var(--surface)));
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-bottom: var(--field-border-width, 1px) solid var(--line-soft, var(--line));
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--duration-instant) var(--ease-out), color var(--duration-instant) var(--ease-out);
+}
+.tool:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink-1);
+}
+.tool[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--primary-ink, var(--primary));
+}
+.tool:focus-visible {
+  outline: 2px solid var(--primary-ink, var(--primary));
+  outline-offset: 1px;
+}
+.tool:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-bottom: var(--field-border-width, 1px) solid var(--line-soft, var(--line));
+}
+.linkField {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.linkActions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.control {
+  position: relative;
+}
+
+.editor {
+  box-sizing: border-box;
+  padding: 9px var(--field-padding-inline, 12px);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--field-font-size, var(--text-sm));
+  line-height: var(--leading-normal);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  outline: none;
+  cursor: text;
+}
+.editor[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: var(--ink-3);
+}
+.editor[aria-readonly="true"] {
+  cursor: default;
+}
+.editor[aria-readonly="true"]:focus-visible {
+  outline: 2px solid var(--primary-ink, var(--primary));
+  outline-offset: 2px;
+}
+
+/* O editor guarda um <p><br></p> quando vazio: :empty nunca bate, por isso o data-empty. */
+.editor[data-empty]::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  color: var(--ink-4);
+  pointer-events: none;
+}
+
+.editor > :first-child { margin-top: 0; }
+.editor > :last-child { margin-bottom: 0; }
+.editor p { margin: 0 0 var(--space-2); }
+.editor h2 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-family: var(--font-heading, var(--font-body));
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semi);
+  line-height: var(--leading-snug);
+}
+.editor h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+  line-height: var(--leading-snug);
+}
+.editor ul,
+.editor ol {
+  margin: 0 0 var(--space-2);
+  padding-inline-start: var(--space-5);
+}
+.editor blockquote {
+  margin: 0 0 var(--space-2);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--line);
+  color: var(--ink-2);
+}
+.editor hr {
+  margin: var(--space-3) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.editor a {
+  color: var(--primary-ink, var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.editor strong { font-weight: var(--weight-bold); }
+.editor :global([data-mention-id]) {
+  padding: 0 2px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--primary-ink, var(--primary));
+  white-space: nowrap;
+}
+
+.help {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+.helpError { color: var(--critical); }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool { transition: none; }
+}

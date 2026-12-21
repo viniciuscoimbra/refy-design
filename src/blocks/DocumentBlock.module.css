@@ -1,0 +1,75 @@
+.page {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  min-height: 100vh;
+  color: var(--ink-1);
+  background: var(--bg);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.path {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.barEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.save {
+  margin: 0;
+}
+.main {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-6) var(--space-12);
+}
+.title {
+  margin: 0;
+  font-size: var(--text-h1);
+  font-weight: var(--weight-semi);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 0 var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.editor {
+  min-width: 0;
+}
+
+/* Phone: tighter margins; the bar wraps under the path. */
+@media (max-width: 640px) {
+  .bar {
+    padding: var(--space-3) var(--space-4);
+  }
+  .main {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+  .title {
+    font-size: var(--text-h2);
+  }
+}

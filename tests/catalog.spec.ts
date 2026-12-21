@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync, readdirSync } from 'node:fs';
 import { componentAreas, componentCatalog } from '../src/pages/PlaygroundPage/catalog';
-const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
+import { axeSource } from "./support/axe";
+const axe = axeSource;
 const url = '/iframe.html?id=verification-component-matrix--matriz&viewMode=story';
 
 test('inventário cobre exatamente as famílias e links reais do catálogo', async ({ request }) => {

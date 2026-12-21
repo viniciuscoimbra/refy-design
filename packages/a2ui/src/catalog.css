@@ -12,3 +12,6 @@ h4.ra-heading { font-size: 1.125rem; }
 .ra-image-avatar { width: 48px; height: 48px; border-radius: 50%; }
 /* Texto dentro de botão herda a cor e o peso do botão (ex.: rótulo claro no botão primário). */
 button .ra-body, button .ra-caption { color: inherit; font: inherit; }
+
+/* CompareSlider: as duas imagens preenchem a moldura do componente. */
+.ra-compare-image { display: block; width: 100%; height: 100%; object-fit: cover; }

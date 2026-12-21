@@ -15,8 +15,8 @@ interface Deprecation { since: string; use: string; removal: string }
 
 export const docVersions: string[] = versions.releases.map((release) => release.version);
 export const latestVersion = docVersions[0];
-const baseline = versions.baseline;
-const web = versions.web as { families: Record<string, Since>; props: Record<string, Since>; deprecated: Record<string, Deprecation>; removed: Record<string, string>; bins: Record<string, Since> };
+export const baseline = versions.baseline;
+const web = versions.web as { families: Record<string, Since>; deprecated: Record<string, Deprecation>; removed: Record<string, string>; bins: Record<string, Since> };
 const mobile = versions.mobile as { since: Since | null; families: Record<string, Since> };
 
 const parse = (version: string) => (version === "unreleased" ? [Infinity, 0, 0] : version.split(".").map(Number));
@@ -27,7 +27,6 @@ export function compareVersions(a: string, b: string) {
 }
 
 export const familySince = (id: string): Since => web.families[id] ?? baseline;
-export const propSince = (api: string, prop: string): Since => web.props[`${api}.${prop}`] ?? baseline;
 export const propDeprecation = (api: string, prop: string): Deprecation | undefined => web.deprecated[`${api}.${prop}`];
 export const binSince = (name: string): Since | undefined => web.bins[name];
 export const mobileSince = (name?: string): Since | null => (name && mobile.families[name]) || mobile.since;

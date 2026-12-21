@@ -199,3 +199,28 @@ O que mudou:
 `themeConfig-*.js` (108 KB brotli) leva o nome do primeiro módulo, mas é o pedaço comum do site: React DOM, Prism, catálogo e os componentes da primeira tela. `app-*.js` (75 KB brotli) leva o texto de Docs, Blog, Para IAs, Projeto e Guias. Os dois chegam antes do primeiro quadro em toda página, porque o HTML não mostra nada visível até o React renderizar: o LCP ficou em ~3,4 s, acima de 2,5 s.
 
 Primeira carga da home em `tests/site-home-budget.spec.ts`: 253.990 → 254.251 B gzip (orçamento 256.000).
+
+## Descrições das famílias fora da primeira carga, 20/12/2026
+
+Change `add-curated-components-batch-5`, tarefa 5.5. Com as famílias novas da 1.19.0, a primeira carga da home passou de 256.000 B, o orçamento de `tests/site-home-budget.spec.ts`: 261.112 B de JS gzip no Chromium do Linux. A 1.18.0 ficava cerca de 400 B abaixo dele. Cada família nova põe na home a descrição de uma linha, a entrada do catálogo e as versões das props.
+
+As 170 descrições (7.747 B gzip) saíram da home. Elas vinham de um `import.meta.glob` eager em `SiteCatalog.tsx`, e a home só as usava como palavra-chave da paleta e da busca da navegação de componentes. Agora moram em `familyDescriptions.ts`: o catálogo as importa direto, e a paleta e a navegação as baixam junto com o índice de busca (`familySearch.ts`), quando a pessoa começa a buscar. O índice já ranqueia pela descrição, então o resultado da busca não muda.
+
+| Home (pt), primeira carga | Antes | Depois |
+|---|---:|---:|
+| JS gzip | 261.112 | 252.429 |
+| `themeConfig-*.js` gzip | 140.643 | 131.800 |
+
+Na mesma versão saíram mais duas coisas que a home carregava sem mostrar:
+
+- Mensagens dos componentes: o `LocaleProvider` importava os textos embutidos de en, pt e es, e o site os levava juntos. Ele foi para `src/lib/localeProvider.tsx`, e `src/lib/locale.tsx` ficou só com o contexto e os hooks. O site usa um provider interno que recebe o dicionário pronto, e baixa só o do idioma da página (pt ou es) junto com o texto do site. A API pública não muda: `LocaleProvider` e `builtInMessages` continuam no índice.
+- Versões das props: `scripts/api-history.mjs` grava em `src/catalog/version-props.json` desde quando cada propriedade existe. Antes isso ia dentro de `versions.json`, que a home carrega. Só a ficha de cada família lê o arquivo novo (`propVersions.ts`).
+
+| Home (pt), primeira carga | JS gzip |
+|---|---:|
+| 1.19.0 antes das mudanças | 261.112 |
+| Sem as descrições | 252.429 |
+| Mensagens só do idioma da página | 249.587 |
+| Sem as versões das props | 244.211 |
+
+O orçamento continua em 256.000 B. Em en a home deixa de baixar os textos de pt e de es; em es, os de pt.

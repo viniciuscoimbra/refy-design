@@ -16,14 +16,21 @@ import {
   TextFieldApi,
 } from "@a2ui/web_core/catalogs/basic/v1";
 import { REFY_CATALOG_ID, REFY_VALIDATION } from "./ids.js";
+import { createCuratedApis } from "./curated.js";
 
 /**
- * O catálogo do refy sem React e sem DOM: id, as 12 peças e a validação.
+ * O catálogo do refy sem React e sem DOM: id, as 36 peças e a validação.
  * Serve para o servidor do app conferir a resposta do agente antes de ela chegar ao navegador,
  * com as mesmas regras do renderizador. Importar `@refy-design/a2ui` no servidor puxa o
  * renderizador (Lit) e quebra com `HTMLElement is not defined`.
  */
 export { REFY_CATALOG_ID, REFY_VALIDATION };
+export { REFY_CURATED_LEFT_OUT } from "./curated.js";
+
+/** As peças das famílias da curadoria (lotes 1 a 4), com os tipos comuns do básico v1. */
+export const REFY_CURATED_APIS = Object.values(
+  createCuratedApis({ ButtonApi, CheckBoxApi, ChoicePickerApi, RowApi, SliderApi, TextFieldApi }),
+);
 
 /** As peças do catálogo, na ordem do renderizador. */
 export const REFY_COMPONENT_APIS = [
@@ -39,7 +46,8 @@ export const REFY_COMPONENT_APIS = [
   CheckBoxApi,
   ChoicePickerApi,
   SliderApi,
-] as const;
+  ...REFY_CURATED_APIS,
+];
 
 /** Definição do catálogo sem implementação visual, para validar mensagens fora do navegador. */
 export const refyCatalogDefinition = new Catalog(REFY_CATALOG_ID, "1.0", [...REFY_COMPONENT_APIS], BASIC_FUNCTIONS);

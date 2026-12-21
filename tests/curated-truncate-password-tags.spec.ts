@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { axeSource } from "./support/axe";
 test.use({ screenshot: "off", trace: "off" });
-const axe = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
+const axe = axeSource;
 const story = (page: Page, id: string, mode = "light", theme = "refy") =>
   page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:${theme};mode:${mode}`);
 async function noAxeViolations(page: Page) {

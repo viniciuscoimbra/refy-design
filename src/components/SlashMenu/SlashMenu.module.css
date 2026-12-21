@@ -1,0 +1,92 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-label-gap, 6px);
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-body);
+}
+
+.control {
+  position: relative;
+}
+
+.surface {
+  display: flex;
+  border-radius: min(var(--field-radius, var(--radius-default)), var(--radius-lg, 16px));
+  overflow: hidden;
+}
+
+.input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 9px var(--field-padding-inline, 12px);
+  border: 0;
+  background: transparent;
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--field-font-size, var(--text-sm));
+  line-height: var(--leading-normal);
+  outline: none;
+  resize: vertical;
+}
+.input::placeholder { color: var(--ink-4); }
+
+/* Lista ancorada no cursor; a mesma caixa serve ao RichTextEditor. */
+.popup {
+  position: absolute;
+  z-index: 20;
+  width: min(280px, 100%);
+  max-height: 300px;
+  overflow-y: auto;
+  padding: var(--space-1);
+  background: var(--surface);
+  color: var(--ink-1);
+  border: var(--field-border-width, 1px) solid var(--line);
+  border-radius: min(var(--field-radius, var(--radius-default)), var(--radius-lg, 16px));
+  box-shadow: var(--elev-3);
+  animation: slash-menu-in var(--duration-fast) var(--ease-out);
+}
+
+.option {
+  min-height: 32px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.note {
+  padding: var(--space-3);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.help {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes slash-menu-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup { animation: none; }
+}

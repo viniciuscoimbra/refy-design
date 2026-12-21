@@ -1,0 +1,122 @@
+.root {
+  --masked-value-size: var(--text-md);
+  --masked-value-weight: var(--weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--masked-value-size);
+  font-weight: var(--masked-value-weight);
+  line-height: 1.25;
+  color: var(--ink-1);
+  /* Dígitos tabulares: "0" e "8" têm a mesma largura, e a sombra zerada mede o valor exato. */
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.sm {
+  --masked-value-size: var(--text-sm);
+  --masked-value-weight: var(--weight-regular);
+}
+.lg {
+  --masked-value-size: var(--text-h3);
+  --masked-value-weight: var(--weight-semi);
+}
+
+/* Valor (ou máscara) e as duas sombras na mesma célula: a largura é a do maior dos dois estados. */
+.stack {
+  position: relative;
+  display: inline-grid;
+  min-width: 0;
+}
+.stack > * {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.text[data-mask] {
+  color: var(--ink-2);
+  letter-spacing: 0.04em;
+}
+.ghost {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.ghost:last-child {
+  letter-spacing: 0.04em;
+}
+
+.eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.eye-lg {
+  width: 36px;
+  height: 36px;
+}
+.eye svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.eye-lg svg {
+  width: 22px;
+  height: 22px;
+}
+.eye:hover {
+  background: var(--surface-2);
+  color: var(--ink-1);
+}
+.eye:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.eye[aria-pressed="true"] {
+  color: var(--ink-1);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.groupToggle {
+  display: flex;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye {
+    transition: none;
+  }
+}

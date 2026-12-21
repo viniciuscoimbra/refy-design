@@ -22,7 +22,8 @@ import {
 import styles from "./ComponentDocumentation.module.css";
 import { collectionLabels } from "./collections";
 import { demoLabel } from "../RefySitePage/demoText";
-import { familySince, isNewerThanBaseline, missingIn, NotInVersion, propDeprecation, propSince, SinceBadge, useDocsVersion, VersionSelect } from "../RefySitePage/docsVersion";
+import { familySince, isNewerThanBaseline, missingIn, NotInVersion, propDeprecation, SinceBadge, useDocsVersion, VersionSelect } from "../RefySitePage/docsVersion";
+import { propSince } from "../RefySitePage/propVersions";
 
 // Marca de versão da propriedade: obsoleta (com a troca, na coluna de uso) e a versão em que chegou,
 // quando chegou depois da primeira. Na versão escolhida em que ela ainda não existia, o aviso diz isso.

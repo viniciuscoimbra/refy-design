@@ -2,8 +2,9 @@ import { test, expect } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { axeSource } from "./support/axe";
 test.use({ screenshot: "off", trace: "off" });
-const axe = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
+const axe = axeSource;
 const story = (page: Page, id: string, mode = "light", args = "") =>
   page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:refy;mode:${mode}${args ? `&args=${args}` : ""}`);
 async function noAxeViolations(page: Page) {

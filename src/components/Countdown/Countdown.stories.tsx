@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { LocaleProvider } from "../../lib/locale";
+import { LocaleProvider } from "../../lib/localeProvider";
 import { Countdown } from "./Countdown";
 
 const HOUR = 3600 * 1000;

@@ -6,6 +6,26 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-20
+
+Mobile: `@refy-design/mobile` follows at 1.10.0 with the same seven families. `@refy-design/a2ui` goes to 0.3.0.
+
+### Added
+
+- `RichTextEditor` (Organisms): text editor with bold, italic, lists, link and @mentions, with a toolbar on one Tab stop and Ctrl or Cmd+B, I and K, as in Notion and GitHub. Everything that goes in or out, pasted HTML included, goes through the same allow list, and `onChange` gives `{ html, markdown }`.
+- `SlashMenu` (Molecules): "/" at the start of a line opens a list of blocks filtered as you type, with arrows, Enter and Esc and the number of results announced, as in Notion. It works with the `RichTextEditor` or on its own over a text field.
+- `SetupChecklist` (Organisms): first steps of an account with progress in text and bar, steps that open with a description and an action, done steps marked for screen readers and one polite announcement per finished step, as in the setup guides of payment dashboards.
+- `MaskedValue` (Molecules) with `MaskedValueGroup`: a sensitive value, such as a balance, with an eye button that hides and shows it. While hidden the digits leave the page, screen readers hear "value hidden" and the width does not jump; one eye on the group hides every value inside, as in banking apps.
+- `InstallmentPicker` (Molecules): installment choice with each option's amount, interest and total formatted by the page language, on one Tab stop, and a compact mode with `Select`, as in online stores in Brazil. `computeInstallments` is exported and counts in cents: the total is exact without interest and follows the Price table with interest.
+- `MiniPlayer` (Organisms): player fixed at the bottom with cover, title, play and pause, previous and next and a thin progress bar, which announces the new track once and stays above the `BottomNav`, as in music apps.
+- `DeliveryTracker` (Organisms): delivery steps with times and the current one marked, the arrival window by the page language and an optional map with focusable markers and a text alternative, as in food and parcel apps. Each step change is announced once.
+- Templates `document-01` (Document), `account-setup-01` (Account setup), `bank-01` (Bank) and `delivery-01` (Delivery tracking).
+- `@refy-design/a2ui` 0.3.0: the A2UI catalog goes from 12 to 36 pieces with 24 curated families (NumberInput, TreeView, BulkActionBar, Masonry, Truncate, PasswordInput, TimePicker, TagsInput, QRCode, Reactions, Mentions, Calendar, FilterBar, CompareSlider, VariantPicker, Countdown, UptimeBar, Gantt, DiffView, SeatMap, InlineEdit, SortableList, EmojiPicker, OverflowList), on the web and in React Native. Values bind to the data model with `{"@path"}` and the optional `action` goes after the change. PaymentCardInput, StoryViewer, BottomNav, CommentThread and VirtualList stay out because they depend on app code. The A2UI playground gets the "Book a stay" scenario. It needs `@refy-design/web` 1.18 or later and `@refy-design/mobile` 1.9 or later.
+
+### Fixed
+
+- The template preview on the site and in the Playground no longer stays blank: it repeats its ready signal until the page sends the theme, instead of sending it once and waiting forever when the page was not listening yet.
+
 ## [1.18.0] - 2026-12-20
 
 Mobile: `@refy-design/mobile` follows at 1.9.0 with the same seven families and the new stepper.

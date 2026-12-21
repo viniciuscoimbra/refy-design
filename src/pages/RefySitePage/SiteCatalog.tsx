@@ -12,7 +12,7 @@ import ruiPhoto from "./assets/avatars/rui.jpg";
 import leoPhoto from "./assets/avatars/leo.jpg";
 import type { ComponentAreaId } from "../PlaygroundPage/catalog";
 import { useTr } from "./i18n";
-import { searchFamilies, useFamilySearch } from "./familySearch";
+import { searchFamilies, useFamilySearch, describe } from "./familySearch";
 
 // Peças do catálogo que o site usa em toda página (menu, busca, cabeçalho das Docs). As páginas
 // do catálogo, da família e da coleção moram em SiteCatalogPages.tsx e só baixam quando abrem.
@@ -154,12 +154,8 @@ export function ComponentNav({
     </SideNav>
   );
 }
-// One-line descriptions come from each family's documentation file. The query gives this import its own
-// module, so only the description lands in the main chunk; the full file (examples, about 1 MB in
-// all) stays in the chunk ComponentDocumentation loads on demand.
-export const familyDescriptions = import.meta.glob<string>("../PlaygroundPage/documentation/*.json", { eager: true, import: "description", query: "?description" });
-// As chaves de import.meta.glob ficam sem a query: com "?description" no fim, a procura voltava vazia.
-export const describe = (id: string) => familyDescriptions[`../PlaygroundPage/documentation/${id}.json`] ?? "";
+// Descrição de cada família: vazia até a busca baixá-las (familySearch.ts); o catálogo usa familyDescriptions.ts direto.
+export { describe };
 export const stroke = (children: ReactNode) => areaIcon(children);
 // Rostos fictícios gerados por IA; origem em assets/avatars/AVATAR_CREDITS.md.
 export const ana = { name: "Ana Lima", src: anaPhoto };

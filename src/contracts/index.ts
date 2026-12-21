@@ -82,6 +82,10 @@ export type { QRCodeLevel, QRCodeCoreProps } from "./qr-code";
 export type { CompareSliderOrientation, CompareSliderCoreProps } from "./compare-slider";
 export type { VariantOption, VariantPickerType, VariantPickerSize, VariantPickerCoreProps } from "./variant-picker";
 export type { InlineEditSize, InlineEditCoreProps } from "./inline-edit";
+export type { RichTextFormat, RichTextValue, RichTextEditorCoreProps } from "./rich-text-editor";
+export type { SlashBlock, SlashMenuItem, SlashMenuCoreProps } from "./slash-menu";
+export type { SetupChecklistAction, SetupChecklistItem, SetupChecklistCoreProps } from "./setup-checklist";
+export type { MaskedValueSize, MaskedValueCoreProps, MaskedValueGroupCoreProps } from "./masked-value";
 export type { SortableItem, SortableMove, SortableListOrientation, SortableListCoreProps } from "./sortable-list";
 export type { TruncateCoreProps } from "./truncate";
 export type { PasswordStrengthLevel, PasswordRule, PasswordStrengthResult, PasswordInputCoreProps } from "./password-input";
@@ -91,3 +95,6 @@ export type { CountdownFormat, CountdownVariant, CountdownSize, CountdownTone, C
 export type { UptimeStatus, UptimeDay, UptimeBarCoreProps } from "./uptime-bar";
 export type { BottomNavItem, BottomNavAction, BottomNavPosition, BottomNavCoreProps } from "./bottom-nav";
 export type { OverflowListItem, OverflowListCollapse, OverflowListCoreProps } from "./overflow-list";
+export type { InstallmentOption, InstallmentPickerVariant, InstallmentPickerCoreProps } from "./installment-picker";
+export type { MiniPlayerTrack, MiniPlayerPosition, MiniPlayerCoreProps } from "./mini-player";
+export type { DeliveryStageId, DeliveryStage, DeliveryTrackerStatus, DeliveryEta, DeliveryCoordinate, DeliveryMapData, DeliveryMarker, DeliveryTrackerCoreProps } from "./delivery-tracker";

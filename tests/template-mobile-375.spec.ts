@@ -73,6 +73,11 @@ const templates = [
   "status-page-01",
   "roadmap-01",
   "seat-select-01",
+  // Lote 5.
+  "document-01",
+  "account-setup-01",
+  "bank-01",
+  "delivery-01",
 ];
 
 for (const id of templates) {

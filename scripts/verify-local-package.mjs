@@ -342,7 +342,7 @@ for (const [major, react, types, domTypes] of [
     run(cwd, "node", [cli, "collections", "geolocation"], "agent-collections");
     const geography = JSON.parse(readFileSync(join(cwd, "agent-collections.log"))).collections[0];
     assert.equal(geography.id, "geolocation");
-    assert.deepEqual(geography.members.map((entry) => entry.id), ["GeoAreaPicker"]);
+    assert.deepEqual(geography.members.map((entry) => entry.id), ["DeliveryTracker", "GeoAreaPicker"]);
     assert.equal(geography.count, geography.members.length);
     run(cwd, "node", [cli, "catalog", "música"], "agent-collection-keywords");
     const music = JSON.parse(readFileSync(join(cwd, "agent-collection-keywords.log"))).components;

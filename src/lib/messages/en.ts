@@ -818,6 +818,24 @@ export const mentions = {
   count: (n: number) => `${n} ${n === 1 ? "suggestion" : "suggestions"}`,
   counter: (used: number, max: number) => `${used} of ${max}`,
 };
+export const richTextEditor = {
+  toolbar: "Formatting",
+  bold: "Bold",
+  italic: "Italic",
+  bulletList: "Bulleted list",
+  orderedList: "Numbered list",
+  link: "Link",
+  linkLabel: "Link address",
+  linkApply: "Apply",
+  linkRemove: "Remove link",
+  linkCancel: "Cancel",
+  linkInvalid: "Use a web address or an email, such as https://example.com.",
+};
+export const slashMenu = {
+  label: "Blocks",
+  empty: "No blocks found",
+  count: (n: number) => `${n} ${n === 1 ? "block" : "blocks"}`,
+};
 export const countdown = {
   remaining: (duration: string) => `Ends in ${duration}`,
   lessThanMinute: "less than a minute",
@@ -849,6 +867,24 @@ export const virtualList = {
   loading: "Loading more…",
   added: (n: number) => `${n} more ${n === 1 ? "item" : "items"} loaded`,
 };
+export const installmentPicker = {
+  label: "Installments",
+  installment: (count: number, amount: string) => `${count}x of ${amount}`,
+  interestFree: "interest-free",
+  withInterest: "with interest",
+  rate: (rate: string) => `${rate} a month`,
+  total: (total: string) => `Total ${total}`,
+  first: (amount: string) => `first installment ${amount}`,
+  empty: "No installment options for this amount.",
+};
+export const miniPlayer = {
+  label: "Player",
+  previous: "Previous track",
+  next: "Next track",
+  expand: (title: string) => `Open player: ${title}`,
+  progress: "Playback position",
+  nowPlaying: (title: string, artist?: string) => (artist ? `Now playing: ${title}, ${artist}` : `Now playing: ${title}`),
+};
 export const bottomNav = {
   label: "Main",
   dot: "new",
@@ -857,5 +893,45 @@ export const bottomNav = {
 export const overflowList = {
   more: (n: number) => `${n} more ${n === 1 ? "item" : "items"}`,
 };
-export const en = { bottomNav, overflowList, virtualList,countdown, uptimeBar,mentions, timePicker,paymentCardInput, qrCode, compareSlider, variantPicker, inlineEdit, sortableList, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, emojiPicker, commentThread, storyViewer, diffView };
+export const deliveryTracker = {
+  label: "Delivery tracking",
+  stages: "Delivery stages",
+  stage: {
+    placed: "Order placed",
+    preparing: "Preparing",
+    "out-for-delivery": "Out for delivery",
+    arriving: "Arriving",
+    delivered: "Delivered",
+  } as Record<string, string>,
+  done: "done",
+  current: "current stage",
+  upcoming: "not started",
+  notReached: "not reached",
+  status: { active: "On the way", delayed: "Delayed", cancelled: "Cancelled", delivered: "Delivered" },
+  eta: (from: string, to: string) => `Arrives between ${from} and ${to}`,
+  etaDelayed: (from: string, to: string) => `Now arrives between ${from} and ${to}`,
+  deliveredAt: (time: string) => `Delivered at ${time}`,
+  cancelled: "This order was cancelled",
+  map: "Delivery map",
+  route: "Route",
+  courier: "Courier",
+  destination: "Destination",
+  courierMarker: (name: string, distance: string) => `${name}, ${distance} from the destination`,
+  destinationMarker: (name: string) => `${name}, destination`,
+  mapText: (name: string, distance: string, destination: string) => `${name} is ${distance} from ${destination}.`,
+  mapTextNoCourier: (destination: string) => `Delivery to ${destination}.`,
+};
+export const setupChecklist = {
+  progress: (done: number, total: number) => `${done} of ${total} completed`,
+  completed: "completed",
+  itemDone: (title: string) => `Step completed: ${title}.`,
+  allDone: "All steps completed.",
+  steps: "Steps",
+  dismiss: "Dismiss guide",
+};
+export const maskedValue = {
+  show: (label: string) => `Show ${label}`,
+  hidden: "Value hidden",
+};
+export const en = { richTextEditor, slashMenu, setupChecklist, maskedValue,deliveryTracker,bottomNav, overflowList, virtualList,countdown, uptimeBar,mentions, timePicker,paymentCardInput, qrCode, compareSlider, variantPicker, inlineEdit, sortableList, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, emojiPicker, commentThread, storyViewer, diffView, installmentPicker, miniPlayer };
 export type RefyMessages = typeof en;

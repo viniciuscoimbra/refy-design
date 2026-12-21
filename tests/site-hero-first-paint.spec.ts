@@ -40,10 +40,15 @@ function recordHeroFrames() {
   const watch = new MutationObserver(() => {
     if (!document.querySelector("#site-content h1")) return;
     watch.disconnect();
-    const start = performance.now();
-    requestAnimationFrame(() => sample(start));
+    startNow();
   });
-  document.addEventListener("DOMContentLoaded", () => watch.observe(document.body, { childList: true, subtree: true }));
+  const startNow = () => { const start = performance.now(); requestAnimationFrame(() => sample(start)); };
+  // O site construído já traz o título no HTML: aí não haverá mutação que o acrescente, e
+  // esperar por uma deixava a amostragem vazia até o tempo do teste acabar.
+  document.addEventListener("DOMContentLoaded", () => {
+    if (document.querySelector("#site-content h1")) startNow();
+    else watch.observe(document.body, { childList: true, subtree: true });
+  });
 }
 
 test("no celular, o texto da hero está opaco e a caixa do título na tela desde o primeiro quadro", async ({ page }) => {

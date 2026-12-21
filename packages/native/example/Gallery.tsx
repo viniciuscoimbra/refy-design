@@ -15,7 +15,7 @@ import {
   Calendar, DatePicker, HelpField, PhoneInput, PostalCodeInput, TimePicker,
   Combobox, Multiselect,
   BillingCard, Carousel, CodeBlock, DangerZone, DangerZoneRow, Message, MessageScroller, PlanCard,
-  Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, EmojiPicker, CommentThread, StoryRing, StoryViewer, DiffView, Countdown, UptimeBar, BottomNav, OverflowList, Gantt, VirtualList, SeatMap,PaymentCardInput, QRCode, CompareSlider, VariantPicker, InlineEdit, SortableList, Truncate, PasswordInput, TagsInput,Mentions, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
+  SetupChecklist, MaskedValue, MaskedValueGroup, Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, EmojiPicker, CommentThread, StoryRing, StoryViewer, DiffView, Countdown, UptimeBar, BottomNav, OverflowList, InstallmentPicker, MiniPlayer, DeliveryTracker, Gantt, VirtualList, SeatMap,PaymentCardInput, QRCode, CompareSlider, VariantPicker, InlineEdit, SortableList, Truncate, PasswordInput, TagsInput,Mentions, RichTextEditor, SlashMenu, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
   Table, KanbanBoard, SwipeDeck, Questionnaire, GuidedTour, GuidedTourAnchor, Coverflow, ApprovalWorkbench, Trace, LineChart, AreaChart, BarChart, DonutChart, Sparkline, VisitSchedulePicker, GeoAreaPicker, IntentComposer, FileUpload, VoiceRecorder, AlertDialog, Drawer, Timeline, EventTimeline, PropertyCard, Matrix2x2, HelpMenu, KanbanCard, NotificationBell, PropertyActionGroup, PropertyMedia, SettingsSubnav, UserMenu, WorkspaceSwitcher,
 } from "../src";
 import type { KanbanColumnItem, NotificationItem, PropertyAction } from "../src";
@@ -51,6 +51,41 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <Text accessibilityRole="header" style={{ color: t.pick<string>("--ink-1"), fontSize: 15, ...t.font("--font-headline", "--weight-semi") }}>{title}</Text>
       {children}
     </View>
+  );
+}
+// Guia de configuração: a ação do passo o conclui, e a lista anuncia e abre o próximo.
+function SetupChecklistDemo() {
+  const steps = [
+    { id: "email", title: "Confirme seu e-mail", description: "Enviamos um link para sua caixa de entrada.", action: "Reenviar e-mail" },
+    { id: "bank", title: "Adicione uma conta bancária", description: "Os repasses caem nesta conta dois dias depois de cada pagamento.", action: "Adicionar conta" },
+    { id: "payment", title: "Receba seu primeiro pagamento", description: "Compartilhe um link de pagamento ou crie uma fatura.", action: "Criar link" },
+  ];
+  const [done, setDone] = useState<string[]>(["email"]);
+  const [open, setOpen] = useState<string[]>(["bank"]);
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return <Button variant="secondary" onPress={() => setHidden(false)}>Mostrar guia</Button>;
+  return (
+    <SetupChecklist
+      title="Configure sua conta"
+      description="Conclua estes passos para começar a receber."
+      value={open}
+      onChange={setOpen}
+      onDismiss={() => setHidden(true)}
+      items={steps.map((step) => ({
+        id: step.id,
+        title: step.title,
+        description: step.description,
+        done: done.includes(step.id),
+        action: {
+          label: step.action,
+          onSelect: () => {
+            setDone((list) => (list.includes(step.id) ? list : [...list, step.id]));
+            const next = steps.find((other) => other.id !== step.id && !done.includes(other.id));
+            setOpen(next ? [next.id] : []);
+          },
+        },
+      }))}
+    />
   );
 }
 // Ícone de exemplo: lê tamanho e cor do componente que o contém.
@@ -724,6 +759,43 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
             ]}
           />
         </Section>
+        <Section title="InstallmentPicker">
+          <InstallmentPicker amount={499} monthlyRate={0.0199} interestFreeUpTo={6} maxInstallments={8} defaultValue={6} />
+          <InstallmentPicker variant="compact" amount={499} monthlyRate={0.0199} interestFreeUpTo={6} defaultValue={10} />
+        </Section>
+        <Section title="MiniPlayer">
+          <MiniPlayer
+            position="static"
+            track={{ id: "tons", title: "Quatro tons", artist: "Teste de som", duration: 10 }}
+            defaultPlaying={false}
+            onPlayingChange={() => undefined}
+            currentTime={4}
+            onPrevious={() => undefined}
+            onNext={() => undefined}
+            onExpand={() => undefined}
+          />
+        </Section>
+        <Section title="DeliveryTracker">
+          <DeliveryTracker
+            current="out-for-delivery"
+            timeZone="America/Sao_Paulo"
+            stages={[
+              { id: "placed", time: "2027-03-12T19:02:00-03:00" },
+              { id: "preparing", time: "2027-03-12T19:06:00-03:00" },
+              { id: "out-for-delivery", time: "2027-03-12T19:24:00-03:00" },
+              { id: "arriving" },
+              { id: "delivered" },
+            ]}
+            eta={{ from: "2027-03-12T19:40:00-03:00", to: "2027-03-12T19:50:00-03:00" }}
+            map={{
+              route: [[-46.6588, -23.5614], [-46.6561, -23.5629], [-46.6532, -23.5611], [-46.6497, -23.5634], [-46.6468, -23.5652]],
+              courier: [-46.6532, -23.5611],
+              destination: [-46.6468, -23.5652],
+              courierLabel: "Sam",
+              destinationLabel: "Rua das Flores, 12",
+            }}
+          />
+        </Section>
         <Section title="UptimeBar">
           <UptimeBar
             label="API"
@@ -816,6 +888,19 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
             <InlineEdit label="Descrição" multiline defaultValue={"Reunir o retorno do grupo beta.\nMostrar o resumo na revisão da semana."} />
           </View>
         </Section>
+        <Section title="SetupChecklist">
+          <SetupChecklistDemo />
+        </Section>
+        <Section title="MaskedValue">
+          <View style={{ gap: 16 }}>
+            <MaskedValue value={84213.07} currency="BRL" label="saldo" size="lg" />
+            <MaskedValue value="4242 4242 4242 4242" mask="•••• 4242" label="número do cartão" />
+            <MaskedValueGroup label="saldos">
+              <MaskedValue value={12480.5} currency="BRL" label="conta corrente" />
+              <MaskedValue value={40210} currency="BRL" label="poupança" />
+            </MaskedValueGroup>
+          </View>
+        </Section>
         <Section title="SortableList">
           <SortableList
             label="Tarefas"
@@ -842,6 +927,22 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
               const q = query.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
               return pool.filter((item) => item.label.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().includes(q));
             }}
+          />
+        </Section>
+        <Section title="RichTextEditor">
+          <RichTextEditor
+            label="Descrição"
+            placeholder="Digite @ para mencionar ou / para um bloco"
+            defaultValue="<p>O lançamento passa para <strong>terça</strong>. Leia o <a href=&quot;https://exemplo.com/plano&quot;>plano novo</a>.</p>"
+            mentionOptions={[{ id: "ana", label: "Ana Souza" }, { id: "bruno", label: "Bruno Lima" }]}
+            slashItems={[{ id: "h", label: "Título", block: "heading" }, { id: "l", label: "Lista", block: "bulletList" }, { id: "q", label: "Citação", block: "quote" }]}
+          />
+        </Section>
+        <Section title="SlashMenu">
+          <SlashMenu
+            label="Notas"
+            placeholder="Digite / para um bloco"
+            items={[{ id: "h", label: "Título", description: "Título de seção", block: "heading", group: "Básico" }, { id: "l", label: "Lista com marcadores", block: "bulletList", group: "Listas" }, { id: "n", label: "Lista numerada", block: "orderedList", group: "Listas" }, { id: "d", label: "Divisória", block: "divider", group: "Outros" }]}
           />
         </Section>
         <Section title="Quote">

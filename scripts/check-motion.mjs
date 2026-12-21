@@ -38,7 +38,7 @@ const purposeGroups = [
   [
     "feedback",
     "Confirmar estado do controle sem deslocar a página",
-    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap InlineEdit",
+    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap InlineEdit RichTextEditor InstallmentPicker MaskedValue",
   ],
   [
     "navigation",
@@ -48,7 +48,7 @@ const purposeGroups = [
   [
     "context",
     "Revelar superfície na origem e sair para a mesma origem",
-    "FabMenu Combobox Multiselect WorkspaceSwitcher UserMenu HelpMenu Menu NotificationBell Tooltip Popover HoverCard HelpField ContextMenu DatePicker TimePicker ColorField Menubar NavigationMenu Citation FilterBar Reactions EmojiPicker Mentions OverflowList",
+    "FabMenu Combobox Multiselect WorkspaceSwitcher UserMenu HelpMenu Menu NotificationBell Tooltip Popover HoverCard HelpField ContextMenu DatePicker TimePicker ColorField Menubar NavigationMenu Citation FilterBar Reactions EmojiPicker Mentions SlashMenu OverflowList",
   ],
   [
     "orientation",
@@ -63,7 +63,7 @@ const purposeGroups = [
   [
     "activity",
     "Indicar trabalho em curso ou progresso, não entrada decorativa",
-    "Skeleton Spinner ProgressBar StatusDot VoiceRecorder UsageMeter AudioPlayer Video Countdown",
+    "Skeleton Spinner ProgressBar StatusDot VoiceRecorder UsageMeter AudioPlayer MiniPlayer Video Countdown DeliveryTracker",
   ],
   [
     "data",
@@ -78,7 +78,7 @@ const purposeGroups = [
   [
     "expansion",
     "Abrir espaço com slide sem fade do conteúdo",
-    "Accordion Collapsible",
+    "Accordion Collapsible SetupChecklist",
   ],
   [
     "notice",

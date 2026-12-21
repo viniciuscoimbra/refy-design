@@ -1,0 +1,208 @@
+{
+  "id": "MiniPlayer",
+  "description": "Player pinned to the bottom while people browse, as in music and podcast apps: cover, title and artist, previous, play and next, a thin progress bar and a button that opens the full player; it sits above the BottomNav and announces each new track.",
+  "usage": {
+    "howToUse": [
+      "Use it to keep audio playing while people move between screens, as in music and podcast apps: cover, title and artist, play and pause, and a thin progress bar.",
+      "With `track.src` it plays the file itself; when your app plays the audio, leave `src` out and drive `playing`, `onPlayingChange` and `currentTime`.",
+      "Pass `onPrevious` and `onNext` for a queue and `onExpand` to open the full player; each button only shows when its callback exists. When a track with `src` ends, `onNext` is called.",
+      "A new `track.id` is announced to screen readers (\"Now playing: title, artist\"); the first track is not.",
+      "The default `position=\"sticky\"` keeps it at the bottom of the scroll area and `\"fixed\"` at the bottom of the screen; it adds the safe area at the bottom. With a BottomNav, set `aboveBottomNav` and render it right before the BottomNav: it sits on top of the bar, offset by `--bottom-nav-height`, and never covers it."
+    ],
+    "alternatives": [
+      "A player inside the page content, with seeking and 15-second skips: AudioPlayer.",
+      "A video: Video."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through previous, play, next and open, in visual order."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Activates the button in focus."
+      }
+    ]
+  },
+  "collections": [
+    "media"
+  ],
+  "publicName": "MiniPlayer",
+  "selected": "Padrao",
+  "import": "import { MiniPlayer } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "MiniPlayer",
+      "props": [
+        {
+          "name": "track",
+          "type": "MiniPlayerTrack",
+          "required": true,
+          "description": "The current track."
+        },
+        {
+          "name": "playing",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Whether it is playing. Use with `onPlayingChange`."
+        },
+        {
+          "name": "defaultPlaying",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Starting state when `playing` is not controlled. Default `false`."
+        },
+        {
+          "name": "onPlayingChange",
+          "type": "((playing: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called when play or pause is pressed, and when a track ends with no `onNext`."
+        },
+        {
+          "name": "currentTime",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Position in seconds, when your app plays the audio. With `track.src`, the player tracks it itself."
+        },
+        {
+          "name": "onPrevious",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Goes to the previous track. Without it, the button is not shown."
+        },
+        {
+          "name": "onNext",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Goes to the next track; also called when a track with `src` ends. Without it, the button is not shown."
+        },
+        {
+          "name": "onExpand",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Opens the full player. Without it, the expand button is not shown."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the player region. Default from the locale messages (\"Player\")."
+        },
+        {
+          "name": "position",
+          "defaultValue": "\"sticky\"",
+          "type": "MiniPlayerPosition | undefined",
+          "required": false,
+          "description": "\"sticky\" stays at the bottom of the scroll area, \"fixed\" at the bottom of the screen, \"static\" in the flow. Default \"sticky\"."
+        },
+        {
+          "name": "aboveBottomNav",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Sits right above a BottomNav, offset by its height, instead of at the very bottom. Default `false`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "Queue of three tracks with previous, next and expand.",
+      "code": "import { BottomNav } from '@refy-design/web';\nimport { MiniPlayer } from '@refy-design/web';\nimport type { MiniPlayerTrack } from '@refy-design/web';\nimport type { ReactNode } from 'react';\nimport { useState } from 'react';\nfunction Phone({\n  children,\n  title = 'Library',\n}: {\n  children: ReactNode;\n  title?: string;\n}) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  coverPlaylist: 'https://refy.design/demo/capa-playlist.webp',\n};\nconst media = {\n  tones: 'https://refy.design/demo/tons.mp3',\n};\nconst queue: MiniPlayerTrack[] = [\n  {\n    id: 'tones',\n    title: 'Four tones',\n    artist: 'Sound check',\n    artwork: photos.coverPlaylist,\n    src: media.tones,\n    duration: 10,\n  },\n  {\n    id: 'coast',\n    title: 'Morning on the coast',\n    artist: 'Field recordings',\n    artwork: photos.coverCoast,\n    duration: 214,\n  },\n  {\n    id: 'plateau',\n    title: 'High plateau',\n    artist: 'Field recordings',\n    artwork: photos.coverPlateau,\n    duration: 187,\n  },\n];\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nfunction QueueExample({\n  withNav = false,\n  startPlaying = false,\n}: {\n  withNav?: boolean;\n  startPlaying?: boolean;\n}) {\n  const [index, setIndex] = useState(0);\n  const [playing, setPlaying] = useState(startPlaying);\n  const [expanded, setExpanded] = useState(false);\n  const [tab, setTab] = useState('home');\n  return (\n    <Phone title={expanded ? 'Now playing' : 'Library'}>\n      <MiniPlayer\n        track={queue[index]}\n        playing={playing}\n        onPlayingChange={setPlaying}\n        onPrevious={() => setIndex((i) => (i + queue.length - 1) % queue.length)}\n        onNext={() => setIndex((i) => (i + 1) % queue.length)}\n        onExpand={() => setExpanded((open) => !open)}\n        aboveBottomNav={withNav}\n      />\n      {withNav && (\n        <BottomNav\n          value={tab}\n          onSelect={setTab}\n          items={[\n            { id: 'home', label: 'Home', icon: Icons.dashboard },\n            { id: 'search', label: 'Search', icon: Icons.search },\n            { id: 'library', label: 'Library', icon: Icons.projects },\n          ]}\n        />\n      )}\n    </Phone>\n  );\n}\nexport function Example() {\n  return <QueueExample />;\n}"
+    },
+    {
+      "id": "ComBottomNav",
+      "label": "With BottomNav",
+      "description": "Above a BottomNav: offset by the bar height, never covering it.",
+      "code": "import { BottomNav } from '@refy-design/web';\nimport { MiniPlayer } from '@refy-design/web';\nimport type { MiniPlayerTrack } from '@refy-design/web';\nimport type { ReactNode } from 'react';\nimport { useState } from 'react';\nfunction Phone({\n  children,\n  title = 'Library',\n}: {\n  children: ReactNode;\n  title?: string;\n}) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  coverPlaylist: 'https://refy.design/demo/capa-playlist.webp',\n};\nconst media = {\n  tones: 'https://refy.design/demo/tons.mp3',\n};\nconst queue: MiniPlayerTrack[] = [\n  {\n    id: 'tones',\n    title: 'Four tones',\n    artist: 'Sound check',\n    artwork: photos.coverPlaylist,\n    src: media.tones,\n    duration: 10,\n  },\n  {\n    id: 'coast',\n    title: 'Morning on the coast',\n    artist: 'Field recordings',\n    artwork: photos.coverCoast,\n    duration: 214,\n  },\n  {\n    id: 'plateau',\n    title: 'High plateau',\n    artist: 'Field recordings',\n    artwork: photos.coverPlateau,\n    duration: 187,\n  },\n];\nconst s = (children: ReactNode) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.7}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    {children}\n  </svg>\n);\nconst Icons = {\n  desktop: s(\n    <>\n      <rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" />\n      <path d=\"M8 21h8M12 16v5\" />\n    </>,\n  ),\n  tablet: s(\n    <>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\" />\n      <path d=\"M11 17h2\" />\n    </>,\n  ),\n  phone: s(\n    <>\n      <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" />\n      <path d=\"M11 18h2\" />\n    </>,\n  ),\n  code: s(\n    <>\n      <path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16\" />\n    </>,\n  ),\n  dashboard: s(\n    <>\n      <rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" />\n      <rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" />\n      <rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" />\n      <rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" />\n    </>,\n  ),\n  projects: s(\n    <>\n      <path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n    </>,\n  ),\n  backlog: s(\n    <>\n      <path d=\"M9 11l3 3L22 4\" />\n      <path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\" />\n    </>,\n  ),\n  monitor: s(\n    <>\n      <path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z\" />\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    </>,\n  ),\n  competitors: s(\n    <>\n      <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\" />\n      <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\" />\n      <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\" />\n    </>,\n  ),\n  bell: s(\n    <>\n      <path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" />\n      <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />\n    </>,\n  ),\n  settings: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"3\" />\n      <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n    </>,\n  ),\n  plus: s(\n    <>\n      <path d=\"M12 5v14M5 12h14\" />\n    </>,\n  ),\n  search: s(\n    <>\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m21 21-4.3-4.3\" />\n    </>,\n  ),\n  download: s(\n    <>\n      <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n      <polyline points=\"7 10 12 15 17 10\" />\n      <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\" />\n    </>,\n  ),\n  help: s(\n    <>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" />\n      <path d=\"M12 17h.01\" />\n    </>,\n  ),\n};\nfunction QueueExample({\n  withNav = false,\n  startPlaying = false,\n}: {\n  withNav?: boolean;\n  startPlaying?: boolean;\n}) {\n  const [index, setIndex] = useState(0);\n  const [playing, setPlaying] = useState(startPlaying);\n  const [expanded, setExpanded] = useState(false);\n  const [tab, setTab] = useState('home');\n  return (\n    <Phone title={expanded ? 'Now playing' : 'Library'}>\n      <MiniPlayer\n        track={queue[index]}\n        playing={playing}\n        onPlayingChange={setPlaying}\n        onPrevious={() => setIndex((i) => (i + queue.length - 1) % queue.length)}\n        onNext={() => setIndex((i) => (i + 1) % queue.length)}\n        onExpand={() => setExpanded((open) => !open)}\n        aboveBottomNav={withNav}\n      />\n      {withNav && (\n        <BottomNav\n          value={tab}\n          onSelect={setTab}\n          items={[\n            { id: 'home', label: 'Home', icon: Icons.dashboard },\n            { id: 'search', label: 'Search', icon: Icons.search },\n            { id: 'library', label: 'Library', icon: Icons.projects },\n          ]}\n        />\n      )}\n    </Phone>\n  );\n}\nexport function Example() {\n  return <QueueExample withNav />;\n}"
+    },
+    {
+      "id": "Simples",
+      "label": "Play and pause only",
+      "description": "Only play and pause: no queue and no full player.",
+      "code": "import { MiniPlayer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { ReactNode } from 'react';\nfunction Phone({\n  children,\n  title = 'Library',\n}: {\n  children: ReactNode;\n  title?: string;\n}) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nexport function Example() {\n  const args: Pick<ComponentProps<typeof MiniPlayer>, 'track'> = {\n    track: { id: 'note', title: 'Voice note', artist: 'Bruno', duration: 42 },\n  };\n  return (\n    <Phone>\n      <MiniPlayer {...args} />\n    </Phone>\n  );\n}"
+    },
+    {
+      "id": "PosicaoExterna",
+      "label": "Position from your app",
+      "description": "Your app plays the audio and reports the position with `currentTime`.",
+      "code": "import { MiniPlayer } from '@refy-design/web';\nimport type { MiniPlayerTrack } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { ReactNode } from 'react';\nfunction Phone({\n  children,\n  title = 'Library',\n}: {\n  children: ReactNode;\n  title?: string;\n}) {\n  return (\n    <div\n      style={{\n        width: 'min(100%, 390px)',\n        height: 560,\n        overflow: 'auto',\n        border: '1px solid var(--line)',\n        borderRadius: 'var(--radius-lg)',\n        background: 'var(--bg)',\n        display: 'flex',\n        flexDirection: 'column',\n      }}\n    >\n      <div\n        style={{\n          flex: 1,\n          padding: 'var(--space-5)',\n          display: 'grid',\n          gap: 'var(--space-3)',\n          alignContent: 'start',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <h2 style={{ margin: 0, color: 'var(--ink-1)', fontSize: 'var(--text-lg)' }}>\n          {title}\n        </h2>\n        {Array.from({ length: 8 }, (_, i) => (\n          <div\n            key={i}\n            style={{\n              height: 64,\n              borderRadius: 'var(--radius-md)',\n              background: 'var(--surface-2)',\n            }}\n          />\n        ))}\n      </div>\n      {children}\n    </div>\n  );\n}\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  coverPlaylist: 'https://refy.design/demo/capa-playlist.webp',\n};\nconst media = {\n  tones: 'https://refy.design/demo/tons.mp3',\n};\nconst queue: MiniPlayerTrack[] = [\n  {\n    id: 'tones',\n    title: 'Four tones',\n    artist: 'Sound check',\n    artwork: photos.coverPlaylist,\n    src: media.tones,\n    duration: 10,\n  },\n  {\n    id: 'coast',\n    title: 'Morning on the coast',\n    artist: 'Field recordings',\n    artwork: photos.coverCoast,\n    duration: 214,\n  },\n  {\n    id: 'plateau',\n    title: 'High plateau',\n    artist: 'Field recordings',\n    artwork: photos.coverPlateau,\n    duration: 187,\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof MiniPlayer>,\n    'track' | 'playing' | 'currentTime' | 'onExpand'\n  > = { track: queue[1], playing: true, currentTime: 96, onExpand: () => undefined };\n  return (\n    <Phone>\n      <MiniPlayer {...args} />\n    </Phone>\n  );\n}"
+    },
+    {
+      "id": "NoFluxo",
+      "label": "In the flow",
+      "description": "In the page flow, for a preview or a card.",
+      "code": "import { MiniPlayer } from '@refy-design/web';\nimport type { MiniPlayerTrack } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  coverPlaylist: 'https://refy.design/demo/capa-playlist.webp',\n};\nconst media = {\n  tones: 'https://refy.design/demo/tons.mp3',\n};\nconst queue: MiniPlayerTrack[] = [\n  {\n    id: 'tones',\n    title: 'Four tones',\n    artist: 'Sound check',\n    artwork: photos.coverPlaylist,\n    src: media.tones,\n    duration: 10,\n  },\n  {\n    id: 'coast',\n    title: 'Morning on the coast',\n    artist: 'Field recordings',\n    artwork: photos.coverCoast,\n    duration: 214,\n  },\n  {\n    id: 'plateau',\n    title: 'High plateau',\n    artist: 'Field recordings',\n    artwork: photos.coverPlateau,\n    duration: 187,\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof MiniPlayer>,\n    'track' | 'position' | 'onNext' | 'onPrevious'\n  > = {\n    track: queue[2],\n    position: 'static',\n    onNext: () => undefined,\n    onPrevious: () => undefined,\n  };\n  return <MiniPlayer {...args} />;\n}"
+    }
+  ]
+}

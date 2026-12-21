@@ -1,8 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { axeSource } from "./support/axe";
 test.use({ screenshot: "off", trace: "off" });
 const story = `/iframe.html?id=fundamentos-playground--blocks&viewMode=story&globals=theme:refy;mode:light`;
-const axe = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
+const axe = axeSource;
 
 // Abre o template na vitrine e devolve o documento do iframe. Os textos do template ficam em
 // inglês; as mensagens dos componentes e os números (Intl) seguem o idioma do navegador (pt-BR).

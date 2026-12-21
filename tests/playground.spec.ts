@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { componentCatalog } from "../src/pages/PlaygroundPage/catalog";
-import { readFileSync } from "node:fs";
-const axe = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
+import { axeSource } from "./support/axe";
+const axe = axeSource;
 const url =
   "/iframe.html?id=verification-component-matrix--matriz&viewMode=story";
 const appUrl = "/iframe.html?id=fundamentos-playground--pagina&viewMode=story";

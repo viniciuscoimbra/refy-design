@@ -1,0 +1,219 @@
+{
+  "id": "DeliveryTracker",
+  "description": "Delivery tracking as in food and parcel apps: each stage with its time and the current one marked, the arrival window in the page locale, an optional map with the courier and the destination that also reads as text, and each change announced once.",
+  "usage": {
+    "howToUse": [
+      "Use it to follow an order after checkout, as in food and parcel apps: pass `stages` in order and the id of the stage it is in now in `current`. The ids \"placed\", \"preparing\", \"out-for-delivery\", \"arriving\" and \"delivered\" get a translated label; any other id needs its own `label`.",
+      "Give each stage that already happened a `time`; it shows as the hour in the page locale. Pass `timeZone` when the hours must follow the store or the customer and not the device.",
+      "Pass `eta` with `from` and `to` for the arrival window. Set `status` to \"delayed\" with a `note` saying why, \"cancelled\" to stop at the stage reached, or \"delivered\" to close every stage and show the delivery time.",
+      "Add `map` with `destination`, `courier` and `route` as [longitude, latitude]. Nothing is fetched: update the props as the courier moves. The courier and the destination are buttons that screen readers read with the distance, and a sentence under the map says the same in text.",
+      "Each change of `current` or `status` is announced once to screen readers; the first render says nothing. Leave the map out on screens where the stages are enough."
+    ],
+    "alternatives": [
+      "Milestones of a longer journey with descriptions: Timeline.",
+      "Steps the person moves through and can go back to: WizardStepper.",
+      "A history of what happened and who did it: EventTimeline."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves to the map, then to the destination and the courier markers."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "On a marker, calls `onMarkerSelect` with \"destination\" or \"courier\"."
+      }
+    ]
+  },
+  "collections": [
+    "commerce",
+    "geolocation"
+  ],
+  "publicName": "DeliveryTracker",
+  "selected": "Padrao",
+  "import": "import { DeliveryTracker } from '@refy-design/web';",
+  "composition": [
+    "Badge",
+    "D3Chart",
+    "StatusDot"
+  ],
+  "api": [
+    {
+      "name": "DeliveryTracker",
+      "props": [
+        {
+          "name": "stages",
+          "type": "DeliveryStage[]",
+          "required": true,
+          "description": "The stages, in order."
+        },
+        {
+          "name": "current",
+          "type": "string",
+          "required": true,
+          "description": "Id of the stage the delivery is in now. A change is announced once to screen readers."
+        },
+        {
+          "name": "mapHeight",
+          "defaultValue": "240",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Height of the map in pixels. Default 240."
+        },
+        {
+          "name": "status",
+          "defaultValue": "\"active\"",
+          "type": "DeliveryTrackerStatus | undefined",
+          "required": false,
+          "description": "State of the delivery. \"delivered\" closes every stage and hides the courier; \"cancelled\" stops at the stage reached. Default \"active\"."
+        },
+        {
+          "name": "eta",
+          "type": "DeliveryEta | undefined",
+          "required": false,
+          "description": "Arrival window. Shown while the order is on its way, also when it is delayed."
+        },
+        {
+          "name": "note",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Short reason shown under the headline, such as why it is late or cancelled."
+        },
+        {
+          "name": "map",
+          "type": "DeliveryMapData | undefined",
+          "required": false,
+          "description": "Map with the courier and the destination. Without it there is no map."
+        },
+        {
+          "name": "onMarkerSelect",
+          "type": "((marker: DeliveryMarker) => void) | undefined",
+          "required": false,
+          "description": "Called when a map marker is pressed."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the tracker. Default \"Delivery tracking\"."
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "BCP 47 tag for hours and distances. Default: the page language."
+        },
+        {
+          "name": "timeZone",
+          "type": "string | undefined",
+          "required": false,
+          "description": "IANA time zone of the hours, such as \"America/Sao_Paulo\". Default: the device zone."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import type { DeliveryMapData } from '@refy-design/web';\nimport type { DeliveryStage } from '@refy-design/web';\nimport { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst stages: DeliveryStage[] = [\n  { id: 'placed', time: at('19:02') },\n  { id: 'preparing', time: at('19:06') },\n  { id: 'out-for-delivery', time: at('19:24') },\n  { id: 'arriving' },\n  { id: 'delivered' },\n];\nconst eta = { from: at('19:40'), to: at('19:50') };\nconst route: DeliveryMapData['route'] = [\n  [-46.6588, -23.5614],\n  [-46.6561, -23.5629],\n  [-46.6532, -23.5611],\n  [-46.6497, -23.5634],\n  [-46.6468, -23.5652],\n];\nconst map: DeliveryMapData = {\n  route,\n  courier: [-46.6532, -23.5611],\n  destination: [-46.6468, -23.5652],\n  courierLabel: 'Sam',\n  destinationLabel: '12 Garden Street',\n};\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone'\n  > = { stages, current: 'out-for-delivery', eta, map, timeZone: zone };\n  return <DeliveryTracker {...args} />;\n}"
+    },
+    {
+      "id": "AoVivo",
+      "label": "Live updates",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport type { DeliveryMapData } from '@refy-design/web';\nimport type { DeliveryStage } from '@refy-design/web';\nimport { DeliveryTracker } from '@refy-design/web';\nimport { useState } from 'react';\nconst order = ['placed', 'preparing', 'out-for-delivery', 'arriving', 'delivered'];\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst stages: DeliveryStage[] = [\n  { id: 'placed', time: at('19:02') },\n  { id: 'preparing', time: at('19:06') },\n  { id: 'out-for-delivery', time: at('19:24') },\n  { id: 'arriving' },\n  { id: 'delivered' },\n];\nconst clock = ['19:02', '19:06', '19:24', '19:38', '19:47'];\nconst eta = { from: at('19:40'), to: at('19:50') };\nconst route: DeliveryMapData['route'] = [\n  [-46.6588, -23.5614],\n  [-46.6561, -23.5629],\n  [-46.6532, -23.5611],\n  [-46.6497, -23.5634],\n  [-46.6468, -23.5652],\n];\nconst map: DeliveryMapData = {\n  route,\n  courier: [-46.6532, -23.5611],\n  destination: [-46.6468, -23.5652],\n  courierLabel: 'Sam',\n  destinationLabel: '12 Garden Street',\n};\nconst courierPath = [route[0], route[0], route[2], route[3], route[4]];\nconst zone = 'America/Sao_Paulo';\nfunction LiveDemo() {\n  const [step, setStep] = useState(2);\n  const delivered = step === order.length - 1;\n  const live = stages.map((stage, index) => ({\n    id: stage.id,\n    time: index <= step ? at(clock[index]) : undefined,\n  }));\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <DeliveryTracker\n        stages={live}\n        current={order[step]}\n        status={delivered ? 'delivered' : 'active'}\n        eta={eta}\n        map={{ ...map, courier: courierPath[step] }}\n        timeZone={zone}\n      />\n      <div style={{ display: 'flex', gap: 'var(--space-2)' }}>\n        <Button\n          variant=\"secondary\"\n          disabled={delivered}\n          onClick={() => setStep((value) => Math.min(order.length - 1, value + 1))}\n        >\n          Next stage\n        </Button>\n        <Button variant=\"ghost\" onClick={() => setStep(2)}>\n          Start over\n        </Button>\n      </div>\n    </div>\n  );\n}\nexport function Example() {\n  return <LiveDemo />;\n}"
+    },
+    {
+      "id": "Atrasado",
+      "label": "Delayed",
+      "description": "",
+      "code": "import type { DeliveryMapData } from '@refy-design/web';\nimport type { DeliveryStage } from '@refy-design/web';\nimport { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst stages: DeliveryStage[] = [\n  { id: 'placed', time: at('19:02') },\n  { id: 'preparing', time: at('19:06') },\n  { id: 'out-for-delivery', time: at('19:24') },\n  { id: 'arriving' },\n  { id: 'delivered' },\n];\nconst route: DeliveryMapData['route'] = [\n  [-46.6588, -23.5614],\n  [-46.6561, -23.5629],\n  [-46.6532, -23.5611],\n  [-46.6497, -23.5634],\n  [-46.6468, -23.5652],\n];\nconst map: DeliveryMapData = {\n  route,\n  courier: [-46.6532, -23.5611],\n  destination: [-46.6468, -23.5652],\n  courierLabel: 'Sam',\n  destinationLabel: '12 Garden Street',\n};\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone' | 'status' | 'note'\n  > = {\n    stages,\n    current: 'out-for-delivery',\n    eta: { from: at('19:55'), to: at('20:10') },\n    map,\n    timeZone: zone,\n    status: 'delayed',\n    note: 'Heavy traffic on the way. Sorry for the wait.',\n  };\n  return <DeliveryTracker {...args} />;\n}"
+    },
+    {
+      "id": "Cancelado",
+      "label": "Cancelled",
+      "description": "",
+      "code": "import type { DeliveryMapData } from '@refy-design/web';\nimport type { DeliveryStage } from '@refy-design/web';\nimport { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst stages: DeliveryStage[] = [\n  { id: 'placed', time: at('19:02') },\n  { id: 'preparing', time: at('19:06') },\n  { id: 'out-for-delivery', time: at('19:24') },\n  { id: 'arriving' },\n  { id: 'delivered' },\n];\nconst eta = { from: at('19:40'), to: at('19:50') };\nconst route: DeliveryMapData['route'] = [\n  [-46.6588, -23.5614],\n  [-46.6561, -23.5629],\n  [-46.6532, -23.5611],\n  [-46.6497, -23.5634],\n  [-46.6468, -23.5652],\n];\nconst map: DeliveryMapData = {\n  route,\n  courier: [-46.6532, -23.5611],\n  destination: [-46.6468, -23.5652],\n  courierLabel: 'Sam',\n  destinationLabel: '12 Garden Street',\n};\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone' | 'status' | 'note'\n  > = {\n    stages: stages.map((stage, index) => (index > 1 ? { id: stage.id } : stage)),\n    current: 'preparing',\n    eta,\n    map,\n    timeZone: zone,\n    status: 'cancelled',\n    note: 'The store could not prepare your order. You will get a full refund.',\n  };\n  return <DeliveryTracker {...args} />;\n}"
+    },
+    {
+      "id": "Entregue",
+      "label": "Delivered",
+      "description": "",
+      "code": "import type { DeliveryMapData } from '@refy-design/web';\nimport type { DeliveryStage } from '@refy-design/web';\nimport { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst stages: DeliveryStage[] = [\n  { id: 'placed', time: at('19:02') },\n  { id: 'preparing', time: at('19:06') },\n  { id: 'out-for-delivery', time: at('19:24') },\n  { id: 'arriving' },\n  { id: 'delivered' },\n];\nconst clock = ['19:02', '19:06', '19:24', '19:38', '19:47'];\nconst eta = { from: at('19:40'), to: at('19:50') };\nconst route: DeliveryMapData['route'] = [\n  [-46.6588, -23.5614],\n  [-46.6561, -23.5629],\n  [-46.6532, -23.5611],\n  [-46.6497, -23.5634],\n  [-46.6468, -23.5652],\n];\nconst map: DeliveryMapData = {\n  route,\n  courier: [-46.6532, -23.5611],\n  destination: [-46.6468, -23.5652],\n  courierLabel: 'Sam',\n  destinationLabel: '12 Garden Street',\n};\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone' | 'status'\n  > = {\n    stages: stages.map((stage, index) => ({ id: stage.id, time: at(clock[index]) })),\n    current: 'delivered',\n    eta,\n    map,\n    timeZone: zone,\n    status: 'delivered',\n  };\n  return <DeliveryTracker {...args} />;\n}"
+    },
+    {
+      "id": "SemMapa",
+      "label": "Without map",
+      "description": "",
+      "code": "import { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone'\n  > = {\n    stages: [\n      { id: 'placed', label: 'Order confirmed', time: at('10:15') },\n      { id: 'preparing', label: 'Packing your items', time: at('10:40') },\n      { id: 'shipped', label: 'Handed to the carrier' },\n      { id: 'delivered' },\n    ],\n    current: 'preparing',\n    eta: { from: at('15:00'), to: at('18:00') },\n    map: undefined,\n    timeZone: zone,\n  };\n  return <DeliveryTracker {...args} />;\n}"
+    }
+  ]
+}

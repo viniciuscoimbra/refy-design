@@ -1,0 +1,318 @@
+{
+  "id": "MaskedValue",
+  "description": "A sensitive value, such as a balance or a card number, with an eye button that hides and shows it, alone or for a whole group, without the width jumping.",
+  "usage": {
+    "howToUse": [
+      "Use it for a value people may not want others to see on their screen: an account balance, a card number, an income figure.",
+      "Give `label` the name of the value (\"balance\"): the eye button reads \"Show balance\" and is pressed while the value shows.",
+      "Pass a number with `currency` to format it as money in the page locale; the mask keeps the symbol (\"R$ ••••\"). A string is shown as is; set `mask` for a card (\"•••• 4242\").",
+      "While hidden, the value is not on the page at all and screen readers hear \"Value hidden\". The width stays the same in both states.",
+      "Keep the state with `visible` and `onVisibleChange` to remember it between visits, or start it with `defaultVisible`.",
+      "Wrap several values in MaskedValueGroup to hide and show them with one button; the values inside drop their own button."
+    ],
+    "alternatives": [
+      "A password being typed: PasswordInput.",
+      "A number that is never secret: Stat or plain text.",
+      "A long text shortened until people ask for more: Truncate."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves to the eye button."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Shows or hides the value."
+      }
+    ]
+  },
+  "collections": [
+    "finance"
+  ],
+  "publicName": "MaskedValue",
+  "selected": "Padrao",
+  "import": "import { MaskedValue } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "MaskedValue",
+      "props": [
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true,
+          "description": "The value. A number is formatted in the page locale (as money with `currency`); a string is shown as is."
+        },
+        {
+          "name": "currency",
+          "type": "string | undefined",
+          "required": false,
+          "description": "ISO 4217 code, e.g. \"BRL\". Formats a number as money and keeps the symbol in the mask: \"R$ ••••\"."
+        },
+        {
+          "name": "formatOptions",
+          "type": "NumberFormatOptions | undefined",
+          "required": false,
+          "description": "Extra `Intl.NumberFormat` options for a number, e.g. `{ maximumFractionDigits: 0 }`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What the value is, e.g. \"balance\". Names the eye button: \"Show balance\"."
+        },
+        {
+          "name": "visible",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Whether the value shows (controlled). Inside a MaskedValueGroup the group decides."
+        },
+        {
+          "name": "defaultVisible",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Whether the value starts shown when `visible` is not controlled. Default `false`."
+        },
+        {
+          "name": "onVisibleChange",
+          "type": "((visible: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called with the new state when the eye button is pressed."
+        },
+        {
+          "name": "mask",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text shown in place of the value when hidden. Default: \"••••\", with the currency symbol when there is one."
+        },
+        {
+          "name": "toggle",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the eye button next to the value. Default `true`, and `false` inside a MaskedValueGroup, whose single button controls every value."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "MaskedValueSize | undefined",
+          "required": false,
+          "description": "Text size: \"lg\" for the main balance of a screen. Default \"md\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    },
+    {
+      "name": "MaskedValueGroup",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What the values are, e.g. \"balances\". Names the group's eye button: \"Show balances\"."
+        },
+        {
+          "name": "visible",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Whether the values show (controlled)."
+        },
+        {
+          "name": "defaultVisible",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Whether the values start shown when `visible` is not controlled. Default `false`."
+        },
+        {
+          "name": "onVisibleChange",
+          "type": "((visible: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called with the new state when the group's eye button is pressed."
+        },
+        {
+          "name": "togglePlacement",
+          "defaultValue": "\"start\"",
+          "type": "\"none\" | \"start\" | \"end\" | undefined",
+          "required": false,
+          "description": "Where the group's eye button goes: before or after the values, or \"none\" to draw your own with `useMaskedValueGroup`. Default \"start\"."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The content, with one or more MaskedValue anywhere inside."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { MaskedValue } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof MaskedValue>,\n    'value' | 'currency' | 'label'\n  > = { value: 12480.5, currency: 'USD', label: 'balance' };\n  return <MaskedValue {...args} />;\n}"
+    },
+    {
+      "id": "SaldoPrincipal",
+      "label": "Main balance",
+      "description": "",
+      "code": "import { MaskedValue } from '@refy-design/web';\nconst caption = {\n  margin: 0,\n  fontSize: 'var(--text-sm)',\n  color: 'var(--ink-2)',\n} as const;\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-1)' }}>\n      <p style={caption}>Available balance</p>\n      <MaskedValue\n        value={84213.07}\n        currency=\"USD\"\n        label=\"balance\"\n        size=\"lg\"\n        defaultVisible\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Cartao",
+      "label": "Card number",
+      "description": "",
+      "code": "import { MaskedValue } from '@refy-design/web';\nconst caption = {\n  margin: 0,\n  fontSize: 'var(--text-sm)',\n  color: 'var(--ink-2)',\n} as const;\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-1)' }}>\n      <p style={caption}>Corporate card</p>\n      <MaskedValue value=\"4242 4242 4242 4242\" mask=\"•••• 4242\" label=\"card number\" />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Grupo",
+      "label": "Group",
+      "description": "",
+      "code": "import { MaskedValue } from '@refy-design/web';\nimport { MaskedValueGroup } from '@refy-design/web';\nfunction GroupDemo() {\n  const rows = [\n    { name: 'Checking', value: 12480.5 },\n    { name: 'Savings', value: 40210 },\n    { name: 'Credit card bill', value: -1320.75 },\n  ];\n  return (\n    <MaskedValueGroup label=\"balances\">\n      <dl\n        style={{\n          display: 'grid',\n          gridTemplateColumns: 'auto auto',\n          gap: 'var(--space-2) var(--space-6)',\n          margin: 0,\n        }}\n      >\n        {rows.map((row) => (\n          <div key={row.name} style={{ display: 'contents' }}>\n            <dt style={{ color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}>\n              {row.name}\n            </dt>\n            <dd style={{ margin: 0, textAlign: 'end' }}>\n              <MaskedValue value={row.value} currency=\"USD\" label={row.name} />\n            </dd>\n          </div>\n        ))}\n      </dl>\n    </MaskedValueGroup>\n  );\n}\nexport function Example() {\n  return <GroupDemo />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "",
+      "code": "import { MaskedValue } from '@refy-design/web';\nimport { useState } from 'react';\nconst caption = {\n  margin: 0,\n  fontSize: 'var(--text-sm)',\n  color: 'var(--ink-2)',\n} as const;\nfunction ControlledDemo() {\n  const [visible, setVisible] = useState(false);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>\n      <MaskedValue\n        value={2750}\n        currency=\"USD\"\n        label=\"monthly income\"\n        visible={visible}\n        onVisibleChange={setVisible}\n      />\n      <p style={caption}>\n        {visible ? 'The value is showing.' : 'The value is hidden.'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledDemo />;\n}"
+    },
+    {
+      "id": "Idiomas",
+      "label": "Locales",
+      "description": "",
+      "code": "import { LocaleProvider } from '@refy-design/web';\nimport { MaskedValue } from '@refy-design/web';\nconst caption = {\n  margin: 0,\n  fontSize: 'var(--text-sm)',\n  color: 'var(--ink-2)',\n} as const;\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      {[\n        { locale: 'en-US', currency: 'USD', label: 'balance' },\n        { locale: 'pt-BR', currency: 'BRL', label: 'saldo' },\n        { locale: 'es-ES', currency: 'EUR', label: 'saldo' },\n      ].map(({ locale, currency, label }) => (\n        <div\n          key={locale}\n          lang={locale}\n          style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}\n        >\n          <span style={{ ...caption, minWidth: 48 }}>{locale}</span>\n          <LocaleProvider locale={locale}>\n            <MaskedValue value={1234.56} currency={currency} label={label} />\n          </LocaleProvider>\n        </div>\n      ))}\n    </div>\n  );\n}"
+    }
+  ]
+}

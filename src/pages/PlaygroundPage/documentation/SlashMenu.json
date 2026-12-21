@@ -1,0 +1,212 @@
+{
+  "id": "SlashMenu",
+  "description": "Menu of blocks opened by \"/\" at the start of a line, as in document editors: it filters as you type, moves with the arrow keys and works over a plain field or inside RichTextEditor.",
+  "usage": {
+    "howToUse": [
+      "Use it where people write structured notes in a plain field: \"/\" at the start of a line, or after a space, opens the list of blocks.",
+      "Pass the entries in `items`. An entry with `block` becomes its markdown (\"## \" for a heading, \"- \" for a list); give `insert` for your own text, such as a date or a signature.",
+      "Group entries with `group` and add `keywords` so \"/title\" also finds \"Heading\". The search ignores accents and case.",
+      "React to the choice with `onSelect`; keep the text with `value` and `onChange`, or start it with `defaultValue`.",
+      "Inside a formatted editor, pass the same entries to `slashItems` of RichTextEditor, which applies the block itself."
+    ],
+    "alternatives": [
+      "Formatting with bold, links and lists as people type: RichTextEditor.",
+      "People or channels after \"@\": Mentions.",
+      "A palette of app commands opened from anywhere: Command."
+    ],
+    "keyboard": [
+      {
+        "keys": "`/`",
+        "action": "Opens the list at the start of a line or after a space; what follows filters it."
+      },
+      {
+        "keys": "`↓` `↑`",
+        "action": "Moves between entries."
+      },
+      {
+        "keys": "`Enter` / `Tab`",
+        "action": "Puts the highlighted entry in place of \"/text\"."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Closes the list and keeps the text."
+      }
+    ]
+  },
+  "collections": [
+    "content"
+  ],
+  "publicName": "SlashMenu",
+  "selected": "Padrao",
+  "import": "import { SlashMenu } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "SlashMenu",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the outer wrapper."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label above the field, also its accessible name. E.g. \"Notes\"."
+        },
+        {
+          "name": "items",
+          "type": "SlashMenuItem[]",
+          "required": true,
+          "description": "Entries offered after \"/\", filtered by what is typed after it, ignoring accents and case."
+        },
+        {
+          "name": "onSelect",
+          "type": "((item: SlashMenuItem) => void) | undefined",
+          "required": false,
+          "description": "Called with the chosen entry, after \"/text\" was replaced."
+        },
+        {
+          "name": "value",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Controlled text."
+        },
+        {
+          "name": "defaultValue",
+          "defaultValue": "\"\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Initial text (uncontrolled)."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": "Called on every change with the text."
+        },
+        {
+          "name": "maxResults",
+          "defaultValue": "8",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Most entries shown at once. Default 8."
+        },
+        {
+          "name": "rows",
+          "defaultValue": "4",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Visible lines before the field scrolls. Default 4."
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text shown while the field is empty."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text below the field."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the field."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLTextAreaElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { SlashMenu } from '@refy-design/web';\nimport type { SlashMenuItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst items: SlashMenuItem[] = [\n  {\n    id: 'heading',\n    label: 'Heading',\n    description: 'Big section title',\n    block: 'heading',\n    keywords: 'title h2',\n    icon: icon('M6 4v16M18 4v16M6 12h12'),\n  },\n  {\n    id: 'subheading',\n    label: 'Subheading',\n    description: 'Smaller title',\n    block: 'subheading',\n    keywords: 'title h3',\n    icon: icon('M7 6v12M15 6v12M7 12h8'),\n  },\n  {\n    id: 'bullets',\n    label: 'Bulleted list',\n    description: 'List with dots',\n    block: 'bulletList',\n    icon: icon('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'),\n  },\n  {\n    id: 'numbers',\n    label: 'Numbered list',\n    description: 'List with numbers',\n    block: 'orderedList',\n    icon: icon('M10 6h10M10 12h10M10 18h10M4 6h1v4M4 10h2'),\n  },\n  {\n    id: 'quote',\n    label: 'Quote',\n    description: 'Highlighted citation',\n    block: 'quote',\n    icon: icon('M6 17h3l2-4V7H5v6h3M14 17h3l2-4V7h-6v6h3'),\n  },\n  {\n    id: 'divider',\n    label: 'Divider',\n    description: 'Line between sections',\n    block: 'divider',\n    icon: icon('M4 12h16'),\n  },\n];\nfunction WithLog(props: Partial<React.ComponentProps<typeof SlashMenu>>) {\n  const [last, setLast] = useState<string | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <SlashMenu\n        label=\"Notes\"\n        items={items}\n        {...props}\n        onSelect={(item) => setLast(item.label)}\n      />\n      <p\n        style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--ink-2)' }}\n        data-last-choice=\"\"\n      >\n        Last block: {last ?? 'none'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SlashMenu>,\n    'label' | 'items' | 'placeholder' | 'hint'\n  > = {\n    label: 'Notes',\n    items,\n    placeholder: 'Type / for blocks',\n    hint: 'Type / at the start of a line to add a heading, a list or a quote.',\n  };\n  return <WithLog {...args} />;\n}"
+    },
+    {
+      "id": "Grupos",
+      "label": "Groups",
+      "description": "",
+      "code": "import { SlashMenu } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SlashMenu>,\n    'label' | 'items' | 'placeholder' | 'hint'\n  > = {\n    label: 'Notes',\n    items: [\n      {\n        id: 'text',\n        label: 'Text',\n        description: 'Plain paragraph',\n        block: 'paragraph',\n        group: 'Basic',\n      },\n      {\n        id: 'heading',\n        label: 'Heading',\n        description: 'Big section title',\n        block: 'heading',\n        group: 'Basic',\n      },\n      { id: 'bullets', label: 'Bulleted list', block: 'bulletList', group: 'Lists' },\n      { id: 'numbers', label: 'Numbered list', block: 'orderedList', group: 'Lists' },\n      {\n        id: 'todo',\n        label: 'To-do',\n        description: 'Item to check off',\n        insert: '- [ ] ',\n        keywords: 'task checkbox',\n        group: 'Lists',\n      },\n    ],\n    placeholder: 'Type / for blocks',\n    hint: 'Type / at the start of a line to add a heading, a list or a quote.',\n  };\n  return <SlashMenu {...args} />;\n}"
+    },
+    {
+      "id": "Personalizado",
+      "label": "Custom entries",
+      "description": "",
+      "code": "import { SlashMenu } from '@refy-design/web';\nimport type { SlashMenuItem } from '@refy-design/web';\nimport { useLocale } from '@refy-design/web';\nimport { useState } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst items: SlashMenuItem[] = [\n  {\n    id: 'heading',\n    label: 'Heading',\n    description: 'Big section title',\n    block: 'heading',\n    keywords: 'title h2',\n    icon: icon('M6 4v16M18 4v16M6 12h12'),\n  },\n  {\n    id: 'subheading',\n    label: 'Subheading',\n    description: 'Smaller title',\n    block: 'subheading',\n    keywords: 'title h3',\n    icon: icon('M7 6v12M15 6v12M7 12h8'),\n  },\n  {\n    id: 'bullets',\n    label: 'Bulleted list',\n    description: 'List with dots',\n    block: 'bulletList',\n    icon: icon('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'),\n  },\n  {\n    id: 'numbers',\n    label: 'Numbered list',\n    description: 'List with numbers',\n    block: 'orderedList',\n    icon: icon('M10 6h10M10 12h10M10 18h10M4 6h1v4M4 10h2'),\n  },\n  {\n    id: 'quote',\n    label: 'Quote',\n    description: 'Highlighted citation',\n    block: 'quote',\n    icon: icon('M6 17h3l2-4V7H5v6h3M14 17h3l2-4V7h-6v6h3'),\n  },\n  {\n    id: 'divider',\n    label: 'Divider',\n    description: 'Line between sections',\n    block: 'divider',\n    icon: icon('M4 12h16'),\n  },\n];\nfunction WithLog(props: Partial<React.ComponentProps<typeof SlashMenu>>) {\n  const [last, setLast] = useState<string | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <SlashMenu\n        label=\"Notes\"\n        items={items}\n        {...props}\n        onSelect={(item) => setLast(item.label)}\n      />\n      <p\n        style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--ink-2)' }}\n        data-last-choice=\"\"\n      >\n        Last block: {last ?? 'none'}\n      </p>\n    </div>\n  );\n}\nfunction DateDemo() {\n  const locale = useLocale();\n  const today = new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(\n    new Date(),\n  );\n  return (\n    <WithLog\n      label=\"Meeting notes\"\n      placeholder=\"Type /date\"\n      hint=\"Try /date or /signature.\"\n      items={[\n        {\n          id: 'date',\n          label: \"Today's date\",\n          description: today,\n          insert: `${today} `,\n          keywords: 'date day',\n        },\n        {\n          id: 'signature',\n          label: 'Signature',\n          description: 'Your name and role',\n          insert: '— Ana Souza, Product design',\n          keywords: 'sign name',\n        },\n        ...items,\n      ]}\n    />\n  );\n}\nexport function Example() {\n  return <DateDemo />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "",
+      "code": "import { SlashMenu } from '@refy-design/web';\nimport type { SlashMenuItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst items: SlashMenuItem[] = [\n  {\n    id: 'heading',\n    label: 'Heading',\n    description: 'Big section title',\n    block: 'heading',\n    keywords: 'title h2',\n    icon: icon('M6 4v16M18 4v16M6 12h12'),\n  },\n  {\n    id: 'subheading',\n    label: 'Subheading',\n    description: 'Smaller title',\n    block: 'subheading',\n    keywords: 'title h3',\n    icon: icon('M7 6v12M15 6v12M7 12h8'),\n  },\n  {\n    id: 'bullets',\n    label: 'Bulleted list',\n    description: 'List with dots',\n    block: 'bulletList',\n    icon: icon('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'),\n  },\n  {\n    id: 'numbers',\n    label: 'Numbered list',\n    description: 'List with numbers',\n    block: 'orderedList',\n    icon: icon('M10 6h10M10 12h10M10 18h10M4 6h1v4M4 10h2'),\n  },\n  {\n    id: 'quote',\n    label: 'Quote',\n    description: 'Highlighted citation',\n    block: 'quote',\n    icon: icon('M6 17h3l2-4V7H5v6h3M14 17h3l2-4V7h-6v6h3'),\n  },\n  {\n    id: 'divider',\n    label: 'Divider',\n    description: 'Line between sections',\n    block: 'divider',\n    icon: icon('M4 12h16'),\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SlashMenu>,\n    'label' | 'items' | 'placeholder' | 'hint'\n  > = {\n    label: 'Notes',\n    items,\n    placeholder: 'Type / for blocks',\n    hint: 'Type / at the start of a line to add a heading, a list or a quote.',\n  };\n  const [text, setText] = useState('## Weekly review\\n\\n');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <SlashMenu {...args} value={text} onChange={setText} />\n      <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--ink-2)' }}>\n        {text.length} characters\n      </p>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Desligado",
+      "label": "Disabled",
+      "description": "",
+      "code": "import { SlashMenu } from '@refy-design/web';\nimport type { SlashMenuItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst items: SlashMenuItem[] = [\n  {\n    id: 'heading',\n    label: 'Heading',\n    description: 'Big section title',\n    block: 'heading',\n    keywords: 'title h2',\n    icon: icon('M6 4v16M18 4v16M6 12h12'),\n  },\n  {\n    id: 'subheading',\n    label: 'Subheading',\n    description: 'Smaller title',\n    block: 'subheading',\n    keywords: 'title h3',\n    icon: icon('M7 6v12M15 6v12M7 12h8'),\n  },\n  {\n    id: 'bullets',\n    label: 'Bulleted list',\n    description: 'List with dots',\n    block: 'bulletList',\n    icon: icon('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'),\n  },\n  {\n    id: 'numbers',\n    label: 'Numbered list',\n    description: 'List with numbers',\n    block: 'orderedList',\n    icon: icon('M10 6h10M10 12h10M10 18h10M4 6h1v4M4 10h2'),\n  },\n  {\n    id: 'quote',\n    label: 'Quote',\n    description: 'Highlighted citation',\n    block: 'quote',\n    icon: icon('M6 17h3l2-4V7H5v6h3M14 17h3l2-4V7h-6v6h3'),\n  },\n  {\n    id: 'divider',\n    label: 'Divider',\n    description: 'Line between sections',\n    block: 'divider',\n    icon: icon('M4 12h16'),\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SlashMenu>,\n    'label' | 'items' | 'placeholder' | 'hint' | 'disabled' | 'defaultValue'\n  > = {\n    label: 'Notes',\n    items,\n    placeholder: 'Type / for blocks',\n    hint: 'Type / at the start of a line to add a heading, a list or a quote.',\n    disabled: true,\n    defaultValue: 'Notes are locked while the review is open.',\n  };\n  return <SlashMenu {...args} />;\n}"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "RichTextEditor",
+  "description": "Text editor with bold, italic, lists, links and @mentions, as in issue trackers and help desks: a toolbar moved through with the arrow keys, Ctrl or Cmd + B, I and K, and output in clean HTML and in markdown.",
+  "usage": {
+    "howToUse": [
+      "Use it for text that needs a little formatting: a task description, a support reply, a release note. Give `label` the name of the text.",
+      "Read `onChange`: it gives `html`, already cleaned, and `markdown`. Store one of them; show the HTML as is, or send the markdown to tools that read it.",
+      "Start with `defaultValue` or keep it in your state with `value`. Both take HTML, which is cleaned first: scripts, event attributes and links that are not http, https or mailto are removed. Pasted text is cleaned the same way.",
+      "Choose the buttons with `formats`; pass `mentionOptions` for \"@\" and `slashItems` for \"/\" at the start of a line, as in SlashMenu.",
+      "Use `readOnly` to show saved text with the same look, and `disabled` while it cannot be changed. Show problems with `error`."
+    ],
+    "alternatives": [
+      "Plain text with no formatting: Textarea.",
+      "Plain text with \"@\" mentions only: Mentions.",
+      "A short title edited in place: InlineEdit."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves from the toolbar to the text, in one stop each."
+      },
+      {
+        "keys": "`←` `→` / `Home` `End`",
+        "action": "Moves between the toolbar buttons."
+      },
+      {
+        "keys": "`Ctrl` / `Cmd` + `B`",
+        "action": "Turns bold on or off for the selection."
+      },
+      {
+        "keys": "`Ctrl` / `Cmd` + `I`",
+        "action": "Turns italic on or off for the selection."
+      },
+      {
+        "keys": "`Ctrl` / `Cmd` + `K`",
+        "action": "Opens the link field; `Enter` applies it and `Esc` goes back to the text."
+      },
+      {
+        "keys": "`@` / `/`",
+        "action": "Opens the people or the blocks; `↓` `↑` move, `Enter` or `Tab` choose and `Esc` closes."
+      }
+    ]
+  },
+  "collections": [
+    "content",
+    "conversation"
+  ],
+  "publicName": "RichTextEditor",
+  "selected": "Padrao",
+  "import": "import { RichTextEditor } from '@refy-design/web';",
+  "composition": [
+    "Avatar",
+    "Button",
+    "Input"
+  ],
+  "api": [
+    {
+      "name": "RichTextEditor",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the outer wrapper."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label above the editor, also its accessible name. E.g. \"Description\"."
+        },
+        {
+          "name": "value",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Controlled HTML. It is cleaned before it is shown."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Initial HTML (uncontrolled). It is cleaned before it is shown."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: RichTextValue) => void) | undefined",
+          "required": false,
+          "description": "Called on every change with the clean HTML and the markdown."
+        },
+        {
+          "name": "formats",
+          "defaultValue": "ALL_FORMATS",
+          "type": "RichTextFormat[] | undefined",
+          "required": false,
+          "description": "Toolbar buttons, in order. Default: all of bold, italic, bulletList, orderedList and link."
+        },
+        {
+          "name": "mentionOptions",
+          "type": "MentionOption[] | undefined",
+          "required": false,
+          "description": "People offered after \"@\". The chosen name becomes a mention."
+        },
+        {
+          "name": "slashItems",
+          "type": "SlashMenuItem[] | undefined",
+          "required": false,
+          "description": "Entries offered after \"/\" at the start of a line, as in SlashMenu. Entries with `block` change the line."
+        },
+        {
+          "name": "onSlashSelect",
+          "type": "((item: SlashMenuItem) => void) | undefined",
+          "required": false,
+          "description": "Called with the slash entry the person chose."
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text shown while the editor is empty."
+        },
+        {
+          "name": "rows",
+          "defaultValue": "4",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Visible lines before the editor grows. Default 4."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text below the editor."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error below the editor; colors the border."
+        },
+        {
+          "name": "readOnly",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the text without letting it be changed; the toolbar is hidden."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the editor and the toolbar."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { RichTextEditor } from '@refy-design/web';\nimport type { RichTextValue } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nfunction WithOutput(props: Partial<React.ComponentProps<typeof RichTextEditor>>) {\n  const [value, setValue] = useState<RichTextValue | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <RichTextEditor label=\"Description\" {...props} onChange={setValue} />\n      <section\n        aria-label=\"Output\"\n        style={{\n          display: 'grid',\n          gap: 'var(--space-2)',\n          fontSize: 'var(--text-xs)',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <strong>HTML</strong>\n        <pre\n          data-output=\"html\"\n          style={{\n            margin: 0,\n            whiteSpace: 'pre-wrap',\n            wordBreak: 'break-word',\n            fontFamily: 'var(--font-mono)',\n          }}\n        >\n          {value?.html ?? '—'}\n        </pre>\n        <strong>Markdown</strong>\n        <pre\n          data-output=\"markdown\"\n          style={{\n            margin: 0,\n            whiteSpace: 'pre-wrap',\n            wordBreak: 'break-word',\n            fontFamily: 'var(--font-mono)',\n          }}\n        >\n          {value?.markdown ?? '—'}\n        </pre>\n      </section>\n    </div>\n  );\n}\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RichTextEditor>,\n    'label' | 'placeholder' | 'defaultValue'\n  > = {\n    label: 'Description',\n    placeholder: 'Write a description…',\n    defaultValue:\n      '<p>The launch moves to <strong>next Tuesday</strong>. Read the <a href=\"https://example.com/plan\">updated plan</a> before the review.</p><ul><li>Confirm the venue</li><li>Send the invitations</li></ul>',\n  };\n  return <WithOutput {...args} />;\n}"
+    },
+    {
+      "id": "MencoesEBlocos",
+      "label": "Mentions and blocks",
+      "description": "",
+      "code": "import { RichTextEditor } from '@refy-design/web';\nimport type { RichTextValue } from '@refy-design/web';\nimport type { SlashMenuItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nfunction WithOutput(props: Partial<React.ComponentProps<typeof RichTextEditor>>) {\n  const [value, setValue] = useState<RichTextValue | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <RichTextEditor label=\"Description\" {...props} onChange={setValue} />\n      <section\n        aria-label=\"Output\"\n        style={{\n          display: 'grid',\n          gap: 'var(--space-2)',\n          fontSize: 'var(--text-xs)',\n          color: 'var(--ink-2)',\n        }}\n      >\n        <strong>HTML</strong>\n        <pre\n          data-output=\"html\"\n          style={{\n            margin: 0,\n            whiteSpace: 'pre-wrap',\n            wordBreak: 'break-word',\n            fontFamily: 'var(--font-mono)',\n          }}\n        >\n          {value?.html ?? '—'}\n        </pre>\n        <strong>Markdown</strong>\n        <pre\n          data-output=\"markdown\"\n          style={{\n            margin: 0,\n            whiteSpace: 'pre-wrap',\n            wordBreak: 'break-word',\n            fontFamily: 'var(--font-mono)',\n          }}\n        >\n          {value?.markdown ?? '—'}\n        </pre>\n      </section>\n    </div>\n  );\n}\nconst people = [\n  { id: 'ana', label: 'Ana Souza', description: 'Product design' },\n  { id: 'bruno', label: 'Bruno Lima', description: 'Engineering' },\n  { id: 'carla', label: 'Carla Mendes', description: 'Marketing' },\n  { id: 'diego', label: 'Diego Rocha', description: 'Support' },\n];\nconst blocks: SlashMenuItem[] = [\n  {\n    id: 'text',\n    label: 'Text',\n    description: 'Plain paragraph',\n    block: 'paragraph',\n    group: 'Basic',\n  },\n  {\n    id: 'heading',\n    label: 'Heading',\n    description: 'Big section title',\n    block: 'heading',\n    keywords: 'title h2',\n    group: 'Basic',\n  },\n  {\n    id: 'subheading',\n    label: 'Subheading',\n    description: 'Smaller title',\n    block: 'subheading',\n    keywords: 'title h3',\n    group: 'Basic',\n  },\n  {\n    id: 'bullets',\n    label: 'Bulleted list',\n    description: 'List with dots',\n    block: 'bulletList',\n    group: 'Lists',\n  },\n  {\n    id: 'numbers',\n    label: 'Numbered list',\n    description: 'List with numbers',\n    block: 'orderedList',\n    group: 'Lists',\n  },\n  {\n    id: 'quote',\n    label: 'Quote',\n    description: 'Highlighted citation',\n    block: 'quote',\n    group: 'Other',\n  },\n  {\n    id: 'divider',\n    label: 'Divider',\n    description: 'Line between sections',\n    block: 'divider',\n    group: 'Other',\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RichTextEditor>,\n    'label' | 'placeholder' | 'defaultValue' | 'hint' | 'mentionOptions' | 'slashItems'\n  > = {\n    label: 'Update',\n    placeholder: 'Type @ to mention someone or / for blocks',\n    defaultValue: '',\n    hint: 'Type @ to mention a teammate, / at the start of a line for a heading, list or quote.',\n    mentionOptions: people,\n    slashItems: blocks,\n  };\n  return <WithOutput {...args} />;\n}"
+    },
+    {
+      "id": "Vazio",
+      "label": "Empty",
+      "description": "",
+      "code": "import { RichTextEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RichTextEditor>,\n    'label' | 'placeholder' | 'defaultValue' | 'hint'\n  > = {\n    label: 'Description',\n    placeholder: 'Write a description…',\n    defaultValue: '',\n    hint: 'Ctrl or Cmd + B, I and K format the selection.',\n  };\n  return <RichTextEditor {...args} />;\n}"
+    },
+    {
+      "id": "FormatosBasicos",
+      "label": "Basic formats",
+      "description": "",
+      "code": "import { RichTextEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RichTextEditor>,\n    'label' | 'placeholder' | 'defaultValue' | 'formats' | 'rows'\n  > = {\n    label: 'Comment',\n    placeholder: 'Leave a comment',\n    defaultValue: '',\n    formats: ['bold', 'italic', 'link'],\n    rows: 3,\n  };\n  return <RichTextEditor {...args} />;\n}"
+    },
+    {
+      "id": "SomenteLeitura",
+      "label": "Read only",
+      "description": "",
+      "code": "import { RichTextEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RichTextEditor>,\n    'label' | 'placeholder' | 'defaultValue' | 'readOnly'\n  > = {\n    label: 'Description',\n    placeholder: 'Write a description…',\n    defaultValue:\n      '<p>The launch moves to <strong>next Tuesday</strong>. Read the <a href=\"https://example.com/plan\">updated plan</a> before the review.</p><ul><li>Confirm the venue</li><li>Send the invitations</li></ul>',\n    readOnly: true,\n  };\n  return <RichTextEditor {...args} />;\n}"
+    },
+    {
+      "id": "ComErro",
+      "label": "Error",
+      "description": "",
+      "code": "import { RichTextEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RichTextEditor>,\n    'label' | 'placeholder' | 'defaultValue' | 'error'\n  > = {\n    label: 'Description',\n    placeholder: 'Write a description…',\n    defaultValue: '',\n    error: 'Add at least one sentence about the change.',\n  };\n  return <RichTextEditor {...args} />;\n}"
+    },
+    {
+      "id": "Desligado",
+      "label": "Disabled",
+      "description": "",
+      "code": "import { RichTextEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RichTextEditor>,\n    'label' | 'placeholder' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Description',\n    placeholder: 'Write a description…',\n    defaultValue:\n      '<p>The launch moves to <strong>next Tuesday</strong>. Read the <a href=\"https://example.com/plan\">updated plan</a> before the review.</p><ul><li>Confirm the venue</li><li>Send the invitations</li></ul>',\n    disabled: true,\n  };\n  return <RichTextEditor {...args} />;\n}"
+    }
+  ]
+}
