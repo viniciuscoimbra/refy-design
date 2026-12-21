@@ -267,6 +267,9 @@ test("playlist-01: arrastar uma faixa pela alça muda a ordem e mantém curtir e
   await page.mouse.down();
   await page.mouse.move(from.x + from.width / 2, target.y + target.height * 0.75, { steps: 12 });
   await expect(frame.locator("[data-drop]")).toHaveCount(1);
+  // Solta só quando o marcador chegou ao destino: com a máquina ocupada, os últimos movimentos
+  // do ponteiro chegavam depois, e soltar com o marcador ainda no lugar de origem não mudava nada.
+  await expect(frame.locator("[data-drop='before']")).toContainText("Little by little");
   await page.mouse.up();
   await expect.poll(() => trackOrder(frame)).toEqual(["Open window", "City lights", "Low tide", "Little by little", "Windy afternoon", "End of the workday"]);
   await expect(frame.locator("[data-drop]")).toHaveCount(0);

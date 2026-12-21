@@ -6,6 +6,14 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.19.1] - 2026-12-21
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.10.0, and `@refy-design/a2ui` stays at 0.3.0; web only: a fix in a site template, with no change to the components.
+
+### Fixed
+
+- `bank-01` template: the recent activity list takes the content width again. At desktop widths it shrank to its widest word and each name broke one letter per line; the eye button now lines up with the cards.
+
 ## [1.19.0] - 2026-12-20
 
 Mobile: `@refy-design/mobile` follows at 1.10.0 with the same seven families. `@refy-design/a2ui` goes to 0.3.0.

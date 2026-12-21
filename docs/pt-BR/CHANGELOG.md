@@ -6,6 +6,14 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.19.1] - 2026-12-21
+
+Mobile: o `@refy-design/mobile` não acompanha e fica na 1.10.0, e o `@refy-design/a2ui` fica na 0.3.0; só web: uma correção num template do site, sem mudança nos componentes.
+
+### Corrigido
+
+- Template `bank-01`: a lista de movimentações volta a ocupar a largura do conteúdo. No desktop ela encolhia até a palavra mais larga e cada nome quebrava uma letra por linha; o botão do olho agora fica alinhado aos cartões.
+
 ## [1.19.0] - 2026-12-20
 
 Mobile: o `@refy-design/mobile` acompanha na 1.10.0, com as mesmas sete famílias. O `@refy-design/a2ui` vai para 0.3.0.

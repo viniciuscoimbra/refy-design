@@ -24,14 +24,18 @@
   font-weight: var(--weight-semi);
   line-height: 1.2;
 }
-/* The group's eye button comes first and sits on the right, above the cards. */
-.money {
+/* The group's eye button comes first and sits on the right, above the cards. The group's own CSS
+   aligns its children to the start; here every row takes the full width, so the activity list does
+   not shrink to its widest word and the eye lines up with the cards' right edge. Two classes, so the
+   rule wins whatever order the stylesheets load in. */
+.page .money {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: var(--space-5);
   min-width: 0;
 }
-.money > :first-child {
+.page .money > :first-child {
   align-self: flex-end;
 }
 .cards {

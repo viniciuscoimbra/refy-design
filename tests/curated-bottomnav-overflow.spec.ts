@@ -28,10 +28,13 @@ const contrast = (a: string, b: string) => {
 };
 const visibleItems = (page: Page) => page.locator("#storybook-root li[data-overflow-item]:visible");
 /** N do botão "+N" pelo nome acessível ("3 more items"); 0 quando não há botão. */
+// Lê numa só ida à página: em três passos (contar, ver se aparece, ler o nome), o botão podia sumir
+// entre um e outro quando a largura mudava, e a leitura do nome esperava por um botão que não volta.
 async function hiddenCount(page: Page) {
-  const more = page.getByRole("button", { name: /^\d+ more items?$/ });
-  if (!(await more.count()) || !(await more.isVisible())) return 0;
-  return Number((await more.getAttribute("aria-label"))!.split(" ")[0]);
+  return page.locator("#storybook-root").evaluate((root) => {
+    const more = Array.from(root.querySelectorAll<HTMLElement>("button")).find((button) => /^\d+ more items?$/.test(button.getAttribute("aria-label") ?? button.textContent ?? "") && button.checkVisibility());
+    return more ? Number((more.getAttribute("aria-label") ?? more.textContent ?? "0").split(" ")[0]) : 0;
+  });
 }
 
 for (const mode of ["light", "dark"]) {
