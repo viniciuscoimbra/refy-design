@@ -43,6 +43,15 @@ componentes. A story de compatibilidade `fundacao-temas-por-aplicacao--instancia
 mostra identidades sintéticas com Button, Input, Card e superfícies sobrepostas;
 não representa marcas homologadas nem é a entrada principal de criação.
 
+## Cores de gráfico
+
+As oito séries (`--chart-primary` a `--chart-octonary`) precisam de 3:1 contra
+`--surface` e contra `--bg` nos dois modos (WCAG 1.4.11). `refy_theme_generate` já
+sai assim, com a primeira série na cor da marca e as outras em matizes diferentes.
+`refy_theme_validate` avisa a série abaixo de 3:1 com `chart-contrast`, sem reprovar
+o tema, e `scripts/check-themes.mjs` reprova os temas do repositório. Guia de uso:
+/docs/dados.
+
 ## Precedência dentro do tema
 
 O provider monta os valores de um tema nesta ordem: primeiro `tokens`, depois
@@ -158,7 +167,7 @@ validar somente a paleta.
 
 Abra **Playground → Componentes**. A barra do Storybook tem somente **Tema** e **Modo**. Tema reúne cores, famílias tipográficas, medidas, espaçamentos, alinhamentos, geometria, estados e demais tokens. Modo escolhe **Claro**, **Escuro** ou **Sistema**. Os presets completos combinam Refy com Manrope/Source Sans 3/Source Code Pro; Geométrico com IBM Plex Sans/Mono; Fluido com DM Sans/Geist Mono. As famílias e todos os papéis podem ser personalizados no mesmo objeto.
 
-A navegação preserva as 170 famílias em **Átomos**, **Moléculas** e **Organismos**, com busca e um documento por componente. Cada documento tem instalação, uso, composição, exemplos com código real e API derivada dos tipos. Os snippets são verificados contra a distribuição pública. A matriz simultânea é somente uma fixture de regressão oculta, não a documentação de adoção.
+A navegação preserva as 178 famílias em **Átomos**, **Moléculas** e **Organismos**, com busca e um documento por componente. Cada documento tem instalação, uso, composição, exemplos com código real e API derivada dos tipos. Os snippets são verificados contra a distribuição pública. A matriz simultânea é somente uma fixture de regressão oculta, não a documentação de adoção.
 
 **Personalizar tema** abre um drawer à direita. As abas **Cores**, **Forma**, **Tipografia**, **Espaçamento**, **Tokens** e **Exportar** concentram a edição. Na tipografia, escolha um dos seis conjuntos ou cada família por função. Espaçamento controla a escala e as medidas disponíveis; alinhamentos específicos de escolhas e modais usam seus próprios tokens. A aba Tokens oferece busca e controles por tipo. Fonte não tem mais variável independente na toolbar.
 

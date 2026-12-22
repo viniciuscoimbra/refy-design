@@ -14,9 +14,10 @@ test("definição carrega sem DOM", async () => {
     "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar",
     "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap",
     "InlineEdit", "SortableList", "EmojiPicker", "OverflowList",
+    "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars",
   ].sort());
   // As famílias que dependem de código do app ficam de fora, com o motivo escrito.
-  assert.deepEqual(Object.keys(definicao.REFY_CURATED_LEFT_OUT).sort(), ["BottomNav", "CommentThread", "PaymentCardInput", "StoryViewer", "VirtualList"]);
+  assert.deepEqual(Object.keys(definicao.REFY_CURATED_LEFT_OUT).sort(), ["BottomNav", "CommentThread", "ImageCropper", "PaymentCardInput", "StoryViewer", "VirtualList"]);
   for (const name of Object.keys(definicao.REFY_CURATED_LEFT_OUT)) assert.ok(!definicao.refyCatalogDefinition.components.has(name), name);
 });
 
@@ -71,6 +72,29 @@ test("famílias da curadoria: JSON certo passa, prop errada ou faltando é recus
   aceita({ component: "BulkActionBar", count: { "@path": "/n" }, actions: [{ id: "x", label: "X", action: { event: { name: "x" } } }], clear: { event: { name: "limpar" } } });
   aceita({ component: "Gantt", items: [{ id: "f", label: "F", start: "2026-01-05", end: "2026-02-10", status: "on-track" }] });
 
+  // Lote 6.
+  aceita({ component: "WeekCalendar", events: [{ id: "e", title: "Visita", start: "2027-01-11T09:00", end: "2027-01-11T10:00", tone: "good" }], weekStart: "2027-01-11", selected: { "@path": "/sel" }, select: { event: { name: "abrir" } } });
+  aceita({ component: "WeekCalendar", events: { "@path": "/agenda" }, showNow: false });
+  aceita({ component: "GuestPicker", value: { "@path": "/hospedes" }, categories: ["adults", { id: "pets", max: 2 }], maxTotal: 6 });
+  aceita({ component: "GuestPicker", value: { adults: 2, children: 1 } });
+  aceita({ component: "DataGrid", label: "Estoque", columns: [{ key: "nome", header: "Nome" }, { key: "preco", header: "Preço", type: "number", format: { style: "currency", currency: "BRL" } }], rows: [{ id: "1", nome: "Mesa", preco: 300 }] });
+  aceita({ component: "DataGrid", label: "Estoque", columns: [{ key: "ok", header: "Ok", type: "checkbox" }], rows: { "@path": "/linhas" }, rowKey: "sku" });
+  aceita({ component: "PropertyPicker", properties: [{ id: "status", type: "status", label: "Status", options: [{ value: "todo", label: "A fazer", tone: "neutral" }] }, { id: "prio", type: "priority", label: "Prioridade" }], value: { "@path": "/props" } });
+  aceita({ component: "LogViewer", label: "Build", lines: ["npm ci", "ERROR falhou"], streaming: true });
+  aceita({ component: "LogViewer", label: "Build", entries: [{ text: "ok", level: "info", group: "g" }], groups: [{ id: "g", title: "Instalar" }] });
+  aceita({ component: "KeyValueEditor", label: "Variáveis", value: { "@path": "/env" }, keyPattern: "^[A-Z_]+$" });
+  aceita({ component: "PresenceAvatars", people: [{ id: "ana", name: "Ana", status: "away" }], max: 3 });
+
+  recusa({ component: "WeekCalendar", events: [{ id: "e", title: "x", start: "2027-01-11 09:00", end: "2027-01-11T10:00" }] }, "hora fora de YYYY-MM-DDTHH:mm");
+  recusa({ component: "WeekCalendar", events: [], now: null }, "now nulo: use showNow");
+  recusa({ component: "GuestPicker", value: { adultos: 2 } }, "categoria que não existe");
+  recusa({ component: "DataGrid", label: "x", columns: [{ key: "a", header: "A", validate: "x => x" }], rows: [] }, "validate é função, fica fora");
+  recusa({ component: "DataGrid", label: "x", columns: [{ key: "a", header: "A", format: { style: "currency", currency: "real" } }], rows: [] }, "moeda fora de ISO 4217");
+  recusa({ component: "PropertyPicker", properties: [{ id: "x", type: "tag", label: "X" }] }, "tipo de propriedade fora da lista");
+  recusa({ component: "LogViewer", lines: ["x"] }, "LogViewer sem label");
+  recusa({ component: "PresenceAvatars", people: [{ id: "a", name: "A", color: "red" }] }, "cor vem do tema, não do agente");
+  recusa({ component: "ImageCropper", src: "/foto.jpg" }, "ImageCropper fica fora do catálogo");
+
   recusa({ component: "TreeView", label: "Arquivos" }, "TreeView sem items");
   recusa({ component: "Calendar", days: { "24/12/2026": { text: "x" } } }, "data fora de YYYY-MM-DD");
   recusa({ component: "NumberInput", label: "x", onChange: "alert(1)" }, "prop que não existe");
@@ -83,6 +107,6 @@ test("a instrução para a IA leva as peças da curadoria", async () => {
   const { refyCatalogDefinition } = await import("../src/definition.ts");
   const json = refyCatalogDefinition.toJson();
   const texto = JSON.stringify(json);
-  for (const name of ["NumberInput", "TreeView", "Calendar", "SortableList", "OverflowList"]) assert.ok(texto.includes(`"${name}"`), name);
+  for (const name of ["NumberInput", "TreeView", "Calendar", "SortableList", "OverflowList", "WeekCalendar", "DataGrid", "PresenceAvatars"]) assert.ok(texto.includes(`"${name}"`), name);
   assert.ok(!texto.includes("The maximum value of the slider.|"), "descrição herdada do Slider vazou");
 });

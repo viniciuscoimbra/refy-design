@@ -1192,6 +1192,18 @@
       "storyId": "components-molecules-uptimebar--padrao"
     },
     {
+      "id": "DataGrid",
+      "label": "DataGrid",
+      "story": "Padrao",
+      "storyId": "components-organisms-datagrid--padrao"
+    },
+    {
+      "id": "PropertyPicker",
+      "label": "PropertyPicker",
+      "story": "Padrao",
+      "storyId": "components-molecules-propertypicker--padrao"
+    },
+    {
       "id": "DeliveryTracker",
       "label": "DeliveryTracker",
       "story": "Padrao",
@@ -1216,10 +1228,34 @@
       "storyId": "components-molecules-installmentpicker--padrao"
     },
     {
+      "id": "GuestPicker",
+      "label": "GuestPicker",
+      "story": "Padrao",
+      "storyId": "components-molecules-guestpicker--padrao"
+    },
+    {
+      "id": "WeekCalendar",
+      "label": "WeekCalendar",
+      "story": "Padrao",
+      "storyId": "components-organisms-weekcalendar--padrao"
+    },
+    {
       "id": "MiniPlayer",
       "label": "MiniPlayer",
       "story": "Padrao",
       "storyId": "components-organisms-miniplayer--padrao"
+    },
+    {
+      "id": "PresenceAvatars",
+      "label": "PresenceAvatars",
+      "story": "Padrao",
+      "storyId": "components-molecules-presenceavatars--padrao"
+    },
+    {
+      "id": "ImageCropper",
+      "label": "ImageCropper",
+      "story": "Padrao",
+      "storyId": "components-organisms-imagecropper--padrao"
     },
     {
       "id": "PaymentCardInput",
@@ -1262,6 +1298,18 @@
       "label": "MaskedValue",
       "story": "Padrao",
       "storyId": "components-molecules-maskedvalue--padrao"
+    },
+    {
+      "id": "LogViewer",
+      "label": "LogViewer",
+      "story": "Padrao",
+      "storyId": "components-organisms-logviewer--padrao"
+    },
+    {
+      "id": "KeyValueEditor",
+      "label": "KeyValueEditor",
+      "story": "Padrao",
+      "storyId": "components-molecules-keyvalueeditor--padrao"
     },
     {
       "id": "SortableList",

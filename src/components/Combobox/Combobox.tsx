@@ -172,6 +172,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     const inputId = id || `${uid}-input`;
     const glassHost = useGlassHost();
     const listboxId = `${uid}-listbox`;
+    const helpId = `${uid}-help`;
 
     // ----- seleção (controlada ou não) -----
     const [selectedInternal, setSelectedInternal] = useState<string | null>(
@@ -337,6 +338,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               aria-autocomplete="list"
               aria-activedescendant={open ? activeId : undefined}
               aria-invalid={error ? true : undefined}
+              aria-describedby={[rest["aria-describedby"], error || hint ? helpId : undefined].filter(Boolean).join(" ") || undefined}
               autoComplete="off"
               spellCheck={false}
               placeholder={placeholder}
@@ -445,7 +447,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
           )}
         </div>
         {(error || hint) && (
-          <p className={cn(styles.help, error && styles.helpError)}>
+          <p id={helpId} className={cn(styles.help, error && styles.helpError)}>
             {error || hint}
           </p>
         )}

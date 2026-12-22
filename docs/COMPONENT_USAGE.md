@@ -1512,6 +1512,82 @@ Choose something else:
 | `→` `↓` / `←` `↑` | Moves to the next or previous option and chooses it. |
 | `Space` | Chooses the option in focus. |
 
+#### GuestPicker
+
+[API and examples](../ai/components/GuestPicker.json)
+
+How to use:
+
+- Use it in a booking search or a reservation form to say how many people come: the button shows the summary ("2 adults, 1 child, 1 pet") and opens a panel with one row per kind of guest.
+- Each row is a NumberInput with a short description ("Ages 13 or above"). Pick the rows and their limits with `categories`, passing ids ("adults") or objects with `min`, `max`, `label` and `description`.
+- Set `maxTotal` for the most guests the place takes. Adults and children count toward it, infants and pets do not; change that per row with `countsTowardTotal`. The + buttons turn off at the limit and the limit is announced.
+- With `requireAdult` (on by default), adding a child, an infant or a pet when there are no adults adds one adult and says so to screen readers.
+- Words and plurals ("1 child", "2 children") follow the page locale with Intl.PluralRules.
+
+Choose something else:
+
+- A single quantity, such as items in a cart: NumberInput.
+- Picking the dates of the stay: DatePicker.
+- Seats with a position on a map: SeatMap.
+
+| Key | What it does |
+|---|---|
+| `Enter` / `Space` | On the button, opens the panel on the first row. |
+| `Tab` | Moves between the rows and to the Done button. |
+| `↑` / `↓` | Adds or removes one guest in the row in focus. |
+| `Escape` | Closes the panel and goes back to the button. |
+
+#### PropertyPicker
+
+[API and examples](../ai/components/PropertyPicker.json)
+
+How to use:
+
+- Use it in the header or side panel of a task or a ticket, where people change status, priority, assignee, date and labels without opening a form.
+- List the properties in `properties`, each with `type`, `label` and its `options`; a priority without options gets the five levels from No priority to Urgent.
+- Keep the values with `value` and `onChange`, which also says which property changed; a `label` property holds a list and its menu stays open while people pick.
+- Give each property a `shortcut` (such as "s" for status): with focus in the row, the key opens its menu, and the key shows in the menu. Options can have their own `shortcut`, such as "1" to "6".
+- Use `layout="vertical"` in a side panel, with each name beside its button.
+
+Choose something else:
+
+- One choice inside a form, with a visible label: Select or Combobox.
+- Many records edited in a table: DataGrid.
+- A date alone: DatePicker.
+
+| Key | What it does |
+|---|---|
+| `Enter` / `Space` | Opens the menu of the property in focus. |
+| shortcut key | Opens the menu of its property while focus is inside the row. |
+| `↓` `↑` | Moves through the options while the search has focus. |
+| `Enter` | Picks the highlighted option; on labels, adds or removes it and keeps the menu open. |
+| `Esc` | Closes the menu and returns the focus to the property. |
+#### KeyValueEditor
+
+[API and examples](../ai/components/KeyValueEditor.json)
+
+How to use:
+
+- Use it for environment variables, secrets and other name and value pairs of a project or a service.
+- Pass `value` and `onChange` with a list of `{ key, value }`; give `label` the name of the list ("Environment variables").
+- Keys must be variable names: letters, digits and "_", not starting with a digit. A wrong key and a key already in the list are marked on the field and read with the error. Change the rule with `keyPattern`.
+- Saved values stay hidden behind an eye button, like MaskedValue, and are not in the page until shown. Set `secret: false` on a pair, or `maskValues={false}`, for values that are not secret.
+- People can paste a whole .env into a key field or into "Paste .env": each `KEY=value` line becomes a row, comments, quotes and `export` are accepted, and a key already in the list gets the new value.
+- Turn on `allowExport` to offer "Copy as .env". Adding, removing and pasting are announced, and focus never gets lost when a row goes away.
+
+Choose something else:
+
+- Pairs to read, not to edit: KeyValueList.
+- One secret value to show and hide: MaskedValue.
+- A fixed form with known fields: Input with Field.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through each key, value or eye button and remove button, then the buttons below the list. |
+| `Enter` / `Space` on the eye button | Shows or hides the value. |
+| `Ctrl` + `V` / `⌘` + `V` in a key field | Pastes a .env as rows when the text has several lines or starts with `KEY=`. |
+| `Escape` | Closes the "Paste .env" panel and returns to its button. |
+
 #### InlineEdit
 
 [API and examples](../ai/components/InlineEdit.json)
@@ -2187,6 +2263,28 @@ Choose something else:
 |---|---|
 | `Tab` | With `onItemClick` or `onOverflowClick`, moves through the avatars and the "+N". |
 | `Enter` or `Space` | Opens the person or the full list. |
+#### PresenceAvatars
+
+[API and examples](../ai/components/PresenceAvatars.json)
+
+How to use:
+
+- Use it to show who has the page open right now, as in collaborative editors: a stack of avatars at the top of a document, a board or a form.
+- Pass `people` with a stable `id`: the id picks the ring color from the chart palette, so the same person has the same color on every screen. Pass `color` to use your own.
+- Set `status: "away"` for people with the tab open but idle: dashed ring, gray photo and a hollow dot, and "away" in the accessible name.
+- Limit the stack with `max`; the rest becomes a "+N" button that opens the list with name and status.
+- For live pointers, wrap the shared area in `PresenceCursors` with the same `people` and `cursors` from 0 to 1. Cursors never catch clicks and are hidden from screen readers: the stack is what they read.
+
+Choose something else:
+
+- Members of a project, not who is online now: AvatarGroup.
+- One person: Avatar.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves to the "+N" button when some people do not fit. |
+| `Enter` / `Space` | Opens and closes the list of the other people. |
+| `Escape` | Closes the list and returns focus to "+N". |
 #### PersonCell
 
 [API and examples](../ai/components/PersonCell.json)
@@ -2648,6 +2746,31 @@ Choose something else:
 
 ### Forms and choices
 
+#### ImageCropper
+
+[API and examples](../ai/components/ImageCropper.json)
+
+How to use:
+
+- Use it after someone picks a photo, to frame a profile picture or a cover before uploading it.
+- `shape="circle"` shows a round frame and `"rect"` a rectangle; `aspect` sets width over height (1 for a profile photo, 3 for a wide cover).
+- Read the crop from `onCropComplete`, in pixels of the original image, and pass it to `cropImage` to get a Blob to upload (or `cropImageToDataURL` for a preview). The image must be same-origin or allow CORS.
+- `zoom` with `onZoomChange` controls the zoom from your app; `minZoom` and `maxZoom` set the range. Turn on `preview` to show the result beside the frame.
+- Zoom and position are announced in short after each change, and the instructions under the slider say which keys to use.
+
+Choose something else:
+
+- Choosing the file: FileUpload.
+- Comparing two images side by side: CompareSlider.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves to the crop area, then to the zoom slider. |
+| `ArrowLeft` / `ArrowRight` / `ArrowUp` / `ArrowDown` | Moves the photo; with `Shift`, in bigger steps. |
+| `+` / `-` | Zooms in and out. |
+| `PageUp` / `PageDown` | Zooms in and out. |
+| `Home` | Goes back to the starting zoom and the center of the photo. |
+
 #### RichTextEditor
 
 [API and examples](../ai/components/RichTextEditor.json)
@@ -2943,6 +3066,38 @@ Choose something else:
 | `Enter` or `Space` on a row | Runs `onRowClick` for that row. |
 | `Enter` or `Space` on a filter value | Selects or clears that value. |
 | `Escape` | Closes the open filter list. |
+#### DataGrid
+
+[API and examples](../ai/components/DataGrid.json)
+
+How to use:
+
+- Use it when people edit many records in place, as in a spreadsheet: prices, stock, owners, dates, with no form per row.
+- Give each column a `type`: `text`, `number` (shown with `format` in the page locale), `select` with `options`, `checkbox` or `date` (stored as "YYYY-MM-DD").
+- Keep the rows with `rows` and `onRowsChange`, which receives the new rows and the cells that changed in one call per edit, paste or clear; `onCellChange` reports each cell.
+- Check values with `required` and `validate`, which returns the message; the editor stays open with the error, and invalid cells already in the data are marked and read with their message.
+- Mark `readOnly` on columns people only read, such as an id; set `stickyFirstColumn` and `maxHeight` for long or wide grids.
+- Copy and paste use TSV, so a range goes to and from any spreadsheet; pasted values are read by the column type, and those that do not fit are skipped and counted.
+
+Choose something else:
+
+- Reading and sorting records without editing them: Table.
+- One text edited in place: InlineEdit.
+- Thousands of rows: VirtualList, or paginate on the server.
+
+| Key | What it does |
+|---|---|
+| `↑` `↓` `←` `→` | Moves the active cell; with `Ctrl` or `Cmd`, to the edge of the grid. |
+| `Shift` + arrows | Extends the selected range. |
+| `Enter` / `F2` / typing | Starts editing the cell; typing replaces the value. |
+| `Enter` | Saves and moves down; on a checkbox, switches it. |
+| `Tab` | Saves and moves right while editing; otherwise leaves the grid. |
+| `Esc` | Cancels the edit and keeps the old value. |
+| `Space` | Switches a checkbox cell. |
+| `Delete` / `Backspace` | Clears the selected cells. |
+| `Home` / `End` | Moves to the first or last cell of the row; with `Ctrl` or `Cmd`, of the grid. |
+| `Ctrl` / `Cmd` + `C`, `X`, `V` | Copies, cuts or pastes the selected range as TSV. |
+| `Ctrl` / `Cmd` + `A` | Selects every cell. |
 #### Charts
 
 [API and examples](../ai/components/Charts.json)
@@ -3138,6 +3293,35 @@ Choose something else:
 | `Home` / `End` | Goes to the first or the last row, even if it was never drawn. |
 | `Enter` / `Space` | Picks the row, when the list is selectable. |
 
+#### LogViewer
+
+[API and examples](../ai/components/LogViewer.json)
+
+How to use:
+
+- Use it for the output of a build, a deploy, a job or a server: pass `lines` as plain text, or `entries` with `level`, `time` and `group`. Thousands of lines are fine; only the ones in view are in the page.
+- Each line shows its number and its level as a word ("ERROR", "WARN") and a color. Without `level`, it is read from the start of the text.
+- Set `streaming` while lines arrive. The view follows the end until the person scrolls up; then "Jump to end" appears. Keep it with `follow` and `onFollowChange`.
+- Search marks every match and shows "3 of 12"; `Enter` and `Shift` + `Enter` move between them, opening a folded step when needed. The level buttons hide and show each level, with its count.
+- Pass `groups` to fold lines into steps, as in a CI run. Each line can be copied, or its link (`#L12` by default, or `lineHref`).
+- Terminal colors become theme colors and are never injected as HTML. Screen readers hear new errors, grouped, and the end of the stream, never each line.
+
+Choose something else:
+
+- A fixed block of code to read and copy: CodeBlock.
+- A list of events with people and dates: ActivityTimeline or EventTimeline.
+- A long list of anything else: VirtualList.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through search, the level and option buttons, the list, and the copy buttons of the line in focus. |
+| `Enter` / `Shift` + `Enter` in search | Goes to the next or the previous match. |
+| `Escape` in search | Clears the search. |
+| `↑` `↓` | Moves to the line above or below. |
+| `PageUp` / `PageDown` | Moves one screen of lines up or down. |
+| `Home` / `End` | Goes to the first or the last line. |
+| `Enter` / `Space` on a step | Opens or closes the step. |
+
 #### Gantt
 
 [API and examples](../ai/components/Gantt.json)
@@ -3167,6 +3351,33 @@ Choose something else:
 | `←` | Closes an open group; on an item, goes to its group. |
 | `Home` / `End` | Goes to the first or last row. |
 | `Enter` / `Space` | Opens the item, or opens or closes the group. |
+
+#### WeekCalendar
+
+[API and examples](../ai/components/WeekCalendar.json)
+
+How to use:
+
+- Use it to see and rearrange a week of meetings, shifts or bookings: pass `events` with `start` and `end` and set the hours shown with `startHour` and `endHour`. Events that overlap share the day side by side.
+- Moving needs `onEventChange`: drag an event to another day or hour, or drag its bottom edge to change the end, in steps of `step` minutes. Update `events` there; otherwise the event goes back. `locked` events can be opened but not moved.
+- `onEventSelect` opens an event on click or Enter, and `onSlotSelect` gets the hour of an empty cell that was clicked, to create an event there.
+- Pass `weekStart` to choose the week and `now` to fix the "now" line; without `now` it follows the device clock, and `null` hides it. Days and hours follow the page locale.
+- On a narrow screen the days scroll sideways inside the component, with the hours and the day names fixed, and it opens on today. On touch, the first tap focuses an event and a drag on it moves it; elsewhere the grid scrolls.
+
+Choose something else:
+
+- A list of appointments by day: Agenda.
+- Picking one date: Calendar or DatePicker.
+- Work that spans weeks or months: Gantt.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the events in order, then to the grid of empty cells. |
+| `↑` `↓` | Moves the event in focus one step earlier or later; in the grid, goes to the hour above or below. |
+| `←` `→` | Moves the event to the day before or after; in the grid, goes to the next day. |
+| `Shift` + `↑` `↓` | Makes the event end one step earlier or later. |
+| `Enter` / `Space` | Confirms the new time, opens the event when it did not move, or picks the empty cell in focus. |
+| `Escape` | Cancels the move and puts the event back. |
 
 #### DeliveryTracker
 
@@ -3405,6 +3616,7 @@ How to use:
 - Use it as the frame of an app: sidebar on the left, top bar and the content of the page.
 - Configure the sidebar in `sidebar` and the top bar in `topbar`; the page goes in `children`.
 - Turn on `responsiveSidebar` so the sidebar becomes a drawer on mobile. Limit the reading width with `contentMaxWidth`.
+- The page keeps 72 px clear under the fixed top bar when the browser scrolls to a focused control. With a taller top bar, set `--app-shell-scroll-padding` on `html`: scroll padding belongs to the document, so the `ThemeProvider` cannot set it.
 
 Choose something else:
 
@@ -3412,7 +3624,7 @@ Choose something else:
 
 | Key | What it does |
 |---|---|
-| `Tab` | Goes through the sidebar, then the top bar, then the page. |
+| `Tab` | First stops on "Skip to content", which takes focus straight to the page; then goes through the sidebar, the top bar and the page. |
 | Other keys | Each part keeps its own: see Sidebar, Topbar and WorkspaceSwitcher. |
 #### Sidebar
 

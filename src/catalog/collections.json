@@ -220,6 +220,12 @@
     "MiniPlayer": [
       "media"
     ],
+    "PresenceAvatars": [
+      "conversation"
+    ],
+    "ImageCropper": [
+      "media"
+    ],
     "LinkCard": [
       "content"
     ],
@@ -248,11 +254,29 @@
     "InstallmentPicker": [
       "commerce"
     ],
+    "GuestPicker": [
+      "commerce"
+    ],
+    "WeekCalendar": [
+      "operations"
+    ],
     "InlineEdit": [
+      "operations"
+    ],
+    "DataGrid": [
+      "operations"
+    ],
+    "PropertyPicker": [
       "operations"
     ],
     "MaskedValue": [
       "finance"
+    ],
+    "LogViewer": [
+      "operations"
+    ],
+    "KeyValueEditor": [
+      "operations"
     ],
     "SortableList": [
       "operations"

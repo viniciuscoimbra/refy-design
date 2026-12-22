@@ -1,5 +1,6 @@
 import { test, expect, type Frame, type FrameLocator, type Page } from "@playwright/test";
 import { axeSource } from "./support/axe";
+import { showPreview } from "./support/preview";
 test.use({ screenshot: "off", trace: "off" });
 const story = (mode: "light" | "dark") => `/iframe.html?id=fundamentos-playground--blocks&viewMode=story&globals=theme:refy;mode:${mode}`;
 
@@ -14,9 +15,10 @@ async function openTemplate(page: Page, id: Id, mode: "light" | "dark" = "light"
   const root = page.getByTestId("playground");
   await root.getByRole("navigation", { name: "Escolher template" }).locator(`[data-block-target="${id}"]`).click();
   const block = root.getByRole("region", { name: `Template: ${id}`, exact: true });
-  await block.scrollIntoViewIfNeeded();
   const frame = block.locator("iframe").contentFrame();
   await expect(frame.locator("[data-refy-scope]")).toBeVisible({ timeout: 15000 });
+  // Prévia inteira na tela: ver tests/support/preview.ts.
+  await showPreview(block);
   return { block, frame };
 }
 

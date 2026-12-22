@@ -96,7 +96,8 @@
   .cards {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* Each shortcut grows from its own label, so a narrow phone wraps a button instead of cutting it. */
   .shortcuts > * {
-    flex: 1 1 0;
+    flex: 1 1 auto;
   }
 }

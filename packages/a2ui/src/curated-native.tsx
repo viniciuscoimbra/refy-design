@@ -8,16 +8,22 @@ import {
   Calendar,
   CompareSlider,
   Countdown,
+  DataGrid,
   DiffView,
   EmojiPicker,
   FilterBar,
   Gantt,
+  GuestPicker,
   InlineEdit,
+  KeyValueEditor,
+  LogViewer,
   Masonry,
   Mentions,
   NumberInput,
   OverflowList,
   PasswordInput,
+  PresenceAvatars,
+  PropertyPicker,
   QRCode,
   Reactions,
   SeatMap,
@@ -28,11 +34,43 @@ import {
   Truncate,
   UptimeBar,
   VariantPicker,
+  WeekCalendar,
+} from "@refy-design/mobile";
+import type {
+  DataGridColumn,
+  GuestCategory,
+  GuestCategoryId,
+  GuestCounts,
+  KeyValuePair,
+  LogEntry,
+  LogGroup,
+  LogLevel,
+  PresencePerson,
+  PropertyPickerProperty,
+  PropertyPickerValue,
 } from "@refy-design/mobile";
 
 import { createCuratedApis } from "./curated.js";
 import type { BasicApis } from "./curated.js";
-import { after, calendarDays, formatDay, numberOr, objectList, optionalText, parseDay, stringList, text, toggleReaction } from "./curated-data.js";
+import {
+  after,
+  calendarDays,
+  formatDateTime,
+  formatDay,
+  gridColumns,
+  gridRowId,
+  moveWeekEvent,
+  numberOr,
+  objectList,
+  optionalText,
+  parseDateTime,
+  parseDay,
+  safeRegExp,
+  stringList,
+  text,
+  toggleReaction,
+  weekEvents,
+} from "./curated-data.js";
 import type { Props, ReactionData } from "./curated-data.js";
 
 type BuildChild = (id: string, basePath?: string) => ReactNode;
@@ -326,5 +364,89 @@ export function createCuratedNativeComponents(basic: BasicApis) {
         label={optionalText(p.label)}
       />
     )),
+    // ── Lote 6 ──
+    impl(a.WeekCalendarApi, (p) => (
+      <WeekCalendar
+        events={weekEvents(p.events)}
+        weekStart={parseDay(p.weekStart)}
+        dayCount={p.dayCount}
+        startHour={p.startHour}
+        endHour={p.endHour}
+        step={p.step}
+        now={p.showNow === false ? null : parseDateTime(p.now)}
+        onEventChange={(event, change) =>
+          after(p, () => {
+            p.setSelected?.(event.id);
+            p.setEvents?.(moveWeekEvent(p.events, event.id, change.start, change.end));
+          })
+        }
+        onEventSelect={(event) => after(p, () => p.setSelected?.(event.id), "select")}
+        onSlotSelect={p.slotSelect || p.slot !== undefined ? (slot) => after(p, () => p.setSlot?.(formatDateTime(slot.start)), "slotSelect") : undefined}
+        label={optionalText(p.label)}
+      />
+    )),
+    impl(a.GuestPickerApi, (p) => (
+      <GuestPicker
+        label={optionalText(p.label)}
+        value={p.value && typeof p.value === "object" ? (p.value as GuestCounts) : undefined}
+        onChange={(value) => after(p, () => p.setValue?.(value))}
+        categories={Array.isArray(p.categories) ? (p.categories as Array<GuestCategoryId | GuestCategory>) : undefined}
+        maxTotal={p.maxTotal}
+        requireAdult={p.requireAdult}
+        disabled={p.disabled === true}
+      />
+    )),
+    impl(a.DataGridApi, (p) => (
+      <DataGrid<Record<string, unknown>>
+        label={text(p.label)}
+        columns={gridColumns<DataGridColumn<Record<string, unknown>>>(p.columns)}
+        rows={objectList<Record<string, unknown>>(p.rows)}
+        getRowId={gridRowId(p.rowKey)}
+        onRowsChange={(rows) => after(p, () => p.setRows?.(rows))}
+        readOnly={p.readOnly}
+        stickyFirstColumn={p.stickyFirstColumn}
+        maxHeight={p.maxHeight}
+      />
+    )),
+    impl(a.PropertyPickerApi, (p) => (
+      <PropertyPicker
+        properties={objectList<PropertyPickerProperty>(p.properties)}
+        value={p.value && typeof p.value === "object" ? (p.value as Record<string, PropertyPickerValue>) : undefined}
+        onChange={(value) => after(p, () => p.setValue?.(value))}
+        layout={p.layout}
+        label={optionalText(p.label)}
+        disabled={p.disabled === true}
+      />
+    )),
+    impl(a.LogViewerApi, (p) => (
+      <LogViewer
+        label={text(p.label)}
+        lines={Array.isArray(p.entries) ? undefined : stringList(p.lines)}
+        entries={Array.isArray(p.entries) ? objectList<LogEntry>(p.entries) : undefined}
+        groups={Array.isArray(p.groups) ? objectList<LogGroup>(p.groups) : undefined}
+        streaming={p.streaming === true}
+        defaultLevels={Array.isArray(p.defaultLevels) ? (p.defaultLevels as LogLevel[]) : undefined}
+        height={p.height}
+        showTimestamps={p.showTimestamps}
+        defaultWrap={p.defaultWrap}
+        searchable={p.searchable}
+        emptyState={optionalText(p.emptyText)}
+      />
+    )),
+    impl(a.KeyValueEditorApi, (p) => (
+      <KeyValueEditor
+        label={text(p.label)}
+        value={objectList<KeyValuePair>(p.value)}
+        onChange={(pairs) => p.setValue?.(pairs)}
+        maskValues={p.maskValues}
+        allowAdd={p.allowAdd}
+        allowRemove={p.allowRemove}
+        allowPaste={p.allowPaste}
+        allowExport={p.allowExport}
+        keyPattern={safeRegExp(p.keyPattern)}
+        readOnly={p.readOnly === true}
+      />
+    )),
+    impl(a.PresenceAvatarsApi, (p) => <PresenceAvatars people={objectList<PresencePerson>(p.people)} max={p.max} size={p.size} label={optionalText(p.label)} />),
   ];
 }

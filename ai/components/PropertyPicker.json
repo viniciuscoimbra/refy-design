@@ -1,0 +1,197 @@
+{
+  "id": "PropertyPicker",
+  "description": "Row of properties edited in place, as in Linear: status, priority, assignee, date and labels, each a compact button that opens a menu with search, moved through with the keyboard and opened by its shortcut.",
+  "usage": {
+    "howToUse": [
+      "Use it in the header or side panel of a task or a ticket, where people change status, priority, assignee, date and labels without opening a form.",
+      "List the properties in `properties`, each with `type`, `label` and its `options`; a priority without options gets the five levels from No priority to Urgent.",
+      "Keep the values with `value` and `onChange`, which also says which property changed; a `label` property holds a list and its menu stays open while people pick.",
+      "Give each property a `shortcut` (such as \"s\" for status): with focus in the row, the key opens its menu, and the key shows in the menu. Options can have their own `shortcut`, such as \"1\" to \"6\".",
+      "Use `layout=\"vertical\"` in a side panel, with each name beside its button."
+    ],
+    "alternatives": [
+      "One choice inside a form, with a visible label: Select or Combobox.",
+      "Many records edited in a table: DataGrid.",
+      "A date alone: DatePicker."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Opens the menu of the property in focus."
+      },
+      {
+        "keys": "shortcut key",
+        "action": "Opens the menu of its property while focus is inside the row."
+      },
+      {
+        "keys": "`↓` `↑`",
+        "action": "Moves through the options while the search has focus."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Picks the highlighted option; on labels, adds or removes it and keeps the menu open."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Closes the menu and returns the focus to the property."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "PropertyPicker",
+  "selected": "Padrao",
+  "import": "import { PropertyPicker } from '@refy-design/web';",
+  "composition": [
+    "Avatar",
+    "Button",
+    "Calendar",
+    "Kbd",
+    "Popover",
+    "StatusDot"
+  ],
+  "api": [
+    {
+      "name": "PropertyPicker",
+      "props": [
+        {
+          "name": "properties",
+          "type": "PropertyPickerProperty[]",
+          "required": true,
+          "description": "The properties, in order."
+        },
+        {
+          "name": "value",
+          "type": "Record<string, PropertyPickerValue> | undefined",
+          "required": false,
+          "description": "Values by property id (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Record<string, PropertyPickerValue> | undefined",
+          "required": false,
+          "description": "Values at first when `value` is not controlled."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: Record<string, PropertyPickerValue>, changed: string) => void) | undefined",
+          "required": false,
+          "description": "Called with all the values and the id of the property that changed."
+        },
+        {
+          "name": "layout",
+          "defaultValue": "\"horizontal\"",
+          "type": "\"horizontal\" | \"vertical\" | undefined",
+          "required": false,
+          "description": "\"horizontal\" puts the buttons in a row; \"vertical\" lists each property name beside its button. Default \"horizontal\"."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the group. Default from the locale (\"Properties\")."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off every property."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "A row of compact buttons. Each opens a menu with search; S, P, A, D and L open them from the keyboard.",
+      "code": "import { PropertyPicker } from '@refy-design/web';\nimport type { PropertyPickerProperty } from '@refy-design/web';\nimport type { PropertyPickerValue } from '@refy-design/web';\nimport { useState } from 'react';\nconst properties: PropertyPickerProperty[] = [\n  {\n    id: 'status',\n    type: 'status',\n    label: 'Status',\n    shortcut: 's',\n    options: [\n      { value: 'backlog', label: 'Backlog', tone: 'neutral', shortcut: '1' },\n      { value: 'todo', label: 'Todo', tone: 'info', shortcut: '2' },\n      { value: 'progress', label: 'In progress', tone: 'warn', shortcut: '3' },\n      { value: 'review', label: 'In review', tone: 'ok', shortcut: '4' },\n      { value: 'done', label: 'Done', tone: 'good', shortcut: '5' },\n      { value: 'canceled', label: 'Canceled', tone: 'critical', shortcut: '6' },\n    ],\n  },\n  { id: 'priority', type: 'priority', label: 'Priority', shortcut: 'p' },\n  {\n    id: 'assignee',\n    type: 'assignee',\n    label: 'Assignee',\n    shortcut: 'a',\n    options: [\n      { value: 'ada', label: 'Ada Moreno', keywords: 'ada@example.com' },\n      { value: 'sam', label: 'Sam Okafor', keywords: 'sam@example.com' },\n      { value: 'lee', label: 'Lee Tanaka', keywords: 'lee@example.com' },\n      { value: 'rui', label: 'Rui Costa', keywords: 'rui@example.com' },\n    ],\n  },\n  { id: 'due', type: 'date', label: 'Due date', shortcut: 'd' },\n  {\n    id: 'labels',\n    type: 'label',\n    label: 'Labels',\n    shortcut: 'l',\n    options: [\n      { value: 'bug', label: 'Bug', tone: 'critical' },\n      { value: 'feature', label: 'Feature', tone: 'info' },\n      { value: 'design', label: 'Design', tone: 'ok' },\n      { value: 'docs', label: 'Docs', tone: 'neutral' },\n    ],\n  },\n];\nfunction Issue({\n  layout,\n  initial,\n}: {\n  layout?: 'horizontal' | 'vertical';\n  initial?: Record<string, PropertyPickerValue>;\n}) {\n  const [value, setValue] = useState<Record<string, PropertyPickerValue>>(\n    initial ?? {\n      status: 'progress',\n      priority: 'high',\n      assignee: 'ada',\n      due: null,\n      labels: ['bug'],\n    },\n  );\n  const [changed, setChanged] = useState('');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <PropertyPicker\n        label=\"Issue properties\"\n        properties={properties}\n        value={value}\n        layout={layout}\n        onChange={(next, id) => {\n          setValue(next);\n          setChanged(id);\n        }}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {changed\n          ? `Last change: ${changed}`\n          : 'Press S, P, A, D or L with focus on a property'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <Issue />;\n}"
+    },
+    {
+      "id": "Vertical",
+      "label": "Vertical",
+      "description": "`layout=\"vertical\"` lists each property name beside its button, as in the side panel of an issue.",
+      "code": "import { PropertyPicker } from '@refy-design/web';\nimport type { PropertyPickerProperty } from '@refy-design/web';\nimport type { PropertyPickerValue } from '@refy-design/web';\nimport { useState } from 'react';\nconst properties: PropertyPickerProperty[] = [\n  {\n    id: 'status',\n    type: 'status',\n    label: 'Status',\n    shortcut: 's',\n    options: [\n      { value: 'backlog', label: 'Backlog', tone: 'neutral', shortcut: '1' },\n      { value: 'todo', label: 'Todo', tone: 'info', shortcut: '2' },\n      { value: 'progress', label: 'In progress', tone: 'warn', shortcut: '3' },\n      { value: 'review', label: 'In review', tone: 'ok', shortcut: '4' },\n      { value: 'done', label: 'Done', tone: 'good', shortcut: '5' },\n      { value: 'canceled', label: 'Canceled', tone: 'critical', shortcut: '6' },\n    ],\n  },\n  { id: 'priority', type: 'priority', label: 'Priority', shortcut: 'p' },\n  {\n    id: 'assignee',\n    type: 'assignee',\n    label: 'Assignee',\n    shortcut: 'a',\n    options: [\n      { value: 'ada', label: 'Ada Moreno', keywords: 'ada@example.com' },\n      { value: 'sam', label: 'Sam Okafor', keywords: 'sam@example.com' },\n      { value: 'lee', label: 'Lee Tanaka', keywords: 'lee@example.com' },\n      { value: 'rui', label: 'Rui Costa', keywords: 'rui@example.com' },\n    ],\n  },\n  { id: 'due', type: 'date', label: 'Due date', shortcut: 'd' },\n  {\n    id: 'labels',\n    type: 'label',\n    label: 'Labels',\n    shortcut: 'l',\n    options: [\n      { value: 'bug', label: 'Bug', tone: 'critical' },\n      { value: 'feature', label: 'Feature', tone: 'info' },\n      { value: 'design', label: 'Design', tone: 'ok' },\n      { value: 'docs', label: 'Docs', tone: 'neutral' },\n    ],\n  },\n];\nfunction Issue({\n  layout,\n  initial,\n}: {\n  layout?: 'horizontal' | 'vertical';\n  initial?: Record<string, PropertyPickerValue>;\n}) {\n  const [value, setValue] = useState<Record<string, PropertyPickerValue>>(\n    initial ?? {\n      status: 'progress',\n      priority: 'high',\n      assignee: 'ada',\n      due: null,\n      labels: ['bug'],\n    },\n  );\n  const [changed, setChanged] = useState('');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <PropertyPicker\n        label=\"Issue properties\"\n        properties={properties}\n        value={value}\n        layout={layout}\n        onChange={(next, id) => {\n          setValue(next);\n          setChanged(id);\n        }}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {changed\n          ? `Last change: ${changed}`\n          : 'Press S, P, A, D or L with focus on a property'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return (\n    <div style={{ maxWidth: 320 }}>\n      <Issue layout=\"vertical\" />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Vazio",
+      "label": "Empty",
+      "description": "Every property empty: each button shows its placeholder, such as \"No priority\" and \"Unassigned\".",
+      "code": "import { PropertyPicker } from '@refy-design/web';\nimport type { PropertyPickerProperty } from '@refy-design/web';\nimport type { PropertyPickerValue } from '@refy-design/web';\nimport { useState } from 'react';\nconst properties: PropertyPickerProperty[] = [\n  {\n    id: 'status',\n    type: 'status',\n    label: 'Status',\n    shortcut: 's',\n    options: [\n      { value: 'backlog', label: 'Backlog', tone: 'neutral', shortcut: '1' },\n      { value: 'todo', label: 'Todo', tone: 'info', shortcut: '2' },\n      { value: 'progress', label: 'In progress', tone: 'warn', shortcut: '3' },\n      { value: 'review', label: 'In review', tone: 'ok', shortcut: '4' },\n      { value: 'done', label: 'Done', tone: 'good', shortcut: '5' },\n      { value: 'canceled', label: 'Canceled', tone: 'critical', shortcut: '6' },\n    ],\n  },\n  { id: 'priority', type: 'priority', label: 'Priority', shortcut: 'p' },\n  {\n    id: 'assignee',\n    type: 'assignee',\n    label: 'Assignee',\n    shortcut: 'a',\n    options: [\n      { value: 'ada', label: 'Ada Moreno', keywords: 'ada@example.com' },\n      { value: 'sam', label: 'Sam Okafor', keywords: 'sam@example.com' },\n      { value: 'lee', label: 'Lee Tanaka', keywords: 'lee@example.com' },\n      { value: 'rui', label: 'Rui Costa', keywords: 'rui@example.com' },\n    ],\n  },\n  { id: 'due', type: 'date', label: 'Due date', shortcut: 'd' },\n  {\n    id: 'labels',\n    type: 'label',\n    label: 'Labels',\n    shortcut: 'l',\n    options: [\n      { value: 'bug', label: 'Bug', tone: 'critical' },\n      { value: 'feature', label: 'Feature', tone: 'info' },\n      { value: 'design', label: 'Design', tone: 'ok' },\n      { value: 'docs', label: 'Docs', tone: 'neutral' },\n    ],\n  },\n];\nfunction Issue({\n  layout,\n  initial,\n}: {\n  layout?: 'horizontal' | 'vertical';\n  initial?: Record<string, PropertyPickerValue>;\n}) {\n  const [value, setValue] = useState<Record<string, PropertyPickerValue>>(\n    initial ?? {\n      status: 'progress',\n      priority: 'high',\n      assignee: 'ada',\n      due: null,\n      labels: ['bug'],\n    },\n  );\n  const [changed, setChanged] = useState('');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <PropertyPicker\n        label=\"Issue properties\"\n        properties={properties}\n        value={value}\n        layout={layout}\n        onChange={(next, id) => {\n          setValue(next);\n          setChanged(id);\n        }}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {changed\n          ? `Last change: ${changed}`\n          : 'Press S, P, A, D or L with focus on a property'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <Issue initial={{}} />;\n}"
+    },
+    {
+      "id": "Poucas",
+      "label": "Status and priority",
+      "description": "Only the properties a screen needs, uncontrolled with `defaultValue`.",
+      "code": "import { PropertyPicker } from '@refy-design/web';\nimport type { PropertyPickerProperty } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst properties: PropertyPickerProperty[] = [\n  {\n    id: 'status',\n    type: 'status',\n    label: 'Status',\n    shortcut: 's',\n    options: [\n      { value: 'backlog', label: 'Backlog', tone: 'neutral', shortcut: '1' },\n      { value: 'todo', label: 'Todo', tone: 'info', shortcut: '2' },\n      { value: 'progress', label: 'In progress', tone: 'warn', shortcut: '3' },\n      { value: 'review', label: 'In review', tone: 'ok', shortcut: '4' },\n      { value: 'done', label: 'Done', tone: 'good', shortcut: '5' },\n      { value: 'canceled', label: 'Canceled', tone: 'critical', shortcut: '6' },\n    ],\n  },\n  { id: 'priority', type: 'priority', label: 'Priority', shortcut: 'p' },\n  {\n    id: 'assignee',\n    type: 'assignee',\n    label: 'Assignee',\n    shortcut: 'a',\n    options: [\n      { value: 'ada', label: 'Ada Moreno', keywords: 'ada@example.com' },\n      { value: 'sam', label: 'Sam Okafor', keywords: 'sam@example.com' },\n      { value: 'lee', label: 'Lee Tanaka', keywords: 'lee@example.com' },\n      { value: 'rui', label: 'Rui Costa', keywords: 'rui@example.com' },\n    ],\n  },\n  { id: 'due', type: 'date', label: 'Due date', shortcut: 'd' },\n  {\n    id: 'labels',\n    type: 'label',\n    label: 'Labels',\n    shortcut: 'l',\n    options: [\n      { value: 'bug', label: 'Bug', tone: 'critical' },\n      { value: 'feature', label: 'Feature', tone: 'info' },\n      { value: 'design', label: 'Design', tone: 'ok' },\n      { value: 'docs', label: 'Docs', tone: 'neutral' },\n    ],\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof PropertyPicker>,\n    'label' | 'properties' | 'defaultValue'\n  > = {\n    label: 'Task properties',\n    properties: properties.slice(0, 2),\n    defaultValue: { status: 'todo', priority: 'medium' },\n  };\n  return <PropertyPicker {...args} />;\n}"
+    },
+    {
+      "id": "Desativado",
+      "label": "Disabled",
+      "description": "`disabled` turns off the whole row; a property can also be turned off alone.",
+      "code": "import { PropertyPicker } from '@refy-design/web';\nimport type { PropertyPickerProperty } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst properties: PropertyPickerProperty[] = [\n  {\n    id: 'status',\n    type: 'status',\n    label: 'Status',\n    shortcut: 's',\n    options: [\n      { value: 'backlog', label: 'Backlog', tone: 'neutral', shortcut: '1' },\n      { value: 'todo', label: 'Todo', tone: 'info', shortcut: '2' },\n      { value: 'progress', label: 'In progress', tone: 'warn', shortcut: '3' },\n      { value: 'review', label: 'In review', tone: 'ok', shortcut: '4' },\n      { value: 'done', label: 'Done', tone: 'good', shortcut: '5' },\n      { value: 'canceled', label: 'Canceled', tone: 'critical', shortcut: '6' },\n    ],\n  },\n  { id: 'priority', type: 'priority', label: 'Priority', shortcut: 'p' },\n  {\n    id: 'assignee',\n    type: 'assignee',\n    label: 'Assignee',\n    shortcut: 'a',\n    options: [\n      { value: 'ada', label: 'Ada Moreno', keywords: 'ada@example.com' },\n      { value: 'sam', label: 'Sam Okafor', keywords: 'sam@example.com' },\n      { value: 'lee', label: 'Lee Tanaka', keywords: 'lee@example.com' },\n      { value: 'rui', label: 'Rui Costa', keywords: 'rui@example.com' },\n    ],\n  },\n  { id: 'due', type: 'date', label: 'Due date', shortcut: 'd' },\n  {\n    id: 'labels',\n    type: 'label',\n    label: 'Labels',\n    shortcut: 'l',\n    options: [\n      { value: 'bug', label: 'Bug', tone: 'critical' },\n      { value: 'feature', label: 'Feature', tone: 'info' },\n      { value: 'design', label: 'Design', tone: 'ok' },\n      { value: 'docs', label: 'Docs', tone: 'neutral' },\n    ],\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof PropertyPicker>,\n    'label' | 'properties' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Locked issue',\n    properties: properties.slice(0, 3),\n    defaultValue: { status: 'done', priority: 'low', assignee: 'sam' },\n    disabled: true,\n  };\n  return <PropertyPicker {...args} />;\n}"
+    }
+  ]
+}

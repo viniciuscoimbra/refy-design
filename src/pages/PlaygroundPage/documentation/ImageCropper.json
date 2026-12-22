@@ -1,0 +1,266 @@
+{
+  "id": "ImageCropper",
+  "description": "Profile photo cropping: drag the photo inside a round or square frame, zoom with the slider, the wheel or a pinch, use the keyboard for everything, and get the crop in image pixels plus a helper that makes the file.",
+  "usage": {
+    "howToUse": [
+      "Use it after someone picks a photo, to frame a profile picture or a cover before uploading it.",
+      "`shape=\"circle\"` shows a round frame and `\"rect\"` a rectangle; `aspect` sets width over height (1 for a profile photo, 3 for a wide cover).",
+      "Read the crop from `onCropComplete`, in pixels of the original image, and pass it to `cropImage` to get a Blob to upload (or `cropImageToDataURL` for a preview). The image must be same-origin or allow CORS.",
+      "`zoom` with `onZoomChange` controls the zoom from your app; `minZoom` and `maxZoom` set the range. Turn on `preview` to show the result beside the frame.",
+      "Zoom and position are announced in short after each change, and the instructions under the slider say which keys to use."
+    ],
+    "alternatives": [
+      "Choosing the file: FileUpload.",
+      "Comparing two images side by side: CompareSlider."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves to the crop area, then to the zoom slider."
+      },
+      {
+        "keys": "`ArrowLeft` / `ArrowRight` / `ArrowUp` / `ArrowDown`",
+        "action": "Moves the photo; with `Shift`, in bigger steps."
+      },
+      {
+        "keys": "`+` / `-`",
+        "action": "Zooms in and out."
+      },
+      {
+        "keys": "`PageUp` / `PageDown`",
+        "action": "Zooms in and out."
+      },
+      {
+        "keys": "`Home`",
+        "action": "Goes back to the starting zoom and the center of the photo."
+      }
+    ]
+  },
+  "collections": [
+    "media"
+  ],
+  "publicName": "ImageCropper",
+  "selected": "Padrao",
+  "import": "import { ImageCropper } from '@refy-design/web';",
+  "composition": [
+    "Slider"
+  ],
+  "api": [
+    {
+      "name": "ImageCropper",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "Image to crop. To make a file with `cropImage`, it must come from the same origin or allow CORS."
+        },
+        {
+          "name": "aspect",
+          "defaultValue": "1",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Width divided by height of the crop. Default 1 (square)."
+        },
+        {
+          "name": "shape",
+          "defaultValue": "\"circle\"",
+          "type": "ImageCropperShape | undefined",
+          "required": false,
+          "description": "\"circle\" shows a round frame, as for profile photos; \"rect\" a rectangle. The crop area is a rectangle either way. Default \"circle\"."
+        },
+        {
+          "name": "zoom",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Zoom, where 1 fits the image to the frame. Use with `onZoomChange`."
+        },
+        {
+          "name": "defaultZoom",
+          "defaultValue": "1",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Starting zoom when `zoom` is not controlled. Default 1."
+        },
+        {
+          "name": "minZoom",
+          "defaultValue": "1",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Smallest zoom. Default 1."
+        },
+        {
+          "name": "maxZoom",
+          "defaultValue": "3",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Largest zoom. Default 3."
+        },
+        {
+          "name": "onZoomChange",
+          "type": "((zoom: number) => void) | undefined",
+          "required": false,
+          "description": "Called when the zoom changes, by the slider, the wheel, a pinch or the keyboard."
+        },
+        {
+          "name": "onCropChange",
+          "type": "((area: CropArea) => void) | undefined",
+          "required": false,
+          "description": "Called on every move and zoom with the crop area."
+        },
+        {
+          "name": "onCropComplete",
+          "type": "((area: CropArea) => void) | undefined",
+          "required": false,
+          "description": "Called when a gesture or key press ends, and once when the image loads, with the crop area."
+        },
+        {
+          "name": "preview",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows a small preview of the result beside the frame, in the same shape. Default `false`."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the crop area. Default from the locale messages (\"Crop photo\")."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    },
+    {
+      "name": "getCropArea",
+      "props": [
+        {
+          "name": "naturalWidth",
+          "type": "number",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "naturalHeight",
+          "type": "number",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "aspect",
+          "type": "number",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "centerX",
+          "type": "number",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "centerY",
+          "type": "number",
+          "required": true,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "Round frame for a profile photo, with the preview, the crop in pixels and the saved picture.",
+      "code": "import { Button } from '@refy-design/web';\nimport type { CropArea } from '@refy-design/web';\nimport { cropImageToDataURL } from '@refy-design/web';\nimport { ImageCropper } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nfunction ProfilePhoto() {\n  const [area, setArea] = useState<CropArea | null>(null);\n  const [result, setResult] = useState<string | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)', justifyItems: 'start' }}>\n      <ImageCropper\n        src={photos.personAna}\n        defaultZoom={1.4}\n        preview\n        onCropComplete={setArea}\n        label=\"Profile photo\"\n      />\n      <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}>\n        {area\n          ? `x ${area.x}, y ${area.y}, ${area.width} × ${area.height} px`\n          : 'Loading the photo'}\n      </p>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>\n        <Button\n          onClick={async () =>\n            area &&\n            setResult(\n              await cropImageToDataURL(photos.personAna, area, {\n                width: 160,\n                shape: 'circle',\n              }),\n            )\n          }\n          disabled={!area}\n        >\n          Save photo\n        </Button>\n        {result && (\n          <img\n            src={result}\n            alt=\"Saved photo\"\n            width={56}\n            height={56}\n            style={{ borderRadius: '50%' }}\n          />\n        )}\n      </div>\n    </div>\n  );\n}\nexport function Example() {\n  return <ProfilePhoto />;\n}"
+    },
+    {
+      "id": "Quadrado",
+      "label": "Square frame",
+      "description": "Square frame, as for a team page or a badge photo.",
+      "code": "import { ImageCropper } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ImageCropper>,\n    'src' | 'shape' | 'defaultZoom'\n  > = { src: photos.personBruno, shape: 'rect', defaultZoom: 1.5 };\n  return <ImageCropper {...args} />;\n}"
+    },
+    {
+      "id": "Capa",
+      "label": "Wide cover",
+      "description": "A wide cover: the aspect is 3 to 1 and the frame follows it.",
+      "code": "import { ImageCropper } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ImageCropper>,\n    'src' | 'shape' | 'aspect' | 'maxZoom'\n  > = { src: photos.homeStudio, shape: 'rect', aspect: 3, maxZoom: 4 };\n  return <ImageCropper {...args} />;\n}"
+    },
+    {
+      "id": "ZoomControlado",
+      "label": "Zoom from your app",
+      "description": "Your app holds the zoom: the buttons outside and the slider inside stay in step.",
+      "code": "import { Button } from '@refy-design/web';\nimport { ImageCropper } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nfunction ControlledZoom() {\n  const [zoom, setZoom] = useState(1);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', justifyItems: 'start' }}>\n      <ImageCropper\n        src={photos.personClara}\n        zoom={zoom}\n        onZoomChange={setZoom}\n        maxZoom={2.5}\n      />\n      <div style={{ display: 'flex', gap: 'var(--space-2)' }}>\n        <Button variant=\"secondary\" onClick={() => setZoom(1)}>\n          Fit\n        </Button>\n        <Button variant=\"secondary\" onClick={() => setZoom(2)}>\n          Close-up\n        </Button>\n      </div>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledZoom />;\n}"
+    }
+  ]
+}

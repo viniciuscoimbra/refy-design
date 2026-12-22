@@ -1,7 +1,7 @@
 import { tr } from "../RefySitePage/i18n";
 import { Component, Suspense, lazy, useRef, useState } from "react";
 import type { ReactNode, MouseEvent } from "react";
-import { Callout } from "../../index";
+import { Callout, Skeleton } from "../../index";
 import { componentCatalog, type DemoModule } from "./catalog";
 import { ExampleScope } from "../../_demo/shortcuts";
 import styles from "./PlaygroundPage.module.css";
@@ -82,7 +82,7 @@ export function ComponentExample({
         onAuxClickCapture={containLink}
       >
         <DemoBoundary key={`${id}:${story}`}>
-          <Suspense fallback={<p role="status">{tr("Carregando exemplo…")}</p>}>
+          <Suspense fallback={<div role="status" aria-busy="true" aria-label={tr("Carregando exemplo…")} className={styles.demoLoading}><Skeleton height={160} /></div>}>
             <Demo />
           </Suspense>
         </DemoBoundary>

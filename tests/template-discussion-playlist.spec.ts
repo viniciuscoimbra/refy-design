@@ -1,5 +1,6 @@
 import { test, expect, type Frame, type FrameLocator, type Page } from "@playwright/test";
 import { axeSource } from "./support/axe";
+import { showPreview } from "./support/preview";
 test.use({ screenshot: "off", trace: "off" });
 const story = (mode: "light" | "dark") => `/iframe.html?id=fundamentos-playground--blocks&viewMode=story&globals=theme:refy;mode:${mode}`;
 
@@ -14,9 +15,10 @@ async function openTemplate(page: Page, id: Id, mode: "light" | "dark" = "light"
   const root = page.getByTestId("playground");
   await root.getByRole("navigation", { name: "Escolher template" }).locator(`[data-block-target="${id}"]`).click();
   const block = root.getByRole("region", { name: `Template: ${id}`, exact: true });
-  await block.scrollIntoViewIfNeeded();
   const frame = block.locator("iframe").contentFrame();
   await expect(frame.locator("[data-refy-scope]")).toBeVisible({ timeout: 15000 });
+  // Prévia inteira na tela: ver tests/support/preview.ts.
+  await showPreview(block);
   return { block, frame };
 }
 
@@ -260,7 +262,9 @@ test("playlist-01: arrastar uma faixa pela alça muda a ordem e mantém curtir e
   await page.emulateMedia({ reducedMotion: "reduce" });
   const { frame } = await openTemplate(page, "playlist-01");
   const handle = frame.getByRole("button", { name: "Reordenar Low tide" });
-  await handle.scrollIntoViewIfNeeded();
+  // A faixa no meio da prévia: perto da borda, a rolagem automática do arrasto seguia rolando depois
+  // que o marcador chegou ao destino, e o soltar caía em outro lugar (CI Linux).
+  await handle.evaluate((el) => el.scrollIntoView({ block: "center" }));
   const from = (await handle.boundingBox())!;
   const target = (await frame.locator("[data-sortable-item='t3']").boundingBox())!;
   await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);

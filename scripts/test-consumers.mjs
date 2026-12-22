@@ -5,12 +5,15 @@
 // Uso: node scripts/test-consumers.mjs [-- argumentos extras do playwright]
 import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { mkdtempSync, readdirSync } from "node:fs";
+import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const extra = process.argv.slice(2).filter((arg) => arg !== "--");
 const root = mkdtempSync(join(tmpdir(), "refy-consumidores-"));
+// Tarball e dois consumidores com node_modules: apagar ao sair, com sucesso ou falha.
+// REFY_KEEP_TMP=1 guarda a pasta para investigar.
+process.on("exit", () => { if (!process.env.REFY_KEEP_TMP) rmSync(root, { recursive: true, force: true }); });
 const env = {
   ...process.env,
   REFY_THEME_EXPORT_PATH: join(root, "theme.json"),

@@ -86,3 +86,20 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
+
+/* Área de toque de 24 × 24 px (WCAG 2.2, 2.5.8) sem mudar o desenho: a camada invisível cresce
+   em volta do controle, centrada nele, e recebe o clique. */
+.swatch,
+.preset {
+  position: relative;
+}
+.swatch::after,
+.preset::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 24px);
+  height: max(100%, 24px);
+  transform: translate(-50%, -50%);
+}

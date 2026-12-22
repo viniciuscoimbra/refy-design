@@ -1,4 +1,4 @@
-// Peças das famílias da curadoria (lotes 1 a 4) no catálogo A2UI do refy: só o contrato JSON, sem
+// Peças das famílias da curadoria (lotes 1 a 4 e 6) no catálogo A2UI do refy: só o contrato JSON, sem
 // React e sem DOM. A web (catalog.tsx), o React Native (native.tsx) e o validador do servidor
 // (definition.ts) leem as mesmas APIs, então o agente manda o mesmo JSON para os três.
 //
@@ -9,7 +9,8 @@
 // Ficaram de fora as famílias que só funcionam com callback de código ou estado do app: PaymentCardInput
 // (número de cartão não passa pelo modelo de dados do agente), StoryViewer (tela cheia com tempo e
 // mídia), BottomNav (ícone obrigatório por item e navegação do app), CommentThread (responder, editar
-// e apagar pedem identidade e estado do app) e VirtualList (renderItem e milhares de linhas).
+// e apagar pedem identidade e estado do app), VirtualList (renderItem e milhares de linhas) e
+// ImageCropper (o resultado útil é o arquivo recortado, feito por código do app).
 import { z } from "zod";
 import type { ComponentApi } from "@a2ui/web_core";
 
@@ -54,6 +55,7 @@ function api<T extends z.ZodRawShape>(name: string, description: string, props: 
 
 const size = z.enum(["sm", "md"]);
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.");
+const localDateTime = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Use YYYY-MM-DDTHH:mm (local time).");
 
 /** Monta as peças da curadoria com os tipos comuns do básico v1, na ordem dos lotes. */
 export function createCuratedApis(basic: BasicApis) {
@@ -73,6 +75,8 @@ export function createCuratedApis(basic: BasicApis) {
   const action = (text: string) => ref(ActionRef, text);
   /** Lista de objetos literal ou ligada ao modelo (`{"@path"}`): a peça devolve a lista nova com `setX`. */
   const boundList = <T extends Schema>(item: T, text: string) => z.union([z.array(item), DataBinding]).describe(text);
+  /** Objeto literal ou ligado ao modelo: como `boundList`, para valores que são um objeto (contagens, mapa). */
+  const boundObject = <T extends Schema>(value: T, text: string) => z.union([value, DataBinding]).describe(text);
 
   // ── Lote 1 ────────────────────────────────────────────────────────────────────────────────────────
 
@@ -399,6 +403,189 @@ export function createCuratedApis(basic: BasicApis) {
     action: action("Sent after an item is chosen.").optional(),
   });
 
+
+  // ── Lote 6 ────────────────────────────────────────────────────────────────────────────────────────
+
+  const weekTone = z.enum(["primary", "info", "good", "warning", "critical", "neutral"]);
+  const WeekEventSchema = z
+    .object({
+      id: z.string(),
+      title: z.string(),
+      start: localDateTime.describe("Local start, YYYY-MM-DDTHH:mm."),
+      end: localDateTime.describe("Local end, YYYY-MM-DDTHH:mm."),
+      tone: weekTone.optional(),
+      detail: z.string().optional(),
+      locked: z.boolean().optional(),
+    })
+    .strict();
+
+  const WeekCalendarApi = api("WeekCalendar", "Week grid of hours with events placed by time; the person drags or uses the keyboard to move and resize them.", {
+    events: boundList(WeekEventSchema, 'Events [{id, title, start, end, tone?, detail?, locked?}], dates as local YYYY-MM-DDTHH:mm. Bind it with {"@path"}: a move writes the new list there.'),
+    weekStart: isoDate.optional().describe("First day shown, YYYY-MM-DD."),
+    dayCount: z.number().int().min(1).max(7).optional(),
+    startHour: z.number().int().min(0).max(23).optional(),
+    endHour: z.number().int().min(1).max(24).optional(),
+    step: z.number().int().positive().optional().describe("Minutes of each move or resize step."),
+    now: localDateTime.optional().describe('Time of the "now" line, YYYY-MM-DDTHH:mm. Default the device clock.'),
+    showNow: z.boolean().optional().describe('false hides the "now" line.'),
+    selected: str('Id of the event clicked or moved last. Bind it with {"@path"}.').optional(),
+    slot: str('Start (YYYY-MM-DDTHH:mm) of the empty time the person clicked. Bind it with {"@path"}; empty cells react only with slot or slotSelect.').optional(),
+    label: str("Accessible name of the calendar.").optional(),
+    action: action("Sent after an event is moved or resized; the bound events already have the new times.").optional(),
+    select: action("Sent after an event is clicked without moving it.").optional(),
+    slotSelect: action("Sent after an empty time is clicked.").optional(),
+  });
+
+  const guestCategoryId = z.enum(["adults", "children", "infants", "pets"]);
+  const GuestCountsSchema = z
+    .object({ adults: z.number().int().min(0).optional(), children: z.number().int().min(0).optional(), infants: z.number().int().min(0).optional(), pets: z.number().int().min(0).optional() })
+    .strict();
+
+  const GuestPickerApi = api("GuestPicker", "Guests button that opens one counter per kind (adults, children, infants, pets), as in vacation rental sites.", {
+    label: str("Name above the button.").optional(),
+    value: boundObject(GuestCountsSchema, 'Counts {adults?, children?, infants?, pets?}. Bind it with {"@path"}: each change writes the new counts there.').optional(),
+    categories: z
+      .array(
+        z.union([
+          guestCategoryId,
+          z
+            .object({
+              id: guestCategoryId,
+              label: z.string().optional(),
+              description: z.string().optional(),
+              min: z.number().int().min(0).optional(),
+              max: z.number().int().min(0).optional(),
+              countsTowardTotal: z.boolean().optional(),
+            })
+            .strict(),
+        ]),
+      )
+      .optional()
+      .describe('Rows in order: ids ("adults") or {id, label?, description?, min?, max?, countsTowardTotal?}.'),
+    maxTotal: z.number().int().positive().optional(),
+    requireAdult: z.boolean().optional(),
+    disabled: bool("Turns the button off.").optional(),
+    action: action("Sent after each change; read the bound counts in the context.").optional(),
+  });
+
+  const gridCell = z.union([z.string(), z.number(), z.boolean(), z.null()]);
+  const DataGridColumnSchema = z
+    .object({
+      key: z.string(),
+      header: z.string(),
+      type: z.enum(["text", "number", "select", "checkbox", "date"]).optional(),
+      options: z.array(z.object({ value: z.string(), label: z.string() }).strict()).optional(),
+      width: z.number().positive().optional(),
+      readOnly: z.boolean().optional(),
+      required: z.boolean().optional(),
+      format: z
+        .object({
+          style: z.enum(["decimal", "currency", "percent"]).optional(),
+          currency: z
+            .string()
+            .regex(/^[A-Z]{3}$/)
+            .optional(),
+          minimumFractionDigits: z.number().int().min(0).max(20).optional(),
+          maximumFractionDigits: z.number().int().min(0).max(20).optional(),
+        })
+        .strict()
+        .optional()
+        .describe('Number format of a number column, e.g. {"style": "currency", "currency": "BRL"}.'),
+    })
+    .strict();
+
+  const DataGridApi = api("DataGrid", "Table edited cell by cell with spreadsheet keys (arrows, Enter, paste, Delete).", {
+    label: str("Accessible name of the grid."),
+    columns: z.array(DataGridColumnSchema).min(1).describe("Columns: {key, header, type?, options?, width?, readOnly?, required?, format?}."),
+    rows: boundList(z.record(z.string(), gridCell), 'Rows as objects keyed by column key. Bind it with {"@path"}: each edit, paste or clear writes the new rows there.'),
+    rowKey: z.string().optional().describe('Key that holds the stable id of each row. Default "id"; without it, the row position.'),
+    readOnly: z.boolean().optional(),
+    stickyFirstColumn: z.boolean().optional(),
+    maxHeight: z.number().positive().optional(),
+    action: action("Sent after each edit, paste or clear; read the bound rows in the context.").optional(),
+  });
+
+  const PropertyOptionSchema = z
+    .object({
+      value: z.string(),
+      label: z.string(),
+      tone: z.enum(["good", "ok", "warn", "critical", "info", "neutral"]).optional(),
+      level: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
+      avatarSrc: z.string().optional(),
+      initials: z.string().optional(),
+      keywords: z.string().optional(),
+      shortcut: z.string().optional(),
+    })
+    .strict();
+
+  const PropertyPickerApi = api("PropertyPicker", "Row of compact properties (status, priority, assignee, date, labels), each a button with a searchable menu.", {
+    properties: z
+      .array(
+        z
+          .object({
+            id: z.string(),
+            type: z.enum(["status", "priority", "assignee", "date", "label"]),
+            label: z.string(),
+            options: z.array(PropertyOptionSchema).optional(),
+            placeholder: z.string().optional(),
+            shortcut: z.string().optional(),
+            disabled: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .describe("Properties: {id, type, label, options?, placeholder?, shortcut?, disabled?}."),
+    value: boundObject(
+      z.record(z.string(), z.union([z.string(), z.array(z.string()), z.null()])),
+      'Values by property id: an option value, a list for label, YYYY-MM-DD for date, or null. Bind it with {"@path"}: each change writes there.',
+    ).optional(),
+    layout: z.enum(["horizontal", "vertical"]).optional(),
+    label: str("Accessible name of the group.").optional(),
+    disabled: bool("Turns every property off.").optional(),
+    action: action("Sent after each change; read the bound values in the context.").optional(),
+  });
+
+  const logLevel = z.enum(["debug", "info", "warn", "error"]);
+
+  const LogViewerApi = api("LogViewer", "Build or server log with level per line, search, level filter, follow the end and foldable steps.", {
+    label: str("Name of the log for screen readers."),
+    lines: list('Lines as plain text; the level is read from the start of each one. Bind it with {"@path"} to append lines with updateDataModel.').optional(),
+    entries: boundList(
+      z.object({ text: z.string(), level: logLevel.optional(), time: z.string().optional().describe("ISO 8601."), group: z.string().optional() }).strict(),
+      'Lines with level, time and group. Takes the place of lines. Can be bound with {"@path"}.',
+    ).optional(),
+    groups: z.array(z.object({ id: z.string(), title: z.string(), defaultOpen: z.boolean().optional(), meta: z.string().optional() }).strict()).optional(),
+    streaming: bool("New lines are still arriving: shows a live marker and follows the end.").optional(),
+    defaultLevels: z.array(logLevel).optional().describe("Levels shown at first. Default all four."),
+    height: z.number().int().positive().optional(),
+    showTimestamps: z.boolean().optional(),
+    defaultWrap: z.boolean().optional(),
+    searchable: z.boolean().optional(),
+    emptyText: str("Shown while there are no lines.").optional(),
+  });
+
+  const KeyValueEditorApi = api("KeyValueEditor", "Environment variables editor: key/value rows, validated keys, hidden values, paste a whole .env.", {
+    label: str("Name of the list."),
+    value: boundList(z.object({ key: z.string(), value: z.string(), secret: z.boolean().optional() }).strict(), 'Variables [{key, value, secret?}]. Bind it with {"@path"}: every change writes the list there.'),
+    maskValues: z.boolean().optional(),
+    allowAdd: z.boolean().optional(),
+    allowRemove: z.boolean().optional(),
+    allowPaste: z.boolean().optional(),
+    allowExport: z.boolean().optional(),
+    keyPattern: z.string().optional().describe("Regular expression a key must match. Default letters, digits and _, not starting with a digit."),
+    readOnly: bool("Every field read only.").optional(),
+  });
+
+  const PresenceAvatarsApi = api("PresenceAvatars", "Who is viewing now: a stack of avatars with status, the rest in a '+N' list.", {
+    people: boundList(
+      z.object({ id: z.string(), name: z.string(), avatar: z.string().optional(), status: z.enum(["active", "away"]).optional() }).strict(),
+      'People [{id, name, avatar?, status?}]; the id picks the color. Bind it with {"@path"} to update who is there.',
+    ),
+    max: z.number().int().positive().optional(),
+    size: z.enum(["xs", "sm", "md", "lg", "xl"]).optional(),
+    label: str("Accessible name of the group.").optional(),
+  });
+
   return {
     NumberInputApi,
     TreeViewApi,
@@ -424,6 +611,13 @@ export function createCuratedApis(basic: BasicApis) {
     SortableListApi,
     EmojiPickerApi,
     OverflowListApi,
+    WeekCalendarApi,
+    GuestPickerApi,
+    DataGridApi,
+    PropertyPickerApi,
+    LogViewerApi,
+    KeyValueEditorApi,
+    PresenceAvatarsApi,
   };
 }
 
@@ -434,4 +628,5 @@ export const REFY_CURATED_LEFT_OUT = {
   BottomNav: "every item needs an icon and it is the app's own navigation, not agent content",
   CommentThread: "reply, edit and delete need the signed-in user and app state",
   VirtualList: "needs renderItem code and is meant for thousands of rows, not a JSON surface",
+  ImageCropper: "the useful result is the cropped image file, made by app code (cropImage on a canvas) that mobile does not have; a pixel area alone does nothing for the agent",
 } as const;

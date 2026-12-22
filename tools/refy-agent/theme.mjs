@@ -3,7 +3,7 @@
 // este módulo lê só o que vai no pacote (foundations.tokens.json e catalog.themeTokens), então
 // funciona dentro de node_modules sem os scripts do repositório.
 
-import { CONTRAST_PAIRS, contrast, measurePairs, parseHex, toLinear } from "./contrast.mjs";
+import { CHART_PAIRS, CHART_TOKENS, CONTRAST_PAIRS, contrast, measurePairs, parseHex, toLinear } from "./contrast.mjs";
 
 export { CONTRAST_PAIRS, contrast, parseHex };
 
@@ -81,6 +81,29 @@ function resolveToken(name, values, path = []) {
   return String(values[name]).replace(/var\((--[\w-]+)\)/g, (_, next) => resolveToken(next, values, [...path, name]));
 }
 
+// #rrggbb ou oklch(L C H), as duas formas que temas e fundação usam; o resto não se mede aqui.
+function solidHex(value) {
+  const v = value.trim().replace(/^#([\da-f])([\da-f])([\da-f])$/i, "#$1$1$2$2$3$3");
+  if (/^#[\da-f]{6}$/i.test(v)) return v;
+  const m = v.match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*\)$/);
+  return m ? oklchToHex({ l: Number(m[1]) / (m[2] ? 100 : 1), c: Number(m[3]), h: Number(m[4]) }) : null;
+}
+
+/**
+ * Paleta categórica: matizes afastados a partir da marca, cada um ajustado na luminosidade até
+ * 3:1 contra o cartão e a página. Série vizinha muda de matiz, não só de claridade.
+ */
+const CHART_HUE_STEPS = [0, 150, 60, 210, 300, 100, 250, 30];
+function chartPalette(brand, surfaces, direction, startL) {
+  const hue = hexToOklch(brand).h;
+  return Object.fromEntries(CHART_TOKENS.map((token, i) => {
+    // A primeira série é a cor da marca; as outras giram o matiz a partir dela.
+    let hex = i === 0 ? brand : oklchToHex({ l: startL, c: 0.13, h: (hue + CHART_HUE_STEPS[i]) % 360 });
+    for (const surface of surfaces) { hex = fit(hexToOklch(hex), surface, 3, direction); }
+    return [token, hex];
+  }));
+}
+
 export function validateTheme(theme, { catalog, foundations }) {
   const errors = [], pairs = [];
   const known = new Set(catalog.themeTokens);
@@ -125,6 +148,16 @@ export function validateTheme(theme, { catalog, foundations }) {
       pairs.push({ mode, foreground: fg, background: bg, values: [a, b], min, ratio, passed });
       if (!passed) errors.push(`${mode}: contraste ${fg}/${bg} = ${ratio} < ${min}.`);
     }
+    // Série de gráfico apagada some do cartão; aviso, para não reprovar tema que já existia.
+    for (const [fg, bg, min] of CHART_PAIRS) {
+      if (!(fg in values) || !(bg in values)) continue;
+      let colors;
+      try { colors = { [fg]: solidHex(resolveToken(fg, values)), [bg]: solidHex(resolveToken(bg, values)) }; }
+      catch { continue; }
+      if (!colors[fg] || !colors[bg]) continue;
+      const [{ ratio, passed }] = measurePairs(colors, [[fg, bg, min]]);
+      if (!passed) warnings.push({ code: "chart-contrast", token: fg, mode, message: `${mode}: ${fg} sobre ${bg} = ${ratio}:1; série de gráfico precisa de 3:1 para não sumir do fundo.` });
+    }
   }
   return { passed: errors.length === 0, errors, warnings, pairs };
 }
@@ -134,9 +167,20 @@ const RADIUS = {
   sharp: { "--radius-xs": "1px", "--radius-sm": "2px", "--radius-md": "3px", "--radius-lg": "4px", "--radius-xl": "6px", "--radius-default": "3px", "--card-radius": "4px", "--control-radius": "3px", "--control-group-radius": "4px", "--chip-radius": "3px" },
   round: { "--radius-xs": "4px", "--radius-sm": "8px", "--radius-md": "12px", "--radius-lg": "16px", "--radius-xl": "24px", "--radius-default": "12px", "--card-radius": "16px", "--control-radius": "12px", "--control-group-radius": "16px", "--chip-radius": "999px" },
 };
+// Densidade como no Material 3 e no Carbon: compacto tira 4 px de cada controle, confortável põe
+// 4 a 8. Além de botão, campo e cartão, cobre as linhas de lista, árvore e tabela, chips e botões de ícone,
+// que ficavam no tamanho padrão e destoavam do resto da tela.
 const DENSITY = {
-  compact: { "--button-height-md": "32px", "--button-height-sm": "26px", "--field-height": "32px", "--card-padding": "14px" },
-  comfortable: { "--button-height-md": "42px", "--button-height-sm": "34px", "--field-height": "42px", "--card-padding": "24px" },
+  compact: {
+    "--button-height-md": "32px", "--button-height-sm": "26px", "--field-height": "32px", "--card-padding": "14px",
+    "--icon-button-md": "28px", "--chip-height": "26px", "--selection-chip-height": "22px", "--tree-row-height": "26px",
+    "--overflow-list-item-height": "28px", "--table-cell-padding": "8px 10px",
+  },
+  comfortable: {
+    "--button-height-md": "42px", "--button-height-sm": "34px", "--field-height": "42px", "--card-padding": "24px",
+    "--icon-button-md": "38px", "--chip-height": "34px", "--selection-chip-height": "30px", "--tree-row-height": "36px",
+    "--overflow-list-item-height": "40px", "--table-cell-padding": "16px 18px",
+  },
 };
 const font = (family, fallback) => `${/[\s]/.test(family) && !/^["']/.test(family) ? JSON.stringify(family) : family}, ${fallback}`;
 
@@ -171,9 +215,7 @@ export function generateTheme(input, context) {
     "--primary-container": oklchToHex({ ...lp, l: lp.l - 0.12 }),
     "--primary-ink": fit(lp, lightSurface, 4.5, -1),
     "--primary-soft": tint(0.955, 0.035),
-    "--chart-primary": lightPrimary, "--chart-secondary": oklchToHex({ ...lp, l: Math.min(0.85, lp.l + 0.15) }),
-    "--chart-tertiary": oklchToHex({ ...lp, l: lp.l - 0.12 }), "--chart-quaternary": oklchToHex({ ...lp, l: 0.88, c: Math.min(lp.c, 0.08) }),
-    "--chart-senary": tint(0.95, 0.04),
+    ...chartPalette(lightPrimary, [lightSurface, lightBg], -1, 0.62),
   };
   const onContainer = contrast(white, light["--primary-container"]) >= 4.5 ? white : tint(0.15, 0.03);
   Object.assign(light, {
@@ -202,9 +244,7 @@ export function generateTheme(input, context) {
     "--primary-container": lightPrimary,
     "--primary-ink": fit({ ...dp, l: Math.max(dp.l, 0.82) }, darkSurface, 4.5, 1),
     "--primary-soft": tint(0.3, 0.05),
-    "--chart-primary": darkPrimary, "--chart-secondary": oklchToHex({ ...dp, l: Math.min(0.9, dp.l + 0.08) }),
-    "--chart-tertiary": oklchToHex({ ...dp, l: dp.l - 0.12 }), "--chart-quaternary": oklchToHex({ ...dp, l: 0.9, c: Math.min(dp.c, 0.08) }),
-    "--chart-senary": tint(0.35, 0.05),
+    ...chartPalette(darkPrimary, [darkSurface, darkBg], 1, 0.7),
     "--surface-tint": darkPrimary,
   };
   const darkTextOnLight = tint(0.15, 0.03);

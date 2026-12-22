@@ -6,6 +6,63 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-21
+
+Mobile: `@refy-design/mobile` follows at 1.11.0 with the same eight families and the `./motion` path. `@refy-design/a2ui` goes to 0.4.0.
+
+### Added
+
+- `WeekCalendar` (Organisms): week grid of hours with events side by side when they overlap, a line for the current time, and drag to move or to stretch an event in steps, as in Google Calendar. Every drag has a keyboard twin (arrows move, Shift and arrows stretch) and the new time is announced once.
+- `DataGrid` (Organisms): table edited cell by cell with spreadsheet keys (arrows, Enter or F2 to edit, Tab, Esc, Delete, Shift and arrows to select), copy and paste of several cells as tab-separated text, and validation per column, as in Airtable and Google Sheets.
+- `LogViewer` (Organisms): streaming log with line numbers, levels in text and color, search with matches counted, filter by level and a follow mode that stops when you scroll up, as in deploy and CI pages. It reuses `VirtualList` for thousands of lines and announces new errors, not every line.
+- `KeyValueEditor` (Molecules): environment variables as key and value rows, with key validation, duplicates marked, values hidden with `MaskedValue` and a whole .env file pasted into rows.
+- `GuestPicker` (Molecules): adults, children, infants and pets with a `NumberInput` each inside a `Popover`, limits per group and in total, and a summary with plurals in the page language, as in Airbnb.
+- `PropertyPicker` (Molecules): status, priority, assignee, date and labels edited in place, each a compact button that opens a searchable list or a calendar, with keyboard shortcuts, as in Linear.
+- `PresenceAvatars` (Molecules) with `PresenceCursors`: who is viewing now, with a steady color per person, away shown without relying on color and the rest behind a "+N" list, plus colored cursors with names that screen readers skip, as in Figma and Google Docs.
+- `ImageCropper` (Organisms): profile photo crop with drag, zoom by slider, wheel or pinch, a full keyboard and a short live summary of zoom and position. `cropImage` and `cropImageToDataURL` are exported and draw the crop with a canvas.
+- Docs: Patterns gets Data and charts in Portuguese, English and Spanish: which chart answers each question (Table, LineChart, BarChart, DonutChart, AreaChart, Sparkline, D3Chart), right-aligned numbers with `align="num"`, sorting and bulk selection, the eight series colors and what screen readers get, with a live table and bar chart of the same data.
+- Docs: Patterns gets Loading and empty states and Notices in Portuguese, English and Spanish: which loading indicator to use for each wait (Skeleton, loading Button, ProgressBar, Spinner) and how screen readers hear it, the three kinds of empty, and which notice fits each case (field error, Callout, Toast, Snackbar, AlertDialog, Tooltip) with how long each stays. The same rules go into the AI kit.
+- Docs: a Patterns section, starting with Forms and validation in Portuguese, English and Spanish: structure, required and optional fields, when to validate, the error summary that takes focus on submit and server errors, with a live form. The same rules go into the AI kit (`ai/instructions.md`).
+- Docs: Foundations gets a Content page in Portuguese, English and Spanish: voice, button and link labels, error messages, empty states, confirmation, dates and numbers, and the components' built-in text, with an "instead of / write" table. The same rules go into the AI kit (`ai/instructions.md`), so agents write interface text the same way.
+- Docs: Foundations gets a States page in Portuguese, English and Spanish: hover, keyboard focus, pressed, selected, disabled and dragging, with what each looks like, a live Button in each state and how pressed is measured.
+- Docs: Foundations gets a Density page in Portuguese, English and Spanish: the compact, default and comfortable levels, the value of each token at each level and when to use each one.
+- Docs: a Foundations section with four pages, Color, Space, Shape and Elevation and layers, in Portuguese, English and Spanish. Each page lists the tokens by role, says when to use each one and draws its samples with the theme in use; Color shows the measured WCAG contrast of every pair the components use, in light and dark mode.
+- Docs: Foundations gets an Accessibility page in Portuguese, English and Spanish: visible focus, Windows high contrast, color contrast, keyboard, reduced motion and what stays with whoever builds the screen.
+- Templates `week-01` (Week), `spreadsheet-01` (Spreadsheet), `deploy-01` (Deploy), `issue-01` (Issue) and `team-chat-01` (Team chat), and the Operations category in the template list.
+- `@refy-design/a2ui` 0.4.0: the A2UI catalog goes from 36 to 43 pieces with WeekCalendar, GuestPicker, DataGrid, PropertyPicker, LogViewer, KeyValueEditor and PresenceAvatars, on the web and in React Native. ImageCropper stays out: the useful result is the cropped file, which only the app can make. It needs `@refy-design/web` 1.20 or later and `@refy-design/mobile` 1.11 or later.
+- `@refy-design/mobile/motion` (optional path, no new dependency): the same Material 3 springs for React Native `Animated`, with `Reveal`, `Counter`, `PressScale`, `MotionArea` and `springConfig`, which turns the Compose damping ratio into the `Animated.spring` coefficient. Everything stops with the system reduced motion setting.
+- Site: opening a template from the Templates gallery is a View Transition. The gallery leaves and the template comes in right after, without the two screens overlapping. With reduced motion, the change is instant.
+- `@refy-design/web/motion` `curtain`: a panel opens in a circle that grows out of the button that called it and closes back into it. /docs/movimento shows a full-screen menu with links that rise in sequence and a loading cover that counts to 100 and lifts.
+- `@refy-design/web/motion` gallery moves: `morph` grows a large photo out of its thumbnail and returns on close, `wipe` brings the next slide in through a clip-path curtain, and `reveal` gains the `clip-down`, `clip-right` and `circle` presets. /docs/movimento shows a grid that opens full screen and a slideshow.
+- `@refy-design/web/motion` (optional path, no dependencies): the Material 3 springs from the Compose source as CSS `linear()` curves in `@refy-design/web/motion.css`, in the standard and expressive schemes, plus `Reveal`, `SplitText`, `Magnetic`, `Tilt`, `Counter`, `Marquee`, `useFlip` and `MotionArea` for React and the same moves as functions (`animate`, `reveal`, `splitText`, `inView`, `flip`, `viewTransition`). Everything stops with reduced motion, and the main entry point does not grow. Docs: /docs/movimento.
+
+### Changed
+
+- `refy_theme_generate` (MCP) and the theme editor: the eight chart series now get different hues from the brand color, each at 3:1 or more against the card and the page. Before, series 2 to 6 were lighter shades of the brand color, and series 6 was almost white (1.1:1) in light mode. `refy_theme_validate` now warns (`chart-contrast`) when a theme's series falls below 3:1, without failing the theme.
+- Pressed state: 33 components (Tabs, Calendar, Table, Reactions, Breadcrumb, WizardStepper and others) now show a layer of the content color at 10% while pressed, like the Material 3 state layer (`--state-pressed-layer`). In the docs, 193 of 374 controls showed no change on press; 53 remain, 24 of them photo, video and avatar covers that respond by opening something.
+- `refy_theme_generate` (MCP): `density` now also sets icon button, chip, selection chip, tree row, overflow list item and table cell sizes. Before, only buttons, fields and card padding changed, so a compact theme kept default-height chips, rows and icon buttons.
+- Site: pages and examples that load on demand (component catalog, templates, Playground, charts, Foundations, blog, theme editor, A2UI Playground) now show a Skeleton in the shape of the content instead of a "Loading…" line or a blank area. The sentence stays for screen readers.
+
+### Fixed
+
+- `LogViewer`: the column is held to the component's width. On a 320 px phone the toolbar (search, counter and button) widened it past the box and the page scrolled sideways (seen in deploy-01 with Linux fonts).
+- `PaymentCardInput`: the one-row or stacked layout is now measured by the component instead of a container query. Inside the fieldset, Chromium sometimes left the fields without layout after a focus change (height 0), and the field being typed in lost focus.
+- `ActivityItem` compact: in a narrow container (420 px or less) the time goes under the title. Before, the time kept its full width beside the title and long names broke one letter per line; at any width the title is never narrower than its longest word.
+- `bank-01` template on phones: the Transfer, Pay and Request shortcuts grow from their own labels and wrap to a second row instead of cutting the text.
+- `Prose`: a refy `Table` inside text written with `Prose` keeps its own cells. Prose aligned every cell to the start and won over `align="num"`, so numbers in the Docs tables sat on the left; the table styles of `Prose` now have zero specificity and still apply to tables written in the text.
+- Chart series in the Cobalto, Fluido, Terracota and Vidro themes and in the site theme now reach 3:1 against the card and the page (WCAG 1.4.11). Pale series such as `--chart-senary` were at 1.2:1 to 1.6:1 and vanished from the background; the hue stays and only the lightness changes. `check-themes` now measures every series.
+- `AppShell`: a "Skip to content" link is the first Tab stop and moves focus to the content; the `Topbar` now sits outside `<main>` as the page header, the `Sidebar` navigation has a name, and the page keeps the `Topbar` height clear when scrolling to a focused control, so it is not hidden under the bar (WCAG 2.4.1, 1.3.1 and 2.4.11). Thanks to @iosbilario for the Accessibility Pack proposal (#21).
+- `Combobox`, `Multiselect` and `Otp`: the error text is now part of the field's accessible description, so screen readers read it with the field, as they already did in `Input`, `Textarea` and `Select` (WCAG 3.3.1).
+- Keyboard focus in `Tabs`, `Chip`, `Slider`, `Range` and `Matrix2x2` now uses the theme focus outline (`--control-focus-outline`, 2 px in `--primary-ink` by default), like the other controls. Before, a translucent shadow with a fixed green or a 16 to 30% halo marked it, below 3:1 on the surface (WCAG 2.4.7 and 1.4.11).
+- Touch area of at least 24 × 24 px (WCAG 2.2, 2.5.8) in the `Toast` close button (20 px), the `Combobox` clear button (22 px) and the `Switch` (20 px tall); the drawing does not change.
+- Touch area of at least 24 × 24 px (WCAG 2.2, 2.5.8) in the `Table` sort button, the `Snackbar` action, the `BulkActionBar` link and the `ColorField` swatches, which measured 19 to 22 px. An invisible layer centered on each control takes the click; the drawing does not change.
+- `Input` with a prefix (`ColorField`, `"example.com/"`): the prefix block now follows the field's own radius and inner padding. In themes that round the field more than `--radius-default`, such as Fluid, its square corner showed through the field border.
+- Windows high contrast (`forced-colors`): keyboard focus no longer disappears. The browser removes shadows and flattens border colors in that mode, and 37 of 170 families drew focus that way (fields, Chip, Slider, Tabs, Otp, the Table search). Every control now draws focus with an outline in the system Highlight color, and a browser test tabs through the catalog in that mode.
+- `Table` search: keyboard focus now marks the search strip; before, the field had no border and no focus mark.
+- `delivery-01` template and `DeliveryTracker`: the button that opens the map's data table reads "See the route as text" instead of "See data for Delivery map". `D3Chart` gains `dataTableLabel` for that button.
+- `roadmap-01` and `files-01` templates: names show whole on desktop (wider Gantt name column and sidebar).
+- `spreadsheet-01` template on small phones: the totals go one per line below 360 px and an amount never breaks inside the number. The template test now also covers 320 px.
+
 ## [1.19.1] - 2026-12-21
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.10.0, and `@refy-design/a2ui` stays at 0.3.0; web only: a fix in a site template, with no change to the components.

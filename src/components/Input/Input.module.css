@@ -36,10 +36,14 @@
 }
 .affix:first-child {
   align-self: stretch;
-  margin-left: -12px;
+  /* Encosta na borda do campo: lê o mesmo recuo e o mesmo raio da moldura, senão o
+     tema que arredonda o campo mais que --radius-default deixa o canto quadrado à mostra. */
+  margin-inline-start: calc(-1 * var(--field-padding-inline, 12px));
   padding: 0 var(--space-3);
   border-right: 1px solid var(--line);
-  border-radius: calc(var(--radius-default) - 1px) 0 0 calc(var(--radius-default) - 1px);
+  border-radius:
+    calc(var(--field-radius, var(--radius-default)) - var(--field-border-width, 1px)) 0 0
+    calc(var(--field-radius, var(--radius-default)) - var(--field-border-width, 1px));
   background: var(--surface-2);
   color: var(--input-prefix-color, var(--ink-2));
   font-weight: var(--weight-medium);

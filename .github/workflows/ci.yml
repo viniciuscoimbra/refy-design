@@ -136,7 +136,9 @@ jobs:
     name: check
     if: vars.CI_RUNNER == 'mac'
     runs-on: [self-hosted, macOS, refy]
-    timeout-minutes: 30
+    # 30 min estourava no `npm pack --dry-run` (o prepack refaz build e kit) quando a
+    # publicação de uma versão ocupava o outro runner do mesmo Mac: 22 min sozinho, 30+ dividido.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7.0.1
         with:

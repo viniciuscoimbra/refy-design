@@ -1,5 +1,5 @@
 "use client";
-import { forwardRef, useRef, useState } from "react";
+import { forwardRef, useId, useRef, useState } from "react";
 import type { HTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
 import styles from "./Otp.module.css";
@@ -60,6 +60,7 @@ export const Otp = forwardRef<HTMLDivElement, OtpProps>(function Otp(
   ref
 ) {
   const m = useComponentMessages("otp", enMessages.otp);
+  const errorId = `${useId()}-error`;
   const label = labelProp ?? m.label;
   const [internal, setInternal] = useState(defaultValue.slice(0, length));
   const code = (value !== undefined ? value : internal).slice(0, length);
@@ -137,6 +138,7 @@ export const Otp = forwardRef<HTMLDivElement, OtpProps>(function Otp(
         maxLength={length} /* permite colar o código inteiro numa célula */
         aria-label={m.digit(i + 1, length)}
         aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
         disabled={disabled}
         autoFocus={autoFocus && i === 0}
         value={char}
@@ -170,7 +172,7 @@ export const Otp = forwardRef<HTMLDivElement, OtpProps>(function Otp(
       >
         {children}
       </div>
-      {error && <p className={styles.help}>{error}</p>}
+      {error && <p id={errorId} className={styles.help}>{error}</p>}
     </div>
   );
 });

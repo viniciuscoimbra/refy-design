@@ -1,0 +1,226 @@
+{
+  "id": "WeekCalendar",
+  "description": "Week grid of hours, as in Google Calendar: events sit at their start and end times, overlapping ones share the day side by side, a line marks the current time today, and dragging moves an event or stretches its end in steps; the same works with the arrow keys, and each new time is announced.",
+  "usage": {
+    "howToUse": [
+      "Use it to see and rearrange a week of meetings, shifts or bookings: pass `events` with `start` and `end` and set the hours shown with `startHour` and `endHour`. Events that overlap share the day side by side.",
+      "Moving needs `onEventChange`: drag an event to another day or hour, or drag its bottom edge to change the end, in steps of `step` minutes. Update `events` there; otherwise the event goes back. `locked` events can be opened but not moved.",
+      "`onEventSelect` opens an event on click or Enter, and `onSlotSelect` gets the hour of an empty cell that was clicked, to create an event there.",
+      "Pass `weekStart` to choose the week and `now` to fix the \"now\" line; without `now` it follows the device clock, and `null` hides it. Days and hours follow the page locale.",
+      "On a narrow screen the days scroll sideways inside the component, with the hours and the day names fixed, and it opens on today. On touch, the first tap focuses an event and a drag on it moves it; elsewhere the grid scrolls."
+    ],
+    "alternatives": [
+      "A list of appointments by day: Agenda.",
+      "Picking one date: Calendar or DatePicker.",
+      "Work that spans weeks or months: Gantt."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the events in order, then to the grid of empty cells."
+      },
+      {
+        "keys": "`↑` `↓`",
+        "action": "Moves the event in focus one step earlier or later; in the grid, goes to the hour above or below."
+      },
+      {
+        "keys": "`←` `→`",
+        "action": "Moves the event to the day before or after; in the grid, goes to the next day."
+      },
+      {
+        "keys": "`Shift` + `↑` `↓`",
+        "action": "Makes the event end one step earlier or later."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Confirms the new time, opens the event when it did not move, or picks the empty cell in focus."
+      },
+      {
+        "keys": "`Escape`",
+        "action": "Cancels the move and puts the event back."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "WeekCalendar",
+  "selected": "Padrao",
+  "import": "import { WeekCalendar } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "WeekCalendar",
+      "props": [
+        {
+          "name": "events",
+          "type": "WeekCalendarEvent[]",
+          "required": true,
+          "description": "Events to show. Update them in `onEventChange`; otherwise a moved event goes back."
+        },
+        {
+          "name": "weekStart",
+          "type": "WeekCalendarDate | undefined",
+          "required": false,
+          "description": "First day shown. Default the start of the current week in the page locale."
+        },
+        {
+          "name": "dayCount",
+          "defaultValue": "7",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many days to show from `weekStart`. Default 7."
+        },
+        {
+          "name": "startHour",
+          "defaultValue": "8",
+          "type": "number | undefined",
+          "required": false,
+          "description": "First hour of the grid, 0 to 23. Default 8."
+        },
+        {
+          "name": "endHour",
+          "defaultValue": "20",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Hour where the grid ends, 1 to 24. Default 20."
+        },
+        {
+          "name": "step",
+          "defaultValue": "15",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minutes of each move or resize step, by drag or arrow key. Default 15."
+        },
+        {
+          "name": "now",
+          "type": "WeekCalendarDate | null | undefined",
+          "required": false,
+          "description": "Current time for the \"now\" line. Default the device clock, updated every minute; `null` hides the line."
+        },
+        {
+          "name": "onEventChange",
+          "type": "((event: WeekCalendarEvent, change: WeekCalendarChange) => void) | undefined",
+          "required": false,
+          "description": "Called when an event is dropped or confirmed with Enter, with its new start and end."
+        },
+        {
+          "name": "onEventSelect",
+          "type": "((event: WeekCalendarEvent) => void) | undefined",
+          "required": false,
+          "description": "Called when an event is clicked or Enter is pressed on it without moving it."
+        },
+        {
+          "name": "onSlotSelect",
+          "type": "((slot: WeekCalendarSlot) => void) | undefined",
+          "required": false,
+          "description": "Called with the time of an empty cell that was clicked. Without it, empty cells do nothing."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the calendar. Default from the locale messages (\"Week calendar\")."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "A work week with overlapping events side by side, the \"now\" line on Wednesday and drag to move or resize.",
+      "code": "import { useLocale } from '@refy-design/web';\nimport { WeekCalendar } from '@refy-design/web';\nimport type { WeekCalendarEvent } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst week: WeekCalendarEvent[] = [\n  {\n    id: 'standup-mon',\n    title: 'Team standup',\n    start: '2027-01-11T09:00',\n    end: '2027-01-11T09:30',\n    tone: 'info',\n  },\n  {\n    id: 'review',\n    title: 'Design review',\n    start: '2027-01-11T10:00',\n    end: '2027-01-11T11:30',\n    detail: 'Room 2',\n  },\n  {\n    id: 'lunch',\n    title: 'Lunch with Ana',\n    start: '2027-01-12T12:00',\n    end: '2027-01-12T13:00',\n    tone: 'good',\n  },\n  {\n    id: 'interview',\n    title: 'Interview',\n    start: '2027-01-13T10:00',\n    end: '2027-01-13T11:00',\n    tone: 'warning',\n    detail: 'Video call',\n  },\n  {\n    id: 'planning',\n    title: 'Sprint planning',\n    start: '2027-01-13T10:30',\n    end: '2027-01-13T12:00',\n  },\n  {\n    id: 'one-on-one',\n    title: 'One-on-one',\n    start: '2027-01-13T11:00',\n    end: '2027-01-13T11:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'deploy',\n    title: 'Release window',\n    start: '2027-01-14T15:00',\n    end: '2027-01-14T17:00',\n    tone: 'critical',\n    locked: true,\n  },\n  {\n    id: 'focus',\n    title: 'Focus time',\n    start: '2027-01-15T14:00',\n    end: '2027-01-15T16:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'demo',\n    title: 'Customer demo',\n    start: '2027-01-15T09:30',\n    end: '2027-01-15T10:15',\n    tone: 'info',\n  },\n];\nfunction EditableWeek(props: Partial<ComponentProps<typeof WeekCalendar>>) {\n  const [events, setEvents] = useState(week);\n  const locale = useLocale();\n  const [last, setLast] = useState('Drag an event, or focus it and use the arrow keys');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <WeekCalendar\n        label=\"Team calendar\"\n        weekStart=\"2027-01-11\"\n        now=\"2027-01-13T10:40\"\n        startHour={8}\n        endHour={18}\n        step={15}\n        {...props}\n        events={events}\n        onEventChange={(event, change) => {\n          setEvents((list) =>\n            list.map((e) =>\n              e.id === event.id ? { ...e, start: change.start, end: change.end } : e,\n            ),\n          );\n          setLast(`Changed: ${event.title}`);\n        }}\n        onEventSelect={(event) => setLast(`Opened: ${event.title}`)}\n        onSlotSelect={(slot) =>\n          setLast(\n            `New event at ${new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(slot.start)}`,\n          )\n        }\n      />\n      <p\n        data-testid=\"week-calendar-log\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {last}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <EditableWeek />;\n}"
+    },
+    {
+      "id": "SomenteLeitura",
+      "label": "Read only",
+      "description": "Read only: without `onEventChange`, events open but do not move.",
+      "code": "import { WeekCalendar } from '@refy-design/web';\nimport type { WeekCalendarEvent } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst week: WeekCalendarEvent[] = [\n  {\n    id: 'standup-mon',\n    title: 'Team standup',\n    start: '2027-01-11T09:00',\n    end: '2027-01-11T09:30',\n    tone: 'info',\n  },\n  {\n    id: 'review',\n    title: 'Design review',\n    start: '2027-01-11T10:00',\n    end: '2027-01-11T11:30',\n    detail: 'Room 2',\n  },\n  {\n    id: 'lunch',\n    title: 'Lunch with Ana',\n    start: '2027-01-12T12:00',\n    end: '2027-01-12T13:00',\n    tone: 'good',\n  },\n  {\n    id: 'interview',\n    title: 'Interview',\n    start: '2027-01-13T10:00',\n    end: '2027-01-13T11:00',\n    tone: 'warning',\n    detail: 'Video call',\n  },\n  {\n    id: 'planning',\n    title: 'Sprint planning',\n    start: '2027-01-13T10:30',\n    end: '2027-01-13T12:00',\n  },\n  {\n    id: 'one-on-one',\n    title: 'One-on-one',\n    start: '2027-01-13T11:00',\n    end: '2027-01-13T11:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'deploy',\n    title: 'Release window',\n    start: '2027-01-14T15:00',\n    end: '2027-01-14T17:00',\n    tone: 'critical',\n    locked: true,\n  },\n  {\n    id: 'focus',\n    title: 'Focus time',\n    start: '2027-01-15T14:00',\n    end: '2027-01-15T16:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'demo',\n    title: 'Customer demo',\n    start: '2027-01-15T09:30',\n    end: '2027-01-15T10:15',\n    tone: 'info',\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof WeekCalendar>,\n    'label' | 'events' | 'weekStart' | 'now' | 'startHour' | 'endHour' | 'step'\n  > = {\n    label: 'Team calendar',\n    events: week,\n    weekStart: '2027-01-11',\n    now: '2027-01-13T10:40',\n    startHour: 8,\n    endHour: 18,\n    step: 15,\n  };\n  return <WeekCalendar {...args} />;\n}"
+    },
+    {
+      "id": "DiasUteis",
+      "label": "Work days, 30-minute steps",
+      "description": "Five days, 7 AM to 7 PM, in 30-minute steps.",
+      "code": "import { useLocale } from '@refy-design/web';\nimport { WeekCalendar } from '@refy-design/web';\nimport type { WeekCalendarEvent } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst week: WeekCalendarEvent[] = [\n  {\n    id: 'standup-mon',\n    title: 'Team standup',\n    start: '2027-01-11T09:00',\n    end: '2027-01-11T09:30',\n    tone: 'info',\n  },\n  {\n    id: 'review',\n    title: 'Design review',\n    start: '2027-01-11T10:00',\n    end: '2027-01-11T11:30',\n    detail: 'Room 2',\n  },\n  {\n    id: 'lunch',\n    title: 'Lunch with Ana',\n    start: '2027-01-12T12:00',\n    end: '2027-01-12T13:00',\n    tone: 'good',\n  },\n  {\n    id: 'interview',\n    title: 'Interview',\n    start: '2027-01-13T10:00',\n    end: '2027-01-13T11:00',\n    tone: 'warning',\n    detail: 'Video call',\n  },\n  {\n    id: 'planning',\n    title: 'Sprint planning',\n    start: '2027-01-13T10:30',\n    end: '2027-01-13T12:00',\n  },\n  {\n    id: 'one-on-one',\n    title: 'One-on-one',\n    start: '2027-01-13T11:00',\n    end: '2027-01-13T11:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'deploy',\n    title: 'Release window',\n    start: '2027-01-14T15:00',\n    end: '2027-01-14T17:00',\n    tone: 'critical',\n    locked: true,\n  },\n  {\n    id: 'focus',\n    title: 'Focus time',\n    start: '2027-01-15T14:00',\n    end: '2027-01-15T16:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'demo',\n    title: 'Customer demo',\n    start: '2027-01-15T09:30',\n    end: '2027-01-15T10:15',\n    tone: 'info',\n  },\n];\nfunction EditableWeek(props: Partial<ComponentProps<typeof WeekCalendar>>) {\n  const [events, setEvents] = useState(week);\n  const locale = useLocale();\n  const [last, setLast] = useState('Drag an event, or focus it and use the arrow keys');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <WeekCalendar\n        label=\"Team calendar\"\n        weekStart=\"2027-01-11\"\n        now=\"2027-01-13T10:40\"\n        startHour={8}\n        endHour={18}\n        step={15}\n        {...props}\n        events={events}\n        onEventChange={(event, change) => {\n          setEvents((list) =>\n            list.map((e) =>\n              e.id === event.id ? { ...e, start: change.start, end: change.end } : e,\n            ),\n          );\n          setLast(`Changed: ${event.title}`);\n        }}\n        onEventSelect={(event) => setLast(`Opened: ${event.title}`)}\n        onSlotSelect={(slot) =>\n          setLast(\n            `New event at ${new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(slot.start)}`,\n          )\n        }\n      />\n      <p\n        data-testid=\"week-calendar-log\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {last}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <EditableWeek dayCount={5} startHour={7} endHour={19} step={30} />;\n}"
+    },
+    {
+      "id": "Celular",
+      "label": "Phone",
+      "description": "On a phone: the days scroll sideways with the hours and the day names fixed.",
+      "code": "import { useLocale } from '@refy-design/web';\nimport { WeekCalendar } from '@refy-design/web';\nimport type { WeekCalendarEvent } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst week: WeekCalendarEvent[] = [\n  {\n    id: 'standup-mon',\n    title: 'Team standup',\n    start: '2027-01-11T09:00',\n    end: '2027-01-11T09:30',\n    tone: 'info',\n  },\n  {\n    id: 'review',\n    title: 'Design review',\n    start: '2027-01-11T10:00',\n    end: '2027-01-11T11:30',\n    detail: 'Room 2',\n  },\n  {\n    id: 'lunch',\n    title: 'Lunch with Ana',\n    start: '2027-01-12T12:00',\n    end: '2027-01-12T13:00',\n    tone: 'good',\n  },\n  {\n    id: 'interview',\n    title: 'Interview',\n    start: '2027-01-13T10:00',\n    end: '2027-01-13T11:00',\n    tone: 'warning',\n    detail: 'Video call',\n  },\n  {\n    id: 'planning',\n    title: 'Sprint planning',\n    start: '2027-01-13T10:30',\n    end: '2027-01-13T12:00',\n  },\n  {\n    id: 'one-on-one',\n    title: 'One-on-one',\n    start: '2027-01-13T11:00',\n    end: '2027-01-13T11:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'deploy',\n    title: 'Release window',\n    start: '2027-01-14T15:00',\n    end: '2027-01-14T17:00',\n    tone: 'critical',\n    locked: true,\n  },\n  {\n    id: 'focus',\n    title: 'Focus time',\n    start: '2027-01-15T14:00',\n    end: '2027-01-15T16:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'demo',\n    title: 'Customer demo',\n    start: '2027-01-15T09:30',\n    end: '2027-01-15T10:15',\n    tone: 'info',\n  },\n];\nfunction EditableWeek(props: Partial<ComponentProps<typeof WeekCalendar>>) {\n  const [events, setEvents] = useState(week);\n  const locale = useLocale();\n  const [last, setLast] = useState('Drag an event, or focus it and use the arrow keys');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <WeekCalendar\n        label=\"Team calendar\"\n        weekStart=\"2027-01-11\"\n        now=\"2027-01-13T10:40\"\n        startHour={8}\n        endHour={18}\n        step={15}\n        {...props}\n        events={events}\n        onEventChange={(event, change) => {\n          setEvents((list) =>\n            list.map((e) =>\n              e.id === event.id ? { ...e, start: change.start, end: change.end } : e,\n            ),\n          );\n          setLast(`Changed: ${event.title}`);\n        }}\n        onEventSelect={(event) => setLast(`Opened: ${event.title}`)}\n        onSlotSelect={(slot) =>\n          setLast(\n            `New event at ${new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(slot.start)}`,\n          )\n        }\n      />\n      <p\n        data-testid=\"week-calendar-log\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {last}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <EditableWeek />;\n}"
+    },
+    {
+      "id": "Localizado",
+      "label": "Page locale (pt-BR)",
+      "description": "Inside `LocaleProvider` with \"pt-BR\": day names, hours and announcements follow the page locale.",
+      "code": "import { LocaleProvider } from '@refy-design/web';\nimport { useLocale } from '@refy-design/web';\nimport { WeekCalendar } from '@refy-design/web';\nimport type { WeekCalendarEvent } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst week: WeekCalendarEvent[] = [\n  {\n    id: 'standup-mon',\n    title: 'Team standup',\n    start: '2027-01-11T09:00',\n    end: '2027-01-11T09:30',\n    tone: 'info',\n  },\n  {\n    id: 'review',\n    title: 'Design review',\n    start: '2027-01-11T10:00',\n    end: '2027-01-11T11:30',\n    detail: 'Room 2',\n  },\n  {\n    id: 'lunch',\n    title: 'Lunch with Ana',\n    start: '2027-01-12T12:00',\n    end: '2027-01-12T13:00',\n    tone: 'good',\n  },\n  {\n    id: 'interview',\n    title: 'Interview',\n    start: '2027-01-13T10:00',\n    end: '2027-01-13T11:00',\n    tone: 'warning',\n    detail: 'Video call',\n  },\n  {\n    id: 'planning',\n    title: 'Sprint planning',\n    start: '2027-01-13T10:30',\n    end: '2027-01-13T12:00',\n  },\n  {\n    id: 'one-on-one',\n    title: 'One-on-one',\n    start: '2027-01-13T11:00',\n    end: '2027-01-13T11:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'deploy',\n    title: 'Release window',\n    start: '2027-01-14T15:00',\n    end: '2027-01-14T17:00',\n    tone: 'critical',\n    locked: true,\n  },\n  {\n    id: 'focus',\n    title: 'Focus time',\n    start: '2027-01-15T14:00',\n    end: '2027-01-15T16:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'demo',\n    title: 'Customer demo',\n    start: '2027-01-15T09:30',\n    end: '2027-01-15T10:15',\n    tone: 'info',\n  },\n];\nfunction EditableWeek(props: Partial<ComponentProps<typeof WeekCalendar>>) {\n  const [events, setEvents] = useState(week);\n  const locale = useLocale();\n  const [last, setLast] = useState('Drag an event, or focus it and use the arrow keys');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <WeekCalendar\n        label=\"Team calendar\"\n        weekStart=\"2027-01-11\"\n        now=\"2027-01-13T10:40\"\n        startHour={8}\n        endHour={18}\n        step={15}\n        {...props}\n        events={events}\n        onEventChange={(event, change) => {\n          setEvents((list) =>\n            list.map((e) =>\n              e.id === event.id ? { ...e, start: change.start, end: change.end } : e,\n            ),\n          );\n          setLast(`Changed: ${event.title}`);\n        }}\n        onEventSelect={(event) => setLast(`Opened: ${event.title}`)}\n        onSlotSelect={(slot) =>\n          setLast(\n            `New event at ${new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(slot.start)}`,\n          )\n        }\n      />\n      <p\n        data-testid=\"week-calendar-log\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {last}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return (\n    <LocaleProvider locale=\"pt-BR\">\n      <EditableWeek label={undefined} />\n    </LocaleProvider>\n  );\n}"
+    }
+  ]
+}

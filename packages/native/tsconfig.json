@@ -20,6 +20,9 @@
       ],
       "@refy/tokens": [
         "../tokens/dist/index.d.ts"
+      ],
+      "@refy/motion-tokens": [
+        "../../src/motion/tokens.ts"
       ]
     }
   },

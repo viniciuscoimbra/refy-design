@@ -116,8 +116,8 @@
   padding: 0;
   flex: none;
   align-self: center;
-  width: var(--dismiss-control-size, 20px);
-  height: var(--dismiss-control-size, 20px);
+  width: var(--dismiss-control-size, 24px);
+  height: var(--dismiss-control-size, 24px);
   border-radius: var(--control-group-radius, var(--radius-pill));
   display: inline-flex;
   align-items: center;

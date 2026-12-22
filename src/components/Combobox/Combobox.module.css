@@ -55,8 +55,8 @@
   border: 0;
   background: transparent;
   padding: 0;
-  width: var(--embedded-clear-size, 22px);
-  height: var(--embedded-clear-size, 22px);
+  width: var(--embedded-clear-size, 24px);
+  height: var(--embedded-clear-size, 24px);
   flex: none;
   border-radius: var(--embedded-action-radius, var(--radius-pill));
   display: inline-flex;

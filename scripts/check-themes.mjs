@@ -4,7 +4,8 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { themeValues } from "./tokens.mjs";
-import { CONTRAST_PAIRS, measurePairs } from "../tools/refy-agent/contrast.mjs";
+import { CHART_PAIRS, CONTRAST_PAIRS, measurePairs } from "../tools/refy-agent/contrast.mjs";
+import { oklchToHex } from "../tools/refy-agent/theme.mjs";
 
 const hooks = JSON.parse(readFileSync("src/tokens/component-hooks.json", "utf8"));
 const known = new Set([...Object.keys(themeValues("light")), ...hooks]);
@@ -16,6 +17,11 @@ function resolve(name, values, path = []) {
   assert(name in values, "Referência ausente: " + name);
   return String(values[name]).replace(/var\((--[\w-]+)\)/g, (_, next) => resolve(next, values, [...path, name]));
 }
+// As séries de gráfico da base vêm em oklch(); o resto do tema, em hexadecimal.
+const hex = (value) => {
+  const m = value.trim().match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*\)$/);
+  return m ? oklchToHex({ l: Number(m[1]) / (m[2] ? 100 : 1), c: Number(m[3]), h: Number(m[4]) }) : value;
+};
 const report = [];
 for (const file of files) {
   const theme = JSON.parse(readFileSync(`src/themes/${file}`, "utf8"));
@@ -29,16 +35,16 @@ for (const file of files) {
   for (const mode of ["light", "dark"]) {
     const values = { ...themeValues(mode), ...theme.tokens, ...theme.modes?.[mode] };
     // Só cores sólidas entram na conta: color-mix() e gradiente são conferidos nas suítes de navegador.
-    const tokens = new Set(CONTRAST_PAIRS.flatMap(([fg, bg]) => [fg, bg]).filter((name) => name in values));
-    const colors = Object.fromEntries([...tokens].map((name) => [name, resolve(name, values)]).filter(([, value]) => /^#[\da-f]{6}$/i.test(value)));
-    for (const { foreground, background, min, ratio, passed } of measurePairs(colors)) {
+    const tokens = new Set([...CONTRAST_PAIRS, ...CHART_PAIRS].flatMap(([fg, bg]) => [fg, bg]).filter((name) => name in values));
+    const colors = Object.fromEntries([...tokens].map((name) => [name, hex(resolve(name, values))]).filter(([, value]) => /^#[\da-f]{6}$/i.test(value)));
+    for (const { foreground, background, min, ratio, passed } of measurePairs(colors, [...CONTRAST_PAIRS, ...CHART_PAIRS])) {
       report.push(`${theme.label} ${mode} ${foreground}/${background} ${ratio.toFixed(2)}`);
       assert(passed, `${file} ${mode}: contraste ${foreground}/${background} = ${ratio.toFixed(2)} < ${min}`);
     }
   }
 }
 if (process.argv.includes("--report")) console.log(report.join("\n"));
-console.log(`OK: ${files.length} arquivos de tema com tokens reconhecidos, label, referências e contraste AA de texto, estado e marca.`);
+console.log(`OK: ${files.length} arquivos de tema com tokens reconhecidos, label, referências e contraste AA de texto, estado e marca, e séries de gráfico a 3:1.`);
 
 // O site veste o tema escolhido por cima do Refy: o que o tema não define herda o Refy. Cor do
 // Refy que chega assim a um token é vazamento (o Vidro deixava o hover dos botões, o container e

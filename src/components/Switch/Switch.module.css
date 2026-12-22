@@ -10,11 +10,16 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* O trilho tem 20 px de altura; a área de toque do controle vai a 24 px (WCAG 2.5.8). */
 .input {
   position: absolute;
+  top: 50%;
+  left: 0;
   opacity: 0;
   width: 100%;
   height: 100%;
+  min-height: 24px;
+  translate: 0 -50%;
   margin: 0;
   cursor: inherit;
 }
@@ -80,7 +85,7 @@
   font: var(--control-font-weight, var(--weight-medium)) var(--control-font-size-sm, var(--text-xs))/var(--control-line-height, normal) var(--font-body);
   transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
-.control .input { inset: 0; z-index: 1; }
+.control .input { inset: 0; translate: none; z-index: 1; }
 .control .track { position: relative; inset: auto; width: var(--switch-width, 36px); height: var(--switch-height, 20px); flex-shrink: 0; }
 .icon { display: inline-flex; }
 .icon svg { width: var(--switch-control-icon-size, 14px); height: var(--switch-control-icon-size, 14px); }
@@ -89,7 +94,7 @@
 @media (prefers-reduced-motion: reduce) { .control { transition: none; } }
 
 .labelled { width: auto; max-width: 100%; height: auto; min-height: var(--switch-height, 20px); align-items: center; gap: var(--space-2); color: var(--ink-1); font: var(--weight-medium) var(--text-sm)/var(--leading-normal) var(--font-body); }
-.labelled .input { width: var(--switch-width, 36px); height: var(--switch-height, 20px); right: 0; top: 50%; translate: 0 -50%; z-index: 1; }
+.labelled .input { width: var(--switch-width, 36px); height: var(--switch-height, 20px); left: auto; right: 0; top: 50%; translate: 0 -50%; z-index: 1; }
 .labelled .track { position: relative; inset: auto; width: var(--switch-width, 36px); height: var(--switch-height, 20px); flex-shrink: 0; }
 
 /* Material vidro: o canvas desenha trilho e botão; o CSS por baixo é o que fica sem WebGL2. */

@@ -100,9 +100,12 @@
     transform var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
 }
+.point:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: var(--control-focus-offset, 3px);
+}
 .point:hover,
 .point:focus-visible {
-  outline: none;
   transform: translate(-50%, 50%) scale(1.16);
   box-shadow:
     0 16px 30px -18px var(--priority-color),
@@ -155,3 +158,6 @@
     transition: none;
   }
 }
+
+/* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
+.point:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }

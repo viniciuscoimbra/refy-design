@@ -19,7 +19,7 @@ import { REFY_CATALOG_ID, REFY_VALIDATION } from "./ids.js";
 import { createCuratedApis } from "./curated.js";
 
 /**
- * O catálogo do refy sem React e sem DOM: id, as 36 peças e a validação.
+ * O catálogo do refy sem React e sem DOM: id, as 43 peças e a validação.
  * Serve para o servidor do app conferir a resposta do agente antes de ela chegar ao navegador,
  * com as mesmas regras do renderizador. Importar `@refy-design/a2ui` no servidor puxa o
  * renderizador (Lit) e quebra com `HTMLElement is not defined`.
@@ -27,7 +27,7 @@ import { createCuratedApis } from "./curated.js";
 export { REFY_CATALOG_ID, REFY_VALIDATION };
 export { REFY_CURATED_LEFT_OUT } from "./curated.js";
 
-/** As peças das famílias da curadoria (lotes 1 a 4), com os tipos comuns do básico v1. */
+/** As peças das famílias da curadoria (lotes 1 a 4 e 6), com os tipos comuns do básico v1. */
 export const REFY_CURATED_APIS = Object.values(
   createCuratedApis({ ButtonApi, CheckBoxApi, ChoicePickerApi, RowApi, SliderApi, TextFieldApi }),
 );

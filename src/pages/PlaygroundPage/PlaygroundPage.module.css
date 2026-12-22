@@ -61,3 +61,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Exemplo baixando: Skeleton no lugar da vitrine. */
+.demoLoading {
+  width: 100%;
+}

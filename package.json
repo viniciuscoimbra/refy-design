@@ -1,6 +1,6 @@
 {
   "name": "@refy-design/web",
-  "version": "1.19.1",
+  "version": "1.20.0",
   "description": "refy: React design system for web and React Native. One theme file restyles every component; MCP server and agent catalog included.",
   "license": "Apache-2.0",
   "type": "module",
@@ -26,6 +26,12 @@
     "./ai/catalog.json": "./ai/catalog.json",
     "./ai/instructions.md": "./ai/instructions.md",
     "./ai/*": "./ai/*",
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "node": "./dist/node/motion/index.js",
+      "import": "./dist/motion/index.js"
+    },
+    "./motion.css": "./src/motion/motion.css",
     "./D3Chart": {
       "types": "./dist/components/Charts/D3Chart.d.ts",
       "react-server": "./dist/components/Charts/D3Chart.js",
@@ -61,14 +67,14 @@
     "versions:build": "node scripts/api-history.mjs",
     "changelog:build": "node scripts/changelog-i18n.mjs",
     "docs:check": "node scripts/component-docs.mjs --check --compile && node scripts/api-history.mjs --check && node scripts/changelog-i18n.mjs --check && node --test tests/component-usage.test.mjs tests/component-colors.test.mjs tests/brand-logo-symbol.test.mjs tests/site-releases.test.mjs tests/repo-labels.test.mjs tests/package-types.test.mjs tests/interaction-coverage.test.mjs && node --experimental-strip-types --test tests/pure-logic.test.mjs tests/color-field.test.mjs tests/payment-qrcode.test.mjs tests/diff-view.test.mjs && node scripts/interaction-coverage.mjs --check",
-    "motion:check": "node scripts/check-motion.mjs",
+    "motion:check": "node scripts/check-motion.mjs && node scripts/motion-css.mjs --check && node --test tests/motion-springs.test.mjs",
     "check:site-contract": "node scripts/refy-site-harness.mjs --contract",
     "check:site-visual": "node scripts/refy-site-harness.mjs --compare",
     "check:site-acceptance": "node scripts/refy-site-harness.mjs --acceptance",
     "agent:build": "node scripts/agent-kit.mjs",
     "mcp:worker": "node workers/mcp/build.mjs",
     "mcp:smoke": "node workers/mcp/smoke.mjs",
-    "agent:check": "node scripts/agent-kit.mjs --check && node --test tests/agent-kit.test.mjs tests/agent-discovery.test.mjs tests/collection-registry.test.mjs tests/maturity-registry.test.mjs tests/agent-collections.test.mjs tests/agent-init.test.mjs tests/agent-mcp.test.mjs tests/mcp-tool-quality.test.mjs tests/brand-name-refy.test.mjs tests/agent-theme-extract.test.mjs tests/agent-compare.test.mjs tests/agent-plugin.test.mjs tests/agent-mcp-remote.test.mjs tests/agent-phonebook.test.mjs tests/agent-check-guidance.test.mjs tests/agent-theme-precedence.test.mjs tests/agent-check-hooks.test.mjs tests/docs-sync.test.mjs tests/contribute-command.test.mjs tests/theme-contrast.test.mjs tests/avatar-group-names.test.mjs tests/catalog-search-terms.test.mjs tests/ci-scope.test.mjs tests/ensure-docker.test.mjs tests/native-parity.test.mjs tests/cdn-check.test.mjs tests/locale-split.test.mjs tests/site-motion-ticker.test.mjs && node scripts/native-parity.mjs --check"
+    "agent:check": "node scripts/agent-kit.mjs --check && node --test tests/agent-kit.test.mjs tests/agent-discovery.test.mjs tests/collection-registry.test.mjs tests/maturity-registry.test.mjs tests/agent-collections.test.mjs tests/agent-init.test.mjs tests/agent-mcp.test.mjs tests/mcp-tool-quality.test.mjs tests/brand-name-refy.test.mjs tests/agent-theme-extract.test.mjs tests/agent-compare.test.mjs tests/agent-plugin.test.mjs tests/agent-mcp-remote.test.mjs tests/agent-phonebook.test.mjs tests/agent-check-guidance.test.mjs tests/agent-theme-precedence.test.mjs tests/agent-check-hooks.test.mjs tests/docs-sync.test.mjs tests/contribute-command.test.mjs tests/theme-contrast.test.mjs tests/avatar-group-names.test.mjs tests/catalog-search-terms.test.mjs tests/ci-scope.test.mjs tests/ensure-docker.test.mjs tests/native-parity.test.mjs tests/cdn-check.test.mjs tests/locale-split.test.mjs tests/site-motion-ticker.test.mjs tests/site-foundations.test.mjs && node scripts/native-parity.mjs --check"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -131,6 +137,7 @@
     "dist",
     "src/tokens/tokens.css",
     "src/styles/global.css",
+    "src/motion/motion.css",
     "LICENSE",
     "NOTICE",
     "README.md",

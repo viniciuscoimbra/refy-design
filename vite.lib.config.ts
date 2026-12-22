@@ -8,9 +8,9 @@ export default defineConfig({
   plugins: [clientDirective(), selectiveCss()],
   build: {
     lib: {
-      entry: "src/index.ts",
+      // motion/index: movimento expressivo opcional (@refy-design/web/motion), fora do ponto de entrada principal.
+      entry: { index: "src/index.ts", "motion/index": "src/motion/index.ts" },
       formats: ["es"],
-      fileName: "index",
       cssFileName: "style",
       // O plugin gera style.css legado além dos assets CSS seletivos.
     },

@@ -29,8 +29,8 @@
   background: color-mix(in srgb, var(--ink-1) 6%, var(--surface));
 }
 .chip:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--legacy-ring);
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: var(--control-focus-offset, 3px);
 }
 .chip:disabled {
   opacity: 0.55;

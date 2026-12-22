@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { showPreview } from "./support/preview";
 test.use({ screenshot: "off", trace: "off" });
 // O template é desenhado para o Tema Vidro (material de vidro) e precisa continuar legível nos outros.
 const story = (theme: string) => `/iframe.html?id=fundamentos-playground--blocks&viewMode=story&globals=theme:${theme};mode:light`;
@@ -10,9 +11,10 @@ async function openBento(page: Page, theme = "vidro") {
   const root = page.getByTestId("playground");
   await root.getByRole("navigation", { name: "Escolher template" }).locator('[data-block-target="bento-01"]').click();
   const block = root.getByRole("region", { name: "Template: bento-01", exact: true });
-  await block.scrollIntoViewIfNeeded();
   const frame = block.locator("iframe").contentFrame();
   await expect(frame.locator("[data-refy-scope]")).toBeVisible({ timeout: 15000 });
+  // Prévia inteira na tela: ver tests/support/preview.ts.
+  await showPreview(block);
   await expect(frame.getByTestId("bento-grid")).toBeVisible();
   return { block, frame };
 }
@@ -36,7 +38,17 @@ test("bento-01: grade de 12 colunas no desktop com os blocos pedidos", async ({ 
 
 test("bento-01: a pílula de menu fica no topo ao rolar e marca a seção escolhida", async ({ page }) => {
   test.setTimeout(90000);
-  const { frame } = await openBento(page);
+  // A prévia aberta sozinha na janela: dentro da vitrine, o histórico é um só com o da página do
+  // Storybook, e o history.back() do fim às vezes voltava a página de fora (o iframe sumia e o teste
+  // esperava 90 s no CI Linux). Aqui o histórico é só o do template.
+  const { block } = await openBento(page);
+  const src = await block.locator("iframe").getAttribute("src");
+  // A janela volta à altura normal: showPreview a esticou até o fim do iframe, e o template sozinho
+  // precisa ser mais alto que ela para rolar.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(new URL(src!, page.url()).href);
+  await expect(page.locator("[data-refy-scope]")).toBeVisible({ timeout: 15000 });
+  const frame = page;
   const nav = frame.getByRole("navigation", { name: "Main" });
   const link = (name: string) => nav.getByRole("link", { name });
   await expect(link("Overview")).toHaveAttribute("aria-current", "location");
@@ -52,18 +64,27 @@ test("bento-01: a pílula de menu fica no topo ao rolar e marca a seção escolh
   await frame.locator("html").evaluate(() => { window.location.hash = "neighborhoods"; });
   await expect(link("Neighborhoods")).toHaveAttribute("aria-current", "location");
   await expect(link("Method")).not.toHaveAttribute("aria-current", /.+/);
-  // Voltar pelo histórico até o endereço sem hash marca de novo a primeira seção. O history.back()
-  // vai num setTimeout: chamado dentro do evaluate, a navegação podia prender o evaluate no CI Linux.
-  await frame.locator("html").evaluate(() => { setTimeout(() => history.back()); });
+  // Voltar pelo histórico até o endereço sem hash marca de novo a primeira seção.
+  await page.goBack();
   await expect(link("Method")).toHaveAttribute("aria-current", "location");
-  await frame.locator("html").evaluate(() => { setTimeout(() => history.back()); });
+  await page.goBack();
   await expect(link("Overview")).toHaveAttribute("aria-current", "location");
 });
 
 // interação: Segmented, Button
 test("bento-01: Tab mostra o foco nos links e as setas trocam o período", async ({ page }) => {
   test.setTimeout(90000);
-  const { frame } = await openBento(page);
+  // A prévia aberta sozinha na janela: dentro da vitrine, o histórico é um só com o da página do
+  // Storybook, e o history.back() do fim às vezes voltava a página de fora (o iframe sumia e o teste
+  // esperava 90 s no CI Linux). Aqui o histórico é só o do template.
+  const { block } = await openBento(page);
+  const src = await block.locator("iframe").getAttribute("src");
+  // A janela volta à altura normal: showPreview a esticou até o fim do iframe, e o template sozinho
+  // precisa ser mais alto que ela para rolar.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(new URL(src!, page.url()).href);
+  await expect(page.locator("[data-refy-scope]")).toBeVisible({ timeout: 15000 });
+  const frame = page;
   const nav = frame.getByRole("navigation", { name: "Main" });
   await nav.getByRole("link", { name: "Overview" }).focus();
   await page.keyboard.press("Tab");

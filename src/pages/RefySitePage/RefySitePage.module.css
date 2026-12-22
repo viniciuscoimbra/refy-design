@@ -1881,6 +1881,66 @@
 .compareTable th[scope="row"] {
   white-space: nowrap;
 }
+/* Fundamentos: amostras desenham com var(--token) do tema em uso. */
+.foundationSwatch {
+  display: inline-block;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  vertical-align: middle;
+}
+.foundationShape {
+  display: inline-block;
+  width: 56px;
+  height: 36px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  vertical-align: middle;
+}
+.foundationShadow {
+  display: inline-block;
+  width: 56px;
+  height: 36px;
+  margin: 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  vertical-align: middle;
+}
+.foundationTable table {
+  min-width: 0;
+}
+.foundationTable th[scope="row"] {
+  white-space: normal;
+}
+.foundationTable th[scope="col"] {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .foundationShadow,
+  .foundationShape {
+    width: 40px;
+    margin: 6px 4px;
+  }
+}
+.foundationScale {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.foundationScale li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 3.5rem;
+  align-items: center;
+  gap: 12px;
+}
+.foundationBar {
+  display: block;
+  height: 16px;
+  border-radius: var(--radius-xs);
+  background: var(--primary);
+}
 /* Começar: os próximos destinos, dois por linha. */
 .docNext {
   display: grid;
@@ -2225,3 +2285,80 @@
   }
 }
 
+
+/* Nome do estado inteiro na coluna estreita do celular: quebra só entre palavras. */
+.foundationStatesTable th[scope="row"] {
+  width: 8.5em;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.patternForm { display: grid; gap: var(--space-4); max-width: 28rem; margin-block: var(--space-4); }
+.patternLoading { display: grid; gap: var(--space-5); margin-block: var(--space-4); max-width: 28rem; }
+.patternLoading p { margin: 0 0 var(--space-2); }
+.patternSkeletonList { display: grid; gap: var(--space-4); }
+.patternSkeletonRow { display: grid; grid-template-columns: 36px 1fr; gap: var(--space-3); align-items: center; }
+.patternSkeletonRow > div { display: grid; gap: var(--space-2); }
+.patternNotices { display: grid; gap: var(--space-4); margin-block: var(--space-4); max-width: 32rem; justify-items: start; }
+.patternForm ul { margin: 0; padding-inline-start: var(--space-5); }
+.patternData { display: grid; gap: var(--space-5); margin-block: var(--space-4); min-width: 0; }
+/* As oito séries do tema: amostra com o nome do token, duas colunas no celular. */
+.patternSeries { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-2); margin-block: var(--space-4); padding: 0; list-style: none; }
+.patternSeries li { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+.patternSeries li::before { content: ""; inline-size: 24px; block-size: 12px; border-radius: var(--radius-xs); background: var(--chart-primary); flex: none; }
+.patternSeries .patternSeries_secondary::before { background: var(--chart-secondary); }
+.patternSeries .patternSeries_tertiary::before { background: var(--chart-tertiary); }
+.patternSeries .patternSeries_quaternary::before { background: var(--chart-quaternary); }
+.patternSeries .patternSeries_quinary::before { background: var(--chart-quinary); }
+.patternSeries .patternSeries_senary::before { background: var(--chart-senary); }
+.patternSeries .patternSeries_septenary::before { background: var(--chart-septenary); }
+.patternSeries .patternSeries_octonary::before { background: var(--chart-octonary); }
+.foundationStates { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block: var(--space-4); }
+
+/* Densidade: o nome do token quebra só no hífen e os valores não quebram, para as quatro colunas
+   caberem em 390 px. */
+.foundationDensityTable th[scope="row"] code {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.foundationDensityTable td {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .foundationDensityTable th,
+  .foundationDensityTable td {
+    padding-inline: var(--space-2);
+    font-size: var(--text-xs);
+  }
+}
+
+/* Carregamento com Skeleton (SiteLoading.tsx). */
+.loadingPage {
+  display: grid;
+  gap: var(--space-5);
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-5);
+}
+.loadingBlock {
+  display: grid;
+  gap: var(--space-5);
+}
+.loadingLines {
+  display: grid;
+  gap: var(--space-3);
+}
+.loadingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+.loadingWorkspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-5);
+}
+@media (max-width: 860px) {
+  .loadingWorkspace {
+    grid-template-columns: 1fr;
+  }
+}

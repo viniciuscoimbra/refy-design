@@ -5,6 +5,7 @@ import styles from "./RefySitePage.module.css";
 import type { Locale } from "./i18n";
 import { useSiteLocale } from "./i18n";
 import { packageName, packageVersion } from "./packageRelease";
+import { WorkspaceLoading } from "./SiteLoading";
 import { GuidePage, docGroupLabel, registerAiNav, siteNavGroups } from "./SiteDocs";
 import { binSince } from "./docsVersion";
 import type { DocPage, GuideLink } from "./SiteDocs";
@@ -523,7 +524,7 @@ function a2uiPage(locale: Locale): DocPage {
     sections: Object.entries(text.sections),
     body: (<>
       <section id="playground">
-        <Suspense fallback={null}><A2uiPlayground /></Suspense>
+        <Suspense fallback={<WorkspaceLoading page={false} />}><A2uiPlayground /></Suspense>
       </section>
       <section id="como-funciona">
         <h2>{text.sections["como-funciona"]}</h2>

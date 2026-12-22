@@ -1494,6 +1494,209 @@ test("BottomNav lê aviso no rótulo, marca a aba atual, troca no toque, põe a 
   act(() => { tree.unmount(); });
 });
 
+test("DataGrid edita no toque com campo, valida e anuncia o erro, alterna caixa, escolhe opção na folha, respeita somente leitura e a lógica é cópia idêntica da web", () => {
+  const { DataGrid } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  expect(readFileSync(join(__dirname, "../src/pure/gridValues.ts"), "utf8")).toBe(readFileSync(join(__dirname, "../../../src/components/DataGrid/gridValues.ts"), "utf8"));
+  const spy = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  type Row = { id: string; name: string; price: number | null; kind: string | null; active: boolean; sku: string };
+  const rows: Row[] = [
+    { id: "a", name: "Luminária", price: 49.9, kind: "luz", active: true, sku: "LMP-1" },
+    { id: "b", name: "Estante", price: 189, kind: "movel", active: false, sku: "SHF-2" },
+  ];
+  const columns = [
+    { key: "name", header: "Produto", required: true },
+    { key: "price", header: "Preço", type: "number", format: { style: "currency", currency: "BRL" }, validate: (v: unknown) => (typeof v === "number" && v < 0 ? "Preço negativo." : undefined) },
+    { key: "kind", header: "Categoria", type: "select", options: [{ value: "luz", label: "Iluminação" }, { value: "movel", label: "Móveis" }] },
+    { key: "active", header: "Ativo", type: "checkbox" },
+    { key: "sku", header: "SKU", readOnly: true },
+  ];
+  const changes: unknown[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><DataGrid label="Estoque" columns={columns} rows={rows} getRowId={(row: Row) => row.id} onRowsChange={(_next: Row[], list: unknown[]) => changes.push(...list)} /></RefyProvider>); });
+  const plain = (s: string) => s.replace(/\s/g, " ");
+  const press = (node: { props: Record<string, (...args: unknown[]) => unknown> }) => act(() => { node.props.onClick ? node.props.onClick({}) : node.props.onPress(); });
+  const byLabel = (start: string) => tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.accessibilityLabel === "string" && plain(n.props.accessibilityLabel).startsWith(start));
+  expect(byLabel("Preço, linha 1: R$ 49,90")).toHaveLength(1);
+  // Toque abre um campo na célula; valor inválido fica no campo com o erro anunciado.
+  press(byLabel("Preço, linha 2: R$ 189,00")[0]);
+  const input = () => tree.root.findAllByType(TextInput).find((n) => n.props.accessibilityLabel === "Preço, linha 2")!;
+  expect(input().props.value).toBe("189");
+  act(() => { input().props.onChangeText("-5"); });
+  act(() => { input().props.onSubmitEditing(); });
+  expect(spy).toHaveBeenLastCalledWith("Preço: Preço negativo.");
+  expect(input().props.accessibilityHint).toBe("Preço negativo.");
+  act(() => { input().props.onChangeText("abc"); });
+  act(() => { input().props.onSubmitEditing(); });
+  expect(spy).toHaveBeenLastCalledWith("Preço: Digite um número.");
+  act(() => { input().props.onChangeText("1.234,5"); });
+  act(() => { input().props.onSubmitEditing(); });
+  expect(changes).toEqual([{ rowId: "b", columnKey: "price", value: 1234.5, previous: 189 }]);
+  expect(byLabel("Preço, linha 2: R$ 1.234,50")).toHaveLength(1);
+  // Caixa alterna no toque e lê o estado.
+  const box = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "checkbox" && plain(String(n.props.accessibilityLabel)).startsWith("Ativo, linha 2"))[0];
+  expect(box.props.accessibilityState.checked).toBe(false);
+  press(box);
+  expect(changes[1]).toEqual({ rowId: "b", columnKey: "active", value: true, previous: false });
+  // Opção: a folha lista rádios e escolher fecha.
+  press(byLabel("Categoria, linha 1")[0]);
+  const radios = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "radio");
+  expect(radios.map((n) => n.props.accessibilityLabel)).toEqual(["Iluminação", "Móveis"]);
+  expect(radios[0].props.accessibilityState).toEqual({ checked: true });
+  press(radios[1]);
+  expect(changes[2]).toEqual({ rowId: "a", columnKey: "kind", value: "movel", previous: "luz" });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "radio")).toHaveLength(0);
+  // Somente leitura não abre nada.
+  const sku = byLabel("SKU, linha 1: LMP-1")[0];
+  expect(sku.props.accessibilityState).toMatchObject({ disabled: true });
+  expect(sku.props.accessibilityHint).toBe("Somente leitura");
+  act(() => { tree.unmount(); });
+  spy.mockRestore();
+});
+
+test("PropertyPicker lê propriedade e valor, abre a folha com busca, escolhe e anuncia, etiquetas várias e prioridade padrão", () => {
+  const { PropertyPicker } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const spy = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  const properties = [
+    { id: "status", type: "status", label: "Status", options: [{ value: "todo", label: "A fazer", tone: "info" }, { value: "doing", label: "Em andamento", tone: "warn" }] },
+    { id: "priority", type: "priority", label: "Prioridade" },
+    { id: "owner", type: "assignee", label: "Responsável", options: [{ value: "ana", label: "Ana Lima", keywords: "ana@exemplo.com" }, { value: "rui", label: "Rui Costa" }] },
+    { id: "tags", type: "label", label: "Etiquetas", options: [{ value: "bug", label: "Bug", tone: "critical" }, { value: "doc", label: "Documentação" }] },
+  ];
+  const seen: [Record<string, unknown>, string][] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><PropertyPicker properties={properties} defaultValue={{ status: "todo", tags: ["bug"] }} onChange={(v: Record<string, unknown>, id: string) => seen.push([v, id])} /></RefyProvider>); });
+  const button = (name: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && n.props.accessibilityLabel === name)[0];
+  expect(button("Status: A fazer")).toBeTruthy();
+  expect(button("Prioridade: Sem prioridade")).toBeTruthy();
+  expect(button("Responsável: Sem responsável")).toBeTruthy();
+  expect(button("Etiquetas: Bug")).toBeTruthy();
+  const press = (node: { props: Record<string, (...args: unknown[]) => unknown> }) => act(() => { node.props.onClick ? node.props.onClick({}) : node.props.onPress(); });
+  const options = (role: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === role && typeof n.props.accessibilityLabel === "string");
+  // Prioridade sem opções: os cinco níveis em português.
+  press(button("Prioridade: Sem prioridade"));
+  expect(options("radio").map((n) => n.props.accessibilityLabel)).toEqual(["Urgente", "Alta", "Média", "Baixa", "Sem prioridade"]);
+  press(options("radio")[1]);
+  expect(seen.at(-1)).toEqual([{ status: "todo", tags: ["bug"], priority: "high" }, "priority"]);
+  expect(spy).toHaveBeenLastCalledWith("Prioridade: Alta");
+  expect(button("Prioridade: Alta")).toBeTruthy();
+  // Responsável: a busca filtra por palavras extras.
+  press(button("Responsável: Sem responsável"));
+  const search = tree.root.findAllByType(TextInput).find((n) => n.props.accessibilityLabel === "Buscar Responsável")!;
+  act(() => { search.props.onChangeText("ana@"); });
+  expect(options("radio").map((n) => n.props.accessibilityLabel)).toEqual(["Ana Lima"]);
+  press(options("radio")[0]);
+  expect(button("Responsável: Ana Lima")).toBeTruthy();
+  // Etiquetas: caixas, várias, a folha fica aberta.
+  press(button("Etiquetas: Bug"));
+  const boxes = () => options("checkbox");
+  expect(boxes().map((n) => n.props.accessibilityState.checked)).toEqual([true, false]);
+  press(boxes()[1]);
+  expect(boxes().map((n) => n.props.accessibilityState.checked)).toEqual([true, true]);
+  expect(seen.at(-1)![0].tags).toEqual(["bug", "doc"]);
+  expect(spy).toHaveBeenLastCalledWith("Etiquetas: Bug, Documentação");
+  act(() => { tree.unmount(); });
+  spy.mockRestore();
+});
+
+test("GuestPicker resume no botão, abre as linhas com NumberInput, inclui um adulto junto e as regras são cópia idêntica da web", () => {
+  const { GuestPicker, guestSummary } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  expect(readFileSync(join(__dirname, "../src/pure/guests.ts"), "utf8")).toBe(readFileSync(join(__dirname, "../../../src/components/GuestPicker/guests.ts"), "utf8"));
+  expect(guestSummary({ adults: 2, children: 1, pets: 1 })).toBe("2 adultos, 1 criança, 1 pet");
+  expect(guestSummary({ adults: 0 }, [{ id: "adults", min: 0 }])).toBe("Adicionar hóspedes");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const changes: object[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><GuestPicker categories={[{ id: "adults", min: 0 }, "children", "infants", "pets"]} maxTotal={3} onChange={(v: object) => changes.push(v)} /></RefyProvider>); });
+  const trigger = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && String(n.props.accessibilityLabel).startsWith("Hóspedes"));
+  expect(trigger().props.accessibilityLabel).toBe("Hóspedes, Adicionar hóspedes");
+  expect(trigger().props.accessibilityState).toMatchObject({ expanded: false });
+  act(() => { trigger().props.onClick({}); });
+  expect(trigger().props.accessibilityState).toMatchObject({ expanded: true });
+  const field = (name: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "adjustable" && String(n.props.accessibilityLabel).startsWith(name))[0];
+  expect(field("Bebês").props.accessibilityLabel).toBe("Bebês, Menos de 2 anos");
+  act(() => { field("Bebês").props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  expect(changes.at(-1)).toEqual({ adults: 1, children: 0, infants: 1, pets: 0 });
+  expect(announce).toHaveBeenCalledWith("Um adulto foi incluído: crianças, bebês e pets vão com um adulto.");
+  expect(field("Adultos").props.accessibilityValue).toMatchObject({ min: 1, now: 1 });
+  act(() => { field("Crianças").props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  act(() => { field("Crianças").props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  expect(changes.at(-1)).toEqual({ adults: 1, children: 2, infants: 1, pets: 0 });
+  expect(announce).toHaveBeenLastCalledWith("Até 3 hóspedes.");
+  // No limite total, adultos e crianças param; bebês não contam.
+  expect(field("Crianças").props.accessibilityValue).toMatchObject({ max: 2 });
+  expect(field("Bebês").props.accessibilityValue).toMatchObject({ max: 5 });
+  expect(trigger().props.accessibilityLabel).toBe("Hóspedes, 1 adulto, 2 crianças, 1 bebê");
+  act(() => { tree.unmount(); });
+  announce.mockRestore();
+});
+
+test("WeekCalendar posiciona e divide eventos sobrepostos, move pelas ações do leitor de tela e pela barra de mover, e as contas são cópia idêntica da web", () => {
+  const { WeekCalendar } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  expect(readFileSync(join(__dirname, "../src/pure/weekMath.ts"), "utf8")).toBe(readFileSync(join(__dirname, "../../../src/components/WeekCalendar/weekMath.ts"), "utf8"));
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const events = [
+    { id: "a", title: "Entrevista", start: "2027-01-13T10:00", end: "2027-01-13T11:00" },
+    { id: "b", title: "Planejamento", start: "2027-01-13T10:30", end: "2027-01-13T12:00", detail: "Sala 2" },
+    { id: "c", title: "Publicação", start: "2027-01-14T15:00", end: "2027-01-14T16:00", locked: true },
+  ];
+  const changes: [string, string, string][] = [];
+  const slots: string[] = [];
+  const selected: string[] = [];
+  const iso = (d: Date) => `${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
+  let tree!: ReturnType<typeof create>;
+  act(() => {
+    tree = create(<RefyProvider><WeekCalendar events={events} weekStart="2027-01-11" now="2027-01-13T10:40" startHour={8} endHour={18}
+      onEventChange={(e: { id: string }, c: { start: Date; end: Date }) => changes.push([e.id, iso(c.start), iso(c.end)])}
+      onEventSelect={(e: { id: string }) => selected.push(e.id)}
+      onSlotSelect={(s: { start: Date }) => slots.push(iso(s.start))} /></RefyProvider>);
+  });
+  const event = (title: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && String(n.props.accessibilityLabel).startsWith(`${title},`));
+  const pressable = (title: string) => tree.root.findAll((n) => typeof n.props.onLongPress === "function" && String(n.props.accessibilityLabel).startsWith(`${title},`))[0];
+  const plain = (s: string) => s.replace(/\s/g, " ");
+  expect(plain(event("Planejamento").props.accessibilityLabel)).toMatch(/^Planejamento, 10:30 – 12:00, Sala 2, quarta-feira, 13 de janeiro$/);
+  expect(plain(event("Publicação").props.accessibilityLabel)).toMatch(/, travado$/);
+  expect(event("Publicação").props.accessibilityActions).toBeUndefined();
+  // Sobrepostos: cada um com metade da coluna, lado a lado.
+  const box = (title: string) => [].concat(event(title).props.style).flat().find((s: { left?: number } | null) => s && s.left !== undefined) as unknown as { left: number; width: number; top: number };
+  expect(box("Entrevista").width).toBe(box("Planejamento").width);
+  expect(box("Planejamento").left).toBeGreaterThan(box("Entrevista").left);
+  expect(box("Entrevista").top).toBe(2 * 48 + 1);
+  // Ações do leitor de tela: mais tarde (15 min) e próximo dia confirmam na hora e anunciam.
+  act(() => { event("Entrevista").props.onAccessibilityAction({ nativeEvent: { actionName: "later" } }); });
+  expect(changes).toEqual([["a", "13 10:15", "13 11:15"]]);
+  expect(plain(announce.mock.calls.at(-1)![0] as string)).toBe("Entrevista foi para quarta-feira, 13 de janeiro, 10:15 – 11:15.");
+  // Barra de mover: segurar abre, os botões mudam a prévia, Confirmar entrega.
+  act(() => { pressable("Planejamento").props.onLongPress(); });
+  const bar = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && n.props.accessibilityLabel === label);
+  act(() => { bar("Próximo dia").props.onClick({}); });
+  act(() => { bar("Terminar mais tarde").props.onClick({}); });
+  act(() => { bar("Confirmar").props.onClick({}); });
+  expect(changes.at(-1)).toEqual(["b", "14 10:30", "14 12:15"]);
+  // Cancelar devolve sem chamar onEventChange.
+  act(() => { pressable("Planejamento").props.onLongPress(); });
+  act(() => { bar("Mais cedo").props.onClick({}); });
+  act(() => { bar("Cancelar").props.onClick({}); });
+  expect(changes).toHaveLength(2);
+  expect(announce).toHaveBeenLastCalledWith("Mudança em Planejamento cancelada.");
+  act(() => { event("Entrevista").props.onClick({}); });
+  expect(selected).toEqual(["a"]);
+  const slot = tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && /^segunda-feira, 11 de janeiro, 0?9:00$/.test(plain(String(n.props.accessibilityLabel))));
+  act(() => { slot.props.onClick({}); });
+  expect(slots).toEqual(["11 9:00"]);
+  act(() => { tree.unmount(); });
+  announce.mockRestore();
+});
+
 test("DeliveryTracker marca a etapa atual, lê hora e distância, anuncia cada mudança uma vez e tira o entregador ao entregar", () => {
   const { DeliveryTracker, deliveryDistanceKm, deliveryDistanceText } = require("../src");
   const { AccessibilityInfo } = require("react-native");
@@ -1604,6 +1807,78 @@ test("MiniPlayer mostra a faixa, alterna tocar e pausar, chama anterior, próxim
   act(() => { tree.unmount(); });
 });
 
+test("PresenceAvatars lê nome e estado, pinta o anel pela cor do id, o +N abre a lista; PresenceCursors fica fora do toque e do leitor", () => {
+  const { PresenceAvatars, PresenceCursors, presenceColorIndex } = require("../src");
+  const people = [
+    { id: "ana", name: "Ana Souza" },
+    { id: "bruno", name: "Bruno Lima" },
+    { id: "clara", name: "Clara Mendes", status: "away" },
+    { id: "diego", name: "Diego Alves", color: "var(--critical)" },
+    { id: "elena", name: "Elena Rocha", status: "away" },
+  ];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><PresenceAvatars people={people} max={3} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  expect(byLabel("5 pessoas vendo").props.role).toBe("group");
+  expect(byLabel("Ana Souza, ativo")).toBeTruthy();
+  expect(byLabel("Clara Mendes, ausente")).toBeTruthy();
+  // Mesma conta da web: o mesmo id cai sempre no mesmo lugar da paleta.
+  expect(presenceColorIndex("ana")).toBe(presenceColorIndex("ana"));
+  expect(new Set(["ana", "bruno", "clara", "diego"].map((id) => presenceColorIndex(id))).size).toBe(4);
+  const web = require("../../../src/components/PresenceAvatars/presence");
+  for (const id of ["ana", "bruno", "user-42", "x", "Ünïcode"]) expect(presenceColorIndex(id)).toBe(web.presenceColorIndex(id));
+  const more = byLabel("Mostrar mais 2 pessoas");
+  expect(more.props.accessibilityState).toMatchObject({ expanded: false });
+  act(() => { more.props.onClick({}); });
+  expect(byLabel("Mostrar mais 2 pessoas").props.accessibilityState).toMatchObject({ expanded: true });
+  expect(byLabel("Diego Alves, ativo")).toBeTruthy();
+  expect(byLabel("Elena Rocha, ausente")).toBeTruthy();
+  act(() => { tree.update(<RefyProvider><PresenceCursors people={people} cursors={[{ id: "ana", x: 0.5, y: 0.5 }, { id: "clara", x: 0.2, y: 0.2 }]}><Text>Documento</Text></PresenceCursors></RefyProvider>); });
+  const layer = tree.root.find((n) => typeof n.type === "string" && n.props.importantForAccessibility === "no-hide-descendants" && n.props.pointerEvents === "none");
+  expect(layer.props.accessibilityElementsHidden).toBe(true);
+  act(() => { layer.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 200, height: 100 } } }); });
+  const names = tree.root.findAll((n) => typeof n.type === "string" && n.props.children === "Ana Souza");
+  expect(names.length).toBeGreaterThan(0);
+  // Ausente não desenha cursor.
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.children === "Clara Mendes")).toHaveLength(0);
+  act(() => { tree.unmount(); });
+});
+
+test("ImageCropper recorta em pixels da imagem, dá zoom pelos botões e pelas ações, move, recomeça e anuncia", () => {
+  const { ImageCropper, getCropArea, cropStatus } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  expect(getCropArea({ naturalWidth: 1200, naturalHeight: 800, aspect: 3, zoom: 1, centerX: 0.5, centerY: 0.5 })).toEqual({ x: 0, y: 200, width: 1200, height: 400 });
+  expect(cropStatus(1.4, 0.5, 0.5)).toBe("Zoom 140%. Centro a 50% na horizontal e 50% na vertical.");
+  const done: { x: number; y: number; width: number; height: number }[] = [];
+  const zooms: number[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><ImageCropper src="https://example.com/a.jpg" label="Foto de perfil" defaultZoom={2} onCropComplete={(a: never) => done.push(a)} onZoomChange={(z: number) => zooms.push(z)} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const frame = byLabel("Foto de perfil");
+  expect(frame.props.accessibilityRole).toBe("adjustable");
+  // Antes da imagem carregar, os botões de zoom ficam desligados.
+  expect(byLabel("Aumentar zoom").props.accessibilityState).toMatchObject({ disabled: true });
+  const image = tree.root.find((n) => typeof n.type === "string" && n.props.onLoad);
+  act(() => { image.props.onLoad({ nativeEvent: { source: { width: 400, height: 400 } } }); });
+  act(() => { frame.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 300 } } }); });
+  expect(done.at(-1)).toEqual({ x: 100, y: 100, width: 200, height: 200 });
+  act(() => { byLabel("Aumentar zoom").props.onClick({}); });
+  expect(zooms.at(-1)).toBe(2.1);
+  expect(announce).toHaveBeenLastCalledWith("Zoom 210%. Centro a 50% na horizontal e 50% na vertical.");
+  act(() => { byLabel("Foto de perfil").props.onAccessibilityAction({ nativeEvent: { actionName: "decrement" } }); });
+  expect(zooms.at(-1)).toBe(2);
+  // "Mover para a esquerda" leva a foto para a esquerda: o recorte anda para a direita.
+  act(() => { byLabel("Foto de perfil").props.onAccessibilityAction({ nativeEvent: { actionName: "moveLeft" } }); });
+  expect(done.at(-1)!.x).toBeGreaterThan(100);
+  expect(byLabel("Foto de perfil").props.accessibilityValue.text).toMatch(/^Zoom 200%\. Centro a 5\d% na horizontal e 50% na vertical\.$/);
+  act(() => { byLabel("Recomeçar").props.onClick({}); });
+  expect(done.at(-1)).toEqual({ x: 100, y: 100, width: 200, height: 200 });
+  // O arraste e a pinça vêm do PanResponder, ligado na própria moldura.
+  expect(typeof byLabel("Foto de perfil").props.onResponderMove).toBe("function");
+  act(() => { tree.unmount(); });
+});
+
 test("OverflowList mostra até maxVisible, o +N abre o Menu com os escondidos e colapsa do início", () => {
   const { OverflowList } = require("../src");
   const chosen: string[] = [];
@@ -1706,6 +1981,134 @@ test("MaskedValue oculta sem desenhar o valor, formata no locale, alterna pelo o
   act(() => { toggles()[0].props.onClick({}); });
   expect(byLabel("R$\u00a010,00")).toBeTruthy();
   expect(byLabel("-R$\u00a020,00")).toBeTruthy();
+  act(() => { tree.unmount(); });
+});
+
+test("LogViewer mostra nível em palavra, filtra, busca com contador, recolhe grupo, copia e anuncia erros novos em lote", () => {
+  jest.useFakeTimers();
+  const { LogViewer } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const copied: string[] = [];
+  const groups = [{ id: "a", title: "Instalar" }];
+  const base = [
+    { text: "Install", level: "info", group: "a" },
+    { text: "\u001b[31mboom\u001b[0m", level: "error", group: "a" },
+    { text: "warn: slow" },
+    { text: "done" },
+  ];
+  const element = (entries: object[], streaming = true) => (
+    <RefyProvider><LogViewer label="Log" entries={entries} groups={groups} streaming={streaming} copyToClipboard={(s: string) => { copied.push(s); }} /></RefyProvider>
+  );
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(element(base)); });
+  const find = (label: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const byLabel = (label: string) => find(label)[0];
+  const texts = () => tree.root.findAllByType(Text).map((n) => [n.props.children].flat().join("")).join("|");
+  // Nível em palavra (lido do texto quando falta) e ANSI sem escape no texto.
+  expect(byLabel("2, ERRO, boom")).toBeTruthy();
+  expect(byLabel("3, AVISO, warn: slow")).toBeTruthy();
+  expect(texts()).not.toContain("\u001b");
+  // Filtro por nível: togglebutton com o estado.
+  const warn = () => byLabel("Avisos 1");
+  expect(warn().props.accessibilityRole).toBe("togglebutton");
+  expect(warn().props.accessibilityState).toEqual({ checked: true });
+  act(() => { warn().props.onClick({}); });
+  expect(warn().props.accessibilityState).toEqual({ checked: false });
+  expect(find("3, AVISO, warn: slow")).toHaveLength(0);
+  // Busca com contador.
+  const search = tree.root.findAllByType(TextInput).find((n) => n.props.accessibilityLabel === "Buscar no log")!;
+  act(() => { search.props.onChangeText("o"); });
+  expect(texts()).toContain("1 de 3");
+  act(() => { search.props.onSubmitEditing(); });
+  expect(texts()).toContain("2 de 3");
+  // Grupo recolhe.
+  const header = () => byLabel("Instalar, 2 linhas, ERRO 1");
+  expect(header().props.accessibilityState).toEqual({ expanded: true });
+  act(() => { header().props.onClick({}); });
+  expect(header().props.accessibilityState).toEqual({ expanded: false });
+  expect(find("1, INFO, Install")).toHaveLength(0);
+  // Copiar pela ação do leitor de tela.
+  const row = byLabel("4, done");
+  expect(row.props.accessibilityActions.map((a: { label: string }) => a.label)).toEqual(["Copiar linha 4", "Copiar link da linha 4"]);
+  // Erros novos: um anúncio só, depois de 1 s; o fim do streaming também.
+  announce.mockClear();
+  act(() => { tree.update(element([...base, { text: "x", level: "error" }, { text: "y", level: "error" }])); });
+  expect(announce).not.toHaveBeenCalled();
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(announce).toHaveBeenCalledWith("2 erros novos");
+  act(() => { tree.update(element([...base, { text: "x", level: "error" }, { text: "y", level: "error" }], false)); });
+  expect(announce).toHaveBeenLastCalledWith("Log encerrado, 6 linhas");
+  act(() => { tree.unmount(); });
+});
+
+test("LogViewer copia a linha e o link e o painel Ir para o fim volta a seguir", async () => {
+  const { LogViewer } = require("../src");
+  const copied: string[] = [];
+  const changes: boolean[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><LogViewer label="Log" lines={["INFO ok", "ERROR fail"]} onFollowChange={(f: boolean) => changes.push(f)} copyToClipboard={(s: string) => { copied.push(s); }} lineHref={(n: number) => `https://ci.example/run#L${n}`} /></RefyProvider>); });
+  const byLabel = (label: string) => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  await act(async () => { byLabel("2, ERRO, ERROR fail").props.onAccessibilityAction({ nativeEvent: { actionName: "copyLine" } }); });
+  await act(async () => { byLabel("2, ERRO, ERROR fail").props.onAccessibilityAction({ nativeEvent: { actionName: "copyLink" } }); });
+  expect(copied).toEqual(["ERROR fail", "https://ci.example/run#L2"]);
+  act(() => { byLabel("Seguir o fim").props.onClick({}); });
+  expect(changes).toEqual([false]);
+  act(() => { byLabel("Ir para o fim").props.onClick({}); });
+  expect(changes).toEqual([false, true]);
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Ir para o fim")).toHaveLength(0);
+  act(() => { tree.unmount(); });
+});
+
+test("KeyValueEditor oculta pelo MaskedValue, valida a chave, cola um .env no campo de chave, remove e exporta", async () => {
+  const { KeyValueEditor } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+  const changes: { key: string; value: string }[][] = [];
+  const copied: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><KeyValueEditor label="Variáveis" defaultValue={[{ key: "API", value: "segredo" }, { key: "1BAD", value: "y", secret: false }]} allowExport onChange={(p: { key: string; value: string }[]) => changes.push(p)} copyToClipboard={(s: string) => { copied.push(s); }} /></RefyProvider>); });
+  const find = (label: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  const byLabel = (label: string) => find(label)[0];
+  const input = (label: string) => tree.root.findAllByType(TextInput).find((n) => n.props.accessibilityLabel === label)!;
+  const all = () => tree.root.findAllByType(Text).map((n) => [n.props.children].flat().join("")).join("|");
+  // Oculto: o MaskedValue não desenha o valor.
+  expect(byLabel("Mostrar API").props.accessibilityState).toEqual({ checked: false });
+  expect(all()).not.toContain("segredo");
+  expect(input("Chave, linha 2").props.accessibilityHint).toBe("Use letras, números e _, sem começar com número.");
+  act(() => { byLabel("Mostrar API").props.onClick({}); });
+  expect(input("Valor de API").props.value).toBe("segredo");
+  expect(byLabel("Mostrar API").props.accessibilityState).toEqual({ checked: true });
+  act(() => { byLabel("Mostrar API").props.onClick({}); });
+  expect(find("Valor de API")).toHaveLength(0);
+  // Chave repetida.
+  act(() => { input("Chave, linha 2").props.onChangeText("API"); });
+  expect(input("Chave, linha 2").props.accessibilityHint).toBe("Esta chave já está na lista.");
+  act(() => { input("Chave, linha 2").props.onChangeText("HOST"); });
+  // Digitar "API=" letra a letra numa linha nova não é colar: não apaga o valor da API que já existe.
+  act(() => { byLabel("Adicionar variável").props.onClick({}); });
+  for (const typed of ["A", "AP", "API", "API="]) act(() => { input("Chave, linha 3").props.onChangeText(typed); });
+  expect(input("Chave, linha 3").props.value).toBe("API=");
+  expect(changes.at(-1)![0]).toEqual({ key: "API", value: "segredo" });
+  act(() => { byLabel("Remover API=").props.onClick({}); });
+  // Adicionar e colar um .env inteiro no campo de chave novo.
+  act(() => { byLabel("Adicionar variável").props.onClick({}); });
+  act(() => { input("Chave, linha 3").props.onChangeText("# comentário\nexport PORT=8080\nAPI=\"novo valor\"\n"); });
+  expect(announce).toHaveBeenLastCalledWith("2 variáveis adicionadas do .env");
+  expect(changes.at(-1)).toEqual([{ key: "API", value: "novo valor" }, { key: "HOST", value: "y", secret: false }, { key: "PORT", value: "8080" }]);
+  // Remover anuncia.
+  act(() => { byLabel("Remover HOST").props.onClick({}); });
+  expect(announce).toHaveBeenLastCalledWith("HOST removida");
+  expect(changes.at(-1)!.map((p) => p.key)).toEqual(["API", "PORT"]);
+  // "Colar .env" abre o campo de várias linhas.
+  act(() => { byLabel("Colar .env").props.onClick({}); });
+  act(() => { input("Conteúdo de um arquivo .env").props.onChangeText("DEBUG=1"); });
+  act(() => { byLabel("Adicionar variáveis").props.onClick({}); });
+  expect(changes.at(-1)!.map((p) => p.key)).toEqual(["API", "PORT", "DEBUG"]);
+  // Exportar.
+  await act(async () => { byLabel("Copiar como .env").props.onClick({}); });
+  expect(copied).toEqual(['API="novo valor"\nPORT=8080\nDEBUG=1\n']);
+  expect(announce).toHaveBeenLastCalledWith("3 variáveis copiadas como .env");
   act(() => { tree.unmount(); });
 });
 

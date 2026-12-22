@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { BrandLogo } from "../BrandLogo";
 import type { BrandLogoBrand } from "../BrandLogo";
 import { Drawer } from "../Drawer";
@@ -49,6 +49,7 @@ export function AppShell({
   const [mobile, setMobile] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
   const [navigationOpen, setNavigationOpen] = useState(false);
+  const mainId = `${useId()}-main`;
   useEffect(() => {
     if (!responsiveSidebar) return;
     const shell = shellRef.current;
@@ -62,16 +63,17 @@ export function AppShell({
   const drawerNavigation = responsiveSidebar && mobile;
   const navigationBrand = typeof sidebar.brand === "string" && ["refy"].includes(sidebar.brand) ? <BrandLogo brand={sidebar.brand as BrandLogoBrand} symbol/> : sidebar.brand ?? m.navigation;
   return (
-    <div ref={shellRef} className={cn(styles.shell, className)} data-theme={theme}>
+    <div ref={shellRef} className={cn(styles.shell, className)} data-theme={theme} data-refy-app-shell="">
+      <a className={styles.skip} href={`#${mainId}`} onClick={(event) => { event.preventDefault(); document.getElementById(mainId)?.focus(); }}>{m.skipToContent}</a>
       {drawerNavigation ? <Drawer open={navigationOpen} onOpenChange={setNavigationOpen} side="left" title={navigationBrand} className={styles.navigationDrawer}><div className={styles.mobileNavigation}><Sidebar {...sidebar} showHeader={false} mode="expanded" onModeChange={()=>setNavigationOpen(false)} onNavigate={item=>{sidebar.onNavigate?.(item);setNavigationOpen(false);}}/></div></Drawer> : <Sidebar {...sidebar} />}
-      <main className={styles.main}>
+      <div className={styles.main}>
         <Topbar {...topbar} leading={drawerNavigation ? <><IconButton aria-label={navigationLabel} variant="ghost" aria-expanded={navigationOpen} icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>} onClick={()=>setNavigationOpen(true)}/>{topbar.leading}</> : topbar.leading} />
-        <div className={styles.body}>
+        <main id={mainId} tabIndex={-1} className={styles.body}>
           <div className={styles.content} style={{ maxWidth: contentMaxWidth }}>
             {children}
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

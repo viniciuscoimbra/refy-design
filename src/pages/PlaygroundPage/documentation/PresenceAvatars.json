@@ -1,0 +1,279 @@
+{
+  "id": "PresenceAvatars",
+  "description": "Who is viewing the page now, as in collaborative editors such as Figma and Google Docs: a stack of avatars with a color ring per person, active or away, a \"+N\" that opens the list, and an optional layer of live cursors with names.",
+  "usage": {
+    "howToUse": [
+      "Use it to show who has the page open right now, as in collaborative editors: a stack of avatars at the top of a document, a board or a form.",
+      "Pass `people` with a stable `id`: the id picks the ring color from the chart palette, so the same person has the same color on every screen. Pass `color` to use your own.",
+      "Set `status: \"away\"` for people with the tab open but idle: dashed ring, gray photo and a hollow dot, and \"away\" in the accessible name.",
+      "Limit the stack with `max`; the rest becomes a \"+N\" button that opens the list with name and status.",
+      "For live pointers, wrap the shared area in `PresenceCursors` with the same `people` and `cursors` from 0 to 1. Cursors never catch clicks and are hidden from screen readers: the stack is what they read."
+    ],
+    "alternatives": [
+      "Members of a project, not who is online now: AvatarGroup.",
+      "One person: Avatar."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves to the \"+N\" button when some people do not fit."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Opens and closes the list of the other people."
+      },
+      {
+        "keys": "`Escape`",
+        "action": "Closes the list and returns focus to \"+N\"."
+      }
+    ]
+  },
+  "collections": [
+    "conversation"
+  ],
+  "publicName": "PresenceAvatars",
+  "selected": "Padrao",
+  "import": "import { PresenceAvatars } from '@refy-design/web';",
+  "composition": [
+    "Avatar",
+    "Popover",
+    "Tooltip"
+  ],
+  "api": [
+    {
+      "name": "PresenceAvatars",
+      "props": [
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "AvatarSize | undefined",
+          "required": false,
+          "description": "Avatar size, from the Avatar atom. Default \"md\"."
+        },
+        {
+          "name": "people",
+          "type": "PresencePerson[]",
+          "required": true,
+          "description": "Who is viewing now, in the order they should appear."
+        },
+        {
+          "name": "max",
+          "defaultValue": "4",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum avatars in the stack; the rest becomes a \"+N\" button that opens the list. Default 4."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the group. Default from the locale messages (\"3 people viewing\")."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    },
+    {
+      "name": "PresenceCursors",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content the cursors move over. With it, the component wraps the content; without it, place it inside a positioned container."
+        },
+        {
+          "name": "people",
+          "type": "PresencePerson[]",
+          "required": true,
+          "description": "The same people given to PresenceAvatars: they give each cursor its name and color."
+        },
+        {
+          "name": "cursors",
+          "type": "PresenceCursor[]",
+          "required": true,
+          "description": "Pointer positions, from 0 to 1 inside the container. Away people are not drawn."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+          "required": false,
+          "description": "Callback called when the value changes."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    },
+    {
+      "name": "presenceColor",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id. It also picks the person's color, so the same id gets the same color on every screen."
+        },
+        {
+          "name": "color",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Ring and cursor color, as a CSS color or `var(--token)`. Default: one of the chart colors, chosen by `id`."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "Six people on the page: four in the stack, \"+2\" opens the list with the others.",
+      "code": "import { PresenceAvatars } from '@refy-design/web';\nimport type { PresencePerson } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst team: PresencePerson[] = [\n  { id: 'ana', name: 'Ana Souza', avatar: photos.personAna },\n  { id: 'bruno', name: 'Bruno Lima', avatar: photos.personBruno },\n  { id: 'clara', name: 'Clara Mendes', avatar: photos.personClara, status: 'away' },\n  { id: 'diego', name: 'Diego Alves' },\n  { id: 'elena', name: 'Elena Rocha', status: 'away' },\n  { id: 'felipe', name: 'Felipe Costa' },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof PresenceAvatars>, 'people' | 'max'> = {\n    people: team,\n    max: 4,\n  };\n  return <PresenceAvatars {...args} />;\n}"
+    },
+    {
+      "id": "ComCursores",
+      "label": "With live cursors",
+      "description": "Live cursors over a document, with the stack in the header. The cursors never catch clicks.",
+      "code": "import { PresenceAvatars } from '@refy-design/web';\nimport type { PresenceCursor } from '@refy-design/web';\nimport { PresenceCursors } from '@refy-design/web';\nimport type { PresencePerson } from '@refy-design/web';\nimport { useEffect } from 'react';\nimport { useState } from 'react';\nconst paths: Record<string, Array<[number, number]>> = {\n  ana: [\n    [0.18, 0.3],\n    [0.42, 0.52],\n    [0.3, 0.72],\n  ],\n  bruno: [\n    [0.7, 0.24],\n    [0.58, 0.46],\n    [0.78, 0.6],\n  ],\n  diego: [\n    [0.36, 0.84],\n    [0.52, 0.7],\n    [0.22, 0.58],\n  ],\n};\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst team: PresencePerson[] = [\n  { id: 'ana', name: 'Ana Souza', avatar: photos.personAna },\n  { id: 'bruno', name: 'Bruno Lima', avatar: photos.personBruno },\n  { id: 'clara', name: 'Clara Mendes', avatar: photos.personClara, status: 'away' },\n  { id: 'diego', name: 'Diego Alves' },\n  { id: 'elena', name: 'Elena Rocha', status: 'away' },\n  { id: 'felipe', name: 'Felipe Costa' },\n];\nfunction LiveDocument() {\n  const [tick, setTick] = useState(0);\n  const [clicks, setClicks] = useState(0);\n  useEffect(() => {\n    const timer = window.setInterval(() => setTick((value) => value + 1), 1500);\n    return () => window.clearInterval(timer);\n  }, []);\n  const cursors: PresenceCursor[] = Object.entries(paths).map(([id, points]) => {\n    const [x, y] = points[tick % points.length];\n    return { id, x, y };\n  });\n  const people = team.slice(0, 4);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', width: 'min(100%, 560px)' }}>\n      <div\n        style={{\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'space-between',\n          gap: 'var(--space-3)',\n        }}\n      >\n        <h2 style={{ margin: 0, fontSize: 'var(--text-md)', color: 'var(--ink-1)' }}>\n          Launch plan\n        </h2>\n        <PresenceAvatars people={people} max={3} />\n      </div>\n      <PresenceCursors people={people} cursors={cursors}>\n        <div\n          style={{\n            minHeight: 280,\n            padding: 'var(--space-5)',\n            border: '1px solid var(--line)',\n            borderRadius: 'var(--radius-lg)',\n            background: 'var(--surface)',\n            display: 'grid',\n            gap: 'var(--space-3)',\n            alignContent: 'start',\n            color: 'var(--ink-2)',\n          }}\n        >\n          <p style={{ margin: 0 }}>\n            Goals for the first quarter and the owners of each step.\n          </p>\n          {Array.from({ length: 4 }, (_, i) => (\n            <div\n              key={i}\n              style={{\n                height: 18,\n                width: `${90 - i * 12}%`,\n                borderRadius: 'var(--radius-sm)',\n                background: 'var(--surface-2)',\n              }}\n            />\n          ))}\n          <button\n            type=\"button\"\n            onClick={() => setClicks((value) => value + 1)}\n            style={{\n              justifySelf: 'start',\n              minHeight: 32,\n              padding: '0 var(--space-3)',\n              borderRadius: 'var(--radius-md)',\n              border: '1px solid var(--line)',\n              background: 'var(--surface-2)',\n              color: 'var(--ink-1)',\n              font: 'inherit',\n            }}\n          >\n            Add comment\n          </button>\n          {clicks > 0 && (\n            <p style={{ margin: 0, color: 'var(--ink-2)' }}>Comment added</p>\n          )}\n        </div>\n      </PresenceCursors>\n    </div>\n  );\n}\nexport function Example() {\n  return <LiveDocument />;\n}"
+    },
+    {
+      "id": "Todos",
+      "label": "Active and away",
+      "description": "Everyone fits: no \"+N\" button. Away people have a dashed ring and a hollow dot.",
+      "code": "import { PresenceAvatars } from '@refy-design/web';\nimport type { PresencePerson } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst team: PresencePerson[] = [\n  { id: 'ana', name: 'Ana Souza', avatar: photos.personAna },\n  { id: 'bruno', name: 'Bruno Lima', avatar: photos.personBruno },\n  { id: 'clara', name: 'Clara Mendes', avatar: photos.personClara, status: 'away' },\n  { id: 'diego', name: 'Diego Alves' },\n  { id: 'elena', name: 'Elena Rocha', status: 'away' },\n  { id: 'felipe', name: 'Felipe Costa' },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof PresenceAvatars>, 'people' | 'max'> = {\n    people: team.slice(0, 4),\n    max: 4,\n  };\n  return <PresenceAvatars {...args} />;\n}"
+    },
+    {
+      "id": "Compacto",
+      "label": "Compact, many people",
+      "description": "A large meeting in a compact toolbar: small avatars and three before the \"+N\".",
+      "code": "import { PresenceAvatars } from '@refy-design/web';\nimport type { PresencePerson } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst team: PresencePerson[] = [\n  { id: 'ana', name: 'Ana Souza', avatar: photos.personAna },\n  { id: 'bruno', name: 'Bruno Lima', avatar: photos.personBruno },\n  { id: 'clara', name: 'Clara Mendes', avatar: photos.personClara, status: 'away' },\n  { id: 'diego', name: 'Diego Alves' },\n  { id: 'elena', name: 'Elena Rocha', status: 'away' },\n  { id: 'felipe', name: 'Felipe Costa' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof PresenceAvatars>,\n    'people' | 'max' | 'size'\n  > = {\n    people: [\n      ...team,\n      { id: 'gabriela', name: 'Gabriela Nunes' },\n      { id: 'heitor', name: 'Heitor Prado', status: 'away' },\n      { id: 'iris', name: 'Iris Moura' },\n      { id: 'joao', name: 'João Pires' },\n    ],\n    max: 3,\n    size: 'sm',\n  };\n  return <PresenceAvatars {...args} />;\n}"
+    },
+    {
+      "id": "CoresProprias",
+      "label": "Custom colors",
+      "description": "Your own colors, for example to match the team color in your product.",
+      "code": "import { PresenceAvatars } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nexport function Example() {\n  const args: Pick<ComponentProps<typeof PresenceAvatars>, 'people' | 'max'> = {\n    people: [\n      {\n        id: 'ana',\n        name: 'Ana Souza',\n        avatar: photos.personAna,\n        color: 'var(--primary)',\n      },\n      {\n        id: 'bruno',\n        name: 'Bruno Lima',\n        avatar: photos.personBruno,\n        color: 'var(--critical)',\n      },\n      {\n        id: 'clara',\n        name: 'Clara Mendes',\n        avatar: photos.personClara,\n        color: 'var(--good)',\n      },\n    ],\n    max: 4,\n  };\n  return <PresenceAvatars {...args} />;\n}"
+    }
+  ]
+}

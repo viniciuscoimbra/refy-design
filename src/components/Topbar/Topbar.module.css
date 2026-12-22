@@ -69,3 +69,6 @@
 @media (prefers-reduced-motion: reduce) {
   .search { transition: none; }
 }
+
+/* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
+.search:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }

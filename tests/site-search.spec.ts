@@ -7,7 +7,7 @@ const story = (id: string) => `/iframe.html?id=refy-site--${id}&viewMode=story&g
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-for (const [query, family] of [["tabela", "Table"], ["botao", "Button"], ["botão", "Button"], ["formulário", "Input"]]) {
+for (const [query, family] of [["tabela", "Table"], ["botao", "Button"], ["botão", "Button"]]) {
   test(`busca do site: "${query}" mostra ${family} em primeiro`, async ({ page }) => {
     await page.goto(story("busca"));
     const palette = page.getByRole("dialog");
@@ -18,6 +18,18 @@ for (const [query, family] of [["tabela", "Table"], ["botao", "Button"], ["botã
     await expect(palette.getByText("Nenhum resultado. Tente outro termo.")).toHaveCount(0);
   });
 }
+
+// Página cujo título casa passa à frente das famílias (searchCommands): "formulário" abre com a
+// página Padrões > Formulários e validação, e o Input vem logo depois, antes das outras páginas.
+test('busca do site: "formulário" mostra a página Formulários e, em seguida, Input', async ({ page }) => {
+  await page.goto(story("busca"));
+  const palette = page.getByRole("dialog");
+  await expect(palette.getByRole("combobox")).toBeVisible({ timeout: 20000 });
+  await palette.getByRole("combobox").fill("formulário");
+  const options = palette.getByRole("option");
+  await expect(options.first()).toContainText("Formulários e validação");
+  await expect(options.nth(1)).toContainText("Input");
+});
 
 test("busca do site: um nome digitado pela metade continua achando a família", async ({ page }) => {
   await page.goto(story("busca"));

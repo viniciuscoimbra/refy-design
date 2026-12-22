@@ -140,7 +140,7 @@ export function Sidebar({
         </Tooltip> : <Button variant="primary" block className={styles.cta} leadingIcon={cta.icon} onClick={cta.onClick}>{cta.label}</Button>}
       </div>}
 
-      <nav className={styles.nav}>
+      <nav className={styles.nav} aria-label={m.navigation}>
         {groups.map((group, gi) => (
           <div key={group.section ?? gi}>
             {group.section && <div className={styles.section}>{group.section}</div>}

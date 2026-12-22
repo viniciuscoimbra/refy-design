@@ -9,6 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
+import { showPreview } from "./support/preview";
 test.use({ screenshot: "off", trace: "off" });
 const base = "/iframe.html?id=fundamentos-playground--blocks&viewMode=story";
 // A lista sai do próprio menu: template novo entra no teste sem editar este arquivo.
@@ -226,7 +227,7 @@ for (const mode of ["light"])
       name: "Template: sidebar-01",
       exact: true,
     });
-    await block.scrollIntoViewIfNeeded();
+    await showPreview(block);
     const frame = block.locator("iframe").contentFrame();
     await frame
       .getByRole("button", { name: "New project", exact: true })
@@ -235,6 +236,8 @@ for (const mode of ["light"])
       name: "New project",
       exact: true,
     });
+    await expect(modal).toBeVisible();
+    await showPreview(block);
     await modal.getByLabel("Project name").fill("Projeto da prévia");
     await modal
       .getByRole("button", { name: "Create project", exact: true })
@@ -270,8 +273,7 @@ for (const mode of ["light"])
       )
       .toBe(font);
     await width(page, "Celular");
-    // The iframe sits partly below the fold; bring it in before working inside it.
-    await block.locator("iframe").scrollIntoViewIfNeeded();
+    await showPreview(block);
     await frame
       .getByRole("button", { name: "Abrir navegação", exact: true })
       .click();

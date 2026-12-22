@@ -52,6 +52,24 @@ O Skia 2.2 carrega o `react-native-reanimated` ao ser importado; sem ele o app a
 
 O fundo é uma foto da tela tirada ao montar e ao mudar de tamanho. Depois de rolar ou trocar o conteúdo, chame a função de `useGlassBackdrop()` para tirar outra.
 
+## Movimento
+
+`@refy-design/mobile/motion` é opcional e não traz dependência nova: as mesmas molas do Material 3 do `@refy-design/web/motion`, no `Animated` do React Native.
+
+```tsx
+import { Counter, MotionArea, PressScale, Reveal, springConfig } from "@refy-design/mobile/motion";
+
+<MotionArea scheme="expressive">
+  <Reveal preset="rise" stagger={60}>{cards}</Reveal>
+  <Counter value={170} />
+  <PressScale onPress={buy}><Button>Comprar</Button></PressScale>
+</MotionArea>;
+
+Animated.spring(value, { toValue: 1, ...springConfig("spatial", "fast", "expressive"), useNativeDriver: true }).start();
+```
+
+O Compose dá a razão de amortecimento; `springConfig` devolve o coeficiente que o `Animated.spring` espera (2 × razão × √rigidez). Movimento reduzido do sistema, ou `reduced` na `MotionArea`, desliga tudo. Este caminho não lê o tema: para `--motion-reduced: 1`, passe `reduced`.
+
 ## Componentes
 
 Avatar, Badge, BrandLogo, Button, Card, CardHeader, Chip, ChoiceCard, ChoiceCardGroup, ConnectorCard, D3Chart (line e area), EmptyState, Fab, IconButton, Input, Item, Modal, OAuthButton, PageHeader, ProgressBar, ScrollArea, Segmented, Select, SettingRow, SettingRowGroup, Stat, StatGroup, Tabs, Textarea, Toast, ToastRegion e WizardStepper.
@@ -66,7 +84,7 @@ O que muda em relação à web está em [DIVERGENCIAS.md](DIVERGENCIAS.md).
 npm install
 npm run typecheck   # tsc, inclui test/contract-types.ts
 npm test            # jest: galeria inteira em 5 temas (mais 2 com REFY_EXTRA_THEME), acessibilidade, paridade com a web
-npm run build       # dist/index.js, dist/glass.js e dist/types, com contratos e tokens embutidos
+npm run build       # dist/index.js, dist/glass.js, dist/motion.js e dist/types, com contratos e tokens embutidos
 ```
 
 - `test/contract-types.ts`: cada componente nativo implementa o contrato da web com os mesmos tipos. Tem um controle negativo que precisa falhar.

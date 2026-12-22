@@ -1,0 +1,158 @@
+.root {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  container-type: inline-size;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+}
+.count {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+/* Duas colunas, chave e valor, e o botão de remover; no celular a linha empilha. */
+.columns,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 28px;
+  gap: var(--space-2);
+  align-items: start;
+}
+.columns {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semi);
+}
+.none {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-default);
+  color: var(--ink-2);
+  text-align: center;
+}
+.rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.key input,
+.value input {
+  font-family: var(--font-mono);
+}
+.remove {
+  margin-block-start: var(--space-1);
+}
+.remove svg,
+.actions svg,
+.eye svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.remove svg { width: 14px; height: 14px; }
+
+/* Valor oculto: o MaskedValue numa caixa com a altura do campo. */
+.masked {
+  display: flex;
+  align-items: center;
+  min-height: var(--field-height, 38px);
+  padding-inline: var(--space-3) var(--space-1);
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-default);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+}
+.masked {
+  min-width: 0;
+  overflow: hidden;
+}
+.masked > span {
+  justify-content: space-between;
+  width: 100%;
+}
+/* A sombra do MaskedValue mede o valor inteiro: aqui ela fica presa à largura da coluna. */
+.masked > span > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.row > * {
+  min-width: 0;
+}
+.eye {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-1);
+  cursor: pointer;
+}
+.eye:hover { background: var(--surface-2); }
+.eye:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 1px;
+}
+.eye svg { width: 18px; height: 18px; }
+
+.actions,
+.pasteActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.actions svg { width: 16px; height: 16px; }
+.paste {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-default);
+  background: var(--surface-2);
+}
+.pasteField textarea {
+  font-family: var(--font-mono);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container (max-width: 480px) {
+  .columns { display: none; }
+  .row {
+    grid-template-columns: minmax(0, 1fr) 28px;
+  }
+  .row > :nth-child(2) { grid-column: 1; }
+  .row > :nth-child(3) { grid-row: 1; grid-column: 2; }
+}

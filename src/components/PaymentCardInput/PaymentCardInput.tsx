@@ -76,6 +76,25 @@ export const PaymentCardInput = forwardRef<HTMLFieldSetElement, PaymentCardInput
   const [touched, setTouched] = useState<Set<PaymentCardField>>(() => new Set());
   const inputs = useRef<Partial<Record<PaymentCardField, HTMLInputElement | null>>>({});
   const caret = useRef<number | null>(null);
+  // Uma linha quando o campo tem 34rem ou mais, empilhado abaixo disso. Medido com ResizeObserver
+  // e não com container query: dentro do fieldset, o Chromium às vezes deixava o conteúdo do
+  // contêiner sem layout (altura 0) depois de uma troca de foco, e o campo focado perdia o foco
+  // (reproduzido em 1 a cada ~100 execuções do teste da bandeira, 21/12/2026).
+  const body = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  // Medido antes da pintura: com useEffect, um contêiner largo aparecia empilhado por um quadro.
+  useLayoutEffect(() => {
+    const el = body.current;
+    if (!el || layout !== "auto" || typeof ResizeObserver === "undefined") return;
+    const measure = () => {
+      const rem = parseFloat(getComputedStyle(el.ownerDocument.documentElement).fontSize) || 16;
+      setWide(el.getBoundingClientRect().width >= 34 * rem);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    measure();
+    return () => observer.disconnect();
+  }, [layout]);
 
   const brand = detectBrand(number);
   const spec = cardBrands[brand];
@@ -200,7 +219,7 @@ export const PaymentCardInput = forwardRef<HTMLFieldSetElement, PaymentCardInput
       {...rest}
     >
       <legend className={cn(styles.legend, hideLabel && styles.srOnly)}>{label ?? m.label}</legend>
-      <div className={styles.body}>
+      <div ref={body} className={cn(styles.body, wide && styles.wide)}>
         <div className={styles.grid}>
           {cell(
             "number",

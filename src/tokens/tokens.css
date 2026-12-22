@@ -1136,6 +1136,7 @@
   --accordion-trigger-padding: initial;
   --accordion-trigger-size: initial;
   --app-shell-body-padding: initial;
+  --app-shell-scroll-padding: initial;
   --auth-control-font: initial;
   --avatar-background: initial;
   --avatar-custom-text: initial;
@@ -1295,6 +1296,8 @@
   --coverflow-item-padding: initial;
   --coverflow-item-width: initial;
   --coverflow-perspective: initial;
+  --data-grid-row-height: initial;
+  --data-grid-selection-background: initial;
   --device-frame-bezel: initial;
   --device-frame-bezel-color: initial;
   --device-frame-phone-radius: initial;
@@ -1319,6 +1322,9 @@
   --field-font-size: initial;
   --field-label-gap: initial;
   --field-label-weight: initial;
+  --guest-picker-min-width: initial;
+  --guest-picker-panel-width: initial;
+  --guest-picker-row-height: initial;
   --hero-accent: initial;
   --hero-actions-justify: initial;
   --hero-actions-margin: initial;
@@ -1348,6 +1354,12 @@
   --icon-button-lg: initial;
   --icon-button-md: initial;
   --icon-button-sm: initial;
+  --image-cropper-border: initial;
+  --image-cropper-border-width: initial;
+  --image-cropper-preview-size: initial;
+  --image-cropper-radius: initial;
+  --image-cropper-scrim: initial;
+  --image-cropper-size: initial;
   --input-affix-icon-size: initial;
   --input-icon-prefix-background: initial;
   --input-icon-prefix-border: initial;
@@ -1369,6 +1381,10 @@
   --item-title-leading: initial;
   --item-title-size: initial;
   --item-title-weight: initial;
+  --log-viewer-background: initial;
+  --log-viewer-border: initial;
+  --log-viewer-font-size: initial;
+  --log-viewer-radius: initial;
   --matrix-point-size: initial;
   --menu-font-size: initial;
   --menu-item-active-background: initial;
@@ -1418,6 +1434,15 @@
   --phone-input-height: initial;
   --plan-card-tag-inset-inline: initial;
   --popover-radius: initial;
+  --presence-cursor-z: initial;
+  --presence-dot-size: initial;
+  --presence-overlap: initial;
+  --presence-ring-gap: initial;
+  --presence-ring-surface: initial;
+  --presence-ring-width: initial;
+  --property-picker-gap: initial;
+  --property-picker-height: initial;
+  --property-picker-radius: initial;
   --prose-caption-color: initial;
   --prose-caption-gap: initial;
   --prose-caption-size: initial;
@@ -1478,6 +1503,7 @@
   --site-footer-link-gap: initial;
   --site-footer-padding: initial;
   --split-control-size: initial;
+  --state-pressed-layer: initial;
   --story-ring-gradient: initial;
   --story-viewer-background: initial;
   --subnav-active-background: initial;
@@ -1528,4 +1554,15 @@
   --toggle-padding: initial;
   --tree-indent: initial;
   --tree-row-height: initial;
+  --week-calendar-background: initial;
+  --week-calendar-day-min-width: initial;
+  --week-calendar-event-radius: initial;
+  --week-calendar-hour-height: initial;
+  --week-calendar-max-height: initial;
+  --week-calendar-now-color: initial;
+  --week-calendar-radius: initial;
+  --week-calendar-time-width: initial;
+  --week-calendar-today-background: initial;
+  --week-calendar-today-column: initial;
+  --week-calendar-today-ink: initial;
 }

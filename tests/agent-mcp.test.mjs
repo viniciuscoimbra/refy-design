@@ -234,3 +234,28 @@ test("CHIPG: filtro de opção única e filtros acima da lista levam ao Chip, on
     assert.equal(searchCatalog(index, query, { limit: 3 }).results[0].id, "Chip", query);
   assert(documentFor(catalog.components.find((c) => c.id === "Chip")).api.some((m) => m.name === "ChipGroup"));
 });
+
+test("Tema gerado: oito séries de gráfico com matiz próprio e 3:1 contra cartão e página; série apagada recebe aviso", async () => {
+  const { hexToOklch } = await import("../tools/refy-agent/theme.mjs");
+  for (const primary of ["#087f5b", "#ffcc00", "#e11d48", "#7c3aed", "#9ca3af"]) {
+    const { theme } = generateTheme({ name: "paleta", label: "Paleta", primary }, { catalog, foundations });
+    for (const mode of ["light", "dark"]) {
+      const group = theme.modes[mode];
+      const series = ["primary", "secondary", "tertiary", "quaternary", "quinary", "senary", "septenary", "octonary"].map((n) => group[`--chart-${n}`]);
+      assert.equal(new Set(series).size, 8, `${primary} ${mode}: oito cores diferentes`);
+      for (const color of series)
+        for (const surface of [group["--surface"], group["--bg"]])
+          assert(contrast(color, surface) >= 3, `${primary} ${mode}: ${color} sobre ${surface}`);
+      const hues = series.map((c) => hexToOklch(c).h);
+      for (let i = 1; i < hues.length; i++) {
+        const gap = Math.abs(hues[i] - hues[i - 1]) % 360;
+        assert(Math.min(gap, 360 - gap) >= 30, `${primary} ${mode}: séries ${i} e ${i + 1} com matiz próximo`);
+      }
+    }
+  }
+  const pale = validateTheme({ name: "p", label: "P", modes: { light: { "--chart-senary": "#dcfce7" } } }, { catalog, foundations });
+  assert(pale.passed, "série apagada é aviso, não erro");
+  assert(pale.warnings.some((w) => w.code === "chart-contrast" && w.token === "--chart-senary" && w.mode === "light"));
+  for (const file of readdirSync("src/themes").filter((f) => f.endsWith(".json")))
+    assert.deepEqual(validateTheme(JSON.parse(readFileSync(`src/themes/${file}`, "utf8")), { catalog, foundations }).warnings.filter((w) => w.code === "chart-contrast"), [], file);
+});

@@ -41,6 +41,13 @@ export const CONTRAST_PAIRS = [
 ];
 
 /**
+ * Cada série de gráfico contra o cartão e a página, a 3:1 (WCAG 1.4.11, contraste de elemento
+ * gráfico). Fica fora de CONTRAST_PAIRS porque o tema de quem usa recebe aviso, não erro.
+ */
+export const CHART_TOKENS = ["primary", "secondary", "tertiary", "quaternary", "quinary", "senary", "septenary", "octonary"].map((n) => `--chart-${n}`);
+export const CHART_PAIRS = CHART_TOKENS.flatMap((token) => [[token, "--surface", 3], [token, "--bg", 3]]);
+
+/**
  * Mede cada par cujos dois tokens estão em `colors` (cores já resolvidas em #rrggbb). Aprova pela
  * razão crua, como o WCAG 1.4.3: 4,499:1 não atinge 4,5:1. A razão devolvida é truncada a duas
  * casas, para um par reprovado nunca aparecer como "4,5:1".

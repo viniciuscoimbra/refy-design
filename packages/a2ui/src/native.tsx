@@ -1,4 +1,4 @@
-// Ponte React Native: as mesmas 36 peças do catálogo `https://refy.design/a2ui/v1`, desenhadas com
+// Ponte React Native: as mesmas 43 peças do catálogo `https://refy.design/a2ui/v1`, desenhadas com
 // o @refy-design/mobile. O estado, a validação e as ações são do @a2ui/web_core, como na web; o
 // renderizador do @a2ui/react não entra (usa react-dom e o DOM). Cada peça liga suas props com o
 // `GenericBinder` do web_core, o mesmo que o React usa, então o JSON do agente é o mesmo.
@@ -376,7 +376,7 @@ export const REFY_NATIVE_COMPONENTS = [
   RefyNativeCheckBox,
   RefyNativeChoicePicker,
   RefyNativeSlider,
-  // Famílias da curadoria (lotes 1 a 4): o mesmo contrato da web (curated.ts).
+  // Famílias da curadoria (lotes 1 a 4 e 6): o mesmo contrato da web (curated.ts).
   ...createCuratedNativeComponents({ ButtonApi, CheckBoxApi, ChoicePickerApi, RowApi, SliderApi, TextFieldApi }),
 ];
 

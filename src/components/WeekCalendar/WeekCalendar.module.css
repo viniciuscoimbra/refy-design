@@ -1,0 +1,307 @@
+/* WeekCalendar: grade da semana. Cabeçalho dos dias e coluna das horas ficam fixos enquanto a grade
+   rola por dentro (de lado em tela estreita). Eventos ficam numa camada por cima das células. */
+.root {
+  --wc-hour: var(--week-calendar-hour-height, 48px);
+  --wc-time: var(--week-calendar-time-width, 56px);
+  --wc-day-min: var(--week-calendar-day-min-width, 104px);
+  --wc-min-width: calc(var(--wc-time) + var(--wc-days) * var(--wc-day-min));
+  position: relative;
+  min-width: 0;
+  border: var(--surface-border-width, 1px) solid var(--line);
+  border-radius: var(--week-calendar-radius, var(--radius-md));
+  background: var(--week-calendar-background, var(--surface));
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+.scroller {
+  max-height: var(--week-calendar-max-height, 560px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-inline-start: var(--wc-time);
+  scroll-snap-type: x proximity;
+}
+
+.head,
+.body {
+  display: grid;
+  min-width: var(--wc-min-width);
+}
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  grid-template-columns: var(--wc-time) repeat(var(--wc-days), minmax(var(--wc-day-min), 1fr));
+  border-bottom: var(--surface-border-width, 1px) solid var(--line);
+  background: var(--week-calendar-background, var(--surface));
+}
+.body {
+  grid-template-columns: var(--wc-time) 1fr;
+}
+
+.corner {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--week-calendar-background, var(--surface));
+}
+
+.dayHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-1);
+  scroll-snap-align: start;
+  border-inline-start: var(--surface-border-width, 1px) solid var(--line-soft, var(--line));
+}
+.weekday {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+}
+.dayNumber {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+}
+.today .weekday {
+  color: var(--primary-ink, var(--primary));
+  font-weight: var(--weight-semi);
+}
+.today .dayNumber {
+  background: var(--week-calendar-today-background, var(--primary));
+  color: var(--week-calendar-today-ink, var(--on-primary, var(--surface)));
+}
+
+.times {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background: var(--week-calendar-background, var(--surface));
+}
+.hour {
+  position: relative;
+  height: var(--wc-hour);
+}
+.hourText {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-2xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.area {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--wc-days), minmax(0, 1fr));
+  height: calc(var(--wc-hours) * var(--wc-hour));
+}
+.dayCol {
+  grid-row: 1;
+  border-inline-start: var(--surface-border-width, 1px) solid var(--line-soft, var(--line));
+}
+.todayCol {
+  background: var(--week-calendar-today-column, var(--surface-2));
+}
+
+.slots {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.slotRow {
+  display: flex;
+  flex: 1 1 0;
+}
+.slot {
+  flex: 1 1 0;
+  min-width: 0;
+  border-top: var(--surface-border-width, 1px) solid var(--line-soft, var(--line));
+  /* Meia hora: linha tracejada no meio da célula. */
+  background-image: linear-gradient(to right, var(--line-soft, var(--line)) 50%, transparent 50%);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+}
+.slotRow:first-child .slot {
+  border-top-color: transparent;
+}
+.slotsInteractive .slot {
+  cursor: pointer;
+}
+.slotsInteractive .slot:hover {
+  background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+.slot:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--primary-ink, var(--primary));
+  outline-offset: -2px;
+}
+
+.layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.event {
+  --wc-tone: var(--primary);
+  --wc-tone-soft: var(--primary-soft, var(--surface-2));
+  position: absolute;
+  top: calc(var(--wc-top) * var(--wc-hour) + 1px);
+  left: calc((var(--wc-day) + var(--wc-column) / var(--wc-columns)) * 100% / var(--wc-days) + 2px);
+  width: calc(100% / var(--wc-days) / var(--wc-columns) - 4px);
+  height: calc(var(--wc-height) * var(--wc-hour) - 2px);
+  min-height: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 2px var(--space-2) 2px calc(var(--space-2) + 2px);
+  overflow: hidden;
+  border: 0;
+  border-inline-start: 3px solid var(--wc-tone);
+  border-radius: var(--week-calendar-event-radius, var(--radius-sm));
+  background: var(--wc-tone-soft);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: var(--text-xs);
+  line-height: 1.25;
+  text-align: start;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.event[data-tone="info"] { --wc-tone: var(--info); --wc-tone-soft: var(--info-soft); }
+.event[data-tone="good"] { --wc-tone: var(--good); --wc-tone-soft: var(--good-soft); }
+.event[data-tone="warning"] { --wc-tone: var(--weak); --wc-tone-soft: var(--weak-soft); }
+.event[data-tone="critical"] { --wc-tone: var(--critical); --wc-tone-soft: var(--critical-soft); }
+.event[data-tone="neutral"] { --wc-tone: var(--ink-3); --wc-tone-soft: var(--surface-2); }
+
+.movable {
+  cursor: grab;
+  touch-action: manipulation;
+}
+/* No toque, o evento em foco pode ser arrastado; os outros deixam a grade rolar. */
+.movable:focus {
+  touch-action: none;
+}
+.event:hover {
+  z-index: 1;
+}
+.event:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--primary-ink, var(--primary));
+  outline-offset: 1px;
+}
+.event[data-pending] {
+  z-index: 3;
+  box-shadow: var(--elev-2);
+  cursor: grabbing;
+}
+
+.title {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: var(--weight-semi);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.time,
+.detail {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: var(--text-2xs);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Evento curto: título e hora na mesma linha. */
+.short {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-1);
+}
+.short .detail {
+  display: none;
+}
+
+.handle {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 8px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.handle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 16px;
+  height: 2px;
+  margin-left: -8px;
+  border-radius: var(--radius-pill);
+  background: var(--wc-tone);
+  opacity: 0;
+}
+.event:hover .handle::after,
+.event:focus-visible .handle::after,
+.event[data-pending] .handle::after {
+  opacity: 1;
+}
+
+.now {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--wc-top) * var(--wc-hour));
+  left: calc(var(--wc-day) * 100% / var(--wc-days));
+  width: calc(100% / var(--wc-days));
+  height: 2px;
+  margin-top: -1px;
+  background: var(--week-calendar-now-color, var(--critical));
+}
+.now::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  inset-inline-start: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--week-calendar-now-color, var(--critical));
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Mover e estender trocam a posição na hora, sem transição de layout: o evento acompanha o
+   ponteiro e cada passo do teclado. Só a sombra do evento em edição entra com o tempo do tema. */
+@media (prefers-reduced-motion: no-preference) {
+  .event {
+    transition: box-shadow var(--motion-feedback-duration, var(--duration-fast)) var(--ease-out);
+  }
+}

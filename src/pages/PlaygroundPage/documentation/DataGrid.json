@@ -1,0 +1,227 @@
+{
+  "id": "DataGrid",
+  "description": "Table edited cell by cell with spreadsheet keys, as in Google Sheets and Airtable: arrows move, Enter or typing edits, Shift and the arrows or a drag select a range, copy and paste go as TSV to and from any spreadsheet, and each column checks its type and its rule.",
+  "usage": {
+    "howToUse": [
+      "Use it when people edit many records in place, as in a spreadsheet: prices, stock, owners, dates, with no form per row.",
+      "Give each column a `type`: `text`, `number` (shown with `format` in the page locale), `select` with `options`, `checkbox` or `date` (stored as \"YYYY-MM-DD\").",
+      "Keep the rows with `rows` and `onRowsChange`, which receives the new rows and the cells that changed in one call per edit, paste or clear; `onCellChange` reports each cell.",
+      "Check values with `required` and `validate`, which returns the message; the editor stays open with the error, and invalid cells already in the data are marked and read with their message.",
+      "Mark `readOnly` on columns people only read, such as an id; set `stickyFirstColumn` and `maxHeight` for long or wide grids.",
+      "Copy and paste use TSV, so a range goes to and from any spreadsheet; pasted values are read by the column type, and those that do not fit are skipped and counted."
+    ],
+    "alternatives": [
+      "Reading and sorting records without editing them: Table.",
+      "One text edited in place: InlineEdit.",
+      "Thousands of rows: VirtualList, or paginate on the server."
+    ],
+    "keyboard": [
+      {
+        "keys": "`↑` `↓` `←` `→`",
+        "action": "Moves the active cell; with `Ctrl` or `Cmd`, to the edge of the grid."
+      },
+      {
+        "keys": "`Shift` + arrows",
+        "action": "Extends the selected range."
+      },
+      {
+        "keys": "`Enter` / `F2` / typing",
+        "action": "Starts editing the cell; typing replaces the value."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Saves and moves down; on a checkbox, switches it."
+      },
+      {
+        "keys": "`Tab`",
+        "action": "Saves and moves right while editing; otherwise leaves the grid."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Cancels the edit and keeps the old value."
+      },
+      {
+        "keys": "`Space`",
+        "action": "Switches a checkbox cell."
+      },
+      {
+        "keys": "`Delete` / `Backspace`",
+        "action": "Clears the selected cells."
+      },
+      {
+        "keys": "`Home` / `End`",
+        "action": "Moves to the first or last cell of the row; with `Ctrl` or `Cmd`, of the grid."
+      },
+      {
+        "keys": "`Ctrl` / `Cmd` + `C`, `X`, `V`",
+        "action": "Copies, cuts or pastes the selected range as TSV."
+      },
+      {
+        "keys": "`Ctrl` / `Cmd` + `A`",
+        "action": "Selects every cell."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "DataGrid",
+  "selected": "Padrao",
+  "import": "import { DataGrid } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "DataGrid",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the grid, e.g. \"Inventory\"."
+        },
+        {
+          "name": "columns",
+          "type": "DataGridColumn<Row>[]",
+          "required": true,
+          "description": "Columns, in order."
+        },
+        {
+          "name": "rows",
+          "type": "Row[]",
+          "required": true,
+          "description": "Rows. Each value is read from `row[column.key]`."
+        },
+        {
+          "name": "getRowId",
+          "type": "(row: Row, index: number) => string",
+          "required": true,
+          "description": "Stable id of a row, used in the changes."
+        },
+        {
+          "name": "onRowsChange",
+          "type": "((rows: Row[], changes: DataGridCellChange[]) => void) | undefined",
+          "required": false,
+          "description": "Called with the new rows and the cells that changed, once per edit, paste or clear."
+        },
+        {
+          "name": "onCellChange",
+          "type": "((change: DataGridCellChange) => void) | undefined",
+          "required": false,
+          "description": "Called once for each cell that changed."
+        },
+        {
+          "name": "readOnly",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off editing in every column. Cells can still be selected and copied."
+        },
+        {
+          "name": "stickyFirstColumn",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Keeps the first column in place while the grid scrolls sideways. Default `false`."
+        },
+        {
+          "name": "maxHeight",
+          "type": "string | number | undefined",
+          "required": false,
+          "description": "Height after which the rows scroll under the fixed header, e.g. 320 or \"50vh\"."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | readonly string[] | undefined",
+          "required": false,
+          "description": "Initial value in uncontrolled state."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "Spreadsheet keys: arrows move, Enter, F2 or typing edits, Enter saves and moves down, Tab saves and moves right, Esc cancels, Delete clears. Copy and paste work with any spreadsheet.",
+      "code": "import { DataGrid } from '@refy-design/web';\nimport type { DataGridCellChange } from '@refy-design/web';\nimport type { DataGridColumn } from '@refy-design/web';\nimport { useState } from 'react';\ntype Product = {\n  id: string;\n  name: string;\n  sku: string;\n  category: string | null;\n  price: number | null;\n  stock: number | null;\n  active: boolean;\n  restock: string | null;\n};\nconst products: Product[] = [\n  {\n    id: 'p1',\n    name: 'Desk lamp',\n    sku: 'LMP-001',\n    category: 'lighting',\n    price: 49.9,\n    stock: 120,\n    active: true,\n    restock: '2027-01-15',\n  },\n  {\n    id: 'p2',\n    name: 'Oak shelf',\n    sku: 'SHF-014',\n    category: 'furniture',\n    price: 189,\n    stock: 12,\n    active: true,\n    restock: '2027-02-03',\n  },\n  {\n    id: 'p3',\n    name: 'Wool rug',\n    sku: 'RUG-220',\n    category: 'textiles',\n    price: 320,\n    stock: 0,\n    active: false,\n    restock: null,\n  },\n  {\n    id: 'p4',\n    name: 'Ceramic vase',\n    sku: 'VAS-031',\n    category: 'decor',\n    price: 35.5,\n    stock: 64,\n    active: true,\n    restock: '2027-01-28',\n  },\n  {\n    id: 'p5',\n    name: 'Linen curtain',\n    sku: 'CRT-107',\n    category: 'textiles',\n    price: 78,\n    stock: 30,\n    active: true,\n    restock: null,\n  },\n];\nconst columns: DataGridColumn<Product>[] = [\n  { key: 'name', header: 'Product', required: true, width: 180 },\n  { key: 'sku', header: 'SKU', readOnly: true, width: 110 },\n  {\n    key: 'category',\n    header: 'Category',\n    type: 'select',\n    width: 140,\n    options: [\n      { value: 'lighting', label: 'Lighting' },\n      { value: 'furniture', label: 'Furniture' },\n      { value: 'textiles', label: 'Textiles' },\n      { value: 'decor', label: 'Decor' },\n    ],\n  },\n  {\n    key: 'price',\n    header: 'Price',\n    type: 'number',\n    width: 120,\n    format: { style: 'currency', currency: 'USD' },\n    validate: (value) =>\n      typeof value === 'number' && value < 0 ? \"Price can't be negative.\" : undefined,\n  },\n  {\n    key: 'stock',\n    header: 'Stock',\n    type: 'number',\n    width: 100,\n    validate: (value) =>\n      typeof value === 'number' && !Number.isInteger(value)\n        ? 'Use a whole number.'\n        : undefined,\n  },\n  { key: 'active', header: 'Active', type: 'checkbox', width: 90 },\n  { key: 'restock', header: 'Restock', type: 'date', width: 150 },\n];\nfunction Inventory({\n  initial = products,\n  ...props\n}: {\n  initial?: Product[];\n  stickyFirstColumn?: boolean;\n  maxHeight?: number;\n  readOnly?: boolean;\n}) {\n  const [rows, setRows] = useState(initial);\n  const [last, setLast] = useState<DataGridCellChange[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <DataGrid\n        label=\"Inventory\"\n        columns={columns}\n        rows={rows}\n        getRowId={(row) => row.id}\n        onRowsChange={(next, changes) => {\n          setRows(next);\n          setLast(changes);\n        }}\n        {...props}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {last.length\n          ? `Last change: ${last.length} ${last.length === 1 ? 'cell' : 'cells'}`\n          : 'No changes yet'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <Inventory />;\n}"
+    },
+    {
+      "id": "Validacao",
+      "label": "Validation",
+      "description": "Each invalid cell is marked and its message is read with it; the message of the active cell shows under the grid.",
+      "code": "import { DataGrid } from '@refy-design/web';\nimport type { DataGridCellChange } from '@refy-design/web';\nimport type { DataGridColumn } from '@refy-design/web';\nimport { useState } from 'react';\ntype Product = {\n  id: string;\n  name: string;\n  sku: string;\n  category: string | null;\n  price: number | null;\n  stock: number | null;\n  active: boolean;\n  restock: string | null;\n};\nconst products: Product[] = [\n  {\n    id: 'p1',\n    name: 'Desk lamp',\n    sku: 'LMP-001',\n    category: 'lighting',\n    price: 49.9,\n    stock: 120,\n    active: true,\n    restock: '2027-01-15',\n  },\n  {\n    id: 'p2',\n    name: 'Oak shelf',\n    sku: 'SHF-014',\n    category: 'furniture',\n    price: 189,\n    stock: 12,\n    active: true,\n    restock: '2027-02-03',\n  },\n  {\n    id: 'p3',\n    name: 'Wool rug',\n    sku: 'RUG-220',\n    category: 'textiles',\n    price: 320,\n    stock: 0,\n    active: false,\n    restock: null,\n  },\n  {\n    id: 'p4',\n    name: 'Ceramic vase',\n    sku: 'VAS-031',\n    category: 'decor',\n    price: 35.5,\n    stock: 64,\n    active: true,\n    restock: '2027-01-28',\n  },\n  {\n    id: 'p5',\n    name: 'Linen curtain',\n    sku: 'CRT-107',\n    category: 'textiles',\n    price: 78,\n    stock: 30,\n    active: true,\n    restock: null,\n  },\n];\nconst columns: DataGridColumn<Product>[] = [\n  { key: 'name', header: 'Product', required: true, width: 180 },\n  { key: 'sku', header: 'SKU', readOnly: true, width: 110 },\n  {\n    key: 'category',\n    header: 'Category',\n    type: 'select',\n    width: 140,\n    options: [\n      { value: 'lighting', label: 'Lighting' },\n      { value: 'furniture', label: 'Furniture' },\n      { value: 'textiles', label: 'Textiles' },\n      { value: 'decor', label: 'Decor' },\n    ],\n  },\n  {\n    key: 'price',\n    header: 'Price',\n    type: 'number',\n    width: 120,\n    format: { style: 'currency', currency: 'USD' },\n    validate: (value) =>\n      typeof value === 'number' && value < 0 ? \"Price can't be negative.\" : undefined,\n  },\n  {\n    key: 'stock',\n    header: 'Stock',\n    type: 'number',\n    width: 100,\n    validate: (value) =>\n      typeof value === 'number' && !Number.isInteger(value)\n        ? 'Use a whole number.'\n        : undefined,\n  },\n  { key: 'active', header: 'Active', type: 'checkbox', width: 90 },\n  { key: 'restock', header: 'Restock', type: 'date', width: 150 },\n];\nfunction Inventory({\n  initial = products,\n  ...props\n}: {\n  initial?: Product[];\n  stickyFirstColumn?: boolean;\n  maxHeight?: number;\n  readOnly?: boolean;\n}) {\n  const [rows, setRows] = useState(initial);\n  const [last, setLast] = useState<DataGridCellChange[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <DataGrid\n        label=\"Inventory\"\n        columns={columns}\n        rows={rows}\n        getRowId={(row) => row.id}\n        onRowsChange={(next, changes) => {\n          setRows(next);\n          setLast(changes);\n        }}\n        {...props}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {last.length\n          ? `Last change: ${last.length} ${last.length === 1 ? 'cell' : 'cells'}`\n          : 'No changes yet'}\n      </p>\n    </div>\n  );\n}\nconst errorRows: Product[] = [\n  { ...products[0], price: -12 },\n  { ...products[1], name: '' },\n  { ...products[2], stock: 2.5 },\n  products[3],\n];\nexport function Example() {\n  return <Inventory initial={errorRows} />;\n}"
+    },
+    {
+      "id": "CabecalhoFixo",
+      "label": "Fixed header and first column",
+      "description": "With `maxHeight` the header stays in place while the rows scroll, and `stickyFirstColumn` keeps the product names in view sideways.",
+      "code": "import { DataGrid } from '@refy-design/web';\nimport type { DataGridCellChange } from '@refy-design/web';\nimport type { DataGridColumn } from '@refy-design/web';\nimport { useState } from 'react';\ntype Product = {\n  id: string;\n  name: string;\n  sku: string;\n  category: string | null;\n  price: number | null;\n  stock: number | null;\n  active: boolean;\n  restock: string | null;\n};\nconst products: Product[] = [\n  {\n    id: 'p1',\n    name: 'Desk lamp',\n    sku: 'LMP-001',\n    category: 'lighting',\n    price: 49.9,\n    stock: 120,\n    active: true,\n    restock: '2027-01-15',\n  },\n  {\n    id: 'p2',\n    name: 'Oak shelf',\n    sku: 'SHF-014',\n    category: 'furniture',\n    price: 189,\n    stock: 12,\n    active: true,\n    restock: '2027-02-03',\n  },\n  {\n    id: 'p3',\n    name: 'Wool rug',\n    sku: 'RUG-220',\n    category: 'textiles',\n    price: 320,\n    stock: 0,\n    active: false,\n    restock: null,\n  },\n  {\n    id: 'p4',\n    name: 'Ceramic vase',\n    sku: 'VAS-031',\n    category: 'decor',\n    price: 35.5,\n    stock: 64,\n    active: true,\n    restock: '2027-01-28',\n  },\n  {\n    id: 'p5',\n    name: 'Linen curtain',\n    sku: 'CRT-107',\n    category: 'textiles',\n    price: 78,\n    stock: 30,\n    active: true,\n    restock: null,\n  },\n];\nconst columns: DataGridColumn<Product>[] = [\n  { key: 'name', header: 'Product', required: true, width: 180 },\n  { key: 'sku', header: 'SKU', readOnly: true, width: 110 },\n  {\n    key: 'category',\n    header: 'Category',\n    type: 'select',\n    width: 140,\n    options: [\n      { value: 'lighting', label: 'Lighting' },\n      { value: 'furniture', label: 'Furniture' },\n      { value: 'textiles', label: 'Textiles' },\n      { value: 'decor', label: 'Decor' },\n    ],\n  },\n  {\n    key: 'price',\n    header: 'Price',\n    type: 'number',\n    width: 120,\n    format: { style: 'currency', currency: 'USD' },\n    validate: (value) =>\n      typeof value === 'number' && value < 0 ? \"Price can't be negative.\" : undefined,\n  },\n  {\n    key: 'stock',\n    header: 'Stock',\n    type: 'number',\n    width: 100,\n    validate: (value) =>\n      typeof value === 'number' && !Number.isInteger(value)\n        ? 'Use a whole number.'\n        : undefined,\n  },\n  { key: 'active', header: 'Active', type: 'checkbox', width: 90 },\n  { key: 'restock', header: 'Restock', type: 'date', width: 150 },\n];\nfunction Inventory({\n  initial = products,\n  ...props\n}: {\n  initial?: Product[];\n  stickyFirstColumn?: boolean;\n  maxHeight?: number;\n  readOnly?: boolean;\n}) {\n  const [rows, setRows] = useState(initial);\n  const [last, setLast] = useState<DataGridCellChange[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <DataGrid\n        label=\"Inventory\"\n        columns={columns}\n        rows={rows}\n        getRowId={(row) => row.id}\n        onRowsChange={(next, changes) => {\n          setRows(next);\n          setLast(changes);\n        }}\n        {...props}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {last.length\n          ? `Last change: ${last.length} ${last.length === 1 ? 'cell' : 'cells'}`\n          : 'No changes yet'}\n      </p>\n    </div>\n  );\n}\nconst manyRows: Product[] = Array.from({ length: 40 }, (_, index) => {\n  const base = products[index % products.length];\n  return {\n    ...base,\n    id: `row-${index + 1}`,\n    sku: `${base.sku.slice(0, 4)}${String(100 + index)}`,\n    name: `${base.name} ${index + 1}`,\n  };\n});\nexport function Example() {\n  return (\n    <div style={{ maxWidth: 560 }}>\n      <Inventory initial={manyRows} maxHeight={320} stickyFirstColumn />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "SomenteLeitura",
+      "label": "Read-only",
+      "description": "`readOnly` keeps selection and copy but turns off editing, clearing and pasting.",
+      "code": "import { DataGrid } from '@refy-design/web';\nimport type { DataGridCellChange } from '@refy-design/web';\nimport type { DataGridColumn } from '@refy-design/web';\nimport { useState } from 'react';\ntype Product = {\n  id: string;\n  name: string;\n  sku: string;\n  category: string | null;\n  price: number | null;\n  stock: number | null;\n  active: boolean;\n  restock: string | null;\n};\nconst products: Product[] = [\n  {\n    id: 'p1',\n    name: 'Desk lamp',\n    sku: 'LMP-001',\n    category: 'lighting',\n    price: 49.9,\n    stock: 120,\n    active: true,\n    restock: '2027-01-15',\n  },\n  {\n    id: 'p2',\n    name: 'Oak shelf',\n    sku: 'SHF-014',\n    category: 'furniture',\n    price: 189,\n    stock: 12,\n    active: true,\n    restock: '2027-02-03',\n  },\n  {\n    id: 'p3',\n    name: 'Wool rug',\n    sku: 'RUG-220',\n    category: 'textiles',\n    price: 320,\n    stock: 0,\n    active: false,\n    restock: null,\n  },\n  {\n    id: 'p4',\n    name: 'Ceramic vase',\n    sku: 'VAS-031',\n    category: 'decor',\n    price: 35.5,\n    stock: 64,\n    active: true,\n    restock: '2027-01-28',\n  },\n  {\n    id: 'p5',\n    name: 'Linen curtain',\n    sku: 'CRT-107',\n    category: 'textiles',\n    price: 78,\n    stock: 30,\n    active: true,\n    restock: null,\n  },\n];\nconst columns: DataGridColumn<Product>[] = [\n  { key: 'name', header: 'Product', required: true, width: 180 },\n  { key: 'sku', header: 'SKU', readOnly: true, width: 110 },\n  {\n    key: 'category',\n    header: 'Category',\n    type: 'select',\n    width: 140,\n    options: [\n      { value: 'lighting', label: 'Lighting' },\n      { value: 'furniture', label: 'Furniture' },\n      { value: 'textiles', label: 'Textiles' },\n      { value: 'decor', label: 'Decor' },\n    ],\n  },\n  {\n    key: 'price',\n    header: 'Price',\n    type: 'number',\n    width: 120,\n    format: { style: 'currency', currency: 'USD' },\n    validate: (value) =>\n      typeof value === 'number' && value < 0 ? \"Price can't be negative.\" : undefined,\n  },\n  {\n    key: 'stock',\n    header: 'Stock',\n    type: 'number',\n    width: 100,\n    validate: (value) =>\n      typeof value === 'number' && !Number.isInteger(value)\n        ? 'Use a whole number.'\n        : undefined,\n  },\n  { key: 'active', header: 'Active', type: 'checkbox', width: 90 },\n  { key: 'restock', header: 'Restock', type: 'date', width: 150 },\n];\nfunction Inventory({\n  initial = products,\n  ...props\n}: {\n  initial?: Product[];\n  stickyFirstColumn?: boolean;\n  maxHeight?: number;\n  readOnly?: boolean;\n}) {\n  const [rows, setRows] = useState(initial);\n  const [last, setLast] = useState<DataGridCellChange[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <DataGrid\n        label=\"Inventory\"\n        columns={columns}\n        rows={rows}\n        getRowId={(row) => row.id}\n        onRowsChange={(next, changes) => {\n          setRows(next);\n          setLast(changes);\n        }}\n        {...props}\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {last.length\n          ? `Last change: ${last.length} ${last.length === 1 ? 'cell' : 'cells'}`\n          : 'No changes yet'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <Inventory readOnly />;\n}"
+    },
+    {
+      "id": "Simples",
+      "label": "Simple list",
+      "description": "Only `onCellChange`: the grid keeps the edits itself and reports each cell.",
+      "code": "import { DataGrid } from '@refy-design/web';\nimport { useState } from 'react';\ntype Task = {\n  id: string;\n  task: string;\n  owner: string;\n  hours: number | null;\n  done: boolean;\n};\nconst tasks: Task[] = [\n  { id: 't1', task: 'Write the release notes', owner: 'Sam', hours: 3, done: false },\n  { id: 't2', task: 'Review the pricing page', owner: 'Ada', hours: 1.5, done: true },\n  { id: 't3', task: 'Prepare the demo data', owner: 'Lee', hours: 4, done: false },\n];\nfunction TaskList() {\n  const [log, setLog] = useState('Edit a cell');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 560 }}>\n      <DataGrid\n        label=\"Tasks\"\n        rows={tasks}\n        getRowId={(row) => row.id}\n        columns={[\n          { key: 'task', header: 'Task' },\n          { key: 'owner', header: 'Owner', width: 110 },\n          { key: 'hours', header: 'Hours', type: 'number', width: 90 },\n          { key: 'done', header: 'Done', type: 'checkbox', width: 80 },\n        ]}\n        onCellChange={(change) =>\n          setLog(`${change.columnKey} changed in ${change.rowId}`)\n        }\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {log}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <TaskList />;\n}"
+    }
+  ]
+}

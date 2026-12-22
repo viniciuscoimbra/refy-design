@@ -226,3 +226,6 @@ button.trigger:hover {
     transition: none;
   }
 }
+
+/* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
+.tool:not(:disabled, [aria-disabled="true"]):active, .trigger:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }

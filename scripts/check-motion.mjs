@@ -38,7 +38,7 @@ const purposeGroups = [
   [
     "feedback",
     "Confirmar estado do controle sem deslocar a página",
-    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap InlineEdit RichTextEditor InstallmentPicker MaskedValue",
+    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap InlineEdit RichTextEditor InstallmentPicker MaskedValue KeyValueEditor",
   ],
   [
     "navigation",
@@ -48,7 +48,7 @@ const purposeGroups = [
   [
     "context",
     "Revelar superfície na origem e sair para a mesma origem",
-    "FabMenu Combobox Multiselect WorkspaceSwitcher UserMenu HelpMenu Menu NotificationBell Tooltip Popover HoverCard HelpField ContextMenu DatePicker TimePicker ColorField Menubar NavigationMenu Citation FilterBar Reactions EmojiPicker Mentions SlashMenu OverflowList",
+    "FabMenu Combobox Multiselect WorkspaceSwitcher UserMenu HelpMenu Menu NotificationBell Tooltip Popover HoverCard HelpField ContextMenu DatePicker TimePicker GuestPicker ColorField Menubar NavigationMenu Citation FilterBar Reactions EmojiPicker Mentions SlashMenu PropertyPicker OverflowList",
   ],
   [
     "orientation",
@@ -58,7 +58,7 @@ const purposeGroups = [
   [
     "decision",
     "Acompanhar gesto e confirmar destino sem espera fixa",
-    "SwipeDeck KanbanBoard KanbanCard Resizable CompareSlider SortableList",
+    "SwipeDeck KanbanBoard KanbanCard Resizable CompareSlider SortableList ImageCropper WeekCalendar",
   ],
   [
     "activity",
@@ -68,7 +68,7 @@ const purposeGroups = [
   [
     "data",
     "Manter dados legíveis e evidenciar mudança/seleção local",
-    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry DiffView UptimeBar Gantt VirtualList",
+    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry DiffView UptimeBar LogViewer Gantt VirtualList DataGrid PresenceAvatars",
   ],
   [
     "conversation",

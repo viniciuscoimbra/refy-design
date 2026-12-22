@@ -116,10 +116,11 @@ refy is listed on [Glama](https://glama.ai/mcp/servers/viniciuscoimbra/refy-desi
 
 ## What is in the catalog
 
-- **Components:** 170 families (38 atoms, 89 molecules and 43 organisms), with usage, API, interactive examples and copyable code. The 765 snippets taken from the sources compile against the public API.
+- **Components:** 178 families (38 atoms, 93 molecules and 47 organisms), with usage, API, interactive examples and copyable code. The 805 snippets taken from the sources compile against the public API.
 - **Templates** (`Block` in code): full screens for a purpose, with responsive preview. [Guide](docs/BLOCKS.md).
 - **Charts:** a D3 catalog with 24 types, axes, legends, tooltip, zoom, brush and streaming. [Contracts](docs/CHARTS.md).
 - **Collections:** media, geolocation, conversation, data, collaboration, commerce, finance and content. [Collections](docs/COLLECTIONS.md).
+- **Motion:** `@refy-design/web/motion`, optional and without dependencies: the Material 3 springs as CSS curves, reveal, split text, FLIP, magnetic, tilt, counter, looping strip, gallery, full-screen menu and loading, all off with reduced motion. On React Native, `@refy-design/mobile/motion` has the same springs. [Docs](https://refy.design/docs/movimento).
 
 Examples keep login, files and preferences local. Your app connects authentication, persistence, permissions and business rules. Limits of each family are in [docs/QUALITY.md](docs/QUALITY.md).
 

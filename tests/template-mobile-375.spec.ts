@@ -1,38 +1,27 @@
 import { expect, test } from "@playwright/test";
-import type { FrameLocator, Page } from "@playwright/test";
-import { spawn } from "node:child_process";
-import type { ChildProcess } from "node:child_process";
+import type { FrameLocator, Locator, Page } from "@playwright/test";
+import { serveBuiltSite } from "./support/builtSite";
 
-// Templates dos lotes 1 a 3 no celular (375 px), no site em português: os textos da prévia passam
-// pelo dicionário de demo (scripts/vite-demo-text.mjs) só no site, e é em português que os rótulos
-// ficam mais longos. Reprova rolagem lateral e texto visível cortado (reticências ou overflow
-// escondido com texto próprio maior que a caixa). Mesmos nove templates de
-// tests/site-template-locale.spec.ts: files-01 e inspiration-01 (lote 1, com a sacola do store-01
-// que passou a usar NumberInput), stay-search-01 e checkout-01 (lote 2), product-page-01,
-// status-page-01, roadmap-01 e seat-select-01 (lote 3).
-const port = Number(process.env.REFY_SITE_TEST_PORT_MOBILE || 5393);
-const siteURL = `http://127.0.0.1:${port}`;
-let server: ChildProcess | undefined;
+// Templates dos lotes 1 a 6 no celular (375 px), no notebook (1100 px) e no monitor (1440 px), no
+// site em português: os textos da prévia passam pelo dicionário de demo (scripts/vite-demo-text.mjs)
+// só no site, e é em português que os rótulos ficam mais longos. Reprova rolagem lateral, texto
+// visível cortado (reticências ou overflow escondido com texto próprio maior que a caixa) e palavra
+// partida em mais de uma linha. Os nove primeiros são os de tests/site-template-locale.spec.ts
+// (lotes 1 a 3); depois vêm os dos lotes 5 e 6.
+// O site construído, como sai para o ar: o servidor de desenvolvimento demorava mais de 30 s
+// na primeira carga no CI público e reprovava o teste sem defeito no site.
+let site: Awaited<ReturnType<typeof serveBuiltSite>>;
 
-// Roda só no Chromium: um servidor por arquivo, numa porta própria.
-test.describe.configure({ mode: "serial" });
-test.use({ baseURL: siteURL, viewport: { width: 1280, height: 900 }, locale: "pt-BR", screenshot: "off", trace: "off" });
+// Roda só no Chromium. Cada worker serve o site numa porta livre; sem modo serial, um template
+// reprovado não esconde o resultado dos outros.
+test.use({ viewport: { width: 1280, height: 900 }, locale: "pt-BR", screenshot: "off", trace: "off" });
 
-test.beforeAll(async () => {
-  test.setTimeout(120000);
-  server = spawn("node_modules/.bin/vite", ["--config", "vite.site.config.ts", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { stdio: "ignore" });
-  for (let started = Date.now(); Date.now() - started < 90000; await new Promise((done) => setTimeout(done, 500))) {
-    if (await fetch(siteURL).then((response) => response.ok, () => false)) return;
-  }
-  throw Error(`O site não subiu em ${siteURL}.`);
-});
-test.afterAll(() => {
-  server?.kill();
-});
+test.beforeAll(async () => { site = await serveBuiltSite(); });
+test.afterAll(async () => { await site?.close(); });
 
 /** Abre a página do template e põe a prévia na largura de celular (375 px). */
 async function openMobile(page: Page, id: string): Promise<FrameLocator> {
-  await page.goto(`/templates/${id}`, { waitUntil: "networkidle" });
+  await page.goto(new URL(`/templates/${id}`, site.url).href, { waitUntil: "networkidle" });
   await page.getByRole("radiogroup", { name: `Viewport ${id}`, exact: true }).getByRole("radio", { name: "Celular", exact: true }).click();
   const iframe = page.locator("iframe").first();
   await expect.poll(() => iframe.evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(375);
@@ -42,9 +31,12 @@ async function openMobile(page: Page, id: string): Promise<FrameLocator> {
   return frame;
 }
 
-/** Rolagem lateral do documento da prévia e textos visíveis cortados. */
-function problems(frame: FrameLocator) {
-  return frame.locator("body").evaluate((body) => {
+/**
+ * Rolagem lateral do documento da prévia, textos visíveis cortados e palavras quebradas no meio
+ * (uma coluna estreita demais partia "Salário" letra a letra no bank-01 com 1100 px).
+ */
+function problems(target: { locator: (selector: string) => Locator }) {
+  return target.locator("body").evaluate((body) => {
     const doc = body.ownerDocument;
     const found: string[] = [];
     const overflow = doc.documentElement.scrollWidth - doc.documentElement.clientWidth;
@@ -57,7 +49,23 @@ function problems(frame: FrameLocator) {
       if (box.width <= 1 || box.height <= 1) continue;
       const style = getComputedStyle(el);
       const clips = style.textOverflow === "ellipsis" || /hidden|clip/.test(style.overflowX);
+      // Evento da agenda (WeekCalendar): o corte em eventos curtos ou lado a lado é o desenho da agenda.
+      // O texto inteiro fica no nome acessível do botão e abre ao clicar.
+      if (el.closest("[data-event-id]")) continue;
       if (clips && el.scrollWidth > el.clientWidth + 1) found.push(`${el.tagName.toLowerCase()} "${el.textContent!.trim().slice(0, 48)}" ${el.scrollWidth}/${el.clientWidth}px`);
+    }
+    // Palavra que ocupa mais de uma linha: cada linha vira um retângulo com topo próprio.
+    const walker = doc.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const range = doc.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!parent || !parent.checkVisibility() || parent.closest("svg, [aria-hidden='true']")) continue;
+      for (const match of node.textContent!.matchAll(/[\p{L}\p{N}]{2,}/gu)) {
+        range.setStart(node, match.index!);
+        range.setEnd(node, match.index! + match[0].length);
+        const tops = new Set(Array.from(range.getClientRects()).filter((rect) => rect.width > 0).map((rect) => Math.round(rect.top)));
+        if (tops.size > 1) found.push(`palavra "${match[0]}" quebrada em ${tops.size} linhas`);
+      }
     }
     return found;
   });
@@ -78,14 +86,36 @@ const templates = [
   "account-setup-01",
   "bank-01",
   "delivery-01",
+  // Lote 6.
+  "week-01",
+  "spreadsheet-01",
+  "deploy-01",
+  "issue-01",
+  "team-chat-01",
 ];
 
 for (const id of templates) {
-  test(`${id} em 375 px e português: sem rolagem lateral nem texto cortado`, async ({ page }) => {
+  test(`${id} em 375 px e português: sem rolagem lateral nem texto cortado ou palavra quebrada`, async ({ page }) => {
     test.setTimeout(90000);
     const frame = await openMobile(page, id);
     await expect.poll(() => problems(frame), { message: id, timeout: 5000 }).toEqual([]);
   });
+}
+
+// A prévia do template direto na janela: 320 px é o celular pequeno e também a largura que a
+// prévia ganha dentro do site aberto num celular de 375 px (o bank-01 partia nomes ali); 1100 e
+// 1440 px são notebook e monitor.
+for (const width of [320, 1100, 1440]) {
+  for (const id of templates) {
+    test(`${id} em ${width} px e português: sem rolagem lateral, texto cortado ou palavra quebrada`, async ({ page }) => {
+      test.setTimeout(90000);
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(new URL(`/block-preview.html?refy-block=${id}&lang=pt`, site.url).href);
+      await expect(page.locator("[data-refy-scope]").first()).toBeVisible({ timeout: 15000 });
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await expect.poll(() => problems(page), { message: `${id} ${width}`, timeout: 5000 }).toEqual([]);
+    });
+  }
 }
 
 // interação: Breadcrumb

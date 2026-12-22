@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it as the frame of an app: sidebar on the left, top bar and the content of the page.",
       "Configure the sidebar in `sidebar` and the top bar in `topbar`; the page goes in `children`.",
-      "Turn on `responsiveSidebar` so the sidebar becomes a drawer on mobile. Limit the reading width with `contentMaxWidth`."
+      "Turn on `responsiveSidebar` so the sidebar becomes a drawer on mobile. Limit the reading width with `contentMaxWidth`.",
+      "The page keeps 72 px clear under the fixed top bar when the browser scrolls to a focused control. With a taller top bar, set `--app-shell-scroll-padding` on `html`: scroll padding belongs to the document, so the `ThemeProvider` cannot set it."
     ],
     "alternatives": [
       "A public site page: Hero, Section and SiteFooter."
@@ -13,7 +14,7 @@
     "keyboard": [
       {
         "keys": "`Tab`",
-        "action": "Goes through the sidebar, then the top bar, then the page."
+        "action": "First stops on \"Skip to content\", which takes focus straight to the page; then goes through the sidebar, the top bar and the page."
       },
       {
         "keys": "Other keys",

@@ -79,6 +79,21 @@ import bankCSS from "../../blocks/BankBlock.module.css?raw";
 import { DeliveryBlock } from "../../blocks/DeliveryBlock";
 import delivery from "../../blocks/DeliveryBlock.tsx?raw";
 import deliveryCSS from "../../blocks/DeliveryBlock.module.css?raw";
+import { WeekBlock } from "../../blocks/WeekBlock";
+import week from "../../blocks/WeekBlock.tsx?raw";
+import weekCSS from "../../blocks/WeekBlock.module.css?raw";
+import { SpreadsheetBlock } from "../../blocks/SpreadsheetBlock";
+import spreadsheet from "../../blocks/SpreadsheetBlock.tsx?raw";
+import spreadsheetCSS from "../../blocks/SpreadsheetBlock.module.css?raw";
+import { DeployBlock } from "../../blocks/DeployBlock";
+import deploy from "../../blocks/DeployBlock.tsx?raw";
+import deployCSS from "../../blocks/DeployBlock.module.css?raw";
+import { IssueBlock } from "../../blocks/IssueBlock";
+import issue from "../../blocks/IssueBlock.tsx?raw";
+import issueCSS from "../../blocks/IssueBlock.module.css?raw";
+import { TeamChatBlock } from "../../blocks/TeamChatBlock";
+import teamChat from "../../blocks/TeamChatBlock.tsx?raw";
+import teamChatCSS from "../../blocks/TeamChatBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -113,6 +128,7 @@ export const blockCategories = [
   { id: "store", label: tr("Loja") },
   { id: "productivity", label: tr("Produtividade") },
   { id: "dashboards", label: tr("Painéis") },
+  { id: "operations", label: tr("Operações") },
   { id: "conversation", label: tr("Conversa") },
   { id: "content", label: tr("Conteúdo") },
   { id: "account", label: tr("Conta e configurações") },
@@ -169,6 +185,11 @@ function recipe<P extends object>(
     "AccountSetupBlock",
     "BankBlock",
     "DeliveryBlock",
+    "WeekBlock",
+    "SpreadsheetBlock",
+    "DeployBlock",
+    "IssueBlock",
+    "TeamChatBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -591,6 +612,51 @@ export const blockRegistry = [
       tr("Acompanhamento de pedido como nos apps de comida: mapa com entregador e destino, previsão de chegada, etapas com a atual destacada, contato do entregador e resumo do pedido com o total."),
     composition: "DeliveryTracker · D3Chart (geo) · Card · Avatar · Button",
     ...recipe(DeliveryBlock, "DeliveryBlock", {}, { "DeliveryBlock.tsx": delivery, "DeliveryBlock.module.css": deliveryCSS }),
+  },
+  {
+    id: "week-01",
+    title: tr("Semana"),
+    category: "productivity",
+    description:
+      tr("Agenda da semana como nos calendários de trabalho: mês e semana no topo com anterior, próxima e hoje, calendários para mostrar ou esconder, eventos lado a lado quando se sobrepõem, arrastar para mover e clicar num horário vazio para criar."),
+    composition: "WeekCalendar · Checkbox · IconButton · Button",
+    ...recipe(WeekBlock, "WeekBlock", {}, { "WeekBlock.tsx": week, "WeekBlock.module.css": weekCSS }),
+  },
+  {
+    id: "spreadsheet-01",
+    title: tr("Planilha"),
+    category: "operations",
+    description:
+      tr("Planilha de compras editável célula a célula: filtro por item ou fornecedor, adicionar linha, colunas de texto, preço em moeda do idioma da página, quantidade, estado numa lista, data e pago, com totais no rodapé."),
+    composition: "DataGrid · Input · Badge · Button",
+    ...recipe(SpreadsheetBlock, "SpreadsheetBlock", {}, { "SpreadsheetBlock.tsx": spreadsheet, "SpreadsheetBlock.module.css": spreadsheetCSS }),
+  },
+  {
+    id: "deploy-01",
+    title: tr("Deploy"),
+    category: "operations",
+    description:
+      tr("Página de um deploy como nas plataformas de hospedagem: estado Compilando ou Pronto, etapas com duração, log que chega linha a linha (de uma vez com movimento reduzido) e aba de variáveis de ambiente com valores ocultos."),
+    composition: "LogViewer · KeyValueEditor · Tabs · StatusDot · Badge · Button",
+    ...recipe(DeployBlock, "DeployBlock", {}, { "DeployBlock.tsx": deploy, "DeployBlock.module.css": deployCSS }),
+  },
+  {
+    id: "issue-01",
+    title: tr("Issue"),
+    category: "productivity",
+    description:
+      tr("Página de uma issue como nos rastreadores de tarefas: título, descrição em texto formatado com @menções, propriedades na lateral (estado, prioridade, responsável, prazo e etiquetas) com atalhos de teclado e comentários com respostas e reações. No celular, as propriedades sobem para o topo."),
+    composition: "PropertyPicker · RichTextEditor · CommentThread",
+    ...recipe(IssueBlock, "IssueBlock", {}, { "IssueBlock.tsx": issue, "IssueBlock.module.css": issueCSS }),
+  },
+  {
+    id: "team-chat-01",
+    title: tr("Chat de equipe"),
+    category: "conversation",
+    description:
+      tr("Chat de equipe com canais: lista com não lidas, canal aberto com quem está online, divisória de novas mensagens e campo com negrito, links e @menções. No celular, a lista de canais é a tela anterior, com botão de voltar."),
+    composition: "Message · MessageScroller · RichTextEditor · PresenceAvatars · Divider · Badge",
+    ...recipe(TeamChatBlock, "TeamChatBlock", {}, { "TeamChatBlock.tsx": teamChat, "TeamChatBlock.module.css": teamChatCSS }),
   },
   {
     id: "inspiration-01",

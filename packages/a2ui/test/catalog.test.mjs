@@ -28,9 +28,10 @@ const CURATED = [
   "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar",
   "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap",
   "InlineEdit", "SortableList", "EmojiPicker", "OverflowList",
+  "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars",
 ];
 
-test("catálogo tem id próprio, protocolo 1.0 e as 36 peças", async () => {
+test("catálogo tem id próprio, protocolo 1.0 e as 43 peças", async () => {
   const catalog = await page.evaluate(() => window.a2uiCatalog);
   assert.equal(catalog.id, "https://refy.design/a2ui/v1");
   assert.equal(catalog.protocolVersion, "1.0");
@@ -76,6 +77,14 @@ const cases = [
   ["SortableList", [v({ id: "root", component: "SortableList", label: "Prioridades", items: [{ id: "a", label: "Pintura" }, { id: "b", label: "Telhado" }] })], /Pintura.*Telhado/s],
   ["EmojiPicker", [v({ id: "root", component: "EmojiPicker", label: "Emoji" })], /Emoji/],
   ["OverflowList", [v({ id: "root", component: "OverflowList", label: "Ações", items: [{ id: "a", label: "Editar" }, { id: "b", label: "Duplicar" }] })], /Editar.*Duplicar/s],
+  // Lote 6.
+  ["WeekCalendar", [v({ id: "root", component: "WeekCalendar", label: "Agenda", weekStart: "2027-01-11", dayCount: 5, showNow: false, events: [{ id: "v", title: "Visita ao apartamento", start: "2027-01-12T09:00", end: "2027-01-12T10:00" }] })], /aria-label="Agenda".*Visita ao apartamento/s],
+  ["GuestPicker", [v({ id: "root", component: "GuestPicker", label: "Quem vai", value: { adults: 2, children: 1 } })], /Quem vai.*<button/s],
+  ["DataGrid", [v({ id: "root", component: "DataGrid", label: "Estoque", columns: [{ key: "nome", header: "Produto" }, { key: "qtd", header: "Qtd", type: "number" }], rows: [{ id: "1", nome: "Cadeira", qtd: 4 }] })], /role="grid"[^>]*aria-label="Estoque".*Produto.*Cadeira/s],
+  ["PropertyPicker", [v({ id: "root", component: "PropertyPicker", label: "Tarefa", properties: [{ id: "status", type: "status", label: "Status", options: [{ value: "doing", label: "Em andamento", tone: "info" }] }], value: { status: "doing" } })], /Em andamento/],
+  ["LogViewer", [v({ id: "root", component: "LogViewer", label: "Log do build", lines: ["npm ci", "ERROR falhou o teste"] })], /Log do build.*falhou o teste/s],
+  ["KeyValueEditor", [v({ id: "root", component: "KeyValueEditor", label: "Variáveis", value: [{ key: "API_URL", value: "https://api.exemplo.com", secret: false }] })], /Variáveis.*API_URL/s],
+  ["PresenceAvatars", [v({ id: "root", component: "PresenceAvatars", people: [{ id: "ana", name: "Ana Souza" }, { id: "bia", name: "Bia Lima", status: "away" }] })], /Ana Souza|AS/],
 ];
 
 for (const [name, components, pattern] of cases) {
@@ -199,6 +208,64 @@ test("cena reserva desenha calendário, hóspedes e quarto sem erro", async () =
   assert.match(html, /R\$ 320/);
   assert.match(html, /Hóspedes/);
   assert.match(html, /Vista mar/);
+});
+
+test("WeekCalendar grava o evento clicado e manda select", async () => {
+  await render(
+    [v({ id: "root", component: "WeekCalendar", label: "Agenda", weekStart: "2027-01-11", showNow: false, events: { "@path": "/agenda" }, selected: { "@path": "/sel" }, select: { event: { name: "abrir", context: { id: { "@path": "/sel" } } } } })],
+    { agenda: [{ id: "v", title: "Visita", start: "2027-01-12T09:00", end: "2027-01-12T10:00" }], sel: "" },
+  );
+  await page.click('button:has-text("Visita")');
+  await wait();
+  assert.equal(await data("/sel"), "v");
+  assert.deepEqual(await actions(), [{ name: "abrir", context: { id: "v" } }]);
+});
+
+test("WeekCalendar move pelo teclado e grava a hora local no JSON", async () => {
+  await render(
+    [v({ id: "root", component: "WeekCalendar", label: "Agenda", weekStart: "2027-01-11", showNow: false, step: 30, events: { "@path": "/agenda" }, action: { event: { name: "moveu" } } })],
+    { agenda: [{ id: "v", title: "Visita", start: "2027-01-12T09:00", end: "2027-01-12T10:00" }] },
+  );
+  await page.focus('button:has-text("Visita")');
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await wait();
+  assert.deepEqual(await data("/agenda"), [{ id: "v", title: "Visita", start: "2027-01-12T09:30", end: "2027-01-12T10:30" }]);
+  assert.equal((await actions())[0]?.name, "moveu");
+});
+
+test("GuestPicker grava as contagens como objeto", async () => {
+  await render([v({ id: "root", component: "GuestPicker", label: "Quem vai", value: { "@path": "/h" }, action: { event: { name: "mudou" } } })], { h: { adults: 2 } });
+  await page.click("button[aria-labelledby]");
+  await page.focus('[data-category="children"] input');
+  await page.keyboard.press("ArrowUp");
+  await wait();
+  assert.equal((await data("/h")).children, 1);
+  assert.equal((await data("/h")).adults, 2);
+  assert.equal((await actions())[0]?.name, "mudou");
+});
+
+test("DataGrid grava a célula editada nas linhas ligadas", async () => {
+  await render(
+    [v({ id: "root", component: "DataGrid", label: "Estoque", columns: [{ key: "nome", header: "Produto" }], rows: { "@path": "/linhas" }, action: { event: { name: "editou" } } })],
+    { linhas: [{ id: "1", nome: "Cadeira" }] },
+  );
+  await page.dblclick('[role="gridcell"]:has-text("Cadeira")');
+  await page.locator('[role="grid"] input').fill("Mesa");
+  await page.keyboard.press("Enter");
+  await wait();
+  assert.deepEqual(await data("/linhas"), [{ id: "1", nome: "Mesa" }]);
+  assert.equal((await actions())[0]?.name, "editou");
+});
+
+test("KeyValueEditor e PresenceAvatars seguem o modelo de dados", async () => {
+  const { html, errors } = await render(
+    [v({ id: "root", component: "Column", children: ["env", "quem"] }), v({ id: "env", component: "KeyValueEditor", label: "Variáveis", value: { "@path": "/env" }, keyPattern: "([" }), v({ id: "quem", component: "PresenceAvatars", people: { "@path": "/quem" } })],
+    { env: [{ key: "PORT", value: "3000", secret: false }], quem: [{ id: "ana", name: "Ana Souza" }] },
+  );
+  assert.deepEqual(errors, [], "keyPattern inválido não pode quebrar a tela");
+  assert.match(html, /value="PORT"/);
+  assert.match(html, /Ana Souza|aria-label="[^"]*1[^"]*"/);
 });
 
 test("Video fica fora do catálogo: erro de resolução e nada desenhado", async () => {

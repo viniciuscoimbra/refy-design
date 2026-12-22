@@ -45,6 +45,10 @@ async function load(locale) {
     docs.renderAllPlatforms(true);
     // O texto das versões baixa sob demanda no navegador; aqui ele entra antes de renderizar.
     await project.loadReleaseNotes();
+    await docs.loadMotionDocs();
+    // O corpo dos Fundamentos também baixa sob demanda no navegador.
+    await docs.loadFoundations();
+    await docs.loadPatterns();
     return {
       catalog, blocks, collections, docs, project, ai, blog, familySlug, localePath: i18n.localePath, pageHasOwnText: i18n.pageHasOwnText, home: homeSeo[locale], tr: (text) => i18n.translate(locale, text),
       projectHtml: Object.fromEntries(project.projectTopics.map((t) => [t, render(project.projectBody(locale, t))])),
@@ -413,7 +417,7 @@ const project = pt.project;
 const section = (title, list) => `## ${title}\n\n${list.map((r) => `- [${r.title.replace(/ · refy$/, "")}](${SITE}${r.md ? mdPath(r) : r.path}): ${r.description}`).join("\n")}\n`;
 const by = (prefix) => ptRoutes.filter((r) => r.path.startsWith(prefix));
 const docRoutes = (...topics) => topics.map((t) => ptRoutes.find((r) => r.key === `/docs/${t}`)).filter(Boolean);
-const grouped = ["primeiros-passos", "instalacao", "quando-usar", "como-funciona", "tela-de-entrada", "tema-da-marca", "nextjs", "expo", "a2ui"];
+const grouped = ["primeiros-passos", "instalacao", "quando-usar", "como-funciona", "cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "movimento", "formularios", "carregamento", "avisos", "dados", "tela-de-entrada", "tema-da-marca", "nextjs", "expo", "a2ui"];
 // Por intenção: quem chega quer começar, fazer uma tarefa, ligar a própria IA ou consultar uma peça.
 writeFileSync(join(out, "llms.txt"), `# refy
 
@@ -422,6 +426,8 @@ writeFileSync(join(out, "llms.txt"), `# refy
 Cada página do site tem uma versão em Markdown no mesmo endereço com \`.md\` no fim (a home é ${SITE}/index.md); os links abaixo já apontam para ela. O texto completo de docs, componentes e templates está em ${SITE}/llms-full.txt. Agentes de código que já instalaram o pacote consultam o catálogo local com \`npm exec --offline -- refy-agent catalog <necessidade>\` ou pelo servidor MCP (${SITE}/para-ias/mcp).
 
 ${section("Começar", docRoutes("primeiros-passos", "instalacao", "quando-usar", "como-funciona"))}
+${section("Fundamentos", docRoutes("cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "movimento"))}
+${section("Padrões", docRoutes("formularios", "carregamento", "avisos", "dados"))}
 ${section("Guias por tarefa", docRoutes("tela-de-entrada", "tema-da-marca", "nextjs", "expo"))}
 ${section("Ligar a sua IA", [...by("/para-ias"), ...docRoutes("a2ui")])}
 ${section("Referência", by("/docs/").filter((r) => !grouped.includes(r.key.slice("/docs/".length))))}

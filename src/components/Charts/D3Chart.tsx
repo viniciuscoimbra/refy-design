@@ -529,7 +529,7 @@ export function D3Chart(input: D3ChartProps) {
             </div>
           ) : (
           <details className={styles.data}>
-            <summary>{charts.viewData(String(title))}</summary>
+            <summary>{props.dataTableLabel ?? charts.viewData(String(title))}</summary>
             <Table
               columns={[
                 { key: "label", header: m.item, cell: (row) => row.label },

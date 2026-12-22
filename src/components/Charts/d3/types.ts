@@ -149,6 +149,8 @@ export interface D3ChartBaseProps extends ChartOptions {
   label: string;
   /** Data table: "disclosure" (default) shows "See data for…"; "screen-reader" keeps it only for screen readers. */
   dataTable?: "disclosure" | "screen-reader";
+  /** Text of the "disclosure" button. Default: "See data for {title}". Use it when the title does not read well mid-sentence, as in a map. */
+  dataTableLabel?: string;
   showTitle?: boolean;
   className?: string;
   style?: CSSProperties;

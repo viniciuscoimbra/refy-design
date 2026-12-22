@@ -18,6 +18,9 @@ rmSync(dist, { recursive: true, force: true });
 cpSync(join(here, "src"), join(stage, "src"), { recursive: true });
 // conformance.ts confere a web contra os contratos; não é contrato e não vai no pacote.
 cpSync(join(root, "src/contracts"), join(stage, "src/_contracts"), { recursive: true, filter: (from) => !from.endsWith("conformance.ts") });
+// As molas do Material 3 são as mesmas da web: tokens.ts e spring.ts vão juntos para a cópia.
+mkdirSync(join(stage, "src/_motion"), { recursive: true });
+for (const file of ["tokens.ts", "spring.ts"]) cpSync(join(root, "src/motion", file), join(stage, "src/_motion", file));
 mkdirSync(join(stage, "src/_tokens"), { recursive: true });
 for (const file of ["index.js", "index.d.ts", "resolve.js"]) cpSync(join(root, "packages/tokens/dist", file), join(stage, "src/_tokens", file));
 
@@ -32,7 +35,8 @@ for (const file of walk(join(stage, "src"))) {
   const source = readFileSync(file, "utf8");
   const next = source
     .replaceAll('"@refy-design/web/contracts"', `"${to("_contracts/index")}"`)
-    .replaceAll('"@refy/tokens"', `"${to("_tokens/index")}"`);
+    .replaceAll('"@refy/tokens"', `"${to("_tokens/index")}"`)
+    .replaceAll('"@refy/motion-tokens"', `"${to("_motion/tokens")}"`);
   if (next !== source) writeFileSync(file, next);
 }
 
@@ -40,7 +44,7 @@ for (const file of walk(join(stage, "src"))) {
 // opcional). Cada um vira um arquivo próprio; o registro que os liga mora no globalThis.
 cpSync(join(here, "types"), join(stage, "types"), { recursive: true });
 await build({
-  entryPoints: { index: join(stage, "src/index.ts"), glass: join(stage, "src/glass/index.tsx") },
+  entryPoints: { index: join(stage, "src/index.ts"), glass: join(stage, "src/glass/index.tsx"), motion: join(stage, "src/motion/index.tsx") },
   outdir: dist,
   bundle: true,
   format: "esm",
@@ -65,5 +69,5 @@ execFileSync(join(here, "node_modules/.bin/tsc"), ["-p", join(stage, "tsconfig.j
 mkdirSync(join(dist, "types/_tokens"), { recursive: true });
 cpSync(join(root, "packages/tokens/dist/index.d.ts"), join(dist, "types/_tokens/index.d.ts"));
 rmSync(stage, { recursive: true, force: true });
-for (const file of ["index.js", "glass.js", "types/index.d.ts", "types/glass/index.d.ts"]) if (!existsSync(join(dist, file))) throw Error(`dist/${file} não foi gerado`);
-console.log("OK: dist/index.js, dist/glass.js e dist/types gerados.");
+for (const file of ["index.js", "glass.js", "motion.js", "types/index.d.ts", "types/glass/index.d.ts", "types/motion/index.d.ts"]) if (!existsSync(join(dist, file))) throw Error(`dist/${file} não foi gerado`);
+console.log("OK: dist/index.js, dist/glass.js, dist/motion.js e dist/types gerados.");

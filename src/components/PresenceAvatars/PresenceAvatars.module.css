@@ -1,0 +1,198 @@
+/* PresenceAvatars: pilha com anel na cor da pessoa. PresenceCursors: camada de cursores. */
+.presence {
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+}
+
+.stack {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: var(--presence-ring-gap, 2px);
+  list-style: none;
+}
+.stack > li + li {
+  margin-left: calc(var(--presence-overlap, var(--space-1)) * -1);
+}
+
+.layer {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--avatar-radius, 50%);
+}
+.layer:focus-within {
+  z-index: 99 !important;
+}
+
+/* Anel: a folga na cor da superfície separa avatares sobrepostos; o contorno leva a cor da pessoa. */
+.face {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--avatar-radius, 50%);
+  box-shadow: 0 0 0 var(--presence-ring-gap, 2px) var(--presence-ring-surface, var(--surface));
+  outline: var(--presence-ring-width, 2px) solid var(--presence-color);
+  outline-offset: var(--presence-ring-gap, 2px);
+  margin: var(--presence-ring-width, 2px);
+}
+/* Ausente: contorno tracejado, foto em tons de cinza e ponto vazado (o estado também vai em texto). */
+.face[data-status="away"] {
+  outline-style: dashed;
+}
+.face[data-status="away"] > [data-refy-avatar] {
+  filter: grayscale(1);
+}
+
+.dot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: var(--presence-dot-size, 10px);
+  height: var(--presence-dot-size, 10px);
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 0 2px var(--presence-ring-surface, var(--surface));
+}
+.face[data-status="away"] .dot {
+  background: var(--presence-ring-surface, var(--surface));
+  box-shadow: inset 0 0 0 2px var(--ink-3), 0 0 0 2px var(--presence-ring-surface, var(--surface));
+}
+.sm .dot {
+  width: 8px;
+  height: 8px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "+N": mesmo tamanho do avatar, neutro, abre a lista. */
+.more {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--presence-ring-width, 2px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--avatar-radius, 50%);
+  background: var(--surface-2, var(--surface-container-high));
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semi);
+  box-shadow: 0 0 0 var(--presence-ring-gap, 2px) var(--presence-ring-surface, var(--surface));
+  cursor: pointer;
+}
+.more.sm {
+  width: 24px;
+  height: 24px;
+}
+.more.md {
+  width: var(--avatar-size-md, 32px);
+  height: var(--avatar-size-md, 32px);
+}
+.more.lg {
+  width: 44px;
+  height: 44px;
+  font-size: var(--text-xs);
+}
+.more:hover {
+  background: var(--surface-container-highest, var(--surface-2));
+}
+.more:focus-visible {
+  outline: 2px solid var(--primary-ink);
+  outline-offset: 4px;
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 200px;
+}
+.panelTitle {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semi);
+}
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+.name {
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+/* Cursores: por cima do conteúdo, sem pegar o ponteiro. */
+.surface {
+  position: relative;
+}
+.cursorsOnly,
+.cursors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: var(--presence-cursor-z, 2);
+}
+/* O cursor ocupa o contêiner inteiro: assim o translate em % anda em % do contêiner, sem mexer no layout. */
+.cursor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  translate: calc(var(--cursor-x) * 100%) calc(var(--cursor-y) * 100%);
+  transition: translate var(--motion-context-duration) var(--motion-ease-enter);
+}
+.arrow {
+  width: 16px;
+  height: 20px;
+  flex: none;
+  fill: var(--presence-color);
+  stroke: var(--presence-ring-surface, var(--surface));
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.tag {
+  margin-top: var(--space-3);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--presence-color);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--presence-color) 16%, var(--surface));
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semi);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    transition: none;
+  }
+}

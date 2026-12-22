@@ -37,7 +37,15 @@
   }
 }
 @media (forced-colors: active) {
-  :where([data-refy-scope]) :focus-visible { outline-color: Highlight; }
+  /* No alto contraste do Windows o navegador apaga box-shadow e troca toda cor de borda pela mesma
+     cor do sistema: o anel de foco feito de sombra e a borda que muda de cor somem. O contorno
+     é a única marca que sobra, então ele vence a regra do componente que zera o outline. Campo,
+     dia do calendário e item de árvore ficam de fora: desenham o contorno no invólucro ou no filho,
+     que sobrevive ao alto contraste, e um segundo anel ali seria duplicado. */
+  :where([data-refy-scope]) :focus-visible:not(input, textarea, select, [contenteditable="true"], [role="textbox"], [role="gridcell"], [role="treeitem"]) {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
 }
 
 [data-refy-motion="reduce"] *, [data-refy-motion="reduce"] *::before, [data-refy-motion="reduce"] *::after {

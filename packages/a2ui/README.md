@@ -3,8 +3,8 @@
 Refy components as an [A2UI](https://a2ui.org) 1.0 catalog. An agent sends A2UI messages; your React app (web or React Native) draws them with Refy's components and your Refy theme.
 
 - Catalog id: `https://refy.design/a2ui/v1`
-- 36 components. 12 use the A2UI basic catalog v1 schemas: Text, Image, Row, Column, List, Card, Divider, Button, TextField, CheckBox, ChoicePicker, Slider. 24 are Refy families with their own schemas (see [Refy families](#refy-families)).
-- Web (React 19, `@refy-design/web` 1.18 or newer) and React Native (`@refy-design/mobile` 1.9 or newer): the same messages draw the same 36 components on both.
+- 43 components. 12 use the A2UI basic catalog v1 schemas: Text, Image, Row, Column, List, Card, Divider, Button, TextField, CheckBox, ChoicePicker, Slider. 31 are Refy families with their own schemas (see [Refy families](#refy-families)).
+- Web (React 19, `@refy-design/web` 1.20 or newer) and React Native (`@refy-design/mobile` 1.11 or newer): the same messages draw the same 43 components on both.
 - Playground: [refy.design/en/for-ai/a2ui](https://refy.design/en/for-ai/a2ui) plays recorded scenarios, redraws edited messages and builds an instruction for any AI.
 - Experimental (0.x): the A2UI libraries are pinned at 0.15.0 and the API may change between minor versions.
 
@@ -78,16 +78,17 @@ validator.processMessages(messagesFromAgent); // throws A2uiValidationError on a
 
 ## Refy families
 
-Besides the basic pieces, the catalog has 24 Refy families whose data and actions fit in JSON:
+Besides the basic pieces, the catalog has 31 Refy families whose data and actions fit in JSON:
 
 | Group | Components |
 | --- | --- |
-| Inputs | NumberInput, PasswordInput, TimePicker (`HH:mm`), TagsInput, Mentions, Calendar (`YYYY-MM-DD`, with text per day), VariantPicker, InlineEdit, EmojiPicker |
-| Choice and order | TreeView, FilterBar, SeatMap, SortableList, OverflowList, Reactions |
-| Display | Truncate, QRCode, CompareSlider, Countdown, UptimeBar, Gantt, DiffView |
+| Inputs | NumberInput, PasswordInput, TimePicker (`HH:mm`), TagsInput, Mentions, Calendar (`YYYY-MM-DD`, with text per day), VariantPicker, InlineEdit, EmojiPicker, GuestPicker, KeyValueEditor |
+| Choice and order | TreeView, FilterBar, SeatMap, SortableList, OverflowList, Reactions, PropertyPicker |
+| Display | Truncate, QRCode, CompareSlider, Countdown, UptimeBar, Gantt, DiffView, LogViewer, PresenceAvatars |
 | Layout and selection | Masonry (children by id), BulkActionBar |
+| Data and schedule | DataGrid (cell by cell), WeekCalendar (events by time, `YYYY-MM-DDTHH:mm`) |
 
-They follow the inputs of the basic catalog: bind `value` (TreeView and Gantt: `selected`; SortableList: `items`) to the data model with `{"@path": "/field"}`, and the person's change is written there. The optional `action` is sent right after the change, so its context reads the new value:
+They follow the inputs of the basic catalog: bind `value` (TreeView and Gantt: `selected`; SortableList: `items`; DataGrid: `rows`; WeekCalendar: `events` and `selected`) to the data model with `{"@path": "/field"}`, and the person's change is written there. The optional `action` is sent right after the change, so its context reads the new value:
 
 ```json
 { "id": "night", "component": "Calendar", "value": { "@path": "/night" },
@@ -95,11 +96,11 @@ They follow the inputs of the basic catalog: bind `value` (TreeView and Gantt: `
   "action": { "event": { "name": "pick_night", "context": { "night": { "@path": "/night" } } } } }
 ```
 
-BulkActionBar gives each action its own event, plus `clear` and `selectAll`; FilterBar sends `apply` after each toggle and `clear` after emptying the filters; Countdown sends `action` once when the time is up.
+GuestPicker binds `value` to an object (`{"adults": 2, "children": 1}`) and PropertyPicker to a map of values by property id. BulkActionBar gives each action its own event, plus `clear` and `selectAll`; FilterBar sends `apply` after each toggle and `clear` after emptying the filters; Countdown sends `action` once when the time is up. WeekCalendar writes the moved event back to `events` in local time and sends `action`; a click on an event writes `selected` and sends `select`; a click on an empty time writes `slot` and sends `slotSelect`. LogViewer and PresenceAvatars only show data: bind `lines` (or `entries`) and `people` to the data model and update them with `updateDataModel`.
 
-These stay out of the catalog because they depend on app code or state: PaymentCardInput (card data must not go through the agent's data model), StoryViewer (full-screen player with timers), BottomNav (an icon per item and the app's own navigation), CommentThread (reply, edit and delete need the signed-in user) and VirtualList (`renderItem` code and thousands of rows). `REFY_CURATED_LEFT_OUT` in `@refy-design/a2ui/definition` lists them with the reason.
+These stay out of the catalog because they depend on app code or state: PaymentCardInput (card data must not go through the agent's data model), StoryViewer (full-screen player with timers), BottomNav (an icon per item and the app's own navigation), CommentThread (reply, edit and delete need the signed-in user), VirtualList (`renderItem` code and thousands of rows) and ImageCropper (the useful result is the cropped image file, made by app code that mobile does not have). PresenceCursors, from the PresenceAvatars family, also stays out: live pointer positions are app state. `REFY_CURATED_LEFT_OUT` in `@refy-design/a2ui/definition` lists them with the reason.
 
-PasswordInput keeps the password in the surface's data model: do not put its path in an action context that goes to the agent.
+PasswordInput keeps the password in the surface's data model: do not put its path in an action context that goes to the agent. The same goes for KeyValueEditor when its values are secrets. KeyValueEditor sends no action, so its changes do not reach the agent on every keystroke; read the list from a Button's context.
 
 ## Rules
 

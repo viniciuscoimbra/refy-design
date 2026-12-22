@@ -154,3 +154,11 @@
 .singleSelection { justify-self: start; max-width: 100%; flex-wrap: wrap; }
 
 .singleFilter { flex: 0 1 auto; }
+
+/* Alto contraste do Windows apaga a sombra do foco e iguala a cor da borda: sobra o contorno. */
+@media (forced-colors: active) {
+  .root:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

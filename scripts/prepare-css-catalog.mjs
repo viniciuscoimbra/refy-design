@@ -76,6 +76,9 @@ writeFileSync(
       resolveJsonModule: true,
       esModuleInterop: true,
       noEmit: true,
+      // Só os tipos instalados aqui. Sem isso o tsc sobe as pastas atrás de node_modules/@types e,
+      // no runner, achou um @types/node antigo em ~/node_modules que não compila com o TypeScript atual.
+      typeRoots: ["./node_modules/@types"],
     },
     include: ["*.tsx", "catalog/*.tsx"],
   }),
@@ -90,6 +93,8 @@ function run(args, name) {
     join(output, `${name}.log`),
     (r.stdout || "") + (r.stderr || ""),
   );
+  // O log fica na pasta temporária do runner, que o CI não sobe: o fim dele vai para a saída do job.
+  if (r.status !== 0) console.error(((r.stdout || "") + (r.stderr || "")).split("\n").slice(-60).join("\n"));
   assert.equal(r.status, 0, `${name}: ${output}/${name}.log`);
 }
 run(["install", "--no-audit", "--no-fund"], "install");

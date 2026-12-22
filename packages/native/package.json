@@ -1,6 +1,6 @@
 {
   "name": "@refy-design/mobile",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Componentes do Refy em React Native, com o mesmo contrato de props da web.",
   "license": "Apache-2.0",
   "author": "Vinícius Coimbra",
@@ -30,6 +30,10 @@
     "./glass": {
       "types": "./dist/types/glass/index.d.ts",
       "default": "./dist/glass.js"
+    },
+    "./motion": {
+      "types": "./dist/types/motion/index.d.ts",
+      "default": "./dist/motion.js"
     },
     "./package.json": "./package.json"
   },
@@ -106,6 +110,7 @@
       "^react-native-svg$": "<rootDir>/node_modules/react-native-svg",
       "^@refy-design/web/contracts$": "<rootDir>/../../src/contracts/index.ts",
       "^@refy/tokens$": "<rootDir>/../tokens/dist/index.js",
+      "^@refy/motion-tokens$": "<rootDir>/../../src/motion/tokens.ts",
       "\\.module\\.css$": "<rootDir>/test/css-stub.cjs"
     },
     "transformIgnorePatterns": [

@@ -424,6 +424,12 @@
           "description": "Data table: \"disclosure\" (default) shows \"See data for…\"; \"screen-reader\" keeps it only for screen readers."
         },
         {
+          "name": "dataTableLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text of the \"disclosure\" button. Default: \"See data for {title}\". Use it when the title does not read well mid-sentence, as in a map."
+        },
+        {
           "name": "showTitle",
           "type": "boolean | undefined",
           "required": false,

@@ -1,0 +1,116 @@
+/* ImageCropper: a moldura é o recorte; a foto anda e cresce dentro dela. */
+.cropper {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--image-cropper-size, 320px);
+  font-family: var(--font-body);
+  color: var(--ink-1);
+}
+.withPreview {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  max-width: calc(var(--image-cropper-size, 320px) + var(--image-cropper-preview-size, 72px) + var(--space-4));
+}
+
+.main {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--image-cropper-aspect, 1);
+  overflow: hidden;
+  border-radius: var(--image-cropper-radius, var(--radius-md));
+  background: var(--surface-2, var(--surface-container-high));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.frame.dragging {
+  cursor: grabbing;
+}
+.frame:focus-visible {
+  outline: 2px solid var(--primary-ink);
+  outline-offset: 3px;
+}
+
+.image {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Fora do círculo, um véu escuro; a borda marca o recorte nas duas formas. */
+.mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--image-cropper-border-width, 2px) var(--image-cropper-border, color-mix(in srgb, var(--legacy-white) 85%, transparent));
+}
+.frame[data-shape="circle"] .mask {
+  background: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--image-cropper-border-width, 2px)),
+    var(--image-cropper-border, color-mix(in srgb, var(--legacy-white) 85%, transparent)) calc(100% - var(--image-cropper-border-width, 2px)),
+    var(--image-cropper-border, color-mix(in srgb, var(--legacy-white) 85%, transparent)) 100%,
+    var(--image-cropper-scrim, color-mix(in srgb, var(--legacy-black) 55%, transparent)) 100%
+  );
+  box-shadow: none;
+}
+
+.zoom {
+  max-width: none;
+}
+
+.help {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.previewBox {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+.preview {
+  position: relative;
+  width: var(--image-cropper-preview-size, 72px);
+  aspect-ratio: var(--image-cropper-aspect, 1);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2, var(--surface-container-high));
+  box-shadow: 0 0 0 1px var(--line);
+}
+.preview[data-shape="circle"] {
+  border-radius: 50%;
+}
+.previewLabel {
+  color: var(--ink-2);
+  font-size: var(--text-2xs);
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .withPreview {
+    grid-template-columns: 1fr;
+  }
+  .previewBox {
+    justify-items: start;
+  }
+}

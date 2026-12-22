@@ -1,8 +1,8 @@
 // MCP remoto (Streamable HTTP): o mesmo núcleo do stdio, sem o que lê o computador de quem usa.
-import { test } from "node:test";
+import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdtempSync, cpSync, symlinkSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, symlinkSync, existsSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { handleMcpRequest, REMOTE } from "../tools/refy-agent/remote.mjs";
@@ -11,6 +11,7 @@ const catalog = JSON.parse(readFileSync("ai/catalog.json", "utf8"));
 // Versão anterior falsa, como o Worker leva em mcp-versions/: catálogo 1.2.0 cuja ficha de
 // ContentCard ainda não tem valueSuffix.
 const versions = mkdtempSync(join(tmpdir(), "refy-versoes-"));
+after(() => rmSync(versions, { recursive: true, force: true }));
 const previous = join(versions, "1.2.0");
 cpSync("ai", join(previous, "ai"), { recursive: true });
 if (existsSync("dist")) symlinkSync(resolve("dist"), join(previous, "dist"), "junction");

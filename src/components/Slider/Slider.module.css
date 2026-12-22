@@ -90,7 +90,10 @@
   cursor: grabbing;
   transform: translate(-50%, -50%) scale(1.2);
 }
-.thumb:focus-visible,
+.thumb:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: var(--control-focus-offset, 3px);
+}
 .dragging {
   outline: none;
   box-shadow:

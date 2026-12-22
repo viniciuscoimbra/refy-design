@@ -37,9 +37,11 @@
   opacity: 0.42;
   cursor: not-allowed;
 }
-.tab:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--legacy-ring);
+/* Por dentro da aba: a lista rola no eixo x e recortaria um contorno por fora. O seletor de
+   duas classes vence também a regra de alto contraste de scoped.css, que põe o contorno por fora. */
+.list .tab:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
   border-radius: var(--radius-sm);
 }
 .badge {
@@ -187,3 +189,6 @@
     transition: none;
   }
 }
+
+/* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
+.tab:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }

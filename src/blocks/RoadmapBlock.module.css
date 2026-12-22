@@ -22,8 +22,11 @@
   color: var(--ink-2);
   font-size: var(--text-sm);
 }
-/* The timeline scrolls sideways inside the Gantt; the page never does. */
-.gantt {
+/* The timeline scrolls sideways inside the Gantt; the page never does. The name column leaves room
+   for the owner and status beside the longest name on desktop; on a phone the Gantt's own container
+   query narrows it again. */
+.page .gantt {
+  --gantt-name-width: 360px;
   min-width: 0;
   max-width: 100%;
 }

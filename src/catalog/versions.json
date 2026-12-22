@@ -1,8 +1,17 @@
 {
   "$comment": "Gerado por scripts/api-history.mjs a partir das tags de release. Não edite à mão.",
-  "current": "1.19.1",
+  "current": "1.20.0",
   "baseline": "1.0.0",
   "releases": [
+    {
+      "version": "1.20.0",
+      "date": "2026-12-21",
+      "packages": {
+        "web": "1.20.0",
+        "mobile": "1.11.0",
+        "a2ui": "0.4.0"
+      }
+    },
     {
       "version": "1.19.1",
       "date": "2026-12-21",
@@ -323,6 +332,7 @@
       "CompareSlider": "1.17.0",
       "ComparisonTable": "1.11.0",
       "Countdown": "1.17.0",
+      "DataGrid": "1.20.0",
       "DeliveryTracker": "1.19.0",
       "DiffView": "1.17.0",
       "EmojiPicker": "1.18.0",
@@ -330,11 +340,15 @@
       "FilterBar": "1.16.0",
       "FollowUp": "1.11.0",
       "Gantt": "1.17.0",
+      "GuestPicker": "1.20.0",
+      "ImageCropper": "1.20.0",
       "ImageGallery": "1.11.0",
       "InlineEdit": "1.18.0",
       "InstallmentPicker": "1.19.0",
+      "KeyValueEditor": "1.20.0",
       "KeyValueList": "1.11.0",
       "LinkCard": "1.11.0",
+      "LogViewer": "1.20.0",
       "MaskedValue": "1.19.0",
       "Masonry": "1.15.0",
       "Mentions": "1.16.0",
@@ -343,6 +357,8 @@
       "OverflowList": "1.18.0",
       "PasswordInput": "1.16.0",
       "PaymentCardInput": "1.16.0",
+      "PresenceAvatars": "1.20.0",
+      "PropertyPicker": "1.20.0",
       "QRCode": "1.16.0",
       "Quote": "1.11.0",
       "Rating": "1.11.0",
@@ -360,7 +376,8 @@
       "UptimeBar": "1.17.0",
       "VariantPicker": "1.17.0",
       "Video": "1.11.0",
-      "VirtualList": "1.18.0"
+      "VirtualList": "1.18.0",
+      "WeekCalendar": "1.20.0"
     },
     "deprecated": {
       "ContentCard.address": {
@@ -399,6 +416,7 @@
       "ComparisonTable": "1.11.0",
       "Countdown": "1.17.0",
       "DEFAULT_STORY_DURATION": "1.17.0",
+      "DataGrid": "1.20.0",
       "DeliveryTracker": "1.19.0",
       "DiffView": "1.17.0",
       "EmojiPicker": "1.18.0",
@@ -408,11 +426,15 @@
       "Gantt": "1.17.0",
       "GlassFill": "1.13.0",
       "GlassNest": "1.13.0",
+      "GuestPicker": "1.20.0",
+      "ImageCropper": "1.20.0",
       "ImageGallery": "1.11.0",
       "InlineEdit": "1.18.0",
       "InstallmentPicker": "1.19.0",
+      "KeyValueEditor": "1.20.0",
       "KeyValueList": "1.11.0",
       "LinkCard": "1.11.0",
+      "LogViewer": "1.20.0",
       "MaskedValue": "1.19.0",
       "MaskedValueGroup": "1.19.0",
       "Masonry": "1.15.0",
@@ -422,6 +444,9 @@
       "OverflowList": "1.18.0",
       "PasswordInput": "1.16.0",
       "PaymentCardInput": "1.16.0",
+      "PresenceAvatars": "1.20.0",
+      "PresenceCursors": "1.20.0",
+      "PropertyPicker": "1.20.0",
       "QRCode": "1.16.0",
       "Quote": "1.11.0",
       "Rating": "1.11.0",
@@ -441,7 +466,8 @@
       "UptimeBar": "1.17.0",
       "VariantPicker": "1.17.0",
       "Video": "1.11.0",
-      "VirtualList": "1.18.0"
+      "VirtualList": "1.18.0",
+      "WeekCalendar": "1.20.0"
     }
   }
 }

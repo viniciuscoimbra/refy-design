@@ -1,0 +1,128 @@
+/* GuestPicker: campo de resumo que abre um painel com uma linha por categoria. */
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--field-label-gap, 6px);
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-body);
+}
+
+.anchor {
+  display: flex;
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: var(--guest-picker-min-width, 240px);
+  max-width: 100%;
+  min-height: var(--field-height, 38px);
+  padding: 0 var(--space-3);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: var(--field-font-size, var(--text-sm));
+  text-align: start;
+  cursor: pointer;
+}
+.trigger:focus-visible {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary-ink);
+  outline-offset: 2px;
+}
+.trigger:disabled {
+  cursor: not-allowed;
+}
+
+.summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.placeholder {
+  color: var(--ink-3);
+}
+
+.chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-2);
+  transition: rotate var(--motion-feedback-duration, var(--duration-fast)) var(--ease-out);
+}
+.trigger[aria-expanded="true"] .chevron {
+  rotate: 180deg;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: var(--guest-picker-panel-width, 340px);
+  max-width: 100%;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--guest-picker-row-height, 64px);
+  padding: var(--space-2) 0;
+  border-bottom: var(--surface-border-width, 1px) solid var(--line);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.name {
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+}
+.description {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.counter {
+  flex: none;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+.limit {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.done {
+  margin-inline-start: auto;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

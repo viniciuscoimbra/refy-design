@@ -2,9 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { comparePng, decodePng, encodePng } from "../tools/refy-agent/compare.mjs";
 
 function image(width, height, paint) {
@@ -32,8 +32,11 @@ test("diferença aponta a região que mudou e a porcentagem", () => {
   assert.throws(() => comparePng(creme, image(10, 10, () => [0, 0, 0])), /Tamanhos diferentes/);
 });
 
-test("MCP refy_compare lê os dois PNG e grava a imagem de diferença", async () => {
+test("MCP refy_compare lê os dois PNG e grava a imagem de diferença", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "refy-compare-test-"));
+  let diffDir;
+  // A pasta do teste e a refy-compare-* que o servidor cria para a diferença.
+  t.after(() => { rmSync(dir, { recursive: true, force: true }); if (diffDir) rmSync(diffDir, { recursive: true, force: true }); });
   writeFileSync(join(dir, "original.png"), encodePng(creme));
   writeFileSync(join(dir, "refy.png"), encodePng(comBotao));
   const child = spawn(process.execPath, [resolve("tools/refy-agent/mcp.mjs")], { stdio: ["pipe", "pipe", "inherit"] });
@@ -41,6 +44,7 @@ test("MCP refy_compare lê os dois PNG e grava a imagem de diferença", async ()
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "refy_compare", arguments: { original: join(dir, "original.png"), candidate: join(dir, "refy.png") } } }) + "\n");
   const { result } = await reply;
   child.stdin.end();
+  if (result.structuredContent?.diffImage) diffDir = dirname(result.structuredContent.diffImage);
   assert.equal(result.isError, false, result.content[0].text);
   assert.equal(result.structuredContent.differentPercent, 6.25);
   assert.equal(decodePng(readFileSync(result.structuredContent.diffImage)).width, 120);

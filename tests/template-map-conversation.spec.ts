@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { showPreview } from "./support/preview";
 test.use({ screenshot: "off", trace: "off" });
 const base = "/iframe.html?id=fundamentos-playground--blocks&viewMode=story&globals=theme:refy-site;mode:light";
 
@@ -9,9 +10,10 @@ async function openTemplate(page: Page, id: string) {
   const root = page.getByTestId("playground");
   await root.getByRole("navigation", { name: "Escolher template" }).locator(`[data-block-target="${id}"]`).click();
   const block = root.getByRole("region", { name: `Template: ${id}`, exact: true });
-  await block.scrollIntoViewIfNeeded();
   const frame = block.locator("iframe").contentFrame();
   await expect(frame.locator("[data-refy-scope]")).toBeVisible({ timeout: 15000 });
+  // Prévia inteira na tela: ver tests/support/preview.ts.
+  await showPreview(block);
   return { block, frame };
 }
 
@@ -109,7 +111,7 @@ test("inbox-01: abrir, responder, resolver e telas separadas no celular", async 
   // Celular: lista e conversa são duas telas, com volta.
   await page.getByRole("radiogroup", { name: "Largura da prévia", exact: true }).getByRole("radio", { name: "Celular", exact: true }).click();
   await expect.poll(() => block.locator("iframe").evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(375);
-  await block.locator("iframe").scrollIntoViewIfNeeded();
+  await showPreview(block);
   // A última conversa aberta continua na tela; a volta leva à lista.
   await expect(thread).toBeVisible();
   await expect(inbox).toBeHidden();
@@ -152,7 +154,7 @@ test("inbox-01: rascunho por conversa e foco entre as telas no celular", async (
   // Celular, só teclado: o foco vai para a conversa ao abrir e volta ao item ao sair.
   await page.getByRole("radiogroup", { name: "Largura da prévia", exact: true }).getByRole("radio", { name: "Celular", exact: true }).click();
   await expect.poll(() => block.locator("iframe").evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(375);
-  await block.locator("iframe").scrollIntoViewIfNeeded();
+  await showPreview(block);
   await frame.getByRole("button", { name: "Back to conversations", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(person("Bruno Lima")).toBeFocused();
@@ -176,7 +178,7 @@ test("inbox-01: voltar depois de resolver leva o foco a quem ficou na lista", as
   const person = (name: string) => frame.getByRole("button", { name: new RegExp(name) });
   await page.getByRole("radiogroup", { name: "Largura da prévia", exact: true }).getByRole("radio", { name: "Celular", exact: true }).click();
   await expect.poll(() => block.locator("iframe").evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(375);
-  await block.locator("iframe").scrollIntoViewIfNeeded();
+  await showPreview(block);
   // Ana sai de "Open" ao ser resolvida: o foco vai para a primeira conversa que restou.
   await person("Ana Souza").focus();
   await page.keyboard.press("Enter");

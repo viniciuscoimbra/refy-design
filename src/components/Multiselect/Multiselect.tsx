@@ -91,6 +91,7 @@ export const Multiselect = forwardRef<HTMLInputElement, MultiselectProps>(
     const emptyMessage = emptyMessageProp ?? m.empty;
     const placeholder = placeholderProp ?? m.placeholder;
     const uid = useId();
+    const helpId = `${uid}-help`;
     const inputId = id || `${uid}-input`;
     const glassHost = useGlassHost();
     const listboxId = `${uid}-listbox`;
@@ -404,6 +405,7 @@ export const Multiselect = forwardRef<HTMLInputElement, MultiselectProps>(
               aria-autocomplete="list"
               aria-activedescendant={open ? activeId : undefined}
               aria-invalid={error ? true : undefined}
+              aria-describedby={[rest["aria-describedby"], error || hint ? helpId : undefined].filter(Boolean).join(" ") || undefined}
               autoComplete="off"
               spellCheck={false}
               placeholder={selected.length ? "" : placeholder}
@@ -471,7 +473,7 @@ export const Multiselect = forwardRef<HTMLInputElement, MultiselectProps>(
           )}
         </div>
         {(error || hint) && (
-          <p className={cn(styles.help, error && styles.helpError)}>
+          <p id={helpId} className={cn(styles.help, error && styles.helpError)}>
             {error || hint}
           </p>
         )}

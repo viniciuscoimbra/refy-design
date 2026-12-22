@@ -17,9 +17,8 @@
   line-height: var(--leading-snug);
 }
 
-/* O contêiner mede a largura disponível: uma linha quando cabe, empilhado quando estreito. */
+/* Uma linha quando cabe (34rem ou mais, medido no componente), empilhado quando estreito. */
 .body {
-  container: payment-card / inline-size;
   min-width: 0;
 }
 
@@ -33,13 +32,11 @@
   grid-column: 1 / -1;
 }
 
-@container payment-card (min-width: 34rem) {
-  .auto .grid {
-    grid-template-columns: minmax(0, 1fr) 7.5rem 7rem;
-  }
-  .auto .number {
-    grid-column: auto;
-  }
+.auto .wide .grid {
+  grid-template-columns: minmax(0, 1fr) 7.5rem 7rem;
+}
+.auto .wide .number {
+  grid-column: auto;
 }
 .inline .grid {
   grid-template-columns: minmax(0, 1fr) 7.5rem 7rem;

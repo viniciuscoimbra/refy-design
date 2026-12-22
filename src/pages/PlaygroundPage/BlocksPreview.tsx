@@ -2,6 +2,8 @@ import { tr, currentLocale } from "../RefySitePage/i18n";
 import { componentCatalog } from "./catalog";
 import { Icons } from "../../_demo/icons";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { viewTransition } from "../../motion/core";
 import { Button, Chip, CodeBlock, Segmented, Input, Select } from "../../index";
 import type { RefyTheme, ThemeMode } from "../../lib/ThemeProvider";
 import { BlockViewport } from "./BlockViewport";
@@ -300,8 +302,18 @@ export function BlocksPreview({
       return;
     }
     if (!blockRegistry.some((item) => item.id === id)) return;
-    if (!controlled) setInternalSelected(id);
-    onSelect?.(id);
+    // Troca de rota com View Transition: a vitrine sai rápido e o template entra logo depois, sem as
+    // duas telas sobrepostas. Sem suporte ou com movimento reduzido, a troca é direta.
+    const root = document.documentElement;
+    root.dataset.refyTransition = "template";
+    void viewTransition(() =>
+      flushSync(() => {
+        if (!controlled) setInternalSelected(id);
+        onSelect?.(id);
+      }),
+    ).finally(() => {
+      delete root.dataset.refyTransition;
+    });
   };
   const [query, setQuery] = useState("");
   const block = blockRegistry.find((item) => item.id === selected)!;

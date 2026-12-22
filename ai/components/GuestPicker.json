@@ -1,0 +1,202 @@
+{
+  "id": "GuestPicker",
+  "description": "How many guests, as in vacation rental sites: a button with the summary (\"2 adults, 1 child, 1 pet\") opens a panel with one row per kind of guest, each with a short description and a NumberInput; it keeps the limits of each row and of the total, adds an adult when a child, an infant or a pet comes alone, and gets the plural right in the page locale.",
+  "usage": {
+    "howToUse": [
+      "Use it in a booking search or a reservation form to say how many people come: the button shows the summary (\"2 adults, 1 child, 1 pet\") and opens a panel with one row per kind of guest.",
+      "Each row is a NumberInput with a short description (\"Ages 13 or above\"). Pick the rows and their limits with `categories`, passing ids (\"adults\") or objects with `min`, `max`, `label` and `description`.",
+      "Set `maxTotal` for the most guests the place takes. Adults and children count toward it, infants and pets do not; change that per row with `countsTowardTotal`. The + buttons turn off at the limit and the limit is announced.",
+      "With `requireAdult` (on by default), adding a child, an infant or a pet when there are no adults adds one adult and says so to screen readers.",
+      "Words and plurals (\"1 child\", \"2 children\") follow the page locale with Intl.PluralRules."
+    ],
+    "alternatives": [
+      "A single quantity, such as items in a cart: NumberInput.",
+      "Picking the dates of the stay: DatePicker.",
+      "Seats with a position on a map: SeatMap."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "On the button, opens the panel on the first row."
+      },
+      {
+        "keys": "`Tab`",
+        "action": "Moves between the rows and to the Done button."
+      },
+      {
+        "keys": "`↑` / `↓`",
+        "action": "Adds or removes one guest in the row in focus."
+      },
+      {
+        "keys": "`Escape`",
+        "action": "Closes the panel and goes back to the button."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "GuestPicker",
+  "selected": "Padrao",
+  "import": "import { GuestPicker } from '@refy-design/web';",
+  "composition": [
+    "Button",
+    "NumberInput",
+    "Popover"
+  ],
+  "api": [
+    {
+      "name": "GuestPicker",
+      "props": [
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Name shown above the button and read with the summary. Default from the locale messages (\"Guests\")."
+        },
+        {
+          "name": "value",
+          "type": "Partial<Record<GuestCategoryId, number>> | undefined",
+          "required": false,
+          "description": "Counts of each kind. Use with `onChange`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Partial<Record<GuestCategoryId, number>> | undefined",
+          "required": false,
+          "description": "Starting counts when `value` is not controlled. Default: the `min` of each row."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: Partial<Record<GuestCategoryId, number>>) => void) | undefined",
+          "required": false,
+          "description": "Called with every count after each change."
+        },
+        {
+          "name": "categories",
+          "type": "(GuestCategoryId | GuestCategory)[] | undefined",
+          "required": false,
+          "description": "Rows to show, in order, with their limits. Pass ids (\"adults\") or objects. Default adults, children, infants and pets."
+        },
+        {
+          "name": "maxTotal",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Largest sum of the rows that count toward the total (adults and children by default). The + buttons turn off there."
+        },
+        {
+          "name": "requireAdult",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Children, infants and pets need at least one adult: adding one when there are no adults adds an adult too. Default `true`."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the button."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "Adults, children, infants and pets, starting at 2 adults, 1 child and 1 pet.",
+      "code": "import { GuestPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof GuestPicker>, 'label' | 'defaultValue'> = {\n    label: 'Guests',\n    defaultValue: { adults: 2, children: 1, pets: 1 },\n  };\n  return <GuestPicker {...args} />;\n}"
+    },
+    {
+      "id": "MaximoTotal",
+      "label": "Up to 6 guests",
+      "description": "A cabin for up to 6 guests: adults and children count, infants and pets do not.",
+      "code": "import { GuestPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof GuestPicker>,\n    'label' | 'defaultValue' | 'maxTotal'\n  > = { label: \"Who's staying\", defaultValue: { adults: 4, children: 1 }, maxTotal: 6 };\n  return <GuestPicker {...args} />;\n}"
+    },
+    {
+      "id": "SoAdultosECriancas",
+      "label": "Adults and children only",
+      "description": "Only adults and children, with a custom description and no pets.",
+      "code": "import { GuestPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof GuestPicker>,\n    'label' | 'defaultValue' | 'categories'\n  > = {\n    label: 'Travelers',\n    defaultValue: undefined,\n    categories: [\n      { id: 'adults', min: 1, max: 9 },\n      { id: 'children', description: 'Ages 2 to 11', max: 8 },\n    ],\n  };\n  return <GuestPicker {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "Controlled from zero: adding a child, an infant or a pet adds an adult too.",
+      "code": "import type { GuestCounts } from '@refy-design/web';\nimport { GuestPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ControlledExample() {\n  const [guests, setGuests] = useState<GuestCounts>({\n    adults: 0,\n    children: 0,\n    infants: 0,\n    pets: 0,\n  });\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <GuestPicker\n        label=\"Guests\"\n        categories={[{ id: 'adults', min: 0 }, 'children', 'infants', 'pets']}\n        value={guests}\n        onChange={setGuests}\n      />\n      <p\n        role=\"status\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {`Adults ${guests.adults ?? 0} · children ${guests.children ?? 0} · infants ${guests.infants ?? 0} · pets ${guests.pets ?? 0}`}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledExample />;\n}"
+    },
+    {
+      "id": "Localizado",
+      "label": "Page locale (pt-BR)",
+      "description": "Inside `LocaleProvider` with \"pt-BR\": names, descriptions and plurals follow the page locale.",
+      "code": "import { GuestPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof GuestPicker>, 'label' | 'defaultValue'> = {\n    label: undefined,\n    defaultValue: { adults: 1, children: 2, infants: 1 },\n  };\n  return <GuestPicker {...args} />;\n}"
+    },
+    {
+      "id": "Desligado",
+      "label": "Disabled",
+      "description": "Turned off, as while the dates are not chosen yet.",
+      "code": "import { GuestPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof GuestPicker>,\n    'label' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Guests',\n    defaultValue: { adults: 2, children: 1, pets: 1 },\n    disabled: true,\n  };\n  return <GuestPicker {...args} />;\n}"
+    }
+  ]
+}

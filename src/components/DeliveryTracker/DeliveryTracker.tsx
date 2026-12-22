@@ -225,6 +225,7 @@ export const DeliveryTracker = forwardRef<HTMLElement, DeliveryTrackerProps>(fun
               tooltip={false}
               showTitle={false}
               dataTable="disclosure"
+              dataTableLabel={m.routeText}
               locale={locale}
               renderMark={(mark) =>
                 // The route is a line, not an area; the points become buttons in the layer above.

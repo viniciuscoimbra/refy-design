@@ -201,3 +201,6 @@ del.word {
     outline: 1px solid CanvasText;
   }
 }
+
+/* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
+.expand:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }

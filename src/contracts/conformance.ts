@@ -28,6 +28,8 @@ import type { RichTextEditorProps } from "../components/RichTextEditor/RichTextE
 import type { SlashMenuProps } from "../components/SlashMenu/SlashMenu";
 import type { SetupChecklistProps } from "../components/SetupChecklist/SetupChecklist";
 import type { MaskedValueProps, MaskedValueGroupProps } from "../components/MaskedValue/MaskedValue";
+import type { LogViewerProps } from "../components/LogViewer/LogViewer";
+import type { KeyValueEditorProps } from "../components/KeyValueEditor/KeyValueEditor";
 import type { SortableListProps } from "../components/SortableList/SortableList";
 import type { TruncateProps } from "../components/Truncate/Truncate";
 import type { PasswordInputProps } from "../components/PasswordInput/PasswordInput";
@@ -38,7 +40,14 @@ import type { BottomNavProps } from "../components/BottomNav/BottomNav";
 import type { OverflowListProps } from "../components/OverflowList/OverflowList";
 import type { InstallmentPickerProps } from "../components/InstallmentPicker/InstallmentPicker";
 import type { MiniPlayerProps } from "../components/MiniPlayer/MiniPlayer";
+import type { PresenceAvatarsProps } from "../components/PresenceAvatars/PresenceAvatars";
+import type { PresenceCursorsProps } from "../components/PresenceAvatars/PresenceCursors";
+import type { ImageCropperProps } from "../components/ImageCropper/ImageCropper";
+import type { DataGridProps } from "../components/DataGrid/DataGrid";
+import type { PropertyPickerProps } from "../components/PropertyPicker/PropertyPicker";
 import type { DeliveryTrackerProps } from "../components/DeliveryTracker/DeliveryTracker";
+import type { WeekCalendarProps } from "../components/WeekCalendar/WeekCalendar";
+import type { GuestPickerProps } from "../components/GuestPicker/GuestPicker";
 import type { QuoteProps } from "../components/Quote/Quote";
 import type { KeyValueListProps } from "../components/KeyValueList/KeyValueList";
 import type { ComparisonTableProps } from "../components/ComparisonTable/ComparisonTable";
@@ -416,6 +425,8 @@ export type ContractConformance = [
   Expect<Equal<Pick<SetupChecklistProps, keyof C.SetupChecklistCoreProps>, C.SetupChecklistCoreProps>>,
   Expect<Equal<Pick<MaskedValueProps, keyof C.MaskedValueCoreProps>, C.MaskedValueCoreProps>>,
   Expect<Equal<Pick<MaskedValueGroupProps, keyof C.MaskedValueGroupCoreProps>, C.MaskedValueGroupCoreProps>>,
+  Expect<Equal<Pick<LogViewerProps, keyof C.LogViewerCoreProps>, C.LogViewerCoreProps>>,
+  Expect<Equal<Pick<KeyValueEditorProps, keyof C.KeyValueEditorCoreProps>, C.KeyValueEditorCoreProps>>,
   Expect<Equal<Pick<SortableListProps, keyof C.SortableListCoreProps>, C.SortableListCoreProps>>,
   Expect<Equal<Pick<TruncateProps, keyof C.TruncateCoreProps>, C.TruncateCoreProps>>,
   Expect<Equal<Pick<PasswordInputProps, keyof C.PasswordInputCoreProps>, C.PasswordInputCoreProps>>,
@@ -426,7 +437,14 @@ export type ContractConformance = [
   Expect<Equal<Pick<OverflowListProps, keyof C.OverflowListCoreProps>, C.OverflowListCoreProps>>,
   Expect<Equal<Pick<InstallmentPickerProps, keyof C.InstallmentPickerCoreProps>, C.InstallmentPickerCoreProps>>,
   Expect<Equal<Pick<MiniPlayerProps, keyof C.MiniPlayerCoreProps>, C.MiniPlayerCoreProps>>,
+  Expect<Equal<Pick<PresenceAvatarsProps, keyof C.PresenceAvatarsCoreProps>, C.PresenceAvatarsCoreProps>>,
+  Expect<Equal<Pick<PresenceCursorsProps, keyof C.PresenceCursorsCoreProps>, C.PresenceCursorsCoreProps>>,
+  Expect<Equal<Pick<ImageCropperProps, keyof C.ImageCropperCoreProps>, C.ImageCropperCoreProps>>,
+  Expect<Equal<Pick<DataGridProps<{ id: string }>, keyof C.DataGridCoreProps<{ id: string }>>, C.DataGridCoreProps<{ id: string }>>>,
+  Expect<Equal<Pick<PropertyPickerProps, keyof C.PropertyPickerCoreProps>, C.PropertyPickerCoreProps>>,
   Expect<Equal<Pick<DeliveryTrackerProps, keyof C.DeliveryTrackerCoreProps>, C.DeliveryTrackerCoreProps>>,
+  Expect<Equal<Pick<WeekCalendarProps, keyof C.WeekCalendarCoreProps>, C.WeekCalendarCoreProps>>,
+  Expect<Equal<Pick<GuestPickerProps, keyof C.GuestPickerCoreProps>, C.GuestPickerCoreProps>>,
   Expect<Equal<Pick<QuoteProps, keyof C.QuoteCoreProps>, C.QuoteCoreProps>>,
   Expect<Equal<Pick<KeyValueListProps, keyof C.KeyValueListCoreProps>, C.KeyValueListCoreProps>>,
   Expect<Equal<Pick<ComparisonTableProps, keyof C.ComparisonTableCoreProps>, C.ComparisonTableCoreProps>>,

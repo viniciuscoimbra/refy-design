@@ -165,3 +165,6 @@
 .withInfo .inBand .info { color: var(--primary-ink); }
 .withInfo .selected .info { color: inherit; }
 .withInfo .disabled .info { color: var(--legacy-line); }
+
+/* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
+.nav:not(:disabled, [aria-disabled="true"]):active, .day:not(:disabled, [aria-disabled="true"]):active .dayNum { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }

@@ -15,7 +15,7 @@ import {
   Calendar, DatePicker, HelpField, PhoneInput, PostalCodeInput, TimePicker,
   Combobox, Multiselect,
   BillingCard, Carousel, CodeBlock, DangerZone, DangerZoneRow, Message, MessageScroller, PlanCard,
-  SetupChecklist, MaskedValue, MaskedValueGroup, Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, EmojiPicker, CommentThread, StoryRing, StoryViewer, DiffView, Countdown, UptimeBar, BottomNav, OverflowList, InstallmentPicker, MiniPlayer, DeliveryTracker, Gantt, VirtualList, SeatMap,PaymentCardInput, QRCode, CompareSlider, VariantPicker, InlineEdit, SortableList, Truncate, PasswordInput, TagsInput,Mentions, RichTextEditor, SlashMenu, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
+  PresenceAvatars, PresenceCursors, ImageCropper, SetupChecklist, MaskedValue, MaskedValueGroup, LogViewer, KeyValueEditor,Rating, NumberInput, TreeView, BulkActionBar, Masonry, FilterBar, Reactions, EmojiPicker, CommentThread, StoryRing, StoryViewer, DiffView, Countdown, UptimeBar, BottomNav, OverflowList, InstallmentPicker, MiniPlayer, DeliveryTracker, WeekCalendar, GuestPicker, DataGrid, PropertyPicker, Gantt, VirtualList, SeatMap,PaymentCardInput, QRCode, CompareSlider, VariantPicker, InlineEdit, SortableList, Truncate, PasswordInput, TagsInput,Mentions, RichTextEditor, SlashMenu, Quote, KeyValueList, ComparisonTable, Agenda, EntityCard, ImageGallery, Video, AudioPlayer, LinkCard, Citation, FollowUp,
   Table, KanbanBoard, SwipeDeck, Questionnaire, GuidedTour, GuidedTourAnchor, Coverflow, ApprovalWorkbench, Trace, LineChart, AreaChart, BarChart, DonutChart, Sparkline, VisitSchedulePicker, GeoAreaPicker, IntentComposer, FileUpload, VoiceRecorder, AlertDialog, Drawer, Timeline, EventTimeline, PropertyCard, Matrix2x2, HelpMenu, KanbanCard, NotificationBell, PropertyActionGroup, PropertyMedia, SettingsSubnav, UserMenu, WorkspaceSwitcher,
 } from "../src";
 import type { KanbanColumnItem, NotificationItem, PropertyAction } from "../src";
@@ -85,6 +85,28 @@ function SetupChecklistDemo() {
           },
         },
       }))}
+    />
+  );
+}
+// Semana com estado: segurar um evento abre a barra de mover; Confirmar grava aqui.
+function WeekCalendarDemo() {
+  const [events, setEvents] = useState([
+    { id: "standup", title: "Reunião diária", start: "2027-01-11T09:00", end: "2027-01-11T09:30" },
+    { id: "review", title: "Revisão de design", start: "2027-01-12T10:00", end: "2027-01-12T11:30", detail: "Sala 2" },
+    { id: "interview", title: "Entrevista", start: "2027-01-13T10:00", end: "2027-01-13T11:00", tone: "warning" as const },
+    { id: "planning", title: "Planejamento", start: "2027-01-13T10:30", end: "2027-01-13T12:00" },
+    { id: "deploy", title: "Janela de publicação", start: "2027-01-14T15:00", end: "2027-01-14T16:00", tone: "critical" as const, locked: true },
+  ]);
+  return (
+    <WeekCalendar
+      events={events}
+      weekStart="2027-01-11"
+      now="2027-01-13T10:40"
+      startHour={8}
+      endHour={18}
+      onEventChange={(event, change) =>
+        setEvents((list) => list.map((item) => (item.id === event.id ? { ...item, start: change.start.toISOString(), end: change.end.toISOString() } : item)))
+      }
     />
   );
 }
@@ -775,6 +797,60 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
             onExpand={() => undefined}
           />
         </Section>
+        <Section title="PresenceAvatars">
+          <PresenceAvatars
+            max={3}
+            people={[
+              { id: "ana", name: "Ana Souza", avatar: demo("pessoa-ana.webp") },
+              { id: "bruno", name: "Bruno Lima", avatar: demo("pessoa-bruno.webp") },
+              { id: "clara", name: "Clara Mendes", avatar: demo("pessoa-clara.webp"), status: "away" },
+              { id: "diego", name: "Diego Alves" },
+              { id: "elena", name: "Elena Rocha", status: "away" },
+            ]}
+          />
+          <PresenceCursors
+            people={[{ id: "ana", name: "Ana Souza" }, { id: "bruno", name: "Bruno Lima" }]}
+            cursors={[{ id: "ana", x: 0.2, y: 0.3 }, { id: "bruno", x: 0.6, y: 0.55 }]}
+          >
+            <View style={{ height: 160, borderRadius: 12, borderWidth: 1, borderColor: t.pick<string>("--line") }} />
+          </PresenceCursors>
+        </Section>
+        <Section title="ImageCropper">
+          <ImageCropper src={demo("pessoa-ana.webp")} defaultZoom={1.4} preview />
+        </Section>
+        <Section title="DataGrid">
+          <DataGrid
+            label="Estoque"
+            stickyFirstColumn
+            maxHeight={300}
+            getRowId={(row) => row.id}
+            columns={[
+              { key: "name", header: "Produto", required: true, width: 150 },
+              { key: "kind", header: "Categoria", type: "select", options: [{ value: "luz", label: "Iluminação" }, { value: "movel", label: "Móveis" }, { value: "tecido", label: "Tecidos" }] },
+              { key: "price", header: "Preço", type: "number", format: { style: "currency", currency: "BRL" }, validate: (v) => (typeof v === "number" && v < 0 ? "O preço não pode ser negativo." : undefined) },
+              { key: "active", header: "Ativo", type: "checkbox", width: 80 },
+              { key: "restock", header: "Reposição", type: "date" },
+              { key: "sku", header: "SKU", readOnly: true, width: 100 },
+            ]}
+            rows={[
+              { id: "1", name: "Luminária de mesa", kind: "luz", price: 189.9, active: true, restock: "2027-03-20", sku: "LMP-01" },
+              { id: "2", name: "Prateleira de carvalho", kind: "movel", price: 420, active: true, restock: null, sku: "SHF-02" },
+              { id: "3", name: "Tapete de lã", kind: "tecido", price: 690, active: false, restock: "2027-04-02", sku: "RUG-03" },
+            ]}
+          />
+        </Section>
+        <Section title="PropertyPicker">
+          <PropertyPicker
+            defaultValue={{ status: "doing", priority: "high", owner: "ana", tags: ["bug"] }}
+            properties={[
+              { id: "status", type: "status", label: "Status", options: [{ value: "todo", label: "A fazer", tone: "info" }, { value: "doing", label: "Em andamento", tone: "warn" }, { value: "done", label: "Concluído", tone: "good" }] },
+              { id: "priority", type: "priority", label: "Prioridade" },
+              { id: "owner", type: "assignee", label: "Responsável", options: [{ value: "ana", label: "Ana Lima" }, { value: "rui", label: "Rui Costa" }] },
+              { id: "due", type: "date", label: "Prazo" },
+              { id: "tags", type: "label", label: "Etiquetas", options: [{ value: "bug", label: "Bug", tone: "critical" }, { value: "doc", label: "Documentação", tone: "info" }] },
+            ]}
+          />
+        </Section>
         <Section title="DeliveryTracker">
           <DeliveryTracker
             current="out-for-delivery"
@@ -795,6 +871,12 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
               destinationLabel: "Rua das Flores, 12",
             }}
           />
+        </Section>
+        <Section title="WeekCalendar">
+          <WeekCalendarDemo />
+        </Section>
+        <Section title="GuestPicker">
+          <GuestPicker label="Hóspedes" defaultValue={{ adults: 2, children: 1, pets: 1 }} maxTotal={6} />
         </Section>
         <Section title="UptimeBar">
           <UptimeBar
@@ -900,6 +982,30 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
               <MaskedValue value={40210} currency="BRL" label="poupança" />
             </MaskedValueGroup>
           </View>
+        </Section>
+        <Section title="LogViewer">
+          <LogViewer
+            label="Log do build"
+            height={280}
+            groups={[{ id: "install", title: "Instalar dependências", meta: "18s" }, { id: "build", title: "Build", meta: "41s" }]}
+            entries={[
+              { group: "install", level: "info", text: "Instalando dependências com npm ci" },
+              { group: "install", level: "warn", text: "warn: o pacote \"left-pad\" está obsoleto" },
+              { group: "build", level: "info", text: "\u001b[36mvite\u001b[0m gerando a versão de produção..." },
+              { group: "build", level: "error", text: "Error: módulo './config' não encontrado" },
+              { group: "build", level: "info", text: "\u001b[32m✓\u001b[0m Deploy pronto" },
+            ]}
+          />
+        </Section>
+        <Section title="KeyValueEditor">
+          <KeyValueEditor
+            label="Variáveis de ambiente"
+            allowExport
+            defaultValue={[
+              { key: "DATABASE_URL", value: "postgres://app:exemplo@db.interno:5432/app" },
+              { key: "API_BASE_URL", value: "https://api.example.com", secret: false },
+            ]}
+          />
         </Section>
         <Section title="SortableList">
           <SortableList

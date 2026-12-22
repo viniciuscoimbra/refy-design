@@ -52,6 +52,7 @@ import { SiteLocaleProvider, canonicalPath, flags, htmlLang, localeNames, locale
 import type { Locale } from "./i18n";
 import { homeSeo } from "./seo";
 import { installCommands, packageName, packagePublished, packageVersion } from "./packageRelease";
+import { GridLoading, TextPageLoading, WorkspaceLoading } from "./SiteLoading";
 import { DocsPage, agentPrompt, docGroupLabel, docTopics, localizedDocPages, siteNavGroups } from "./SiteDocs";
 import { HeroWords, LiveTemplate, heroText, playWords } from "./SiteHome";
 import type { DocTopic } from "./SiteDocs";
@@ -915,7 +916,6 @@ function SiteShell({
   const { locale } = useSiteLocale();
   // Quem lê Para IAs ou o Blog costuma ir a uma ficha depois: ela baixa com a página parada.
   useEffect(() => (ownText && !embedded ? prefetchReferenceText(locale) : undefined), [ownText, locale]);
-  const loading = <p role="status">{t({ pt: "Carregando…", en: "Loading…", es: "Cargando…" })}</p>;
   const docPages = localizedDocPages[locale];
   const destinations = destinationLabels.map(([id, label]): [SitePage, string] => [id, t(label)]);
   const theme: RefyTheme = resolveTheme(config);
@@ -1159,9 +1159,9 @@ function SiteShell({
         {shownPage === "home" && (
           <Home navigate={navigate} onLink={go} config={config} update={update} />
         )}
-        {shownPage === null && <div id="site-content">{loading}</div>}
+        {shownPage === null && <TextPageLoading />}
         {shownPage === "docs" && <DocsPage topic={doc} onLink={go} />}
-        <Suspense fallback={<div id="site-content">{loading}</div>}>
+        <Suspense fallback={shownPage === "accordion" ? <TextPageLoading /> : <GridLoading />}>
           {shownPage === "components" && <ComponentCatalog select={select} openCollection={openCollection} openCharts={() => select("Charts")} />}
           {shownPage === "collection" && <CollectionPage id={collection} select={select} openCollection={openCollection} openCharts={() => select("Charts")} onCatalog={() => navigate("components")} />}
           {shownPage === "accordion" && (
@@ -1175,14 +1175,14 @@ function SiteShell({
         </Suspense>
         {shownPage === "blocks" && (
           <div id="site-content">
-            <Suspense fallback={<p role="status">{t({ pt: "Carregando templates…", en: "Loading templates…", es: "Cargando plantillas…" })}</p>}>
+            <Suspense fallback={<GridLoading cards={4} height={280} page={false} />}>
               <BlocksPreview theme={theme} mode={config.theme} label="Templates" selectedId={template} onSelect={selectTemplate} />
             </Suspense>
           </div>
         )}
         {shownPage === "playground" && (
           <div id="site-content">
-            <Suspense fallback={<p role="status">{t({ pt: "Carregando Playground…", en: "Loading Playground…", es: "Cargando Playground…" })}</p>}>
+            <Suspense fallback={<WorkspaceLoading page={false} />}>
               <ComponentPlayground
                 chromeMode={config.theme}
                 skin={config.skin}
@@ -1194,7 +1194,7 @@ function SiteShell({
         )}
         {shownPage === "charts" && (
           <div id="site-content">
-            <Suspense fallback={null}>
+            <Suspense fallback={<GridLoading cards={4} height={240} page={false} />}>
               <D3ChartCatalog />
             </Suspense>
           </div>
@@ -1202,7 +1202,7 @@ function SiteShell({
         {shownPage === "ai" && (aiTopic ? <AiGuidePage topic={aiTopic} onLink={go} /> : <AIPage navigate={navigate} go={go} config={config} />)}
         {shownPage === "themes" && (
           <div id="site-content">
-            <Suspense fallback={<p role="status">{t({ pt: "Carregando Playground…", en: "Loading Playground…", es: "Cargando Playground…" })}</p>}>
+            <Suspense fallback={<WorkspaceLoading page={false} />}>
               <CreationPlayground chromeMode={config.theme} skin={config.skin} initialView="theme" />
             </Suspense>
           </div>
@@ -1210,12 +1210,12 @@ function SiteShell({
         {shownPage === "contribute" && <ProjectPage topic="contribuir" onLink={go} />}
         {shownPage === "maintainer" && <ProjectPage topic="quem-mantem" onLink={go} />}
         {shownPage === "blog" && (
-          <Suspense fallback={<div id="site-content">{loading}</div>}>
+          <Suspense fallback={<TextPageLoading />}>
             <BlogPage key={post ?? "blog"} topic={post} onLink={go} />
           </Suspense>
         )}
         {shownPage === "typography" && (
-          <Suspense fallback={null}>
+          <Suspense fallback={<WorkspaceLoading />}>
             <SiteTypography config={config} update={update} onBack={() => navigate("themes")} />
           </Suspense>
         )}
@@ -1301,7 +1301,7 @@ function SiteShell({
         width={460}
       >
         {editorOpened && (
-          <Suspense fallback={null}>
+          <Suspense fallback={<TextPageLoading page={false} />}>
             <ThemeEditor config={config} onChange={update} preview={preview} />
           </Suspense>
         )}

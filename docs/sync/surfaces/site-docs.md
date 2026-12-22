@@ -1,14 +1,15 @@
 ---
 id: site-docs
 title: Site: Docs (guias e versões da API)
-files: src/pages/RefySitePage/SiteDocs.tsx, src/pages/RefySitePage/SiteGuides.tsx, src/pages/RefySitePage/docsVersion.tsx, src/pages/RefySitePage/locales/docs.pt.json, src/pages/RefySitePage/locales/docs.es.json, src/pages/RefySitePage/nativeDocs.json
+files: src/pages/RefySitePage/SiteDocs.tsx, src/pages/RefySitePage/SiteGuides.tsx, src/pages/RefySitePage/SiteFoundations.tsx, src/pages/RefySitePage/SiteFoundationsMeta.tsx, src/pages/RefySitePage/SitePatterns.tsx, src/pages/RefySitePage/SitePatternsMeta.tsx, src/pages/RefySitePage/SiteMotionDocs.tsx, src/pages/RefySitePage/motionDocsMeta.ts, src/pages/RefySitePage/docsVersion.tsx, src/pages/RefySitePage/locales/docs.pt.json, src/pages/RefySitePage/locales/docs.es.json, src/pages/RefySitePage/nativeDocs.json
 ---
-/docs: primeiros passos, instalação (web e mobile), temas, versões. O texto-fonte dos guias longos está em inglês no TSX; `docs.pt.json` e `docs.es.json` traduzem.
+/docs: primeiros passos, instalação (web e mobile), fundamentos (cor, espaço, forma, elevação), padrões (formulários), temas, versões. Os Fundamentos têm o texto das três línguas em SiteFoundations.tsx (corpo, baixa ao abrir a página) e SiteFoundationsMeta.tsx (rótulo, descrição e sumário, na primeira carga) e citam só tokens de `src/tokens/tokens.css` e contraste de `docs/CONTRAST.json`. O texto-fonte dos guias longos está em inglês no TSX; `docs.pt.json` e `docs.es.json` traduzem.
 
 | Afirmação | Fonte |
 |---|---|
 | Comandos e nomes de pacote | `package.json`, `packages/native/package.json` |
 | Versões da API | `src/catalog/versions.json` |
 | Fichas do mobile | `nativeDocs.json`, gerado do pacote nativo |
+| Movimento (/docs/movimento): molas, peças e funções | `src/motion/tokens.ts`, `src/motion/react.tsx`, `src/motion/core.ts` |
 
 Como atualizar: o guia muda em en no TSX e a tradução em pt e es junto.

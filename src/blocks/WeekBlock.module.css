@@ -1,0 +1,122 @@
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  min-height: 100vh;
+  color: var(--ink-1);
+  background: var(--bg);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.heading {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semi);
+  line-height: 1.2;
+}
+.range {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  min-width: 0;
+  padding: var(--space-6);
+}
+.filters {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.filtersTitle {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+}
+.calendarList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Color mark of each calendar, the same tone its events use. */
+.calendar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.calendar::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+}
+.calendar[data-tone="info"]::before {
+  background: var(--info);
+}
+.calendar[data-tone="good"]::before {
+  background: var(--good);
+}
+.main {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+/* The days scroll sideways when the week does not fit. */
+.calendarGrid {
+  --week-calendar-day-min-width: 132px;
+  --week-calendar-max-height: 640px;
+}
+.picked {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+/* Phone and narrow tablet: the calendar takes the whole width and the filters go away. */
+@media (max-width: 760px) {
+  .bar {
+    padding: var(--space-3) var(--space-4);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-3) var(--space-4) var(--space-6);
+  }
+  .filters {
+    display: none;
+  }
+  /* One day and a half on screen: two events at the same time each keep their title and time whole. */
+  .calendarGrid {
+    --week-calendar-day-min-width: 240px;
+    --week-calendar-max-height: 70vh;
+  }
+}

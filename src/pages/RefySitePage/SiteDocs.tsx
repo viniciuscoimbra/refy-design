@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Callout, CodeBlock, NavCard, Prose, Segmented, SettingsSubnav } from "../../index";
 import type { SettingsSubnavLinkProps } from "../../index";
@@ -15,13 +15,20 @@ import { InstallCommand, NotInVersion, SinceBadge, VersionSelect, mobileSince, u
 import { versionsPolicy } from "./SiteVersions";
 import { cdnPage } from "./cdnPage.mjs";
 import { guidePages } from "./SiteGuides";
+import { motionDocsMeta } from "./motionDocsMeta";
 import type { GuideTopic } from "./SiteGuides";
+import { foundationPages } from "./SiteFoundationsMeta";
+export { loadFoundations } from "./SiteFoundationsMeta";
+import { patternPages } from "./SitePatternsMeta";
+export { loadPatterns } from "./SitePatternsMeta";
+import type { PatternTopic } from "./SitePatternsMeta";
+import type { FoundationTopic } from "./SiteFoundationsMeta";
 
 // Docs técnica: uma página por assunto, menu da esquerda lista as páginas e o sumário da
 // direita lista as seções da página aberta. Texto curto, só o que o pacote faz hoje.
 
-type BaseTopic = "primeiros-passos" | "instalacao" | "tema-por-arquivo" | "sem-bundler" | "compatibilidade" | "versoes" | "a2ui";
-export type DocTopic = BaseTopic | GuideTopic;
+type BaseTopic = "primeiros-passos" | "instalacao" | "tema-por-arquivo" | "sem-bundler" | "compatibilidade" | "versoes" | "a2ui" | "movimento";
+export type DocTopic = BaseTopic | GuideTopic | FoundationTopic | PatternTopic;
 
 const appCodeFor = (label: string) => `import { Button, ThemeProvider, refySiteTheme } from "@refy-design/web";
 import "@refy-design/web/tokens.css";
@@ -74,7 +81,7 @@ export default function App() {
   );
 }`;
 
-export type DocGroup = "start" | "guide" | "use" | "ref" | "ai";
+export type DocGroup = "start" | "base" | "pattern" | "guide" | "use" | "ref" | "ai";
 export interface DocPage {
   label: string;
   group: DocGroup;
@@ -86,9 +93,9 @@ export interface DocPage {
 }
 
 const groupLabels: Record<Locale, Record<DocGroup, string>> = {
-  pt: { start: "Começar", guide: "Guias", use: "Usar", ref: "Referência", ai: "Para IAs" },
-  en: { start: "Get started", guide: "Guides", use: "Use", ref: "Reference", ai: "For AI" },
-  es: { start: "Empezar", guide: "Guías", use: "Usar", ref: "Referencia", ai: "Para IAs" },
+  pt: { start: "Começar", base: "Fundamentos", pattern: "Padrões", guide: "Guias", use: "Usar", ref: "Referência", ai: "Para IAs" },
+  en: { start: "Get started", base: "Foundations", pattern: "Patterns", guide: "Guides", use: "Use", ref: "Reference", ai: "For AI" },
+  es: { start: "Empezar", base: "Fundamentos", pattern: "Patrones", guide: "Guías", use: "Usar", ref: "Referencia", ai: "Para IAs" },
 };
 const warnIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -448,7 +455,7 @@ function versionsPage(locale: Locale): DocPage {
 export const a2uiCatalogId = "https://refy.design/a2ui/v1";
 export const a2uiPieces = ["Text", "Image", "Row", "Column", "List", "Card", "Divider", "Button", "TextField", "CheckBox", "ChoicePicker", "Slider"];
 // Famílias da curadoria no catálogo desde o @refy-design/a2ui 0.3.0 (packages/a2ui/src/curated.ts).
-export const a2uiCuratedPieces = ["NumberInput", "TreeView", "BulkActionBar", "Masonry", "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar", "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap", "InlineEdit", "SortableList", "EmojiPicker", "OverflowList"];
+export const a2uiCuratedPieces = ["NumberInput", "TreeView", "BulkActionBar", "Masonry", "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar", "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap", "InlineEdit", "SortableList", "EmojiPicker", "OverflowList", "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars"];
 export const a2uiInstallWeb = "npm install @refy-design/a2ui @a2ui/react@0.15.0 @refy-design/web react react-dom";
 export const a2uiInstallNative = "npx expo install @refy-design/a2ui @refy-design/mobile react-native-svg";
 export const a2uiWebCode = (comment: string) => `import { ThemeProvider } from "@refy-design/web";
@@ -535,7 +542,7 @@ const a2uiText: Record<Locale, A2uiText> = {
       <>Peça fora do catálogo (por exemplo <code>Video</code>) é recusada com <code>A2uiValidationError</code>, e nada é desenhado.</>,
       <>Peças que um <code>updateComponents</code> tira da árvore ficam guardadas: o A2UI 1.0 não tem mensagem para apagar peça.</>,
     ],
-    requires: <>Web: <code>react</code> e <code>react-dom</code> 19 ou mais, <code>@refy-design/web</code> 1.8 ou mais e <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 ou mais e <code>@refy-design/mobile</code> 1.1 ou mais.</>,
+    requires: <>Web: <code>react</code> e <code>react-dom</code> 19 ou mais, <code>@refy-design/web</code> 1.20 ou mais e <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 ou mais e <code>@refy-design/mobile</code> 1.11 ou mais.</>,
   },
   en: {
     description: "The agent sends A2UI messages and the app draws the screen with refy's components and theme, on the web and in React Native.",
@@ -558,7 +565,7 @@ const a2uiText: Record<Locale, A2uiText> = {
       <>A piece outside the catalog (for example <code>Video</code>) is rejected with <code>A2uiValidationError</code>, and nothing is drawn.</>,
       <>Pieces that an <code>updateComponents</code> removes from the tree are kept: A2UI 1.0 has no message to delete a piece.</>,
     ],
-    requires: <>Web: <code>react</code> and <code>react-dom</code> 19 or later, <code>@refy-design/web</code> 1.8 or later and <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 or later and <code>@refy-design/mobile</code> 1.1 or later.</>,
+    requires: <>Web: <code>react</code> and <code>react-dom</code> 19 or later, <code>@refy-design/web</code> 1.20 or later and <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 or later and <code>@refy-design/mobile</code> 1.11 or later.</>,
   },
   es: {
     description: "El agente envía mensajes A2UI y la app dibuja la pantalla con los componentes y el tema de refy, en la web y en React Native.",
@@ -581,9 +588,28 @@ const a2uiText: Record<Locale, A2uiText> = {
       <>Una pieza fuera del catálogo (por ejemplo <code>Video</code>) se rechaza con <code>A2uiValidationError</code>, y no se dibuja nada.</>,
       <>Las piezas que un <code>updateComponents</code> saca del árbol se guardan: A2UI 1.0 no tiene mensaje para borrar una pieza.</>,
     ],
-    requires: <>Web: <code>react</code> y <code>react-dom</code> 19 o superior, <code>@refy-design/web</code> 1.8 o superior y <code>@a2ui/react</code> 0.15.0. Móvil: <code>react-native</code> 0.79 o superior y <code>@refy-design/mobile</code> 1.1 o superior.</>,
+    requires: <>Web: <code>react</code> y <code>react-dom</code> 19 o superior, <code>@refy-design/web</code> 1.20 o superior y <code>@a2ui/react</code> 0.15.0. Móvil: <code>react-native</code> 0.79 o superior y <code>@refy-design/mobile</code> 1.11 o superior.</>,
   },
 };
+
+
+// Movimento: o corpo (demos e tabelas) baixa sob demanda para não pesar a primeira carga da home;
+// o HTML estático chama loadMotionDocs antes de renderizar, como faz com as notas de versão.
+type MotionDocs = typeof import("./SiteMotionDocs");
+let motionDocs: MotionDocs | null = null;
+let motionDocsLoading: Promise<MotionDocs> | null = null;
+export const loadMotionDocs = () => (motionDocsLoading ??= import("./SiteMotionDocs").then((module) => (motionDocs = module)));
+function MotionDocsBody({ locale }: { locale: Locale }) {
+  const [loaded, setLoaded] = useState(motionDocs);
+  useEffect(() => {
+    if (!loaded) void loadMotionDocs().then(setLoaded);
+  }, [loaded]);
+  return loaded ? <loaded.MotionDocBody locale={locale} /> : <p aria-busy="true">{motionDocsMeta[locale].description}</p>;
+}
+function motionPage(locale: Locale): DocPage {
+  const meta = motionDocsMeta[locale];
+  return { label: meta.label, group: "base", description: meta.description, sections: Object.entries(meta.sections), body: <MotionDocsBody locale={locale} /> };
+}
 
 function a2uiPage(locale: Locale): DocPage {
   const text = a2uiText[locale];
@@ -723,6 +749,7 @@ const pt: Record<BaseTopic, DocPage> = {
   },
   versoes: versionsPage("pt"),
   a2ui: a2uiPage("pt"),
+  movimento: motionPage("pt"),
 };
 
 const en: Record<BaseTopic, DocPage> = {
@@ -814,6 +841,7 @@ const en: Record<BaseTopic, DocPage> = {
   },
   versoes: versionsPage("en"),
   a2ui: a2uiPage("en"),
+  movimento: motionPage("en"),
 };
 
 const es: Record<BaseTopic, DocPage> = {
@@ -905,19 +933,24 @@ const es: Record<BaseTopic, DocPage> = {
   },
   versoes: versionsPage("es"),
   a2ui: a2uiPage("es"),
+  movimento: motionPage("es"),
 };
 
-// Ordem da barra lateral e do anterior/próximo: começar, guias por tarefa, uso, referência, IA.
+// Ordem da barra lateral e do anterior/próximo: começar, fundamentos, guias por tarefa, uso, referência, IA.
 export const docTopics: DocTopic[] = [
   "primeiros-passos", "instalacao", "quando-usar", "como-funciona",
+  "cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "movimento",
+  "formularios", "carregamento", "avisos", "dados",
   "tela-de-entrada", "tema-da-marca", "nextjs", "expo",
   "tema-por-arquivo", "sem-bundler",
   "compatibilidade", "versoes", "feito-com-refy",
   "a2ui",
 ];
-const ordered = (base: Record<BaseTopic, DocPage>, guides: Record<GuideTopic, DocPage>) =>
-  Object.fromEntries(docTopics.map((topic) => [topic, topic in base ? base[topic as BaseTopic] : guides[topic as GuideTopic]])) as Record<DocTopic, DocPage>;
-export const localizedDocPages: Record<Locale, Record<DocTopic, DocPage>> = { pt: ordered(pt, guidePages.pt), en: ordered(en, guidePages.en), es: ordered(es, guidePages.es) };
+const ordered = (base: Record<BaseTopic, DocPage>, locale: Locale) => {
+  const all: Record<string, DocPage> = { ...guidePages[locale], ...foundationPages[locale], ...patternPages[locale], ...base };
+  return Object.fromEntries(docTopics.map((topic) => [topic, all[topic]])) as Record<DocTopic, DocPage>;
+};
+export const localizedDocPages: Record<Locale, Record<DocTopic, DocPage>> = { pt: ordered(pt, "pt"), en: ordered(en, "en"), es: ordered(es, "es") };
 export const docGroupLabel = (locale: Locale, group: DocGroup) => groupLabels[locale][group];
 
 // Uma barra lateral só para Docs e Para IAs: quem chega por qualquer uma vê o mesmo mapa. As páginas
@@ -933,7 +966,7 @@ export function siteNavGroups(locale: Locale): Array<{ title: string; items: Gui
   const playground = aiPages.findIndex((item) => item.href === "/para-ias/a2ui");
   const aiItems = playground < 0 ? [...aiPages, ...aiDocs] : [...aiPages.slice(0, playground), ...aiDocs, ...aiPages.slice(playground)];
   return [
-    ...(["start", "guide", "use", "ref"] as const).map((group) => ({
+    ...(["start", "base", "pattern", "guide", "use", "ref"] as const).map((group) => ({
       title: docGroupLabel(locale, group),
       items: docTopics.filter((id) => pages[id].group === group).map(link),
     })),

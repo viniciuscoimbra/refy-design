@@ -16,6 +16,7 @@ export const alertDialog = {
 export const appShell = {
   openNavigation: "Open navigation",
   navigation: "Navigation",
+  skipToContent: "Skip to content",
 };
 export const approvalWorkbench = {
   label: "Review items",
@@ -394,6 +395,7 @@ export const sidebar = {
   collapse: "Collapse menu",
   switchWorkspace: "Switch workspace",
   currentWorkspace: "Current workspace",
+  navigation: "Main",
   account: (name: string) => `${name}'s account`,
 };
 export const spinner = {
@@ -594,6 +596,41 @@ export const followUp = {
 export const numberInput = {
   decrement: (label: string) => `Decrease ${label}`,
   increment: (label: string) => `Increase ${label}`,
+};
+/** Plural forms of a word for Intl.PluralRules: "one" and "other" in English, "many" too in Portuguese and Spanish. */
+type PluralForms = { zero?: string; one?: string; two?: string; few?: string; many?: string; other: string };
+export const guestPicker = {
+  label: "Guests",
+  empty: "Add guests",
+  done: "Done",
+  panel: "Who's coming",
+  categories: {
+    adults: { label: "Adults", description: "Ages 13 or above" },
+    children: { label: "Children", description: "Ages 2 to 12" },
+    infants: { label: "Infants", description: "Under 2" },
+    pets: { label: "Pets", description: "Dogs, cats and other small animals" },
+  } as Record<"adults" | "children" | "infants" | "pets", { label: string; description: string }>,
+  units: {
+    adults: { one: "adult", other: "adults" },
+    children: { one: "child", other: "children" },
+    infants: { one: "infant", other: "infants" },
+    pets: { one: "pet", other: "pets" },
+    guests: { one: "guest", other: "guests" },
+  } as Record<"adults" | "children" | "infants" | "pets" | "guests", PluralForms>,
+  maxTotal: (guests: string) => `Up to ${guests}.`,
+  adultAdded: "An adult was added: children, infants and pets come with an adult.",
+};
+export const weekCalendar = {
+  label: "Week calendar",
+  slots: "Time slots",
+  today: "Today",
+  now: (time: string) => `Now, ${time}`,
+  event: (title: string, day: string, range: string) => `${title}, ${day}, ${range}`,
+  locked: "locked",
+  help: "Arrow keys move it, Shift and arrow keys change its end, Enter confirms, Escape cancels.",
+  preview: (day: string, range: string) => `${day}, ${range}. Enter confirms, Escape cancels.`,
+  moved: (title: string, day: string, range: string) => `${title} moved to ${day}, ${range}.`,
+  cancelled: (title: string) => `Change to ${title} cancelled.`,
 };
 export const treeView = {
   loading: "Loading…",
@@ -914,6 +951,7 @@ export const deliveryTracker = {
   cancelled: "This order was cancelled",
   map: "Delivery map",
   route: "Route",
+  routeText: "See the route as text",
   courier: "Courier",
   destination: "Destination",
   courierMarker: (name: string, distance: string) => `${name}, ${distance} from the destination`,
@@ -933,5 +971,106 @@ export const maskedValue = {
   show: (label: string) => `Show ${label}`,
   hidden: "Value hidden",
 };
-export const en = { richTextEditor, slashMenu, setupChecklist, maskedValue,deliveryTracker,bottomNav, overflowList, virtualList,countdown, uptimeBar,mentions, timePicker,paymentCardInput, qrCode, compareSlider, variantPicker, inlineEdit, sortableList, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, emojiPicker, commentThread, storyViewer, diffView, installmentPicker, miniPlayer };
+export const presenceAvatars = {
+  label: (count: number) => (count === 1 ? "1 person viewing" : `${count} people viewing`),
+  active: "active",
+  away: "away",
+  person: (name: string, status: string) => `${name}, ${status}`,
+  more: (count: number) => `Show ${count} more ${count === 1 ? "person" : "people"}`,
+  list: "Also viewing",
+};
+export const imageCropper = {
+  label: "Crop photo",
+  roleDescription: "crop area",
+  instructions: "Drag the photo or use the arrow keys to move it. Plus and minus, or Page Up and Page Down, zoom. Home starts over.",
+  zoom: "Zoom",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  reset: "Start over",
+  preview: "Preview",
+  status: (zoom: string, x: string, y: string) => `Zoom ${zoom}. Center at ${x} across and ${y} down.`,
+};
+export const dataGrid = {
+  yes: "Yes",
+  no: "No",
+  editor: (column: string, row: number) => `${column}, row ${row}`,
+  options: (column: string) => `${column} options`,
+  noOptions: "No matching options",
+  invalidNumber: "Enter a number.",
+  invalidDate: "Enter a date.",
+  invalidOption: "Choose one of the options.",
+  required: "This cell can't be empty.",
+  error: (column: string, message: string) => `${column}: ${message}`,
+  readOnly: "This cell is read-only.",
+  selected: (rows: number, columns: number) => `${rows * columns} cells selected, ${rows} ${rows === 1 ? "row" : "rows"} by ${columns} ${columns === 1 ? "column" : "columns"}`,
+  copied: (n: number) => `${n} ${n === 1 ? "cell" : "cells"} copied`,
+  pasted: (n: number, skipped: number) => `${n} ${n === 1 ? "cell" : "cells"} pasted${skipped ? `, ${skipped} skipped (read-only or not valid)` : ""}`,
+  cleared: (n: number) => `${n} ${n === 1 ? "cell" : "cells"} cleared`,
+};
+export const propertyPicker = {
+  label: "Properties",
+  change: (label: string) => `Change ${label}`,
+  search: "Search…",
+  searchLabel: (label: string) => `Search ${label}`,
+  empty: "No results",
+  none: "None",
+  noPriority: "No priority",
+  unassigned: "Unassigned",
+  noDate: "No date",
+  noLabels: "No labels",
+  labels: (n: number) => `${n} ${n === 1 ? "label" : "labels"}`,
+  clear: "Clear",
+  priority: { 0: "No priority", 1: "Low", 2: "Medium", 3: "High", 4: "Urgent" } as Record<number, string>,
+  changed: (label: string, value: string) => `${label}: ${value}`,
+};
+export const logViewer = {
+  search: "Search logs",
+  previous: "Previous match",
+  next: "Next match",
+  matches: (current: number, total: number) => `${current} of ${total}`,
+  noMatches: "No matches",
+  levels: "Levels",
+  level: { debug: "Debug", info: "Info", warn: "Warnings", error: "Errors" },
+  tag: { debug: "DEBUG", info: "INFO", warn: "WARN", error: "ERROR" },
+  wrap: "Wrap lines",
+  follow: "Follow output",
+  jumpToEnd: "Jump to end",
+  live: "Live",
+  copyLine: (line: number) => `Copy line ${line}`,
+  copyLink: (line: number) => `Copy link to line ${line}`,
+  copiedLine: (line: number) => `Line ${line} copied`,
+  copiedLink: (line: number) => `Link to line ${line} copied`,
+  groupLines: (count: number) => (count === 1 ? "1 line" : `${count} lines`),
+  newErrors: (count: number) => (count === 1 ? "1 new error" : `${count} new errors`),
+  finished: (lines: string) => `Log finished, ${lines} lines`,
+  empty: "No log lines yet.",
+  filtered: "No lines match the level filter.",
+};
+export const keyValueEditor = {
+  key: "Key",
+  value: "Value",
+  keyOf: (row: number) => `Key, row ${row}`,
+  valueOf: (key: string, row: number) => (key ? `Value of ${key}` : `Value, row ${row}`),
+  keyPlaceholder: "KEY_NAME",
+  valuePlaceholder: "value",
+  add: "Add variable",
+  remove: (key: string, row: number) => (key ? `Remove ${key}` : `Remove row ${row}`),
+  removed: (key: string) => (key ? `${key} removed` : "Row removed"),
+  show: (key: string) => `Show ${key || "value"}`,
+  pasteEnv: "Paste .env",
+  pasteField: "Contents of a .env file",
+  pasteHint: "One KEY=value per line. Comments, quotes and export are accepted.",
+  pasteApply: "Add variables",
+  cancel: "Cancel",
+  pasted: (count: number) => (count === 1 ? "1 variable added from .env" : `${count} variables added from .env`),
+  pastedNone: "No KEY=value lines found",
+  copyEnv: "Copy as .env",
+  copied: (count: number) => (count === 1 ? "1 variable copied as .env" : `${count} variables copied as .env`),
+  invalid: "Use letters, digits and _, not starting with a digit.",
+  duplicate: "This key is already in the list.",
+  empty: "Add a key for this value.",
+  none: "No variables yet.",
+  count: (count: number) => (count === 1 ? "1 variable" : `${count} variables`),
+};
+export const en = { presenceAvatars, imageCropper, logViewer,keyValueEditor,dataGrid, propertyPicker,guestPicker, weekCalendar, richTextEditor,slashMenu, setupChecklist, maskedValue,deliveryTracker,bottomNav, overflowList, virtualList,countdown, uptimeBar,mentions, timePicker,paymentCardInput, qrCode, compareSlider, variantPicker, inlineEdit, sortableList, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, emojiPicker, commentThread, storyViewer, diffView, installmentPicker, miniPlayer };
 export type RefyMessages = typeof en;

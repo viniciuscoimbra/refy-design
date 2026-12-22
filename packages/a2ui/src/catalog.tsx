@@ -253,7 +253,7 @@ export const REFY_COMPONENTS = [
   RefyCheckBox,
   RefyChoicePicker,
   RefySlider,
-  // Famílias da curadoria (lotes 1 a 4): contrato em curated.ts, desenho em curated-web.tsx.
+  // Famílias da curadoria (lotes 1 a 4 e 6): contrato em curated.ts, desenho em curated-web.tsx.
   ...createCuratedComponents({ ButtonApi, CheckBoxApi, ChoicePickerApi, RowApi, SliderApi, TextFieldApi }),
 ];
 

@@ -1,0 +1,217 @@
+{
+  "id": "KeyValueEditor",
+  "description": "Environment variables editor, as in deploy platforms: key and value rows with the key checked as a variable name and duplicates marked, values hidden behind an eye, a whole .env pasted into rows and an optional copy as .env.",
+  "usage": {
+    "howToUse": [
+      "Use it for environment variables, secrets and other name and value pairs of a project or a service.",
+      "Pass `value` and `onChange` with a list of `{ key, value }`; give `label` the name of the list (\"Environment variables\").",
+      "Keys must be variable names: letters, digits and \"_\", not starting with a digit. A wrong key and a key already in the list are marked on the field and read with the error. Change the rule with `keyPattern`.",
+      "Saved values stay hidden behind an eye button, like MaskedValue, and are not in the page until shown. Set `secret: false` on a pair, or `maskValues={false}`, for values that are not secret.",
+      "People can paste a whole .env into a key field or into \"Paste .env\": each `KEY=value` line becomes a row, comments, quotes and `export` are accepted, and a key already in the list gets the new value.",
+      "Turn on `allowExport` to offer \"Copy as .env\". Adding, removing and pasting are announced, and focus never gets lost when a row goes away."
+    ],
+    "alternatives": [
+      "Pairs to read, not to edit: KeyValueList.",
+      "One secret value to show and hide: MaskedValue.",
+      "A fixed form with known fields: Input with Field."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through each key, value or eye button and remove button, then the buttons below the list."
+      },
+      {
+        "keys": "`Enter` / `Space` on the eye button",
+        "action": "Shows or hides the value."
+      },
+      {
+        "keys": "`Ctrl` + `V` / `⌘` + `V` in a key field",
+        "action": "Pastes a .env as rows when the text has several lines or starts with `KEY=`."
+      },
+      {
+        "keys": "`Escape`",
+        "action": "Closes the \"Paste .env\" panel and returns to its button."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "KeyValueEditor",
+  "selected": "Padrao",
+  "import": "import { KeyValueEditor } from '@refy-design/web';",
+  "composition": [
+    "Button",
+    "ENV_KEY_PATTERN",
+    "IconButton",
+    "Input",
+    "MaskedValue",
+    "Textarea"
+  ],
+  "api": [
+    {
+      "name": "KeyValueEditor",
+      "props": [
+        {
+          "name": "value",
+          "type": "readonly KeyValuePair[] | undefined",
+          "required": false,
+          "description": "The variables (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "readonly KeyValuePair[] | undefined",
+          "required": false,
+          "description": "The variables at first when `value` is not controlled."
+        },
+        {
+          "name": "onChange",
+          "type": "((pairs: KeyValuePair[]) => void) | undefined",
+          "required": false,
+          "description": "Called with the whole list after each change: typing, adding, removing or pasting."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the list, e.g. \"Environment variables\"."
+        },
+        {
+          "name": "maskValues",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Hides saved values behind an eye button, like MaskedValue. Default `true`."
+        },
+        {
+          "name": "allowAdd",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows \"Add variable\". Default `true`."
+        },
+        {
+          "name": "allowRemove",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows a remove button on each row. Default `true`."
+        },
+        {
+          "name": "keyPattern",
+          "defaultValue": "ENV_KEY_PATTERN",
+          "type": "RegExp | undefined",
+          "required": false,
+          "description": "Pattern a key must match. Default: letters, digits and \"_\", not starting with a digit."
+        },
+        {
+          "name": "allowPaste",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Pasting a whole .env into a key field, or into \"Paste .env\", turns it into rows. Default `true`."
+        },
+        {
+          "name": "allowExport",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows \"Copy as .env\", which copies every variable in .env format. Default `false`."
+        },
+        {
+          "name": "readOnly",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Every field is read only and the buttons that change the list are gone."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { KeyValueEditor } from '@refy-design/web';\nimport type { KeyValuePair } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst variables: KeyValuePair[] = [\n  { key: 'DATABASE_URL', value: 'postgres://app:example@db.internal:5432/app' },\n  { key: 'API_BASE_URL', value: 'https://api.example.com', secret: false },\n  { key: 'SESSION_SECRET', value: 'change-me-in-production' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof KeyValueEditor>,\n    'label' | 'defaultValue' | 'allowExport'\n  > = { label: 'Environment variables', defaultValue: variables, allowExport: true };\n  return <KeyValueEditor {...args} />;\n}"
+    },
+    {
+      "id": "Vazio",
+      "label": "Empty, paste a .env",
+      "description": "",
+      "code": "import { KeyValueEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof KeyValueEditor>,\n    'label' | 'defaultValue' | 'allowExport'\n  > = { label: 'Environment variables', defaultValue: [], allowExport: false };\n  return <KeyValueEditor {...args} />;\n}"
+    },
+    {
+      "id": "ComErros",
+      "label": "Key errors",
+      "description": "",
+      "code": "import { KeyValueEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof KeyValueEditor>,\n    'label' | 'defaultValue' | 'allowExport'\n  > = {\n    label: 'Environment variables',\n    defaultValue: [\n      { key: 'PORT', value: '8080', secret: false },\n      { key: '2FA_ISSUER', value: 'Example' },\n      { key: 'PORT', value: '3000', secret: false },\n      { key: '', value: 'orphan value', secret: false },\n    ],\n    allowExport: true,\n  };\n  return <KeyValueEditor {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled, values shown",
+      "description": "",
+      "code": "import { KeyValueEditor } from '@refy-design/web';\nimport type { KeyValuePair } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ControlledDemo() {\n  const [pairs, setPairs] = useState<KeyValuePair[]>([\n    { key: 'NODE_ENV', value: 'production' },\n    { key: 'LOG_LEVEL', value: 'info' },\n  ]);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <KeyValueEditor\n        label=\"Build variables\"\n        value={pairs}\n        onChange={setPairs}\n        maskValues={false}\n        allowExport\n      />\n      <pre\n        style={{\n          margin: 0,\n          padding: 'var(--space-3)',\n          background: 'var(--surface-2)',\n          borderRadius: 'var(--radius-default)',\n          fontFamily: 'var(--font-mono)',\n          fontSize: 'var(--text-xs)',\n          color: 'var(--ink-1)',\n        }}\n      >\n        {pairs.map((p) => `${p.key}=${p.value}`).join('\\n')}\n      </pre>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledDemo />;\n}"
+    },
+    {
+      "id": "SomenteLeitura",
+      "label": "Read only",
+      "description": "",
+      "code": "import { KeyValueEditor } from '@refy-design/web';\nimport type { KeyValuePair } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst variables: KeyValuePair[] = [\n  { key: 'DATABASE_URL', value: 'postgres://app:example@db.internal:5432/app' },\n  { key: 'API_BASE_URL', value: 'https://api.example.com', secret: false },\n  { key: 'SESSION_SECRET', value: 'change-me-in-production' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof KeyValueEditor>,\n    'label' | 'defaultValue' | 'allowExport' | 'readOnly'\n  > = {\n    label: 'Inherited from the team',\n    defaultValue: variables,\n    allowExport: true,\n    readOnly: true,\n  };\n  return <KeyValueEditor {...args} />;\n}"
+    }
+  ]
+}

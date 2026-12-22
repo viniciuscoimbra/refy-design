@@ -14,10 +14,12 @@
 .description { margin-top: var(--space-3); color: var(--ink-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); overflow-wrap: anywhere; }
 .meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); color: var(--ink-3); font-size: var(--text-xs); overflow-wrap: anywhere; }
 .compact { padding-block: var(--space-1); }
-.compact .copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-3); }
+.compact .copy { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, auto); align-items: baseline; gap: var(--space-3); }
 .compact .time { margin-top: 0; text-align: end; }
 .compact .copy h3 { font-size: var(--text-base); }
 .compact .description { margin-top: var(--space-1); }
 .compact .meta { margin-top: var(--space-2); }
 
 @container (max-width: 380px) { .header { flex-wrap: wrap; } .copy { flex-basis: calc(100% - 40px); } .action { margin-inline-start: auto; } }
+/* Narrow compact row: the time goes under the title instead of squeezing it letter by letter. */
+@container (max-width: 420px) { .compact .copy { grid-template-columns: minmax(0, 1fr); gap: 0; } .compact .time { margin-top: var(--space-1); text-align: start; } }

@@ -371,3 +371,6 @@
     transition: none;
   }
 }
+
+/* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
+.step .stepButton:not(:disabled, [aria-disabled="true"]):active .marker { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }

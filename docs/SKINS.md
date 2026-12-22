@@ -84,7 +84,7 @@ Geométrico e Fluido são demonstrações de capacidade, não marcas aprovadas d
 | Cards | `--card-background`, `--card-radius`, `--card-border-width`, `--card-padding` |
 | Modal | `--dialog-surface`, `--dialog-radius`, `--dialog-border-width`, `--dialog-border-color`, `--dialog-shadow` |
 | Drawer | `--drawer-width`, `--drawer-radius` (cantos expostos), `--drawer-surface`, `--drawer-body-padding` |
-| Foco, carregamento e movimento | `--control-focus-outline`, `--control-focus-offset`, `--control-disabled-opacity`, `--duration-*`, `--ease-*` |
+| Foco, carregamento e movimento | `--control-focus-outline`, `--control-focus-offset`, `--control-disabled-opacity`, `--state-pressed-layer`, `--duration-*`, `--ease-*` |
 
 Superfícies de componentes como `--drawer-surface`, `--dialog-surface` e `--accordion-surface` aceitam cor ou gradiente CSS. O editor valida esses valores como `background`; cores tipadas da fundação, como `--primary` e `--surface`, continuam aceitando apenas cores. Confira o contraste do conteúdo ao personalizar uma superfície.
 

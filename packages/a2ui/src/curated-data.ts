@@ -57,3 +57,78 @@ export function after(props: Props, write: () => void, name = "action") {
   const fire = props[name];
   if (typeof fire === "function") void fire();
 }
+
+// ── Lote 6 ──────────────────────────────────────────────────────────────────────────────────────────
+
+/** "2027-01-11T09:30" como hora local (sem fuso), o formato dos eventos do WeekCalendar no JSON. */
+export function parseDateTime(value: unknown): Date | undefined {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(text(value));
+  if (!match) return undefined;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]));
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+/** Volta para o JSON em hora local; `toISOString()` passaria para UTC e mudaria a hora. */
+export function formatDateTime(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${formatDay(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+export interface WeekEventData {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+  tone?: "primary" | "info" | "good" | "warning" | "critical" | "neutral";
+  detail?: string;
+  locked?: boolean;
+}
+
+/** Eventos do JSON com as datas lidas como hora local; os de data ilegível ficam de fora. */
+export function weekEvents(value: unknown) {
+  return objectList<WeekEventData>(value).flatMap((event) => {
+    const start = parseDateTime(event.start);
+    const end = parseDateTime(event.end);
+    return start && end ? [{ ...event, start, end }] : [];
+  });
+}
+
+/** A lista do JSON com o evento movido nas horas novas, no mesmo formato de texto. */
+export function moveWeekEvent(value: unknown, id: string, start: Date, end: Date): WeekEventData[] {
+  return objectList<WeekEventData>(value).map((event) => (event.id === id ? { ...event, start: formatDateTime(start), end: formatDateTime(end) } : event));
+}
+
+/** Formato de número que o Intl aceita; um formato que ele recusaria (moeda sem código) vira nenhum. */
+export function safeNumberFormat(format: unknown): Intl.NumberFormatOptions | undefined {
+  if (!format || typeof format !== "object") return undefined;
+  try {
+    new Intl.NumberFormat("en", format as Intl.NumberFormatOptions);
+    return format as Intl.NumberFormatOptions;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Colunas do DataGrid com o formato conferido, para a tela não quebrar com um JSON ruim. */
+export function gridColumns<T extends { format?: unknown }>(value: unknown): T[] {
+  return objectList<T>(value).map((column) => ({ ...column, format: safeNumberFormat(column.format) }));
+}
+
+/** Id estável da linha: o campo `rowKey` (padrão "id") ou a posição. */
+export function gridRowId(rowKey: unknown) {
+  const key = optionalText(rowKey) ?? "id";
+  return (row: Record<string, unknown>, index: number) => {
+    const id = row?.[key];
+    return id === undefined || id === null || id === "" ? String(index) : String(id);
+  };
+}
+
+/** Expressão regular do texto do agente; uma inválida vira o padrão do componente. */
+export function safeRegExp(source: unknown): RegExp | undefined {
+  if (typeof source !== "string" || !source) return undefined;
+  try {
+    return new RegExp(source);
+  } catch {
+    return undefined;
+  }
+}

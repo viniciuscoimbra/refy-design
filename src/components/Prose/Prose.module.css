@@ -85,18 +85,20 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
 }
-.prose table {
+/* Tabela escrita no texto. Especificidade zero: uma Table do refy dentro do Prose manda nas
+   próprias células (número à direita, padding da densidade), em vez de herdar o texto corrido. */
+:where(.prose) :where(table) {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9em;
 }
-.prose :is(th, td) {
+:where(.prose) :where(th, td) {
   border-bottom: 1px solid var(--line);
   padding: 0.8em;
   text-align: start;
   vertical-align: top;
 }
-.prose th {
+:where(.prose) :where(th) {
   color: var(--ink-1);
   font-weight: var(--weight-semi);
 }

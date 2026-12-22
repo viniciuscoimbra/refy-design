@@ -62,6 +62,12 @@ for (const [path, expected] of [
   // Os valores começam à mostra; o olho do grupo leva o nome traduzido.
   ["templates/bank-01", ["Saldo disponível", "Fatura do cartão", /R\$\s8\.421,37/, /\+R\$\s6\.850,00/, /-R\$\s184,32/, "Mostrar saldos", "Transferir", "Cobrar", "Movimentações recentes"]],
   ["templates/delivery-01", ["Seu pedido está a caminho", "Saiu para entrega", "Chega entre 19:40 e 19:50", /Rafael está a [\d,]+ (km|m) de Rua das Acácias, 120\./, "Resumo do pedido", /R\$\s116,29/]],
+  // Lote 6. Semana e relógio fixos; o deploy só confere o que já está na primeira pintura (o log continua chegando).
+  ["templates/week-01", ["Janeiro de 2027", "11 de jan. – 17 de jan.", "Meus calendários", "Trabalho", "Hoje", "Semana anterior", "Revisão de design", "Entrevista", "Calendário da semana"]],
+  ["templates/spreadsheet-01", ["Compras do escritório", "6 linhas", "Fornecedor", "Preço unitário", "Cadeira de escritório", "Recebido", /R\$\s899,00/, /R\$\s31\.243,00/, "Pedidos pagos", "3 de 6", "Adicionar linha"]],
+  ["templates/deploy-01", ["Deploy 4f2a9c1", "shop-web · Produção", "Detalhes do deploy", "13 de jan. de 2027, 14:02", "Etapas", "Clonar repositório", "Log do build", "Variáveis de ambiente"]],
+  ["templates/issue-01", ["Total do carrinho demora a mudar depois do cupom", "Propriedades da issue", "Em andamento", "Prioridade", "Alta", "Bug, Celular", "Descrição", "Passos", "Atividade", "Consigo ver numa conexão lenta."]],
+  ["templates/team-chat-01", ["Canais", "Revisões, críticas e o novo checkout", "Novas mensagens", "não lidas", "Mensagem para #design", "Ficou ótimo. Dá para testar um total maior no celular?", "Enviar"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);
