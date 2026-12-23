@@ -237,5 +237,9 @@
       "description": "",
       "code": "import { NumberInput } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--space-4)',\n        alignItems: 'start',\n      }}\n    >\n      <NumberInput\n        label=\"Seats\"\n        defaultValue={12}\n        min={1}\n        max={10}\n        error=\"Only 10 seats left\"\n      />\n      <NumberInput label=\"Locked\" defaultValue={3} disabled />\n      <NumberInput label=\"Read only\" defaultValue={4} readOnly />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

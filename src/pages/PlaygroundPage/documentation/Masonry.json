@@ -180,5 +180,9 @@
       "description": "",
       "code": "import { Masonry } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Masonry label=\"Notes\" minColumnWidth={200} maxColumns={4} gap=\"sm\">\n      {[\n        'Buy film for the trip',\n        'Ideas for the kitchen: open shelves, warm light, a long table for friends on Sunday.',\n        'Call Ana',\n        'Books: The Overstory; Piranesi; A Psalm for the Wild-Built; Tomorrow, and Tomorrow, and Tomorrow.',\n        'Fix the bike',\n        'Plan for the garden in spring: tomatoes, basil, rosemary and a small lemon tree by the wall.',\n      ].map((text, i) => (\n        <div\n          key={i}\n          style={{\n            padding: 'var(--space-3)',\n            border: '1px solid var(--line)',\n            borderRadius: 'var(--radius-default)',\n            background: 'var(--surface)',\n          }}\n        >\n          {text}\n        </div>\n      ))}\n    </Masonry>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -180,5 +180,21 @@
       "description": "Extreme columns and texts stay readable with local horizontal scrolling.",
       "code": "import { Badge } from '@refy-design/web';\nimport type { Column } from '@refy-design/web';\nimport { Table } from '@refy-design/web';\ninterface Invoice {\n  number: string;\n  date: string;\n  isoDate: string;\n  description: string;\n  status: 'Paid' | 'Pending' | 'Closed';\n  price: string;\n  amount: number;\n}\nconst columns: Column<Invoice>[] = [\n  {\n    key: 'number',\n    header: 'Number',\n    sortable: true,\n    cell: (row) => (\n      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-1)' }}>\n        {row.number}\n      </span>\n    ),\n  },\n  {\n    key: 'date',\n    header: 'Date',\n    sortable: true,\n    sortValue: (row) => row.isoDate,\n    filterable: true,\n    filterValue: (row) => row.isoDate.slice(0, 4),\n    cell: (row) => row.date,\n  },\n  {\n    key: 'description',\n    header: 'Description',\n    filterable: true,\n    cell: (row) => row.description,\n  },\n  {\n    key: 'status',\n    header: 'Status',\n    sortable: true,\n    filterable: true,\n    cell: (row) => (\n      <Badge\n        tone={\n          row.status === 'Paid'\n            ? 'success'\n            : row.status === 'Pending'\n              ? 'warn'\n              : 'neutral'\n        }\n      >\n        {row.status}\n      </Badge>\n    ),\n  },\n  {\n    key: 'value',\n    header: 'Amount',\n    align: 'num',\n    sortable: true,\n    sortValue: (row) => row.amount,\n    filterable: true,\n    filterValue: (row) => (row.amount >= 1000 ? '≥ R$ 1.000' : '< R$ 1.000'),\n    cell: (row) => row.price,\n  },\n];\nconst rows: Invoice[] = [\n  ['DOC-2026-0512', 'May 02, 2026', '2026-05-02', 'Team Pro plan', 'Paid', 2388],\n  ['DOC-2026-0488', 'Apr 28, 2026', '2026-04-28', '2,000 credits pack', 'Paid', 299],\n  ['DOC-2026-0441', 'Apr 17, 2026', '2026-04-17', 'Individual plan', 'Pending', 149],\n  ['DOC-2026-0398', 'Apr 02, 2026', '2026-04-02', 'Monthly subscription', 'Paid', 199],\n  ['DOC-2026-0312', 'Mar 14, 2026', '2026-03-14', 'Extra credits', 'Paid', 79],\n  ['DOC-2026-0277', 'Mar 03, 2026', '2026-03-03', 'Team Starter plan', 'Closed', 948],\n  ['DOC-2026-0204', 'Feb 21, 2026', '2026-02-21', 'Monthly subscription', 'Paid', 199],\n  ['DOC-2026-0182', 'Feb 08, 2026', '2026-02-08', 'Message pack', 'Pending', 59],\n  ['DOC-2026-0121', 'Jan 19, 2026', '2026-01-19', 'Individual plan', 'Paid', 149],\n  ['DOC-2025-1192', 'Dec 18, 2025', '2025-12-18', 'Extra credits', 'Paid', 79],\n  [\n    'DOC-2025-1161',\n    'Dec 05, 2025',\n    '2025-12-05',\n    'Monthly subscription',\n    'Closed',\n    199,\n  ],\n  ['DOC-2025-1102', 'Nov 02, 2025', '2025-11-02', 'Team Pro plan', 'Paid', 2388],\n].map(([number, date, isoDate, description, status, amount]) => ({\n  number: String(number),\n  date: String(date),\n  isoDate: String(isoDate),\n  description: String(description),\n  status: status as Invoice['status'],\n  amount: Number(amount),\n  price: Number(amount).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),\n}));\nexport function Example() {\n  const args = {};\n  return (\n    <div style={{ maxWidth: 620 }}>\n      <Table\n        {...args}\n        caption=\"Invoice with long content\"\n        columns={[\n          ...columns.slice(0, 3),\n          {\n            key: 'note',\n            header: 'Detailed operational note',\n            width: '420px',\n            cell: () =>\n              \"Reconciliation pending after the billing owner changed and the organization's charge was reprocessed automatically.\",\n          },\n          ...columns.slice(3),\n        ]}\n        rows={rows.slice(0, 3)}\n        rowKey={(row: Invoice) => row.number}\n        minTableWidth={1180}\n      />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--table-cell-padding",
+      "fallback": "14px"
+    },
+    {
+      "name": "--table-heading-padding",
+      "fallback": "10px 14px"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

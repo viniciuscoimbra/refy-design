@@ -267,5 +267,34 @@
       "description": "Inside `LocaleProvider` with \"pt-BR\": texts and amounts follow the page locale.",
       "code": "import { InstallmentPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InstallmentPicker>,\n    | 'label'\n    | 'amount'\n    | 'monthlyRate'\n    | 'interestFreeUpTo'\n    | 'maxInstallments'\n    | 'defaultValue'\n  > = {\n    label: undefined,\n    amount: 499,\n    monthlyRate: 0.0199,\n    interestFreeUpTo: 6,\n    maxInstallments: 12,\n    defaultValue: 1,\n  };\n  return <InstallmentPicker {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--installment-picker-free-background",
+      "fallback": "var(--good-soft)"
+    },
+    {
+      "name": "--installment-picker-free-ink",
+      "fallback": "var(--good-ink)"
+    },
+    {
+      "name": "--installment-picker-gap",
+      "fallback": "var(--space-2)"
+    },
+    {
+      "name": "--installment-picker-option-height",
+      "fallback": "48px"
+    },
+    {
+      "name": "--installment-picker-radius",
+      "fallback": "var(--radius-md)"
+    },
+    {
+      "name": "--installment-picker-selected-background",
+      "fallback": "var(--primary-soft, var(--surface-2))"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -174,5 +174,12 @@
       "description": "A narrow container proves the Topbar's local response, without depending on the documentation viewport.",
       "code": "import { Topbar } from '@refy-design/web';\nimport { UserMenu } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ minHeight: 320 }}>\n      <Topbar\n        brand=\"refy\"\n        crumbs={[{ label: 'Portfolio' }, { label: 'Activities scheduled this week' }]}\n        onSearchClick={() => {}}\n        actions={\n          <UserMenu\n            user={{ name: 'Ana Silva', email: 'ana@example.com', initials: 'AS' }}\n            compact\n          />\n        }\n      />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

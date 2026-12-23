@@ -208,5 +208,18 @@
       "description": "",
       "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst tags = [\n  'Design',\n  'Accessibility',\n  'Mobile',\n  'Research',\n  'Prototype',\n  'Usability',\n  'Typography',\n  'Color',\n  'Motion',\n].map((label): OverflowListItem => ({ id: label.toLowerCase(), label }));\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof OverflowList>,\n    'items' | 'label' | 'renderOverflow'\n  > = {\n    items: tags,\n    label: 'Tags',\n    renderOverflow: (hidden) => (\n      <span\n        title={hidden.map((item) => item.label).join(', ')}\n        style={{\n          color: 'var(--ink-2)',\n          fontSize: 'var(--text-sm)',\n          whiteSpace: 'nowrap',\n          padding: '0 var(--space-2)',\n        }}\n      >\n        {`and ${hidden.length} more`}\n      </span>\n    ),\n  };\n  return <OverflowList {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--overflow-list-gap",
+      "fallback": "var(--space-1)"
+    },
+    {
+      "name": "--overflow-list-item-height",
+      "fallback": "32px"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

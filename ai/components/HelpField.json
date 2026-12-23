@@ -111,5 +111,12 @@
       "description": "Full integration: \"Learn more\" opens the APP's help Drawer (the Drawer is not part of HelpField).",
       "code": "import { Drawer } from '@refy-design/web';\nimport { HelpField } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof HelpField>,\n    'label' | 'helpText' | 'children'\n  > = {\n    label: 'Capacity allocation',\n    helpText: 'Percentage reserved for the owning team.',\n    children: <Input id=\"share-drawer\" placeholder=\"E.g. 40\" suffix=\"%\" />,\n  };\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <HelpField {...args} onLearnMore={() => setOpen(true)} />\n      <Drawer\n        open={open}\n        onOpenChange={setOpen}\n        side=\"right\"\n        title=\"Capacity allocation\"\n      >\n        <p style={{ margin: 0, lineHeight: 1.6 }}>\n          Long in-app help: how the settings assign tasks between person and team, with\n          examples and rules.\n        </p>\n      </Drawer>\n    </>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

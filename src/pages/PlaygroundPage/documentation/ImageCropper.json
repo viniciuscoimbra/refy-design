@@ -262,5 +262,34 @@
       "description": "Your app holds the zoom: the buttons outside and the slider inside stay in step.",
       "code": "import { Button } from '@refy-design/web';\nimport { ImageCropper } from '@refy-design/web';\nimport { useState } from 'react';\nconst photos = {\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nfunction ControlledZoom() {\n  const [zoom, setZoom] = useState(1);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', justifyItems: 'start' }}>\n      <ImageCropper\n        src={photos.personClara}\n        zoom={zoom}\n        onZoomChange={setZoom}\n        maxZoom={2.5}\n      />\n      <div style={{ display: 'flex', gap: 'var(--space-2)' }}>\n        <Button variant=\"secondary\" onClick={() => setZoom(1)}>\n          Fit\n        </Button>\n        <Button variant=\"secondary\" onClick={() => setZoom(2)}>\n          Close-up\n        </Button>\n      </div>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledZoom />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--image-cropper-border",
+      "fallback": "color-mix(in srgb, var(--legacy-white) 85%, transparent)"
+    },
+    {
+      "name": "--image-cropper-border-width",
+      "fallback": "2px"
+    },
+    {
+      "name": "--image-cropper-preview-size",
+      "fallback": "72px"
+    },
+    {
+      "name": "--image-cropper-radius",
+      "fallback": "var(--radius-md)"
+    },
+    {
+      "name": "--image-cropper-scrim",
+      "fallback": "color-mix(in srgb, var(--legacy-black) 55%, transparent)"
+    },
+    {
+      "name": "--image-cropper-size",
+      "fallback": "320px"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -226,5 +226,12 @@
       "description": "Disabled.",
       "code": "import { Range } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Range>,\n    'label' | 'defaultValue' | 'disabled'\n  > = { label: 'Value range', defaultValue: [30, 80], disabled: true };\n  return <Range {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

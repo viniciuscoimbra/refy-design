@@ -80,5 +80,17 @@
       "description": "Few pages, no ellipses.",
       "code": "import { Pagination } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Pagination>,\n    'page' | 'pageCount' | 'onPageChange'\n  > = { page: 1, pageCount: 4, onPageChange: () => {} };\n  const [page, setPage] = useState(1);\n  return <Pagination {...args} page={page} pageCount={4} onPageChange={setPage} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--pagination-size",
+      "fallback": "32px"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

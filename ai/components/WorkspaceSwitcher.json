@@ -110,5 +110,12 @@
       "description": "Few workspaces: no search.",
       "code": "import type { Workspace } from '@refy-design/web';\nimport { WorkspaceSwitcher } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst workspaces: Workspace[] = [\n  { id: 'globo', name: 'Example team', role: 'Workspace · Pro', initials: 'GE' },\n  { id: 'refy', name: 'Refy Labs', role: 'Workspace · Interno', initials: 'RL' },\n  { id: 'acme', name: 'Acme Marketing', role: 'Workspace · Starter', initials: 'AM' },\n  { id: 'nexus', name: 'North team', role: 'Workspace · Pro', initials: 'NI' },\n  {\n    id: 'vertex',\n    name: 'Vertex Consulting',\n    role: 'Workspace · Trial',\n    initials: 'VC',\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof WorkspaceSwitcher>, 'workspaces'> = {\n    workspaces: workspaces.slice(0, 3),\n  };\n  return <WorkspaceSwitcher {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

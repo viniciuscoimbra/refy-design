@@ -73,5 +73,12 @@
       "description": "Message only.",
       "code": "import { Snackbar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Snackbar>, 'children'> = {\n    children: 'Link copied',\n  };\n  return <Snackbar {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

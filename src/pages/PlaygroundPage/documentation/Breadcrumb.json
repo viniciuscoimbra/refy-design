@@ -108,5 +108,21 @@
       "description": "",
       "code": "import { Breadcrumb } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { Card } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction BreadcrumbExample() {\n  const [depth, setDepth] = useState(2),\n    names = ['Projects', 'Library', 'Content guide'];\n  return (\n    <div style={stack}>\n      <Breadcrumb\n        items={names\n          .slice(0, depth + 1)\n          .map((label, i) => ({ label, onClick: () => setDepth(i) }))}\n      />\n      <Card>\n        <h3>{names[depth]}</h3>\n        {depth < 2 ? (\n          <Button onClick={() => setDepth(depth + 1)}>Open {names[depth + 1]}</Button>\n        ) : (\n          <p>Content of the selected guide.</p>\n        )}\n      </Card>\n    </div>\n  );\n}\nexport function Example() {\n  return <BreadcrumbExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--breadcrumb-item-max",
+      "fallback": "180px"
+    },
+    {
+      "name": "--breadcrumb-wrap",
+      "fallback": "nowrap"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

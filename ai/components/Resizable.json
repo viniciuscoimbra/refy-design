@@ -97,5 +97,12 @@
       "description": "",
       "code": "import { Resizable } from '@refy-design/web';\nfunction ResizableExample() {\n  return (\n    <Resizable\n      first={\n        <>\n          <strong>Library</strong>\n          <p>References and guides</p>\n        </>\n      }\n      second={\n        <>\n          <strong>Preview</strong>\n          <p>Drag the divider or use the arrows while it has focus.</p>\n        </>\n      }\n    />\n  );\n}\nexport function Example() {\n  return <ResizableExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

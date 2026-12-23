@@ -165,5 +165,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { Modal } from '@refy-design/web';\nimport { PageHeader } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction download(text: string, name: string) {\n  const url = URL.createObjectURL(\n    new Blob([text], { type: 'text/plain;charset=utf-8' }),\n  );\n  const link = document.createElement('a');\n  link.href = url;\n  link.download = name;\n  link.click();\n  URL.revokeObjectURL(url);\n}\nfunction PageHeaderExample() {\n  const [open, setOpen] = useState(false),\n    [name, setName] = useState(''),\n    [projects, setProjects] = useState(['Aurora project']);\n  return (\n    <div style={stack}>\n      <PageHeader\n        eyebrow=\"Workspace\"\n        title=\"Projects\"\n        lead={`${projects.length} projects in this demo`}\n        actions={\n          <>\n            <Button onClick={() => download(projects.join('\\n'), 'projects.txt')}>\n              Export\n            </Button>\n            <Button variant=\"primary\" onClick={() => setOpen(true)}>\n              New project\n            </Button>\n          </>\n        }\n      />\n      <ul>\n        {projects.map((project) => (\n          <li key={project}>{project}</li>\n        ))}\n      </ul>\n      <Modal open={open} onClose={() => setOpen(false)} title=\"Create project\">\n        <form\n          style={stack}\n          onSubmit={(e) => {\n            e.preventDefault();\n            if (!name.trim()) return;\n            setProjects((rows) => [...rows, name.trim()]);\n            setName('');\n            setOpen(false);\n          }}\n        >\n          <Input\n            label=\"Project name\"\n            required\n            value={name}\n            onChange={(e) => setName(e.target.value)}\n          />\n          <Button type=\"submit\" variant=\"primary\">\n            Create project\n          </Button>\n        </form>\n      </Modal>\n    </div>\n  );\n}\nexport function Example() {\n  return <PageHeaderExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

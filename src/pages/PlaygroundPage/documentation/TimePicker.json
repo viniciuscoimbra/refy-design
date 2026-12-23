@@ -250,5 +250,9 @@
       "description": "",
       "code": "import { TimePicker } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--space-4)',\n        alignItems: 'start',\n      }}\n    >\n      <TimePicker\n        label=\"Ends at\"\n        defaultValue=\"08:00\"\n        error=\"Must be after the start time\"\n      />\n      <TimePicker label=\"Locked\" defaultValue=\"10:00\" disabled />\n      <TimePicker label=\"Compact\" defaultValue=\"16:45\" size=\"sm\" />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

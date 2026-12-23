@@ -184,5 +184,9 @@
       "description": "",
       "code": "import { PaymentCardInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof PaymentCardInput>, 'hint' | 'disabled'> = {\n    hint: undefined,\n    disabled: true,\n  };\n  return <PaymentCardInput {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

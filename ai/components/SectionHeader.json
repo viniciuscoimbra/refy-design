@@ -161,5 +161,12 @@
       "description": "TOC anchor: sections with `id` match `TableOfContents` (scrollspy).",
       "code": "import { SectionHeader } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: 32,\n        maxWidth: 640,\n      }}\n    >\n      <SectionHeader\n        id=\"anchor-profile\"\n        title=\"Profile\"\n        sub=\"Name, email and avatar shown to the team.\"\n      />\n      <SectionHeader\n        id=\"anchor-connections\"\n        title=\"Connections\"\n        count=\"3\"\n        sub=\"Sign-in providers connected to your account.\"\n      />\n      <SectionHeader\n        id=\"anchor-sessions\"\n        title=\"Active sessions\"\n        count=\"2\"\n        sub=\"Each `id` above is the anchor the TableOfContents watches.\"\n      />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

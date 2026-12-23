@@ -79,5 +79,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Drawer } from '@refy-design/web';\nimport { HelpMenu } from '@refy-design/web';\nimport { Textarea } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction HelpMenuExample() {\n  const [panel, setPanel] = useState(''),\n    [message, setMessage] = useState(''),\n    [sent, setSent] = useState(false);\n  return (\n    <>\n      <HelpMenu\n        onSelect={(id) => {\n          setSent(false);\n          setPanel(id);\n        }}\n      />\n      <Drawer\n        open={Boolean(panel)}\n        onOpenChange={(open) => {\n          if (!open) setPanel('');\n        }}\n        title={\n          panel === 'docs'\n            ? 'Documentation'\n            : panel === 'shortcuts'\n              ? 'Keyboard shortcuts'\n              : 'Sample support'\n        }\n      >\n        {panel === 'docs' ? (\n          <>\n            <h3>How to use the component</h3>\n            <p>\n              Choose a menu option. In your product, point it to the matching\n              documentation.\n            </p>\n          </>\n        ) : panel === 'shortcuts' ? (\n          <dl>\n            <dt>Arrows</dt>\n            <dd>Move through menu options</dd>\n            <dt>Enter</dt>\n            <dd>Choose an option</dd>\n            <dt>Escape</dt>\n            <dd>Close the current layer</dd>\n          </dl>\n        ) : sent ? (\n          <p role=\"status\">Message logged locally. Nothing was sent.</p>\n        ) : (\n          <form\n            style={stack}\n            onSubmit={(e) => {\n              e.preventDefault();\n              if (message.trim()) setSent(true);\n            }}\n          >\n            <Textarea\n              label=\"How can we help?\"\n              required\n              value={message}\n              onChange={(e) => setMessage(e.target.value)}\n            />\n            <Button type=\"submit\">Log sample message</Button>\n          </form>\n        )}\n      </Drawer>\n    </>\n  );\n}\nexport function Example() {\n  return <HelpMenuExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

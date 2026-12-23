@@ -205,5 +205,9 @@
       "description": "",
       "code": "import { DiffView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst before = `import { formatPrice } from \"./money\";\n\nexport function cartTotal(items) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.qty;\n  }\n  return total;\n}\n\nexport function cartCount(items) {\n  return items.length;\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items[items.length - 1];\n}\n\nexport function label(items) {\n  return formatPrice(cartTotal(items));\n}\n`;\nconst after = `import { formatPrice } from \"./money\";\nimport { taxFor } from \"./tax\";\n\nexport function cartTotal(items, region) {\n  let total = 0;\n  for (const item of items) {\n    total += item.price * item.quantity;\n  }\n  return total + taxFor(total, region);\n}\n\nexport function cartCount(items) {\n  return items.reduce((sum, item) => sum + item.quantity, 0);\n}\n\nexport function isEmpty(items) {\n  return items.length === 0;\n}\n\nexport function firstItem(items) {\n  return items[0];\n}\n\nexport function lastItem(items) {\n  return items.at(-1);\n}\n\nexport function label(items, region) {\n  return formatPrice(cartTotal(items, region));\n}\n`;\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DiffView>,\n    'oldText' | 'newText' | 'filename'\n  > = { oldText: before, newText: after, filename: 'src/cart.ts' };\n  return (\n    <div style={{ maxWidth: 360 }}>\n      <DiffView {...args} />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

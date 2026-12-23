@@ -128,5 +128,9 @@
       "description": "At the end, every earlier step stays reviewable.",
       "code": "import type { WizardStep } from '@refy-design/web';\nimport { WizardStepper } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst steps: WizardStep[] = [\n  { id: 'order', label: 'Goal' },\n  { id: 'about', label: 'Details' },\n  { id: 'types', label: 'Format' },\n  { id: 'team', label: 'Team' },\n  { id: 'permissions', label: 'Permissions' },\n  { id: 'preferences', label: 'Preferences' },\n  { id: 'review', label: 'Review' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof WizardStepper>,\n    'steps' | 'current' | 'variant' | 'label' | 'onStepChange'\n  > = {\n    steps,\n    current: 'review',\n    variant: 'auto',\n    label: 'Profile ready for review',\n    onStepChange: () => {},\n  };\n  return <WizardStepper {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

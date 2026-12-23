@@ -191,5 +191,12 @@
       "description": "Descriptions from the consumer are kept with the field's help and validation.",
       "code": "import { Select } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 16 }}>\n      <p id=\"select-context\">Set the invitee's access permissions.</p>\n      <Select\n        id=\"select-role\"\n        label=\"Role\"\n        aria-describedby=\"select-context\"\n        aria-invalid={false}\n        error=\"Select an available role.\"\n        defaultValue=\"\"\n      >\n        <option value=\"\">Select a role</option>\n        <option>Member</option>\n        <option>Admin</option>\n      </Select>\n      <Select\n        id=\"select-market\"\n        label=\"Market\"\n        aria-describedby=\"select-context\"\n        hint=\"Applied to every new analysis.\"\n        defaultValue=\"Brazil\"\n      >\n        <option>Brazil</option>\n        <option>Portugal</option>\n      </Select>\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

@@ -126,5 +126,14 @@
       "description": "",
       "code": "import { Timeline } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Timeline>,\n    'items' | 'title' | 'description'\n  > = {\n    items: [],\n    title: 'From idea to launch',\n    description: 'The moments that built this journey.',\n  };\n  return <Timeline {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--timeline-line",
+      "fallback": "var(--outline)"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

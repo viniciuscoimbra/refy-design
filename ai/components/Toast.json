@@ -130,5 +130,14 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport type { ToastData } from '@refy-design/web';\nimport { ToastRegion } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nconst actions = { display: 'flex', flexWrap: 'wrap', gap: 8 } as const;\nfunction ToastExample() {\n  const [location, setLocation] = useState('Library'),\n    [toasts, setToasts] = useState<ToastData[]>([]);\n  return (\n    <div style={stack}>\n      <p>Material location: {location}</p>\n      <div style={actions}>\n        <Button\n          onClick={() =>\n            setToasts([{ id: 'success', title: 'Preferences saved', tone: 'success' }])\n          }\n        >\n          Success\n        </Button>\n        <Button\n          onClick={() =>\n            setToasts([\n              {\n                id: 'error',\n                title: 'Could not save',\n                description: 'Simulated error to test the message.',\n                tone: 'danger',\n              },\n            ])\n          }\n        >\n          Error\n        </Button>\n        <Button\n          onClick={() => {\n            setLocation('File');\n            setToasts([\n              {\n                id: 'move',\n                title: 'Material moved to Archive',\n                duration: null,\n                action: {\n                  label: 'Undo',\n                  onClick: () => {\n                    setLocation('Library');\n                    setToasts([]);\n                  },\n                },\n              },\n            ]);\n          }}\n        >\n          With action\n        </Button>\n      </div>\n      <ToastRegion\n        toasts={toasts}\n        onDismiss={(id) => setToasts((rows) => rows.filter((row) => row.id !== id))}\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <ToastExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--toast-radius",
+      "fallback": "var(--radius-default)"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

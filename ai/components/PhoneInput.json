@@ -188,5 +188,17 @@
       "description": "",
       "code": "import { PhoneInput } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof PhoneInput>,\n    'label' | 'value' | 'country' | 'error'\n  > = {\n    label: 'Phone',\n    value: '(31) 9 8123-4567',\n    country: 'BR',\n    error: 'Enter a valid phone number for the selected country.',\n  };\n  const [country, setCountry] = useState(args.country);\n  const [value, setValue] = useState(String(args.value));\n  return (\n    <PhoneInput\n      {...args}\n      country={country}\n      value={value}\n      onCountryChange={(next) => setCountry(next.code)}\n      onChange={(event) => setValue(event.target.value)}\n    />\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--phone-input-height",
+      "fallback": "var(--field-height, 38px)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

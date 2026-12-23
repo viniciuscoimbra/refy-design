@@ -314,5 +314,9 @@
       "description": "",
       "code": "import { LocaleProvider } from '@refy-design/web';\nimport { MaskedValue } from '@refy-design/web';\nconst caption = {\n  margin: 0,\n  fontSize: 'var(--text-sm)',\n  color: 'var(--ink-2)',\n} as const;\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      {[\n        { locale: 'en-US', currency: 'USD', label: 'balance' },\n        { locale: 'pt-BR', currency: 'BRL', label: 'saldo' },\n        { locale: 'es-ES', currency: 'EUR', label: 'saldo' },\n      ].map(({ locale, currency, label }) => (\n        <div\n          key={locale}\n          lang={locale}\n          style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}\n        >\n          <span style={{ ...caption, minWidth: 48 }}>{locale}</span>\n          <LocaleProvider locale={locale}>\n            <MaskedValue value={1234.56} currency={currency} label={label} />\n          </LocaleProvider>\n        </div>\n      ))}\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -164,5 +164,12 @@
       "description": "",
       "code": "import { Video } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst media = {\n  gradient: 'https://refy.design/demo/degrade.webm',\n  gradientPoster: 'https://refy.design/demo/degrade-capa.jpg',\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Video>,\n    'src' | 'poster' | 'title' | 'description' | 'aspectRatio'\n  > = {\n    src: media.gradient,\n    poster: media.gradientPoster,\n    title: 'Theme colors in motion',\n    description: undefined,\n    aspectRatio: 1,\n  };\n  return <Video {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

@@ -116,5 +116,12 @@
       "description": "",
       "code": "import { Kbd } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>\n      <Kbd>⌘K</Kbd>\n      <Kbd>esc</Kbd>\n      <Kbd>↵</Kbd>\n      <Kbd>⇧⌘P</Kbd>\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

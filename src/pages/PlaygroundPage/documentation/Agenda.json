@@ -176,5 +176,12 @@
       "description": "",
       "code": "import { Agenda } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Agenda>,\n    'events' | 'title' | 'label' | 'from' | 'to' | 'timezone' | 'emptyMessage'\n  > = {\n    events: [],\n    title: 'Conference week',\n    label: 'Conference schedule',\n    from: undefined,\n    to: undefined,\n    timezone: 'America/Sao_Paulo',\n    emptyMessage: 'Nothing scheduled this week.',\n  };\n  return <Agenda {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

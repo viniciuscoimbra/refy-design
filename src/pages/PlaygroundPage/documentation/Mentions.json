@@ -233,5 +233,9 @@
       "description": "",
       "code": "import type { MentionOption } from '@refy-design/web';\nimport { Mentions } from '@refy-design/web';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nconst people: MentionOption[] = [\n  {\n    id: 'ana',\n    label: 'Ana Souza',\n    description: '@ana · Design',\n    avatar: photos.personAna,\n  },\n  {\n    id: 'bruno',\n    label: 'Bruno Lima',\n    description: '@bruno · Frontend',\n    avatar: photos.personBruno,\n  },\n  {\n    id: 'clara',\n    label: 'Clara Mendes',\n    description: '@clara · Product',\n    avatar: photos.personClara,\n  },\n  { id: 'joao', label: 'João Pereira', description: '@joao · Backend' },\n  { id: 'mariana', label: 'Mariana Costa', description: '@mariana · Support' },\n  { id: 'pedro', label: 'Pedro Alves', description: '@pedro · Data' },\n];\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)', maxWidth: 560 }}>\n      <Mentions\n        label=\"Reply\"\n        options={people}\n        defaultValue=\"Thanks @Clara Mendes\"\n        maxLength={30}\n      />\n      <Mentions\n        label=\"Note\"\n        options={people}\n        defaultValue=\"\"\n        error=\"Write a note before sending.\"\n      />\n      <Mentions\n        label=\"Locked comment\"\n        options={people}\n        defaultValue=\"Approved by @Pedro Alves\"\n        disabled\n      />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

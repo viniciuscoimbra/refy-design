@@ -126,5 +126,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Drawer } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { Switch } from '@refy-design/web';\nimport { UserMenu } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction UserMenuExample() {\n  const [panel, setPanel] = useState(''),\n    [name, setName] = useState('João Mendes'),\n    [draft, setDraft] = useState(name),\n    [signedIn, setSignedIn] = useState(true),\n    [notifications, setNotifications] = useState(true);\n  return (\n    <div style={stack}>\n      {signedIn ? (\n        <UserMenu\n          user={{ name, email: 'joao@example.com', initials: 'JM' }}\n          onSelect={(id) => {\n            if (id === 'logout') setSignedIn(false);\n            else {\n              setDraft(name);\n              setPanel(id);\n            }\n          }}\n        />\n      ) : (\n        <>\n          <p role=\"status\">You signed out of the sample session.</p>\n          <Button onClick={() => setSignedIn(true)}>Sign in again</Button>\n        </>\n      )}\n      <Drawer\n        open={Boolean(panel)}\n        onOpenChange={(open) => {\n          if (!open) setPanel('');\n        }}\n        title={panel === 'profile' ? 'Profile' : 'Account settings'}\n      >\n        <form\n          style={stack}\n          onSubmit={(e) => {\n            e.preventDefault();\n            setName(draft);\n            setPanel('');\n          }}\n        >\n          <Input\n            label=\"Name\"\n            required\n            value={draft}\n            onChange={(e) => setDraft(e.target.value)}\n          />\n          <Switch\n            label=\"Get notifications\"\n            checked={notifications}\n            onChange={(e) => setNotifications(e.target.checked)}\n          />\n          <Button type=\"submit\">Save profile</Button>\n        </form>\n      </Drawer>\n    </div>\n  );\n}\nexport function Example() {\n  return <UserMenuExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -204,5 +204,9 @@
       "description": "",
       "code": "import { Rating } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Rating>,\n    'label' | 'value' | 'readOnly' | 'count' | 'disabled'\n  > = {\n    label: 'Locked rating',\n    value: 2,\n    readOnly: false,\n    count: undefined,\n    disabled: true,\n  };\n  return <Rating {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

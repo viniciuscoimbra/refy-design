@@ -174,5 +174,12 @@
       "description": "Previous and next: footer of a documentation page.",
       "code": "import { NavCard } from '@refy-design/web';\nexport function Example() {\n  return (\n    <nav\n      aria-label=\"Pages\"\n      style={{\n        display: 'grid',\n        gridTemplateColumns: '1fr 1fr',\n        gap: 16,\n        width: '100%',\n        maxWidth: 560,\n      }}\n    >\n      <NavCard\n        direction=\"back\"\n        eyebrow=\"Previous\"\n        title=\"Installation\"\n        href=\"#installation\"\n      />\n      <NavCard\n        direction=\"forward\"\n        eyebrow=\"Next\"\n        title=\"Theme from a file\"\n        href=\"#theme\"\n      />\n    </nav>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

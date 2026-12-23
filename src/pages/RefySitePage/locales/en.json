@@ -2252,5 +2252,18 @@
  "Chat de equipe": "Team chat",
  "Chat de equipe com canais: lista com não lidas, canal aberto com quem está online, divisória de novas mensagens e campo com negrito, links e @menções. No celular, a lista de canais é a tela anterior, com botão de voltar.": "Team chat with channels: a list with unread counts, the open channel with who is online, a new messages divider and a message field with bold, links and @mentions. On phones, the channel list is the previous screen, with a back button.",
  "Acompanhamento de pedido como nos apps de comida: mapa com entregador e destino, previsão de chegada, etapas com a atual destacada, contato do entregador e resumo do pedido com o total.": "Order tracking like food delivery apps: a map with the courier and the destination, arrival estimate, stages with the current one highlighted, courier contact and an order summary with the total.",
- "Página de discussão de um repositório: título que se edita no lugar, estado aberto ou fechado, rótulos, comentários com respostas, edição, exclusão e reações, campo novo com @menções e coluna de participantes e avisos, que desce para baixo no celular.": "Repository discussion page: a title you edit in place, open or closed state, labels, comments with replies, editing, deleting and reactions, a new comment field with @mentions and a column with participants and notifications that moves below on phones."
+ "Página de discussão de um repositório: título que se edita no lugar, estado aberto ou fechado, rótulos, comentários com respostas, edição, exclusão e reações, campo novo com @menções e coluna de participantes e avisos, que desce para baixo no celular.": "Repository discussion page: a title you edit in place, open or closed state, labels, comments with replies, editing, deleting and reactions, a new comment field with @mentions and a column with participants and notifications that moves below on phones.",
+ "Tokens do componente": "Component tokens",
+ "Tokens de": "Tokens of",
+ "Token": "Token",
+ "Definido pelo tema": "Set by the theme",
+ "Tokens com o nome deste componente. Defina um deles no tema, em tokens ou em modes, para mudar este componente sem mexer nos outros. Sem definição, vale o padrão, que costuma apontar para um token da fundação.": "Tokens named after this component. Set one in the theme, under tokens or modes, to change this component without touching the others. When unset, the default applies, and it usually points to a foundation token.",
+ "Não avaliado": "Not assessed",
+ "Beta": "Beta",
+ "Estável": "Stable",
+ "Descontinuado": "Deprecated",
+ "Falta para estável:": "Missing for stable:",
+ "Sem teste de interação marcado": "No tagged interaction test",
+ "O teste de interação não roda o axe": "The interaction test does not run axe",
+ "Ficha sem como usar ou sem alternativas": "Page without how to use or alternatives"
 }

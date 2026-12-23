@@ -88,5 +88,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { EmptyState } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction EmptyStateExample() {\n  const [query, setQuery] = useState('No results');\n  return (\n    <div style={stack}>\n      <Input\n        label=\"Filter materials\"\n        value={query}\n        onChange={(e) => setQuery(e.target.value)}\n      />\n      {['Content guide', 'Visual references'].filter((name) =>\n        name.toLowerCase().includes(query.toLowerCase()),\n      ).length ? (\n        <ul>\n          {['Content guide', 'Visual references']\n            .filter((name) => name.toLowerCase().includes(query.toLowerCase()))\n            .map((name) => (\n              <li key={name}>{name}</li>\n            ))}\n        </ul>\n      ) : (\n        <EmptyState\n          title=\"No items found\"\n          message=\"Remove the filter to see the materials.\"\n          action={<Button onClick={() => setQuery('')}>Clear filters</Button>}\n        />\n      )}\n    </div>\n  );\n}\nexport function Example() {\n  return <EmptyStateExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

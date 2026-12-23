@@ -148,5 +148,12 @@
       "description": "",
       "code": "import { ApprovalWorkbench } from '@refy-design/web';\nimport type { ApprovalWorkbenchItem } from '@refy-design/web';\nimport { Card } from '@refy-design/web';\nimport { Skeleton } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst items: ApprovalWorkbenchItem[] = [\n  {\n    id: 'company',\n    label: 'Company details',\n    meta: '3 of 3 reviewed',\n    state: 'complete',\n  },\n  { id: 'address', label: 'Address', meta: '1 of 3 reviewed', state: 'in-progress' },\n  {\n    id: 'registration',\n    label: 'Professional license',\n    meta: '0 of 3 reviewed',\n    state: 'not-started',\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ApprovalWorkbench>,\n    'items' | 'activeId' | 'onActiveChange' | 'children'\n  > = {\n    items,\n    activeId: 'address',\n    onActiveChange: () => undefined,\n    children: (\n      <Card aria-busy=\"true\">\n        <div style={{ display: 'grid', gap: 16 }}>\n          <Skeleton width=\"38%\" height={20} />\n          <Skeleton />\n          <Skeleton />\n          <Skeleton width=\"72%\" />\n        </div>\n      </Card>\n    ),\n  };\n  return <ApprovalWorkbench {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

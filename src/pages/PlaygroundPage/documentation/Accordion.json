@@ -128,5 +128,90 @@
       "description": "Shared surface at a compact scale, configured by the same theme.",
       "code": "import { Accordion } from '@refy-design/web';\nimport type { AccordionItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst accordionQuestions = [\n  {\n    id: 'files',\n    title: 'How should I organize my files?',\n    content: 'Create collections and group files by project.',\n  },\n  {\n    id: 'share',\n    title: 'Can I share a collection?',\n    content: 'Choose who gets access and whether they can view or edit the files.',\n  },\n  {\n    id: 'archive',\n    title: 'How do I archive a project?',\n    content:\n      'Use Archive in the settings. The files stay available to browse and the project can be restored.',\n  },\n];\nconst accordionItems: AccordionItem[] = accordionQuestions.map((item) => ({\n  ...item,\n  content: <p>{item.content}</p>,\n}));\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Accordion>,\n    'items' | 'variant' | 'size' | 'defaultValue'\n  > = { items: accordionItems, variant: 'joined', size: 'sm', defaultValue: ['files'] };\n  return <Accordion {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--accordion-border-width",
+      "fallback": "var(--surface-border-width, 1px)"
+    },
+    {
+      "name": "--accordion-content-padding",
+      "fallback": "0 var(--space-4) var(--space-3)"
+    },
+    {
+      "name": "--accordion-content-size",
+      "fallback": "var(--text-sm)"
+    },
+    {
+      "name": "--accordion-divider-width",
+      "fallback": "1px"
+    },
+    {
+      "name": "--accordion-gap",
+      "fallback": "0px"
+    },
+    {
+      "name": "--accordion-item-border-width",
+      "fallback": "0px"
+    },
+    {
+      "name": "--accordion-item-radius",
+      "fallback": "0px"
+    },
+    {
+      "name": "--accordion-joined-open-background",
+      "fallback": "transparent"
+    },
+    {
+      "name": "--accordion-lead-gap",
+      "fallback": "10px"
+    },
+    {
+      "name": "--accordion-open-background",
+      "fallback": "transparent"
+    },
+    {
+      "name": "--accordion-sm-content-padding",
+      "fallback": "0 var(--space-3) var(--space-2)"
+    },
+    {
+      "name": "--accordion-sm-content-size",
+      "fallback": "var(--text-xs)"
+    },
+    {
+      "name": "--accordion-sm-leading",
+      "fallback": "1.4"
+    },
+    {
+      "name": "--accordion-sm-trigger-padding",
+      "fallback": "var(--space-2) var(--space-3)"
+    },
+    {
+      "name": "--accordion-sm-trigger-size",
+      "fallback": "var(--text-sm)"
+    },
+    {
+      "name": "--accordion-surface",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--accordion-trigger-font",
+      "fallback": "inherit"
+    },
+    {
+      "name": "--accordion-trigger-leading",
+      "fallback": "normal"
+    },
+    {
+      "name": "--accordion-trigger-padding",
+      "fallback": "var(--space-3) var(--space-4)"
+    },
+    {
+      "name": "--accordion-trigger-size",
+      "fallback": "var(--text-base)"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

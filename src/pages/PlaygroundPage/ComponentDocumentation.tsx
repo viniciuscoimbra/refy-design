@@ -23,6 +23,10 @@ import styles from "./ComponentDocumentation.module.css";
 import { collectionLabels } from "./collections";
 import { demoLabel } from "../RefySitePage/demoText";
 import { familySince, isNewerThanBaseline, missingIn, NotInVersion, propDeprecation, SinceBadge, useDocsVersion, VersionSelect } from "../RefySitePage/docsVersion";
+
+// Selo da ficha. "experimental" do registro aparece como Beta (docs/QUALITY.md).
+const maturityLabel = { "nao-avaliado": "Não avaliado", experimental: "Beta", estavel: "Estável", depreciado: "Descontinuado" } as const;
+const maturityTone = { "nao-avaliado": "neutral", experimental: "info", estavel: "success", depreciado: "warn" } as const;
 import { propSince } from "../RefySitePage/propVersions";
 
 // Marca de versão da propriedade: obsoleta (com a troca, na coluna de uso) e a versão em que chegou,
@@ -75,6 +79,10 @@ export interface ComponentDocument extends DocumentationGuidanceData {
   composition: string[];
   api: Api[];
   examples: ExampleSource[];
+  /** Ganchos de tema que só esta família lê, com o valor quando o tema não define. */
+  tokens: Array<{ name: string; fallback: string }>;
+  /** Estado calculado por scripts/maturity-evidence.mjs; gaps lista o que falta para estável. */
+  maturity: { state: "nao-avaliado" | "experimental" | "estavel" | "depreciado"; gaps?: string[] };
 }
 const sources = import.meta.glob<ComponentDocument>("./documentation/*.json", {
   import: "default",
@@ -190,6 +198,7 @@ export function ComponentDocumentation({
       label: exampleLabel(example.label),
     })),
     { id: "api-reference", label: tr("Referência da API") },
+    ...(doc.tokens.length ? [{ id: "tokens", label: tr("Tokens do componente") }] : []),
   ];
   const slots =
     doc.api
@@ -220,12 +229,17 @@ export function ComponentDocumentation({
           <div className={styles.docMeta}>
             <span>{tr("Coleção:")} {collectionLabels(id).map((label) => tr(label)).join(" · ")}</span>
             <SinceBadge since={familySince(id)} />
+            <Badge tone={maturityTone[doc.maturity.state]}>{tr(maturityLabel[doc.maturity.state])}</Badge>
             <VersionSelect compact />
             {onCustomize && (
               <Button variant="secondary" size="sm" onClick={onCustomize}>
                 {tr("Personalizar no Playground")}</Button>
             )}
           </div>
+          {doc.maturity.gaps && (
+            <p className={styles.maturityGaps}>
+              {tr("Falta para estável:")} {doc.maturity.gaps.map((gap) => tr(gap)).map((gap) => gap.charAt(0).toLocaleLowerCase() + gap.slice(1)).join("; ")}.</p>
+          )}
           <PlatformToggle id={id} />
           <NotInVersion since={familySince(id)} />
         </header>
@@ -353,6 +367,31 @@ export function ComponentDocumentation({
             </div>
           ))}
         </Section>
+        {doc.tokens.length > 0 && (
+          <Section id="tokens" title={tr("Tokens do componente")}>
+            <p>
+              {tr("Tokens com o nome deste componente. Defina um deles no tema, em tokens ou em modes, para mudar este componente sem mexer nos outros. Sem definição, vale o padrão, que costuma apontar para um token da fundação.")}</p>
+            <div className={styles.tableScroll}>
+              <table>
+                <caption>{tr("Tokens de")} {entry.label}</caption>
+                <thead>
+                  <tr>
+                    <th>{tr("Token")}</th>
+                    <th>{tr("Padrão")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {doc.tokens.map((token) => (
+                    <tr key={token.name}>
+                      <td><code>{token.name}</code></td>
+                      <td>{token.fallback ? <code>{token.fallback}</code> : tr("Definido pelo tema")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Section>
+        )}
         </>)}
       </article>
       <aside className={styles.toc}>

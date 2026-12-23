@@ -119,5 +119,12 @@
       "description": "Local lookup pending until explicit confirmation; it does not depend on network or timers.",
       "code": "import { Button } from '@refy-design/web';\nimport type { PostalCodeAddress } from '@refy-design/web';\nimport { PostalCodeInput } from '@refy-design/web';\nimport { useRef } from 'react';\nimport { useState } from 'react';\nexport function Example() {\n  const [value, setValue] = useState('30140-091');\n  const [pending, setPending] = useState(false);\n  const complete = useRef<(() => void) | null>(null);\n  return (\n    <div>\n      <PostalCodeInput\n        value={value}\n        onChange={(event) => setValue(event.target.value)}\n        lookup={() =>\n          new Promise<PostalCodeAddress | null>((resolve) => {\n            setPending(true);\n            complete.current = () => {\n              resolve({\n                postalCode: '30140-091',\n                street: 'Sample Street',\n                neighborhood: 'Downtown',\n                city: 'Belo Horizonte',\n                state: 'MG',\n              });\n              setPending(false);\n              complete.current = null;\n            };\n          })\n        }\n        onAddressFound={() => {}}\n      />\n      <Button disabled={!pending} onClick={() => complete.current?.()}>\n        Finish simulated lookup\n      </Button>\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

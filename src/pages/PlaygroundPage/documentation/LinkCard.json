@@ -176,5 +176,12 @@
       "description": "",
       "code": "import { LinkCard } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof LinkCard>,\n    'href' | 'title' | 'description' | 'image' | 'siteName'\n  > = {\n    href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl',\n    title: 'The description list element',\n    description:\n      'Install the package, wrap the app in the provider and change the whole look with one theme file.',\n    image: undefined,\n    siteName: 'MDN Web Docs',\n  };\n  return <LinkCard {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

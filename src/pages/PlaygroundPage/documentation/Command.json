@@ -127,5 +127,25 @@
       "description": "`search` replaces the built-in filter: here a word must match a keyword exactly, in any of the three languages.",
       "code": "import { Button } from '@refy-design/web';\nimport { Command } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Search by keyword</Button>\n      <Command\n        open={open}\n        onOpenChange={setOpen}\n        search={(list, query) =>\n          list.filter((item) => item.keywords?.split(' ').includes(query.toLowerCase()))\n        }\n        items={[\n          { id: 'button', label: 'Button', keywords: 'button botão botón' },\n          { id: 'table', label: 'Table', keywords: 'table tabela tabla' },\n          { id: 'input', label: 'Input', keywords: 'input campo' },\n        ]}\n      />\n    </>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--command-description-color",
+      "fallback": "var(--ink-3)"
+    },
+    {
+      "name": "--command-description-gap",
+      "fallback": "4px"
+    },
+    {
+      "name": "--command-description-size",
+      "fallback": "var(--text-xs)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

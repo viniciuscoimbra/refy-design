@@ -120,5 +120,12 @@
       "description": "",
       "code": "import { ActivityItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ActivityItem>,\n    'actor' | 'title' | 'timestamp' | 'description' | 'badge' | 'metadata'\n  > = {\n    actor: undefined,\n    title: 'Sync complete',\n    timestamp: 'Oct 23, 14:30',\n    description: 'The collection files are up to date.',\n    badge: { label: 'Comment', tone: 'info' },\n    metadata: 'Aurora project · References',\n  };\n  return <ActivityItem {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

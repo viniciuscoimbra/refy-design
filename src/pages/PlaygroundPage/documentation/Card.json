@@ -276,5 +276,105 @@
       "description": "",
       "code": "import { Card } from '@refy-design/web';\nimport { CardHeader } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 24, maxWidth: 480 }}>\n      <Card>\n        <CardHeader title=\"Aurora project\" description=\"Main header.\" />\n      </Card>\n      <Card>\n        <CardHeader\n          size=\"sm\"\n          title=\"Team deliveries\"\n          description=\"Secondary header, with the same API.\"\n        />\n      </Card>\n      <ThemeProvider\n        theme={{\n          name: 'Custom headers',\n          tokens: {\n            '--card-sm-title-size': '20px',\n            '--card-sm-description-size': '15px',\n            '--card-sm-icon-size': '42px',\n            '--card-sm-icon-glyph-size': '22px',\n          },\n        }}\n      >\n        <Card>\n          <CardHeader\n            size=\"sm\"\n            title=\"Custom header\"\n            description=\"Metrics provided by the public configuration.\"\n            icon={\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\">\n                <path d=\"M3 7h6l2 2h10v12H3z\" />\n              </svg>\n            }\n          />\n        </Card>\n      </ThemeProvider>\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--card-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--card-border-width",
+      "fallback": "1px"
+    },
+    {
+      "name": "--card-description-gap",
+      "fallback": "4px"
+    },
+    {
+      "name": "--card-description-leading",
+      "fallback": "var(--leading-normal)"
+    },
+    {
+      "name": "--card-description-size",
+      "fallback": "var(--text-sm)"
+    },
+    {
+      "name": "--card-header-align",
+      "fallback": "center"
+    },
+    {
+      "name": "--card-header-gap",
+      "fallback": "var(--space-3)"
+    },
+    {
+      "name": "--card-header-margin-bottom",
+      "fallback": "var(--space-3)"
+    },
+    {
+      "name": "--card-icon-background",
+      "fallback": "var(--primary-soft)"
+    },
+    {
+      "name": "--card-icon-color",
+      "fallback": "var(--primary-ink)"
+    },
+    {
+      "name": "--card-icon-glyph-size",
+      "fallback": "24px"
+    },
+    {
+      "name": "--card-icon-radius",
+      "fallback": "var(--radius-sm)"
+    },
+    {
+      "name": "--card-icon-size",
+      "fallback": "48px"
+    },
+    {
+      "name": "--card-padding",
+      "fallback": "var(--space-5)"
+    },
+    {
+      "name": "--card-radius",
+      "fallback": "var(--radius-lg-token)"
+    },
+    {
+      "name": "--card-sm-description-size",
+      "fallback": "var(--card-description-size, var(--text-sm))"
+    },
+    {
+      "name": "--card-sm-icon-glyph-size",
+      "fallback": "16px"
+    },
+    {
+      "name": "--card-sm-icon-size",
+      "fallback": "32px"
+    },
+    {
+      "name": "--card-sm-title-size",
+      "fallback": "var(--text-base)"
+    },
+    {
+      "name": "--card-title-leading",
+      "fallback": "inherit"
+    },
+    {
+      "name": "--card-title-size",
+      "fallback": "var(--text-h5)"
+    },
+    {
+      "name": "--card-title-weight",
+      "fallback": "var(--weight-semi)"
+    },
+    {
+      "name": "--card-title-white-space",
+      "fallback": "normal"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

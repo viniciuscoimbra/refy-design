@@ -197,5 +197,33 @@
       "description": "",
       "code": "import { Coverflow } from '@refy-design/web';\nconst items = [\n  { id: 'one', label: 'First reference' },\n  { id: 'two', label: 'Second reference' },\n  { id: 'three', label: 'Third reference' },\n  { id: 'four', label: 'Fourth reference' },\n];\nconst renderItem = (\n  item: {\n    id: string;\n    label: string;\n  },\n  state: {\n    selected: boolean;\n    index: number;\n  },\n) => (\n  <span\n    style={{\n      display: 'grid',\n      gap: 'var(--space-3)',\n      paddingBlock: 'var(--space-6)',\n    }}\n  >\n    <span\n      aria-hidden=\"true\"\n      style={{ fontSize: 'var(--text-h2)', color: 'var(--primary)' }}\n    >\n      {String(state.index + 1).padStart(2, '0')}\n    </span>\n    <strong>{item.label}</strong>\n    <span>{state.selected ? 'Selected' : 'Select'}</span>\n  </span>\n);\nexport function Example() {\n  return (\n    <Coverflow\n      items={items}\n      renderItem={renderItem}\n      loop\n      autoplay\n      label=\"References in a continuous cycle\"\n    />\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--coverflow-angle",
+      "fallback": "-12deg"
+    },
+    {
+      "name": "--coverflow-gap",
+      "fallback": "var(--space-4)"
+    },
+    {
+      "name": "--coverflow-item-padding",
+      "fallback": "var(--space-4)"
+    },
+    {
+      "name": "--coverflow-item-width",
+      "fallback": "16rem"
+    },
+    {
+      "name": "--coverflow-perspective",
+      "fallback": "900px"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

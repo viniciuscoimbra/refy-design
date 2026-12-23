@@ -196,5 +196,9 @@
       "description": "",
       "code": "import { Countdown } from '@refy-design/web';\nimport { LocaleProvider } from '@refy-design/web';\nconst inFromNow = (ms: number) => new Date(Date.now() + ms);\nconst HOUR = 3600 * 1000;\nexport function Example() {\n  const to = inFromNow(25 * HOUR + 61 * 1000);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      {['en', 'pt-BR', 'es'].map((locale) => (\n        <LocaleProvider key={locale} locale={locale}>\n          <Countdown to={to} variant=\"boxes\" data-locale={locale} />\n        </LocaleProvider>\n      ))}\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

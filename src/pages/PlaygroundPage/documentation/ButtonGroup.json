@@ -160,5 +160,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { ButtonGroup } from '@refy-design/web';\nfunction SelectionDemo({\n  orientation = 'horizontal',\n  labels,\n}: {\n  orientation?: 'horizontal' | 'vertical';\n  labels: string[];\n}) {\n  return (\n    <ButtonGroup orientation={orientation} label=\"View format\" defaultActiveIndex={0}>\n      {labels.map((label) => (\n        <Button key={label}>{label}</Button>\n      ))}\n    </ButtonGroup>\n  );\n}\nexport function Example() {\n  return (\n    <SelectionDemo orientation=\"vertical\" labels={['Compact', 'Comfortable', 'Wide']} />\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

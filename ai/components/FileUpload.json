@@ -175,5 +175,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { FileUpload } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof FileUpload>,\n    'accept' | 'maxSize' | 'disabled' | 'label' | 'hint'\n  > = {\n    accept: 'image/*,.pdf',\n    maxSize: 10 * 1024 * 1024,\n    disabled: true,\n    label: 'Upload unavailable',\n    hint: 'You need permission to add files.',\n  };\n  return <FileUpload {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -223,5 +223,18 @@
       "description": "Only `onCellChange`: the grid keeps the edits itself and reports each cell.",
       "code": "import { DataGrid } from '@refy-design/web';\nimport { useState } from 'react';\ntype Task = {\n  id: string;\n  task: string;\n  owner: string;\n  hours: number | null;\n  done: boolean;\n};\nconst tasks: Task[] = [\n  { id: 't1', task: 'Write the release notes', owner: 'Sam', hours: 3, done: false },\n  { id: 't2', task: 'Review the pricing page', owner: 'Ada', hours: 1.5, done: true },\n  { id: 't3', task: 'Prepare the demo data', owner: 'Lee', hours: 4, done: false },\n];\nfunction TaskList() {\n  const [log, setLog] = useState('Edit a cell');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 560 }}>\n      <DataGrid\n        label=\"Tasks\"\n        rows={tasks}\n        getRowId={(row) => row.id}\n        columns={[\n          { key: 'task', header: 'Task' },\n          { key: 'owner', header: 'Owner', width: 110 },\n          { key: 'hours', header: 'Hours', type: 'number', width: 90 },\n          { key: 'done', header: 'Done', type: 'checkbox', width: 80 },\n        ]}\n        onCellChange={(change) =>\n          setLog(`${change.columnKey} changed in ${change.rowId}`)\n        }\n      />\n      <p style={{ margin: 0, color: 'var(--ink-3)', fontSize: 'var(--text-xs)' }}>\n        {log}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <TaskList />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--data-grid-row-height",
+      "fallback": "40px"
+    },
+    {
+      "name": "--data-grid-selection-background",
+      "fallback": "color-mix(in srgb, var(--primary) 10%, var(--surface))"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

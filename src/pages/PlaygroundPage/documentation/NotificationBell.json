@@ -109,5 +109,12 @@
       "description": "Empty.",
       "code": "import { NotificationBell } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof NotificationBell>, 'items'> = { items: [] };\n  return <NotificationBell {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

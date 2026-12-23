@@ -245,5 +245,9 @@
       "description": "",
       "code": "import { RichTextEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RichTextEditor>,\n    'label' | 'placeholder' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Description',\n    placeholder: 'Write a description…',\n    defaultValue:\n      '<p>The launch moves to <strong>next Tuesday</strong>. Read the <a href=\"https://example.com/plan\">updated plan</a> before the review.</p><ul><li>Confirm the venue</li><li>Send the invitations</li></ul>',\n    disabled: true,\n  };\n  return <RichTextEditor {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

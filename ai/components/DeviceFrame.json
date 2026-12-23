@@ -153,5 +153,29 @@
       "description": "",
       "code": "import { DeviceFrame } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst page =\n  'iframe.html?id=components-molecules-sectionheader--playground&viewMode=story';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeviceFrame>,\n    'variant' | 'src' | 'frameTitle' | 'caption'\n  > = {\n    variant: 'phone',\n    src: page,\n    frameTitle: 'Phone example',\n    caption: 'Phone, 390 px',\n  };\n  return (\n    <div style={{ maxWidth: 220 }}>\n      <DeviceFrame {...args} />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--device-frame-bezel",
+      "fallback": "8px"
+    },
+    {
+      "name": "--device-frame-bezel-color",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--device-frame-phone-radius",
+      "fallback": "30px"
+    },
+    {
+      "name": "--device-frame-radius",
+      "fallback": "10px"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

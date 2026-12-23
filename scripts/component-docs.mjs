@@ -16,6 +16,7 @@ import { resolve, join, relative } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import ts from "typescript";
+import { themeValues } from "./tokens.mjs";
 import { format } from "prettier";
 
 const root = process.cwd();
@@ -24,6 +25,41 @@ const guides = JSON.parse(
 );
 const check = process.argv.includes("--check");
 const dir = "src/pages/PlaygroundPage/documentation";
+
+// Tokens do componente: os ganchos de src/tokens/component-hooks.json que o CSS da família lê,
+// com o valor que vale quando o tema não define o gancho (o fallback do var()).
+// Selo de maturidade da ficha: estado calculado por scripts/maturity-evidence.mjs.
+const maturityRegistry = JSON.parse(readFileSync("src/catalog/maturity.json", "utf8"));
+const componentHooks = new Set(JSON.parse(readFileSync("src/tokens/component-hooks.json", "utf8")));
+const lightValues = themeValues("light");
+// Prefixo da família em kebab-case: Button → --button-, DatePicker → --date-picker-.
+const familyPrefix = (id) => `--${id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}-`;
+function familyTokens(id) {
+  const folder = `src/components/${id}`;
+  if (!existsSync(folder)) return [];
+  const found = new Map();
+  for (const file of readdirSync(folder).filter((name) => name.endsWith(".module.css")).sort()) {
+    const css = readFileSync(join(folder, file), "utf8");
+    for (const match of css.matchAll(/var\(\s*(--[\w-]+)\s*(,)?/g)) {
+      const name = match[1];
+      const own = name.startsWith(familyPrefix(id)) && (componentHooks.has(name) || name in lightValues);
+      if (!own || found.has(name)) continue;
+      let fallback = "";
+      if (match[2]) {
+        let depth = 1, i = match.index + match[0].length;
+        const start = i;
+        for (; i < css.length && depth; i++) {
+          if (css[i] === "(") depth++;
+          else if (css[i] === ")") depth--;
+        }
+        fallback = css.slice(start, i - 1).replace(/\s+/g, " ").trim();
+      }
+      // Sem fallback no var(), o padrão é o valor que a fundação dá ao token no modo claro.
+      found.set(name, fallback || lightValues[name] || "");
+    }
+  }
+  return [...found].sort(([a], [b]) => a.localeCompare(b)).map(([name, fallback]) => ({ name, fallback }));
+}
 const files = readdirSync("src/components").flatMap((name) => {
   const path = `src/components/${name}/${name}.stories.tsx`;
   return existsSync(path) ? [resolve(path)] : [];
@@ -627,6 +663,8 @@ for (const entry of catalog) {
       )
       .map((item) => ({ ...item, name: canonical(item.name) })),
     examples,
+    tokens: familyTokens(entry.id),
+    maturity: (({ state, gaps }) => (gaps ? { state, gaps } : { state }))(maturityRegistry.families[entry.id] ?? { state: "nao-avaliado" }),
   };
   assert(doc.api.length, `API vazia: ${entry.id}`);
   const path = `${dir}/${entry.id}.json`,

@@ -229,5 +229,17 @@
       "description": "`description` under the name, `ctaPosition=\"bottom\"` puts the button last, the tag goes right through `--plan-card-tag-inset-inline`, and the highlighted plan is a dark nested scope.",
       "code": "import { Button } from '@refy-design/web';\nimport { PlanCard } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <ThemeProvider\n      theme={{\n        name: 'Pricing',\n        tokens: { '--plan-card-tag-inset-inline': 'auto var(--space-5)' },\n      }}\n    >\n      <div\n        data-testid=\"plans-bottom\"\n        style={{\n          display: 'grid',\n          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',\n          gap: 'var(--space-4)',\n          paddingTop: 'var(--space-3)',\n        }}\n      >\n        <PlanCard\n          name=\"Starter\"\n          description=\"For one seller testing the market.\"\n          price=\"$ 0\"\n          period=\"/month\"\n          features={['10 listings', 'Chat with buyers']}\n          ctaPosition=\"bottom\"\n          cta={\n            <Button variant=\"secondary\" block>\n              Start free\n            </Button>\n          }\n        />\n        <ThemeProvider mode=\"dark\">\n          <PlanCard\n            highlighted\n            name=\"Pro\"\n            description=\"For shops with weekly listings.\"\n            price=\"$ 29\"\n            period=\"/month\"\n            features={['Unlimited listings', 'Featured placement', 'Sales report']}\n            ctaPosition=\"bottom\"\n            cta={\n              <Button variant=\"primary\" block>\n                Choose Pro\n              </Button>\n            }\n          />\n        </ThemeProvider>\n        <PlanCard\n          name=\"Business\"\n          description=\"For teams with several stores.\"\n          price=\"$ 99\"\n          period=\"/month\"\n          features={['Everything in Pro', '5 members']}\n          ctaPosition=\"bottom\"\n          cta={\n            <Button variant=\"secondary\" block>\n              Talk to sales\n            </Button>\n          }\n        />\n      </div>\n    </ThemeProvider>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--plan-card-tag-inset-inline",
+      "fallback": "var(--space-5) auto"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

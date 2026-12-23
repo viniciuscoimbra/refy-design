@@ -62,5 +62,12 @@
       "description": "",
       "code": "import { Questionnaire } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction QuestionnaireExample() {\n  const [value, setValue] = useState('');\n  return (\n    <div style={stack}>\n      <Questionnaire\n        questions={[\n          { id: 'name', title: \"What is the project's name?\", required: true },\n          {\n            id: 'goal',\n            title: 'What is the goal?',\n            required: true,\n            options: [\n              { value: 'organize', label: 'Organize materials' },\n              { value: 'review', label: 'Review deliveries' },\n            ],\n          },\n        ]}\n        onSubmit={(answers) =>\n          setValue(\n            `Project ${answers.name}: ${answers.goal === 'organize' ? 'organize materials' : 'review deliveries'}.`,\n          )\n        }\n      />\n      {value && <p role=\"status\">{value}</p>}\n    </div>\n  );\n}\nexport function Example() {\n  return <QuestionnaireExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -175,5 +175,29 @@
       "description": "",
       "code": "import { AvatarGroup } from '@refy-design/web';\nimport { Drawer } from '@refy-design/web';\nimport { PersonCell } from '@refy-design/web';\nimport { useState } from 'react';\nfunction AvatarGroupExample() {\n  const team = [\n    'Joana Martins',\n    'Marcos Silva',\n    'Renata Costa',\n    'Paulo Braga',\n    'Ana Prado',\n    'Caio Fernandes',\n    'Duda Rocha',\n  ].map((name) => ({ name }));\n  const [person, setPerson] = useState('');\n  return (\n    <>\n      <AvatarGroup\n        items={team}\n        max={4}\n        onItemClick={(item) => setPerson(item.name)}\n        onOverflowClick={() => setPerson('All members')}\n      />\n      <Drawer\n        open={Boolean(person)}\n        onOpenChange={(open) => {\n          if (!open) setPerson('');\n        }}\n        title={person}\n      >\n        {(person === 'All members'\n          ? team\n          : team.filter((item) => item.name === person)\n        ).map((item) => (\n          <PersonCell key={item.name} name={item.name} secondary=\"Team member\" />\n        ))}\n      </Drawer>\n    </>\n  );\n}\nexport function Example() {\n  return <AvatarGroupExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--avatar-group-overlap-lg",
+      "fallback": "6px"
+    },
+    {
+      "name": "--avatar-group-overlap-md",
+      "fallback": "4px"
+    },
+    {
+      "name": "--avatar-group-overlap-sm",
+      "fallback": "3px"
+    },
+    {
+      "name": "--avatar-group-ring",
+      "fallback": "var(--surface)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -147,5 +147,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { StickyFooter } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction StickyFooterExample() {\n  const [saved, setSaved] = useState('Aurora project'),\n    [value, setValue] = useState(saved),\n    [status, setStatus] = useState('');\n  return (\n    <form\n      style={stack}\n      onSubmit={(e) => {\n        e.preventDefault();\n        setSaved(value);\n        setStatus('Changes saved in this session.');\n      }}\n    >\n      <Input\n        label=\"Project name\"\n        value={value}\n        onChange={(e) => setValue(e.target.value)}\n      />\n      <p>Saved value: {saved}</p>\n      <StickyFooter start={value === saved ? 'No changes' : 'Unsaved changes'}>\n        <Button\n          type=\"button\"\n          onClick={() => {\n            setValue(saved);\n            setStatus('Editing cancelled.');\n          }}\n        >\n          Cancel\n        </Button>\n        <Button type=\"submit\" variant=\"primary\">\n          Save changes\n        </Button>\n      </StickyFooter>\n      {status && <p role=\"status\">{status}</p>}\n    </form>\n  );\n}\nexport function Example() {\n  return <StickyFooterExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

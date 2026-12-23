@@ -143,5 +143,22 @@
       "description": "Height, inline padding and radius come from `--badge-height`, `--badge-padding-inline` and `--badge-radius`.",
       "code": "import { Badge } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <ThemeProvider\n      theme={{\n        name: 'Badge measures',\n        tokens: {\n          '--badge-height': '24px',\n          '--badge-padding-inline': '8px',\n          '--badge-radius': '4px',\n        },\n      }}\n    >\n      <Badge tone=\"neutral\" data-testid=\"badge-measures\">\n        New\n      </Badge>\n    </ThemeProvider>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--badge-height",
+      "fallback": "22px"
+    },
+    {
+      "name": "--badge-padding-inline",
+      "fallback": "8px"
+    },
+    {
+      "name": "--badge-radius",
+      "fallback": "var(--control-group-radius, var(--radius-pill))"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

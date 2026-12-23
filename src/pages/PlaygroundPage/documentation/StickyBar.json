@@ -146,5 +146,12 @@
       "description": "",
       "code": "import { Badge } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { StickyBar } from '@refy-design/web';\nimport { useState } from 'react';\nfunction StickyBarExample() {\n  const [approved, setApproved] = useState(false);\n  return (\n    <StickyBar\n      title=\"Material review\"\n      status={\n        <Badge tone={approved ? 'success' : 'warn'}>\n          {approved ? 'Approved' : 'In review'}\n        </Badge>\n      }\n      actions={\n        <Button onClick={() => setApproved(!approved)}>\n          {approved ? 'Reopen review' : 'Approve material'}\n        </Button>\n      }\n    />\n  );\n}\nexport function Example() {\n  return <StickyBarExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

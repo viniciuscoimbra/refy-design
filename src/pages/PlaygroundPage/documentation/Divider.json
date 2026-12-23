@@ -148,5 +148,12 @@
       "description": "",
       "code": "import { Divider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ maxWidth: 420 }}>\n      {(['none', 'sm', 'md', 'lg'] as const).map((spacing) => (\n        <div key={spacing}>\n          <code style={{ fontSize: 'var(--text-2xs)' }}>spacing=\"{spacing}\"</code>\n          <Divider spacing={spacing} />\n        </div>\n      ))}\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -186,5 +186,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport type { DecisionAction } from '@refy-design/web';\nimport { DecisionActions } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction DecisionActionsExample() {\n  const [selected, setSelected] = useState<DecisionAction>();\n  return (\n    <div style={stack}>\n      <DecisionActions\n        activeAction={selected}\n        state={selected ? 'completed' : 'idle'}\n        onAction={setSelected}\n        statusMessage={\n          selected\n            ? `Decision recorded: ${selected === 'save' ? 'save' : selected === 'reject' ? 'discard' : 'select'}.`\n            : undefined\n        }\n      />\n      {selected && (\n        <Button onClick={() => setSelected(undefined)}>Review decision</Button>\n      )}\n    </div>\n  );\n}\nexport function Example() {\n  return <DecisionActionsExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

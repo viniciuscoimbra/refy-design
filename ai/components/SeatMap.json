@@ -240,5 +240,9 @@
       "description": "",
       "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst planeTaken = new Set([\n  '1A',\n  '1B',\n  '2F',\n  '3C',\n  '4D',\n  '5A',\n  '5B',\n  '6E',\n  '8C',\n  '8D',\n  '9F',\n  '11A',\n  '12B',\n  '12C',\n]);\nconst planeBlocked = new Set(['10A', '10F']);\nconst plane: SeatRow[] = Array.from({ length: 12 }, (_, i) => {\n  const row = String(i + 1);\n  const category = i < 3 ? 'comfort' : i === 9 || i === 10 ? 'exit' : 'standard';\n  return {\n    label: row,\n    seats: ['A', 'B', 'C', null, 'D', 'E', 'F'].map((letter) => {\n      if (letter === null) return null;\n      const id = `${row}${letter}`;\n      return {\n        id,\n        label: id,\n        category,\n        status: planeTaken.has(id)\n          ? 'occupied'\n          : planeBlocked.has(id)\n            ? 'blocked'\n            : 'available',\n      };\n    }),\n  };\n});\nconst planeCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 12, tone: 'neutral' },\n  { id: 'comfort', label: 'Comfort', price: 45, tone: 'primary' },\n  { id: 'exit', label: 'Emergency exit', price: 30, tone: 'info' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SeatMap>,\n    'rows' | 'categories' | 'formatPrice' | 'max' | 'label' | 'passengers'\n  > = {\n    rows: plane,\n    categories: planeCategories,\n    formatPrice: usd,\n    max: undefined,\n    label: 'Seats for 2 travelers',\n    passengers: [\n      { id: 'ana', name: 'Ana' },\n      { id: 'leo', name: 'Leo' },\n    ],\n  };\n  return <SeatMap {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

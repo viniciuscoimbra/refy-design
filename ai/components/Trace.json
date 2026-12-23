@@ -63,5 +63,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { Trace } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Trace\n      steps={[\n        {\n          id: 'read',\n          title: 'Read references',\n          status: 'complete',\n          detail: '{\"references\": 3}',\n        },\n        {\n          id: 'process',\n          title: 'Process content',\n          status: 'error',\n          detail: '{\"error\": \"Could not process. Try again.\"}',\n        },\n      ]}\n    />\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

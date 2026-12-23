@@ -215,5 +215,9 @@
       "description": "",
       "code": "import { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone'\n  > = {\n    stages: [\n      { id: 'placed', label: 'Order confirmed', time: at('10:15') },\n      { id: 'preparing', label: 'Packing your items', time: at('10:40') },\n      { id: 'shipped', label: 'Handed to the carrier' },\n      { id: 'delivered' },\n    ],\n    current: 'preparing',\n    eta: { from: at('15:00'), to: at('18:00') },\n    map: undefined,\n    timeZone: zone,\n  };\n  return <DeliveryTracker {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -216,5 +216,9 @@
       "description": "",
       "code": "import { Gantt } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Gantt>, 'items' | 'today' | 'label'> = {\n    items: [\n      {\n        id: 'l-interviews',\n        label: 'Customer interviews round',\n        start: '2027-02-01',\n        end: '2027-02-19',\n        group: 'Discovery and research',\n        progress: 100,\n        status: 'done',\n        owner: 'Ana',\n      },\n      {\n        id: 'l-a11y',\n        label: 'Accessibility review of checkout',\n        start: '2027-02-15',\n        end: '2027-03-12',\n        group: 'Discovery and research',\n        progress: 70,\n        status: 'on-track',\n        owner: 'Bruno',\n        dependsOn: ['l-interviews'],\n      },\n      {\n        id: 'l-system',\n        label: 'Design system update',\n        start: '2027-03-01',\n        end: '2027-03-26',\n        group: 'Build',\n        progress: 40,\n        status: 'at-risk',\n        owner: 'Clara',\n      },\n      {\n        id: 'l-offline',\n        label: 'Offline mode for the mobile app',\n        start: '2027-03-08',\n        end: '2027-04-23',\n        group: 'Build',\n        progress: 20,\n        status: 'late',\n        owner: 'Diego',\n        dependsOn: ['l-a11y'],\n      },\n      {\n        id: 'l-release',\n        label: 'Public release',\n        start: '2027-04-30',\n        end: '2027-04-30',\n        group: 'Build',\n        milestone: true,\n        status: 'planned',\n        dependsOn: ['l-offline'],\n      },\n    ],\n    today: '2027-03-12',\n    label: 'Release plan',\n  };\n  return (\n    <div style={{ maxWidth: 375 }}>\n      <Gantt {...args} />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

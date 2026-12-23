@@ -193,5 +193,9 @@
       "description": "",
       "code": "import { LocaleProvider } from '@refy-design/web';\nimport { UptimeBar } from '@refy-design/web';\nimport type { UptimeDay } from '@refy-design/web';\nfunction history(\n  count: number,\n  incidents: Record<number, Omit<UptimeDay, 'date'>> = {},\n): UptimeDay[] {\n  return Array.from({ length: count }, (_, i) => {\n    const day = new Date(2026, 11, 19 - (count - 1 - i));\n    const date = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;\n    return { date, ...(incidents[count - 1 - i] ?? { status: 'operational' }) };\n  });\n}\nconst api = history(90, {\n  3: {\n    status: 'partial',\n    uptime: 98.38,\n    note: 'Errors on 4% of requests for 23 minutes',\n  },\n  21: { status: 'maintenance', note: 'Database upgrade, announced a week before' },\n  40: { status: 'degraded', note: 'Slow responses in one region' },\n  64: { status: 'major', uptime: 94.5, note: 'API unavailable for 79 minutes' },\n});\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-6)', maxWidth: 760 }}>\n      <LocaleProvider locale=\"pt-BR\">\n        <UptimeBar label=\"API\" status=\"operational\" days={api} />\n      </LocaleProvider>\n      <LocaleProvider locale=\"es\">\n        <UptimeBar label=\"API\" status=\"operational\" days={api} />\n      </LocaleProvider>\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

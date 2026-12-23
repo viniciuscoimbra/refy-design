@@ -73,5 +73,9 @@
       "description": "",
       "code": "import { Message } from '@refy-design/web';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction MessageExample() {\n  return (\n    <div style={{ ...stack, maxWidth: '48rem' }}>\n      <Message author=\"Ana Lima\" initials=\"AL\" time=\"10:30\">\n        The library is ready for review. Check the references before approving the\n        material.\n      </Message>\n      <Message author=\"You\" initials=\"VC\" time=\"10:32\" side=\"end\">\n        I'll review the files and log the comments here.\n      </Message>\n    </div>\n  );\n}\nexport function Example() {\n  return <MessageExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

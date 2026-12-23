@@ -176,5 +176,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { Textarea } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Textarea>,\n    'label' | 'placeholder' | 'block' | 'rows' | 'disabled' | 'defaultValue'\n  > = {\n    label: 'Role description',\n    placeholder: 'What is this role for?',\n    block: true,\n    rows: 3,\n    disabled: true,\n    defaultValue: 'Content available read-only.',\n  };\n  return <Textarea {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

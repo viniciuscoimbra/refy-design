@@ -194,5 +194,12 @@
       "description": "",
       "code": "import { Badge } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { ConnectorCard } from '@refy-design/web';\nimport { Modal } from '@refy-design/web';\nimport { Switch } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nconst actions = { display: 'flex', flexWrap: 'wrap', gap: 8 } as const;\nfunction ConnectorCardExample() {\n  const [open, setOpen] = useState(false),\n    [active, setActive] = useState(true),\n    [sync, setSync] = useState(true),\n    [draft, setDraft] = useState(true);\n  return (\n    <>\n      <ConnectorCard\n        name=\"File library\"\n        description=\"Demo connection, with no access to an external service.\"\n        status={\n          <Badge tone={active ? 'success' : 'neutral'}>\n            {active ? 'Connected' : 'Disconnected'}\n          </Badge>\n        }\n        meta={active ? `Auto update: ${sync ? 'on' : 'off'}` : 'No service connected'}\n        actions={\n          <Button\n            onClick={() => {\n              setDraft(sync);\n              setOpen(true);\n            }}\n          >\n            {active ? 'Configure' : 'Connect'}\n          </Button>\n        }\n      />\n      <Modal open={open} onClose={() => setOpen(false)} title=\"Set up integration\">\n        <form\n          style={stack}\n          onSubmit={(e) => {\n            e.preventDefault();\n            setActive(true);\n            setSync(draft);\n            setOpen(false);\n          }}\n        >\n          <Switch\n            label=\"Auto update\"\n            checked={draft}\n            onChange={(e) => setDraft(e.target.checked)}\n          />\n          <div style={actions}>\n            <Button type=\"submit\" variant=\"primary\">\n              Save settings\n            </Button>\n            {active && (\n              <Button\n                type=\"button\"\n                variant=\"danger\"\n                onClick={() => {\n                  setActive(false);\n                  setOpen(false);\n                }}\n              >\n                Disconnect\n              </Button>\n            )}\n          </div>\n        </form>\n      </Modal>\n    </>\n  );\n}\nexport function Example() {\n  return <ConnectorCardExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

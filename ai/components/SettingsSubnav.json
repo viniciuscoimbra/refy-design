@@ -103,5 +103,12 @@
       "description": "Injectable `renderLink`, here simulating a router Link that intercepts navigation and switches the active item by state (same signature as Next `<Link>`).",
       "code": "import { SettingsSubnav } from '@refy-design/web';\nimport type { SettingsSubnavGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst GROUPS: SettingsSubnavGroup[] = [\n  {\n    title: 'Personal',\n    items: [\n      { href: '#account', label: 'Account', description: 'Profile, password, 2FA' },\n      {\n        href: '#general',\n        label: 'Overall',\n        description: 'Language, theme, notifications',\n      },\n    ],\n  },\n  {\n    title: 'Workspace',\n    items: [\n      { href: '#workspace', label: 'Workspace', description: 'Name, domain, logo' },\n      { href: '#team', label: 'Team', description: 'Members and roles' },\n      { href: '#projects', label: 'Projects', description: 'Team work areas' },\n      { href: '#billing', label: 'Billing', description: 'Plan, payment, invoices' },\n    ],\n  },\n  {\n    title: 'Integrations',\n    items: [\n      { href: '#connectors', label: 'Connectors', description: 'External apps' },\n      { href: '#api', label: 'API & Webhooks', description: 'Keys and endpoints' },\n    ],\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof SettingsSubnav>, 'groups'> = {\n    groups: GROUPS,\n  };\n  const [active, setActive] = useState('#account');\n  return (\n    <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>\n      <div\n        style={{\n          width: 220,\n          padding: 16,\n          background: 'var(--surface-2)',\n          borderRadius: 8,\n        }}\n      >\n        <SettingsSubnav\n          {...args}\n          activeHref={active}\n          renderLink={(item, p) => (\n            <a\n              {...p}\n              onClick={(e) => {\n                e.preventDefault();\n                setActive(item.href);\n              }}\n            />\n          )}\n        />\n      </div>\n      <code\n        style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--ink-2)' }}\n      >\n        current route: {active}\n      </code>\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

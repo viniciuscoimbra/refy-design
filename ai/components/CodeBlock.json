@@ -216,5 +216,12 @@
       "description": "",
       "code": "import { CodeBlock } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof CodeBlock>,\n    'code' | 'label' | 'language' | 'wrap'\n  > = {\n    code: `https://api.example.com/v1/items?category=design&type=document&limit=3&sort=updated`,\n    label: 'Signed URL',\n    language: 'http',\n    wrap: true,\n  };\n  return (\n    <div style={{ maxWidth: 420 }}>\n      <CodeBlock {...args} />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

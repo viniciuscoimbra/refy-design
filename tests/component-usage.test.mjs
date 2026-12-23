@@ -32,3 +32,24 @@ test("missing parts, empty items and unknown family block generation", () => {
   assert.throws(() => parseComponentUsage(guide.replace(button, button.replace(/\| `Tab` \|[^\n]*/, "| `Tab` | a | b |")), ids), /two columns/);
   assert.throws(() => parseComponentUsage(guide.replace("#### Button\n", "#### Unknown\n"), ids), /Unknown usage family/);
 });
+
+test("ficha: Tokens do componente lista só tokens com o nome da família, lidos pelo CSS dela, com padrão", async () => {
+  const { readdirSync: list, readFileSync: read } = await import("node:fs");
+  const dir = "src/pages/PlaygroundPage/documentation";
+  let families = 0;
+  for (const file of list(dir)) {
+    const doc = JSON.parse(read(`${dir}/${file}`, "utf8"));
+    if (!doc.tokens.length) continue;
+    families++;
+    const prefix = `--${doc.id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}-`;
+    const css = list(`src/components/${doc.id}`).filter((f) => f.endsWith(".module.css")).map((f) => read(`src/components/${doc.id}/${f}`, "utf8")).join("\n");
+    for (const { name, fallback } of doc.tokens) {
+      assert.ok(name.startsWith(prefix), `${doc.id}: ${name} fora do prefixo ${prefix}`);
+      assert.ok(new RegExp(`var\\(\\s*${name}\\b`).test(css), `${doc.id}: ${name} não é lido pelo CSS`);
+      assert.ok(fallback, `${doc.id}: ${name} sem padrão`);
+    }
+  }
+  assert.ok(families >= 40, `poucas famílias com tokens (${families})`);
+  const button = JSON.parse(read(`${dir}/Button.json`, "utf8"));
+  assert.deepEqual(button.tokens.find((t) => t.name === "--button-danger-background"), { name: "--button-danger-background", fallback: "var(--surface)" });
+});

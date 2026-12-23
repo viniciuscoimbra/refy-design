@@ -242,5 +242,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { GoogleButton } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof GoogleButton>, 'children' | 'status'> = {\n    children: 'Try connecting to Google again',\n    status: 'error',\n  };\n  return <GoogleButton {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

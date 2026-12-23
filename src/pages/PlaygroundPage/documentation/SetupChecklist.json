@@ -208,5 +208,9 @@
       "description": "",
       "code": "import { SetupChecklist } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SetupChecklist>,\n    'title' | 'collapsible' | 'items'\n  > = {\n    title: 'Get started',\n    collapsible: false,\n    items: [\n      { id: 'profile', title: 'Complete your profile', done: true },\n      {\n        id: 'photo',\n        title: 'Add a photo',\n        description: 'A photo helps teammates recognize you.',\n      },\n      {\n        id: 'notifications',\n        title: 'Choose your notifications',\n        description: 'Pick which updates reach you by email.',\n      },\n    ],\n  };\n  return <SetupChecklist {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

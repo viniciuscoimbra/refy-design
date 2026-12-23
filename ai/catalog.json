@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.20.0",
-  "sourceSha256": "af1ec24a6748e2ac1fd61952ec5c5f55e7d11c047ea613fb5449d3dcededdc65",
+  "packageVersion": "1.21.0",
+  "sourceSha256": "f84d23052ba6417b3b63303f3a43d58309c147e5c5e52253c7165e141ad69e68",
   "collections": [
     {
       "id": "core",
@@ -146,17 +146,17 @@
     {
       "id": "nao-avaliado",
       "label": "Não avaliado",
-      "criteria": "Código existente sem verificação suficiente; estado inicial do catálogo."
+      "criteria": "Família nova, ainda fora do cálculo de evidência."
     },
     {
       "id": "experimental",
-      "label": "Experimental",
-      "criteria": "Contrato/proposta explícitos; lacunas e riscos visíveis."
+      "label": "Beta",
+      "criteria": "Em uso, com a lista do que falta para estável: teste de interação, axe no teste ou ficha com como usar e alternativas."
     },
     {
       "id": "estavel",
       "label": "Estável",
-      "criteria": "API, documentação, testes de estados e interação, revisão visual, acessibilidade e compatibilidade aplicáveis aprovados e vinculados a uma versão."
+      "criteria": "Teste de interação marcado, axe no mesmo teste, contraste conferido nos temas e ficha com como usar e alternativas, calculado por scripts/maturity-evidence.mjs."
     },
     {
       "id": "depreciado",
@@ -1311,7 +1311,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Button",
       "description": "An action triggered by mouse, touch or keyboard, with progress and result states.",
       "usage": [],
@@ -1436,7 +1436,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "IconButton",
       "description": "Compact action shown as an icon, with a required accessible name.",
       "usage": [],
@@ -1509,7 +1509,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ButtonGroup",
       "description": "Grouping of related controls; selection and events belong to the child components.",
       "usage": [],
@@ -1541,7 +1541,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "SplitButton",
       "description": "Main action paired with a menu of alternative actions.",
       "usage": [],
@@ -1581,7 +1581,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "OAuthButton",
       "description": "Sign-in buttons for Google, Facebook, LinkedIn, Spotify, GitHub, X, Apple and Microsoft. They compose Button/GoogleButton; the application implements the OAuth flow.",
       "usage": [],
@@ -1613,7 +1613,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "GoogleButton",
       "description": "Google sign-in action, keeping the provider's identity and the control's states.",
       "usage": [],
@@ -1652,7 +1652,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Fab",
       "description": "Main floating action, compact or with a label.",
       "usage": [],
@@ -1706,7 +1706,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "FabMenu",
       "description": "Floating action that reveals a set of related actions.",
       "usage": [],
@@ -1743,7 +1743,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "DecisionActions",
       "description": "Related decision actions, with processing, done and unavailable states.",
       "usage": [],
@@ -1780,7 +1780,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Input",
       "description": "Text input for free typing in one line, with label, help, prefixes and error messaging.",
       "usage": [
@@ -1870,7 +1870,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Textarea",
       "description": "Multi-line text input with label, help and error.",
       "usage": [
@@ -1917,7 +1917,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Select",
       "description": "Native selection of one option, with groups, label and help.",
       "usage": [
@@ -1964,7 +1964,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Combobox",
       "description": "Search field and selection of one option, with keyboard navigation.",
       "usage": [
@@ -2047,7 +2047,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Multiselect",
       "description": "Search and selection of multiple options, showing and removing the choices.",
       "usage": [
@@ -2118,7 +2118,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Checkbox",
       "description": "Independent choice, with label, description and selected or disabled states.",
       "usage": [],
@@ -2178,7 +2178,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "RadioGroup",
       "description": "Set of mutually exclusive alternatives, with labels and descriptions.",
       "usage": [
@@ -2239,7 +2239,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Switch",
       "description": "Toggle of a preference between on and off.",
       "usage": [],
@@ -2311,7 +2311,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Segmented",
       "description": "Choice between related alternatives shown in a segmented control.",
       "usage": [
@@ -2383,7 +2383,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ToggleGroup",
       "description": "A set of independent toggles with multiple values; for exclusive choice, use Segmented or RadioGroup.",
       "usage": [
@@ -2437,7 +2437,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Range",
       "description": "Selection of a numeric range with two bounds and keyboard support.",
       "usage": [],
@@ -2490,7 +2490,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Slider",
       "description": "Pick a numeric value by dragging, track or keyboard.",
       "usage": [],
@@ -2547,7 +2547,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Otp",
       "description": "Verification code input, with multiple slots and paste support.",
       "usage": [],
@@ -2600,7 +2600,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "PhoneInput",
       "description": "Phone input with country selection, international code and formatting.",
       "usage": [],
@@ -2642,7 +2642,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "PostalCodeInput",
       "description": "Postal code (CEP) input and lookup, with searching, result and error states.",
       "usage": [],
@@ -2679,7 +2679,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ColorField",
       "description": "Color field: a swatch that opens a picker with hue, saturation and lightness, next to the editable hexadecimal value.",
       "usage": [],
@@ -2722,7 +2722,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "NumberInput",
       "description": "Quantity field with − and + buttons, min, max and step; the text follows the locale and holding a button repeats.",
       "usage": [],
@@ -2772,7 +2772,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "TimePicker",
       "description": "Time field that accepts typing and a list of times, shown in 12h or 24h by language, with an optional time zone and the same time where the person is.",
       "usage": [],
@@ -2827,7 +2827,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "PaymentCardInput",
       "description": "Card number with brand, expiry and security code, as in Stripe: groups digits by brand, checks them on the device and stores or sends nothing.",
       "usage": [],
@@ -2877,7 +2877,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "QRCode",
       "description": "QR code drawn in SVG from any text, such as a Pix code, a ticket or a sign-in link: dark on light in every theme, with an optional center icon.",
       "usage": [],
@@ -2921,7 +2921,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "CompareSlider",
       "description": "Before and after on top of each other, split by a divider you drag with the mouse, a finger or the arrow keys, for renovation photos and image edits.",
       "usage": [],
@@ -2965,7 +2965,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "VariantPicker",
       "description": "Color and size of a product as one-stop radio groups: color swatches or size boxes, the chosen value in the title, and sold-out options crossed out.",
       "usage": [],
@@ -3016,7 +3016,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "InlineEdit",
       "description": "Text that turns into a field when clicked, like the title of a task card: Enter saves, Escape cancels, with validation and async saving.",
       "usage": [],
@@ -3077,7 +3077,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "SetupChecklist",
       "description": "First steps of a new account with progress, like the setup guide of a payments dashboard: steps open with a description and an action, finished ones are checked and announced.",
       "usage": [],
@@ -3139,7 +3139,7 @@
       "collections": [
         "finance"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "MaskedValue",
       "description": "A sensitive value, such as a balance or a card number, with an eye button that hides and shows it, alone or for a whole group, without the width jumping.",
       "usage": [],
@@ -3189,7 +3189,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "LogViewer",
       "description": "Streaming build or server log, as in Vercel and GitHub Actions: thousands of lines with numbers and a level per line, search with \"3 of 12\", a level filter, steps that fold, follow the end until you scroll up, copy a line or its link, and terminal colors in theme colors.",
       "usage": [],
@@ -3266,7 +3266,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "KeyValueEditor",
       "description": "Environment variables editor, as in deploy platforms: key and value rows with the key checked as a variable name and duplicates marked, values hidden behind an eye, a whole .env pasted into rows and an optional copy as .env.",
       "usage": [],
@@ -3324,7 +3324,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "SortableList",
       "description": "A list people reorder by dragging a handle or with the keyboard, like a task board or a playlist, with every move announced.",
       "usage": [],
@@ -3379,7 +3379,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "BulkActionBar",
       "description": "Bar that appears when items are checked: how many are selected, actions on all of them and a way to clear the selection.",
       "usage": [],
@@ -3433,7 +3433,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "TreeView",
       "description": "Tree of folders and files: open and close, pick an item, load children on demand, and move with the arrow keys or by typing a name.",
       "usage": [],
@@ -3485,7 +3485,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Masonry",
       "description": "Wall of columns with items of different heights, as in Pinterest: columns follow the width, reading and focus keep the item order, and more items can load at the end.",
       "usage": [],
@@ -3524,7 +3524,7 @@
       "collections": [
         "content"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Truncate",
       "description": "Long text cut to a few lines with \"Show more\" and \"Show less\", as in Airbnb and GitHub; the button only appears when the text really overflows.",
       "usage": [],
@@ -3562,7 +3562,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "PasswordInput",
       "description": "Password field with a show and hide button that keeps the focus, a Caps Lock warning and, when creating a password, a strength meter and a list of requirements.",
       "usage": [
@@ -3627,7 +3627,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "TagsInput",
       "description": "Field where typed text becomes tags with Enter, comma or Tab, as in GitHub and Linear: paste a list, remove with Backspace, limit, check each tag and offer suggestions.",
       "usage": [
@@ -3694,7 +3694,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Mentions",
       "description": "Text field where @ opens suggestions at the cursor, as in Slack and GitHub: the chosen name becomes a highlighted mention, and deleting into it removes the whole mention.",
       "usage": [],
@@ -3762,7 +3762,7 @@
       "collections": [
         "content"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "SlashMenu",
       "description": "Menu of blocks opened by \"/\" at the start of a line, as in document editors: it filters as you type, moves with the arrow keys and works over a plain field or inside RichTextEditor.",
       "usage": [],
@@ -3816,7 +3816,7 @@
         "content",
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "RichTextEditor",
       "description": "Text editor with bold, italic, lists, links and @mentions, as in issue trackers and help desks: a toolbar moved through with the arrow keys, Ctrl or Cmd + B, I and K, and output in clean HTML and in markdown.",
       "usage": [],
@@ -3889,7 +3889,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "FilterBar",
       "description": "Row of filter pills that scrolls sideways, as in Airbnb and Booking: each pill turns a filter on or opens a popover with its value, and \"More filters\" opens a drawer with everything and \"Show N results\".",
       "usage": [],
@@ -3942,7 +3942,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Reactions",
       "description": "Emoji reactions with a count, as in Slack and GitHub: each one turns the person's reaction on or off, the tooltip says who reacted, and \"Add reaction\" opens a small emoji picker.",
       "usage": [],
@@ -3998,7 +3998,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "EmojiPicker",
       "description": "Emoji grid with search by name and keyword, category tabs, recent emoji and optional skin tones, moved through with the arrow keys; it also serves as the full picker of Reactions.",
       "usage": [],
@@ -4051,7 +4051,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "CommentThread",
       "description": "Comments with one level of replies, as in issues and discussions: author with avatar, relative date in the locale, edit with \"edited\", delete with confirmation, @mentions in the reply field and emoji reactions.",
       "usage": [],
@@ -4109,7 +4109,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "StoryViewer",
       "description": "Stories as in Instagram: a row of rings that open a full-screen viewer with progress bars, auto-advance, tap to move, hold to pause and visible buttons for every gesture.",
       "usage": [],
@@ -4170,7 +4170,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "DiffView",
       "description": "Text diff as in GitHub: lines added and removed, with the changed words marked, in one column or side by side, line numbers and unchanged runs folded into \"Show N lines\".",
       "usage": [],
@@ -4233,7 +4233,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "VirtualList",
       "description": "Long list that draws only the rows in view, for thousands of items such as logs, inboxes and catalogs: fixed or measured row heights, scroll to any row, keyboard focus that survives scrolling, and loading more near the end.",
       "usage": [],
@@ -4284,7 +4284,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Gantt",
       "description": "Roadmap with the list of items on the left and bars from start to end on the right, as in Linear and GitHub Projects: groups open and close, milestones are diamonds, arrows show dependencies, and the timeline scrolls sideways inside the component.",
       "usage": [],
@@ -4354,7 +4354,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "SeatMap",
       "description": "Plane or cinema seat map, as in airline and ticket sites: rows and aisles, categories with price and legend, occupied seats marked and not selectable, arrows that skip the aisle, and the selected count announced.",
       "usage": [],
@@ -4421,7 +4421,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Countdown",
       "description": "Countdown to the end of an offer or a launch, as in Amazon and Mercado Livre: inline or in boxes with the unit names, screen readers hear the time left once a minute, and the end is announced once.",
       "usage": [],
@@ -4479,7 +4479,7 @@
       "collections": [
         "analytics"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "UptimeBar",
       "description": "Daily uptime bar, as on the status pages of GitHub and Vercel: one mark per day with a color and pattern per status, the uptime percentage, and a tooltip with the date, status and note on each day.",
       "usage": [],
@@ -4533,7 +4533,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "DataGrid",
       "description": "Table edited cell by cell with spreadsheet keys, as in Google Sheets and Airtable: arrows move, Enter or typing edits, Shift and the arrows or a drag select a range, copy and paste go as TSV to and from any spreadsheet, and each column checks its type and its rule.",
       "usage": [],
@@ -4590,7 +4590,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "PropertyPicker",
       "description": "Row of properties edited in place, as in Linear: status, priority, assignee, date and labels, each a compact button that opens a menu with search, moved through with the keyboard and opened by its shortcut.",
       "usage": [],
@@ -4654,7 +4654,7 @@
         "commerce",
         "geolocation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "DeliveryTracker",
       "description": "Delivery tracking as in food and parcel apps: each stage with its time and the current one marked, the arrival window in the page locale, an optional map with the courier and the destination that also reads as text, and each change announced once.",
       "usage": [],
@@ -4719,7 +4719,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "BottomNav",
       "description": "Tab bar at the bottom of a phone screen for the main destinations, as in banking and delivery apps: icon and label always visible, the current page marked, a dot or counter read aloud, an optional raised action in the middle and room for the home indicator.",
       "usage": [],
@@ -4796,7 +4796,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "OverflowList",
       "description": "Items in one row where those that do not fit become a \"+N\" button with a menu, as in the action bars of Gmail and GitHub: it follows the width without jumping, and collapses from the end or from the start.",
       "usage": [],
@@ -4847,7 +4847,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "InstallmentPicker",
       "description": "Choice of how many installments to pay, as in Brazilian checkouts: each option shows \"12x of R$ 41.58\", whether it is interest-free and the total, in the page locale; options come ready or are computed from the amount and the monthly rate, and a compact select fits tight spaces.",
       "usage": [],
@@ -4910,7 +4910,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "GuestPicker",
       "description": "How many guests, as in vacation rental sites: a button with the summary (\"2 adults, 1 child, 1 pet\") opens a panel with one row per kind of guest, each with a short description and a NumberInput; it keeps the limits of each row and of the total, adds an adult when a child, an infant or a pet comes alone, and gets the plural right in the page locale.",
       "usage": [],
@@ -4967,7 +4967,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "WeekCalendar",
       "description": "Week grid of hours, as in Google Calendar: events sit at their start and end times, overlapping ones share the day side by side, a line marks the current time today, and dragging moves an event or stretches its end in steps; the same works with the arrow keys, and each new time is announced.",
       "usage": [],
@@ -5043,7 +5043,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "MiniPlayer",
       "description": "Player pinned to the bottom while people browse, as in music and podcast apps: cover, title and artist, previous, play and next, a thin progress bar and a button that opens the full player; it sits above the BottomNav and announces each new track.",
       "usage": [],
@@ -5110,7 +5110,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "PresenceAvatars",
       "description": "Who is viewing the page now, as in collaborative editors such as Figma and Google Docs: a stack of avatars with a color ring per person, active or away, a \"+N\" that opens the list, and an optional layer of live cursors with names.",
       "usage": [],
@@ -5172,7 +5172,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "ImageCropper",
       "description": "Profile photo cropping: drag the photo inside a round or square frame, zoom with the slider, the wheel or a pinch, use the keyboard for everything, and get the crop in image pixels plus a helper that makes the file.",
       "usage": [],
@@ -5226,7 +5226,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Rating",
       "description": "Star rating: shows a score with fractions and the number of reviews, or lets people pick one.",
       "usage": [],
@@ -5274,7 +5274,7 @@
       "collections": [
         "content"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Quote",
       "description": "Quotation with author and source: a passage in the text or a testimonial in the spotlight.",
       "usage": [],
@@ -5322,7 +5322,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "KeyValueList",
       "description": "Label and value pairs, such as specs, order details or contact data.",
       "usage": [],
@@ -5371,7 +5371,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ComparisonTable",
       "description": "Options side by side, one criterion per row, with yes and no marks and the recommended option highlighted.",
       "usage": [],
@@ -5433,7 +5433,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Agenda",
       "description": "Schedule grouped by day, with start and end times, place and color for each event.",
       "usage": [],
@@ -5499,7 +5499,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "EntityCard",
       "description": "One product, place, person or listing in a card: photo, badge, title, rating, price and up to three actions.",
       "usage": [],
@@ -5560,7 +5560,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "ImageGallery",
       "description": "Grid of photos with captions; each one opens enlarged with previous and next.",
       "usage": [],
@@ -5614,7 +5614,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Video",
       "description": "Video file, YouTube or Vimeo link behind a cover with a play button; nothing from the platform loads before the click.",
       "usage": [],
@@ -5663,7 +5663,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "AudioPlayer",
       "description": "Audio player with play, timeline, elapsed and total time, and 15-second jumps.",
       "usage": [],
@@ -5719,7 +5719,7 @@
       "collections": [
         "content"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "LinkCard",
       "description": "Preview of a web address: site icon, domain, title, description and thumbnail, with the whole card as the link.",
       "usage": [],
@@ -5775,7 +5775,7 @@
         "conversation",
         "content"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Citation",
       "description": "Source marker [1] inside the text; pointing, focusing or tapping shows the title, the excerpt and the link.",
       "usage": [],
@@ -5836,7 +5836,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "FollowUp",
       "description": "Suggested next questions after an answer; a tap sends the suggestion as the person's next message.",
       "usage": [],
@@ -5883,7 +5883,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Calendar",
       "description": "Calendar to pick a date or a range, with limits and navigation between months.",
       "usage": [],
@@ -5969,7 +5969,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "SchedulePicker",
       "description": "Selection of available days and times, with summary and time zone.",
       "usage": [],
@@ -6023,7 +6023,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ChoiceCardGroup",
       "description": "Choice shown in a card, with single or multiple selection and explanatory content.",
       "usage": [
@@ -6088,7 +6088,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "FileUpload",
       "description": "File selection and preview, with validation, progress and removal.",
       "usage": [],
@@ -6155,7 +6155,7 @@
       "collections": [
         "geolocation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "GeoAreaPicker",
       "description": "Select an area by radius or regions, with optional map integration.",
       "usage": [],
@@ -6212,7 +6212,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Breadcrumb",
       "description": "Hierarchical navigation path, showing the current page.",
       "usage": [],
@@ -6263,7 +6263,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Tabs",
       "description": "Related content organized in tabs with keyboard navigation.",
       "usage": [],
@@ -6334,7 +6334,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "NavCard",
       "description": "Navigation destination shown as an actionable card.",
       "usage": [],
@@ -6388,7 +6388,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Pagination",
       "description": "Navigation between result pages, with current position and bounds.",
       "usage": [],
@@ -6437,7 +6437,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "SettingsSubnav",
       "description": "Navigation between settings areas, with groups and the current section marked.",
       "usage": [],
@@ -6505,7 +6505,7 @@
       "collections": [
         "content"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "TableOfContents",
       "description": "Anchor table of contents that follows the visible section of a document.",
       "usage": [],
@@ -6565,7 +6565,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "WorkspaceSwitcher",
       "description": "Selecting and searching a workspace, with management actions.",
       "usage": [],
@@ -6631,7 +6631,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "UserMenu",
       "description": "Account menu with identity and actions provided by the application.",
       "usage": [],
@@ -6678,7 +6678,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "HelpMenu",
       "description": "Menu of help resources, documentation and support.",
       "usage": [],
@@ -6712,7 +6712,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "WizardStepper",
       "description": "The steps of a flow, with current, done and pending states.",
       "usage": [],
@@ -6776,7 +6776,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Menu",
       "description": "Contextual list of actions, separators and labels, with keyboard navigation; no nested submenus.",
       "usage": [
@@ -6852,7 +6852,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Badge",
       "description": "Compact label to convey category, quantity or state.",
       "usage": [],
@@ -6906,7 +6906,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Chip",
       "description": "Filter or selection tag, with semantic tone and optional removal.",
       "usage": [
@@ -6993,7 +6993,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "StatusDot",
       "description": "Compact signal of a state, with label and activity indicator.",
       "usage": [],
@@ -7037,7 +7037,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Callout",
       "description": "Contextual message with a semantic tone, content and optional actions.",
       "usage": [
@@ -7113,7 +7113,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "EmptyState",
       "description": "Empty state that explains the situation and offers a next action when it applies.",
       "usage": [],
@@ -7159,7 +7159,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Skeleton",
       "description": "Temporary visual structure that stands in for the content while it loads.",
       "usage": [],
@@ -7193,7 +7193,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ProgressBar",
       "description": "Progress of a task or usage of a quota, with tone and loading state.",
       "usage": [],
@@ -7231,7 +7231,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "UsageMeter",
       "description": "Resource usage against a limit, with a value and a visual state.",
       "usage": [],
@@ -7277,7 +7277,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "ToastRegion",
       "description": "Result notice with configurable action, dismissal and duration.",
       "usage": [
@@ -7340,7 +7340,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Snackbar",
       "description": "Result message with an optional contextual action; position and duration are set by the app.",
       "usage": [],
@@ -7386,7 +7386,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "NotificationBell",
       "description": "Access to notifications, with the unread count and read actions.",
       "usage": [],
@@ -7460,7 +7460,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Tooltip",
       "description": "Short explanation of a control, shown on focus or hover.",
       "usage": [],
@@ -7507,7 +7507,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Popover",
       "description": "Contextual content anchored to a control, with controllable open and close.",
       "usage": [],
@@ -7551,7 +7551,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "HoverCard",
       "description": "Extra information revealed on hover or focus of an element.",
       "usage": [],
@@ -7594,7 +7594,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "HelpField",
       "description": "Help tied to a field, with an explanation and optional deeper detail.",
       "usage": [],
@@ -7647,7 +7647,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "GuidedTour",
       "description": "Sequence of guidance anchored to interface elements.",
       "usage": [],
@@ -7699,7 +7699,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Modal",
       "description": "Dialog over the interface, with title, content, actions and focus management.",
       "usage": [
@@ -7763,7 +7763,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Drawer",
       "description": "Side or bottom panel for content and actions related to the current context.",
       "usage": [
@@ -7830,7 +7830,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Command",
       "description": "Command palette with search, groups and shortcuts to run app actions.",
       "usage": [],
@@ -7900,7 +7900,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Table",
       "description": "Data table with search, filters, sorting, pagination and content states.",
       "usage": [],
@@ -7985,7 +7985,7 @@
       "collections": [
         "analytics"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "LineChart",
       "description": "D3 charts: cartesian, radial, statistical, hierarchical, networks, flows and maps; accessible legends, axes, tooltip and data.",
       "usage": [],
@@ -8072,7 +8072,7 @@
       "collections": [
         "analytics"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Stat",
       "description": "Display of a value with optional label, change and trend.",
       "usage": [],
@@ -8124,7 +8124,7 @@
       "collections": [
         "analytics"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ScoreGauge",
       "description": "Score indicator with bands, label and size variations.",
       "usage": [],
@@ -8176,7 +8176,7 @@
       "collections": [
         "analytics"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Matrix2x2",
       "description": "Points distributed in four quadrants, with axes, labels and selection.",
       "usage": [],
@@ -8236,7 +8236,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ActivityItem",
       "description": "An event with author, time, content and context. Molecule shared by the feed and the compact version of ActivityTimeline.",
       "usage": [],
@@ -8289,7 +8289,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Timeline",
       "description": "Milestones of a journey with dates and a time axis. Alternating vertical or horizontal, with optional media and actions. For events by people and systems, use ActivityTimeline.",
       "usage": [],
@@ -8346,7 +8346,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "ActivityTimeline",
       "description": "Activity history grouped by date: author next to content, context and actions. ActivityTimeline also builds compact widgets. EventTimeline is a compatibility alias. For milestones of a journey, use Timeline.",
       "usage": [],
@@ -8403,7 +8403,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "KanbanCard",
       "description": "Work card with composed opening, metadata and actions. The same molecule is used in the column and in the KanbanBoard drag preview.",
       "usage": [],
@@ -8445,7 +8445,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "KanbanBoard",
       "description": "Board with global or per-stage WIP, per-column colors and transition rules. Drag by the handle or use keyboard/menu. Column and toolbar actions are composition, with no built-in business rules.",
       "usage": [],
@@ -8505,7 +8505,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ApprovalWorkbench",
       "description": "Reusable review area, with information, progress and decision actions.",
       "usage": [],
@@ -8558,7 +8558,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Avatar",
       "description": "Visual identity of a person or entity, by image or initials.",
       "usage": [],
@@ -8604,7 +8604,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "AvatarGroup",
       "description": "Stack of avatars with a visible limit, overlap and a count of extra participants.",
       "usage": [],
@@ -8647,7 +8647,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "BrandLogo",
       "description": "Refy wordmark and symbol with sizes and display variants.",
       "usage": [],
@@ -8691,7 +8691,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "PersonCell",
       "description": "Identification of a person or entity for rows, lists and tables.",
       "usage": [],
@@ -8734,7 +8734,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Card",
       "description": "Content surface with spacing, header and elevation levels.",
       "usage": [],
@@ -8816,7 +8816,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Accordion",
       "description": "Expandable sections that reveal content when their titles are triggered.",
       "usage": [],
@@ -8886,7 +8886,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "CodeBlock",
       "description": "Code with syntax colors, monospaced font and copy of the original content.",
       "usage": [],
@@ -8958,7 +8958,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ContentCard",
       "description": "Content card with media, information and actions, in different compositions.",
       "usage": [],
@@ -9020,7 +9020,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Coverflow",
       "description": "Finite browsing of visual content with selection by identity, navigation, gesture and explicit activation.",
       "usage": [],
@@ -9069,7 +9069,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "MediaGallery",
       "description": "Media display with aspect ratios, navigation and loading or error states.",
       "usage": [],
@@ -9116,7 +9116,7 @@
       "collections": [
         "media"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "DecisionDeck",
       "description": "Sequence of decision cards with navigation, gestures and explicit actions.",
       "usage": [],
@@ -9181,7 +9181,7 @@
         "media",
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "VoiceRecorder",
       "description": "Controlled interface for recording, pause, error and a text alternative; capture, permissions and transcription are wired by the app.",
       "usage": [
@@ -9247,7 +9247,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "IntentComposer",
       "description": "Composing a request, with suggestions and processing states.",
       "usage": [],
@@ -9321,7 +9321,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Kbd",
       "description": "Visual representation of a key or shortcut combination.",
       "usage": [],
@@ -9359,7 +9359,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "AppShell",
       "description": "Application structure combining side navigation, top bar and content area.",
       "usage": [],
@@ -9408,7 +9408,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Sidebar",
       "description": "The app's side navigation, with expanded, compact and collapsed versions.",
       "usage": [],
@@ -9486,7 +9486,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Topbar",
       "description": "Top bar with path, search, tabs or segments and slots for actions; notifications, help and account are compositions by the consumer.",
       "usage": [],
@@ -9539,7 +9539,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "PageHeader",
       "description": "Page header with title, description, path and contextual actions.",
       "usage": [],
@@ -9589,7 +9589,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "SectionHeader",
       "description": "Section title with count, description and optional action.",
       "usage": [],
@@ -9636,7 +9636,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Hero",
       "description": "A page's first fold with title, accent, lead and actions; the composition comes from the theme.",
       "usage": [],
@@ -9694,7 +9694,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Section",
       "description": "Page block with text and proof side by side, stacked or in the theme's columns.",
       "usage": [],
@@ -9732,7 +9732,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "DeviceFrame",
       "description": "Browser or phone frame with the live page at the device's real width.",
       "usage": [],
@@ -9775,7 +9775,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "SiteFooter",
       "description": "Site footer with brand, link columns and credits.",
       "usage": [],
@@ -9816,7 +9816,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Divider",
       "description": "Visual separation between content groups, with optional orientation and label.",
       "usage": [],
@@ -9856,7 +9856,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "StickyBar",
       "description": "Action bar tied to the context, kept during scrolling.",
       "usage": [],
@@ -9897,7 +9897,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "StickyFooter",
       "description": "Persistent footer with actions and information provided by the application; does not validate forms.",
       "usage": [],
@@ -9934,7 +9934,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "SettingRow",
       "description": "Settings row with description, state and an associated action or control.",
       "usage": [],
@@ -9989,7 +9989,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "PlanCard",
       "description": "Comparable presentation of a plan, with features, price and a choose action.",
       "usage": [],
@@ -10056,7 +10056,7 @@
         "commerce",
         "finance"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "BillingCard",
       "description": "Billing summary and payment method, with actions provided by the application.",
       "usage": [],
@@ -10110,7 +10110,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ConnectorCard",
       "description": "State of a connection or integration, with options to connect, manage or remove.",
       "usage": [],
@@ -10162,7 +10162,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "DangerZone",
       "description": "Area for sensitive actions, with explanation and callbacks; the application provides the confirmation before running.",
       "usage": [],
@@ -10215,7 +10215,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "AlertDialog",
       "description": "Confirmation of an important action, with explicit confirm or cancel options.",
       "usage": [],
@@ -10246,7 +10246,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "AspectRatio",
       "description": "Container that keeps the aspect ratio of images, videos and other media.",
       "usage": [],
@@ -10271,7 +10271,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Bubble",
       "description": "Bubble that shows a piece of a conversation and identifies its source.",
       "usage": [],
@@ -10312,7 +10312,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Carousel",
       "description": "Sequence of navigable content, with position indicator and forward controls.",
       "usage": [],
@@ -10348,7 +10348,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Collapsible",
       "description": "Area that toggles content visibility through an expand control.",
       "usage": [],
@@ -10375,7 +10375,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ContextMenu",
       "description": "Context menu triggered on a specific area or item.",
       "usage": [],
@@ -10403,7 +10403,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "DatePicker",
       "description": "Date selection by button and calendar, with clearing; no free typing.",
       "usage": [
@@ -10440,7 +10440,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Direction",
       "description": "Container that sets the reading direction, left to right or reversed.",
       "usage": [],
@@ -10465,7 +10465,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Item",
       "description": "Content row with title, description, visuals and optional action.",
       "usage": [],
@@ -10514,7 +10514,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Label",
       "description": "Form label tied to a control by the htmlFor attribute.",
       "usage": [],
@@ -10540,7 +10540,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Marker",
       "description": "Marking a piece of text with the theme's colors and shape.",
       "usage": [],
@@ -10565,7 +10565,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Menubar",
       "description": "Bar of related menus, with options organized by purpose.",
       "usage": [],
@@ -10594,7 +10594,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "Message",
       "description": "Conversation message with identity, content, time and optional actions.",
       "usage": [],
@@ -10634,7 +10634,7 @@
       "collections": [
         "conversation"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "estavel",
       "publicName": "MessageScroller",
       "description": "Message area with scrolling and access to the latest messages.",
       "usage": [],
@@ -10666,7 +10666,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "NavigationMenu",
       "description": "Main navigation with groups and supporting content.",
       "usage": [],
@@ -10721,7 +10721,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Questionnaire",
       "description": "A sequence of questions with answer selection, navigation and completion.",
       "usage": [],
@@ -10751,7 +10751,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Resizable",
       "description": "Split of an area into resizable panels.",
       "usage": [],
@@ -10784,7 +10784,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "ScrollArea",
       "description": "Area with limited height and its own scrolling, keyboard accessible.",
       "usage": [],
@@ -10809,7 +10809,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Spinner",
       "description": "Visual indicator of an operation in progress.",
       "usage": [],
@@ -10838,7 +10838,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Trace",
       "description": "Expandable sequence of steps to show an operation's progress.",
       "usage": [],
@@ -10867,7 +10867,7 @@
       "collections": [
         "content"
       ],
-      "maturity": "nao-avaliado",
+      "maturity": "experimental",
       "publicName": "Prose",
       "description": "Typography for editorial content, including headings, paragraphs, lists, links and tables.",
       "usage": [],

@@ -102,5 +102,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { RadioGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof RadioGroup>,\n    'name' | 'label' | 'defaultValue' | 'options'\n  > = {\n    name: 'permission',\n    label: 'Permission',\n    defaultValue: 'reading',\n    options: [\n      { value: 'reading', label: 'Reading' },\n      { value: 'editing', label: 'Editing unavailable', disabled: true },\n    ],\n  };\n  return <RadioGroup {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

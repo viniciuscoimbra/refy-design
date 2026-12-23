@@ -222,5 +222,54 @@
       "description": "Inside `LocaleProvider` with \"pt-BR\": day names, hours and announcements follow the page locale.",
       "code": "import { LocaleProvider } from '@refy-design/web';\nimport { useLocale } from '@refy-design/web';\nimport { WeekCalendar } from '@refy-design/web';\nimport type { WeekCalendarEvent } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst week: WeekCalendarEvent[] = [\n  {\n    id: 'standup-mon',\n    title: 'Team standup',\n    start: '2027-01-11T09:00',\n    end: '2027-01-11T09:30',\n    tone: 'info',\n  },\n  {\n    id: 'review',\n    title: 'Design review',\n    start: '2027-01-11T10:00',\n    end: '2027-01-11T11:30',\n    detail: 'Room 2',\n  },\n  {\n    id: 'lunch',\n    title: 'Lunch with Ana',\n    start: '2027-01-12T12:00',\n    end: '2027-01-12T13:00',\n    tone: 'good',\n  },\n  {\n    id: 'interview',\n    title: 'Interview',\n    start: '2027-01-13T10:00',\n    end: '2027-01-13T11:00',\n    tone: 'warning',\n    detail: 'Video call',\n  },\n  {\n    id: 'planning',\n    title: 'Sprint planning',\n    start: '2027-01-13T10:30',\n    end: '2027-01-13T12:00',\n  },\n  {\n    id: 'one-on-one',\n    title: 'One-on-one',\n    start: '2027-01-13T11:00',\n    end: '2027-01-13T11:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'deploy',\n    title: 'Release window',\n    start: '2027-01-14T15:00',\n    end: '2027-01-14T17:00',\n    tone: 'critical',\n    locked: true,\n  },\n  {\n    id: 'focus',\n    title: 'Focus time',\n    start: '2027-01-15T14:00',\n    end: '2027-01-15T16:30',\n    tone: 'neutral',\n  },\n  {\n    id: 'demo',\n    title: 'Customer demo',\n    start: '2027-01-15T09:30',\n    end: '2027-01-15T10:15',\n    tone: 'info',\n  },\n];\nfunction EditableWeek(props: Partial<ComponentProps<typeof WeekCalendar>>) {\n  const [events, setEvents] = useState(week);\n  const locale = useLocale();\n  const [last, setLast] = useState('Drag an event, or focus it and use the arrow keys');\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <WeekCalendar\n        label=\"Team calendar\"\n        weekStart=\"2027-01-11\"\n        now=\"2027-01-13T10:40\"\n        startHour={8}\n        endHour={18}\n        step={15}\n        {...props}\n        events={events}\n        onEventChange={(event, change) => {\n          setEvents((list) =>\n            list.map((e) =>\n              e.id === event.id ? { ...e, start: change.start, end: change.end } : e,\n            ),\n          );\n          setLast(`Changed: ${event.title}`);\n        }}\n        onEventSelect={(event) => setLast(`Opened: ${event.title}`)}\n        onSlotSelect={(slot) =>\n          setLast(\n            `New event at ${new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(slot.start)}`,\n          )\n        }\n      />\n      <p\n        data-testid=\"week-calendar-log\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {last}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return (\n    <LocaleProvider locale=\"pt-BR\">\n      <EditableWeek label={undefined} />\n    </LocaleProvider>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--week-calendar-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--week-calendar-day-min-width",
+      "fallback": "104px"
+    },
+    {
+      "name": "--week-calendar-event-radius",
+      "fallback": "var(--radius-sm)"
+    },
+    {
+      "name": "--week-calendar-hour-height",
+      "fallback": "48px"
+    },
+    {
+      "name": "--week-calendar-max-height",
+      "fallback": "560px"
+    },
+    {
+      "name": "--week-calendar-now-color",
+      "fallback": "var(--critical)"
+    },
+    {
+      "name": "--week-calendar-radius",
+      "fallback": "var(--radius-md)"
+    },
+    {
+      "name": "--week-calendar-time-width",
+      "fallback": "56px"
+    },
+    {
+      "name": "--week-calendar-today-background",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--week-calendar-today-column",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--week-calendar-today-ink",
+      "fallback": "var(--on-primary, var(--surface))"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -763,5 +763,12 @@
       "description": "Zoom recomputes the axis; the brush bounds the window with the mouse or with Range from the keyboard.",
       "code": "import { D3Chart } from '@refy-design/web';\nimport type { D3ChartProps } from '@refy-design/web';\nconst exampleD3Line: D3ChartProps = {\n  type: 'line',\n  title: 'Visits by device',\n  label: 'Visits from January to June',\n  series: [\n    {\n      id: 'desktop',\n      label: 'Desktop',\n      data: [\n        {\n          x: 'Jan',\n          y: 186,\n        },\n        {\n          x: 'Feb',\n          y: 305,\n        },\n        {\n          x: 'Mar',\n          y: 237,\n        },\n        {\n          x: 'Apr',\n          y: 73,\n        },\n        {\n          x: 'May',\n          y: 209,\n        },\n        {\n          x: 'Jun',\n          y: 214,\n        },\n      ],\n    },\n    {\n      id: 'mobile',\n      label: 'Mobile',\n      data: [\n        {\n          x: 'Jan',\n          y: 80,\n        },\n        {\n          x: 'Feb',\n          y: 200,\n        },\n        {\n          x: 'Mar',\n          y: 120,\n        },\n        {\n          x: 'Apr',\n          y: 190,\n        },\n        {\n          x: 'May',\n          y: 130,\n        },\n        {\n          x: 'Jun',\n          y: 140,\n        },\n      ],\n    },\n  ],\n  curve: 'natural',\n  dots: true,\n};\nexport function Example() {\n  return <D3Chart {...exampleD3Line} zoom brush />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

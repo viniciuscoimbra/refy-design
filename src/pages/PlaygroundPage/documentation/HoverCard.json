@@ -94,5 +94,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { HoverCard } from '@refy-design/web';\nimport { Modal } from '@refy-design/web';\nimport { PersonCell } from '@refy-design/web';\nimport { useState } from 'react';\nfunction HoverCardExample() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <HoverCard\n        content={<PersonCell name=\"Ana Lima\" secondary=\"Designer · Creative team\" />}\n      >\n        <Button variant=\"ghost\" onClick={() => setOpen(true)}>\n          Ana Lima\n        </Button>\n      </HoverCard>\n      <Modal open={open} onClose={() => setOpen(false)} title=\"Ana Lima's profile\">\n        <PersonCell name=\"Ana Lima\" secondary=\"ana@example.com\" />\n        <p>Owns the library and the material reviews.</p>\n      </Modal>\n    </>\n  );\n}\nexport function Example() {\n  return <HoverCardExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

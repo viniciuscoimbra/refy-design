@@ -156,5 +156,12 @@
       "description": "",
       "code": "import { Quote } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Quote>,\n    'children' | 'author' | 'source' | 'variant'\n  > = {\n    children:\n      'The best coffee in the neighborhood, and the staff remembers your order.',\n    author: 'Bruno Lima',\n    source: 'Review on the app',\n    variant: 'pull',\n  };\n  return <Quote {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

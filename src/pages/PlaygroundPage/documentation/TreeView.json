@@ -210,5 +210,9 @@
       "description": "",
       "code": "import type { TreeNode } from '@refy-design/web';\nimport { TreeView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst files: TreeNode[] = [\n  {\n    id: 'src',\n    label: 'src',\n    children: [\n      {\n        id: 'src/components',\n        label: 'components',\n        children: [\n          { id: 'src/components/Button.tsx', label: 'Button.tsx', meta: '4 KB' },\n          { id: 'src/components/Card.tsx', label: 'Card.tsx', meta: '3 KB' },\n          { id: 'src/components/TreeView.tsx', label: 'TreeView.tsx', meta: '9 KB' },\n        ],\n      },\n      {\n        id: 'src/hooks',\n        label: 'hooks',\n        children: [{ id: 'src/hooks/useTheme.ts', label: 'useTheme.ts', meta: '1 KB' }],\n      },\n      { id: 'src/index.ts', label: 'index.ts', meta: '2 KB' },\n    ],\n  },\n  {\n    id: 'docs',\n    label: 'docs',\n    children: [{ id: 'docs/README.md', label: 'README.md', meta: '6 KB' }],\n  },\n  { id: 'package.json', label: 'package.json', meta: '2 KB' },\n  { id: 'LICENSE', label: 'LICENSE', meta: '11 KB' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof TreeView>,\n    'label' | 'items' | 'defaultExpanded' | 'defaultSelected' | 'showIcons'\n  > = {\n    label: 'Project files',\n    items: files,\n    defaultExpanded: ['src', 'src/components'],\n    defaultSelected: 'src/components/TreeView.tsx',\n    showIcons: false,\n  };\n  return <TreeView {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

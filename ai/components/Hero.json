@@ -153,5 +153,109 @@
       "description": "Margin under the title, lead line height and alignment come from the theme at any width.",
       "code": "import { Button } from '@refy-design/web';\nimport { Hero } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <ThemeProvider\n      theme={{\n        name: 'Hero layout',\n        tokens: {\n          '--hero-title-margin': '0 0 24px',\n          '--hero-lead-margin': '0 0 40px',\n          '--hero-lead-size': '18px',\n          '--hero-lead-leading': '1.625',\n          '--hero-align': 'center',\n        },\n      }}\n    >\n      <Hero\n        title=\"Find what you need nearby\"\n        lead=\"Buy and sell with people around you. Every listing shows the seller, the distance and the price before you open it.\"\n        actions={<Button variant=\"primary\">Start selling</Button>}\n      />\n    </ThemeProvider>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--hero-accent",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--hero-actions-justify",
+      "fallback": "center"
+    },
+    {
+      "name": "--hero-actions-margin",
+      "fallback": "var(--space-8, 40px)"
+    },
+    {
+      "name": "--hero-align",
+      "fallback": "center"
+    },
+    {
+      "name": "--hero-areas",
+      "fallback": "\"top\" \"title\" \"lead\" \"actions\""
+    },
+    {
+      "name": "--hero-column-gap",
+      "fallback": "var(--space-8, 48px)"
+    },
+    {
+      "name": "--hero-columns",
+      "fallback": "minmax(0, 1fr)"
+    },
+    {
+      "name": "--hero-lead-color",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--hero-lead-leading",
+      "fallback": "1.25"
+    },
+    {
+      "name": "--hero-lead-margin",
+      "fallback": "4px 0 0"
+    },
+    {
+      "name": "--hero-lead-size",
+      "fallback": "clamp(22px, 2.5vw, 36px)"
+    },
+    {
+      "name": "--hero-lead-tracking",
+      "fallback": "-0.04em"
+    },
+    {
+      "name": "--hero-lead-weight",
+      "fallback": "500"
+    },
+    {
+      "name": "--hero-media-gap",
+      "fallback": "var(--space-6)"
+    },
+    {
+      "name": "--hero-padding",
+      "fallback": "var(--space-6) 0"
+    },
+    {
+      "name": "--hero-title-case",
+      "fallback": "none"
+    },
+    {
+      "name": "--hero-title-color",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--hero-title-descender",
+      "fallback": "0.12em"
+    },
+    {
+      "name": "--hero-title-fill",
+      "fallback": "none"
+    },
+    {
+      "name": "--hero-title-leading",
+      "fallback": "1.1"
+    },
+    {
+      "name": "--hero-title-margin",
+      "fallback": "4px 0 calc(var(--hero-title-descender, 0.12em) * -1)"
+    },
+    {
+      "name": "--hero-title-size",
+      "fallback": "clamp(44px, 6.3vw, var(--text-display))"
+    },
+    {
+      "name": "--hero-title-tracking",
+      "fallback": "-0.05em"
+    },
+    {
+      "name": "--hero-title-weight",
+      "fallback": "800"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

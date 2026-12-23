@@ -233,5 +233,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { OAuthButton } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof OAuthButton>,\n    'provider' | 'status' | 'children'\n  > = {\n    provider: 'github',\n    status: 'error',\n    children: 'Try connecting to GitHub again',\n  };\n  return <OAuthButton {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

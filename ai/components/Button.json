@@ -287,5 +287,182 @@
       "description": "Border width per variant and text wrapping come from `--button-<variant>-border-width` and `--button-white-space`.",
       "code": "import { Button } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nconst PlusIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={2.2}\n    strokeLinecap=\"round\"\n  >\n    <path d=\"M12 5v14M5 12h14\" />\n  </svg>\n);\nexport function Example() {\n  return (\n    <ThemeProvider\n      theme={{\n        name: 'Button border',\n        tokens: {\n          '--button-primary-border-width': '0px',\n          '--button-border-width': '1px',\n          '--button-height-md': '36px',\n          '--button-padding-md': '16px',\n          '--button-white-space': 'normal',\n        },\n      }}\n    >\n      <div\n        style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}\n        data-testid=\"button-border\"\n      >\n        <Button variant=\"primary\" leadingIcon={PlusIcon}>\n          Sell item\n        </Button>\n        <Button variant=\"secondary\">Log in</Button>\n        <div style={{ width: 72 }}>\n          <Button variant=\"primary\" data-testid=\"button-wrap\">\n            Sell item\n          </Button>\n        </div>\n      </div>\n    </ThemeProvider>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--button-border-width",
+      "fallback": "1px"
+    },
+    {
+      "name": "--button-danger-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--button-danger-background-active",
+      "fallback": "color-mix(in srgb, var(--critical) 16%, var(--surface))"
+    },
+    {
+      "name": "--button-danger-background-hover",
+      "fallback": "var(--critical-soft)"
+    },
+    {
+      "name": "--button-danger-border",
+      "fallback": "var(--legacy-danger-line)"
+    },
+    {
+      "name": "--button-danger-border-hover",
+      "fallback": "var(--legacy-danger-line-hover)"
+    },
+    {
+      "name": "--button-danger-border-width",
+      "fallback": "var(--button-border-width, 1px)"
+    },
+    {
+      "name": "--button-danger-foreground",
+      "fallback": "var(--critical)"
+    },
+    {
+      "name": "--button-field-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--button-field-border",
+      "fallback": "var(--line)"
+    },
+    {
+      "name": "--button-field-border-hover",
+      "fallback": "var(--line-strong, var(--line))"
+    },
+    {
+      "name": "--button-field-foreground",
+      "fallback": "var(--ink-3)"
+    },
+    {
+      "name": "--button-field-weight",
+      "fallback": "var(--weight-regular)"
+    },
+    {
+      "name": "--button-ghost-background",
+      "fallback": "transparent"
+    },
+    {
+      "name": "--button-ghost-background-active",
+      "fallback": "color-mix(in srgb, var(--ink-1) 10%, transparent)"
+    },
+    {
+      "name": "--button-ghost-background-hover",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--button-ghost-border-width",
+      "fallback": "var(--button-border-width, 1px)"
+    },
+    {
+      "name": "--button-ghost-foreground",
+      "fallback": "var(--ink-2)"
+    },
+    {
+      "name": "--button-ghost-foreground-hover",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--button-height-lg",
+      "fallback": "40px"
+    },
+    {
+      "name": "--button-height-md",
+      "fallback": "34px"
+    },
+    {
+      "name": "--button-height-sm",
+      "fallback": "28px"
+    },
+    {
+      "name": "--button-padding-lg",
+      "fallback": "18px"
+    },
+    {
+      "name": "--button-padding-md",
+      "fallback": "14px"
+    },
+    {
+      "name": "--button-padding-sm",
+      "fallback": "10px"
+    },
+    {
+      "name": "--button-primary-background",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--button-primary-background-active",
+      "fallback": "var(--primary-container)"
+    },
+    {
+      "name": "--button-primary-background-hover",
+      "fallback": "var(--primary-hover, var(--primary))"
+    },
+    {
+      "name": "--button-primary-border",
+      "fallback": "transparent"
+    },
+    {
+      "name": "--button-primary-border-width",
+      "fallback": "var(--button-border-width, 1px)"
+    },
+    {
+      "name": "--button-primary-foreground",
+      "fallback": "var(--on-primary)"
+    },
+    {
+      "name": "--button-primary-foreground-active",
+      "fallback": "var(--on-primary-container)"
+    },
+    {
+      "name": "--button-primary-foreground-hover",
+      "fallback": "var(--on-primary)"
+    },
+    {
+      "name": "--button-primary-shadow",
+      "fallback": "var(--legacy-button-shadow)"
+    },
+    {
+      "name": "--button-radius",
+      "fallback": "var(--radius-default)"
+    },
+    {
+      "name": "--button-secondary-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--button-secondary-background-active",
+      "fallback": "color-mix(in srgb, var(--ink-1) 8%, var(--surface))"
+    },
+    {
+      "name": "--button-secondary-background-hover",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--button-secondary-border",
+      "fallback": "var(--legacy-line)"
+    },
+    {
+      "name": "--button-secondary-border-hover",
+      "fallback": "var(--legacy-line-strong)"
+    },
+    {
+      "name": "--button-secondary-border-width",
+      "fallback": "var(--button-border-width, 1px)"
+    },
+    {
+      "name": "--button-secondary-foreground",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--button-white-space",
+      "fallback": "nowrap"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

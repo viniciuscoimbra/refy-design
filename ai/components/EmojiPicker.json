@@ -213,5 +213,9 @@
       "description": "",
       "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ReactionsDemo() {\n  const [reactions, setReactions] = useState<Reaction[]>([\n    { emoji: '👍', count: 4, reacted: true, users: ['Ana', 'Bruno', 'Clara', 'You'] },\n    { emoji: '🎉', count: 2, users: ['Diego', 'Eva'] },\n  ]);\n  const toggle = (emoji: string) =>\n    setReactions((list) => {\n      const found = list.find((r) => r.emoji === emoji);\n      if (!found) return [...list, { emoji, count: 1, reacted: true }];\n      const count = found.count + (found.reacted ? -1 : 1);\n      return count > 0\n        ? list.map((r) =>\n            r.emoji === emoji ? { ...r, count, reacted: !r.reacted } : r,\n          )\n        : list.filter((r) => r.emoji !== emoji);\n    });\n  return (\n    <Reactions reactions={reactions} onToggle={toggle} onAdd={toggle} picker=\"full\" />\n  );\n}\nexport function Example() {\n  return <ReactionsDemo />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -94,5 +94,45 @@
       "description": "",
       "code": "import { Item } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Item\n      variant=\"plain\"\n      title=\"12 components\"\n      description=\"In development\"\n      media={\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\">\n          <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n        </svg>\n      }\n    />\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--item-description-gap",
+      "fallback": "4px"
+    },
+    {
+      "name": "--item-description-size",
+      "fallback": "var(--text-sm)"
+    },
+    {
+      "name": "--item-gap",
+      "fallback": "var(--space-3)"
+    },
+    {
+      "name": "--item-media-color",
+      "fallback": "var(--ink-3)"
+    },
+    {
+      "name": "--item-media-size",
+      "fallback": "20px"
+    },
+    {
+      "name": "--item-title-leading",
+      "fallback": "inherit"
+    },
+    {
+      "name": "--item-title-size",
+      "fallback": "inherit"
+    },
+    {
+      "name": "--item-title-weight",
+      "fallback": "bold"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

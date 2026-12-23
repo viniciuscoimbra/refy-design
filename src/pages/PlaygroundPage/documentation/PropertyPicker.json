@@ -193,5 +193,22 @@
       "description": "`disabled` turns off the whole row; a property can also be turned off alone.",
       "code": "import { PropertyPicker } from '@refy-design/web';\nimport type { PropertyPickerProperty } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst properties: PropertyPickerProperty[] = [\n  {\n    id: 'status',\n    type: 'status',\n    label: 'Status',\n    shortcut: 's',\n    options: [\n      { value: 'backlog', label: 'Backlog', tone: 'neutral', shortcut: '1' },\n      { value: 'todo', label: 'Todo', tone: 'info', shortcut: '2' },\n      { value: 'progress', label: 'In progress', tone: 'warn', shortcut: '3' },\n      { value: 'review', label: 'In review', tone: 'ok', shortcut: '4' },\n      { value: 'done', label: 'Done', tone: 'good', shortcut: '5' },\n      { value: 'canceled', label: 'Canceled', tone: 'critical', shortcut: '6' },\n    ],\n  },\n  { id: 'priority', type: 'priority', label: 'Priority', shortcut: 'p' },\n  {\n    id: 'assignee',\n    type: 'assignee',\n    label: 'Assignee',\n    shortcut: 'a',\n    options: [\n      { value: 'ada', label: 'Ada Moreno', keywords: 'ada@example.com' },\n      { value: 'sam', label: 'Sam Okafor', keywords: 'sam@example.com' },\n      { value: 'lee', label: 'Lee Tanaka', keywords: 'lee@example.com' },\n      { value: 'rui', label: 'Rui Costa', keywords: 'rui@example.com' },\n    ],\n  },\n  { id: 'due', type: 'date', label: 'Due date', shortcut: 'd' },\n  {\n    id: 'labels',\n    type: 'label',\n    label: 'Labels',\n    shortcut: 'l',\n    options: [\n      { value: 'bug', label: 'Bug', tone: 'critical' },\n      { value: 'feature', label: 'Feature', tone: 'info' },\n      { value: 'design', label: 'Design', tone: 'ok' },\n      { value: 'docs', label: 'Docs', tone: 'neutral' },\n    ],\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof PropertyPicker>,\n    'label' | 'properties' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Locked issue',\n    properties: properties.slice(0, 3),\n    defaultValue: { status: 'done', priority: 'low', assignee: 'sam' },\n    disabled: true,\n  };\n  return <PropertyPicker {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--property-picker-gap",
+      "fallback": "var(--space-1)"
+    },
+    {
+      "name": "--property-picker-height",
+      "fallback": "28px"
+    },
+    {
+      "name": "--property-picker-radius",
+      "fallback": "var(--radius-md)"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

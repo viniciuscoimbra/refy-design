@@ -186,5 +186,9 @@
       "description": "",
       "code": "import type { SortableItem } from '@refy-design/web';\nimport { SortableList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst tasks: SortableItem[] = [\n  { id: 'brief', label: 'Write the brief' },\n  { id: 'research', label: 'Interview five users' },\n  { id: 'sketch', label: 'Sketch the first screens' },\n  { id: 'review', label: 'Review with the team' },\n  { id: 'prototype', label: 'Build the prototype' },\n  { id: 'test', label: 'Run the usability test' },\n  { id: 'report', label: 'Share the findings' },\n  { id: 'plan', label: 'Plan the next sprint' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SortableList>,\n    'label' | 'items' | 'disabled'\n  > = { label: 'Tasks', items: tasks, disabled: true };\n  return <SortableList {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

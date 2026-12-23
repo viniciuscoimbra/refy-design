@@ -204,5 +204,62 @@
       "description": "In the page flow, for a preview or a card.",
       "code": "import { MiniPlayer } from '@refy-design/web';\nimport type { MiniPlayerTrack } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  coverPlaylist: 'https://refy.design/demo/capa-playlist.webp',\n};\nconst media = {\n  tones: 'https://refy.design/demo/tons.mp3',\n};\nconst queue: MiniPlayerTrack[] = [\n  {\n    id: 'tones',\n    title: 'Four tones',\n    artist: 'Sound check',\n    artwork: photos.coverPlaylist,\n    src: media.tones,\n    duration: 10,\n  },\n  {\n    id: 'coast',\n    title: 'Morning on the coast',\n    artist: 'Field recordings',\n    artwork: photos.coverCoast,\n    duration: 214,\n  },\n  {\n    id: 'plateau',\n    title: 'High plateau',\n    artist: 'Field recordings',\n    artwork: photos.coverPlateau,\n    duration: 187,\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof MiniPlayer>,\n    'track' | 'position' | 'onNext' | 'onPrevious'\n  > = {\n    track: queue[2],\n    position: 'static',\n    onNext: () => undefined,\n    onPrevious: () => undefined,\n  };\n  return <MiniPlayer {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--mini-player-artwork-radius",
+      "fallback": "var(--radius-sm)"
+    },
+    {
+      "name": "--mini-player-artwork-size",
+      "fallback": "44px"
+    },
+    {
+      "name": "--mini-player-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--mini-player-border",
+      "fallback": "var(--line)"
+    },
+    {
+      "name": "--mini-player-border-width",
+      "fallback": "1px"
+    },
+    {
+      "name": "--mini-player-height",
+      "fallback": "64px"
+    },
+    {
+      "name": "--mini-player-play-background",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--mini-player-play-ink",
+      "fallback": "var(--on-primary)"
+    },
+    {
+      "name": "--mini-player-progress-color",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--mini-player-progress-height",
+      "fallback": "2px"
+    },
+    {
+      "name": "--mini-player-shadow",
+      "fallback": "var(--elev-2)"
+    },
+    {
+      "name": "--mini-player-track-color",
+      "fallback": "var(--surface-container-high, var(--line))"
+    },
+    {
+      "name": "--mini-player-z",
+      "fallback": "6"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

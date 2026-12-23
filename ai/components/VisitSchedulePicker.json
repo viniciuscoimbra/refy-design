@@ -149,5 +149,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { SchedulePicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst july23 = new Date(2026, 6, 23);\nconst selected = {\n  '2026-07-23': ['09:00', '09:30', '10:00', '10:30'],\n  '2026-07-24': ['08:00', '08:30', '15:00', '15:30'],\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SchedulePicker>,\n    'defaultActiveDate' | 'minDate' | 'maxDate' | 'defaultValue' | 'disabled'\n  > = {\n    defaultActiveDate: july23,\n    minDate: new Date(2026, 6, 21),\n    maxDate: new Date(2026, 7, 31),\n    defaultValue: selected,\n    disabled: true,\n  };\n  return <SchedulePicker {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

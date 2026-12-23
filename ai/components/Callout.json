@@ -192,5 +192,65 @@
       "description": "Closes with a transition (motion token) and unmounts; `onDismiss` notifies the app.",
       "code": "import { Callout } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst iconInfo = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <circle cx=\"12\" cy=\"12\" r=\"10\" />\n    <path d=\"M12 16v-4M12 8h.01\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Callout>,\n    'tone' | 'icon' | 'title' | 'children' | 'dismissible'\n  > = {\n    tone: 'info',\n    icon: iconInfo,\n    title: 'Tip: drag columns to reorder',\n    children: 'This notice fades out when closed; reload the story to see it again.',\n    dismissible: true,\n  };\n  return (\n    <div style={{ maxWidth: 560 }}>\n      <Callout {...args} />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--callout-description-gap",
+      "fallback": "2px"
+    },
+    {
+      "name": "--callout-description-size",
+      "fallback": "var(--text-xs)"
+    },
+    {
+      "name": "--callout-gap",
+      "fallback": "var(--space-3)"
+    },
+    {
+      "name": "--callout-icon-size",
+      "fallback": "var(--space-8)"
+    },
+    {
+      "name": "--callout-note-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--callout-note-icon-background",
+      "fallback": "color-mix(in srgb, var(--ink-1) 7%, transparent)"
+    },
+    {
+      "name": "--callout-note-icon-color",
+      "fallback": "var(--ink-3)"
+    },
+    {
+      "name": "--callout-padding",
+      "fallback": "var(--space-4)"
+    },
+    {
+      "name": "--callout-radius",
+      "fallback": "var(--radius-lg-token)"
+    },
+    {
+      "name": "--callout-success-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--callout-success-border",
+      "fallback": "var(--line-soft)"
+    },
+    {
+      "name": "--callout-success-icon-background",
+      "fallback": "transparent"
+    },
+    {
+      "name": "--callout-success-icon-color",
+      "fallback": "var(--good)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -213,5 +213,9 @@
       "description": "",
       "code": "import { KeyValueEditor } from '@refy-design/web';\nimport type { KeyValuePair } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst variables: KeyValuePair[] = [\n  { key: 'DATABASE_URL', value: 'postgres://app:example@db.internal:5432/app' },\n  { key: 'API_BASE_URL', value: 'https://api.example.com', secret: false },\n  { key: 'SESSION_SECRET', value: 'change-me-in-production' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof KeyValueEditor>,\n    'label' | 'defaultValue' | 'allowExport' | 'readOnly'\n  > = {\n    label: 'Inherited from the team',\n    defaultValue: variables,\n    allowExport: true,\n    readOnly: true,\n  };\n  return <KeyValueEditor {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

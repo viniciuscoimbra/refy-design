@@ -215,5 +215,74 @@
       "description": "Single days turned off with `isDateDisabled`, such as holidays: they stay focusable, are read as unavailable and cannot be picked.",
       "code": "import { Calendar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Calendar>,\n    'mode' | 'defaultMonth' | 'isDateDisabled'\n  > = {\n    mode: 'single',\n    defaultMonth: new Date(2027, 2, 1),\n    isDateDisabled: (date: Date) =>\n      date.getDay() === 0 || [8, 19].includes(date.getDate()),\n  };\n  return <Calendar {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--calendar-border-width",
+      "fallback": "var(--surface-border-width, 1px)"
+    },
+    {
+      "name": "--calendar-control-radius",
+      "fallback": "7px"
+    },
+    {
+      "name": "--calendar-day-aspect",
+      "fallback": "1 / 1"
+    },
+    {
+      "name": "--calendar-day-radius",
+      "fallback": "var(--radius-pill)"
+    },
+    {
+      "name": "--calendar-day-size",
+      "fallback": "30px"
+    },
+    {
+      "name": "--calendar-label-align",
+      "fallback": "center"
+    },
+    {
+      "name": "--calendar-label-order",
+      "fallback": "initial"
+    },
+    {
+      "name": "--calendar-max-width",
+      "fallback": "100%"
+    },
+    {
+      "name": "--calendar-month-size",
+      "fallback": "var(--text-base)"
+    },
+    {
+      "name": "--calendar-month-width",
+      "fallback": "252px"
+    },
+    {
+      "name": "--calendar-nav-border-width",
+      "fallback": "var(--surface-border-width, 1px)"
+    },
+    {
+      "name": "--calendar-nav-size",
+      "fallback": "30px"
+    },
+    {
+      "name": "--calendar-padding",
+      "fallback": "14px"
+    },
+    {
+      "name": "--calendar-weekday-font",
+      "fallback": "var(--font-mono, \"Geist Mono\", monospace)"
+    },
+    {
+      "name": "--calendar-weekday-size",
+      "fallback": "10px"
+    },
+    {
+      "name": "--calendar-wrap",
+      "fallback": "wrap"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -149,5 +149,45 @@
       "description": "",
       "code": "import { Card } from '@refy-design/web';\nimport { Section } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Section>, 'layout' | 'children'> = {\n    layout: 'columns',\n    children: [\n      <Card key=\"a\">First</Card>,\n      <Card key=\"b\">Second</Card>,\n      <Card key=\"c\">Third</Card>,\n    ],\n  };\n  return <Section {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--section-columns",
+      "fallback": "repeat(3, minmax(0, 1fr))"
+    },
+    {
+      "name": "--section-columns-gap",
+      "fallback": "var(--space-4, 16px)"
+    },
+    {
+      "name": "--section-gap",
+      "fallback": "var(--space-10, 56px)"
+    },
+    {
+      "name": "--section-order-1",
+      "fallback": "0"
+    },
+    {
+      "name": "--section-order-2",
+      "fallback": "1"
+    },
+    {
+      "name": "--section-order-3",
+      "fallback": "2"
+    },
+    {
+      "name": "--section-order-4",
+      "fallback": "3"
+    },
+    {
+      "name": "--section-stacked-gap",
+      "fallback": "var(--space-8, 32px)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

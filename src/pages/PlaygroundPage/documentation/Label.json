@@ -116,5 +116,12 @@
       "description": "",
       "code": "import { Input } from '@refy-design/web';\nimport { Label } from '@refy-design/web';\nimport { useId } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction LabelExample() {\n  const id = useId();\n  return (\n    <div style={stack}>\n      <Label htmlFor={id}>Display name</Label>\n      <Input id={id} placeholder=\"Your name\" />\n    </div>\n  );\n}\nexport function Example() {\n  return <LabelExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

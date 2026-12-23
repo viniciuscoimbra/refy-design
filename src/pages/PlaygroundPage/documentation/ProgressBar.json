@@ -169,5 +169,12 @@
       "description": "`indeterminate`: continuous loading without a known percentage; the fill slides in a loop. Accessibility: `aria-busy`, no `aria-valuenow`. With `prefers-reduced-motion`, the animation stops and the track is filled at half opacity.",
       "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ProgressBar>,\n    'value' | 'tone' | 'size' | 'indeterminate'\n  > = { value: 49, tone: 'primary', size: 'md', indeterminate: true };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} aria-label=\"Loading\" />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

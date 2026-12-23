@@ -306,5 +306,33 @@
       "description": "Padding, gap and icon size come from `--chip-padding-inline`, `--chip-gap` and `--chip-icon-size`.",
       "code": "import { Chip } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <ThemeProvider\n      theme={{\n        name: 'Chip measures',\n        tokens: {\n          '--chip-padding-inline': '16px',\n          '--chip-gap': '8px',\n          '--chip-icon-size': '16px',\n        },\n      }}\n    >\n      <div\n        style={{ display: 'flex', gap: 'var(--space-2)' }}\n        data-testid=\"chip-measures\"\n      >\n        <Chip\n          leadingIcon={\n            <svg\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth={2}\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n            >\n              <path d=\"M3 9.5 12 3l9 6.5V21H3z\" />\n            </svg>\n          }\n        >\n          Houses\n        </Chip>\n        <Chip\n          leadingIcon={\n            <svg\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth={2}\n              strokeLinecap=\"round\"\n              strokeLinejoin=\"round\"\n            >\n              <path d=\"M3 9.5 12 3l9 6.5V21H3z\" />\n            </svg>\n          }\n          selected\n        >\n          Apartments\n        </Chip>\n      </div>\n    </ThemeProvider>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--chip-gap",
+      "fallback": "6px"
+    },
+    {
+      "name": "--chip-height",
+      "fallback": "30px"
+    },
+    {
+      "name": "--chip-icon-size",
+      "fallback": "14px"
+    },
+    {
+      "name": "--chip-padding-inline",
+      "fallback": "10px"
+    },
+    {
+      "name": "--chip-radius",
+      "fallback": "var(--radius-pill)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

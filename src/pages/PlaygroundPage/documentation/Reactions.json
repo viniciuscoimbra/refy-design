@@ -217,5 +217,9 @@
       "description": "",
       "code": "import type { Reaction } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nimport { useState } from 'react';\nconst ME = 'You';\nfunction useReactions(initial: Reaction[]) {\n  const [list, setList] = useState(initial);\n  const toggle = (emoji: string) =>\n    setList((items) =>\n      items\n        .map((r) =>\n          r.emoji === emoji\n            ? {\n                ...r,\n                reacted: !r.reacted,\n                count: r.count + (r.reacted ? -1 : 1),\n                users: r.reacted\n                  ? r.users?.filter((u) => u !== ME)\n                  : [ME, ...(r.users ?? [])],\n              }\n            : r,\n        )\n        .filter((r) => r.count > 0),\n    );\n  const add = (emoji: string) =>\n    setList((items) =>\n      items.some((r) => r.emoji === emoji)\n        ? items.map((r) =>\n            r.emoji === emoji && !r.reacted\n              ? {\n                  ...r,\n                  reacted: true,\n                  count: r.count + 1,\n                  users: [ME, ...(r.users ?? [])],\n                }\n              : r,\n          )\n        : [...items, { emoji, count: 1, reacted: true, users: [ME] }],\n    );\n  return { list, toggle, add };\n}\nexport function Example() {\n  const { list, toggle, add } = useReactions([\n    { emoji: '✅', count: 3, users: ['Ana', 'Bruno', 'Clara'] },\n  ]);\n  return (\n    <Reactions\n      reactions={list}\n      onToggle={toggle}\n      onAdd={add}\n      options={['✅', '❌', '👀', '🙋']}\n      label=\"Votes\"\n    />\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

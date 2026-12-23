@@ -151,5 +151,12 @@
       "description": "",
       "code": "import { ComparisonTable } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ComparisonTable>,\n    'caption' | 'options' | 'highlight' | 'rows'\n  > = {\n    caption: 'Plan comparison',\n    options: ['Starter', 'Team', 'Business'],\n    highlight: 1,\n    rows: [\n      { feature: 'Price per month', values: ['Free', '$ 12', '$ 29'] },\n      { feature: 'Projects', values: ['3', 'Unlimited', 'Unlimited'] },\n      { feature: 'Custom theme', values: [false, true, true] },\n      {\n        feature: 'Single sign-on',\n        hint: 'SAML and OIDC',\n        values: [false, false, true],\n      },\n      { feature: 'Support', values: ['Community', 'Email', 'Priority'] },\n    ],\n  };\n  return <ComparisonTable {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

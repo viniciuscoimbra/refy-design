@@ -255,5 +255,12 @@
       "description": "On an inverted panel (usage hero): tokens flip via data-theme on the container.",
       "code": "import { Stat } from '@refy-design/web';\nimport { StatGroup } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      data-theme=\"dark\"\n      style={{\n        background: 'var(--surface-container-low)',\n        borderRadius: 'var(--radius-xl)',\n        padding: 'var(--space-6)',\n        maxWidth: 640,\n      }}\n    >\n      <StatGroup>\n        <Stat\n          size=\"lg\"\n          label=\"Total available balance\"\n          value=\"3.700\"\n          unit=\"credits\"\n          description=\"2,500 from the Pro plan · 1,200 saved\"\n        />\n        <Stat\n          size=\"lg\"\n          label=\"Used this cycle\"\n          value=\"800\"\n          unit=\"/ 2.500\"\n          description=\"8 standard analyses · 0 syntheses\"\n        />\n        <Stat\n          size=\"lg\"\n          label=\"Extra packs\"\n          value=\"2.000\"\n          unit=\"restantes\"\n          description=\"2,000 cr pack · bought May 2\"\n        />\n      </StatGroup>\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

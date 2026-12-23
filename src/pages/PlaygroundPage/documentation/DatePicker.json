@@ -101,5 +101,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { DatePicker } from '@refy-design/web';\nexport function Example() {\n  return (\n    <DatePicker label=\"Review date\" defaultValue={new Date(2026, 6, 23)} disabled />\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

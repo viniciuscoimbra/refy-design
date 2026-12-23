@@ -219,5 +219,12 @@
       "description": "Disabled.",
       "code": "import { Slider } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Slider>,\n    'label' | 'defaultValue' | 'formatValue' | 'disabled'\n  > = {\n    label: 'Detail level',\n    defaultValue: 35,\n    formatValue: (v: number) => `${v}%`,\n    disabled: true,\n  };\n  return <Slider {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

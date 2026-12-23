@@ -161,5 +161,12 @@
       "description": "",
       "code": "import { KanbanCard } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof KanbanCard>, 'item'> = {\n    item: {\n      id: 'simple',\n      title: 'Organize references',\n      description: 'Set the next step.',\n    },\n  };\n  return <KanbanCard {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

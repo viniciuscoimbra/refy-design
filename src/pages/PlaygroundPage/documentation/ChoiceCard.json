@@ -179,5 +179,12 @@
       "description": "",
       "code": "import { ChoiceCard } from '@refy-design/web';\nimport { ChoiceCardGroup } from '@refy-design/web';\nexport function Example() {\n  return (\n    <ChoiceCardGroup label=\"Analysis plan\" defaultValue=\"default\">\n      <ChoiceCard value=\"default\" title=\"Default\" description=\"Full site analysis.\" />\n      <ChoiceCard value=\"quick\" title=\"Quick\" description=\"Main pages only.\" />\n      <ChoiceCard\n        value=\"deep\"\n        title=\"Deep\"\n        description=\"Available on the Growth plan.\"\n        disabled\n      />\n    </ChoiceCardGroup>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

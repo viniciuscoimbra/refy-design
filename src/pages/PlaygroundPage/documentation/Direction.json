@@ -110,5 +110,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Direction } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction DirectionExample() {\n  const [dir, setDir] = useState<'ltr' | 'rtl'>('ltr');\n  return (\n    <div style={stack}>\n      <div>\n        <Button onClick={() => setDir('ltr')} aria-pressed={dir === 'ltr'}>\n          Left to right\n        </Button>\n        <Button onClick={() => setDir('rtl')} aria-pressed={dir === 'rtl'}>\n          Right to left\n        </Button>\n      </div>\n      <Direction dir={dir}>\n        <p>Home / Library / Material</p>\n        <Input label=\"Material name\" placeholder=\"Write a name\" />\n      </Direction>\n    </div>\n  );\n}\nexport function Example() {\n  return <DirectionExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -109,5 +109,12 @@
       "description": "",
       "code": "import { Marker } from '@refy-design/web';\nfunction MarkerExample() {\n  return (\n    <p>\n      {'Quickly find the passages '}\n      <Marker>that matter for the decision</Marker> without losing the context of the\n      content.\n    </p>\n  );\n}\nexport function Example() {\n  return <MarkerExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

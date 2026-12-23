@@ -107,5 +107,12 @@
       "description": "",
       "code": "import { AlertDialog } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { useState } from 'react';\nfunction AlertDialogExample() {\n  const [open, setOpen] = useState(false),\n    [removed, setRemoved] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)} disabled={removed}>\n        Remove material\n      </Button>\n      <AlertDialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Remove this material?\"\n        confirmLabel=\"Remove\"\n        destructive\n        onConfirm={() => {\n          setRemoved(true);\n          setOpen(false);\n        }}\n      >\n        The sample material will be removed from this session.\n      </AlertDialog>\n      {removed && (\n        <>\n          <p role=\"status\">Material removed.</p>\n          <Button onClick={() => setRemoved(false)}>Restore material</Button>\n        </>\n      )}\n    </>\n  );\n}\nexport function Example() {\n  return <AlertDialogExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

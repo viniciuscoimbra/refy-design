@@ -143,5 +143,12 @@
       "description": "",
       "code": "import { KeyValueList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst order = [\n  { label: 'Placed on', value: 'Nov 21, 2026' },\n  { label: 'Delivery', value: 'Standard', hint: '3 to 5 business days' },\n  { label: 'Payment', value: 'Card ending in 4821' },\n  { label: 'Total', value: '$ 184.90' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof KeyValueList>,\n    'items' | 'title' | 'dividers'\n  > = { items: order, title: undefined, dividers: false };\n  return <KeyValueList {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

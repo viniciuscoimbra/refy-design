@@ -208,5 +208,12 @@
       "description": "",
       "code": "import { SplitButton } from '@refy-design/web';\nimport { useState } from 'react';\nfunction download(text: string, name: string) {\n  const url = URL.createObjectURL(\n    new Blob([text], { type: 'text/plain;charset=utf-8' }),\n  );\n  const link = document.createElement('a');\n  link.href = url;\n  link.download = name;\n  link.click();\n  URL.revokeObjectURL(url);\n}\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction SplitButtonExample() {\n  const [status, setStatus] = useState('');\n  const exportFile = (format: string) => {\n    download(\n      format === 'JSON'\n        ? JSON.stringify({ materials: ['Content guide', 'Visual references'] }, null, 2)\n        : 'material\\nContent guide\\nVisual references',\n      `materials.${format.toLowerCase()}`,\n    );\n    setStatus(`${format} file ready to download.`);\n  };\n  return (\n    <div style={stack}>\n      <SplitButton\n        label=\"Export\"\n        options={['CSV', 'JSON'].map((format) => ({\n          id: format,\n          label: format,\n          onSelect: () => exportFile(format),\n        }))}\n      />\n      <p role=\"status\">\n        {status || 'Choose the format and export the local materials.'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <SplitButtonExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

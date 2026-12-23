@@ -67,5 +67,9 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Message } from '@refy-design/web';\nimport { MessageScroller } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction MessageScrollerExample() {\n  const [messages, setMessages] = useState(\n    Array.from({ length: 8 }, (_, i) => `Project update ${i + 1}.`),\n  );\n  return (\n    <div style={stack}>\n      <MessageScroller>\n        {messages.map((text, i) => (\n          <Message\n            key={i}\n            author={i % 3 === 1 ? 'You' : 'Ana Lima'}\n            initials={i % 3 === 1 ? 'VC' : 'AL'}\n            time={`10:${String(30 + i).padStart(2, '0')}`}\n            side={i % 3 === 1 ? 'end' : 'start'}\n          >\n            {text}\n          </Message>\n        ))}\n      </MessageScroller>\n      <Button\n        onClick={() =>\n          setMessages((rows) => [...rows, `Project update ${rows.length + 1}.`])\n        }\n      >\n        New message\n      </Button>\n    </div>\n  );\n}\nexport function Example() {\n  return <MessageScrollerExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

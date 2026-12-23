@@ -155,5 +155,12 @@
       "description": "",
       "code": "import { AudioPlayer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst media = {\n  tones: 'https://refy.design/demo/tons.mp3',\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof AudioPlayer>,\n    'src' | 'title' | 'description' | 'artwork' | 'duration'\n  > = {\n    src: media.tones,\n    title: 'Four tones',\n    description: 'Voice note from Bruno',\n    artwork: undefined,\n    duration: 10,\n  };\n  return <AudioPlayer {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

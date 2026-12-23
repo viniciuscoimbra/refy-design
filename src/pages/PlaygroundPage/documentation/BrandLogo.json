@@ -176,5 +176,21 @@
       "description": "Symbol only, for narrow spaces like the closed side bar. The color comes from `--brand-mark`.",
       "code": "import { BrandLogo } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof BrandLogo>, 'size' | 'symbol' | 'markOnly'> = {\n    size: 'md',\n    symbol: true,\n    markOnly: true,\n  };\n  return <BrandLogo {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--brand-logo-font",
+      "fallback": "var(--font-mono)"
+    },
+    {
+      "name": "--brand-logo-gap",
+      "fallback": "0.27em"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

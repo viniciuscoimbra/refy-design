@@ -209,5 +209,30 @@
       "description": "Prefix color and field font come from `--input-prefix-color` and `--field-font-family`.",
       "code": "import { Input } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst SearchIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.8}\n    strokeLinecap=\"round\"\n  >\n    <circle cx=\"11\" cy=\"11\" r=\"7\" />\n    <path d=\"m21 21-4.3-4.3\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Input>, 'label' | 'placeholder' | 'block'> = {\n    label: 'Workspace name',\n    placeholder: 'Example team',\n    block: true,\n  };\n  return (\n    <ThemeProvider\n      theme={{\n        name: 'Search field',\n        tokens: {\n          '--input-prefix-color': 'var(--ink-4)',\n          '--field-font-family': 'system-ui, sans-serif',\n        },\n      }}\n    >\n      <div data-testid=\"input-measures\">\n        <Input\n          {...args}\n          label=\"Search\"\n          prefix={SearchIcon}\n          placeholder=\"Bikes, sofas, phones\"\n        />\n      </div>\n    </ThemeProvider>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--input-affix-icon-size",
+      "fallback": "14px"
+    },
+    {
+      "name": "--input-icon-prefix-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--input-icon-prefix-border",
+      "fallback": "var(--line)"
+    },
+    {
+      "name": "--input-icon-prefix-gap",
+      "fallback": "var(--space-3)"
+    },
+    {
+      "name": "--input-prefix-color",
+      "fallback": "var(--ink-2)"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

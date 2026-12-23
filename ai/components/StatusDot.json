@@ -142,5 +142,9 @@
       "description": "",
       "code": "import { StatusDot } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n      <StatusDot tone=\"good\">Connected · primary</StatusDot>\n      <StatusDot tone=\"ok\">Synced</StatusDot>\n      <StatusDot tone=\"warn\">Warning</StatusDot>\n      <StatusDot tone=\"critical\">Connection failed</StatusDot>\n      <StatusDot tone=\"info\">Under review</StatusDot>\n      <StatusDot tone=\"neutral\">Inactive</StatusDot>\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

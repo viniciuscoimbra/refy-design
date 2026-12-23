@@ -159,5 +159,12 @@
       "description": "",
       "code": "import { FollowUp } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof FollowUp>,\n    'suggestions' | 'onSelect' | 'disabled'\n  > = {\n    suggestions: [\n      'Compare with last month',\n      'Show only paid orders',\n      { label: 'Export as a table', message: 'Export these orders as a table' },\n    ],\n    onSelect: () => {},\n    disabled: true,\n  };\n  return <FollowUp {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

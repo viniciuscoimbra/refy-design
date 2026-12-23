@@ -212,5 +212,9 @@
       "description": "",
       "code": "import { FilterBar } from '@refy-design/web';\nimport type { FilterBarItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"1.9\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst basic: FilterBarItem[] = [\n  { id: 'free-cancel', label: 'Free cancellation', active: true },\n  {\n    id: 'price',\n    label: 'Price',\n    value: 'up to $500',\n    content: <p style={{ margin: 0 }}>Price range goes here.</p>,\n  },\n  { id: 'instant', label: 'Instant book' },\n  {\n    id: 'wifi',\n    label: 'Wi-Fi',\n    icon: icon(\n      'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01',\n    ),\n  },\n  { id: 'pool', label: 'Pool' },\n  { id: 'pets', label: 'Pets allowed' },\n  { id: 'parking', label: 'Free parking' },\n  { id: 'kitchen', label: 'Kitchen' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof FilterBar>,\n    | 'label'\n    | 'filters'\n    | 'onToggle'\n    | 'onClear'\n    | 'moreFilters'\n    | 'resultCount'\n    | 'sticky'\n  > = {\n    label: 'Filter stays',\n    filters: basic,\n    onToggle: () => {},\n    onClear: () => {},\n    moreFilters: <p style={{ margin: 0 }}>All filters go here.</p>,\n    resultCount: 128,\n    sticky: true,\n  };\n  return <FilterBar {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

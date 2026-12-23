@@ -110,5 +110,12 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Spinner } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction SpinnerExample() {\n  const [loading, setLoading] = useState(true);\n  return (\n    <div style={stack}>\n      {loading ? (\n        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n          <Spinner /> Preparing materials\n        </span>\n      ) : (\n        <p role=\"status\">Materials ready.</p>\n      )}\n      <Button onClick={() => setLoading(!loading)}>\n        {loading ? 'Finish example' : 'Restart loading'}\n      </Button>\n    </div>\n  );\n}\nexport function Example() {\n  return <SpinnerExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

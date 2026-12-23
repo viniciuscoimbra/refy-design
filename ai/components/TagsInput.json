@@ -233,5 +233,9 @@
       "description": "",
       "code": "import { TagsInput } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <TagsInput\n        label=\"Topics\"\n        defaultValue={['travel']}\n        error=\"Add at least two topics\"\n      />\n      <TagsInput label=\"Locked\" defaultValue={['finance', 'q4']} disabled />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

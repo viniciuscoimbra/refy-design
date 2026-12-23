@@ -69,5 +69,61 @@
       "description": "",
       "code": "import { NavigationMenu } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction NavigationMenuExample() {\n  const [active, setActive] = useState('overview');\n  return (\n    <div style={stack}>\n      <NavigationMenu\n        activeId={active}\n        onNavigate={setActive}\n        items={[\n          { id: 'overview', label: 'Overview' },\n          { id: 'library', label: 'Library' },\n          {\n            id: 'resources',\n            label: 'Resources',\n            entries: [\n              { id: 'guides', label: 'Guides' },\n              { id: 'templates', label: 'Templates' },\n            ],\n          },\n        ]}\n      />\n      <h3>\n        {\n          (\n            {\n              overview: 'Project overview',\n              library: 'Library materials',\n              guides: 'Usage guides',\n              templates: 'Available templates',\n            } as Record<string, string>\n          )[active]\n        }\n      </h3>\n    </div>\n  );\n}\nexport function Example() {\n  return <NavigationMenuExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--navigation-menu-active-color",
+      "fallback": "var(--button-ghost-foreground, var(--ink-2))"
+    },
+    {
+      "name": "--navigation-menu-active-weight",
+      "fallback": "var(--navigation-menu-item-weight, var(--control-font-weight, var(--weight-semi)))"
+    },
+    {
+      "name": "--navigation-menu-font-size",
+      "fallback": "var(--control-font-size, var(--text-sm))"
+    },
+    {
+      "name": "--navigation-menu-gap",
+      "fallback": "var(--space-2)"
+    },
+    {
+      "name": "--navigation-menu-height",
+      "fallback": "auto"
+    },
+    {
+      "name": "--navigation-menu-indicator-inset",
+      "fallback": "0px"
+    },
+    {
+      "name": "--navigation-menu-indicator-size",
+      "fallback": "0px"
+    },
+    {
+      "name": "--navigation-menu-item-color",
+      "fallback": "var(--button-ghost-foreground, var(--ink-2))"
+    },
+    {
+      "name": "--navigation-menu-item-height",
+      "fallback": "var(--button-height-md, 34px)"
+    },
+    {
+      "name": "--navigation-menu-item-padding-inline",
+      "fallback": "var(--button-padding-md, 14px)"
+    },
+    {
+      "name": "--navigation-menu-item-radius",
+      "fallback": "var(--button-radius, var(--radius-default))"
+    },
+    {
+      "name": "--navigation-menu-item-weight",
+      "fallback": "var(--control-font-weight, var(--weight-semi))"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

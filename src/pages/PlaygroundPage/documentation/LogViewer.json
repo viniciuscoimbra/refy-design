@@ -295,5 +295,26 @@
       "description": "",
       "code": "import { LogViewer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof LogViewer>,\n    | 'label'\n    | 'entries'\n    | 'groups'\n    | 'height'\n    | 'defaultWrap'\n    | 'showTimestamps'\n    | 'defaultLevels'\n  > = {\n    label: 'Build log',\n    entries: [\n      {\n        level: 'info',\n        text: 'Starting the build of the documentation site with the default theme and every locale enabled',\n      },\n      { level: 'debug', text: 'Reading the configuration file' },\n      {\n        level: 'warn',\n        text: 'The image docs/hero.png is 2.4 MB; images over 1 MB slow down the first visit on mobile connections. Consider compressing it.',\n      },\n      {\n        level: 'error',\n        text: 'Error: the page /guides/start links to /guides/setup, which does not exist. Fix the link or add the page before publishing.',\n      },\n      { level: 'info', text: 'Build finished with 1 error and 1 warning' },\n    ],\n    groups: undefined,\n    height: 360,\n    defaultWrap: true,\n    showTimestamps: false,\n    defaultLevels: ['info', 'warn', 'error'],\n  };\n  return <LogViewer {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--log-viewer-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--log-viewer-border",
+      "fallback": "var(--line)"
+    },
+    {
+      "name": "--log-viewer-font-size",
+      "fallback": "var(--text-xs)"
+    },
+    {
+      "name": "--log-viewer-radius",
+      "fallback": "var(--radius-default)"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

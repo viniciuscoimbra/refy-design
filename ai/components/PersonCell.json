@@ -166,5 +166,12 @@
       "description": "",
       "code": "import { Avatar } from '@refy-design/web';\nimport { PersonCell } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 260 }}>\n      <PersonCell\n        size=\"sm\"\n        avatar={<Avatar size=\"xs\" initials=\"JM\" seed=\"João Mendes\" />}\n        name=\"João Mendes\"\n        secondary=\"owner\"\n      />\n      <PersonCell\n        size=\"sm\"\n        avatar={<Avatar size=\"xs\" initials=\"MS\" seed=\"Marina Salgado\" />}\n        name=\"Marina Salgado\"\n        secondary=\"dona\"\n      />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

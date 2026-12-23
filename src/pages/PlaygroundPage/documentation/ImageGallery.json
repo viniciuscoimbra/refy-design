@@ -179,5 +179,9 @@
       "description": "",
       "code": "import { ImageGallery } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n};\nconst homes = [\n  {\n    src: photos.homeBalcony,\n    alt: 'Building facade with plants on every balcony',\n    caption: 'Building',\n  },\n  {\n    src: photos.homeQuiet,\n    alt: 'Living room with large windows facing the trees',\n    caption: 'Living room',\n  },\n  {\n    src: photos.homeStudio,\n    alt: 'Living room with a gray sofa and a large plant',\n    caption: 'Lounge',\n  },\n  {\n    src: photos.homePenthouse,\n    alt: 'Balcony overlooking the sea and a coastal town',\n    caption: 'Balcony',\n  },\n  {\n    src: photos.coverSunday,\n    alt: 'Open window next to plants',\n    caption: 'Bedroom window',\n  },\n  {\n    src: photos.coverPlateau,\n    alt: 'Green field near the building',\n    caption: 'Park nearby',\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ImageGallery>,\n    'images' | 'label' | 'viewer' | 'columns'\n  > = { images: homes, label: 'Apartment photos', viewer: false, columns: 4 };\n  return <ImageGallery {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

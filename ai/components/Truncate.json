@@ -193,5 +193,9 @@
       "description": "",
       "code": "import { Truncate } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Truncate>, 'children' | 'lines' | 'as'> = {\n    children: (\n      <>\n        <strong>Release notes.</strong> The field now follows the locale, the list keeps\n        focus while it loads and <a href=\"#changelog\">the changelog</a> lists every\n        change since the last version, including the fixes for screen readers and the\n        new keyboard shortcuts in the table.\n      </>\n    ),\n    lines: 2,\n    as: 'div',\n  };\n  return <Truncate {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

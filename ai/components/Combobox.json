@@ -269,5 +269,17 @@
       "description": "Disabled field.",
       "code": "import { Combobox } from '@refy-design/web';\nimport type { ComboboxOption } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst projects: ComboboxOption[] = [\n  {\n    value: 'aurora',\n    label: 'aurora.example.com',\n    lead: 'RS',\n    meta: '12 tasks',\n    group: 'Suggestions',\n  },\n  {\n    value: 'horizonte',\n    label: 'horizonte.example.com',\n    lead: 'RS',\n    meta: '8 tasks',\n    group: 'Suggestions',\n  },\n  {\n    value: 'origin',\n    label: 'origem.example.com',\n    lead: 'RR',\n    meta: '5 tasks',\n    group: 'Suggestions',\n  },\n  {\n    value: 'atlas',\n    label: 'atlas.example.com',\n    lead: 'RD',\n    meta: '4 tasks',\n    group: 'Suggestions',\n  },\n  {\n    value: 'north',\n    label: 'north.example.com',\n    lead: 'RB',\n    meta: '6 tasks',\n    group: 'Suggestions',\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Combobox>,\n    'label' | 'options' | 'disabled' | 'placeholder'\n  > = {\n    label: 'Project',\n    options: projects,\n    disabled: true,\n    placeholder: 'Unavailable',\n  };\n  return <Combobox {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--combobox-input-height",
+      "fallback": "var(--field-height, 38px)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

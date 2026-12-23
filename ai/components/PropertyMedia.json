@@ -208,5 +208,12 @@
       "description": "",
       "code": "import { MediaGallery } from '@refy-design/web';\nimport type { MediaGalleryItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nfunction Frame({\n  children,\n  width = 720,\n}: {\n  children: React.ReactNode;\n  width?: number;\n}) {\n  return <div style={{ width: `min(100%, ${width}px)` }}>{children}</div>;\n}\nfunction sampleArtwork(color = '#c7d9ce', width = 1200, height = 800) {\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"${width}\" height=\"${height}\" viewBox=\"0 0 1200 800\"><rect width=\"1200\" height=\"800\" fill=\"${color}\"/><rect x=\"240\" y=\"110\" width=\"720\" height=\"580\" rx=\"16\" fill=\"#fafbf8\"/><rect x=\"300\" y=\"170\" width=\"280\" height=\"340\" rx=\"8\" fill=\"#254e3e\"/><circle cx=\"440\" cy=\"305\" r=\"86\" fill=\"${color}\"/><path d=\"M354 430h172\" stroke=\"#fafbf8\" stroke-width=\"8\"/><path d=\"M630 194h256m-256 40h182m-182 80h256m-256 32h256m-256 32h210m-210 132h220M300 570h586m-586 32h380\" stroke=\"#91a69a\" stroke-width=\"12\" stroke-linecap=\"round\"/></svg>`;\n  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;\n}\nconst artwork = (width: number, height: number, color: string, _label: string) =>\n  sampleArtwork(color, width, height);\nconst landscape: MediaGalleryItem[] = [\n  {\n    src: artwork(1200, 800, '#b8dcf0', 'Cover'),\n    alt: 'Cover of a document collection',\n  },\n  { src: artwork(1200, 800, '#f1c99b', 'Version A'), alt: 'First editorial layout' },\n  { src: artwork(1200, 800, '#c8d4f0', 'Version B'), alt: 'Second editorial layout' },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof MediaGallery>, 'items'> = { items: landscape };\n  const [retrying, setRetrying] = useState(false);\n  return (\n    <Frame>\n      <MediaGallery\n        {...args}\n        items={\n          retrying\n            ? landscape\n            : [{ src: 'invalid://property-photo', alt: 'Content image' }]\n        }\n        errorMessage={retrying ? undefined : 'The photo source did not respond.'}\n        onRetry={() => setRetrying(true)}\n      />\n    </Frame>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

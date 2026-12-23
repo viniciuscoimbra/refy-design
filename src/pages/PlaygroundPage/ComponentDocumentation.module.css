@@ -435,3 +435,10 @@
 .mobileFrame {
   width: min(100%, calc(390px + 2 * var(--device-frame-bezel, 8px)));
 }
+
+/* Lista do que falta para estável, sob o selo Beta. */
+.document .docHeader > p.maturityGaps {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}

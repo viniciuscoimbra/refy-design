@@ -117,5 +117,113 @@
       "description": "",
       "code": "import { Prose } from '@refy-design/web';\nfunction ProseExample() {\n  return (\n    <Prose>\n      <h2>Clarity before form</h2>\n      <p>\n        A consistent interface organizes information, guides choices and makes work\n        simpler. Typography has to help that reading.\n      </p>\n      <h3>A predictable hierarchy</h3>\n      <ul>\n        <li>Headings introduce the topic.</li>\n        <li>Paragraphs develop one idea at a time.</li>\n        <li>Links connect related content.</li>\n      </ul>\n      <blockquote>\n        The component must keep the content while the theme changes.\n      </blockquote>\n      <p>\n        Use <code>ThemeProvider</code> to apply your product's identity.\n      </p>\n    </Prose>\n  );\n}\nexport function Example() {\n  return <ProseExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--prose-caption-color",
+      "fallback": "var(--ink-3)"
+    },
+    {
+      "name": "--prose-caption-gap",
+      "fallback": "var(--space-2)"
+    },
+    {
+      "name": "--prose-caption-size",
+      "fallback": "var(--text-sm)"
+    },
+    {
+      "name": "--prose-flow",
+      "fallback": "1.4em"
+    },
+    {
+      "name": "--prose-font-body",
+      "fallback": "var(--font-body)"
+    },
+    {
+      "name": "--prose-font-heading",
+      "fallback": "var(--font-heading)"
+    },
+    {
+      "name": "--prose-font-mono",
+      "fallback": "var(--font-mono)"
+    },
+    {
+      "name": "--prose-h1-margin-bottom",
+      "fallback": "0.6em"
+    },
+    {
+      "name": "--prose-h1-size",
+      "fallback": "var(--text-h1)"
+    },
+    {
+      "name": "--prose-h2-margin-block",
+      "fallback": "2em 0.7em"
+    },
+    {
+      "name": "--prose-h2-size",
+      "fallback": "var(--text-h3)"
+    },
+    {
+      "name": "--prose-heading-leading",
+      "fallback": "1.25"
+    },
+    {
+      "name": "--prose-heading-text-wrap",
+      "fallback": "balance"
+    },
+    {
+      "name": "--prose-heading-tracking",
+      "fallback": "var(--tracking-heading)"
+    },
+    {
+      "name": "--prose-heading-weight",
+      "fallback": "bold"
+    },
+    {
+      "name": "--prose-leading",
+      "fallback": "1.8"
+    },
+    {
+      "name": "--prose-measure",
+      "fallback": "68ch"
+    },
+    {
+      "name": "--prose-quote-accent",
+      "fallback": "var(--line)"
+    },
+    {
+      "name": "--prose-quote-accent-width",
+      "fallback": "var(--prose-quote-border-width, 1px)"
+    },
+    {
+      "name": "--prose-quote-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--prose-quote-border-width",
+      "fallback": "1px"
+    },
+    {
+      "name": "--prose-quote-color",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--prose-quote-padding",
+      "fallback": "var(--space-5)"
+    },
+    {
+      "name": "--prose-quote-size",
+      "fallback": "1.15em"
+    },
+    {
+      "name": "--prose-size",
+      "fallback": "var(--text-base)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

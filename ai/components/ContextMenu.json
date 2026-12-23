@@ -68,5 +68,12 @@
       "description": "",
       "code": "import { ContextMenu } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction ContextMenuExample() {\n  const [value, setValue] = useState('Material available');\n  return (\n    <div style={stack}>\n      <ContextMenu\n        entries={[\n          { id: 'copy', label: 'Duplicate material' },\n          { id: 'archive', label: 'Archive material' },\n        ]}\n        onSelect={(id) =>\n          setValue(id === 'copy' ? 'Material copy created' : 'Material archived')\n        }\n      >\n        Right-click or use Shift + F10.\n      </ContextMenu>\n      <p role=\"status\">{value}</p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ContextMenuExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

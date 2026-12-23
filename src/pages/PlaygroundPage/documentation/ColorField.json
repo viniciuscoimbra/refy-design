@@ -146,5 +146,12 @@
       "description": "",
       "code": "import { ColorField } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ColorField>,\n    'label' | 'defaultValue' | 'disabled'\n  > = { label: 'Locked color', defaultValue: '#6b7280', disabled: true };\n  return <ColorField {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe"
+    ]
+  }
 }

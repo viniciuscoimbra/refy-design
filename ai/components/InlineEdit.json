@@ -232,5 +232,9 @@
       "description": "",
       "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InlineEdit>,\n    'label' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Title',\n    defaultValue: 'Launch plan for the spring release',\n    disabled: true,\n  };\n  return <InlineEdit {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

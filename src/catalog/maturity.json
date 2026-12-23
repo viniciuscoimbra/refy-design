@@ -4,17 +4,17 @@
     {
       "id": "nao-avaliado",
       "label": "Não avaliado",
-      "criteria": "Código existente sem verificação suficiente; estado inicial do catálogo."
+      "criteria": "Família nova, ainda fora do cálculo de evidência."
     },
     {
       "id": "experimental",
-      "label": "Experimental",
-      "criteria": "Contrato/proposta explícitos; lacunas e riscos visíveis."
+      "label": "Beta",
+      "criteria": "Em uso, com a lista do que falta para estável: teste de interação, axe no teste ou ficha com como usar e alternativas."
     },
     {
       "id": "estavel",
       "label": "Estável",
-      "criteria": "API, documentação, testes de estados e interação, revisão visual, acessibilidade e compatibilidade aplicáveis aprovados e vinculados a uma versão."
+      "criteria": "Teste de interação marcado, axe no mesmo teste, contraste conferido nos temas e ficha com como usar e alternativas, calculado por scripts/maturity-evidence.mjs."
     },
     {
       "id": "depreciado",
@@ -22,5 +22,1359 @@
       "criteria": "Alternativa, migração, consumidores e condição/versão de remoção documentados."
     }
   ],
-  "families": {}
+  "families": {
+    "Button": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/core.spec.ts:8",
+        "tests/template-document-bank.spec.ts:280",
+        "tests/template-product-status.spec.ts:202",
+        "tests/template-product-status.spec.ts:74"
+      ]
+    },
+    "IconButton": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "ButtonGroup": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "SplitButton": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "OAuthButton": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "GoogleButton": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Fab": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "FabMenu": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "PropertyActionGroup": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Input": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-product-status.spec.ts:202"
+      ]
+    },
+    "Textarea": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Select": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Combobox": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Multiselect": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Checkbox": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "RadioGroup": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Switch": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Segmented": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-checkout.spec.ts:75",
+        "tests/template-roadmap-seat.spec.ts:44"
+      ]
+    },
+    "ToggleGroup": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Range": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Slider": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Otp": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "PhoneInput": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "PostalCodeInput": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "ColorField": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "NumberInput": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-components.spec.ts:19",
+        "tests/template-checkout.spec.ts:23"
+      ]
+    },
+    "TimePicker": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-timepicker-calendar.spec.ts:58"
+      ]
+    },
+    "PaymentCardInput": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-payment-qrcode.spec.ts:117",
+        "tests/template-checkout.spec.ts:47"
+      ]
+    },
+    "QRCode": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-payment-qrcode.spec.ts:68",
+        "tests/template-checkout.spec.ts:75"
+      ]
+    },
+    "CompareSlider": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-compare-variant.spec.ts:38",
+        "tests/template-product-status.spec.ts:109"
+      ]
+    },
+    "VariantPicker": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-compare-variant.spec.ts:149",
+        "tests/template-product-status.spec.ts:74"
+      ]
+    },
+    "InlineEdit": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-inline-sortable.spec.ts:127",
+        "tests/curated-inline-sortable.spec.ts:24",
+        "tests/curated-inline-sortable.spec.ts:61",
+        "tests/curated-inline-sortable.spec.ts:98",
+        "tests/template-discussion-playlist.spec.ts:63"
+      ]
+    },
+    "SetupChecklist": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-checklist-masked.spec.ts:102",
+        "tests/curated-checklist-masked.spec.ts:50",
+        "tests/template-document-bank.spec.ts:177"
+      ]
+    },
+    "MaskedValue": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-checklist-masked.spec.ts:157",
+        "tests/curated-checklist-masked.spec.ts:192",
+        "tests/curated-checklist-masked.spec.ts:224",
+        "tests/template-document-bank.spec.ts:254"
+      ]
+    },
+    "LogViewer": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/curated-log-keyvalue.spec.ts:116",
+        "tests/curated-log-keyvalue.spec.ts:165",
+        "tests/curated-log-keyvalue.spec.ts:201",
+        "tests/curated-log-keyvalue.spec.ts:239",
+        "tests/curated-log-keyvalue.spec.ts:69",
+        "tests/template-week-sheet-deploy.spec.ts:274",
+        "tests/template-week-sheet-deploy.spec.ts:304"
+      ]
+    },
+    "KeyValueEditor": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/curated-log-keyvalue.spec.ts:278",
+        "tests/curated-log-keyvalue.spec.ts:322",
+        "tests/curated-log-keyvalue.spec.ts:379",
+        "tests/template-week-sheet-deploy.spec.ts:315"
+      ]
+    },
+    "SortableList": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-inline-sortable.spec.ts:155",
+        "tests/curated-inline-sortable.spec.ts:193",
+        "tests/curated-inline-sortable.spec.ts:225",
+        "tests/template-discussion-playlist.spec.ts:221",
+        "tests/template-discussion-playlist.spec.ts:260"
+      ]
+    },
+    "BulkActionBar": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-components.spec.ts:127"
+      ]
+    },
+    "TreeView": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-components.spec.ts:74"
+      ]
+    },
+    "Masonry": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-components.spec.ts:161"
+      ]
+    },
+    "Truncate": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-truncate-password-tags.spec.ts:49"
+      ]
+    },
+    "PasswordInput": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-truncate-password-tags.spec.ts:101"
+      ]
+    },
+    "TagsInput": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-truncate-password-tags.spec.ts:164"
+      ]
+    },
+    "Mentions": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-mentions.spec.ts:78",
+        "tests/template-discussion-playlist.spec.ts:103",
+        "tests/template-document-bank.spec.ts:96"
+      ]
+    },
+    "SlashMenu": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-richtext-slash.spec.ts:256",
+        "tests/curated-richtext-slash.spec.ts:298",
+        "tests/template-document-bank.spec.ts:96"
+      ]
+    },
+    "RichTextEditor": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-richtext-slash.spec.ts:150",
+        "tests/curated-richtext-slash.spec.ts:201",
+        "tests/curated-richtext-slash.spec.ts:237",
+        "tests/curated-richtext-slash.spec.ts:323",
+        "tests/curated-richtext-slash.spec.ts:51",
+        "tests/curated-richtext-slash.spec.ts:94",
+        "tests/template-document-bank.spec.ts:96",
+        "tests/template-issue-chat.spec.ts:107",
+        "tests/template-issue-chat.spec.ts:185"
+      ]
+    },
+    "FilterBar": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-filterbar-reactions.spec.ts:21",
+        "tests/template-roadmap-seat.spec.ts:44",
+        "tests/template-stay-search.spec.ts:24"
+      ]
+    },
+    "Reactions": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-filterbar-reactions.spec.ts:125",
+        "tests/template-discussion-playlist.spec.ts:167"
+      ]
+    },
+    "EmojiPicker": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-comments-emoji.spec.ts:106",
+        "tests/curated-comments-emoji.spec.ts:137",
+        "tests/curated-comments-emoji.spec.ts:21",
+        "tests/curated-comments-emoji.spec.ts:76",
+        "tests/template-discussion-playlist.spec.ts:167"
+      ]
+    },
+    "CommentThread": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-comments-emoji.spec.ts:159",
+        "tests/curated-comments-emoji.spec.ts:177",
+        "tests/curated-comments-emoji.spec.ts:207",
+        "tests/curated-comments-emoji.spec.ts:236",
+        "tests/template-discussion-playlist.spec.ts:103",
+        "tests/template-discussion-playlist.spec.ts:133",
+        "tests/template-issue-chat.spec.ts:107"
+      ]
+    },
+    "StoryViewer": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-stories-diff.spec.ts:41"
+      ]
+    },
+    "DiffView": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-stories-diff.spec.ts:181"
+      ]
+    },
+    "VirtualList": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-virtual-list.spec.ts:111",
+        "tests/curated-virtual-list.spec.ts:130",
+        "tests/curated-virtual-list.spec.ts:21",
+        "tests/curated-virtual-list.spec.ts:55",
+        "tests/curated-virtual-list.spec.ts:76",
+        "tests/curated-virtual-list.spec.ts:94"
+      ]
+    },
+    "Gantt": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-gantt-seatmap.spec.ts:29",
+        "tests/template-roadmap-seat.spec.ts:44",
+        "tests/template-roadmap-seat.spec.ts:76"
+      ]
+    },
+    "SeatMap": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-gantt-seatmap.spec.ts:137",
+        "tests/curated-known-limits.spec.ts:117",
+        "tests/template-roadmap-seat.spec.ts:160"
+      ]
+    },
+    "Countdown": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-countdown-uptime.spec.ts:26",
+        "tests/template-product-status.spec.ts:47"
+      ]
+    },
+    "UptimeBar": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-countdown-uptime.spec.ts:108",
+        "tests/template-product-status.spec.ts:164"
+      ]
+    },
+    "DataGrid": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/curated-grid-property.spec.ts:118",
+        "tests/curated-grid-property.spec.ts:184",
+        "tests/curated-grid-property.spec.ts:237",
+        "tests/curated-grid-property.spec.ts:63",
+        "tests/template-week-sheet-deploy.spec.ts:165",
+        "tests/template-week-sheet-deploy.spec.ts:220"
+      ]
+    },
+    "PropertyPicker": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/curated-grid-property.spec.ts:264",
+        "tests/curated-grid-property.spec.ts:305",
+        "tests/curated-grid-property.spec.ts:371",
+        "tests/template-issue-chat.spec.ts:68"
+      ]
+    },
+    "DeliveryTracker": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-delivery-tracker.spec.ts:23",
+        "tests/curated-delivery-tracker.spec.ts:62",
+        "tests/curated-delivery-tracker.spec.ts:90",
+        "tests/template-document-bank.spec.ts:313"
+      ]
+    },
+    "BottomNav": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-bottomnav-overflow.spec.ts:42",
+        "tests/curated-bottomnav-overflow.spec.ts:79",
+        "tests/curated-bottomnav-overflow.spec.ts:98"
+      ]
+    },
+    "OverflowList": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-bottomnav-overflow.spec.ts:124",
+        "tests/curated-bottomnav-overflow.spec.ts:164",
+        "tests/curated-bottomnav-overflow.spec.ts:188",
+        "tests/curated-bottomnav-overflow.spec.ts:209"
+      ]
+    },
+    "InstallmentPicker": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-installment-miniplayer.spec.ts:117",
+        "tests/curated-installment-miniplayer.spec.ts:62",
+        "tests/curated-installment-miniplayer.spec.ts:99"
+      ]
+    },
+    "GuestPicker": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/curated-week-guest.spec.ts:113",
+        "tests/curated-week-guest.spec.ts:149",
+        "tests/curated-week-guest.spec.ts:67"
+      ]
+    },
+    "WeekCalendar": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/curated-week-guest.spec.ts:184",
+        "tests/curated-week-guest.spec.ts:235",
+        "tests/curated-week-guest.spec.ts:280",
+        "tests/curated-week-guest.spec.ts:313",
+        "tests/template-week-sheet-deploy.spec.ts:114",
+        "tests/template-week-sheet-deploy.spec.ts:67"
+      ]
+    },
+    "MiniPlayer": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-installment-miniplayer.spec.ts:145",
+        "tests/curated-installment-miniplayer.spec.ts:189",
+        "tests/curated-installment-miniplayer.spec.ts:211"
+      ]
+    },
+    "PresenceAvatars": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/curated-presence-cropper.spec.ts:102",
+        "tests/curated-presence-cropper.spec.ts:60"
+      ]
+    },
+    "ImageCropper": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/curated-presence-cropper.spec.ts:135",
+        "tests/curated-presence-cropper.spec.ts:185",
+        "tests/curated-presence-cropper.spec.ts:231"
+      ]
+    },
+    "Rating": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-product-status.spec.ts:109"
+      ]
+    },
+    "Quote": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "KeyValueList": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "ComparisonTable": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Agenda": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "EntityCard": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-stay-search.spec.ts:106"
+      ]
+    },
+    "ImageGallery": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-product-status.spec.ts:109"
+      ]
+    },
+    "Video": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "AudioPlayer": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "LinkCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Citation": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "FollowUp": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Calendar": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/curated-known-limits.spec.ts:75",
+        "tests/template-stay-search.spec.ts:161",
+        "tests/template-stay-search.spec.ts:73"
+      ]
+    },
+    "VisitSchedulePicker": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "ChoiceCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "FileUpload": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "GeoAreaPicker": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Breadcrumb": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Tabs": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-product-status.spec.ts:109",
+        "tests/template-week-sheet-deploy.spec.ts:315"
+      ]
+    },
+    "NavCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Pagination": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "SettingsSubnav": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "TableOfContents": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "WorkspaceSwitcher": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "UserMenu": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "HelpMenu": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "WizardStepper": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-roadmap-seat.spec.ts:220",
+        "tests/wizard-stepper.spec.ts:19",
+        "tests/wizard-stepper.spec.ts:39"
+      ]
+    },
+    "Menu": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/core.spec.ts:30"
+      ]
+    },
+    "Badge": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/template-issue-chat.spec.ts:152"
+      ]
+    },
+    "Chip": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "StatusDot": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/template-week-sheet-deploy.spec.ts:274"
+      ]
+    },
+    "Callout": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "EmptyState": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Skeleton": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "ProgressBar": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "UsageMeter": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Toast": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-product-status.spec.ts:74"
+      ]
+    },
+    "Snackbar": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "NotificationBell": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Tooltip": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Popover": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "HoverCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "HelpField": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "GuidedTour": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Modal": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/core.spec.ts:43"
+      ]
+    },
+    "Drawer": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/playground.spec.ts:262",
+        "tests/template-roadmap-seat.spec.ts:76"
+      ]
+    },
+    "Command": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Table": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Charts": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Stat": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "ScoreGauge": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Matrix2x2": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "ActivityItem": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Timeline": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/timelines.spec.ts:45",
+        "tests/timelines.spec.ts:63"
+      ]
+    },
+    "EventTimeline": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-product-status.spec.ts:190",
+        "tests/timelines.spec.ts:27"
+      ]
+    },
+    "KanbanCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "KanbanBoard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "ApprovalWorkbench": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Avatar": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "AvatarGroup": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "BrandLogo": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "PersonCell": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Card": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Accordion": {
+      "state": "estavel",
+      "since": "1.19.0",
+      "evidence": [
+        "tests/template-product-status.spec.ts:109"
+      ]
+    },
+    "CodeBlock": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "PropertyCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Coverflow": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "PropertyMedia": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "SwipeDeck": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "VoiceRecorder": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "IntentComposer": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Kbd": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "AppShell": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Sidebar": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Topbar": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "PageHeader": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "SectionHeader": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Hero": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Section": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "DeviceFrame": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "SiteFooter": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Divider": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "StickyBar": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "StickyFooter": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "SettingRow": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "PlanCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "BillingCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "ConnectorCard": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "DangerZone": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "AlertDialog": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "AspectRatio": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Bubble": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Carousel": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Collapsible": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "ContextMenu": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "DatePicker": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Direction": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Item": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "O teste de interação não roda o axe"
+      ]
+    },
+    "Label": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Marker": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Menubar": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Message": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/template-issue-chat.spec.ts:152",
+        "tests/template-issue-chat.spec.ts:185",
+        "tests/template-issue-chat.spec.ts:210"
+      ]
+    },
+    "MessageScroller": {
+      "state": "estavel",
+      "since": "1.20.0",
+      "evidence": [
+        "tests/template-issue-chat.spec.ts:152"
+      ]
+    },
+    "NavigationMenu": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Questionnaire": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Resizable": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "ScrollArea": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Spinner": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Trace": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    },
+    "Prose": {
+      "state": "experimental",
+      "since": "1.19.0",
+      "gaps": [
+        "Sem teste de interação marcado"
+      ]
+    }
+  }
 }

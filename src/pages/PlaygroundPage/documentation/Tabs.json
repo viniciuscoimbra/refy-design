@@ -128,5 +128,42 @@
       "description": "Tabs can wrap onto lines in narrow panels, without hiding options.",
       "code": "import { Tabs } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst items = [\n  {\n    id: 'general',\n    label: 'Overview',\n    content: <p style={{ color: 'var(--ink-2)' }}>Coverage panel.</p>,\n  },\n  {\n    id: 'issues',\n    label: 'Issues',\n    badge: 14,\n    content: <p style={{ color: 'var(--ink-2)' }}>14 issues mapped.</p>,\n  },\n  {\n    id: 'backlog',\n    label: 'Tasks',\n    badge: 23,\n    content: <p style={{ color: 'var(--ink-2)' }}>Tasks prioritized.</p>,\n  },\n  {\n    id: 'hist',\n    label: 'History',\n    content: <p style={{ color: 'var(--ink-2)' }}>Previous analyses.</p>,\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Tabs>, 'items' | 'wrap' | 'variant'> = {\n    items,\n    wrap: true,\n    variant: 'pill',\n  };\n  return <Tabs {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--tabs-active-foreground",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--tabs-active-weight",
+      "fallback": "var(--weight-medium)"
+    },
+    {
+      "name": "--tabs-font-size",
+      "fallback": "var(--text-sm)"
+    },
+    {
+      "name": "--tabs-panel-gap",
+      "fallback": "20px"
+    },
+    {
+      "name": "--tabs-pill-active-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--tabs-pill-align",
+      "fallback": "flex-start"
+    },
+    {
+      "name": "--tabs-pill-flex",
+      "fallback": "initial"
+    },
+    {
+      "name": "--tabs-tab-padding",
+      "fallback": "10px 2px"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

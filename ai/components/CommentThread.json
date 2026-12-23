@@ -212,5 +212,9 @@
       "description": "",
       "code": "import type { CommentAuthor } from '@refy-design/web';\nimport { CommentThread } from '@refy-design/web';\nimport type { ThreadComment } from '@refy-design/web';\nimport { useState } from 'react';\nconst ana: CommentAuthor = { id: 'ana', name: 'Ana Souza' };\nconst NOW = '2026-12-20T15:00:00Z';\nlet next = 100;\nfunction EmptyDemo() {\n  const [comments, setComments] = useState<ThreadComment[]>([]);\n  return (\n    <div style={{ maxWidth: 640 }}>\n      <CommentThread\n        comments={comments}\n        currentUser={ana}\n        now={NOW}\n        onReply={(body) =>\n          setComments((list) => [\n            ...list,\n            { id: `n${next++}`, author: ana, body, createdAt: NOW },\n          ])\n        }\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <EmptyDemo />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -198,5 +198,22 @@
       "description": "Turned off, as while the dates are not chosen yet.",
       "code": "import { GuestPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof GuestPicker>,\n    'label' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Guests',\n    defaultValue: { adults: 2, children: 1, pets: 1 },\n    disabled: true,\n  };\n  return <GuestPicker {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--guest-picker-min-width",
+      "fallback": "240px"
+    },
+    {
+      "name": "--guest-picker-panel-width",
+      "fallback": "340px"
+    },
+    {
+      "name": "--guest-picker-row-height",
+      "fallback": "64px"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

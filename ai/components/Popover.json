@@ -110,5 +110,17 @@
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Checkbox } from '@refy-design/web';\nimport { Popover } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction PopoverExample() {\n  const [open, setOpen] = useState(false),\n    [draft, setDraft] = useState(false),\n    [onlyApproved, setOnlyApproved] = useState(false);\n  const rows = [\n    { name: 'Content guide', approved: true },\n    { name: 'Visual references', approved: false },\n  ];\n  return (\n    <div style={stack}>\n      <Popover\n        open={open}\n        onOpenChange={setOpen}\n        label=\"Filters\"\n        content={\n          <div style={stack}>\n            <Checkbox\n              label=\"Approved only\"\n              checked={draft}\n              onChange={(e) => setDraft(e.target.checked)}\n            />\n            <Button\n              onClick={() => {\n                setOnlyApproved(draft);\n                setOpen(false);\n              }}\n            >\n              Apply filters\n            </Button>\n          </div>\n        }\n      >\n        <Button\n          onClick={() => {\n            setDraft(onlyApproved);\n            setOpen(!open);\n          }}\n        >\n          Filter\n        </Button>\n      </Popover>\n      <ul>\n        {rows\n          .filter((row) => !onlyApproved || row.approved)\n          .map((row) => (\n            <li key={row.name}>\n              {row.name} · {row.approved ? 'Approved' : 'In review'}\n            </li>\n          ))}\n      </ul>\n    </div>\n  );\n}\nexport function Example() {\n  return <PopoverExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--popover-radius",
+      "fallback": "var(--radius-default)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

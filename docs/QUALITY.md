@@ -10,14 +10,16 @@ essas peças e continua sendo página. A camada não determina maturidade.
 
 | Estado | Critério |
 |---|---|
-| Não avaliado | Código existente sem verificação suficiente; estado inicial do catálogo |
-| Experimental | Contrato/proposta explícitos; lacunas e riscos visíveis |
-| Estável | API, documentação, testes de estados e interação, revisão visual, acessibilidade e compatibilidade aplicáveis aprovados e vinculados a uma versão |
+| Não avaliado | Família nova, ainda fora do cálculo de evidência |
+| Beta | Em uso, com a lista do que falta para estável: teste de interação, axe no teste ou ficha com como usar e alternativas |
+| Estável | Teste de interação marcado, axe no mesmo teste, contraste conferido nos temas e ficha com como usar e alternativas, calculado por scripts/maturity-evidence.mjs |
 | Depreciado | Alternativa, migração, consumidores e condição/versão de remoção documentados |
 
-Build e stories são verificações parciais. Estável exige evidências dos cenários
-aplicáveis; critérios não aplicáveis precisam de justificativa. Sem validação manual
-necessária, mantenha experimental/não avaliado. Retire alegações sem sustentação.
+A maturidade é calculada, não declarada (decisão do mantenedor, 22/12/2026):
+`node scripts/maturity-evidence.mjs` grava `src/catalog/maturity.json` a partir dos
+testes e da ficha, e `--check` reprova registro que não bate com a evidência. Beta
+(`experimental` no registro) lista o que falta. Depreciado continua declarado à mão,
+com alternativa, migração e versão de remoção.
 
 ## Evidência por tarefa
 

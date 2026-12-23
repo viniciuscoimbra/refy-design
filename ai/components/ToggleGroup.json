@@ -98,5 +98,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { ToggleGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst layers = [\n  { value: 'critical', label: 'Critical' },\n  { value: 'notices', label: 'Warnings' },\n  { value: 'resolved', label: 'Resolved' },\n  { value: 'info', label: 'Info' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ToggleGroup>,\n    'options' | 'label' | 'defaultValue' | 'disabled'\n  > = {\n    options: layers,\n    label: 'Layers unavailable',\n    defaultValue: ['critical'],\n    disabled: true,\n  };\n  return <ToggleGroup {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -126,5 +126,26 @@
       "description": "Bottom sheet open to inspect the handle, scrolling and fixed footer in the active theme.",
       "code": "import { Button } from '@refy-design/web';\nimport { Drawer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst footer = (close?: () => void) => (\n  <div\n    style={{\n      display: 'flex',\n      gap: 8,\n      justifyContent: 'flex-end',\n      alignItems: 'center',\n    }}\n  >\n    <span\n      style={{\n        marginRight: 'auto',\n        color: 'var(--ink-3)',\n        fontFamily: 'var(--font-mono)',\n        fontSize: 11,\n      }}\n    >\n      12 items · Esc to cancel\n    </span>\n    <Button variant=\"ghost\" onClick={close}>\n      Cancel\n    </Button>\n    <Button variant=\"primary\" onClick={close}>\n      Apply\n    </Button>\n  </div>\n);\nconst body = (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n    <p style={{ margin: 0 }}>\n      Domain analysis details: 84 pages crawled, 12 critical issues and 31 warnings.\n    </p>\n    <p style={{ margin: 0 }}>\n      The drawer body scrolls on its own when the content is taller than the available\n      space.\n    </p>\n    {Array.from({ length: 18 }, (_, i) => (\n      <p key={i} style={{ margin: 0, color: 'var(--ink-3)' }}>\n        Content item {i + 1} — filler text to show the inner scroll.\n      </p>\n    ))}\n  </div>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Drawer>,\n    'open' | 'onOpenChange' | 'side' | 'title' | 'footer' | 'children'\n  > = {\n    open: true,\n    onOpenChange: () => {},\n    side: 'bottom',\n    title: 'Move 12 clients',\n    footer: footer(),\n    children: body,\n  };\n  return <Drawer {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--drawer-body-padding",
+      "fallback": "var(--drawer-default-body-padding, var(--space-4))"
+    },
+    {
+      "name": "--drawer-radius",
+      "fallback": "0px"
+    },
+    {
+      "name": "--drawer-surface",
+      "fallback": "var(--drawer-default-surface, var(--surface, var(--surface-container)))"
+    },
+    {
+      "name": "--drawer-width",
+      "fallback": "320px"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

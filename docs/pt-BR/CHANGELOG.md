@@ -6,6 +6,19 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.21.0] - 2026-12-22
+
+Mobile: o `@refy-design/mobile` não acompanha e fica na 1.11.0, e o `@refy-design/a2ui` fica na 0.4.0; só web: documentação e catálogo dos agentes, sem mudança nos componentes.
+
+### Adicionado
+
+- Docs: toda ficha de componente mostra um selo de maturidade em português, inglês e espanhol: Estável (63 famílias) ou Beta (115), e no Beta o que falta para ficar estável.
+- Docs: toda ficha de componente ganha a seção Tokens do componente em português, inglês e espanhol, com os tokens de tema que levam o nome do componente (53 famílias, o Button com 43) e o padrão de cada um quando o tema não define, como as tabelas de tokens por componente do Carbon e do Polaris.
+
+### Alterado
+
+- A maturidade dos componentes agora é calculada pela evidência em `scripts/maturity-evidence.mjs`: a família é estável (`estavel`) quando tem teste de interação marcado que roda o axe e ficha com como usar e alternativas; senão é Beta (`experimental`), com `gaps` listando o que falta. `ai/catalog.json`, `refy_component` e `refy-agent` trazem os estados novos; antes, todas as famílias estavam em `nao-avaliado`. O `agent:check` reprova quando o registro deixa de bater com a evidência.
+
 ## [1.20.0] - 2026-12-21
 
 Mobile: o `@refy-design/mobile` acompanha na 1.11.0 com as mesmas oito famílias e o caminho `./motion`. O `@refy-design/a2ui` vai para a 0.4.0.

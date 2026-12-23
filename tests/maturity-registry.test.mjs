@@ -10,11 +10,26 @@ const declaration = source.statements.flatMap(s => ts.isVariableStatement(s) ? [
 const familyIds = declaration.initializer.elements.map(node => node.properties.find(p => p.name?.getText(source) === 'id').initializer.text);
 const clone = () => structuredClone(raw);
 const quality = readFileSync('docs/QUALITY.md', 'utf8');
-test('registry mirrors the four QUALITY.md states and defaults every family to não avaliado', () => {
+test('registry mirrors the four QUALITY.md states; unknown family stays não avaliado', () => {
   const registry = parseMaturityRegistry(JSON.stringify(raw), familyIds);
   for (const state of registry.states) assert(quality.includes(`| ${state.label} | ${state.criteria.replace(/\.$/, '')} |`), `QUALITY.md drift: ${state.id}`);
-  assert.equal(maturityFor(registry, 'Button'), 'nao-avaliado');
   assert.equal(maturityFor(registry, 'NotARealFamily'), 'nao-avaliado');
+});
+test('maturidade pela evidência: estável só com teste de interação que roda axe e ficha completa', async () => {
+  const { computeMaturity } = await import('../scripts/maturity-evidence.mjs');
+  const family = (id, extra = {}) => ({ id, publicName: id, howToUse: 'Use assim.', alternatives: [{ use: 'Outra', when: 'quando' }], ...extra });
+  const specs = [
+    { file: 'a.spec.ts', source: 'import { axeSource } from "./support/axe";\n// interação: Alpha\ntest("alpha", () => {});\n' },
+    { file: 'b.spec.ts', source: '// interação: Beta\ntest("beta", () => {});\n' },
+  ];
+  const result = computeMaturity({ catalog: { components: [family('Alpha'), family('Beta'), family('Gamma'), family('Delta', { alternatives: [] })] }, specs, since: '1.20.0' });
+  assert.deepEqual(result.Alpha, { state: 'estavel', since: '1.20.0', evidence: ['tests/a.spec.ts:3'] });
+  assert.deepEqual(result.Beta.gaps, ['O teste de interação não roda o axe']);
+  assert.deepEqual(result.Gamma.gaps, ['Sem teste de interação marcado']);
+  assert.deepEqual(result.Delta.gaps, ['Sem teste de interação marcado', 'Ficha sem como usar ou sem alternativas']);
+  // O registro do repositório é o que o cálculo dá.
+  const states = Object.values(raw.families).map((entry) => entry.state);
+  assert.ok(states.filter((s) => s === 'estavel').length >= 40 && !states.includes('nao-avaliado'));
 });
 test('registry accepts entries that carry the evidence each state requires', () => {
   const value = clone();

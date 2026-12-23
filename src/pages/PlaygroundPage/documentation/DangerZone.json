@@ -248,5 +248,12 @@
       "description": "",
       "code": "import { AlertDialog } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { DangerZone } from '@refy-design/web';\nimport { DangerZoneRow } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction DangerZoneExample() {\n  const [open, setOpen] = useState(false),\n    [deleted, setDeleted] = useState(false);\n  return (\n    <div style={stack}>\n      {deleted ? (\n        <>\n          <p role=\"status\">Sample account deleted in this session.</p>\n          <Button onClick={() => setDeleted(false)}>Restore demo</Button>\n        </>\n      ) : (\n        <DangerZone>\n          <DangerZoneRow\n            title=\"Delete sample account\"\n            description=\"This flow only removes the made-up data in this demo.\"\n            actionLabel=\"Delete account\"\n            onConfirm={() => setOpen(true)}\n          />\n        </DangerZone>\n      )}\n      <AlertDialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Delete sample account?\"\n        destructive\n        confirmLabel=\"Confirm deletion\"\n        onConfirm={() => {\n          setDeleted(true);\n          setOpen(false);\n        }}\n      >\n        Only this demo will be reset. No real account is affected.\n      </AlertDialog>\n    </div>\n  );\n}\nexport function Example() {\n  return <DangerZoneExample />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

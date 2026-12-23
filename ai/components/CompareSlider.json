@@ -211,5 +211,9 @@
       "description": "",
       "code": "import { CompareSlider } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst raw = { filter: 'grayscale(0.85) brightness(0.8) contrast(0.9)' };\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof CompareSlider>,\n    'before' | 'after' | 'aspectRatio' | 'showLabels'\n  > = {\n    before: <img src={photos.shopVase} alt=\"Vase, photo before the edit\" style={raw} />,\n    after: <img src={photos.shopVase} alt=\"Vase, photo after the edit\" />,\n    aspectRatio: 1,\n    showLabels: false,\n  };\n  return <CompareSlider {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

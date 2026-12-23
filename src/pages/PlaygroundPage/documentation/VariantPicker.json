@@ -197,5 +197,9 @@
       "description": "",
       "code": "import type { VariantOption } from '@refy-design/web';\nimport { VariantPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst colors: VariantOption[] = [\n  { value: 'navy', label: 'Navy', color: '#1f2a44' },\n  { value: 'white', label: 'White', color: '#ffffff' },\n  { value: 'sage', label: 'Sage', color: '#9caf88' },\n  { value: 'terracotta', label: 'Terracotta', color: '#c56a4a', unavailable: true },\n  { value: 'mustard', label: 'Mustard', color: '#d9a520', hint: 'Only 2 left' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VariantPicker>,\n    'label' | 'type' | 'options' | 'defaultValue' | 'size'\n  > = {\n    label: 'Color',\n    type: 'swatch',\n    options: colors,\n    defaultValue: 'navy',\n    size: 'sm',\n  };\n  return <VariantPicker {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

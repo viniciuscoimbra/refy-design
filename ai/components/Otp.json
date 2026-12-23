@@ -206,5 +206,17 @@
       "description": "Disabled.",
       "code": "import { Otp } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Otp>,\n    'length' | 'groupSize' | 'defaultValue' | 'disabled'\n  > = { length: 6, groupSize: 3, defaultValue: '392', disabled: true };\n  return <Otp {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--otp-cell-width",
+      "fallback": "48px"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

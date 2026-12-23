@@ -195,5 +195,17 @@
       "description": "",
       "code": "import { Badge } from '@refy-design/web';\nimport { Checkbox } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 380 }}>\n      <Checkbox\n        label=\"analyses:read\"\n        description=\"Reads workspace analyses.\"\n        defaultChecked\n      />\n      <Checkbox\n        label=\"analyses:create\"\n        description=\"Runs new analyses.\"\n        defaultChecked\n      />\n      <Checkbox label=\"analyses:publish\" description=\"Publishes to Viewers.\" />\n      <Checkbox\n        label=\"analyses:delete\"\n        description=\"Deletes analyses permanently.\"\n        tag={<Badge tone=\"danger\">destructive</Badge>}\n      />\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--checkbox-radius",
+      "fallback": "var(--radius-sm)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

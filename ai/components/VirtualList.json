@@ -265,5 +265,9 @@
       "description": "",
       "code": "import { VirtualList } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\ninterface Row {\n  id: number;\n  title: string;\n  detail: string;\n}\nconst row: CSSProperties = {\n  display: 'grid',\n  alignContent: 'center',\n  gap: 2,\n  height: '100%',\n  padding: '0 var(--space-4)',\n  borderBottom: '1px solid var(--line)',\n  boxSizing: 'border-box',\n};\nconst muted: CSSProperties = { color: 'var(--ink-3)', fontSize: 'var(--text-xs)' };\nconst renderRow = (item: Row) => (\n  <div style={row}>\n    <span style={{ color: 'var(--ink-1)' }}>{item.title}</span>\n    <span style={muted}>{item.detail}</span>\n  </div>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VirtualList>,\n    'items' | 'renderItem' | 'getKey' | 'label' | 'itemHeight' | 'height' | 'emptyState'\n  > = {\n    items: [],\n    renderItem: renderRow as (item: unknown, index: number) => React.ReactNode,\n    getKey: (item: unknown) => (item as Row).id,\n    label: 'Activity log',\n    itemHeight: 56,\n    height: 420,\n    emptyState: 'No events in the last 30 days.',\n  };\n  return <VirtualList {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

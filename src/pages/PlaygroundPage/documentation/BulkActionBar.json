@@ -193,5 +193,9 @@
       "description": "",
       "code": "import { BulkActionBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst icon = (d: string) => (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"1.9\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n    aria-hidden=\"true\"\n  >\n    <path d={d} />\n  </svg>\n);\nconst actions = [\n  { id: 'archive', label: 'Archive', icon: icon('M3 7h18M5 7v12h14V7M9 11h6') },\n  { id: 'label', label: 'Label', icon: icon('M3 12V4h8l10 10-8 8z') },\n  { id: 'move', label: 'Move to', icon: icon('M3 7h6l2 2h10v10H3z') },\n  { id: 'read', label: 'Mark as read' },\n  {\n    id: 'delete',\n    label: 'Delete',\n    tone: 'danger' as const,\n    icon: icon('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'),\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof BulkActionBar>,\n    'count' | 'total' | 'actions' | 'onAction' | 'onClear' | 'onSelectAll' | 'placement'\n  > = {\n    count: 12,\n    total: 240,\n    actions,\n    onAction: () => {},\n    onClear: () => {},\n    onSelectAll: () => {},\n    placement: 'floating',\n  };\n  return <BulkActionBar {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

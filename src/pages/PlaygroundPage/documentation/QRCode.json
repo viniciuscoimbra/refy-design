@@ -175,5 +175,9 @@
       "description": "",
       "code": "import { QRCode } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        gap: 'var(--space-4)',\n        alignItems: 'start',\n      }}\n    >\n      {(['L', 'M', 'Q', 'H'] as const).map((level) => (\n        <QRCode\n          key={level}\n          value=\"https://refy.design/docs/components/qrcode\"\n          label={`QR code at level ${level}`}\n          level={level}\n          size={140}\n          caption={`Level ${level}`}\n        />\n      ))}\n    </div>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

@@ -216,5 +216,9 @@
       "description": "",
       "code": "import { EntityCard } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof EntityCard>,\n    | 'title'\n    | 'subtitle'\n    | 'image'\n    | 'imageAlt'\n    | 'price'\n    | 'meta'\n    | 'badge'\n    | 'badgeTone'\n    | 'rating'\n    | 'actions'\n    | 'description'\n  > = {\n    title: 'Clara Mendes',\n    subtitle: 'Design engineer',\n    image: photos.personClara,\n    imageAlt: '',\n    price: undefined,\n    meta: 'Lisbon · Available in December',\n    badge: undefined,\n    badgeTone: 'info',\n    rating: undefined,\n    actions: [{ label: 'Message' }],\n    description: 'Builds design systems and the tooling around them.',\n  };\n  return <EntityCard {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

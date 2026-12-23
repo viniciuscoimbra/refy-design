@@ -275,5 +275,9 @@
       "description": "Your own colors, for example to match the team color in your product.",
       "code": "import { PresenceAvatars } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  personAna: 'https://refy.design/demo/pessoa-ana.webp',\n  personBruno: 'https://refy.design/demo/pessoa-bruno.webp',\n  personClara: 'https://refy.design/demo/pessoa-clara.webp',\n};\nexport function Example() {\n  const args: Pick<ComponentProps<typeof PresenceAvatars>, 'people' | 'max'> = {\n    people: [\n      {\n        id: 'ana',\n        name: 'Ana Souza',\n        avatar: photos.personAna,\n        color: 'var(--primary)',\n      },\n      {\n        id: 'bruno',\n        name: 'Bruno Lima',\n        avatar: photos.personBruno,\n        color: 'var(--critical)',\n      },\n      {\n        id: 'clara',\n        name: 'Clara Mendes',\n        avatar: photos.personClara,\n        color: 'var(--good)',\n      },\n    ],\n    max: 4,\n  };\n  return <PresenceAvatars {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "estavel"
+  }
 }

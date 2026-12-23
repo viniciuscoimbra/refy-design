@@ -180,5 +180,37 @@
       "description": "",
       "code": "import { Avatar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Avatar>, 'initials' | 'size' | 'shape'> = {\n    initials: 'JM',\n    size: 'xl',\n    shape: 'circle',\n  };\n  return <Avatar {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--avatar-background",
+      "fallback": "var(--brand-gradient)"
+    },
+    {
+      "name": "--avatar-custom-text",
+      "fallback": "var(--legacy-white)"
+    },
+    {
+      "name": "--avatar-radius",
+      "fallback": "50%"
+    },
+    {
+      "name": "--avatar-size-md",
+      "fallback": "32px"
+    },
+    {
+      "name": "--avatar-square-radius",
+      "fallback": "var(--radius-md)"
+    },
+    {
+      "name": "--avatar-text",
+      "fallback": "var(--legacy-white)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

@@ -146,5 +146,46 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { Button } from '@refy-design/web';\nimport { Menu } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [open, setOpen] = useState(true);\n  return (\n    <Menu\n      open={open}\n      onOpenChange={setOpen}\n      ariaLabel=\"Available actions\"\n      entries={[\n        { id: 'view', label: 'View' },\n        { id: 'edit', label: 'Edit unavailable', disabled: true },\n      ]}\n    >\n      <Button onClick={() => setOpen(!open)} aria-expanded={open}>\n        Actions\n      </Button>\n    </Menu>\n  );\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--menu-font-size",
+      "fallback": "inherit"
+    },
+    {
+      "name": "--menu-item-active-background",
+      "fallback": "var(--surface-2, var(--surface-container-low))"
+    },
+    {
+      "name": "--menu-item-height",
+      "fallback": "0px"
+    },
+    {
+      "name": "--menu-item-padding",
+      "fallback": "var(--space-2) 10px"
+    },
+    {
+      "name": "--menu-item-radius",
+      "fallback": "var(--radius-sm)"
+    },
+    {
+      "name": "--menu-item-size",
+      "fallback": "var(--text-sm)"
+    },
+    {
+      "name": "--menu-item-weight",
+      "fallback": "inherit"
+    },
+    {
+      "name": "--menu-min-width",
+      "fallback": "200px"
+    },
+    {
+      "name": "--menu-radius",
+      "fallback": "var(--radius-default)"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  }
 }

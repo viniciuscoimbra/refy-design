@@ -240,5 +240,17 @@
       "description": "Overlaid list, without pushing the content below.",
       "code": "import { Multiselect } from '@refy-design/web';\nimport type { MultiselectOption } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst areas: MultiselectOption[] = [\n  { value: 'design', label: 'Documentation' },\n  { value: 'content', label: 'Content' },\n  { value: 'links', label: 'Files' },\n  { value: 'perf', label: 'Performance' },\n  { value: 'a11y', label: 'Accessibility' },\n  { value: 'schema', label: 'Schema · JSON-LD' },\n  { value: 'intl', label: 'Internationalization' },\n  { value: 'mobile', label: 'Mobile UX' },\n  { value: 'social', label: 'Open Graph · Cards' },\n  { value: 'index', label: 'Indexing' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Multiselect>,\n    'label' | 'options' | 'defaultValue' | 'listPlacement'\n  > = {\n    label: 'Materials',\n    options: areas,\n    defaultValue: ['design', 'content'],\n    listPlacement: 'overlay',\n  };\n  return <Multiselect {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [
+    {
+      "name": "--multiselect-input-min-width",
+      "fallback": "80px"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }

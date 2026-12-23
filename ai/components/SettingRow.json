@@ -317,5 +317,12 @@
       "description": "Explicit public state; it does not call external services.",
       "code": "import { SettingRow } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SettingRow>,\n    'title' | 'description' | 'disabled' | 'onClick'\n  > = {\n    title: 'Manage access',\n    description: 'Available to admins only.',\n    disabled: true,\n    onClick: () => {},\n  };\n  return <SettingRow {...args} />;\n}"
     }
-  ]
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de interação marcado"
+    ]
+  }
 }
