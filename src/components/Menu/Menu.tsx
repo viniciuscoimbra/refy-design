@@ -15,13 +15,17 @@ export type MenuEntry =
       type?: "item";
       id: string;
       label: ReactNode;
+      /** Supporting line under the name, as in the product panels of a NavigationMenu. */
+      description?: string;
       icon?: ReactNode;
       /** Atalho exibido em `kbd` à direita. */
       shortcut?: string;
       /** Metadado simples à direita, sem semântica de atalho. */
       meta?: ReactNode;
-      /** Item destrutivo (vermelho). */
+      /** @deprecated Use tone: "danger". */
       danger?: boolean;
+      /** "danger" marks a destructive item, in red. */
+      tone?: "danger";
       disabled?: boolean;
       onSelect?: () => void;
     }
@@ -202,14 +206,21 @@ export function Menu({
                 className={cn(
                   styles.item,
                   isActive && styles.active,
-                  entry.danger && styles.danger,
+                  (entry.tone === "danger" || entry.danger) && styles.danger,
                   entry.disabled && styles.itemDisabled
                 )}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => choose(entry)}
               >
                 {entry.icon && <span className={styles.icon}>{entry.icon}</span>}
-                <span className={styles.itemLabel}>{entry.label}</span>
+                {entry.description ? (
+                  <span className={cn(styles.itemLabel, styles.itemText)}>
+                    <span>{entry.label}</span>
+                    <span className={styles.description}>{entry.description}</span>
+                  </span>
+                ) : (
+                  <span className={styles.itemLabel}>{entry.label}</span>
+                )}
                 {entry.meta && <span className={styles.meta}>{entry.meta}</span>}
                 {entry.shortcut && <Kbd className={styles.kbd}>{entry.shortcut}</Kbd>}
               </div>

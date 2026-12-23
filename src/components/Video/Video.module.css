@@ -71,15 +71,15 @@ video.media {
 
 .title {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   padding: var(--space-6) var(--space-4) var(--space-3);
   background: linear-gradient(to top, color-mix(in srgb, var(--ink-1) 70%, transparent), transparent);
   color: var(--bg);
   font-size: var(--text-sm);
   font-weight: var(--weight-semi);
-  text-align: left;
+  text-align: start;
 }
 
 .description {

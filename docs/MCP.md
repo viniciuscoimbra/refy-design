@@ -45,13 +45,13 @@ claude mcp add refy -- npx --no-install refy-mcp
 Sem o pacote no projeto, o npx baixa a versão indicada. Fixe a mesma versão que o projeto usa, para o catálogo e a validação baterem com ela:
 
 ```bash
-claude mcp add refy -- npx -y -p @refy-design/web@1.21.0 refy-mcp
+claude mcp add refy -- npx -y -p @refy-design/web@1.22.0 refy-mcp
 ```
 
 Codex, no terminal:
 
 ```bash
-codex mcp add refy -- npx -y -p @refy-design/web@1.21.0 refy-mcp
+codex mcp add refy -- npx -y -p @refy-design/web@1.22.0 refy-mcp
 ```
 
 Ou em `~/.codex/config.toml`:
@@ -59,7 +59,7 @@ Ou em `~/.codex/config.toml`:
 ```toml
 [mcp_servers.refy]
 command = "npx"
-args = ["-y", "-p", "@refy-design/web@1.21.0", "refy-mcp"]
+args = ["-y", "-p", "@refy-design/web@1.22.0", "refy-mcp"]
 ```
 
 Kiro (`.kiro/settings/mcp.json` no projeto ou `~/.kiro/settings/mcp.json`), Cursor (`.cursor/mcp.json`), Windsurf e outros clientes que leem `mcpServers`:
@@ -67,7 +67,7 @@ Kiro (`.kiro/settings/mcp.json` no projeto ou `~/.kiro/settings/mcp.json`), Curs
 ```json
 {
   "mcpServers": {
-    "refy": { "command": "npx", "args": ["-y", "-p", "@refy-design/web@1.21.0", "refy-mcp"] }
+    "refy": { "command": "npx", "args": ["-y", "-p", "@refy-design/web@1.22.0", "refy-mcp"] }
   }
 }
 ```
@@ -77,7 +77,7 @@ VS Code usa a chave `servers`, em `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "refy": { "type": "stdio", "command": "npx", "args": ["-y", "-p", "@refy-design/web@1.21.0", "refy-mcp"] }
+    "refy": { "type": "stdio", "command": "npx", "args": ["-y", "-p", "@refy-design/web@1.22.0", "refy-mcp"] }
   }
 }
 ```
@@ -89,7 +89,7 @@ O servidor fala por stdio. `REFY_MCP_PROJECT` muda a pasta que `refy_validate` l
 | Ferramenta | Entrada | O que devolve |
 |---|---|---|
 | `refy_search` | `query`, `limit`, `collection`, `version` | Famílias em ordem para a necessidade, com os termos que casaram, a razão (quando veio de "quando usar outro componente" ou da tabela de escolha de controles), como usar, alternativas e o import |
-| `refy_component` | `name`, `version` | A ficha da família: props com tipo, padrão e obrigatoriedade, exemplos de código, uso, alternativas e teclado. Aceita membro documentado, como `CardHeader` |
+| `refy_component` | `name`, `version` | A ficha da família: props com tipo, padrão e obrigatoriedade, os campos ou valores de cada tipo citado nas props (`types`), exemplos de código, uso, alternativas e teclado. Aceita membro documentado, como `CardHeader`, e os provedores `ThemeProvider` e `LocaleProvider` |
 | `refy_collections` | `query`, `version` | Coleções (core e especializadas) com os membros reais |
 | `refy_validate` | `code` e `filename`, ou `files`; `version` | Achados de contrato e regras estáticas, com linha, regra, severidade e mensagem. `passed` é falso quando há erro |
 | `refy_theme_generate` | `name`, `primary`, `label`, `radius`, `density`, `fontBody`, `fontHeading`, `fontMono` | Tema claro e escuro no formato do `ThemeProvider`, as cores que precisaram de ajuste e o relatório de contraste. `density` (`compact`, `default`, `comfortable`) muda junto botão, campo, chip, linhas de tabela, árvore e lista e o espaço do cartão: tabela em refy.design/docs/densidade |
@@ -99,7 +99,7 @@ O servidor fala por stdio. `REFY_MCP_PROJECT` muda a pasta que `refy_validate` l
 
 Toda ferramenta é só de leitura e diz isso em `annotations` (`readOnlyHint: true`, `destructiveHint: false`); só `refy_theme_extract` sai para a rede (`openWorldHint: true`). Se o cliente ainda pedir aprovação, a regra é dele.
 
-Toda resposta traz `packageVersion`, a versão do catálogo que respondeu. No servidor local ela é a versão instalada. No remoto (`https://refy.design/mcp`), a resposta traz também `publishedVersion`, o `latest` do npm, e `warnings` quando o catálogo ainda não está publicado. O remoto carrega a versão atual e a anterior: passe `version` (ex.: `"1.20.0"`) para ler a API que o projeto instala. Versão que o servidor não tem volta como erro com a lista das disponíveis.
+Toda resposta traz `packageVersion`, a versão do catálogo que respondeu. No servidor local ela é a versão instalada. No remoto (`https://refy.design/mcp`), a resposta traz também `publishedVersion`, o `latest` do npm, e `warnings` quando o catálogo ainda não está publicado. O remoto carrega a versão atual e a anterior: passe `version` (ex.: `"1.21.0"`) para ler a API que o projeto instala. Versão que o servidor não tem volta como erro com a lista das disponíveis.
 
 Recursos: `refy://instructions`, `refy://control-choices`, `refy://theme-probe`, `refy://catalog` e `refy://component/{name}`.
 
@@ -113,9 +113,10 @@ A consulta passa por um glossário fechado de português e espanhol para os term
 - Valor literal fora da união aceita (`variant="big"` no `Button`). As uniões vêm dos `.d.ts` publicados em `dist/`, os mesmos do TypeScript do projeto.
 - Prop fora da API documentada, como aviso. Atributos HTML, `aria-*`, `data-*` e handlers `on*` passam.
 - As regras de `refy-agent check`: controle HTML cru, cor ou fonte literal, import interno ou absoluto. Cada achado de aparência literal traz `suggestion` com a troca indicada.
+- Erro de tipo, no servidor local: roda o `tsc` do projeto (TypeScript 5 ou 7) sobre a tela e devolve em `types.errors` a linha, o código e a mensagem, como `.startsWith` num `string | Date` ou o campo que falta num item. Com `code`, a tela usa as opções do Vite com React e o `node_modules` do projeto; com `files`, o `tsconfig.json` da raiz. O remoto não confere tipos: `types.ran` vem `false` com o motivo.
 - Prop deprecada (`price` no `ContentCard`), como aviso com a substituta. Na ficha que `refy_component` devolve, a prop vem com `deprecated.replacement`.
 
-Não confere valor vindo de variável, spread ou expressão, nem roda o TypeScript ou o navegador do projeto. Teste de fluxo e revisão visual continuam necessários.
+A conferência do contrato não acompanha valor vindo de variável, spread ou expressão; no servidor local o `tsc` cobre esses casos. O navegador do projeto não roda. Teste de fluxo e revisão visual continuam necessários.
 
 ## O que a geração de tema garante
 

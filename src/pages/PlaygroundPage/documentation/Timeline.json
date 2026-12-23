@@ -95,6 +95,49 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "TimelineMilestone",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "timestamp",
+          "type": "Date | string",
+          "required": true,
+          "description": "A `Date` or an ISO 8601 string (`\"2026-12-22\"`): the card shows its month, day and year."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "media",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"completed\" | \"current\" | \"upcoming\"",
+          "required": false
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Vertical",

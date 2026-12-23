@@ -34,6 +34,7 @@ import { fontSets } from "../../lib/fontSets";
 import type { FontSet } from "../../lib/fontSets";
 import foundation from "../../tokens/foundations.tokens.json";
 import { CONTRAST_PAIRS, contrast, contrastIssues, measurePairs, readableText } from "../../../tools/refy-agent/contrast.mjs";
+import { generateTheme } from "../../../tools/refy-agent/theme.mjs";
 import type { ContrastIssue } from "../../../tools/refy-agent/contrast.mjs";
 
 const palette = [
@@ -184,6 +185,34 @@ export function ThemeEditor({
     pending.current = next;
     onChange({ customTheme: JSON.stringify(next) });
   };
+  // Tema a partir de uma cor: o mesmo gerador do refy_theme_generate monta claro e escuro
+  // (superfícies, texto, primária, linhas e as oito séries de gráfico, todas medidas).
+  const [seed, setSeed] = useState(() => hex(values["--primary"] || "#0f766e"));
+  const fromColor = () => {
+    const { theme } = generateTheme({ name: "minha-marca", primary: seed }, { catalog: { themeTokens: [] }, foundations: foundation });
+    const current = pending.current;
+    const next: RefyTheme = {
+      ...current,
+      modes: {
+        ...current.modes,
+        light: { ...current.modes?.light, ...theme.modes.light },
+        dark: { ...current.modes?.dark, ...theme.modes.dark },
+      },
+    };
+    pending.current = next;
+    onChange({ customTheme: JSON.stringify(next) });
+  };
+  const seedControl = (
+    <div className={styles.seedColor}>
+      <ColorField
+        label={tr("Começar de uma cor")}
+        value={seed}
+        onChange={setSeed}
+        hint={tr("Gera o modo claro e o escuro: superfícies, texto, ação principal, linhas e cores de gráfico, com contraste medido.")}
+      />
+      <Button onClick={fromColor}>{tr("Gerar tema")}</Button>
+    </div>
+  );
   const color = (name: string, value: string) => {
     const tokens: ThemeTokens = { [name]: value };
     if (name === "--primary")
@@ -358,6 +387,7 @@ export function ThemeEditor({
             label: tr("Cores"),
             content: (
               <div className={styles.editorSection}>
+                {seedControl}
                 <Select
                   label={tr("Editar cores do modo")}
                   value={mode}
@@ -992,6 +1022,7 @@ export function ThemeEditor({
               label: tr("Cores"),
               content: (
                 <div className={styles.editorSection}>
+                  {seedControl}
                   <div className={styles.siteSwatches}>
                     {swatch("--primary", "Cor principal")}
                     {swatch("--brand-primary-container", "Acento")}

@@ -5,6 +5,7 @@ import type { CommentAuthor, CommentThreadCoreProps, MentionRef, ThreadComment }
 import { useRefy } from "../theme";
 import { AlertDialog } from "./AlertDialog";
 import { Avatar } from "./Avatar";
+import { Badge } from "./Badge";
 import { initialsOf } from "./AvatarGroup";
 import { Button } from "./Button";
 import { Mentions } from "./Mentions";
@@ -49,7 +50,9 @@ const allIds = (comments: ThreadComment[]) => new Set(comments.flatMap((c) => [c
  * data relativa); responder abre o Mentions com o teclado, as reações usam o Reactions com o
  * EmojiPicker e excluir pede confirmação no AlertDialog. O comentário novo recebe o foco do leitor de tela.
  */
-export function CommentThread({ comments, currentUser, onReply, onEdit, onDelete, onReact, mentionOptions = [], loading = false, now: nowProp, label = "Comentários", style, ...rest }: CommentThreadProps) {
+export function CommentThread({ comments, currentUser, onReply: onReplyProp, resolved = false, onResolvedChange, onEdit, onDelete, onReact, mentionOptions = [], loading = false, now: nowProp, label = "Comentários", style, ...rest }: CommentThreadProps) {
+  // Resolvida, a conversa não aceita comentário nem resposta novos.
+  const onReply = resolved ? undefined : onReplyProp;
   const t = useRefy();
   const [clock, setClock] = useState(() => Date.now());
   const [replying, setReplying] = useState<{ parentId: string; to: string } | null>(null);
@@ -217,6 +220,12 @@ export function CommentThread({ comments, currentUser, onReply, onEdit, onDelete
 
   return (
     <View accessibilityLabel={label} {...rest} style={[{ gap: 16 }, style]}>
+      {resolved || onResolvedChange ? (
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 8 }}>
+          {resolved ? <Badge tone="success">Resolvida</Badge> : null}
+          {onResolvedChange ? <Button size="sm" variant="secondary" onPress={() => onResolvedChange(!resolved)}>{resolved ? "Reabrir" : "Resolver"}</Button> : null}
+        </View>
+      ) : null}
       {loading ? (
         <View accessible accessibilityLabel="Carregando comentários" accessibilityState={{ busy: true }} style={{ gap: 16 }}>
           {[0, 1, 2].map((n) => (

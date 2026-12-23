@@ -182,3 +182,20 @@ export const BotaoNoFim: Story = { name: "Button at the bottom",
     </ThemeProvider>
   ),
 };
+
+export const ComCapa: Story = { name: "With cover",
+  args: { name: "Pro", price: "$ 29" },
+  render: () => (
+    <div style={{ maxWidth: 280, paddingTop: "var(--space-3)" }}>
+      <PlanCard
+        highlighted
+        media={<div style={{ aspectRatio: "1 / 1", background: "linear-gradient(135deg, var(--primary-soft, var(--surface-2)), var(--surface-2))" }} />}
+        name="Pro"
+        price="$ 29"
+        period="/month"
+        features={["Unlimited listings", "Sales report"]}
+        cta={<Button variant="primary" block>Choose Pro</Button>}
+      />
+    </div>
+  ),
+};

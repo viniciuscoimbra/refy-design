@@ -49,7 +49,7 @@ export function BulkActionBar({ count, total, actions, onAction, onClear, onSele
           </Button>
         ))}
         {overflow.length > 0 && (
-          <Menu open={menu} onOpenChange={setMenu} align="end" side={floating ? "top" : "bottom"} ariaLabel="Mais ações" onSelect={onAction} entries={overflow.map((a) => ({ id: a.id, label: a.label, icon: a.icon, danger: a.tone === "danger", disabled: a.disabled }))}>
+          <Menu open={menu} onOpenChange={setMenu} align="end" side={floating ? "top" : "bottom"} ariaLabel="Mais ações" onSelect={onAction} entries={overflow.map((a) => ({ id: a.id, label: a.label, icon: a.icon, tone: a.tone === "danger" ? "danger" : undefined, disabled: a.disabled }))}>
             <IconButton accessibilityLabel="Mais ações" variant="outline" size="sm" onPress={() => setMenu(true)} icon={<Svg width={14} height={14} viewBox="0 0 24 24"><Circle cx={5} cy={12} r={1.8} fill={ink} /><Circle cx={12} cy={12} r={1.8} fill={ink} /><Circle cx={19} cy={12} r={1.8} fill={ink} /></Svg>} />
           </Menu>
         )}

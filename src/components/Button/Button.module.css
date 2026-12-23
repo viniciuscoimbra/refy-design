@@ -175,7 +175,7 @@ a.btn {
 @keyframes btn-fill-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 /* Aliases legados preservam o alvo e o rótulo durante processamento. */
-.effect-top-line .progress { left: 0; right: 0; top: 0; height: 3px; background: currentColor; transform-origin: left; animation: btn-fill-x var(--button-progress-duration) linear forwards; }
+.effect-top-line .progress { inset-inline-start: 0; inset-inline-end: 0; top: 0; height: 3px; background: currentColor; transform-origin: left; animation: btn-fill-x var(--button-progress-duration) linear forwards; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn *, .progress { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .loading { transform: none !important; }
@@ -187,3 +187,24 @@ a.btn {
 
 .btn:not(:disabled):is(:active, [data-refy-interaction="pressed"]) { scale: var(--motion-pressed-scale, .97); }
 @media (prefers-reduced-motion: reduce) { .btn:not(:disabled):is(:active, [data-refy-interaction="pressed"]) { scale: none; } }
+
+/* Link: só o texto na cor de ação, sem fundo, borda nem altura de controle, para "Ver tudo" no fim de uma linha. */
+.btn.link {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--button-link-foreground, var(--primary-ink, var(--primary)));
+  text-underline-offset: 3px;
+  overflow: visible;
+}
+.btn.link:not(:disabled):is(:hover, [data-refy-interaction="hover"]) {
+  text-decoration: underline;
+}
+.btn.link:not(:disabled):is(:active, [data-refy-interaction="pressed"]) {
+  transform: none;
+  box-shadow: none;
+  scale: none;
+}

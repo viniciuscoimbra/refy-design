@@ -100,6 +100,7 @@ function snapshot(tag) {
   const families = new Set();
   const props = new Map();
   const owner = new Map();
+  const inheritedHtml = new Set();
   for (const name of files.list(docsDir).filter((file) => file.endsWith(".json"))) {
     const doc = JSON.parse(files.read(`${docsDir}/${name}`));
     families.add(doc.id);
@@ -107,6 +108,7 @@ function snapshot(tag) {
       for (const prop of api.props) {
         props.set(`${api.name}.${prop.name}`, deprecationNote(prop.deprecated));
         owner.set(`${api.name}.${prop.name}`, doc.id);
+        if (inheritedFromElement(prop)) inheritedHtml.add(`${api.name}.${prop.name}`);
       }
   }
   const nativeVersion = JSON.parse(files.read("packages/native/package.json") ?? '{"version":"0.0.0"}').version;
@@ -117,7 +119,16 @@ function snapshot(tag) {
   // O catálogo A2UI entra no histórico a partir da versão em que deixou de ser privado.
   const a2ui = JSON.parse(files.read("packages/a2ui/package.json") ?? '{"private":true}');
   const packages = { web, mobile: nativeVersion === "0.0.0" ? null : nativeVersion, ...(a2ui.private ? {} : { a2ui: a2ui.version }) };
-  return { bins, files, families, props, owner, mobile, packages };
+  return { bins, files, families, props, owner, inheritedHtml, mobile, packages };
+}
+
+// Até a 1.20.0 a ficha listava `value`, `defaultValue` e `onChange` herdados do elemento HTML de
+// qualquer componente (um <div>, um <button>). Eles continuam no tipo, que estende os atributos do
+// elemento: sair da ficha não tira nada de quem usa, e não conta como remoção.
+function inheritedFromElement(prop) {
+  if (!["value", "defaultValue", "onChange"].includes(prop.name)) return false;
+  return /^ChangeEventHandler<HTML(?!Input|Select|TextArea)\w*Element/.test(prop.type ?? "") ||
+    (prop.name !== "onChange" && /^string \| number \| readonly string\[\]/.test(prop.type ?? ""));
 }
 
 // A ficha guarda a marca como { replacement, note } desde a 1.3.1; antes, a tag não trazia marca.
@@ -182,6 +193,7 @@ function build() {
   for (const [kind, pick] of [["Família", (item) => item.families], ["Propriedade", (item) => item.props], ["Comando", (item) => item.bins]]) {
     for (const key of pick(last).keys()) {
       if (pick(now).has(key)) continue;
+      if (kind === "Propriedade" && last.inheritedHtml.has(key)) continue;
       if (!majorBump) errors.push(`${kind} ${key} existe na ${last.version} e saiu do código: na ${lastMajor}.x isso quebra quem usa. Marque @deprecated com a troca e remova na ${lastMajor + 1}.0.0`);
       else if (kind === "Propriedade" && !last.props.get(key) && !markedInSource(last, key)) errors.push(`Propriedade ${key} sai na ${current} sem ter sido marcada @deprecated antes`);
       else removed[key] = current;

@@ -4,7 +4,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { LocaleScopeProvider } from "../../lib/locale";
 import type { RefyMessages } from "../../lib/locale";
-import { en as enMessages } from "../../lib/messages/en";
 import type { ReactNode } from "react";
 import styles from "./RefySitePage.module.css";
 import { whenSettled } from "./whenSettled";
@@ -101,15 +100,17 @@ export function detectLocale(): Locale {
 interface LocaleState { locale: Locale; setLocale: (locale: Locale) => void }
 const LocaleContext = createContext<LocaleState | null>(null);
 
-// Textos prontos dos componentes no idioma da página. O inglês já vem com cada componente; pt e es
-// baixam com o texto do site (loadSiteText), em vez de os três idiomas irem juntos na primeira carga.
-const componentMessages: Partial<Record<Locale, RefyMessages>> = { en: enMessages };
+// Textos prontos dos componentes no idioma da página. O inglês já vem com cada componente
+// (useComponentMessages): em en não há dicionário, e a primeira carga não leva o texto inglês de
+// componentes que a página não mostra. pt e es baixam com o texto do site (loadSiteText).
+const componentMessages: Partial<Record<Locale, RefyMessages>> = {};
 const messageLoaders: Record<Exclude<Locale, "en">, () => Promise<RefyMessages>> = {
   pt: () => import("../../lib/messages/pt").then((module) => module.pt),
   es: () => import("../../lib/messages/es").then((module) => module.es),
 };
-export async function loadComponentMessages(locale: Locale): Promise<RefyMessages> {
-  return (componentMessages[locale] ??= await messageLoaders[locale as Exclude<Locale, "en">]());
+export async function loadComponentMessages(locale: Locale): Promise<RefyMessages | undefined> {
+  if (locale === "en") return undefined;
+  return (componentMessages[locale] ??= await messageLoaders[locale]());
 }
 
 export function SiteLocaleProvider({ initial, children }: { initial?: Locale; children: ReactNode }) {
@@ -119,7 +120,7 @@ export function SiteLocaleProvider({ initial, children }: { initial?: Locale; ch
   // eles chegam aqui e a árvore troca para o idioma certo.
   const [messages, setMessages] = useState(() => componentMessages[locale]);
   useEffect(() => {
-    if (messages) return;
+    if (messages || locale === "en") return;
     let live = true;
     loadComponentMessages(locale).then((loaded) => { if (live) setMessages(loaded); });
     return () => { live = false; };

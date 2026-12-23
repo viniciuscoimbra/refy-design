@@ -202,6 +202,134 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "MentionOption",
+      "description": "One suggestion of the Mentions list: a person, a team or a channel.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, returned in `MentionRef.id`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name inserted after the trigger, e.g. \"Ana Souza\" becomes \"@Ana Souza\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Second line in the list, e.g. a username or a role."
+        },
+        {
+          "name": "avatar",
+          "type": "string",
+          "required": false,
+          "description": "Photo URL shown in the list."
+        }
+      ]
+    },
+    {
+      "name": "RichTextFormat",
+      "description": "A button of the formatting toolbar.",
+      "values": [
+        "\"bold\"",
+        "\"italic\"",
+        "\"bulletList\"",
+        "\"orderedList\"",
+        "\"link\""
+      ]
+    },
+    {
+      "name": "RichTextValue",
+      "description": "The text in the two formats the editor gives back.",
+      "fields": [
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "Clean HTML: only p, br, strong, em, ul, ol, li, a (http, https and mailto links), h2, h3, blockquote, hr and mention spans. Safe to store and show."
+        },
+        {
+          "name": "markdown",
+          "type": "string",
+          "required": true,
+          "description": "The same text in markdown: **bold**, _italic_, \"- \" and \"1. \" lists, [text](url) links and"
+        }
+      ]
+    },
+    {
+      "name": "SlashBlock",
+      "description": "Block a slash item can turn the current line into. Inside RichTextEditor the editor applies it; over a plain textarea it becomes markdown.",
+      "values": [
+        "\"paragraph\"",
+        "\"heading\"",
+        "\"subheading\"",
+        "\"bulletList\"",
+        "\"orderedList\"",
+        "\"quote\"",
+        "\"divider\""
+      ]
+    },
+    {
+      "name": "SlashMenuItem",
+      "description": "One entry of the slash menu.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, returned by `onSelect`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name shown in the list and matched by the search, e.g. \"Heading\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Second line in the list, e.g. \"Big section title\". Also matched by the search."
+        },
+        {
+          "name": "keywords",
+          "type": "string",
+          "required": false,
+          "description": "Extra words the search matches, e.g. \"title h2\"."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "description": "Section title; items with the same `group` stay together."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon on the left. It is decorative: the name comes from `label`."
+        },
+        {
+          "name": "block",
+          "type": "SlashBlock",
+          "required": false,
+          "description": "Block applied when chosen. Without it, choosing only removes \"/text\" and calls `onSelect`."
+        },
+        {
+          "name": "insert",
+          "type": "string",
+          "required": false,
+          "description": "Text put in place of \"/text\" over a plain textarea. Default: the markdown of `block`, e.g. \"## \" for a heading."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",

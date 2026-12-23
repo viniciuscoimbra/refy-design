@@ -84,3 +84,14 @@
 .modal[data-glass-host] .header { border-bottom: 0; padding-bottom: 4px; }
 .modal[data-glass-host] .body { padding-top: 4px; padding-bottom: 8px; }
 .modal[data-glass-host] .footer { border-top: 0; background: transparent; }
+
+/* Tela cheia: sem margem do véu nem cantos; o corpo rola por dentro. */
+.fullScreenScrim { padding: 0; }
+.modal.fullScreen {
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  border-width: 0;
+}
+.modal.fullScreen .body { flex: 1; }

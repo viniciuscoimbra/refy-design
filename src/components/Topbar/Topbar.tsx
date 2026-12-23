@@ -15,12 +15,15 @@ export interface Crumb {
   onClick?: () => void;
 }
 
-export type TopbarComposition = "search" | "tabs" | "dense";
+export type TopbarComposition = "search" | "tabs" | "dense" | "plain";
 
 export interface TopbarProps {
   crumbs?: Crumb[];
   brand?: BrandLogoBrand;
+  /** Your product's logo or name in place of the refy brand: an `<img>`, an SVG or text. Hidden with `showBrand={false}`. */
+  logo?: ReactNode;
   showBrand?: boolean;
+  /** What sits in the middle of the bar: `search` (default) the search button, `tabs` the `tabs`, `dense` a compact bar with `segments`, `plain` nothing, only brand, `leading`, crumbs and `actions`. */
   composition?: TopbarComposition;
   searchPlaceholder?: string;
   onSearchClick?: () => void;
@@ -42,6 +45,7 @@ export function Topbar({
   crumbs = [],
   brand = "refy",
   showBrand = true,
+  logo,
   composition = "search",
   searchPlaceholder: searchPlaceholderProp,
   onSearchClick,
@@ -62,7 +66,7 @@ export function Topbar({
   return (
     <header className={cn(styles.topbar, composition === "dense" && styles.dense, className)}>
       {leading}
-      {showBrand && <BrandLogo brand={brand} size={composition === "dense" ? "xs" : "sm"} className={styles.brand} symbol />}
+      {showBrand && (logo !== undefined ? <span className={styles.logo}>{logo}</span> : <BrandLogo brand={brand} size={composition === "dense" ? "xs" : "sm"} className={styles.brand} symbol />)}
       {showBrand && crumbs.length > 0 && <span className={styles.divider} aria-hidden="true" />}
       {crumbs.length > 0 && (
         <Breadcrumb
@@ -74,13 +78,13 @@ export function Topbar({
       <span className={styles.spacer} />
 
       {composition === "search" && (
-        <button type="button" className={styles.search} aria-label={searchPlaceholder} onClick={onSearchClick}>
+        <button type="button" className={styles.search} onClick={onSearchClick}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
           <span className={styles.searchText}>{searchPlaceholder}</span>
-          <Kbd className={styles.kbd}>⌘K</Kbd>
+          <Kbd className={styles.kbd} aria-hidden="true">⌘K</Kbd>
         </button>
       )}
 

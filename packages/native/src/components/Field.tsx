@@ -43,12 +43,17 @@ export function surfaceStyle(t: RefyContext, { focused, error, disabled, glass =
   };
 }
 
-export function FieldShell({ label, labelId, hint, error, block, children }: { label?: string; labelId?: string; hint?: string; error?: string; block: boolean; children: ReactNode }) {
+export function FieldShell({ label, labelId, hint, error, block, trailing, children }: { label?: string; labelId?: string; hint?: string; error?: string; block: boolean; /** Fica à direita da ajuda, como o contador do Textarea. */ trailing?: ReactNode; children: ReactNode }) {
   return (
     <View style={{ gap: 6, minWidth: 0, maxWidth: "100%", alignSelf: block ? "stretch" : "flex-start" }}>
       {label ? <FieldLabel nativeID={labelId}>{label}</FieldLabel> : null}
       {children}
-      {(error || hint) ? <FieldHelp error={Boolean(error)}>{error || hint}</FieldHelp> : null}
+      {trailing ? (
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
+          <View style={{ flex: 1, minWidth: 0 }}>{(error || hint) ? <FieldHelp error={Boolean(error)}>{error || hint}</FieldHelp> : null}</View>
+          {trailing}
+        </View>
+      ) : (error || hint) ? <FieldHelp error={Boolean(error)}>{error || hint}</FieldHelp> : null}
     </View>
   );
 }

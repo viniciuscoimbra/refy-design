@@ -98,3 +98,9 @@ export const Selecionavel: Story = {
     );
   },
 };
+
+/** Names beside the points, for a matrix that reads without a separate list. */
+export const ComNomes: Story = {
+  name: "With names",
+  args: { points: points.slice(0, 6), showLabels: true },
+};

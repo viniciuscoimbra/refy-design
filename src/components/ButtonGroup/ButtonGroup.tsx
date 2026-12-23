@@ -14,15 +14,18 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** Controlled active index. */
   activeIndex?: number;
   onActiveIndexChange?: (index: number) => void;
+  /** `single` (default): one button stays active, with `aria-pressed`. `none`: the buttons are separate actions (Undo, Redo, Zoom in), with no active one and no `aria-pressed`. */
+  selection?: "single" | "none";
 }
 
-/** Grupo de seleção única com bordas contíguas. */
-export function ButtonGroup({ orientation = "horizontal", label, defaultActiveIndex = 0, activeIndex, onActiveIndexChange, className, children, ...rest }: ButtonGroupProps) {
+/** Botões com bordas contíguas: escolha única (`selection="single"`) ou ações avulsas (`selection="none"`). */
+export function ButtonGroup({ orientation = "horizontal", label, defaultActiveIndex = 0, activeIndex, onActiveIndexChange, selection = "single", className, children, ...rest }: ButtonGroupProps) {
   const [internalActive, setInternalActive] = useState(defaultActiveIndex);
   const selectedIndex = activeIndex ?? internalActive;
   const items = Children.map(children, (child, index) => {
     if (!isValidElement(child)) return child;
     const button = child as ReactElement<ButtonHTMLAttributes<HTMLButtonElement> & { variant?: string }>;
+    if (selection === "none") return cloneElement(button, { variant: button.props.variant ?? "secondary" });
     const selected = index === selectedIndex;
     return cloneElement(button, {
       "aria-pressed": selected,
@@ -40,7 +43,6 @@ export function ButtonGroup({ orientation = "horizontal", label, defaultActiveIn
     <div
       role="group"
       aria-label={label}
-      aria-orientation={orientation}
       className={cn(styles.group, styles[orientation], className)}
       {...rest}
     >

@@ -83,12 +83,6 @@
           "description": "Shows ↗ after external links. Off when every link should read the same and the column title already names the destination."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -137,12 +131,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -153,6 +141,49 @@
           "type": "MouseEventHandler<HTMLElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SiteFooterColumn",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "links",
+          "type": "SiteFooterLink[]",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SiteFooterLink",
+      "fields": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "external",
+          "type": "boolean",
+          "required": false,
+          "description": "Abre em outra aba; mostra ↗ quando o rodapé tem `externalIcon`."
+        },
+        {
+          "name": "onClick",
+          "type": "(event: MouseEvent<HTMLAnchorElement>) => void",
+          "required": false
         }
       ]
     }
@@ -200,7 +231,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

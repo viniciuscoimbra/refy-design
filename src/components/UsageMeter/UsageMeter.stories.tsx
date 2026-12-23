@@ -97,3 +97,8 @@ export const ListaPorProjeto: Story = {
     </Card>
   ),
 };
+
+export const Porcentagem: Story = {
+  name: "Percent",
+  args: { label: "CPU", used: 42, limit: 100, display: "percent", warnAt: 70, criticalAt: 90 },
+};

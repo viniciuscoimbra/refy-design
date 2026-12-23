@@ -15,4 +15,8 @@ export interface InputCoreProps {
   /** Conteúdo fixo à direita (ícone ou sufixo). */
   suffix?: ReactNode;
   block?: boolean;
+  /** Shows a copy button at the end of the field, for a read-only invite link, an API key or a Pix code. On the web it copies the value to the clipboard; on mobile the app copies in `onCopy`. */
+  copyable?: boolean;
+  /** Called with the value when the copy button is pressed. On mobile, copy here (for example with expo-clipboard). */
+  onCopy?: (value: string) => void;
 }

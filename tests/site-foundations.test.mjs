@@ -2,7 +2,7 @@
 // sem atualizar a página desenharia amostra vazia em silêncio.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const page = readFileSync("src/pages/RefySitePage/SiteFoundations.tsx", "utf8");
 const css = readFileSync("src/tokens/tokens.css", "utf8");
@@ -65,12 +65,67 @@ test("Conteúdo: as regras da página também estão no kit de IA, e os componen
   }
 });
 
+test("Direção: os componentes que a página diz que seguem a leitura usam inlineKey, e o kit de IA aponta a página", () => {
+  const instructions = readFileSync("ai/instructions.md", "utf8");
+  const rule = instructions.split("\n").find((line) => line.startsWith("Direção:")) ?? "";
+  for (const term of ['dir="rtl"', "Direction", "margin-inline-start", "/docs/direcao"]) assert.ok(rule.includes(term), `ai/instructions.md (Direção) sem ${term}`);
+  const cited = page.match(/em (Tabs, Segmented, Menubar, Calendar, grupo de Chip, ChoiceCard, Rating, TreeView, WizardStepper e DataGrid)/)?.[1]
+    .replace("grupo de Chip", "Chip").split(/, | e /) ?? [];
+  assert.equal(cited.length, 10);
+  for (const name of cited) {
+    const source = readFileSync(`src/components/${name}/${name}.tsx`, "utf8");
+    assert.ok(source.includes("inlineKey("), `${name} não troca as setas em RTL`);
+  }
+});
+
 test("Formulários: as regras da página também estão no kit de IA", () => {
   const instructions = readFileSync("ai/instructions.md", "utf8");
   const rule = instructions.split("\n").find((line) => line.startsWith("Formulário:")) ?? "";
   for (const term of ["`hint`", "`required`", "`noValidate`", "ao sair do campo", "não desabilite o envio", "`tabIndex={-1}`", "`role=\"alert\"`", "prop `error`", "/docs/formularios"]) {
     assert.ok(rule.includes(term), `ai/instructions.md (Formulário) sem ${term}`);
   }
+});
+
+// Avalia um trecho de dados da página (sem JSX): troca a anotação de tipo e liga l() a um objeto por idioma.
+function pageData(start, end) {
+  const from = page.indexOf(start);
+  assert.ok(from >= 0, `página sem ${start}`);
+  const code = page.slice(from, page.indexOf(end, from) + end.length).replace(/^const (\w+)(?::[^=]+)? =/, "return");
+  return new Function("l", code)((pt, en, es) => ({ pt, en, es }));
+}
+
+test("Acessibilidade (A11Y-09): checklist WCAG 2.2 AA ligado a componentes, declaração e NBR 17225 sem promessa legal", () => {
+  const meta = readFileSync("src/pages/RefySitePage/SiteFoundationsMeta.tsx", "utf8");
+  for (const id of ["libras", "checklist", "declaracao"]) {
+    assert.ok(meta.includes(`["${id}",`), `sumário da Acessibilidade sem ${id}`);
+    assert.ok(page.includes(`<section id="${id}">`), `página da Acessibilidade sem a seção ${id}`);
+  }
+  assert.ok(/<tbody>\{wcagRows\.map\(/.test(page), "a tabela não desenha wcagRows");
+  assert.ok(page.includes("<CodeBlock code={statement[locale]}"), "a seção não mostra o modelo de declaração");
+  const rows = pageData("const wcagRows", "\n];");
+  const ids = rows.map(([id]) => id);
+  // Os critérios novos do nível AA na 2.2 entram todos.
+  for (const criterion of ["2.4.11", "2.5.7", "2.5.8", "3.2.6", "3.3.7", "3.3.8"]) assert.ok(ids.includes(criterion), `checklist sem ${criterion}`);
+  assert.ok(rows.length >= 25, `checklist curto (${rows.length})`);
+  assert.equal(new Set(ids).size, ids.length, "critério repetido no checklist");
+  for (const [id, ...cells] of rows) {
+    assert.match(id, /^\d\.\d\.\d+$/);
+    for (const cell of cells) for (const locale of ["pt", "en", "es"]) assert.ok(cell[locale]?.trim().length > 3, `${id}: célula vazia em ${locale}`);
+  }
+  const families = [...new Set(rows.flatMap(([, , refy]) => [...refy.en.matchAll(/`([A-Z][A-Za-z0-9]+)`/g)].map((m) => m[1])))];
+  assert.ok(families.length >= 10, "checklist cita poucos componentes");
+  for (const name of families) assert.ok(existsSync(`src/components/${name}/${name}.tsx`), `checklist cita ${name}, que não existe`);
+  const statement = pageData("const statement", "\n);");
+  for (const locale of ["pt", "en", "es"]) {
+    const text = statement[locale];
+    assert.ok(text.includes("NBR 17225") && text.includes("13.146/2015") && text.includes("WCAG) 2.2"), `declaração ${locale} sem as referências`);
+    // O resultado é escolha de quem avaliou: conforme, parcialmente ou não conforme, entre colchetes.
+    assert.match(text, /\[[^\]]*\|[^\]]*\|[^\]]*\]/, `declaração ${locale} sem a escolha do resultado`);
+    assert.ok(!/\b(segue as|follows the|sigue las)\b/i.test(text), `declaração ${locale} afirma seguir as normas sem avaliação`);
+    assert.ok((text.match(/\[/g) ?? []).length >= 6, `declaração ${locale} com poucos campos para preencher`);
+  }
+  assert.ok(page.includes("NBR 17225"), "a página não cita a ABNT NBR 17225");
+  assert.ok(!/garante (a )?conformidade|guarantees (legal )?compliance|garantiza (la )?conformidad/i.test(page), "a página promete conformidade");
 });
 
 test("Padrões: todo componente citado nas tabelas de Avisos e de Dados e gráficos existe", () => {

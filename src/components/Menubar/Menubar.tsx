@@ -5,6 +5,7 @@ import { Menu } from '../Menu';
 import type { MenuEntry } from '../Menu';
 import { useComponentMessages } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
+import { inlineKey } from '../../lib/direction';
 export interface MenubarItem {
   id: string;
   label: string;
@@ -31,7 +32,8 @@ export function Menubar({
       aria-label={label}
       style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}
       onKeyDown={(event) => {
-        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key))
+        const key = inlineKey(event);
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key))
           return;
         const buttons = Array.from(
           ref.current!.querySelectorAll<HTMLButtonElement>(
@@ -47,12 +49,12 @@ export function Menubar({
               ? focused
               : items.findIndex((item) => item.id === open);
         const index =
-          event.key === 'Home'
+          key === 'Home'
             ? 0
-            : event.key === 'End'
+            : key === 'End'
               ? buttons.length - 1
               : (current +
-                  (event.key === 'ArrowLeft' ? -1 : 1) +
+                  (key === 'ArrowLeft' ? -1 : 1) +
                   buttons.length) %
                 buttons.length;
         event.preventDefault();

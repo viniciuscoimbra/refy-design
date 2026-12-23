@@ -6,6 +6,7 @@ import { cn } from "../../lib/cn";
 import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import styles from "./Rating.module.css";
+import { inlineKey } from "../../lib/direction";
 
 export type { RatingSize };
 
@@ -103,15 +104,18 @@ export function Rating({
   const selected = Math.round(value);
   const focusIndex = Math.max(selected, 1);
   const onKeyDown = (event: KeyboardEvent) => {
+    const key = inlineKey(event);
     const keys: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
     let next: number | undefined;
-    if (event.key in keys) next = clamp(selected + keys[event.key], max) || 1;
-    if (event.key === "Home") next = 1;
-    if (event.key === "End") next = max;
+    if (key in keys) next = clamp(selected + keys[key], max) || 1;
+    if (key === "Home") next = 1;
+    if (key === "End") next = max;
+    // O clique na estrela escolhida volta a zero; pelo teclado, Delete ou Backspace (WCAG 2.1.1).
+    if (key === "Delete" || key === "Backspace") next = 0;
     if (next === undefined) return;
     event.preventDefault();
     choose(next);
-    refs.current[next - 1]?.focus();
+    refs.current[Math.max(next, 1) - 1]?.focus();
   };
   const shown = hover ?? selected;
   return withLabel(

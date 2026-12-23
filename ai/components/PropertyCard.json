@@ -166,6 +166,79 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "BadgeTone",
+      "values": [
+        "\"success\"",
+        "\"info\"",
+        "\"warn\"",
+        "\"danger\"",
+        "\"neutral\""
+      ]
+    },
+    {
+      "name": "PropertyActionGroupProps",
+      "definition": "object with 285 fields; see the package types"
+    },
+    {
+      "name": "PropertyCardBadge",
+      "fields": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "tone",
+          "type": "BadgeTone",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PropertyCardFact",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PropertyCardLayout",
+      "values": [
+        "\"grid\"",
+        "\"list\"",
+        "\"deck\""
+      ]
+    },
+    {
+      "name": "PropertyMediaItem",
+      "fields": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PropertyMediaProps",
+      "definition": "object with 286 fields; see the package types"
+    }
+  ],
   "examples": [
     {
       "id": "Grid",
@@ -202,7 +275,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

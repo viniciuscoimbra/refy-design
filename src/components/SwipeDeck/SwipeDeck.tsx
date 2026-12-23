@@ -32,6 +32,10 @@ export interface SwipeDeckProps {
   title?: ReactNode;
   /** "hidden" removes the gesture and keyboard instructions from the screen and keeps them for screen readers. */
   instructions?: "visible" | "hidden";
+  /** Which decision buttons show under the card. Leave out "save" for a yes or no queue; the gestures keep reject and visit. */
+  actions?: PropertyAction[];
+  /** Text of the buttons and of the label shown while the card is dragged, such as `{ reject: "Pass", visit: "Like" }`. */
+  labels?: Partial<Record<PropertyAction, string>>;
 }
 
 /** Fila Tinder-like: botões são o caminho principal; gesto e teclado são atalhos equivalentes. */
@@ -47,10 +51,13 @@ export function SwipeDeck({
   className,
   title: titleProp,
   instructions = "visible",
+  actions,
+  labels,
 }: SwipeDeckProps) {
   const m = useComponentMessages("swipeDeck", enMessages.swipeDeck);
   const title = titleProp ?? m.title;
-  const decisionLabels = useDecisionLabels();
+  const baseLabels = useDecisionLabels();
+  const decisionLabels = { ...baseLabels, ...Object.fromEntries(Object.entries(labels ?? {}).filter(([, value]) => value !== undefined)) } as typeof baseLabels;
   const [internalIndex, setInternalIndex] = useState(defaultIndex);
   const [activeAction, setActiveAction] = useState<PropertyAction>();
   const [processing, setProcessing] = useState(false);
@@ -308,11 +315,13 @@ export function SwipeDeck({
         state={processing ? "processing" : "idle"}
         activeAction={previewAction}
         onAction={commit}
+        actions={actions}
+        labels={labels}
         statusMessage={
           processing
             ? m.recording
             : lastDecision ||
-              (instructions === "hidden" ? "" : m.keyboardHint)
+              (instructions === "hidden" ? "" : actions && !actions.includes("save") ? m.keyboardHintNoSave : m.keyboardHint)
         }
       />
     </section>
@@ -320,13 +329,19 @@ export function SwipeDeck({
 }
 
 export type DecisionDeckItem = SwipeDeckItem;
-export interface DecisionDeckProps extends Omit<SwipeDeckProps, "onAction"> {
+export interface DecisionDeckProps extends Omit<SwipeDeckProps, "onAction" | "actions" | "labels"> {
   onAction?: (action: DecisionAction, item: DecisionDeckItem) => void;
+  /** Which decision buttons show, always in the order reject, save, select. Leave out "save" for a yes or no queue. */
+  actions?: DecisionAction[];
+  /** Text of the buttons and of the drag label, such as `{ reject: "Pass", select: "Like" }`. */
+  labels?: Partial<Record<DecisionAction, string>>;
 }
-export function DecisionDeck({ onAction, ...rest }: DecisionDeckProps) {
+export function DecisionDeck({ onAction, actions, labels, ...rest }: DecisionDeckProps) {
   return (
     <SwipeDeck
       {...rest}
+      actions={actions?.map((action) => (action === "select" ? "visit" : action))}
+      labels={labels ? { reject: labels.reject, save: labels.save, visit: labels.select } : undefined}
       onAction={(action, item) =>
         onAction?.(action === "visit" ? "select" : action, item)
       }

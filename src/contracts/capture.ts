@@ -8,8 +8,12 @@ export interface FileUploadCoreProps {
   accept?: string;
   multiple?: boolean;
   maxSize?: number;
+  /** Com `multiple`, quantos arquivos a lista aceita no total. Passou disso, nada entra e o erro diz o limite; no limite, a área de escolha some. */
+  maxFiles?: number;
   state?: FileUploadState;
   progress?: number;
+  /** Progresso de cada arquivo, de 0 a 100, na ordem da lista, durante `uploading`. Cada linha mostra a sua barra; `undefined` na posição deixa a barra daquele arquivo indeterminada. Sem ele, todas as linhas mostram `progress`. */
+  fileProgress?: (number | undefined)[];
   errorMessage?: string;
   disabled?: boolean;
   label?: string;

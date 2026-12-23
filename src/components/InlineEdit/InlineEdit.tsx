@@ -1,6 +1,6 @@
 "use client";
 import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import type { FocusEvent, HTMLAttributes, KeyboardEvent } from "react";
+import type { FocusEvent, HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import type { InlineEditCoreProps, InlineEditSize } from "../../contracts/inline-edit";
 import { cn } from "../../lib/cn";
 import { useComponentMessages } from "../../lib/locale";
@@ -37,6 +37,8 @@ export const InlineEdit = forwardRef<HTMLDivElement, InlineEditProps>(function I
     maxLength,
     size = "md",
     disabled = false,
+    activateOn = "click",
+    headingLevel,
     className,
     onBlur,
     ...rest
@@ -168,6 +170,11 @@ export const InlineEdit = forwardRef<HTMLDivElement, InlineEditProps>(function I
     onKeyDown: keys,
   };
 
+  const wrapHeading = (node: ReactNode) => {
+    if (!headingLevel) return node;
+    const Heading = `h${headingLevel}` as "h1";
+    return <Heading className={styles.heading}>{node}</Heading>;
+  };
   return (
     <div
       ref={(node) => {
@@ -230,13 +237,18 @@ export const InlineEdit = forwardRef<HTMLDivElement, InlineEditProps>(function I
           )}
         </div>
       ) : (
+        wrapHeading(
         <button
           ref={display}
           type="button"
           className={cn(styles.display, empty && styles.placeholder, multiline && styles.multiline)}
           aria-label={empty ? undefined : m.edit(name, value)}
           disabled={disabled}
-          onClick={start}
+          onClick={(event) => {
+            // detail 0 é Enter ou Espaço: o teclado abre na hora, mesmo com doubleClick.
+            if (activateOn === "click" || event.detail === 0) start();
+          }}
+          onDoubleClick={activateOn === "doubleClick" ? start : undefined}
           onKeyDown={(event) => {
             if (event.key === "F2") {
               event.preventDefault();
@@ -250,7 +262,8 @@ export const InlineEdit = forwardRef<HTMLDivElement, InlineEditProps>(function I
               <path d="M4 20h4L18.5 9.5l-4-4L4 16zM13.5 6.5l4 4" />
             </svg>
           )}
-        </button>
+        </button>,
+        )
       )}
       <span id={errorId} role="alert" className={styles.srOnly}>
         {error ?? ""}

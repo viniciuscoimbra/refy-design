@@ -75,15 +75,9 @@
         },
         {
           "name": "padding",
-          "type": "\"sm\" | \"md\" | \"none\" | undefined",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | undefined",
           "required": false,
-          "description": ""
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Inner spacing on the size scale used across the refy: \"none\", \"sm\", \"md\" (default) or \"lg\"."
         },
         {
           "name": "className",
@@ -128,12 +122,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -144,6 +132,50 @@
           "type": "MouseEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "CardTone",
+      "values": [
+        "\"default\"",
+        "\"inverted\""
+      ]
+    },
+    {
+      "name": "KanbanCardItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false
         }
       ]
     }
@@ -166,7 +198,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

@@ -36,7 +36,7 @@
   padding: var(--space-2) 0;
 }
 .rows .value {
-  text-align: right;
+  text-align: end;
 }
 .rows.dividers .pair + .pair {
   border-top: var(--surface-border-width, 1px) solid var(--line-soft);

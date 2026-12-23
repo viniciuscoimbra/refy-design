@@ -17,4 +17,8 @@ export interface CheckboxCoreProps {
   checked?: boolean;
   defaultChecked?: boolean;
   disabled?: boolean;
+  /** Parcialmente marcada, como um "Selecionar todos" com só parte dos itens marcados. */
+  indeterminate?: boolean;
+  /** Erro abaixo do rótulo; marca a caixa como inválida para o leitor de tela. */
+  error?: string;
 }

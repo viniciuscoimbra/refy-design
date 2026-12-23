@@ -5,7 +5,7 @@
     "howToUse": [
       "Use it for the refy brand in headers, footers and splash screens.",
       "Use `markOnly` where only the symbol fits, and `tone` for dark or light backgrounds. The symbol takes the main color of the theme.",
-      "For your product's brand, pass it in `brand` with an `aria-label` that names it."
+      "For your product's brand, pass your logo (an image or an SVG) as `children` with an `aria-label` that names it; `brand` only knows \"refy\". In the top bar, use the `logo` of Topbar."
     ],
     "alternatives": [
       "A person or company in a list: Avatar."
@@ -83,12 +83,6 @@
           "description": "Brand provided by the consumer. Refy includes no third-party assets."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -131,12 +125,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLSpanElement> | undefined",
           "required": false,
@@ -148,6 +136,24 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "BrandLogoBrand",
+      "values": [
+        "\"refy\""
+      ]
+    },
+    {
+      "name": "BrandLogoSize",
+      "values": [
+        "\"xs\"",
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\"",
+        "\"xl\""
       ]
     }
   ],
@@ -190,7 +196,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

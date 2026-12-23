@@ -64,12 +64,6 @@
           "description": "Accessible title of the table."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -112,12 +106,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -130,6 +118,40 @@
           "description": "Activation callback."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ComparisonRow",
+      "description": "One comparison row: the criterion and one value per option, in the order of `options`.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "feature",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "ComparisonValue[]",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Short explanation of the criterion, under its name."
+        }
+      ]
+    },
+    {
+      "name": "ComparisonValue",
+      "description": "Value of a comparison cell: true (has it), false (does not) or text.",
+      "definition": "boolean | ReactNode"
     }
   ],
   "examples": [
@@ -156,7 +178,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

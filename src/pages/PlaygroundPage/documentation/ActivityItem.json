@@ -101,6 +101,53 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "ActivityActor",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "seed",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "BadgeTone",
+      "values": [
+        "\"success\"",
+        "\"info\"",
+        "\"warn\"",
+        "\"danger\"",
+        "\"neutral\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "ComAutoria",
@@ -125,7 +172,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

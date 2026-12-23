@@ -39,9 +39,9 @@
         {
           "name": "padding",
           "defaultValue": "\"md\"",
-          "type": "\"sm\" | \"md\" | \"none\" | undefined",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | undefined",
           "required": false,
-          "description": ""
+          "description": "Inner spacing on the size scale used across the refy: \"none\", \"sm\", \"md\" (default) or \"lg\"."
         },
         {
           "name": "tone",
@@ -55,12 +55,6 @@
           "type": "ReactNode",
           "required": true,
           "description": "Content shown by the component."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
         },
         {
           "name": "className",
@@ -103,12 +97,6 @@
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -165,12 +153,6 @@
           "description": "Compact hierarchy for secondary headers; md keeps the default."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -219,12 +201,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -236,6 +212,15 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "CardTone",
+      "values": [
+        "\"default\"",
+        "\"inverted\""
       ]
     }
   ],
@@ -375,6 +360,58 @@
     "state": "experimental",
     "gaps": [
       "Sem teste de interação marcado"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "An account security block inside a box with a title, a short text and a Change password button.",
+      "A grid of three metric cards, each with a title and a number.",
+      "Two boxes side by side: Order summary with items and total, and Delivery address with the address and a Change link."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Earlier prompts, one of which led the AI to another family",
+        "prompts": [
+          "A product card with photo, name, price and a Buy button.",
+          "A grid of three metric cards, each with a title and a number.",
+          "A clickable project card that goes to /projetos/1, with header, description and a footer with the date."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 6,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Earlier prompts, one of which led the AI to another family",
+        "prompts": [
+          "A product card with photo, name, price and a Buy button.",
+          "A grid of three metric cards, each with a title and a number.",
+          "A clickable project card that goes to /projetos/1, with header, description and a footer with the date."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 6,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Prompts 1 and 3 replaced; the other screens come from the previous run",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

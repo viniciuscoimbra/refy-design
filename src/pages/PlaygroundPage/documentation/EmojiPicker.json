@@ -114,12 +114,6 @@
           "description": "Puts the focus on the search field when it appears, e.g. inside a popover. Default `false`."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -162,12 +156,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -179,6 +167,74 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "EmojiCategory",
+      "description": "One tab of the picker, with its emoji in order.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, e.g. \"food\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Name of the tab. Built-in categories take it from the locale."
+        },
+        {
+          "name": "emojis",
+          "type": "EmojiItem[]",
+          "required": true,
+          "description": "The emoji of the tab, in order."
+        }
+      ]
+    },
+    {
+      "name": "EmojiItem",
+      "description": "One emoji of the picker.",
+      "fields": [
+        {
+          "name": "emoji",
+          "type": "string",
+          "required": true,
+          "description": "The emoji itself, e.g. \"👍\". Returned by `onSelect`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "English name, read aloud and searched, e.g. \"thumbs up\"."
+        },
+        {
+          "name": "keywords",
+          "type": "string[]",
+          "required": false,
+          "description": "More words the search finds it by, e.g. [\"like\", \"yes\"]."
+        },
+        {
+          "name": "skinTones",
+          "type": "boolean",
+          "required": false,
+          "description": "It takes a skin tone, e.g. hands and people."
+        }
+      ]
+    },
+    {
+      "name": "EmojiSkinTone",
+      "description": "0 is the default yellow; 1 to 5 go from light to dark.",
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
       ]
     }
   ],

@@ -130,6 +130,81 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "GuidedTourAction",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "advance",
+          "type": "boolean",
+          "required": false,
+          "description": "Avança depois de executar a ação."
+        }
+      ]
+    },
+    {
+      "name": "GuidedTourStep",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "side",
+          "type": "PopoverSide",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "PopoverAlign",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "GuidedTourAction",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PopoverAlign",
+      "values": [
+        "\"start\"",
+        "\"center\"",
+        "\"end\""
+      ]
+    },
+    {
+      "name": "PopoverSide",
+      "values": [
+        "\"top\"",
+        "\"bottom\"",
+        "\"left\"",
+        "\"right\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "MultiEtapas",
@@ -154,7 +229,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

@@ -42,6 +42,7 @@ export const SetupChecklist = forwardRef<HTMLElement, SetupChecklistProps>(funct
     defaultCollapsed = false,
     onCollapsedChange,
     onDismiss,
+    countMode = "done",
     className,
     ...rest
   },
@@ -120,7 +121,7 @@ export const SetupChecklist = forwardRef<HTMLElement, SetupChecklistProps>(funct
           )}
         </div>
         <div className={styles.progress}>
-          <span id={countId} className={styles.count}>{m.progress(done, total)}</span>
+          <span id={countId} className={styles.count}>{countMode === "remaining" ? m.remaining(total - done, total) : m.progress(done, total)}</span>
           <ProgressBar value={total ? (done / total) * 100 : 0} size="sm" aria-labelledby={countId} className={styles.bar} />
         </div>
       </header>

@@ -9,6 +9,7 @@ import * as enMessages from "../../lib/messages/en";
 import tableStyles from "../Table/Table.module.css";
 import { coerceGridValue, copyGridValue, displayGridValue, editGridValue, isEmptyGridValue, parseTsv, toTsv } from "./gridValues";
 import styles from "./DataGrid.module.css";
+import { inlineKey } from "../../lib/direction";
 
 export type { DataGridCellChange, DataGridCellValue, DataGridColumn, DataGridColumnType, DataGridOption };
 
@@ -366,7 +367,8 @@ export function DataGrid<Row = Record<string, unknown>>({
     const target = event.target as HTMLElement;
     if (!target.closest("[data-cell]")) return;
     const mod = event.ctrlKey || event.metaKey;
-    const { key, shiftKey } = event;
+    const { shiftKey } = event;
+    const key = inlineKey(event);
     const cell = safeActive;
     const go = (next: Cell) => {
       event.preventDefault();

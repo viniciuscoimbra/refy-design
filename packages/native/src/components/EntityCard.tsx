@@ -11,11 +11,12 @@ export type { EntityCardAction, EntityCardBadgeTone, EntityCardLayout };
 export interface EntityCardProps extends EntityCardCoreProps, Omit<ViewProps, "children"> {}
 
 /** Produto, lugar, pessoa ou anúncio num cartão: foto, selo, nota, preço e até três ações. */
-export function EntityCard({ title, subtitle, category, description, image, imageAlt = "", price, meta, badge, badgeTone = "neutral", rating, actions = [], layout = "vertical", style, ...rest }: EntityCardProps) {
+export function EntityCard({ title, subtitle, category, description, image, imageAlt = "", price, meta, badge, badgeTone = "neutral", rating, actions = [], layout = "vertical", imageShape = "cover", style, ...rest }: EntityCardProps) {
   const t = useRefy();
   const row = layout === "horizontal";
   // Sem foto: cartão compacto, como na web.
-  const compact = !image;
+  const cover = image && imageShape === "cover" ? image : undefined;
+  const compact = !cover;
   const sm = t.pick<number>("--text-sm", 13);
   const pad = t.pick<number>("--card-padding", "--space-4");
   const press = (action: EntityCardAction) => () => {
@@ -27,17 +28,26 @@ export function EntityCard({ title, subtitle, category, description, image, imag
       {...rest}
       style={[{ flexDirection: row ? "row" : "column", overflow: "hidden", borderWidth: 1, borderColor: t.pick<string>("--line-soft"), borderRadius: t.pick<number>("--card-radius", "--radius-lg"), backgroundColor: t.pick<string>("--card-background", "--surface") }, style]}
     >
-      {image && (
+      {cover && (
         <View style={row ? { width: "38%", maxWidth: 220, minHeight: 140 } : { aspectRatio: 4 / 3 }}>
-          <Image source={{ uri: image }} accessibilityLabel={imageAlt || undefined} accessibilityIgnoresInvertColors style={{ width: "100%", height: "100%", backgroundColor: t.pick<string>("--surface-2", "--surface-container-low") }} resizeMode="cover" />
+          <Image source={{ uri: cover }} accessibilityLabel={imageAlt || undefined} accessibilityIgnoresInvertColors style={{ width: "100%", height: "100%", backgroundColor: t.pick<string>("--surface-2", "--surface-container-low") }} resizeMode="cover" />
           {badge && <Badge tone={badgeTone} style={{ position: "absolute", top: 12, left: 12 }}>{badge}</Badge>}
         </View>
       )}
       <View style={{ flex: row ? 1 : undefined, gap: compact ? 4 : 8, padding: compact ? 12 : pad, paddingHorizontal: pad, minWidth: 0 }}>
-        {(category != null || (!image && badge)) && (
+        {image && !cover ? (
+          <Image
+            source={{ uri: image }}
+            accessibilityLabel={imageAlt || undefined}
+            accessibilityIgnoresInvertColors
+            resizeMode={imageShape === "logo" ? "contain" : "cover"}
+            style={{ width: 48, height: 48, marginBottom: 4, borderRadius: imageShape === "avatar" ? 24 : t.pick<number>("--radius-md", 8), backgroundColor: t.pick<string>("--surface-2", "--surface-container-low"), ...(imageShape === "logo" ? { borderWidth: 1, borderColor: t.pick<string>("--line-soft") } : null) }}
+          />
+        ) : null}
+        {(category != null || (!cover && badge)) && (
           <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
             {category != null && renderText(category, baseText(t, { size: t.pick<number>("--text-xs", 12), color: "--ink-3" }))}
-            {!image && badge && <Badge tone={badgeTone}>{badge}</Badge>}
+            {!cover && badge && <Badge tone={badgeTone}>{badge}</Badge>}
           </View>
         )}
         {renderText(title, { ...baseText(t, { size: compact ? t.pick<number>("--text-base", 14) : t.pick<number>("--card-title-size", "--text-md"), color: "--ink-1", family: "--font-headline", weight: "--weight-semi", leading: "--leading-snug" }) })}

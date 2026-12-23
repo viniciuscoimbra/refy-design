@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it in plan and billing screens to show what was used of a limit: credits, storage, seats.",
       "Pass `label`, `used`, `limit` and `unit`. Put the detail in `meta` (\"8 analyses this month\").",
-      "The color changes by itself at `warnAt` and `criticalAt`. Next to it, offer what to do when it is about to run out."
+      "The color changes by itself at `warnAt` and `criticalAt`. Next to it, offer what to do when it is about to run out.",
+      "For a load in percent, such as CPU, use `display=\"percent\"`: it writes only \"42%\"."
     ],
     "alternatives": [
       "Progress of a task: ProgressBar.",
@@ -89,10 +90,11 @@
           "description": "Bar height (passed to ProgressBar)."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "display",
+          "defaultValue": "\"fraction\"",
+          "type": "\"fraction\" | \"percent\" | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "`fraction` (default) writes \"used / limit\" and the unit. `percent` writes only the share of the limit, such as \"42%\" for CPU load."
         },
         {
           "name": "className",
@@ -141,12 +143,6 @@
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -172,12 +168,6 @@
           "description": "Content shown by the component."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -220,12 +210,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -240,6 +224,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Saudavel",
@@ -264,13 +249,20 @@
       "label": "List (UsageMeterGroup)",
       "description": "List of meters with dividers, as in \"Usage by project\" on the Usage screen.",
       "code": "import { Button } from '@refy-design/web';\nimport { Card } from '@refy-design/web';\nimport { CardHeader } from '@refy-design/web';\nimport { UsageMeter } from '@refy-design/web';\nimport { UsageMeterGroup } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Card style={{ maxWidth: 480 }}>\n      <CardHeader\n        title=\"Usage by project\"\n        count=\"800 / 2.500\"\n        action={\n          <Button variant=\"ghost\" size=\"sm\">\n            Export\n          </Button>\n        }\n      />\n      <UsageMeterGroup>\n        <UsageMeter\n          label=\"Globo · Aurora project desk\"\n          used={600}\n          limit={700}\n          size=\"sm\"\n          meta=\"3 analyses · 1 deep synthesis\"\n        />\n        <UsageMeter\n          label=\"Quem · Celebrities & Origin project\"\n          used={200}\n          limit={700}\n          size=\"sm\"\n          meta=\"2 analyses\"\n        />\n        <UsageMeter\n          label=\"Origin team · Decor\"\n          used={0}\n          limit={700}\n          size=\"sm\"\n          meta=\"0 analyses · monitoring on\"\n        />\n      </UsageMeterGroup>\n    </Card>\n  );\n}"
+    },
+    {
+      "id": "Porcentagem",
+      "label": "Percent",
+      "description": "",
+      "code": "import { UsageMeter } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof UsageMeter>,\n    'label' | 'used' | 'limit' | 'display' | 'warnAt' | 'criticalAt'\n  > = {\n    label: 'CPU',\n    used: 42,\n    limit: 100,\n    display: 'percent',\n    warnAt: 70,\n    criticalAt: 90,\n  };\n  return (\n    <div style={{ width: 'min(100%, 360px)' }}>\n      <UsageMeter {...args} />\n    </div>\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

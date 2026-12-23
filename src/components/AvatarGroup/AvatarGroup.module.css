@@ -27,7 +27,7 @@
 }
 /* o Tooltip envolve cada item num span próprio: o empilhamento acontece nele */
 .group > * + * {
-  margin-left: calc(var(--ag-overlap) * -1);
+  margin-inline-start: calc(var(--ag-overlap) * -1);
 }
 
 button.item {
@@ -59,7 +59,7 @@ button.item:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  text-align: left;
+  text-align: start;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -74,3 +74,13 @@ button.item:focus-visible {
 .layer { display: inline-flex; position: relative; border-radius: var(--avatar-radius, 50%); }
 .layer:focus-within { z-index: 99 !important; }
 .group { isolation: isolate; }
+
+/* Nome para leitor de tela quando o que se vê não diz o nome inteiro (WCAG 2.5.3). */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

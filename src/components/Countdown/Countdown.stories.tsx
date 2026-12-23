@@ -76,3 +76,8 @@ export const Idiomas: Story = {
     );
   },
 };
+
+export const SemSegundos: Story = {
+  name: "Without seconds",
+  render: () => <Countdown to={inFromNow(6 * 24 * HOUR + 3 * HOUR + 20 * 60 * 1000)} variant="boxes" format="dhm" label="Free trial ends in" />,
+};

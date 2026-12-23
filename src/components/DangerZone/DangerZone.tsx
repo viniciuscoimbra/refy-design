@@ -41,6 +41,8 @@ Modal and only then runs it; the row destroys nothing directly.
   onConfirm?: () => void;
   /** Disables the action (e.g. pending prerequisite). */
   disabled?: boolean;
+  /** Button variant. `secondary` for an action that can be undone, such as Archive, next to a Delete that cannot. Default `danger`. */
+  actionVariant?: "danger" | "secondary";
 }
 
 /** Linha de ação destrutiva: título + consequência + botão danger. */
@@ -50,6 +52,7 @@ export function DangerZoneRow({
   actionLabel,
   onConfirm,
   disabled = false,
+  actionVariant = "danger",
   className,
   ...rest
 }: DangerZoneRowProps) {
@@ -59,7 +62,7 @@ export function DangerZoneRow({
         <div className={styles.rowTitle}>{title}</div>
         {description != null && <div className={styles.rowDesc}>{description}</div>}
       </div>
-      <Button variant="danger" size="sm" disabled={disabled} onClick={onConfirm}>
+      <Button variant={actionVariant} size="sm" disabled={disabled} onClick={onConfirm}>
         {actionLabel}
       </Button>
     </div>

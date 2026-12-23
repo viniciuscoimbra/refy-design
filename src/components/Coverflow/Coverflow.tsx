@@ -202,7 +202,7 @@ export function Coverflow<T extends CoverflowItem>({
     )
       observer.observe(ancestor, {
         attributes: true,
-        attributeFilter: ["style", "class", "data-refy-motion", "data-theme"],
+        attributeFilter: ["style", "class", "data-refy-motion", "data-theme", "data-refy-comfort"],
       });
     return () => {
       media.removeEventListener("change", update);
@@ -442,7 +442,6 @@ export function Coverflow<T extends CoverflowItem>({
                     variant="secondary"
                     className={styles.surface}
                     disabled={disabled}
-                    aria-label={item.label}
                     aria-pressed={index === currentIndex}
                     tabIndex={index === currentIndex ? 0 : -1}
                     onDragStart={(event) => event.preventDefault()}
@@ -471,10 +470,14 @@ export function Coverflow<T extends CoverflowItem>({
                       else onActivate?.(item);
                     }}
                   >
-                    {renderItem(item, {
-                      selected: index === currentIndex,
-                      index,
-                    })}
+                    {/* O nome é o rótulo do item; o desenho fica fora da leitura (WCAG 2.5.3). */}
+                    <span className={styles.srOnly}>{item.label}</span>
+                    <span aria-hidden="true">
+                      {renderItem(item, {
+                        selected: index === currentIndex,
+                        index,
+                      })}
+                    </span>
                   </Button>
                 </div>
                 );

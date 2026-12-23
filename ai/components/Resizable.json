@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it for two panels side by side whose width people adjust: list and detail, code and preview.",
       "Pass the panels in `first` and `second`, the start size in `defaultSize`, and limits in `min` and `max`. Save the size in `onSizeChange` to keep it.",
+      "Without dragging, a tap on the divider picks it up and the next tap, on either panel, moves it there. `Enter` collapses the first panel to `min` and brings back the size it had.",
       "On mobile, show one panel at a time."
     ],
     "alternatives": [
@@ -22,6 +23,10 @@
       {
         "keys": "`Home` or `End`",
         "action": "Moves it to the minimum or the maximum."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Collapses the first panel to the minimum, or brings back the size it had."
       }
     ]
   },
@@ -90,6 +95,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Interativo",
@@ -102,7 +108,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

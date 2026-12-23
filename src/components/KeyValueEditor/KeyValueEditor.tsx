@@ -57,12 +57,28 @@ export const KeyValueEditor = forwardRef<HTMLDivElement, KeyValueEditorProps>(fu
     allowPaste = true,
     allowExport = false,
     readOnly = false,
+    keyLabel,
+    valueLabel,
+    addLabel,
+    keyPlaceholder,
+    valuePlaceholder,
     className,
     ...rest
   },
   ref,
 ) {
-  const m = useComponentMessages("keyValueEditor", enMessages.keyValueEditor);
+  const base = useComponentMessages("keyValueEditor", enMessages.keyValueEditor);
+  const m = {
+    ...base,
+    key: keyLabel ?? base.key,
+    value: valueLabel ?? base.value,
+    add: addLabel ?? base.add,
+    keyPlaceholder: keyPlaceholder ?? base.keyPlaceholder,
+    valuePlaceholder: valuePlaceholder ?? base.valuePlaceholder,
+    // As linhas leem o nome da coluna: "Campo, linha 2" em vez de "Chave, linha 2".
+    keyOf: (row: number) => (keyLabel ? base.keyOf(row).replace(base.key, keyLabel) : base.keyOf(row)),
+    valueOf: (key: string, row: number) => (valueLabel ? base.valueOf(key, row).replace(base.value, valueLabel) : base.valueOf(key, row)),
+  };
   const uid = useId();
   const [inner, setInner] = useState<KeyValuePair[]>(() => [...(defaultValue ?? [])]);
   const pairs = value ?? inner;

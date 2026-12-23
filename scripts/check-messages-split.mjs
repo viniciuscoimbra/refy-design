@@ -6,7 +6,8 @@ import { mkdtempSync, rmSync, writeFileSync, mkdirSync, symlinkSync } from "node
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
-import { en } from "../src/lib/messages/en.ts";
+// Cada componente exporta o próprio texto de en.ts; o objeto inteiro (all.ts) importa sem extensão.
+import * as en from "../src/lib/messages/en.ts";
 
 const root = resolve(".");
 const dir = mkdtempSync(join(tmpdir(), "refy-messages-"));

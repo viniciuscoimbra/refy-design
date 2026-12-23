@@ -18,10 +18,21 @@ export interface PostalCodeAddress {
 
 export interface PostalCodeInputProps {
   value: string;
-  onChange: ChangeEventHandler<HTMLInputElement>;
+  /** Native change event. Pass this or `onValueChange`. */
+  onChange?: ChangeEventHandler<HTMLInputElement>;
+  /** Receives the formatted postal code (00000-000). `onChange` keeps receiving the native event. */
+  onValueChange?: (value: string) => void;
   lookup: (postalCode: string) => Promise<PostalCodeAddress | null>;
   onAddressFound: (address: PostalCodeAddress) => void;
   name?: string;
+  /** Visible name of the field. Default `"CEP"`. */
+  label?: string;
+  /** Help text under the field. */
+  hint?: string;
+  /** Marks the field as required in the form. */
+  required?: boolean;
+  /** Id of the input, for a `<label htmlFor>` or a link from an error summary. */
+  id?: string;
   error?: string;
   disabled?: boolean;
   className?: string;
@@ -32,9 +43,14 @@ export interface PostalCodeInputProps {
 export function PostalCodeInput({
   value,
   onChange,
+  onValueChange,
   lookup,
   onAddressFound,
   name = "postalCode",
+  label = "CEP",
+  hint,
+  required,
+  id,
   error,
   disabled,
   className,
@@ -81,7 +97,10 @@ export function PostalCodeInput({
     <div className={cn(styles.root, className)}>
       <div className={styles.row}>
         <Input
-          label="CEP"
+          label={label}
+          hint={hint}
+          required={required}
+          id={id}
           name={name}
           value={value}
           onChange={(event) => {
@@ -92,7 +111,8 @@ export function PostalCodeInput({
             lastFound.current = null;
             setStatus("idle");
             setMessage("");
-            onChange(event);
+            onChange?.(event);
+            onValueChange?.(event.currentTarget.value);
           }}
           onBlur={(event) => {
             onBlur?.(event);

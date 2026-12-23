@@ -8,6 +8,8 @@ import { hitSlopFor } from "../primitives";
 import { AnchoredLayer } from "../overlay";
 import { Chip } from "./Chip";
 import { EmptyRow, listboxStyle } from "./Combobox";
+import { Avatar } from "./Avatar";
+import { initialsOf } from "./AvatarGroup";
 import { FieldShell, surfaceStyle } from "./Field";
 
 export type { MultiselectOption };
@@ -56,7 +58,7 @@ export const Multiselect = forwardRef<TextInput, MultiselectProps>(function Mult
   const [area, setArea] = useState(0);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? options.filter((o) => o.label.toLowerCase().includes(q)) : options;
+    return q ? options.filter((o) => o.label.toLowerCase().includes(q) || Boolean(o.description?.toLowerCase().includes(q))) : options;
   }, [options, query]);
 
   const setSelected = (next: string[]) => { if (value === undefined) setSelectedInternal(next); onChange?.(next); };
@@ -83,7 +85,7 @@ export const Multiselect = forwardRef<TextInput, MultiselectProps>(function Mult
       <Pressable
         key={option.value}
         role="option"
-        accessibilityLabel={option.label}
+        accessibilityLabel={option.description ? `${option.label}, ${option.description}` : option.label}
         accessibilityState={{ selected: isSelected, checked: isSelected, disabled: Boolean(option.disabled) }}
         disabled={option.disabled}
         onPress={() => toggle(option)}
@@ -96,7 +98,15 @@ export const Multiselect = forwardRef<TextInput, MultiselectProps>(function Mult
         <View style={{ width: 16, height: 16, borderRadius: t.pick<number>("--radius-sm", 4), borderWidth: t.pick<number>("--control-border-width", 1.5), borderColor: isSelected ? primary : t.pick<string>("--border", "--line"), backgroundColor: isSelected ? primary : t.pick<string>("--field-background", "--surface"), alignItems: "center", justifyContent: "center" }}>
           {isSelected && <Svg width={11} height={11} viewBox="0 0 24 24" fill="none" stroke={t.pick<string>("--on-primary", "--surface")} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><Polyline points="20 6 9 17 4 12" /></Svg>}
         </View>
-        <Text style={{ flex: 1, color: ink1, fontSize, ...t.font("--font-body", "--weight-medium") }}>{option.label}</Text>
+        {option.avatar && (
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Avatar size="sm" src={option.avatar.src} alt="" initials={initialsOf(option.avatar.name)} color={option.avatar.color} accessible={false} />
+          </View>
+        )}
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text style={{ color: ink1, fontSize, ...t.font("--font-body", "--weight-medium") }}>{option.label}</Text>
+          {option.description ? <Text numberOfLines={1} style={{ color: t.pick<string>("--ink-3"), fontSize: t.pick<number>("--text-2xs", 11), ...t.font("--font-body", "--weight-regular") }}>{option.description}</Text> : null}
+        </View>
       </Pressable>
     );
   });

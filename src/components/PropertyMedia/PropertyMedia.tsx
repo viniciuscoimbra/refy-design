@@ -31,6 +31,8 @@ export interface PropertyMediaProps extends Omit<
   onRetry?: () => void;
 }
 
+const MAX_DOTS = 7;
+
 const previousIcon = (
   <svg
     viewBox="0 0 24 24"
@@ -87,6 +89,17 @@ export function PropertyMedia({
   );
   const maxIndex = Math.max(0, items.length - 1);
   const currentIndex = Math.min(Math.max(index ?? internalIndex, 0), maxIndex);
+  // A janela de pontos pode tirar da tela o ponto focado: o foco passa para o ponto da foto atual.
+  const dotsRef = useRef<HTMLDivElement>(null);
+  const inDots = useRef(false);
+  useLayoutEffect(() => {
+    const group = dotsRef.current;
+    const active = group?.ownerDocument.activeElement;
+    if (!group || !inDots.current || group.contains(active ?? null)) return;
+    if (active && active !== group.ownerDocument.body) return;
+    group.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus();
+  }, [currentIndex]);
+  const dotStart = Math.max(0, Math.min(currentIndex - Math.floor(MAX_DOTS / 2), items.length - MAX_DOTS));
   const current = items[currentIndex];
 
   // Tie completion to its source; an effect can erase onLoad for cached images.
@@ -210,8 +223,18 @@ export function PropertyMedia({
             icon={nextIcon}
             onClick={() => select(currentIndex + 1)}
           />
-          <div className={styles.dots} role="group" aria-label={m.choose}>
-            {items.map((item, itemIndex) => (
+          <div
+            ref={dotsRef}
+            className={styles.dots}
+            role="group"
+            aria-label={m.choose}
+            onFocus={() => (inDots.current = true)}
+            onBlur={(event) => {
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) inDots.current = false;
+            }}
+          >
+            {/* Até 7 pontos de 24 px cabem num cartão de 320 px; com mais fotos, a janela acompanha a atual. */}
+            {items.map((item, itemIndex) => ({ item, itemIndex })).slice(dotStart, dotStart + MAX_DOTS).map(({ item, itemIndex }) => (
               <button
                 key={`${item.src}-${itemIndex}`}
                 type="button"

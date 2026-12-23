@@ -16,14 +16,21 @@ export interface Question {
 export interface QuestionnaireProps {
   questions: Question[];
   onSubmit: (answers: Record<string, string>) => void;
+  /** Answers by question id (controlled). Keep them in your state to bring back a half-filled questionnaire. */
+  value?: Record<string, string>;
+  /** Answers already filled when it opens (uncontrolled), such as a draft saved earlier. */
+  defaultValue?: Record<string, string>;
+  /** Called on every answer with all the answers so far, so you can save a draft. */
+  onChange?: (answers: Record<string, string>) => void;
 }
-export function Questionnaire({ questions, onSubmit }: QuestionnaireProps) {
+export function Questionnaire({ questions, onSubmit, value, defaultValue, onChange }: QuestionnaireProps) {
   const m = useComponentMessages("questionnaire", enMessages.questionnaire);
   const [step, setStep] = useState(0),
-    [answers, setAnswers] = useState<Record<string, string>>({}),
+    [internalAnswers, setInternalAnswers] = useState<Record<string, string>>(defaultValue ?? {}),
     [error, setError] = useState(''),
     [complete, setComplete] = useState(false),
     id = useId();
+  const answers = value ?? internalAnswers;
   const question = questions[Math.min(step, questions.length - 1)];
   if (!question) return <p>{m.empty}</p>;
   if (complete)
@@ -40,8 +47,10 @@ export function Questionnaire({ questions, onSubmit }: QuestionnaireProps) {
         </Button>
       </div>
     );
-  const update = (value: string) => {
-    setAnswers((current) => ({ ...current, [question.id]: value }));
+  const update = (answer: string) => {
+    const next = { ...answers, [question.id]: answer };
+    if (value === undefined) setInternalAnswers(next);
+    onChange?.(next);
     setError('');
   };
   return (

@@ -25,8 +25,8 @@ export interface AccordionProps {
   className?: string;
   /** plain removes the outer box, keeping the dividers between items. */
   variant?: "default" | "plain" | "joined";
-  /** Compact scale for dense compositions; default keeps the current scale. */
-  size?: "default" | "sm";
+  /** "md" (same as "default") or "sm" for dense panels. */
+  size?: "default" | "md" | "sm";
   /** Also shows an arrow to the left of the title (">" closed, "∨" open). Default `false`. */
   leadingIndicator?: boolean;
   /** With `leadingIndicator`, indents the content to align with the title text, after the arrow. Default `false`. */

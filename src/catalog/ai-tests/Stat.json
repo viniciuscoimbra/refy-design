@@ -1,0 +1,72 @@
+{
+  "family": "Stat",
+  "prompts": [
+    "A dashboard with four numbers: monthly revenue, orders, average order value and new customers, each with the change against the previous month.",
+    "A goal card showing how much of an R$ 50,000 target has been sold.",
+    "A website summary: visits today, a falling bounce rate (good news) and average time on page."
+  ],
+  "runs": [
+    {
+      "date": "2026-12-23",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ]
+    }
+  ]
+}

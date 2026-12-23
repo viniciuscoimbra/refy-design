@@ -42,6 +42,12 @@ function colors(t: RefyContext, variant: ButtonVariant, state: State) {
         fg: pressed ? p("--button-ghost-foreground-hover", "--ink-1") : p("--button-ghost-foreground", "--ink-2"),
         border: "transparent",
       };
+    case "link":
+      return {
+        bg: "transparent",
+        fg: pressed ? p("--button-link-foreground-active", "--ink-1") : p("--button-link-foreground", "--primary-ink"),
+        border: "transparent",
+      };
     case "danger":
       return {
         bg: pressed ? p("--button-danger-background-active", t.mix(p("--critical"), 16, p("--surface"))) : p("--button-danger-background", "--surface"),
@@ -93,7 +99,7 @@ export const Button = forwardRef<ViewType, ButtonProps>(function Button(
   const inactive = Boolean(disabled) || isLoading;
   const label = isLoading ? (loadingLabel ?? children) : children;
   // Vidro (web: Button.tsx): todos menos o ghost; primário e perigo tingem com a própria cor.
-  const glass = useMaterial() === "glass" && variant !== "ghost";
+  const glass = useMaterial() === "glass" && variant !== "ghost" && variant !== "link";
   const radius = t.pick<number>("--button-radius", "--radius-default");
   // Onde o dedo pousou: a luz e o clarão do vidro nascem ali (LIGHT e GLOW do motor da web).
   const [touch, setTouch] = useState<{ x: number; y: number } | null>(null);
@@ -139,10 +145,10 @@ export const Button = forwardRef<ViewType, ButtonProps>(function Button(
         const pressed = !inactive && (state.pressed || interactionState === "pressed");
         const c = colors(t, variant, pressed ? "pressed" : "rest");
         const fb = current === "success" ? { bg: t.pick<string>("--good"), fg: t.pick<string>("--on-good") } : current === "error" ? { bg: t.pick<string>("--critical"), fg: t.pick<string>("--on-critical") } : null;
-        const shadow = variant === "ghost" ? undefined : t.pick<string>(...(variant === "primary" ? ["--button-primary-shadow", "--legacy-button-shadow"] : ["--control-shadow"]), "none");
+        const shadow = variant === "ghost" || variant === "link" ? undefined : t.pick<string>(...(variant === "primary" ? ["--button-primary-shadow", "--legacy-button-shadow"] : ["--control-shadow"]), "none");
         return [
           {
-            height, paddingHorizontal, borderRadius: radius, borderWidth: glass ? 0 : t.pick<number>("--button-border-width", 1),
+            ...(variant === "link" ? { height: undefined, minHeight: 0, paddingHorizontal: 0 } : { height, paddingHorizontal }), borderRadius: radius, borderWidth: glass ? 0 : t.pick<number>("--button-border-width", 1),
             borderColor: c.border, ...(glass && !fb ? {} : fill(fb?.bg ?? c.bg)), overflow: glass ? ("visible" as const) : ("hidden" as const),
             flexDirection: "row" as const, alignItems: "center" as const, justifyContent: "center" as const, gap: t.pick<number>("--space-2"),
             alignSelf: block ? ("stretch" as const) : ("flex-start" as const),

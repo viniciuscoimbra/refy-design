@@ -33,10 +33,15 @@ export type MenuEntry =
       type?: "item";
       id: string;
       label: ReactNode;
+      /** Linha de apoio embaixo do nome, como nos painéis de produto de um NavigationMenu. */
+      description?: string;
       icon?: ReactNode;
       shortcut?: string;
       meta?: ReactNode;
+      /** @deprecated Use tone: "danger". */
       danger?: boolean;
+      /** "danger" marks a destructive item, in red. */
+      tone?: "danger";
       disabled?: boolean;
       onSelect?: () => void;
     }
@@ -78,7 +83,10 @@ export interface SplitButtonOption {
   label: string;
   hint?: string;
   disabled?: boolean;
+  /** @deprecated Use tone: "danger". */
   danger?: boolean;
+  /** "danger" marks a destructive option, in red. */
+  tone?: "danger";
   onSelect?: () => void;
 }
 export type SplitButtonVariant = "primary" | "secondary";
@@ -107,7 +115,10 @@ export interface FabMenuAction {
   label: string;
   icon?: ReactNode;
   disabled?: boolean;
+  /** @deprecated Use tone: "danger". */
   danger?: boolean;
+  /** "danger" marks a destructive action, in red. */
+  tone?: "danger";
   onSelect?: () => void;
 }
 
@@ -120,4 +131,6 @@ export interface FabMenuCoreProps {
   onOpenChange?: (open: boolean) => void;
   onSelect?: (id: string) => void;
   align?: "start" | "end";
+  /** `inline` (padrão): fica onde foi posto. `bottom-end` e `bottom-start`: preso no canto de baixo da tela, acima da área segura, e não rola com o conteúdo. */
+  placement?: "inline" | "bottom-end" | "bottom-start";
 }

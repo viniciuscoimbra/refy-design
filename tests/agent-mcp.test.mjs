@@ -122,11 +122,11 @@ export function Tela() {
     "4:invalid-prop-value",
     "4:invalid-prop-value",
     "5:invalid-prop-value",
-    "6:missing-required-prop",
+    // Modal: só `open` é obrigatória; `onClose` virou opcional com `onOpenChange`.
     "6:missing-required-prop",
     "7:spread-not-verified",
   ]);
-  assert.deepEqual(findings[1].allowed, ["primary", "secondary", "ghost", "danger"]);
+  assert.deepEqual(findings[1].allowed, ["primary", "secondary", "ghost", "danger", "link"]);
   assert.deepEqual(components, ["Badge", "Button", "Modal"]);
 });
 
@@ -154,6 +154,24 @@ test("refy_validate junta contrato e regras do check, por código ou por arquivo
     assert.deepEqual(file.structuredContent.static.scanned, ["tests/agent-kit/pilot/After.tsx"]);
     const outside = await mcp.tool("refy_validate", { files: ["../fora.tsx"] });
     assert.equal(outside.isError, true);
+  } finally {
+    mcp.close();
+  }
+});
+
+test("refy_validate devolve o erro de tipo que a conferência do contrato não vê", { skip: !hasDist && "sem dist/: rode npm run build" }, async () => {
+  // Na medição de 22/12, o Haiku chamou .startsWith num string | Date: compilava só no olho.
+  const code = `import { Agenda, type AgendaEvent } from '@refy-design/web';\nconst events: AgendaEvent[] = [];\nexport const T = () => <Agenda events={events.filter((e) => e.start.startsWith('2026'))} />;`;
+  const mcp = server();
+  try {
+    const local = (await mcp.tool("refy_validate", { code })).structuredContent;
+    assert.equal(local.types.ran, true, local.types.reason);
+    assert.equal(local.passed, false);
+    assert.deepEqual(local.types.errors.map((e) => [e.line, e.code]), [[3, "TS2339"]]);
+    assert.match(local.types.errors[0].message, /startsWith.*string \| Date/);
+    const good = (await mcp.tool("refy_validate", { code: code.replace("e.start.startsWith('2026')", "String(e.start).startsWith('2026')") })).structuredContent;
+    assert.deepEqual(good.types.errors, []);
+    assert.equal(good.passed, true);
   } finally {
     mcp.close();
   }

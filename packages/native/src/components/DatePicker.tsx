@@ -12,7 +12,7 @@ export interface DatePickerProps extends DatePickerCoreProps {
 }
 
 /** Campo de data: botão com a data escolhida que abre o Calendar num Popover, como na web. */
-export function DatePicker({ label, value, defaultValue = null, onChange, min, max, disabled, style }: DatePickerProps) {
+export function DatePicker({ label, value, defaultValue = null, onChange, min, max, isDateDisabled, disabled, style }: DatePickerProps) {
   const [internal, setInternal] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const labelId = useId();
@@ -31,7 +31,7 @@ export function DatePicker({ label, value, defaultValue = null, onChange, min, m
         label={`Calendário: ${label}`}
         content={
           <View style={{ gap: 8 }}>
-            <Calendar mode="single" value={date} defaultMonth={date ?? undefined} min={min} max={max} onChange={(next) => { if (next instanceof Date) select(next); }} style={{ borderWidth: 0, padding: 0 }} />
+            <Calendar mode="single" value={date} defaultMonth={date ?? undefined} min={min} max={max} isDateDisabled={isDateDisabled} onChange={(next) => { if (next instanceof Date) select(next); }} style={{ borderWidth: 0, padding: 0 }} />
             <Button variant="ghost" onPress={() => select(null)}>Limpar data</Button>
           </View>
         }

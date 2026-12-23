@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it at the end of a settings page for actions that delete or cannot be undone: delete project, transfer ownership.",
       "Say what is lost in each action, in plain words.",
-      "Each button opens an AlertDialog before running: the zone does not confirm by itself."
+      "Each button opens an AlertDialog before running: the zone does not confirm by itself.",
+      "An action that can be undone, such as Archive, takes `actionVariant=\"secondary\"` so it does not look like Delete."
     ],
     "alternatives": [
       "The confirmation itself: AlertDialog."
@@ -45,12 +46,6 @@
           "type": "ReactNode",
           "required": true,
           "description": "`DangerZoneRow`(s), stacked with a dashed divider."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
         },
         {
           "name": "className",
@@ -93,12 +88,6 @@
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -149,10 +138,11 @@
           "description": "Disables the action (e.g. pending prerequisite)."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "actionVariant",
+          "defaultValue": "\"danger\"",
+          "type": "\"secondary\" | \"danger\" | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Button variant. `secondary` for an action that can be undone, such as Archive, next to a Delete that cannot. Default `danger`."
         },
         {
           "name": "className",
@@ -203,12 +193,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -223,6 +207,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "ExcluirConta",
@@ -247,13 +232,20 @@
       "label": "Interactive",
       "description": "",
       "code": "import { AlertDialog } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { DangerZone } from '@refy-design/web';\nimport { DangerZoneRow } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction DangerZoneExample() {\n  const [open, setOpen] = useState(false),\n    [deleted, setDeleted] = useState(false);\n  return (\n    <div style={stack}>\n      {deleted ? (\n        <>\n          <p role=\"status\">Sample account deleted in this session.</p>\n          <Button onClick={() => setDeleted(false)}>Restore demo</Button>\n        </>\n      ) : (\n        <DangerZone>\n          <DangerZoneRow\n            title=\"Delete sample account\"\n            description=\"This flow only removes the made-up data in this demo.\"\n            actionLabel=\"Delete account\"\n            onConfirm={() => setOpen(true)}\n          />\n        </DangerZone>\n      )}\n      <AlertDialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Delete sample account?\"\n        destructive\n        confirmLabel=\"Confirm deletion\"\n        onConfirm={() => {\n          setDeleted(true);\n          setOpen(false);\n        }}\n      >\n        Only this demo will be reset. No real account is affected.\n      </AlertDialog>\n    </div>\n  );\n}\nexport function Example() {\n  return <DangerZoneExample />;\n}"
+    },
+    {
+      "id": "ArquivarEExcluir",
+      "label": "Archive and delete",
+      "description": "",
+      "code": "import { DangerZone } from '@refy-design/web';\nimport { DangerZoneRow } from '@refy-design/web';\nexport function Example() {\n  return (\n    <DangerZone style={{ maxWidth: 640 }}>\n      <DangerZoneRow\n        title=\"Archive project\"\n        description=\"The project leaves the list. You can bring it back from Archived.\"\n        actionLabel=\"Archive\"\n        actionVariant=\"secondary\"\n      />\n      <DangerZoneRow\n        title=\"Delete project\"\n        description=\"Deletes the project and its files. This cannot be undone.\"\n        actionLabel=\"Delete project\"\n      />\n    </DangerZone>\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

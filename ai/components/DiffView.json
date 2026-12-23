@@ -100,12 +100,6 @@
           "description": "Accessible name of the diff when there is no `filename`. Default \"Changes\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -148,12 +142,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -165,6 +153,91 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "DiffHunk",
+      "description": "A precomputed hunk, as in `diff -u`: where it starts on each side and its lines.",
+      "fields": [
+        {
+          "name": "oldStart",
+          "type": "number",
+          "required": true,
+          "description": "First line of the hunk in the old text."
+        },
+        {
+          "name": "oldLines",
+          "type": "number",
+          "required": true,
+          "description": "How many old lines the hunk covers."
+        },
+        {
+          "name": "newStart",
+          "type": "number",
+          "required": true,
+          "description": "First line of the hunk in the new text."
+        },
+        {
+          "name": "newLines",
+          "type": "number",
+          "required": true,
+          "description": "How many new lines the hunk covers."
+        },
+        {
+          "name": "lines",
+          "type": "DiffLine[]",
+          "required": true,
+          "description": "Lines of the hunk in order."
+        }
+      ]
+    },
+    {
+      "name": "DiffLine",
+      "description": "One line of a diff.",
+      "fields": [
+        {
+          "name": "type",
+          "type": "DiffLineType",
+          "required": true,
+          "description": "Whether the line is unchanged, added or removed."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "Text of the line, without the line break."
+        },
+        {
+          "name": "oldNumber",
+          "type": "number",
+          "required": false,
+          "description": "Number in the old text. Absent on added lines; counted from the hunk start when missing."
+        },
+        {
+          "name": "newNumber",
+          "type": "number",
+          "required": false,
+          "description": "Number in the new text. Absent on removed lines; counted from the hunk start when missing."
+        }
+      ]
+    },
+    {
+      "name": "DiffLineType",
+      "description": "Kind of a diff line: unchanged, added or removed.",
+      "values": [
+        "\"context\"",
+        "\"add\"",
+        "\"remove\""
+      ]
+    },
+    {
+      "name": "DiffViewMode",
+      "description": "`unified` shows one column with removed lines above added ones; `split` shows old and new side by side.",
+      "values": [
+        "\"unified\"",
+        "\"split\""
       ]
     }
   ],

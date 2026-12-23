@@ -43,7 +43,7 @@
         {
           "name": "type",
           "defaultValue": "\"single\"",
-          "type": "\"multiple\" | \"single\" | undefined",
+          "type": "\"single\" | \"multiple\" | undefined",
           "required": false,
           "description": "single = only one open at a time; multiple = several."
         },
@@ -82,9 +82,9 @@
         {
           "name": "size",
           "defaultValue": "\"default\"",
-          "type": "\"sm\" | \"default\" | undefined",
+          "type": "\"sm\" | \"md\" | \"default\" | undefined",
           "required": false,
-          "description": "Compact scale for dense compositions; default keeps the current scale."
+          "description": "\"md\" (same as \"default\") or \"sm\" for dense panels."
         },
         {
           "name": "leadingIndicator",
@@ -99,6 +99,33 @@
           "type": "boolean | undefined",
           "required": false,
           "description": "With `leadingIndicator`, indents the content to align with the title text, after the arrow. Default `false`."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AccordionItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
         }
       ]
     }

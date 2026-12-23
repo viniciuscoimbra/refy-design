@@ -1,5 +1,6 @@
 import { forwardRef, useId, useState } from "react";
-import { TextInput, View } from "react-native";
+import { Pressable, TextInput, View } from "react-native";
+import Svg, { Path, Rect } from "react-native-svg";
 import type { TextInputProps } from "react-native";
 import type { InputCoreProps } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
@@ -14,11 +15,13 @@ export interface InputProps extends InputCoreProps, Omit<TextInputProps, "style"
 
 /** Campo de texto. Rótulo mono em caixa alta; foco na cor da marca. */
 export const Input = forwardRef<TextInput, InputProps>(function Input(
-  { label, hint, error, prefix, suffix, block = true, disabled = false, style, onFocus, onBlur, accessibilityLabel, ...rest },
+  { label, hint, error, prefix, suffix, block = true, disabled = false, copyable = false, onCopy, style, onFocus, onBlur, onChangeText, accessibilityLabel, ...rest },
   ref,
 ) {
   const t = useRefy();
   const [focused, setFocused] = useState(false);
+  const [typed, setTyped] = useState(rest.defaultValue ?? "");
+  const [copied, setCopied] = useState(false);
   const labelId = useId();
   const height = t.pick<number>("--field-height", 38);
   const glass = useMaterial() === "glass";
@@ -43,10 +46,27 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
           placeholderTextColor={t.pick<string>("--ink-4")}
           onFocus={(event) => { setFocused(true); onFocus?.(event); }}
           onBlur={(event) => { setFocused(false); onBlur?.(event); }}
+          onChangeText={(text) => { setTyped(text); onChangeText?.(text); }}
           {...rest}
           style={[{ flex: 1, minWidth: 0, height: "100%", padding: 0, color: t.pick<string>("--ink-1"), fontSize: t.pick<number>("--field-font-size", "--text-sm"), ...t.font("--font-body", "--weight-regular") }, style]}
         />
         {suffix != null && <View style={{ flexShrink: 0 }}>{renderText(suffix, affixText)}</View>}
+        {copyable && onCopy ? (
+          // React Native não traz área de transferência: o app copia em onCopy.
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={copied ? "Copiado" : label ? `Copiar ${label}` : "Copiar"}
+            accessibilityState={{ disabled }}
+            disabled={disabled}
+            hitSlop={8}
+            onPress={() => { onCopy(rest.value ?? typed); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
+            style={({ pressed }) => ({ width: 28, height: 28, marginRight: -8, alignItems: "center", justifyContent: "center", borderRadius: t.pick<number>("--radius-sm", 6), backgroundColor: pressed ? t.pick<string>("--surface-2") : "transparent", opacity: disabled ? 0.5 : 1 })}
+          >
+            <Svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke={t.pick<string>("--ink-2")} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+              {copied ? <Path d="m5 12 5 5L20 7" /> : <><Rect x={9} y={9} width={11} height={11} rx={2} /><Path d="M5 15V5a2 2 0 0 1 2-2h8" /></>}
+            </Svg>
+          </Pressable>
+        ) : null}
       </View>
     </FieldShell>
   );

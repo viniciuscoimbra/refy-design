@@ -59,3 +59,8 @@ export const SomenteLeitura: Story = {
   name: "Read only",
   args: { label: "Inherited from the team", defaultValue: variables, readOnly: true, allowExport: true },
 };
+
+export const Metadados: Story = {
+  name: "File metadata",
+  args: { label: "Metadata", keyLabel: "Field", valueLabel: "Content", addLabel: "Add field", keyPlaceholder: "field", valuePlaceholder: "content", maskValues: false, allowPaste: false, keyPattern: /^[a-z][a-z0-9-]*$/, defaultValue: [{ key: "content-type", value: "image/png" }, { key: "cache-control", value: "max-age=3600" }] },
+};

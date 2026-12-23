@@ -1,0 +1,141 @@
+{
+  "family": "DatePicker",
+  "prompts": [
+    "A booking form with check-in and check-out dates, where check-out cannot be before check-in.",
+    "Schedule a delivery by picking the date on a calendar, only on business days within the next 30 days.",
+    "A report filter by date that shows the chosen date written out below."
+  ],
+  "runs": [
+    {
+      "date": "2026-12-23",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "prompts": [
+        "A booking form with check-in and check-out dates, where check-out cannot be before check-in.",
+        "A date of birth field that rejects future dates.",
+        "A report filter by date that shows the chosen date written out below."
+      ],
+      "note": "Earlier prompts, one of which led the AI to another family"
+    },
+    {
+      "date": "2026-12-23",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "note": "Prompt 2 replaced; the other screens come from the previous run",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ]
+    }
+  ]
+}

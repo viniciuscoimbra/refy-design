@@ -157,6 +157,18 @@
           "description": "Field size. Default \"md\"."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "dir",
           "type": "string | undefined",
           "required": false,
@@ -211,10 +223,61 @@
           "description": "Activation callback."
         },
         {
+          "name": "autoComplete",
+          "type": "HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum number of characters the field accepts."
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
           "name": "placeholder",
           "type": "string | undefined",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "TimePickerSize",
+      "values": [
+        "\"sm\"",
+        "\"md\""
+      ]
+    },
+    {
+      "name": "TimeZoneOption",
+      "description": "A time zone the person can choose. A plain IANA id also works.",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "IANA id, e.g. \"Europe/Lisbon\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Name shown in the list. Default: the zone name from `Intl` in the current language."
         }
       ]
     }

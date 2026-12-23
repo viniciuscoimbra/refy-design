@@ -78,6 +78,39 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "NotificationItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "required": false,
+          "description": "Tempo relativo já formatado (ex.: \"há 2h\")."
+        },
+        {
+          "name": "unread",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -114,7 +147,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

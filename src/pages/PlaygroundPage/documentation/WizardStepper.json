@@ -103,6 +103,29 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "WizardStep",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Impede retorno/navegação direta para esta etapa."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Horizontal",
@@ -131,6 +154,9 @@
   ],
   "tokens": [],
   "maturity": {
-    "state": "estavel"
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de IA no modelo forte"
+    ]
   }
 }

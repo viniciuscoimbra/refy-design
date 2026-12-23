@@ -1,7 +1,7 @@
 import { forwardRef, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { GestureResponderEvent, PressableProps, View as ViewType } from "react-native";
-import Svg, { Polyline } from "react-native-svg";
+import Svg, { Line, Polyline } from "react-native-svg";
 import type { CheckboxCoreProps } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { useControllable, useReducedMotion } from "../hooks";
@@ -20,7 +20,7 @@ export interface CheckboxProps extends CheckboxCoreProps, Omit<PressableProps, "
 
 /** Caixa de seleção com check desenhado; `boxed` vira linha com borda que acende quando marcada. */
 export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
-  { label, description, tag, meta, boxed = false, checked, defaultChecked = false, disabled, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
+  { label, description, tag, meta, boxed = false, checked, defaultChecked = false, disabled, indeterminate = false, error, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
   ref,
 ) {
   const t = useRefy();
@@ -39,16 +39,18 @@ export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
   const name = accessibilityLabel ?? (typeof label === "string" ? label : undefined);
   // Com o Skia, caixa, marca e tampa são o shader dos controles da web (GlassCheckbox).
   const Control = useGlassControlRenderer();
-  const drawn = glass && Control !== null;
+  // O shader só desenha a marca de check; o traço do estado misto sai na caixa comum.
+  const drawn = glass && Control !== null && !indeterminate;
   const reduced = useReducedMotion(t.pick<number>("--motion-reduced", 0) === 1);
-  const sim = useGlassCheckbox(on, drawn && !disabled, reduced, box);
+  const shown = on || indeterminate;
+  const sim = useGlassCheckbox(shown, drawn && !disabled, reduced, box);
   return (
     <Pressable
       ref={ref}
       accessibilityRole="checkbox"
       accessibilityLabel={name}
-      accessibilityHint={typeof description === "string" ? description : undefined}
-      accessibilityState={{ checked: on, disabled: Boolean(disabled) }}
+      accessibilityHint={error ?? (typeof description === "string" ? description : undefined)}
+      accessibilityState={{ checked: indeterminate ? "mixed" : on, disabled: Boolean(disabled) }}
       disabled={disabled}
       hitSlop={hitSlopFor(min, label || description || meta != null ? undefined : box)}
       onPress={(event) => { onPress?.(event); setOn(!on); }}
@@ -63,8 +65,8 @@ export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
           ...(boxed ? {
             paddingVertical: t.pick<number>("--space-3", 12), paddingHorizontal: t.pick<number>("--space-4", 16),
             borderWidth: t.pick<number>("--control-border-width", 1), borderRadius: t.pick<number>("--radius-md", 8),
-            borderColor: on ? primary : state.pressed ? t.pick<string>("--legacy-line-strong") : t.pick<string>("--border", "--line"),
-            backgroundColor: on ? t.mix(primary, 3, surface) : surface,
+            borderColor: shown ? primary : state.pressed ? t.pick<string>("--legacy-line-strong") : t.pick<string>("--border", "--line"),
+            backgroundColor: shown ? t.mix(primary, 3, surface) : surface,
           } : {}),
         },
         typeof style === "function" ? style(state) : style,
@@ -72,7 +74,7 @@ export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
     >
       {(state) => {
         const pressed = !disabled && state.pressed;
-        const filled = on ? (pressed && !glass ? t.mix(t.pick<string>("--ink-1"), 10, primary) : primary) : glass ? well : surface;
+        const filled = shown ? (pressed && !glass ? t.mix(t.pick<string>("--ink-1"), 10, primary) : primary) : glass ? well : surface;
         const cap = box * 1.2;
         return (
           <>
@@ -87,10 +89,14 @@ export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
             } : {
               width: box, height: box, marginTop: boxed ? 0 : 1, alignItems: "center", justifyContent: "center",
               borderWidth: t.pick<number>("--control-border-width", 1.5), borderRadius: t.pick<number>("--checkbox-radius", "--radius-sm", 4),
-              borderColor: on ? filled : pressed ? t.pick<string>("--ink-3") : t.pick<string>("--line", "--surface-container-high"),
+              borderColor: shown ? filled : pressed ? t.pick<string>("--ink-3") : t.pick<string>("--line", "--surface-container-high"),
               backgroundColor: filled, transform: [{ scale: pressed ? 0.92 : 1 }],
             }}>
-              {on && (
+              {indeterminate ? (
+                <Svg width={glass ? 13 : 11} height={glass ? 13 : 11} viewBox="0 0 24 24" fill="none" stroke={t.pick<string>("--selection-on-primary", "--on-primary")} strokeWidth={3} strokeLinecap="round">
+                  <Line x1={6} y1={12} x2={18} y2={12} />
+                </Svg>
+              ) : on && (
                 <Svg width={glass ? 13 : 11} height={glass ? 13 : 11} viewBox="0 0 24 24" fill="none" stroke={t.pick<string>("--selection-on-primary", "--on-primary")} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
                   <Polyline points="20 6 9 17 4 12" />
                 </Svg>
@@ -102,7 +108,7 @@ export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
               )}
             </View>
             )}
-            {(label || description) && (
+            {(label || description || error) && (
               <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                 {label && (
                   <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: t.pick<number>("--space-2", 8) }}>
@@ -111,6 +117,7 @@ export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
                   </View>
                 )}
                 {description && renderText(description, { fontSize: descSize, lineHeight: lineHeight(descSize, snug), color: t.pick<string>("--ink-3"), ...t.font("--font-body", "--weight-regular") })}
+                {error ? <Text style={{ fontSize: descSize, lineHeight: lineHeight(descSize, snug), color: t.pick<string>("--critical"), ...t.font("--font-body", "--weight-regular") }}>{error}</Text> : null}
               </View>
             )}
             {meta != null && (

@@ -90,3 +90,6 @@ export const Idiomas: Story = {
     </div>
   ),
 };
+
+/** `copyable` copies the real value even while hidden, as for an API key. */
+export const Copiavel: Story = { name: "Copyable", args: { value: "sk_test_51H8xY2", label: "API key", mask: "sk_test_••••", copyable: true } };

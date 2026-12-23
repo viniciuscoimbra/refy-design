@@ -99,6 +99,30 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "TocItem",
+      "description": "Uma âncora do sumário. `id` é o id do elemento-alvo na página.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "level",
+          "type": "1 | 2 | 3",
+          "required": false,
+          "description": "Nível de indentação (1 = raiz)."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -129,7 +153,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

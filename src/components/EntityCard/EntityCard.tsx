@@ -32,24 +32,27 @@ export function EntityCard({
   rating,
   actions = [],
   layout = "vertical",
+  imageShape = "cover",
   className,
   ...rest
 }: EntityCardProps) {
   const m = useComponentMessages("entityCard", enMessages.entityCard);
   const visible = actions.slice(0, 3);
+  const cover = image && imageShape === "cover" ? image : undefined;
   return (
-    <article className={cn(styles.card, styles[layout], !image && styles.compact, className)} {...rest}>
-      {image && (
+    <article className={cn(styles.card, styles[layout], !cover && styles.compact, className)} {...rest}>
+      {cover && (
         <div className={styles.media}>
           <img className={styles.image} src={image} alt={imageAlt} loading="lazy" />
           {badge && <Badge tone={badgeTone} className={styles.badge}>{badge}</Badge>}
         </div>
       )}
       <div className={styles.body}>
-        {(category != null || (!image && badge)) && (
+        {image && !cover && <img className={cn(styles.thumb, styles[`thumb-${imageShape}`])} src={image} alt={imageAlt} loading="lazy" />}
+        {(category != null || (!cover && badge)) && (
           <p className={styles.top}>
             {category != null && <span className={styles.category}>{category}</span>}
-            {!image && badge && <Badge tone={badgeTone}>{badge}</Badge>}
+            {!cover && badge && <Badge tone={badgeTone}>{badge}</Badge>}
           </p>
         )}
         <h3 className={styles.title}>{title}</h3>

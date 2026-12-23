@@ -44,5 +44,9 @@ export interface SwipeDeckCoreProps {
   motion?: "auto" | "reduced";
   title?: ReactNode;
   instructions?: "visible" | "hidden";
+  /** Which decision buttons show under the card. Leave out "save" for a yes or no queue; the gestures keep reject and visit. Default all three. */
+  actions?: PropertyAction[];
+  /** Text of the buttons and of the label that appears while the card is dragged, such as `{ reject: "Pass", visit: "Like" }`. */
+  labels?: Partial<Record<PropertyAction, string>>;
 }
 export type { PropertyAction };

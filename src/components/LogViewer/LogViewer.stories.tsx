@@ -123,3 +123,17 @@ export const QuebraDeLinha: Story = {
     ],
   },
 };
+
+function SelectDemo() {
+  const lines = Array.from({ length: 40 }, (_, i) => serverLine(i));
+  const [selected, setSelected] = useState<number | undefined>(6);
+  const entry = selected ? lines[selected - 1] : undefined;
+  return (
+    <div style={{ display: "grid", gap: 12 }}>
+      <LogViewer label="Server log" entries={lines} height={260} selectedLine={selected} onLineSelect={setSelected} />
+      <p style={{ margin: 0 }}>{entry ? `Line ${selected}: ${entry.level} ${entry.text}` : "Choose a line"}</p>
+    </div>
+  );
+}
+
+export const LinhaSelecionavel: Story = { name: "Selectable line", render: () => <SelectDemo /> };

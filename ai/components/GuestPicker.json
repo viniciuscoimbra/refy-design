@@ -7,7 +7,8 @@
       "Each row is a NumberInput with a short description (\"Ages 13 or above\"). Pick the rows and their limits with `categories`, passing ids (\"adults\") or objects with `min`, `max`, `label` and `description`.",
       "Set `maxTotal` for the most guests the place takes. Adults and children count toward it, infants and pets do not; change that per row with `countsTowardTotal`. The + buttons turn off at the limit and the limit is announced.",
       "With `requireAdult` (on by default), adding a child, an infant or a pet when there are no adults adds one adult and says so to screen readers.",
-      "Words and plurals (\"1 child\", \"2 children\") follow the page locale with Intl.PluralRules."
+      "Words and plurals (\"1 child\", \"2 children\") follow the page locale with Intl.PluralRules.",
+      "Rooms or beds go in a row of your own: any other `id` with `label` and `unit` (`{ one: \"room\", other: \"rooms\" }`). It does not count as a guest nor need an adult."
     ],
     "alternatives": [
       "A single quantity, such as items in a cart: NumberInput.",
@@ -56,19 +57,19 @@
         },
         {
           "name": "value",
-          "type": "Partial<Record<GuestCategoryId, number>> | undefined",
+          "type": "Partial<Record<(string & {}) | GuestCategoryId, number>> | undefined",
           "required": false,
           "description": "Counts of each kind. Use with `onChange`."
         },
         {
           "name": "defaultValue",
-          "type": "Partial<Record<GuestCategoryId, number>> | undefined",
+          "type": "Partial<Record<(string & {}) | GuestCategoryId, number>> | undefined",
           "required": false,
           "description": "Starting counts when `value` is not controlled. Default: the `min` of each row."
         },
         {
           "name": "onChange",
-          "type": "((value: Partial<Record<GuestCategoryId, number>>) => void) | undefined",
+          "type": "((value: Partial<Record<(string & {}) | GuestCategoryId, number>>) => void) | undefined",
           "required": false,
           "description": "Called with every count after each change."
         },
@@ -161,6 +162,77 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "GuestCategory",
+      "description": "One row of the GuestPicker panel.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "GuestCategoryId | (string & {})",
+          "required": true,
+          "description": "Which kind of guest the row counts. Another id (`\"rooms\"`, `\"beds\"`) makes a row of the app: give it `label` and `unit`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Name of the row. Default from the locale messages (\"Adults\", \"Children\", \"Infants\", \"Pets\")."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Short text under the name, e.g. \"Ages 13 or above\". Default from the locale messages."
+        },
+        {
+          "name": "unit",
+          "type": "{ one: string; other: string }",
+          "required": false,
+          "description": "Word for the summary of a row of the app, singular and plural: `{ one: \"room\", other: \"rooms\" }`. The four guest kinds take it from the locale messages."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "description": "Fewest allowed. Default 1 for adults, 0 for the others."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "Most allowed for this row. Default 16 for adults, 15 for children, 5 for infants and pets."
+        },
+        {
+          "name": "countsTowardTotal",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the row counts toward `maxTotal`. Default `true` for adults and children, `false` for infants and pets."
+        },
+        {
+          "name": "needsAdult",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether adding one brings an adult along (with `requireAdult`). Default `true` for children, infants and pets, `false` for adults and rows of the app."
+        }
+      ]
+    },
+    {
+      "name": "GuestCategoryId",
+      "description": "Kind of guest a GuestPicker counts. Each one gets a translated name, description and plural.",
+      "values": [
+        "\"adults\"",
+        "\"children\"",
+        "\"infants\"",
+        "\"pets\""
+      ]
+    },
+    {
+      "name": "GuestCounts",
+      "description": "How many of each row. A missing row counts as 0 (or as its `min`). Rows of the app, such as `rooms`, use their own id.",
+      "definition": "Partial<Record<GuestCategoryId | (string & {}), number>>"
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",
@@ -197,6 +269,12 @@
       "label": "Disabled",
       "description": "Turned off, as while the dates are not chosen yet.",
       "code": "import { GuestPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof GuestPicker>,\n    'label' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Guests',\n    defaultValue: { adults: 2, children: 1, pets: 1 },\n    disabled: true,\n  };\n  return <GuestPicker {...args} />;\n}"
+    },
+    {
+      "id": "ComQuartos",
+      "label": "With rooms",
+      "description": "A row of the app: any other `id`, with `label` and `unit`. It does not count as a guest nor need an adult.",
+      "code": "import { GuestPicker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof GuestPicker>,\n    'label' | 'defaultValue' | 'categories'\n  > = {\n    label: 'Guests',\n    defaultValue: { adults: 2, children: 1, pets: 1 },\n    categories: [\n      'adults',\n      'children',\n      {\n        id: 'rooms',\n        label: 'Rooms',\n        description: 'Up to 4 per booking',\n        unit: { one: 'room', other: 'rooms' },\n        min: 1,\n        max: 4,\n      },\n    ],\n  };\n  return <GuestPicker {...args} />;\n}"
     }
   ],
   "tokens": [

@@ -105,12 +105,6 @@
           "description": "Sits right above a BottomNav, offset by its height, instead of at the very bottom. Default `false`."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -153,12 +147,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -169,6 +157,58 @@
           "type": "MouseEventHandler<HTMLElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "MiniPlayerPosition",
+      "values": [
+        "\"sticky\"",
+        "\"fixed\"",
+        "\"static\""
+      ]
+    },
+    {
+      "name": "MiniPlayerTrack",
+      "description": "The track shown in the MiniPlayer.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id. A new id announces the track to screen readers."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Track title, shown and read aloud."
+        },
+        {
+          "name": "artist",
+          "type": "string",
+          "required": false,
+          "description": "Artist, show or author, shown under the title."
+        },
+        {
+          "name": "artwork",
+          "type": "string",
+          "required": false,
+          "description": "Cover image URL. It is decorative: the name comes from `title`."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Audio file. On the web, the player plays it itself; without it, your app plays and drives `playing` and `currentTime`."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Length in seconds, before the file loads."
         }
       ]
     }

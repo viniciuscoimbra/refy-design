@@ -121,6 +121,18 @@
           "description": "Turns off the field."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "dir",
           "type": "string | undefined",
           "required": false,
@@ -173,6 +185,99 @@
           "type": "MouseEventHandler<HTMLTextAreaElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        },
+        {
+          "name": "autoComplete",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum number of characters the field accepts."
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SlashBlock",
+      "description": "Block a slash item can turn the current line into. Inside RichTextEditor the editor applies it; over a plain textarea it becomes markdown.",
+      "values": [
+        "\"paragraph\"",
+        "\"heading\"",
+        "\"subheading\"",
+        "\"bulletList\"",
+        "\"orderedList\"",
+        "\"quote\"",
+        "\"divider\""
+      ]
+    },
+    {
+      "name": "SlashMenuItem",
+      "description": "One entry of the slash menu.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, returned by `onSelect`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name shown in the list and matched by the search, e.g. \"Heading\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Second line in the list, e.g. \"Big section title\". Also matched by the search."
+        },
+        {
+          "name": "keywords",
+          "type": "string",
+          "required": false,
+          "description": "Extra words the search matches, e.g. \"title h2\"."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "description": "Section title; items with the same `group` stay together."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon on the left. It is decorative: the name comes from `label`."
+        },
+        {
+          "name": "block",
+          "type": "SlashBlock",
+          "required": false,
+          "description": "Block applied when chosen. Without it, choosing only removes \"/text\" and calls `onSelect`."
+        },
+        {
+          "name": "insert",
+          "type": "string",
+          "required": false,
+          "description": "Text put in place of \"/text\" over a plain textarea. Default: the markdown of `block`, e.g. \"## \" for a heading."
         }
       ]
     }

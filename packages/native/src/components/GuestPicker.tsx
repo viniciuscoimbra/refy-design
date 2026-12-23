@@ -19,12 +19,14 @@ export interface GuestPickerProps extends GuestPickerCoreProps, Omit<ViewProps, 
 
 type Forms = { one: string; other: string };
 /** Os mesmos textos da web em pt-BR. */
-const TEXT: Record<GuestCategoryId, { label: string; description: string; unit: Forms }> = {
+const KNOWN: Record<GuestCategoryId, { label: string; description: string; unit: Forms }> = {
   adults: { label: "Adultos", description: "13 anos ou mais", unit: { one: "adulto", other: "adultos" } },
   children: { label: "Crianças", description: "De 2 a 12 anos", unit: { one: "criança", other: "crianças" } },
   infants: { label: "Bebês", description: "Menos de 2 anos", unit: { one: "bebê", other: "bebês" } },
   pets: { label: "Pets", description: "Cães, gatos e outros animais pequenos", unit: { one: "pet", other: "pets" } },
 };
+/** Texto de uma linha: o padrão das quatro categorias, ou o id numa linha própria do app. */
+const textOf = (id: string) => (KNOWN as Record<string, { label: string; description: string; unit: Forms } | undefined>)[id] ?? { label: id, description: "", unit: { one: id, other: id } };
 const GUESTS: Forms = { one: "hóspede", other: "hóspedes" };
 
 /** "2 adultos": Intl.PluralRules quando o motor tem; sem ele (Hermes antigo), 1 é singular. */
@@ -38,7 +40,7 @@ export function guestPlural(n: number, forms: Forms, locale = "pt-BR") {
 export function guestSummary(counts: GuestCounts, categories: Array<GuestCategoryId | GuestCategory> | undefined, locale = "pt-BR") {
   const rows = resolveGuestCategories(categories);
   const full = fillGuestCounts(rows, counts);
-  return rows.filter((c) => full[c.id] > 0).map((c) => guestPlural(full[c.id], TEXT[c.id].unit, locale)).join(", ") || "Adicionar hóspedes";
+  return rows.filter((c) => full[c.id] > 0).map((c) => guestPlural(full[c.id], c.unit ?? textOf(c.id).unit, locale)).join(", ") || "Adicionar hóspedes";
 }
 
 /**
@@ -68,7 +70,7 @@ export function GuestPicker({
   const summary = guestSummary(counts, categoriesProp, locale);
   const limit = maxTotal != null ? `Até ${guestPlural(maxTotal, GUESTS, locale)}.` : undefined;
 
-  const change = (id: GuestCategoryId, next: number | null) => {
+  const change = (id: string, next: number | null) => {
     const row = categories.find((c) => c.id === id)!;
     const result = setGuestCount(id, next ?? row.min, categories, counts, rules);
     if (result.counts[id] === counts[id] && !result.adultAdded) return;
@@ -85,8 +87,8 @@ export function GuestPicker({
     <View style={{ width: t.pick<number>("--guest-picker-panel-width", 300), maxWidth: "100%" }}>
       {categories.map((c) => {
         const bounds = guestBounds(c, categories, counts, rules);
-        const name = c.label ?? TEXT[c.id].label;
-        const description = c.description ?? TEXT[c.id].description;
+        const name = c.label ?? textOf(c.id).label;
+        const description = c.description ?? textOf(c.id).description;
         return (
           <View
             key={c.id}

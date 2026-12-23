@@ -66,12 +66,6 @@
           "description": "Disables interaction."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -120,12 +114,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -136,6 +124,38 @@
           "type": "MouseEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "FollowUpLayout",
+      "values": [
+        "\"wrap\"",
+        "\"stack\""
+      ]
+    },
+    {
+      "name": "FollowUpSuggestion",
+      "description": "One suggested next question.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Pill text."
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "description": "Message sent when chosen. Default: `label`."
         }
       ]
     }
@@ -164,7 +184,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

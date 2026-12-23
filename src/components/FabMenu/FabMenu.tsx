@@ -13,7 +13,10 @@ export interface FabMenuAction {
   label: string;
   icon?: ReactNode;
   disabled?: boolean;
+  /** @deprecated Use tone: "danger". */
   danger?: boolean;
+  /** "danger" marks a destructive action, in red. */
+  tone?: "danger";
   onSelect?: () => void;
 }
 
@@ -27,6 +30,8 @@ export interface FabMenuProps {
   onOpenChange?: (open: boolean) => void;
   onSelect?: (id: string) => void;
   align?: "start" | "end";
+  /** `inline` (default): stays where it is placed. `bottom-end` and `bottom-start`: fixed to a bottom corner of the screen, above the safe area, and does not scroll with the content. */
+  placement?: "inline" | "bottom-end" | "bottom-start";
   className?: string;
 }
 
@@ -48,6 +53,7 @@ export function FabMenu({
   onOpenChange,
   onSelect,
   align = "end",
+  placement = "inline",
   className,
 }: FabMenuProps) {
   const m = useComponentMessages("fabMenu", enMessages.fabMenu);
@@ -67,12 +73,12 @@ export function FabMenu({
     label: action.label,
     icon: action.icon,
     disabled: action.disabled,
-    danger: action.danger,
+    tone: action.tone ?? (action.danger ? "danger" : undefined),
     onSelect: action.onSelect,
   }));
 
   return (
-    <div className={cn(styles.host, className)} data-open={isOpen || undefined}>
+    <div className={cn(styles.host, placement !== "inline" && styles.fixed, placement === "bottom-start" && styles.start, className)} data-open={isOpen || undefined}>
       {isOpen && <div className={styles.scrim} aria-hidden="true" />}
       <Menu
         open={isOpen}

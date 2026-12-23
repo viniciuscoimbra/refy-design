@@ -106,12 +106,6 @@
           "description": "Accessible name of the toolbar. Default \"Bulk actions\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -154,12 +148,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -171,6 +159,51 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "BulkAction",
+      "description": "One action of the BulkActionBar.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id returned by `onAction`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible text."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon before the text."
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"danger\"",
+          "required": false,
+          "description": "\"danger\" for delete and other actions that cannot be undone."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Turns off this action."
+        }
+      ]
+    },
+    {
+      "name": "BulkActionBarPlacement",
+      "values": [
+        "\"inline\"",
+        "\"floating\""
       ]
     }
   ],

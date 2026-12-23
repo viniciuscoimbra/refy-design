@@ -8,7 +8,7 @@
   border: 0;
   font-family: var(--font-body);
   color: var(--ink-1);
-  text-align: left;
+  text-align: start;
   text-decoration: none;
 }
 

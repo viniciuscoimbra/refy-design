@@ -34,6 +34,7 @@ const text = {
   follow: "Seguir o fim",
   jumpToEnd: "Ir para o fim",
   live: "Ao vivo",
+  selectLine: (line: number) => `Selecionar linha ${line}`,
   copyLine: (line: number) => `Copiar linha ${line}`,
   copyLink: (line: number) => `Copiar link da linha ${line}`,
   copiedLine: (line: number) => `Linha ${line} copiada`,
@@ -96,6 +97,8 @@ export function LogViewer({
   lineHref,
   onCopy,
   emptyState,
+  selectedLine,
+  onLineSelect,
   copyToClipboard,
   locale = "pt-BR",
   style,
@@ -347,7 +350,10 @@ export function LogViewer({
     return (
       <Pressable
         accessible
-        accessibilityRole="text"
+        accessibilityRole={onLineSelect ? "button" : "text"}
+        accessibilityState={onLineSelect ? { selected: selectedLine === l.n } : undefined}
+        accessibilityHint={onLineSelect ? text.selectLine(l.n) : undefined}
+        onPress={onLineSelect ? () => onLineSelect(l.n) : undefined}
         hitSlop={hitSlopFor(ROW)}
         accessibilityLabel={[String(l.n), l.level ? text.tag[l.level] : "", hasTime ? time : "", l.plain].filter(Boolean).join(", ")}
         accessibilityActions={actions}
@@ -366,7 +372,8 @@ export function LogViewer({
           paddingVertical: 4,
           borderLeftWidth: 3,
           borderLeftColor: l.level === "error" || l.level === "warn" ? levelInk[l.level] : "transparent",
-          backgroundColor: (l.level && levelSoft[l.level]) || "transparent",
+          backgroundColor: selectedLine === l.n ? t.mix(t.pick<string>("--primary"), 8, t.pick<string>("--surface")) : (l.level && levelSoft[l.level]) || "transparent",
+          ...(selectedLine === l.n ? { borderWidth: 1, borderLeftWidth: 3, borderColor: t.pick<string>("--primary") } : null),
         }}
       >
         <Text style={[mono, { width: charWidth * 6, textAlign: "right", color: ink2 }]}>{l.n}</Text>

@@ -42,7 +42,7 @@
 .tag {
   display: inline-flex;
   align-items: center;
-  margin-left: var(--space-1);
+  margin-inline-start: var(--space-1);
   font-family: var(--interface-detail-font, var(--font-mono));
   font-size: var(--text-eyebrow);
   font-weight: var(--weight-medium);

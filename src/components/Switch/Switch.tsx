@@ -5,6 +5,7 @@ import { useMaterial } from "../../lib/themeScope";
 import { useGlassSwitch } from "../../material/GlassSwitch";
 import { usePrimaryColor } from "../../material/usePrimaryColor";
 import styles from "./Switch.module.css";
+import { withValueChange } from "../../lib/valueChange";
 
 /** Props for the Switch control. */
 export interface SwitchProps
@@ -14,10 +15,13 @@ export interface SwitchProps
   label?: ReactNode;
   icon?: ReactNode;
   appearance?: "plain" | "control";
+  /** Receives `true` when it turns on and `false` when it turns off. `onChange` keeps receiving the native event. */
+  onValueChange?: (checked: boolean) => void;
 }
 
 /** Toggle on/off com semântica de switch; usa a cor primary do tema quando ligado. */
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch({ appearance = "plain", ...props }, ref) {
+export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch({ appearance = "plain", onChange, onValueChange, ...rest }, ref) {
+  const props = { ...rest, onChange: withValueChange(onChange, onValueChange, (event) => event.currentTarget.checked) };
   return useMaterial() === "glass" ? <GlassSwitch ref={ref} appearance={appearance} {...props} /> : <SolidSwitch ref={ref} appearance={appearance} {...props} />;
 });
 

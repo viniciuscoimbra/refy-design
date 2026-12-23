@@ -16,11 +16,12 @@ export const Leitura: Story = { name: "Read only" };
 export const ComRotulo: Story = { name: "With visible label", args: { label: "Customer rating", value: 4.6, count: 1284, showLabel: true } };
 export const Escolha: Story = {
   name: "Pick a rating",
-  render: () => {
+  args: { size: "lg" },
+  render: (args) => {
     const [value, setValue] = useState(3);
     return (
       <div style={{ display: "grid", gap: "var(--space-2)" }}>
-        <Rating label="Your rating" value={value} onChange={setValue} size="lg" />
+        <Rating label="Your rating" value={value} onChange={setValue} size={args.size} />
         <p>Value: {value}</p>
       </div>
     );

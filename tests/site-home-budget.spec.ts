@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { serveBuiltSite, siteDist } from "./support/builtSite";
+import { en } from "../src/lib/messages/all";
 
 // refy-design#6, change fix-issues-desempenho-home, requisito "Home baixa só o que mostra".
 // 273.788 B medidos em 12/11/2026; 233.232 B em 18/11/2026, depois de tirar o GSAP, o JSON de tokens
@@ -38,6 +39,16 @@ test("a primeira carga da home fica no orçamento de JavaScript gzip", async ({ 
   console.log(`JS da home: ${total} B gzip em ${sizes.length} arquivos`);
   sizes.sort((a, b) => b.gzip - a.gzip).slice(0, 8).forEach((item) => console.log(`  ${item.gzip}\t${item.path}`));
   expect(total, `JS gzip da home acima do orçamento de ${HOME_JS_GZIP_BUDGET} B`).toBeLessThanOrEqual(HOME_JS_GZIP_BUDGET);
+});
+
+// O inglês já vem com cada componente (useComponentMessages). O dicionário inteiro (messages/all.ts) só
+// serve ao LocaleProvider e não entra na primeira carga; antes o site o importava para a página em inglês.
+test("a primeira carga da home não leva o dicionário inglês inteiro", async ({ page }) => {
+  await page.addInitScript(() => { window.requestIdleCallback = () => 0; });
+  const code = (await homeScripts(page)).map((path) => readFileSync(join(siteDist, path), "utf8")).join("\n");
+  const keys = Object.keys(en);
+  const aggregate = new RegExp(keys.slice(0, 3).map((key) => `${key}:[\\w$]+`).join(","));
+  expect(aggregate.test(code), "dicionário en inteiro na primeira carga").toBe(false);
 });
 
 test("com o navegador ocioso, a home já deixa baixada a ficha dos componentes", async ({ page }) => {

@@ -3,12 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, HTMLAttributes } from "react";
 import type { AudioPlayerCoreProps } from "../../contracts/media-links";
 import { cn } from "../../lib/cn";
-import { useComponentMessages } from "../../lib/locale";
+import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import styles from "./AudioPlayer.module.css";
 
 /** Props for the AudioPlayer component. */
-export interface AudioPlayerProps extends AudioPlayerCoreProps, Omit<HTMLAttributes<HTMLElement>, "title"> {}
+export interface AudioPlayerProps extends AudioPlayerCoreProps, Omit<HTMLAttributes<HTMLElement>, "title" | "onRateChange" | "onTimeUpdate"> {}
 
 /** 75 → "1:15"; 3725 → "1:02:05". */
 export function formatClock(seconds: number) {
@@ -23,13 +23,29 @@ export function formatClock(seconds: number) {
  * AudioPlayer: tocar e pausar, linha do tempo que se arrasta ou anda pelas setas, tempo
  * corrido e total, e voltar ou avançar 15 segundos. O arquivo só baixa ao tocar.
  */
-export function AudioPlayer({ src, title, description, artwork, duration: durationProp, className, ...rest }: AudioPlayerProps) {
+export function AudioPlayer({ src, title, description, artwork, duration: durationProp, playbackRates, onRateChange, playing: playingProp, onPlayingChange, onTimeUpdate, className, ...rest }: AudioPlayerProps) {
   const m = useComponentMessages("audioPlayer", enMessages.audioPlayer);
+  const locale = useLocale();
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(durationProp ?? 0);
+  const [rate, setRate] = useState(playbackRates?.[0] ?? 1);
   useEffect(() => { if (durationProp) setDuration(durationProp); }, [durationProp]);
+  useEffect(() => {
+    const node = audio.current;
+    if (!node || playingProp === undefined || playingProp === !node.paused) return;
+    if (playingProp) void node.play().catch(() => onPlayingChange?.(false));
+    else node.pause();
+  }, [playingProp, onPlayingChange]);
+  useEffect(() => { if (audio.current) audio.current.playbackRate = rate; }, [rate]);
+  const nextRate = () => {
+    if (!playbackRates?.length) return;
+    const next = playbackRates[(playbackRates.indexOf(rate) + 1) % playbackRates.length];
+    setRate(next);
+    onRateChange?.(next);
+  };
+  const rateText = (value: number) => `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)}×`;
   const toggle = () => {
     const node = audio.current;
     if (!node) return;
@@ -42,6 +58,7 @@ export function AudioPlayer({ src, title, description, artwork, duration: durati
     const next = Math.min(Math.max(0, value), duration || node.duration || 0);
     node.currentTime = next;
     setTime(next);
+    onTimeUpdate?.(next);
   };
   const progress = duration ? Math.min(100, (time / duration) * 100) : 0;
   return (
@@ -79,16 +96,19 @@ export function AudioPlayer({ src, title, description, artwork, duration: durati
           <button type="button" className={styles.skip} onClick={() => seek(time + 15)} aria-label={m.forward(15)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7l5 5-5 5M6 7l5 5-5 5" /></svg>
           </button>
+          {playbackRates?.length ? (
+            <button type="button" className={styles.rate} onClick={nextRate} aria-label={m.speed(rateText(rate))}>{rateText(rate)}</button>
+          ) : null}
         </div>
       </div>
       <audio
         ref={audio}
         src={src}
         preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+        onPlay={() => { setPlaying(true); onPlayingChange?.(true); }}
+        onPause={() => { setPlaying(false); onPlayingChange?.(false); }}
+        onEnded={() => { setPlaying(false); onPlayingChange?.(false); }}
+        onTimeUpdate={(event) => { setTime(event.currentTarget.currentTime); onTimeUpdate?.(event.currentTarget.currentTime); }}
         onLoadedMetadata={(event) => Number.isFinite(event.currentTarget.duration) && setDuration(event.currentTarget.duration)}
       />
     </figure>

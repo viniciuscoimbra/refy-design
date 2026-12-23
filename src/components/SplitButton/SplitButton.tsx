@@ -14,7 +14,10 @@ export interface SplitButtonOption {
   /** Sufixo mono à direita (ex.: extensão .csv). */
   hint?: string;
   disabled?: boolean;
+  /** @deprecated Use tone: "danger". */
   danger?: boolean;
+  /** "danger" marks a destructive option, in red. */
+  tone?: "danger";
   onSelect?: () => void;
 }
 
@@ -86,7 +89,7 @@ export function SplitButton({
     label: option.label,
     meta: option.hint,
     disabled: option.disabled,
-    danger: option.danger,
+    tone: option.tone ?? (option.danger ? "danger" : undefined),
     onSelect: option.onSelect,
   }));
   const menuId = useId();

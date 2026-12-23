@@ -70,12 +70,6 @@
           "description": "Accessible name of the group. Default from the locale messages (\"3 people viewing\")."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -116,12 +110,6 @@
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -159,12 +147,6 @@
           "description": "Pointer positions, from 0 to 1 inside the container. Away people are not drawn."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -207,12 +189,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -241,6 +217,85 @@
           "required": false,
           "description": "Ring and cursor color, as a CSS color or `var(--token)`. Default: one of the chart colors, chosen by `id`."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AvatarSize",
+      "values": [
+        "\"xs\"",
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\"",
+        "\"xl\""
+      ]
+    },
+    {
+      "name": "PresenceCursor",
+      "description": "Where a person's pointer is, relative to the container.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "The `id` of the person in `people`. Cursors with no matching person are not drawn."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "description": "Horizontal position from 0 (left edge) to 1 (right edge)."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "description": "Vertical position from 0 (top edge) to 1 (bottom edge)."
+        }
+      ]
+    },
+    {
+      "name": "PresencePerson",
+      "description": "A person who has the page open right now.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id. It also picks the person's color, so the same id gets the same color on every screen."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Full name, shown in the tooltip and in the list, and read aloud."
+        },
+        {
+          "name": "avatar",
+          "type": "string",
+          "required": false,
+          "description": "Photo URL. Without it, the initials of `name` are shown."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "Ring and cursor color, as a CSS color or `var(--token)`. Default: one of the chart colors, chosen by `id`."
+        },
+        {
+          "name": "status",
+          "type": "PresenceStatus",
+          "required": false,
+          "description": "\"active\" is looking at the page now, \"away\" has the tab open but is idle. Default \"active\"."
+        }
+      ]
+    },
+    {
+      "name": "PresenceStatus",
+      "values": [
+        "\"active\"",
+        "\"away\""
       ]
     }
   ],

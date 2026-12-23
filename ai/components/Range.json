@@ -189,6 +189,13 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "RangeValue",
+      "description": "Intervalo selecionado: [mínimo, máximo].",
+      "definition": "[number, number]"
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -231,7 +238,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

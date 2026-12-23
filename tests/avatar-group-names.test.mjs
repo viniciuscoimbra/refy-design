@@ -30,8 +30,14 @@ test("item sem foto, só com iniciais, também diz o nome", async () => {
 
 test("item clicável é botão com o nome, sem imagem nomeada dentro", async () => {
   const html = await render({ items: [ana, bia], onItemClick: () => {} });
-  assert.match(html, /<button[^>]*aria-label="Ana Lima"/);
-  assert.match(html, /<button[^>]*aria-label="Bia Rocha"/);
+  // O nome vem do texto dentro do botão (WCAG 2.5.3); as iniciais e a foto ficam fora do nome.
+  for (const name of ["Ana Lima", "Bia Rocha"]) {
+    const button = html.match(new RegExp(`<button[^>]*>(?:(?!</button>).)*${name}(?:(?!</button>).)*</button>`, "s"))?.[0];
+    assert.ok(button, `sem botão com ${name}`);
+    assert.doesNotMatch(button, /aria-label=/, "o nome não vem de aria-label");
+    assert.match(button, new RegExp(`<span class="[^"]*srOnly[^"]*">${name}</span>`));
+    assert.match(button, /<span aria-hidden="true">/);
+  }
   assert.doesNotMatch(html, /role="img"/);
 });
 

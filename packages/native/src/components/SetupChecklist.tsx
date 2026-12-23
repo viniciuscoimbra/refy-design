@@ -13,6 +13,7 @@ export interface SetupChecklistProps extends SetupChecklistCoreProps, Omit<ViewP
 
 /** "3 de 5 concluídos": o mesmo texto do cabeçalho da web em português. */
 export const setupChecklistProgress = (done: number, total: number) => `${done} de ${total} ${total === 1 ? "concluído" : "concluídos"}`;
+export const setupChecklistRemaining = (left: number, total: number) => `${left === 1 ? "Falta" : "Faltam"} ${left} de ${total}`;
 
 const firstPending = (items: SetupChecklistItem[]) => {
   const item = items.find((entry) => !entry.done);
@@ -27,7 +28,7 @@ const firstPending = (items: SetupChecklistItem[]) => {
  */
 export function SetupChecklist({
   title, description, items, type = "single", value, defaultValue, onChange, collapsible = true, collapsed: collapsedProp,
-  defaultCollapsed = false, onCollapsedChange, onDismiss, style, ...rest
+  defaultCollapsed = false, onCollapsedChange, onDismiss, countMode = "done", style, ...rest
 }: SetupChecklistProps) {
   const t = useRefy();
   const [innerOpen, setInnerOpen] = useState<string[]>(() => defaultValue ?? firstPending(items));
@@ -36,6 +37,7 @@ export function SetupChecklist({
   const collapsed = collapsible && (collapsedProp ?? innerCollapsed);
   const total = items.length;
   const done = items.filter((item) => item.done).length;
+  const progressText = countMode === "remaining" ? setupChecklistRemaining(total - done, total) : setupChecklistProgress(done, total);
 
   const previous = useRef<Set<string> | null>(null);
   useEffect(() => {
@@ -100,8 +102,8 @@ export function SetupChecklist({
         </View>
       </View>
       <View style={{ gap: 4 }}>
-        <Text style={{ color: ink2, fontSize: small, fontVariant: ["tabular-nums"], ...t.font("--font-body", "--weight-regular") }}>{setupChecklistProgress(done, total)}</Text>
-        <ProgressBar value={total ? (done / total) * 100 : 0} size="sm" accessibilityLabel={setupChecklistProgress(done, total)} />
+        <Text style={{ color: ink2, fontSize: small, fontVariant: ["tabular-nums"], ...t.font("--font-body", "--weight-regular") }}>{progressText}</Text>
+        <ProgressBar value={total ? (done / total) * 100 : 0} size="sm" accessibilityLabel={progressText} />
       </View>
       {collapsed ? null : (
         <View style={{ borderTopWidth: 1, borderTopColor: line }}>

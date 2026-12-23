@@ -6,6 +6,7 @@ import { cn } from "../../lib/cn";
 import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import styles from "./SeatMap.module.css";
+import { dropAdjacent, pickAdjacent } from "./seatAdjacency";
 
 export type { Seat, SeatAssignments, SeatCategory, SeatCategoryTone, SeatMapVariant, SeatPassenger, SeatRow, SeatStatus };
 
@@ -49,7 +50,7 @@ function columnLabels(rows: SeatRow[]) {
  */
 export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap(
   {
-    rows, categories = [], variant = "plane", value, defaultValue, onChange, max, formatPrice, label, className,
+    rows, categories = [], variant = "plane", value, defaultValue, onChange, max, adjacent = false, formatPrice, label, className,
     passengers, assignments, defaultAssignments, onAssignmentsChange, activePassenger, onActivePassengerChange,
     ...rest
   },
@@ -152,8 +153,15 @@ export const SeatMap = forwardRef<HTMLDivElement, SeatMapProps>(function SeatMap
   const toggle = (seat: Seat) => {
     if ((seat.status ?? "available") !== "available") return;
     if (seated) return pickFor(seat);
-    if (selected.includes(seat.id)) return commit(selected.filter((id) => id !== seat.id));
+    if (selected.includes(seat.id)) return commit(adjacent ? dropAdjacent(rows, selected, seat.id) : selected.filter((id) => id !== seat.id));
     if (max === 1) return commit([seat.id]);
+    if (adjacent) {
+      const { next, restarted } = pickAdjacent(rows, selected, seat.id);
+      if (!restarted && max != null && next.length > max) return setNotice(m.limit(max));
+      commit(next);
+      if (restarted) setNotice(m.notAdjacent(seat.label));
+      return;
+    }
     if (max != null && selected.length >= max) return setNotice(m.limit(max));
     commit([...selected, seat.id]);
   };

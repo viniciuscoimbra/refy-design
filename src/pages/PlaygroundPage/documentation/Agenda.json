@@ -89,12 +89,6 @@
           "description": "Last day to show, \"YYYY-MM-DD\". Up to 62 days after `from`."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -137,12 +131,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -154,6 +142,70 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AgendaEvent",
+      "description": "One agenda event.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "start",
+          "type": "string | Date",
+          "required": true,
+          "description": "Start, as ISO 8601 or Date. A date with no time (\"2026-11-21\") is all day."
+        },
+        {
+          "name": "end",
+          "type": "string | Date",
+          "required": false,
+          "description": "End, as ISO 8601 or Date."
+        },
+        {
+          "name": "allDay",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the event as all day even when `start` has a time."
+        },
+        {
+          "name": "location",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Place or meeting link."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "AgendaTone",
+          "required": false,
+          "description": "Color of the bar on the left. Default \"primary\"."
+        }
+      ]
+    },
+    {
+      "name": "AgendaTone",
+      "values": [
+        "\"primary\"",
+        "\"info\"",
+        "\"good\"",
+        "\"warn\"",
+        "\"critical\"",
+        "\"neutral\""
       ]
     }
   ],
@@ -182,6 +234,40 @@
     "state": "experimental",
     "gaps": [
       "O teste de interação não roda o axe"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A clinic's weekly schedule with five appointments (patient, start, end, room), one of them all day. Clicking an appointment shows its details alongside.",
+      "A team's event schedule where events arrive with ISO text dates ('2026-12-23T09:00'), colored by type (meeting, deadline, day off), with a type filter above.",
+      "Today's schedule with the list of appointments and a New appointment button that opens a form with title and time and adds the event to the schedule."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 8,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Event date (string or Date) written straight into the JSX",
+            "count": 1
+          }
+        ]
+      }
     ]
   }
 }

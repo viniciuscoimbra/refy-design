@@ -14,7 +14,7 @@
 .input {
   position: absolute;
   top: 50%;
-  left: 0;
+  inset-inline-start: 0;
   opacity: 0;
   width: 100%;
   height: 100%;
@@ -34,7 +34,7 @@
 .thumb {
   position: absolute;
   top: var(--switch-thumb-inset, 2px);
-  left: var(--switch-thumb-inset, 2px);
+  inset-inline-start: var(--switch-thumb-inset, 2px);
   width: var(--switch-thumb-size, 16px);
   height: var(--switch-thumb-size, 16px);
   background: var(--switch-thumb-off-color, var(--switch-thumb-color, var(--legacy-white)));
@@ -94,7 +94,7 @@
 @media (prefers-reduced-motion: reduce) { .control { transition: none; } }
 
 .labelled { width: auto; max-width: 100%; height: auto; min-height: var(--switch-height, 20px); align-items: center; gap: var(--space-2); color: var(--ink-1); font: var(--weight-medium) var(--text-sm)/var(--leading-normal) var(--font-body); }
-.labelled .input { width: var(--switch-width, 36px); height: var(--switch-height, 20px); left: auto; right: 0; top: 50%; translate: 0 -50%; z-index: 1; }
+.labelled .input { width: var(--switch-width, 36px); height: var(--switch-height, 20px); inset-inline-start: auto; inset-inline-end: 0; top: 50%; translate: 0 -50%; z-index: 1; }
 .labelled .track { position: relative; inset: auto; width: var(--switch-width, 36px); height: var(--switch-height, 20px); flex-shrink: 0; }
 
 /* Material vidro: o canvas desenha trilho e botão; o CSS por baixo é o que fica sem WebGL2. */
@@ -108,7 +108,7 @@
 }
 .glassInput:checked + .glassTrack { background: var(--primary); }
 .glassInput:focus-visible + .glassTrack { box-shadow: var(--shadow-focus-ring); }
-.labelled .glassInput { right: 0; left: auto; }
+.labelled .glassInput { inset-inline-end: 0; inset-inline-start: auto; }
 .glassThumb {
   position: absolute;
   top: 7.5%;
@@ -121,5 +121,8 @@
   transition: transform var(--motion-feedback-duration) var(--ease-out);
 }
 .glassInput:checked + .glassTrack .glassThumb { transform: translateX(57%); }
+/* Em RTL a alça começa à direita e desliza para a esquerda. */
+.wrap:dir(rtl) .input:checked + .track .thumb { transform: translateX(calc(-1 * var(--switch-travel, calc(var(--switch-width, 36px) - var(--switch-thumb-size, 16px) - 2 * var(--switch-thumb-inset, 2px))))); }
+.wrap:dir(rtl):not(.disabled):active .input:checked + .track .thumb { transform: translateX(calc(-1 * var(--switch-travel, calc(var(--switch-width, 36px) - var(--switch-thumb-size, 16px) - 2 * var(--switch-thumb-inset, 2px))))) scale(0.9); }
 .glassTrack[data-glass-ready] { background: transparent; }
 .glassTrack[data-glass-ready] .glassThumb { display: none; }

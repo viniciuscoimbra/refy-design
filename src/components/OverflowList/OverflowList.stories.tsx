@@ -99,3 +99,6 @@ export const ContadorProprio: Story = {
     ),
   },
 };
+
+/** Tags to read: plain text, and "+N" lists the rest without actions. */
+export const SoLeitura: Story = { name: "Read only", args: { items: tags, label: "Tags", readOnly: true, maxVisible: 3 } };

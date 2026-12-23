@@ -159,6 +159,14 @@
   color: var(--ink-1);
 }
 .line:hover { background: var(--surface-2); }
+.line[data-selectable] { cursor: pointer; }
+.line[data-selected] { box-shadow: inset 0 0 0 1px var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+.numberButton {
+  all: unset;
+  cursor: pointer;
+  border-radius: var(--radius-sm, 4px);
+}
+.numberButton:focus-visible { outline: 2px solid var(--primary-ink, var(--primary)); outline-offset: 1px; }
 .line[data-level="error"] {
   border-inline-start-color: var(--critical-ink);
   background: var(--critical-soft);

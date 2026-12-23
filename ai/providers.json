@@ -1,0 +1,141 @@
+[
+  {
+    "name": "ThemeProvider",
+    "description": "Applies a theme and a color mode to every refy component inside it. Put one around the app; nest another to show a part in a different theme.",
+    "import": "import { ThemeProvider } from '@refy-design/web';",
+    "props": [
+      {
+        "name": "theme",
+        "type": "RefyTheme",
+        "required": false
+      },
+      {
+        "name": "mode",
+        "type": "ThemeMode",
+        "required": false
+      },
+      {
+        "name": "isolate",
+        "type": "boolean",
+        "required": false,
+        "description": "Começa um escopo novo dentro de outro: volta à fundação, pinta fundo e base tipográfica e não herda o que o escopo de fora sobrepôs. Use em vitrine ou prévia de outro tema. Sem `isolate`, o provider aninhado herda os tokens do pai e aplica só os próprios."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true
+      },
+      {
+        "name": "className",
+        "type": "string | undefined",
+        "required": false
+      },
+      {
+        "name": "style",
+        "type": "CSSProperties | undefined",
+        "required": false
+      }
+    ],
+    "types": [
+      {
+        "name": "RefyTheme",
+        "fields": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Identificador da aplicação; não controla o modo."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "description": "Nome de exibição do tema (seletores, documentação)."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "description": "Descrição curta do tema."
+          },
+          {
+            "name": "fonts",
+            "type": "string",
+            "required": false,
+            "description": "Conjunto de fontes com que o tema foi desenhado (chave de `fontSets`)."
+          },
+          {
+            "name": "featured",
+            "type": "number",
+            "required": false,
+            "description": "Posição na vitrine de temas do site; sem o campo, não aparece."
+          },
+          {
+            "name": "material",
+            "type": "\"solid\" | \"glass\"",
+            "required": false,
+            "description": "`glass`: Button, Card, Segmented, Switch, Checkbox e Slider ganham a camada de vidro líquido (WebGL2, com CSS de reserva)."
+          },
+          {
+            "name": "tokens",
+            "type": "ThemeTokens",
+            "required": false
+          },
+          {
+            "name": "modes",
+            "type": "Partial<Record<ThemeMode, ThemeTokens>>",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "ThemeMode",
+        "description": "editorial is retained for existing consumers; new interfaces use light, dark or system.",
+        "values": [
+          "\"light\"",
+          "\"dark\"",
+          "\"system\"",
+          "\"editorial\""
+        ]
+      },
+      {
+        "name": "ThemeTokens",
+        "definition": "Partial<Record<`--${string}`, string | number>>"
+      }
+    ]
+  },
+  {
+    "name": "LocaleProvider",
+    "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies.",
+    "import": "import { LocaleProvider } from '@refy-design/web';",
+    "props": [
+      {
+        "name": "locale",
+        "type": "string",
+        "required": true,
+        "description": "Tag BCP 47, como \"en\", \"pt-BR\" ou \"es\". Define os textos prontos e a formatação de datas e números."
+      },
+      {
+        "name": "messages",
+        "type": "DeepPartial<RefyMessages>",
+        "required": false,
+        "description": "Substitui textos prontos, parcial ou inteiro. Para um idioma sem tradução embutida, passe o objeto completo."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true
+      }
+    ],
+    "types": [
+      {
+        "name": "DeepPartial",
+        "definition": "{ [K in keyof T]?: T[K] extends (...args: never[]) => unknown ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K] }"
+      },
+      {
+        "name": "RefyMessages",
+        "definition": "typeof en"
+      }
+    ]
+  }
+]

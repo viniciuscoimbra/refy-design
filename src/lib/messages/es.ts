@@ -1,6 +1,33 @@
 // Textos prontos dos componentes. Toda chave existe nas três línguas; o tipo sai de en.ts.
 import type { RefyMessages } from "./en";
 export const es: RefyMessages = {
+accessibilityPanel: {
+  title: "Accesibilidad",
+  profiles: "Perfiles",
+  lowVision: "Baja visión",
+  colorBlindness: "Daltonismo",
+  adhd: "Foco (TDAH)",
+  reading: "Lectura cómoda",
+  textScale: "Tamaño del texto",
+  spacing: "Espaciado del texto",
+  readableFont: "Fuente legible",
+  alignStart: "Alinear el texto a la izquierda",
+  highContrast: "Alto contraste",
+  grayscale: "Escala de grises",
+  saturation: "Saturación",
+  saturationNormal: "Normal",
+  saturationLow: "Baja",
+  saturationHigh: "Alta",
+  invert: "Invertir colores",
+  readingMode: "Modo lectura",
+  reduceMotion: "Detener animaciones",
+  readAloud: "Leer en voz alta",
+  stopReading: "Detener lectura",
+  reset: "Restablecer",
+  saved: "Guardado en este navegador.",
+  libras: "Lengua de señas (Libras)",
+  librasError: "No se pudo cargar Libras. Inténtalo de nuevo más tarde.",
+},
 logViewer: {
   search: "Buscar en el log",
   previous: "Coincidencia anterior",
@@ -14,6 +41,7 @@ logViewer: {
   follow: "Seguir el final",
   jumpToEnd: "Ir al final",
   live: "En vivo",
+  selectLine: (line: number) => `Seleccionar línea ${line}`,
   copyLine: (line: number) => `Copiar línea ${line}`,
   copyLink: (line: number) => `Copiar enlace a la línea ${line}`,
   copiedLine: (line: number) => `Línea ${line} copiada`,
@@ -118,14 +146,21 @@ propertyPicker: {
 },
 setupChecklist: {
   progress: (done: number, total: number) => `${done} de ${total} ${total === 1 ? "completado" : "completados"}`,
+  remaining: (left: number, total: number) => `${left === 1 ? "Queda" : "Quedan"} ${left} de ${total}`,
   completed: "completado",
   itemDone: (title: string) => `Paso completado: ${title}.`,
   allDone: "Todos los pasos completados.",
   steps: "Pasos",
   dismiss: "Descartar guía",
 },
+input: {
+  copy: (label?: string) => (label ? `Copiar ${label}` : "Copiar"),
+  copied: "Copiado",
+},
 maskedValue: {
   show: (label: string) => `Mostrar ${label}`,
+  copy: (label: string) => `Copiar ${label}`,
+  copied: "Copiado",
   hidden: "Valor oculto",
 },
 presenceAvatars: {
@@ -302,7 +337,7 @@ uptimeBar: {
   },
   sortableList: {
     handle: (item: string) => `Reordenar ${item}`,
-    instructions: "Pulsa Espacio o Enter para tomar. Usa las flechas para mover, Espacio o Enter para soltar y Esc para cancelar.",
+    instructions: "Pulsa Espacio o Enter para tomar. Usa las flechas para mover, Espacio o Enter para soltar y Esc para cancelar. Con el puntero, toca el asa para tomar y toca otra asa para soltar allí.",
     picked: (item: string, position: number, total: number) => `${item} tomado, posición ${position} de ${total}.`,
     moved: (item: string, position: number, total: number) => `${item} movido a la posición ${position} de ${total}.`,
     dropped: (item: string, position: number, total: number) => `${item} soltado en la posición ${position} de ${total}.`,
@@ -469,6 +504,7 @@ uptimeBar: {
     sent: "Enviado",
     done: "Carga completada.",
     tooLarge: (name: string, limit: string) => `${name} supera el límite de ${limit} MB.`,
+    tooMany: (limit: number) => `Puedes añadir hasta ${limit} ${limit === 1 ? "archivo" : "archivos"}.`,
     uploadOf: (name: string) => `Carga de ${name}`,
     remove: (name: string) => `Quitar ${name}`,
     sending: (n: number) => `Enviando ${n} ${n === 1 ? "archivo" : "archivos"}.`,
@@ -503,7 +539,7 @@ uptimeBar: {
     inRadius: (n: number) => `${n} ${n === 1 ? "barrio" : "barrios"} en el radio actual`,
     distance: (km: string) => `${km} km del barrio principal`,
     isMain: (name: string) => `${name} es el barrio principal`,
-    removeFrom: (name: string) => `Quitar ${name} de la búsqueda`,
+    removeFrom: (name: string) => `Incluido: ${name}. Quitar de la búsqueda`,
     addTo: (name: string) => `Incluir ${name} en la búsqueda`,
     summary: (areas: string, left: number) => `Búsqueda en ${areas}; ${left} ${left === 1 ? "quedó" : "quedaron"} fuera.`,
     include: "Incluir",
@@ -695,6 +731,7 @@ uptimeBar: {
   },
   resizable: {
     label: "Tamaño del primer panel",
+    place: "Toca donde debe quedar el divisor.",
   },
   settingsSubnav: {
     label: "Configuración",
@@ -729,6 +766,7 @@ uptimeBar: {
     buttonsHint: "Decisiones: usa los botones de abajo.",
     recording: "Registrando decisión…",
     keyboardHint: "Con la tarjeta enfocada: ← descarta, → selecciona. Para guardar, usa el botón Guardar.",
+    keyboardHintNoSave: "Con la tarjeta enfocada: ← descarta, → selecciona.",
     rejected: "Descartado",
     saved: "Guardado",
     selected: "Seleccionado",
@@ -747,6 +785,8 @@ uptimeBar: {
     perPage: "Por página",
     perPageLabel: "Registros por página",
     filterBy: (label: string) => `Filtrar por ${label}`,
+    selectAll: "Seleccionar todas las filas",
+    selectRow: (label: string) => `Seleccionar ${label}`,
   },
   tableOfContents: {
     label: "En esta página",
@@ -884,6 +924,7 @@ uptimeBar: {
     play: (title: string) => `Reproducir video: ${title}`,
   },
   audioPlayer: {
+    speed: (rate: string) => `Velocidad ${rate}`,
     play: (title: string) => `Reproducir ${title}`,
     pause: (title: string) => `Pausar ${title}`,
     back: (s: number) => `Retroceder ${s} segundos`,
@@ -986,6 +1027,7 @@ uptimeBar: {
     count: (n: number, max: number | undefined, labels: string[]) =>
       n === 0 ? "Ningún asiento seleccionado" : `${max ? `${n} de ${max}` : n} ${(max ?? n) === 1 ? "asiento seleccionado" : "asientos seleccionados"}: ${labels.join(", ")}`,
     limit: (max: number) => `Puedes elegir hasta ${max} ${max === 1 ? "asiento" : "asientos"}`,
+    notAdjacent: (seat: string) => `Los asientos tienen que estar juntos. Empezamos de nuevo por ${seat}`,
     screen: "Pantalla",
     front: "Frente",
     legend: "Leyenda",
@@ -1026,6 +1068,9 @@ uptimeBar: {
     tones: ["Predeterminado", "Claro", "Medio claro", "Medio", "Medio oscuro", "Oscuro"],
   },
   commentThread: {
+    resolve: "Resolver",
+    reopen: "Reabrir",
+    resolved: "Resuelta",
     label: "Comentarios",
     reply: "Responder",
     edit: "Editar",

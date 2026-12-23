@@ -8,6 +8,8 @@
       "Turn on `searchable` for long lists, and `filterable` on columns with a few repeated values, such as status or owner.",
       "Mark `sortable` only on the columns people sort by, such as date or amount.",
       "When a row opens a detail, pass `onRowClick` and `rowLabel`, which names the row for screen readers.",
+      "For actions on several rows, turn on `selectable` and read the checked keys in `onSelectionChange`; the header box checks every filtered row.",
+      "To flag a whole row, such as low stock, return a tone from `rowTone`: `success`, `info`, `warn` or `danger`, the same names as `Badge`.",
       "Show `loading`, `error` and `empty` in place of the rows instead of hiding the table.",
       "On mobile, set `minTableWidth`: the table scrolls sideways instead of squeezing the columns."
     ],
@@ -46,6 +48,7 @@
   "selected": "DataTable",
   "import": "import { Table } from '@refy-design/web';",
   "composition": [
+    "Checkbox",
     "Pagination",
     "Select",
     "Skeleton"
@@ -141,11 +144,112 @@
           "description": "Minimum table width; the container then scrolls horizontally."
         },
         {
+          "name": "selectable",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Adds a checkbox at the start of each row and one in the header that checks every filtered row."
+        },
+        {
+          "name": "selectedKeys",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Keys (`rowKey`) of the checked rows, in controlled mode."
+        },
+        {
+          "name": "defaultSelectedKeys",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": "Rows checked at first, in uncontrolled mode."
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "((keys: string[]) => void) | undefined",
+          "required": false,
+          "description": "Receives the checked keys on every change."
+        },
+        {
+          "name": "rowTone",
+          "type": "((row: Row) => TableRowTone | undefined) | undefined",
+          "required": false,
+          "description": "Tone of the whole row, such as `warn` for low stock. Returning nothing keeps the row neutral."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
           "description": "Extra CSS class."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Column",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "description": "Chave única da coluna."
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Cabeçalho."
+        },
+        {
+          "name": "cell",
+          "type": "(row: Row) => ReactNode",
+          "required": true,
+          "description": "Célula. Recebe a linha."
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"right\" | \"num\"",
+          "required": false,
+          "description": "Alinhamento — 'num' usa mono + direita para números."
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sortable",
+          "type": "boolean",
+          "required": false,
+          "description": "Habilita ordenação pelo cabeçalho (asc → desc → sem ordenação)."
+        },
+        {
+          "name": "sortValue",
+          "type": "(row: Row) => string | number | null",
+          "required": false,
+          "description": "Valor de ordenação. Padrão: `row[key]`. Obrigatório quando a célula é composta."
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "required": false,
+          "description": "Gera um filtro facetado acima da tabela com os valores distintos da coluna."
+        },
+        {
+          "name": "filterValue",
+          "type": "(row: Row) => string | string[]",
+          "required": false,
+          "description": "Valor de filtro. Padrão: `String(row[key])`."
+        }
+      ]
+    },
+    {
+      "name": "TableRowTone",
+      "description": "Tom de uma linha inteira: os mesmos nomes do `Badge`.",
+      "values": [
+        "\"success\"",
+        "\"info\"",
+        "\"warn\"",
+        "\"danger\""
       ]
     }
   ],
@@ -179,6 +283,18 @@
       "label": "Long content",
       "description": "Extreme columns and texts stay readable with local horizontal scrolling.",
       "code": "import { Badge } from '@refy-design/web';\nimport type { Column } from '@refy-design/web';\nimport { Table } from '@refy-design/web';\ninterface Invoice {\n  number: string;\n  date: string;\n  isoDate: string;\n  description: string;\n  status: 'Paid' | 'Pending' | 'Closed';\n  price: string;\n  amount: number;\n}\nconst columns: Column<Invoice>[] = [\n  {\n    key: 'number',\n    header: 'Number',\n    sortable: true,\n    cell: (row) => (\n      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-1)' }}>\n        {row.number}\n      </span>\n    ),\n  },\n  {\n    key: 'date',\n    header: 'Date',\n    sortable: true,\n    sortValue: (row) => row.isoDate,\n    filterable: true,\n    filterValue: (row) => row.isoDate.slice(0, 4),\n    cell: (row) => row.date,\n  },\n  {\n    key: 'description',\n    header: 'Description',\n    filterable: true,\n    cell: (row) => row.description,\n  },\n  {\n    key: 'status',\n    header: 'Status',\n    sortable: true,\n    filterable: true,\n    cell: (row) => (\n      <Badge\n        tone={\n          row.status === 'Paid'\n            ? 'success'\n            : row.status === 'Pending'\n              ? 'warn'\n              : 'neutral'\n        }\n      >\n        {row.status}\n      </Badge>\n    ),\n  },\n  {\n    key: 'value',\n    header: 'Amount',\n    align: 'num',\n    sortable: true,\n    sortValue: (row) => row.amount,\n    filterable: true,\n    filterValue: (row) => (row.amount >= 1000 ? '≥ R$ 1.000' : '< R$ 1.000'),\n    cell: (row) => row.price,\n  },\n];\nconst rows: Invoice[] = [\n  ['DOC-2026-0512', 'May 02, 2026', '2026-05-02', 'Team Pro plan', 'Paid', 2388],\n  ['DOC-2026-0488', 'Apr 28, 2026', '2026-04-28', '2,000 credits pack', 'Paid', 299],\n  ['DOC-2026-0441', 'Apr 17, 2026', '2026-04-17', 'Individual plan', 'Pending', 149],\n  ['DOC-2026-0398', 'Apr 02, 2026', '2026-04-02', 'Monthly subscription', 'Paid', 199],\n  ['DOC-2026-0312', 'Mar 14, 2026', '2026-03-14', 'Extra credits', 'Paid', 79],\n  ['DOC-2026-0277', 'Mar 03, 2026', '2026-03-03', 'Team Starter plan', 'Closed', 948],\n  ['DOC-2026-0204', 'Feb 21, 2026', '2026-02-21', 'Monthly subscription', 'Paid', 199],\n  ['DOC-2026-0182', 'Feb 08, 2026', '2026-02-08', 'Message pack', 'Pending', 59],\n  ['DOC-2026-0121', 'Jan 19, 2026', '2026-01-19', 'Individual plan', 'Paid', 149],\n  ['DOC-2025-1192', 'Dec 18, 2025', '2025-12-18', 'Extra credits', 'Paid', 79],\n  [\n    'DOC-2025-1161',\n    'Dec 05, 2025',\n    '2025-12-05',\n    'Monthly subscription',\n    'Closed',\n    199,\n  ],\n  ['DOC-2025-1102', 'Nov 02, 2025', '2025-11-02', 'Team Pro plan', 'Paid', 2388],\n].map(([number, date, isoDate, description, status, amount]) => ({\n  number: String(number),\n  date: String(date),\n  isoDate: String(isoDate),\n  description: String(description),\n  status: status as Invoice['status'],\n  amount: Number(amount),\n  price: Number(amount).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),\n}));\nexport function Example() {\n  const args = {};\n  return (\n    <div style={{ maxWidth: 620 }}>\n      <Table\n        {...args}\n        caption=\"Invoice with long content\"\n        columns={[\n          ...columns.slice(0, 3),\n          {\n            key: 'note',\n            header: 'Detailed operational note',\n            width: '420px',\n            cell: () =>\n              \"Reconciliation pending after the billing owner changed and the organization's charge was reprocessed automatically.\",\n          },\n          ...columns.slice(3),\n        ]}\n        rows={rows.slice(0, 3)}\n        rowKey={(row: Invoice) => row.number}\n        minTableWidth={1180}\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Selecionavel",
+      "label": "Row selection",
+      "description": "Checkbox per row and in the header; the header checks every filtered row and turns indeterminate when only some are checked.",
+      "code": "import { Badge } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport type { Column } from '@refy-design/web';\nimport { Table } from '@refy-design/web';\nimport { useState } from 'react';\ninterface Invoice {\n  number: string;\n  date: string;\n  isoDate: string;\n  description: string;\n  status: 'Paid' | 'Pending' | 'Closed';\n  price: string;\n  amount: number;\n}\nconst columns: Column<Invoice>[] = [\n  {\n    key: 'number',\n    header: 'Number',\n    sortable: true,\n    cell: (row) => (\n      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-1)' }}>\n        {row.number}\n      </span>\n    ),\n  },\n  {\n    key: 'date',\n    header: 'Date',\n    sortable: true,\n    sortValue: (row) => row.isoDate,\n    filterable: true,\n    filterValue: (row) => row.isoDate.slice(0, 4),\n    cell: (row) => row.date,\n  },\n  {\n    key: 'description',\n    header: 'Description',\n    filterable: true,\n    cell: (row) => row.description,\n  },\n  {\n    key: 'status',\n    header: 'Status',\n    sortable: true,\n    filterable: true,\n    cell: (row) => (\n      <Badge\n        tone={\n          row.status === 'Paid'\n            ? 'success'\n            : row.status === 'Pending'\n              ? 'warn'\n              : 'neutral'\n        }\n      >\n        {row.status}\n      </Badge>\n    ),\n  },\n  {\n    key: 'value',\n    header: 'Amount',\n    align: 'num',\n    sortable: true,\n    sortValue: (row) => row.amount,\n    filterable: true,\n    filterValue: (row) => (row.amount >= 1000 ? '≥ R$ 1.000' : '< R$ 1.000'),\n    cell: (row) => row.price,\n  },\n];\nconst rows: Invoice[] = [\n  ['DOC-2026-0512', 'May 02, 2026', '2026-05-02', 'Team Pro plan', 'Paid', 2388],\n  ['DOC-2026-0488', 'Apr 28, 2026', '2026-04-28', '2,000 credits pack', 'Paid', 299],\n  ['DOC-2026-0441', 'Apr 17, 2026', '2026-04-17', 'Individual plan', 'Pending', 149],\n  ['DOC-2026-0398', 'Apr 02, 2026', '2026-04-02', 'Monthly subscription', 'Paid', 199],\n  ['DOC-2026-0312', 'Mar 14, 2026', '2026-03-14', 'Extra credits', 'Paid', 79],\n  ['DOC-2026-0277', 'Mar 03, 2026', '2026-03-03', 'Team Starter plan', 'Closed', 948],\n  ['DOC-2026-0204', 'Feb 21, 2026', '2026-02-21', 'Monthly subscription', 'Paid', 199],\n  ['DOC-2026-0182', 'Feb 08, 2026', '2026-02-08', 'Message pack', 'Pending', 59],\n  ['DOC-2026-0121', 'Jan 19, 2026', '2026-01-19', 'Individual plan', 'Paid', 149],\n  ['DOC-2025-1192', 'Dec 18, 2025', '2025-12-18', 'Extra credits', 'Paid', 79],\n  [\n    'DOC-2025-1161',\n    'Dec 05, 2025',\n    '2025-12-05',\n    'Monthly subscription',\n    'Closed',\n    199,\n  ],\n  ['DOC-2025-1102', 'Nov 02, 2025', '2025-11-02', 'Team Pro plan', 'Paid', 2388],\n].map(([number, date, isoDate, description, status, amount]) => ({\n  number: String(number),\n  date: String(date),\n  isoDate: String(isoDate),\n  description: String(description),\n  status: status as Invoice['status'],\n  amount: Number(amount),\n  price: Number(amount).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),\n}));\nexport function Example() {\n  const args = {};\n  const [checked, setChecked] = useState<string[]>([]);\n  return (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <Button\n        size=\"sm\"\n        style={{ justifySelf: 'start' }}\n        disabled={checked.length === 0}\n      >\n        Download selected ({checked.length})\n      </Button>\n      <Table\n        {...args}\n        caption=\"Invoices to download\"\n        columns={columns}\n        rows={rows.slice(0, 5)}\n        rowKey={(row: Invoice) => row.number}\n        rowLabel={(row: Invoice) => `invoice ${row.number}`}\n        selectable\n        selectedKeys={checked}\n        onSelectionChange={setChecked}\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "TomDaLinha",
+      "label": "Row tone",
+      "description": "`rowTone` tints the whole row and marks its start, such as pending invoices in `warn`.",
+      "code": "import { Badge } from '@refy-design/web';\nimport type { Column } from '@refy-design/web';\nimport { Table } from '@refy-design/web';\ninterface Invoice {\n  number: string;\n  date: string;\n  isoDate: string;\n  description: string;\n  status: 'Paid' | 'Pending' | 'Closed';\n  price: string;\n  amount: number;\n}\nconst columns: Column<Invoice>[] = [\n  {\n    key: 'number',\n    header: 'Number',\n    sortable: true,\n    cell: (row) => (\n      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-1)' }}>\n        {row.number}\n      </span>\n    ),\n  },\n  {\n    key: 'date',\n    header: 'Date',\n    sortable: true,\n    sortValue: (row) => row.isoDate,\n    filterable: true,\n    filterValue: (row) => row.isoDate.slice(0, 4),\n    cell: (row) => row.date,\n  },\n  {\n    key: 'description',\n    header: 'Description',\n    filterable: true,\n    cell: (row) => row.description,\n  },\n  {\n    key: 'status',\n    header: 'Status',\n    sortable: true,\n    filterable: true,\n    cell: (row) => (\n      <Badge\n        tone={\n          row.status === 'Paid'\n            ? 'success'\n            : row.status === 'Pending'\n              ? 'warn'\n              : 'neutral'\n        }\n      >\n        {row.status}\n      </Badge>\n    ),\n  },\n  {\n    key: 'value',\n    header: 'Amount',\n    align: 'num',\n    sortable: true,\n    sortValue: (row) => row.amount,\n    filterable: true,\n    filterValue: (row) => (row.amount >= 1000 ? '≥ R$ 1.000' : '< R$ 1.000'),\n    cell: (row) => row.price,\n  },\n];\nconst rows: Invoice[] = [\n  ['DOC-2026-0512', 'May 02, 2026', '2026-05-02', 'Team Pro plan', 'Paid', 2388],\n  ['DOC-2026-0488', 'Apr 28, 2026', '2026-04-28', '2,000 credits pack', 'Paid', 299],\n  ['DOC-2026-0441', 'Apr 17, 2026', '2026-04-17', 'Individual plan', 'Pending', 149],\n  ['DOC-2026-0398', 'Apr 02, 2026', '2026-04-02', 'Monthly subscription', 'Paid', 199],\n  ['DOC-2026-0312', 'Mar 14, 2026', '2026-03-14', 'Extra credits', 'Paid', 79],\n  ['DOC-2026-0277', 'Mar 03, 2026', '2026-03-03', 'Team Starter plan', 'Closed', 948],\n  ['DOC-2026-0204', 'Feb 21, 2026', '2026-02-21', 'Monthly subscription', 'Paid', 199],\n  ['DOC-2026-0182', 'Feb 08, 2026', '2026-02-08', 'Message pack', 'Pending', 59],\n  ['DOC-2026-0121', 'Jan 19, 2026', '2026-01-19', 'Individual plan', 'Paid', 149],\n  ['DOC-2025-1192', 'Dec 18, 2025', '2025-12-18', 'Extra credits', 'Paid', 79],\n  [\n    'DOC-2025-1161',\n    'Dec 05, 2025',\n    '2025-12-05',\n    'Monthly subscription',\n    'Closed',\n    199,\n  ],\n  ['DOC-2025-1102', 'Nov 02, 2025', '2025-11-02', 'Team Pro plan', 'Paid', 2388],\n].map(([number, date, isoDate, description, status, amount]) => ({\n  number: String(number),\n  date: String(date),\n  isoDate: String(isoDate),\n  description: String(description),\n  status: status as Invoice['status'],\n  amount: Number(amount),\n  price: Number(amount).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),\n}));\nexport function Example() {\n  const args = {};\n  return (\n    <Table\n      {...args}\n      caption=\"Invoices with pending ones flagged\"\n      columns={columns}\n      rows={rows.slice(0, 6)}\n      rowKey={(row: Invoice) => row.number}\n      rowTone={(row: Invoice) => (row.status === 'Pending' ? 'warn' : undefined)}\n    />\n  );\n}"
     }
   ],
   "tokens": [
@@ -195,6 +311,37 @@
     "state": "experimental",
     "gaps": [
       "Sem teste de interação marcado"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A customer list in a table with name, email, city and sign-up date, sortable by name and by date.",
+      "An invoices table with row selection and a 'Download selected' button that shows how many were chosen.",
+      "A products table with stock, where the row is flagged as a warning when stock is below 5, and a notice when the list is empty."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Before the row selection and row tone fixes",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "After the row selection and row tone fixes",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

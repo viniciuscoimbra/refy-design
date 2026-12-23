@@ -6,6 +6,8 @@ import { cn } from "../../lib/cn";
 import { Pagination } from "../Pagination";
 import { Select } from "../Select";
 import { Skeleton } from "../Skeleton";
+import { Checkbox } from "../Checkbox";
+import type { TableRowTone } from "../../contracts/table";
 import styles from "./Table.module.css";
 
 import { useLocale, useComponentMessages } from "../../lib/locale";
@@ -63,6 +65,16 @@ export interface TableProps<Row> {
   };
   /** Minimum table width; the container then scrolls horizontally. */
   minTableWidth?: number | string;
+  /** Adds a checkbox at the start of each row and one in the header that checks every filtered row. */
+  selectable?: boolean;
+  /** Keys (`rowKey`) of the checked rows, in controlled mode. */
+  selectedKeys?: string[];
+  /** Rows checked at first, in uncontrolled mode. */
+  defaultSelectedKeys?: string[];
+  /** Receives the checked keys on every change. */
+  onSelectionChange?: (keys: string[]) => void;
+  /** Tone of the whole row, such as `warn` for low stock. Returning nothing keeps the row neutral. */
+  rowTone?: (row: Row) => TableRowTone | undefined;
   className?: string;
 }
 
@@ -96,6 +108,11 @@ export function Table<Row>({
   error,
   pagination,
   minTableWidth,
+  selectable = false,
+  selectedKeys,
+  defaultSelectedKeys,
+  onSelectionChange,
+  rowTone,
   className,
 }: TableProps<Row>) {
   const m = useComponentMessages("table", enMessages.table);
@@ -109,6 +126,14 @@ export function Table<Row>({
   const [internalPage, setInternalPage] = useState(pagination?.defaultPage ?? 1);
   const [internalPageSize, setInternalPageSize] = useState(pagination?.pageSize ?? 1);
   const filtersRef = useRef<HTMLDivElement>(null);
+  const [internalSelected, setInternalSelected] = useState<string[]>(defaultSelectedKeys ?? []);
+  const selected = selectedKeys ?? internalSelected;
+  // A chave da seleção usa a posição em `rows`, não na tela: ordenar ou paginar não troca a linha marcada.
+  const keyOf = (row: Row) => rowKey(row, rows.indexOf(row));
+  function setSelected(next: string[]) {
+    if (selectedKeys === undefined) setInternalSelected(next);
+    onSelectionChange?.(next);
+  }
 
   // fecha o menu de faceta ao clicar fora
   useEffect(() => {
@@ -176,6 +201,7 @@ export function Table<Row>({
     }
     return out;
   }, [rows, searchable, query, searchMatch, sortKey, sortDir, columns, filterSel]);
+  const visibleKeys = selectable ? visible.map(keyOf) : [];
 
   const pageSize = pagination ? internalPageSize : Math.max(visible.length, 1);
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
@@ -320,6 +346,19 @@ export function Table<Row>({
         {caption && <caption className={styles.srOnly}>{caption}</caption>}
         <thead>
           <tr>
+            {selectable && (
+              <th className={cn(styles.th, styles.selectCell)}>
+                <Checkbox
+                  aria-label={m.selectAll}
+                  checked={visibleKeys.length > 0 && visibleKeys.every((key) => selected.includes(key))}
+                  indeterminate={visibleKeys.some((key) => selected.includes(key)) && !visibleKeys.every((key) => selected.includes(key))}
+                  disabled={loading || visibleKeys.length === 0}
+                  onChange={(event) => setSelected(event.target.checked
+                    ? Array.from(new Set([...selected, ...visibleKeys]))
+                    : selected.filter((key) => !visibleKeys.includes(key)))}
+                />
+              </th>
+            )}
             {columns.map((c) => {
               const isSorted = sortKey === c.key;
               return (
@@ -361,6 +400,7 @@ export function Table<Row>({
           {loading ? (
             Array.from({ length: Math.min(pagination?.pageSize ?? 5, 5) }, (_, rowIndex) => (
               <tr key={`loading-${rowIndex}`}>
+                {selectable && <td className={cn(styles.td, styles.selectCell)} />}
                 {columns.map((column, columnIndex) => (
                   <td key={column.key} className={styles.td}>
                     <Skeleton width={columnIndex === 0 ? "72%" : columnIndex % 2 ? "54%" : "64%"} />
@@ -370,21 +410,26 @@ export function Table<Row>({
             ))
           ) : error ? (
             <tr>
-              <td className={styles.error} colSpan={columns.length} role="alert">
+              <td className={styles.error} colSpan={columns.length + (selectable ? 1 : 0)} role="alert">
                 {error}
               </td>
             </tr>
           ) : visible.length === 0 ? (
             <tr>
-              <td className={styles.empty} colSpan={columns.length}>
+              <td className={styles.empty} colSpan={columns.length + (selectable ? 1 : 0)}>
                 {query || Object.values(filterSel).some((v) => v.length) ? m.noMatch : empty ?? m.empty}
               </td>
             </tr>
           ) : (
-            displayed.map((row, i) => (
+            displayed.map((row, i) => {
+              const tone = rowTone?.(row);
+              const key = keyOf(row);
+              const checked = selectable && selected.includes(key);
+              return (
               <tr
                 key={rowKey(row, i)}
-                className={cn(onRowClick && styles.clickable)}
+                className={cn(onRowClick && styles.clickable, tone && styles[`tone-${tone}`], checked && styles.selected)}
+                aria-selected={selectable ? checked : undefined}
                 onClick={onRowClick ? (event) => {
                   if ((event.target as HTMLElement).closest("button, a, input, select, textarea")) return;
                   onRowClick(row);
@@ -399,6 +444,15 @@ export function Table<Row>({
                   }
                 } : undefined}
               >
+                {selectable && (
+                  <td className={cn(styles.td, styles.selectCell)}>
+                    <Checkbox
+                      aria-label={m.selectRow(rowLabel?.(row) ?? key)}
+                      checked={checked}
+                      onChange={(event) => setSelected(event.target.checked ? [...selected, key] : selected.filter((k) => k !== key))}
+                    />
+                  </td>
+                )}
                 {columns.map((c) => (
                   <td
                     key={c.key}
@@ -412,7 +466,8 @@ export function Table<Row>({
                   </td>
                 ))}
               </tr>
-            ))
+              );
+            })
           )}
         </tbody>
       </table>

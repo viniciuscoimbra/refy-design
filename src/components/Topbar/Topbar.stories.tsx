@@ -155,3 +155,7 @@ export const Responsiva: Story = { name: "Responsive",
     </div>
   ),
 };
+
+/** `composition="plain"`: no search, tabs or segments, only brand, crumbs and actions. */
+export const Simples: Story = { name: "Plain", render: () => <Topbar brand="refy" composition="plain" crumbs={[{ label: "Settings" }]} actions={<UserMenu user={{ name: "João Mendes", email: "joao@example.com", initials: "JM" }} compact />} /> };
+export const LogoProprio: Story = { name: "Own logo", render: () => <Topbar logo="Acme Docs" composition="plain" crumbs={[{ label: "Settings" }]} /> };

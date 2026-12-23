@@ -155,3 +155,42 @@ export const ConteudoLongo: Story = { name: "Long content",
     </div>
   ),
 };
+
+/** Checkbox per row and in the header; the header checks every filtered row and turns indeterminate when only some are checked. */
+export const Selecionavel: Story = { name: "Row selection",
+  render: (args) => {
+    const [checked, setChecked] = useState<string[]>([]);
+    return (
+      <div style={{ display: "grid", gap: 12 }}>
+        <Button size="sm" style={{ justifySelf: "start" }} disabled={checked.length === 0}>
+          Download selected ({checked.length})
+        </Button>
+        <Table
+          {...args}
+          caption="Invoices to download"
+          columns={columns}
+          rows={rows.slice(0, 5)}
+          rowKey={(row: Invoice) => row.number}
+          rowLabel={(row: Invoice) => `invoice ${row.number}`}
+          selectable
+          selectedKeys={checked}
+          onSelectionChange={setChecked}
+        />
+      </div>
+    );
+  },
+};
+
+/** `rowTone` tints the whole row and marks its start, such as pending invoices in `warn`. */
+export const TomDaLinha: Story = { name: "Row tone",
+  render: (args) => (
+    <Table
+      {...args}
+      caption="Invoices with pending ones flagged"
+      columns={columns}
+      rows={rows.slice(0, 6)}
+      rowKey={(row: Invoice) => row.number}
+      rowTone={(row: Invoice) => (row.status === "Pending" ? "warn" : undefined)}
+    />
+  ),
+};

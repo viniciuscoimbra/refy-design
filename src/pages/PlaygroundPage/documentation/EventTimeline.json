@@ -125,6 +125,124 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "ActivityActor",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "seed",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "BadgeTone",
+      "values": [
+        "\"success\"",
+        "\"info\"",
+        "\"warn\"",
+        "\"danger\"",
+        "\"neutral\""
+      ]
+    },
+    {
+      "name": "StatusDotTone",
+      "values": [
+        "\"good\"",
+        "\"ok\"",
+        "\"warn\"",
+        "\"critical\"",
+        "\"info\"",
+        "\"neutral\""
+      ]
+    },
+    {
+      "name": "TimelineActor",
+      "definition": "ActivityActor"
+    },
+    {
+      "name": "TimelineEvent",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "timestamp",
+          "type": "Date | string",
+          "required": true,
+          "description": "A `Date` or an ISO 8601 string (`\"2026-12-22T14:30\"`). Other text, such as `\"10 min ago\"`, is shown as written, after the dated events and outside any day group."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "actor",
+          "type": "TimelineActor",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "metadata",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "{ label: ReactNode; tone?: StatusDotTone; pulse?: boolean }",
+          "required": false
+        },
+        {
+          "name": "badge",
+          "type": "{ label: ReactNode; tone?: BadgeTone }",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Cronologia",

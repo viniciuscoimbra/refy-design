@@ -129,6 +129,12 @@
           "description": "Turns off the whole group."
         },
         {
+          "name": "defaultChecked",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Initial on/off state in uncontrolled mode."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -227,6 +233,57 @@
           "required": false,
           "description": "Options whose installment would fall below this amount are left out. Default 0."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "InstallmentOption",
+      "description": "One installment option of an InstallmentPicker.",
+      "fields": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": true,
+          "description": "Number of installments. It is also the value returned by `onChange`."
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "required": true,
+          "description": "Amount of each installment, in currency units (41.58, not cents)."
+        },
+        {
+          "name": "firstAmount",
+          "type": "number",
+          "required": false,
+          "description": "Amount of the first installment when it differs from the others, e.g. when it absorbs the rounding remainder."
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": false,
+          "description": "Total paid with this option. Default `amount × count`."
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Monthly interest rate as a fraction (0.0199 = 1.99%). 0 or empty means interest-free."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Turns off this option."
+        }
+      ]
+    },
+    {
+      "name": "InstallmentPickerVariant",
+      "values": [
+        "\"list\"",
+        "\"compact\""
       ]
     }
   ],

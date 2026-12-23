@@ -117,12 +117,6 @@
           "description": "`Switch` attached on the right (`.pref-row` pattern). The component links\n`aria-labelledby`/`aria-describedby` to the title/description automatically."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -171,12 +165,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -198,12 +186,6 @@
           "type": "string | undefined",
           "required": false,
           "description": "Accessible label of the list (e.g. \"Active sessions\")."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
         },
         {
           "name": "className",
@@ -242,12 +224,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -260,6 +236,13 @@
           "description": "Activation callback."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SwitchProps",
+      "description": "Props for the Switch control.",
+      "definition": "object with 310 fields; see the package types"
     }
   ],
   "examples": [
@@ -322,7 +305,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

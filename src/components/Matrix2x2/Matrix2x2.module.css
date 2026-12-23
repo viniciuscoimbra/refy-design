@@ -161,3 +161,28 @@
 
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .point:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }
+
+/* Nome ao lado do ponto (showLabels). Fica à direita; perto da borda direita, passa para a esquerda. */
+.pointLabel {
+  position: absolute;
+  z-index: 3;
+  max-width: 40%;
+  transform: translate(calc(var(--matrix-point-size, 30px) / 2 + 6px), 50%);
+  font-size: var(--text-xs);
+  line-height: 1.2;
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border-radius: var(--radius-sm, 4px);
+  padding: 1px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.pointLabelStart {
+  transform: translate(calc(-100% - var(--matrix-point-size, 30px) / 2 - 6px), 50%);
+}
+.pointLabelSelected {
+  color: var(--ink-1);
+  font-weight: var(--weight-bold, 600);
+}

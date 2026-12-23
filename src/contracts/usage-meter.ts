@@ -14,6 +14,8 @@ export interface UsageMeterCoreProps {
   /** Percentual a partir do qual o tom vira crítico. Padrão 100. */
   criticalAt?: number;
   size?: "sm" | "md";
+  /** "fraction" (padrão) escreve "usado / limite"; "percent" escreve só a porcentagem, como carga de CPU. */
+  display?: "fraction" | "percent";
 }
 
 /** Props for the UsageMeterGroup list. */

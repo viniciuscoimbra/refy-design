@@ -9,7 +9,7 @@ import type { ButtonProps } from "./Button";
 export interface ButtonGroupProps extends ButtonGroupCoreProps, ViewProps {}
 
 /** Grupo de escolha única com bordas coladas; a opção ativa vira o botão primário. */
-export function ButtonGroup({ orientation = "horizontal", label, defaultActiveIndex = 0, activeIndex, onActiveIndexChange, children, style, ...rest }: ButtonGroupProps) {
+export function ButtonGroup({ orientation = "horizontal", label, defaultActiveIndex = 0, activeIndex, onActiveIndexChange, selection = "single", children, style, ...rest }: ButtonGroupProps) {
   const t = useRefy();
   const [internal, setInternal] = useState(defaultActiveIndex);
   const selected = activeIndex ?? internal;
@@ -24,16 +24,18 @@ export function ButtonGroup({ orientation = "horizontal", label, defaultActiveIn
     const corners = vertical
       ? { borderTopLeftRadius: r(first), borderTopRightRadius: r(first), borderBottomLeftRadius: r(last), borderBottomRightRadius: r(last) }
       : { borderTopLeftRadius: r(first), borderBottomLeftRadius: r(first), borderTopRightRadius: r(last), borderBottomRightRadius: r(last) };
-    const isSelected = index === selected;
+    const isSelected = selection === "single" && index === selected;
     const own = button.props.style;
     return cloneElement(button, {
       key: button.key ?? index,
-      variant: isSelected ? "primary" : "secondary",
-      accessibilityState: { ...button.props.accessibilityState, selected: isSelected, disabled: Boolean(button.props.disabled) },
+      variant: selection === "none" ? button.props.variant ?? "secondary" : isSelected ? "primary" : "secondary",
+      accessibilityState: selection === "none" ? { ...button.props.accessibilityState, disabled: Boolean(button.props.disabled) } : { ...button.props.accessibilityState, selected: isSelected, disabled: Boolean(button.props.disabled) },
       onPress: (event) => {
         if (!button.props.disabled) {
-          if (activeIndex === undefined) setInternal(index);
-          onActiveIndexChange?.(index);
+          if (selection === "single") {
+            if (activeIndex === undefined) setInternal(index);
+            onActiveIndexChange?.(index);
+          }
         }
         button.props.onPress?.(event);
       },

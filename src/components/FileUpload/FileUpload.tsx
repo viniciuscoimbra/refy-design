@@ -19,9 +19,15 @@ export interface FileUploadProps {
   onFilesChange?: (files: File[]) => void;
   accept?: string;
   multiple?: boolean;
+  /** Largest size per file, in bytes. Default 10 MB. */
   maxSize?: number;
+  /** With `multiple`, how many files the list accepts in total. Over it, nothing is added and the error states the limit; at the limit, the drop area hides. */
+  maxFiles?: number;
   state?: FileUploadState;
+  /** Overall progress from 0 to 100 during `uploading`; without it the bar is indeterminate. */
   progress?: number;
+  /** Progress of each file, 0 to 100, in list order, during `uploading`. Each row shows its own bar; `undefined` at a position leaves that file's bar indeterminate. Without it, every row shows `progress`. */
+  fileProgress?: (number | undefined)[];
   errorMessage?: string;
   disabled?: boolean;
   label?: string;
@@ -49,8 +55,10 @@ export function FileUpload({
   accept,
   multiple = false,
   maxSize = 10 * 1024 * 1024,
+  maxFiles,
   state = "idle",
-  progress,
+  progress: progressProp,
+  fileProgress,
   errorMessage,
   disabled = false,
   label: labelProp,
@@ -69,6 +77,10 @@ export function FileUpload({
   const [previews, setPreviews] = useState<Record<string, string>>({});
   const current = files ?? internal;
   const busy = state === "uploading";
+  const full = multiple && maxFiles !== undefined && current.length >= maxFiles;
+  // Com progresso por arquivo e sem progresso geral, o status usa a média dos que já têm número.
+  const known = fileProgress?.filter((value): value is number => typeof value === "number") ?? [];
+  const progress = progressProp ?? (fileProgress && known.length === current.length && known.length ? known.reduce((a, b) => a + b, 0) / known.length : undefined);
 
   useEffect(() => {
     const next: Record<string, string> = {};
@@ -88,6 +100,10 @@ export function FileUpload({
     const oversized = incoming.find((file) => file.size > maxSize);
     if (oversized) {
       setValidationError(m.tooLarge(oversized.name, (maxSize / 1024 / 1024).toLocaleString(locale)));
+      return;
+    }
+    if (multiple && maxFiles !== undefined && current.length + incoming.length > maxFiles) {
+      setValidationError(m.tooMany(maxFiles));
       return;
     }
     setValidationError(undefined);
@@ -114,7 +130,7 @@ export function FileUpload({
   return (
     <section className={cn(styles.root, className)} aria-label={label} aria-busy={busy || undefined}>
       <input ref={inputRef} id={inputId} className={styles.input} type="file" aria-label={label} accept={accept} multiple={multiple} disabled={disabled || busy} onChange={handleInput} />
-      {(multiple || current.length === 0) && (
+      {((multiple && !full) || current.length === 0) && (
         <div
           className={cn(styles.dropzone, dragging && styles.dragging, disabled && styles.disabled)}
           onDragEnter={(event) => { event.preventDefault(); if (!disabled && !busy) setDragging(true); }}
@@ -148,7 +164,10 @@ export function FileUpload({
                 <div className={styles.fileCopy}>
                   <strong>{file.name}</strong>
                   <span>{(file.size / 1024).toLocaleString(locale, { maximumFractionDigits: 1 })} KB</span>
-                  {busy && <ProgressBar value={progress} indeterminate={progress === undefined} size="sm" aria-label={m.uploadOf(file.name)} />}
+                  {busy && (() => {
+                    const value = fileProgress ? fileProgress[index] : progress;
+                    return <ProgressBar value={value} indeterminate={value === undefined} size="sm" aria-label={m.uploadOf(file.name)} />;
+                  })()}
                 </div>
                 <div className={styles.fileActions}>
                   {state === "success" && <Badge tone="success">{m.sent}</Badge>}

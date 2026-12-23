@@ -41,3 +41,15 @@ export const Vertical: Story = {
   args: { orientation: "vertical", label: "Client actions" },
   render: () => <SelectionDemo orientation="vertical" labels={["Compact", "Comfortable", "Wide"]} />,
 };
+
+/** `selection="none"`: separate actions, with no active button and no `aria-pressed`. */
+export const Acoes: Story = {
+  name: "Actions",
+  render: () => (
+    <ButtonGroup label="History" selection="none">
+      <Button>Undo</Button>
+      <Button>Redo</Button>
+      <Button>Duplicate</Button>
+    </ButtonGroup>
+  ),
+};

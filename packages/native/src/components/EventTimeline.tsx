@@ -18,12 +18,14 @@ export interface EventTimelineProps extends EventTimelineCoreProps {
 
 /** Ordena do mais novo ao mais antigo e agrupa por dia no fuso pedido, como a web. */
 export function groupEvents(events: TimelineEvent[], timezone: string, byDate: boolean) {
-  const sorted = [...events].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+  // Texto que não é data ("há 10 min") não ordena nem agrupa: vai para o fim, como foi escrito.
+  const time = (event: TimelineEvent) => new Date(event.timestamp).getTime();
+  const sorted = [...events].sort((a, b) => (Number.isNaN(time(a)) ? 1 : 0) - (Number.isNaN(time(b)) ? 1 : 0) || time(b) - time(a));
   const key = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" });
   const groups = new Map<string, { date: Date; items: TimelineEvent[] }>();
   for (const event of sorted) {
     const date = new Date(event.timestamp);
-    const k = byDate ? key.format(date) : "all";
+    const k = !byDate ? "all" : Number.isNaN(date.getTime()) ? "text" : key.format(date);
     const group = groups.get(k);
     if (group) group.items.push(event); else groups.set(k, { date, items: [event] });
   }
@@ -53,7 +55,7 @@ export function EventTimeline({ title = "Atividades", context, events, locale = 
       )}
       {groups.map(([key, group]) => (
         <View key={key} style={{ minWidth: 0 }}>
-          {groupByDate && (
+          {groupByDate && key !== "text" && (
             <View style={{ flexDirection: "row", alignItems: "center", gap: s("--space-3", 12), marginBottom: s("--space-4", 16) }}>
               <View style={{ flex: 1, height: 1, backgroundColor: lineSoft }} />
               <Text accessibilityRole="header" style={{ color: t.pick<string>("--ink-3"), fontSize: s("--text-xs", 12), textAlign: "center", ...t.font("--font-body", "--weight-medium") }}>{dayLabel.format(group.date)}</Text>
@@ -70,7 +72,7 @@ export function EventTimeline({ title = "Atividades", context, events, locale = 
                   {event.icon ?? <StatusDot tone={event.status?.tone ?? "neutral"} pulse={event.status?.pulse} />}
                 </View>
                 <ActivityItem style={{ flex: 1, minWidth: 0 }} title={event.title} actor={event.actor} description={event.description} badge={event.badge} metadata={event.metadata} action={event.action} density={density}
-                  timestamp={timeLabel.format(date)}
+                  timestamp={Number.isNaN(date.getTime()) ? String(event.timestamp) : timeLabel.format(date)}
                   status={event.status && <StatusDot tone={event.status.tone} pulse={event.status.pulse}>{event.status.label}</StatusDot>} />
               </View>
             );

@@ -17,3 +17,5 @@ export const Gesto:Story={ name: "Gesture",args:{gestureEnabled:true},render:(ar
 export const Teclado:Story={ name: "Keyboard",args:{gestureEnabled:true}};
 export const MovimentoReduzido:Story={ name: "Reduced motion",args:{motion:'reduced'}};
 export const FimDaFila:Story={ name: "End of queue",render:()=>{const[index,setIndex]=useState(items.length);return <DecisionDeck items={items} index={index} onReset={()=>setIndex(0)}/>;}};
+/** A yes or no queue: no Save button, and the buttons say Pass and Like. */
+export const SimOuNao:Story={ name: "Yes or no",args:{actions:["reject","select"],labels:{reject:"Pass",select:"Like"}}};

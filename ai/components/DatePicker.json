@@ -4,7 +4,7 @@
   "usage": {
     "howToUse": [
       "Use it for a date inside a form: birth date, due date, start of a booking.",
-      "Give it a `label` and block the days out of range with `min` and `max`.",
+      "Give it a `label` and block the days out of range with `min` and `max`. Weekends, holidays and sold-out days go off with `isDateDisabled`.",
       "People pick the date in the calendar; there is no typing. For dates far away, such as birth dates, offer separate fields."
     ],
     "alternatives": [
@@ -71,13 +71,19 @@
           "name": "min",
           "type": "Date | undefined",
           "required": false,
-          "description": ""
+          "description": "Earliest date that can be picked."
         },
         {
           "name": "max",
           "type": "Date | undefined",
           "required": false,
-          "description": ""
+          "description": "Latest date that can be picked."
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "((date: Date) => boolean) | undefined",
+          "required": false,
+          "description": "Turns off single days, such as weekends or holidays. Return `true` for a day that cannot be picked. Works with `min` and `max`."
         },
         {
           "name": "disabled",
@@ -88,6 +94,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Interativo",
@@ -100,13 +107,56 @@
       "label": "Disabled",
       "description": "Explicit public state; it does not call external services.",
       "code": "import { DatePicker } from '@refy-design/web';\nexport function Example() {\n  return (\n    <DatePicker label=\"Review date\" defaultValue={new Date(2026, 6, 23)} disabled />\n  );\n}"
+    },
+    {
+      "id": "DiasDesligados",
+      "label": "Disabled days",
+      "description": "`isDateDisabled` turns off single days: here weekends cannot be picked.",
+      "code": "import { DatePicker } from '@refy-design/web';\nexport function Example() {\n  return (\n    <DatePicker\n      label=\"Delivery date\"\n      min={new Date(2026, 6, 1)}\n      isDateDisabled={(date) => date.getDay() === 0 || date.getDay() === 6}\n    />\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A booking form with check-in and check-out dates, where check-out cannot be before check-in.",
+      "Schedule a delivery by picking the date on a calendar, only on business days within the next 30 days.",
+      "A report filter by date that shows the chosen date written out below."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Earlier prompts, one of which led the AI to another family",
+        "prompts": [
+          "A booking form with check-in and check-out dates, where check-out cannot be before check-in.",
+          "A date of birth field that rejects future dates.",
+          "A report filter by date that shows the chosen date written out below."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Prompt 2 replaced; the other screens come from the previous run",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      }
     ]
   }
 }

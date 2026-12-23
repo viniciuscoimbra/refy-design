@@ -113,12 +113,6 @@
           "description": "Keeps the bar at the top while the page scrolls. Default `false`."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -161,12 +155,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -177,6 +165,56 @@
           "type": "MouseEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "FilterBarItem",
+      "description": "One pill of the FilterBar: a toggle, or a pill that opens `content` in a popover.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id returned by `onToggle`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible name. E.g. \"Price\"."
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "required": false,
+          "description": "The filter is on. A toggle pill reports it with `aria-pressed`."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Chosen value, shown after the name: \"Price: up to $500\". Marks the pill as active."
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content of the popover the pill opens, e.g. a price range. Without it, the pill is a toggle."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon before the name."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Turns off this pill."
         }
       ]
     }

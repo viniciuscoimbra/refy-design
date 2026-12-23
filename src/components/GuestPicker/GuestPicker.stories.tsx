@@ -61,3 +61,9 @@ export const Localizado: Story = {
 
 /** Turned off, as while the dates are not chosen yet. */
 export const Desligado: Story = { name: "Disabled", args: { disabled: true } };
+
+/** A row of the app: any other `id`, with `label` and `unit`. It does not count as a guest nor need an adult. */
+export const ComQuartos: Story = {
+  name: "With rooms",
+  args: { categories: ["adults", "children", { id: "rooms", label: "Rooms", description: "Up to 4 per booking", unit: { one: "room", other: "rooms" }, min: 1, max: 4 }] },
+};

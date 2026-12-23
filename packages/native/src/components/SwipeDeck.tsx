@@ -29,7 +29,7 @@ export function swipeDecision(dx: number): PropertyAction | undefined {
  * Fila de revisão no estilo "deslize para decidir". Os botões são o caminho principal;
  * arrastar o cartão é atalho equivalente, como na web.
  */
-export function SwipeDeck({ items, index, defaultIndex = 0, onIndexChange, onAction, onReset, gestureEnabled = true, motion = "auto", title = "Revisar conteúdos", instructions = "visible", style }: SwipeDeckProps) {
+export function SwipeDeck({ items, index, defaultIndex = 0, onIndexChange, onAction, onReset, gestureEnabled = true, motion = "auto", title = "Revisar conteúdos", instructions = "visible", actions, labels, style }: SwipeDeckProps) {
   const t = useRefy();
   const systemReduced = useReducedMotion(t.pick("--motion-reduced", 0) === 1);
   const reduced = motion === "reduced" || systemReduced;
@@ -127,7 +127,7 @@ export function SwipeDeck({ items, index, defaultIndex = 0, onIndexChange, onAct
           <PropertyCard {...cardProps} layout="deck" actions={false} />
           {preview && (
             <View pointerEvents="none" style={{ position: "absolute", zIndex: 8, top: s("--space-8", 32), ...(preview === "reject" ? { left: s("--space-6", 24), transform: [{ rotate: "8deg" }] } : preview === "visit" ? { right: s("--space-6", 24), transform: [{ rotate: "-8deg" }] } : { alignSelf: "center" }), paddingVertical: s("--space-2", 8), paddingHorizontal: s("--space-4", 16), borderWidth: 3, borderColor: labelColor, borderRadius: t.pick<number>("--radius-default", 6), backgroundColor: t.mix(t.pick<string>("--surface"), 88, "transparent") }}>
-              <Text style={{ color: labelColor, fontSize: labelSize, letterSpacing: labelSize * 0.04, textTransform: t.pick<string>("--interface-label-transform", "uppercase") as "uppercase", ...t.font("--font-headline", 800) }}>{decisionLabels[preview]}</Text>
+              <Text style={{ color: labelColor, fontSize: labelSize, letterSpacing: labelSize * 0.04, textTransform: t.pick<string>("--interface-label-transform", "uppercase") as "uppercase", ...t.font("--font-headline", 800) }}>{labels?.[preview] ?? decisionLabels[preview]}</Text>
             </View>
           )}
         </Animated.View>
@@ -137,7 +137,9 @@ export function SwipeDeck({ items, index, defaultIndex = 0, onIndexChange, onAct
         state={processing ? "processing" : "idle"}
         activeAction={processing ? active : preview}
         onAction={commit}
-        statusMessage={processing ? "Registrando decisão…" : lastDecision || (instructions === "hidden" ? "" : "Arraste o cartão ou use os botões. Para salvar, use o botão Salvar.")}
+        actions={actions}
+        labels={labels}
+        statusMessage={processing ? "Registrando decisão…" : lastDecision || (instructions === "hidden" ? "" : actions && !actions.includes("save") ? "Arraste o cartão ou use os botões." : "Arraste o cartão ou use os botões. Para salvar, use o botão Salvar.")}
       />
     </View>
   );

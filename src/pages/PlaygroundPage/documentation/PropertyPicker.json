@@ -162,6 +162,138 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "PropertyPickerOption",
+      "description": "One choice in the menu of a property.",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Value stored for the property."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Text shown in the button and in the menu, and matched by the search."
+        },
+        {
+          "name": "tone",
+          "type": "PropertyPickerTone",
+          "required": false,
+          "description": "Dot color of a status or a label."
+        },
+        {
+          "name": "level",
+          "type": "0 | 1 | 2 | 3 | 4",
+          "required": false,
+          "description": "Bars of a priority, from 0 (none) to 4 (urgent)."
+        },
+        {
+          "name": "avatarSrc",
+          "type": "string",
+          "required": false,
+          "description": "Photo of a person (assignee)."
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "required": false,
+          "description": "Initials of a person when there is no photo. Default: from `label`."
+        },
+        {
+          "name": "keywords",
+          "type": "string",
+          "required": false,
+          "description": "Extra words the search matches, e.g. an email."
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "required": false,
+          "description": "Key that picks this choice while the menu is open and the search is empty, e.g. \"1\". Shown next to it."
+        }
+      ]
+    },
+    {
+      "name": "PropertyPickerProperty",
+      "description": "One property of a PropertyPicker.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Key of the property in `value`, e.g. \"status\"."
+        },
+        {
+          "name": "type",
+          "type": "PropertyPickerType",
+          "required": true,
+          "description": "Kind of property."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the property, e.g. \"Status\". Read with the value: \"Status: In progress\"."
+        },
+        {
+          "name": "options",
+          "type": "PropertyPickerOption[]",
+          "required": false,
+          "description": "Choices of the menu. A priority without options gets the five levels from No priority to Urgent. Not used by `date`."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Text of the button while the property is empty. Default from the locale, e.g. \"No priority\"."
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "required": false,
+          "description": "Key that opens this menu while focus is inside the picker, e.g. \"s\". Shown in the menu and given to `aria-keyshortcuts`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Turns off this property only."
+        }
+      ]
+    },
+    {
+      "name": "PropertyPickerTone",
+      "description": "Color of a status or a label: the same tones as StatusDot.",
+      "values": [
+        "\"good\"",
+        "\"ok\"",
+        "\"warn\"",
+        "\"critical\"",
+        "\"info\"",
+        "\"neutral\""
+      ]
+    },
+    {
+      "name": "PropertyPickerType",
+      "description": "Kind of property. It sets the icon, the menu and the kind of value.",
+      "values": [
+        "\"status\"",
+        "\"priority\"",
+        "\"assignee\"",
+        "\"date\"",
+        "\"label\""
+      ]
+    },
+    {
+      "name": "PropertyPickerValue",
+      "description": "Value of one property: an option value, a list of values for `label`, a date as \"YYYY-MM-DD\", or `null` when empty.",
+      "definition": "string | string[] | null"
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",

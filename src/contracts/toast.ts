@@ -26,6 +26,6 @@ export interface ToastRegionCoreProps {
   toasts: ToastData[];
   /** Remove um toast da lista (auto-dismiss, ×, ou após a ação). */
   onDismiss: (id: string) => void;
-  /** Canto da tela. Padrão `bottom-right`. */
-  position?: "bottom-right" | "bottom-left" | "top-right";
+  /** Canto da tela, ou o centro da borda de baixo ou de cima. Padrão `bottom-right`. */
+  position?: "bottom-right" | "bottom-left" | "bottom-center" | "top-right" | "top-center";
 }

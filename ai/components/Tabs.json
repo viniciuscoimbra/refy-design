@@ -91,6 +91,44 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "TabItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "badge",
+          "type": "string | number",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"complete\" | \"warning\"",
+          "required": false,
+          "description": "Estado da parte representada pela aba."
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Sublinhado",
@@ -165,5 +203,24 @@
   ],
   "maturity": {
     "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "A settings page with Profile, Security and Notifications tabs, each with its own content.",
+      "Order detail with Items, Payment and Delivery tabs, and the Delivery tab shows the number 2 for updates.",
+      "Tabs that keep the chosen tab in the screen state and show its name in a title above."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
+    ]
   }
 }

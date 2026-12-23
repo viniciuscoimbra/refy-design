@@ -11,6 +11,7 @@ import { cn } from "../../lib/cn";
 import { GlassFill, useGlassHost } from "../../material/Glass";
 import field from "../Input/Field.module.css";
 import styles from "./Chip.module.css";
+import { inlineKey } from "../../lib/direction";
 
 declare const process: { env: { NODE_ENV?: string } };
 
@@ -265,6 +266,7 @@ export function ChipGroup({
     selected.find((item) => enabled.includes(item)) ?? enabled[0];
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const key = inlineKey(event);
     if (mode !== "single" || !root) return;
     const chips = Array.from(
       root.querySelectorAll<HTMLButtonElement>("[data-chip-value]"),
@@ -278,10 +280,10 @@ export function ChipGroup({
       ArrowUp: -1,
     };
     let next: number;
-    if (event.key in step)
-      next = (at + step[event.key] + chips.length) % chips.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = chips.length - 1;
+    if (key in step)
+      next = (at + step[key] + chips.length) % chips.length;
+    else if (key === "Home") next = 0;
+    else if (key === "End") next = chips.length - 1;
     else return;
     event.preventDefault();
     const target = chips[next];

@@ -160,6 +160,64 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "VariantOption",
+      "description": "One choice in a VariantPicker, such as a color or a size.",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Id returned by `onChange`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name shown and read aloud: \"Navy\", \"M\", \"39\"."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "Color of the swatch, from the product data (not from the theme), e.g. \"#1f2a44\"."
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "required": false,
+          "description": "Image URL for a swatch with a pattern or a photo of the fabric. Wins over `color`."
+        },
+        {
+          "name": "unavailable",
+          "type": "boolean",
+          "required": false,
+          "description": "Out of stock: crossed out and read as \"sold out\". It can be focused but not chosen, unless `allowUnavailable`."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Short extra note read with the option, e.g. \"Only 2 left\"."
+        }
+      ]
+    },
+    {
+      "name": "VariantPickerSize",
+      "values": [
+        "\"sm\"",
+        "\"md\""
+      ]
+    },
+    {
+      "name": "VariantPickerType",
+      "values": [
+        "\"swatch\"",
+        "\"text\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",

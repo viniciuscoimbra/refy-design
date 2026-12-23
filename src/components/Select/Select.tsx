@@ -5,6 +5,7 @@ import type { SelectHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { GlassFill, useGlassHost } from "../../material/Glass";
 import styles from "./Select.module.css";
+import { withValueChange } from "../../lib/valueChange";
 
 /** Props for the Select field. */
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement>, SelectCoreProps {
@@ -12,6 +13,10 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement>, Se
   hint?: string;
   error?: string;
   block?: boolean;
+  /** Text of a first empty option, shown while nothing is chosen, such as "Choose". With `required`, the form refuses it. */
+  placeholder?: string;
+  /** Receives the chosen option value. `onChange` keeps receiving the native event. */
+  onValueChange?: (value: string) => void;
   children: ReactNode;
 }
 
@@ -27,9 +32,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       id,
       disabled,
       children,
+      placeholder,
       "aria-describedby": describedBy,
       "aria-invalid": invalid,
-      ...rest
+      onChange,
+    onValueChange,
+    ...rest
     },
     ref,
   ) {
@@ -65,7 +73,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               [describedBy, helpId].filter(Boolean).join(" ") || undefined
             }
             {...rest}
+            onChange={withValueChange(onChange, onValueChange, (event) => event.currentTarget.value)}
           >
+            {placeholder != null && <option value="">{placeholder}</option>}
             {children}
           </select>
           <svg

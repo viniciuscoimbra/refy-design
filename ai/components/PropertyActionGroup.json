@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it for the decision on one item: accept or decline, approve or reject, save or skip.",
       "Handle the choice in `onAction`. While your server answers, set `state` to processing; when it confirms, to done.",
-      "Turn off an action that does not apply with `disabledActions`, and say why in `statusMessage`."
+      "Turn off an action that does not apply with `disabledActions`, and say why in `statusMessage`.",
+      "Show only the buttons the decision has with `actions`: `[\"reject\", \"select\"]` for approve or reject, with the text in `labels`. A button that exists but cannot be used now goes in `disabledActions`."
     ],
     "alternatives": [
       "Deciding item after item by swiping cards: DecisionDeck.",
@@ -81,10 +82,10 @@
           "description": ""
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "actions",
+          "type": "PropertyAction[] | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Which buttons show, always in the order reject, save, visit. Leave out \"save\" for a yes or no decision."
         },
         {
           "name": "className",
@@ -149,6 +150,33 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "DecisionAction",
+      "values": [
+        "\"reject\"",
+        "\"save\"",
+        "\"select\""
+      ]
+    },
+    {
+      "name": "PropertyAction",
+      "values": [
+        "\"reject\"",
+        "\"save\"",
+        "\"visit\""
+      ]
+    },
+    {
+      "name": "PropertyActionGroupState",
+      "values": [
+        "\"idle\"",
+        "\"processing\"",
+        "\"completed\"",
+        "\"unavailable\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "TresAcoes",
@@ -185,13 +213,20 @@
       "label": "Interactive",
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport type { DecisionAction } from '@refy-design/web';\nimport { DecisionActions } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction DecisionActionsExample() {\n  const [selected, setSelected] = useState<DecisionAction>();\n  return (\n    <div style={stack}>\n      <DecisionActions\n        activeAction={selected}\n        state={selected ? 'completed' : 'idle'}\n        onAction={setSelected}\n        statusMessage={\n          selected\n            ? `Decision recorded: ${selected === 'save' ? 'save' : selected === 'reject' ? 'discard' : 'select'}.`\n            : undefined\n        }\n      />\n      {selected && (\n        <Button onClick={() => setSelected(undefined)}>Review decision</Button>\n      )}\n    </div>\n  );\n}\nexport function Example() {\n  return <DecisionActionsExample />;\n}"
+    },
+    {
+      "id": "DuasAcoes",
+      "label": "Two actions",
+      "description": "Approve or reject only, without Save.",
+      "code": "import { DecisionActions } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof DecisionActions>, 'actions' | 'labels'> = {\n    actions: ['reject', 'select'],\n    labels: { reject: 'Reject', select: 'Approve' },\n  };\n  return <DecisionActions {...args} />;\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

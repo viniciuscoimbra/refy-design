@@ -75,12 +75,6 @@
           "description": "Seed for a deterministic brand gradient (e.g. the workspace name).\nThe same string always produces the same gradient. Ignored with `src`/`color`."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -129,12 +123,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLSpanElement> | undefined",
           "required": false,
@@ -146,6 +134,25 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AvatarShape",
+      "values": [
+        "\"circle\"",
+        "\"square\""
+      ]
+    },
+    {
+      "name": "AvatarSize",
+      "values": [
+        "\"xs\"",
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\"",
+        "\"xl\""
       ]
     }
   ],
@@ -211,6 +218,42 @@
     "state": "experimental",
     "gaps": [
       "Sem teste de interação marcado"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A header with the signed-in person's photo and name next to it.",
+      "A team member list with a photo, or initials when there is no photo.",
+      "A comment with the author's small photo, with the name and time next to it."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Earlier prompts, one of which led the AI to another family",
+        "prompts": [
+          "A header with the signed-in person's photo and name next to it.",
+          "A team member list with a photo, or initials when there is no photo.",
+          "An avatar group showing three people and '+4' for the rest."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Prompt 3 replaced; the other screens come from the previous run",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

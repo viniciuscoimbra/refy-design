@@ -35,10 +35,11 @@ const Icon = ({ name }: { name: keyof typeof icons }) => (
   </svg>
 );
 
+// "Parar animações" e o modo leitura do AccessibilityPanel valem como movimento reduzido.
 function reducedMotion(node: HTMLElement | null) {
   const view = node?.ownerDocument.defaultView ?? (typeof window === "undefined" ? null : window);
   if (!view) return false;
-  return view.matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(node?.closest('[data-refy-motion="reduce"]'));
+  return view.matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(node?.closest('[data-refy-motion="reduce"], [data-refy-comfort~="motion"], [data-refy-comfort~="reading"]'));
 }
 
 /**

@@ -71,6 +71,30 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "BreadcrumbItem",
+      "description": "Um nível da trilha. Sem `href` (ou o último) renderiza como página atual.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false,
+          "description": "Clique (SPA); usado quando não há `href`."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -122,7 +146,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

@@ -102,6 +102,73 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "CommandItem",
+      "description": "Um comando ou resultado da paleta.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Identificador estável."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Texto exibido (recebe destaque do termo buscado)."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Contexto secundário opcional, também pesquisável."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "description": "Rótulo de seção — itens com o mesmo `group` ficam juntos."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Ícone à esquerda (via prop, nunca bundleado)."
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "description": "Badge curto tipo avatar (ex.: iniciais de um domínio)."
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "required": false,
+          "description": "Atalho exibido em `kbd` à direita (ex.: \"⌘N\")."
+        },
+        {
+          "name": "keywords",
+          "type": "string",
+          "required": false,
+          "description": "Termos extras para a busca encontrar este item."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "required": false,
+          "description": "Executado ao selecionar (além do `onSelect` da paleta)."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Aberta",
@@ -145,7 +212,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

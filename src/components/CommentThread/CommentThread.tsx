@@ -8,6 +8,7 @@ import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import { AlertDialog } from "../AlertDialog";
 import { Avatar } from "../Avatar";
+import { Badge } from "../Badge";
 import { Button } from "../Button";
 import { Mentions } from "../Mentions";
 import { Reactions } from "../Reactions";
@@ -66,9 +67,11 @@ function Body({ text, options }: { text: string; options: MentionOption[] }) {
  * O foco vai ao campo ao responder e ao comentário novo quando ele chega em `comments`.
  */
 export const CommentThread = forwardRef<HTMLElement, CommentThreadProps>(function CommentThread(
-  { comments, currentUser, onReply, onEdit, onDelete, onReact, mentionOptions = [], loading = false, now: nowProp, label, className, ...rest },
+  { comments, currentUser, onReply: onReplyProp, onEdit, onDelete, onReact, mentionOptions = [], loading = false, now: nowProp, label, resolved = false, onResolvedChange, className, ...rest },
   ref,
 ) {
+  // Resolvida, a conversa não aceita comentário nem resposta novos.
+  const onReply = resolved ? undefined : onReplyProp;
   const m = useComponentMessages("commentThread", enMessages.commentThread);
   const locale = useLocale();
   const id = useId();
@@ -357,6 +360,16 @@ export const CommentThread = forwardRef<HTMLElement, CommentThreadProps>(functio
       className={cn(styles.root, className)}
       {...rest}
     >
+      {(resolved || onResolvedChange) && (
+        <div className={styles.resolveBar}>
+          {resolved && <Badge tone="success">{m.resolved}</Badge>}
+          {onResolvedChange && (
+            <Button size="sm" variant="secondary" onClick={() => onResolvedChange(!resolved)}>
+              {resolved ? m.reopen : m.resolve}
+            </Button>
+          )}
+        </div>
+      )}
       {loading ? (
         <div className={styles.loading}>
           <span className={styles.visuallyHidden} role="status">{m.loading}</span>

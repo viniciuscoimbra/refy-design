@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readAiTests, aiTestSummary } from "./ai-tests.mjs";
 import { parseComponentUsage } from "./component-usage.mjs";
 import { parseCollectionRegistry, collectionIdsFor } from "./collection-registry.mjs";
 import {
@@ -30,6 +31,8 @@ const dir = "src/pages/PlaygroundPage/documentation";
 // com o valor que vale quando o tema não define o gancho (o fallback do var()).
 // Selo de maturidade da ficha: estado calculado por scripts/maturity-evidence.mjs.
 const maturityRegistry = JSON.parse(readFileSync("src/catalog/maturity.json", "utf8"));
+// Teste de IA da família (scripts/ai-tests.mjs); sem registro, a ficha diz "ainda não medido".
+const aiTests = readAiTests();
 const componentHooks = new Set(JSON.parse(readFileSync("src/tokens/component-hooks.json", "utf8")));
 const lightValues = themeValues("light");
 // Prefixo da família em kebab-case: Button → --button-, DatePicker → --date-picker-.
@@ -437,29 +440,26 @@ function propsFor(symbol) {
         d.getSourceFile().fileName.includes("/src/contracts/"),
       ),
     );
+  // Atributo HTML herdado só entra quando é do controle de formulário que o componente desenha:
+  // `value`/`onChange` de um <div> ou de um <button> não são estado do componente, e listá-los
+  // com descrição de estado fazia a IA usar `value` no Checkbox. Caixa de marcar ganha `checked`.
+  const formControl = /^(InputHTMLAttributes|SelectHTMLAttributes|TextareaHTMLAttributes)$/;
+  const declaredIn = (prop) => prop.declarations?.map((d) => d.parent?.name?.getText?.()).find(Boolean) ?? "";
+  const checkable = checkableComponent(declaration);
   const inherited = props
     .getProperties()
-    .filter((prop) =>
-      [
-        "dir",
-        "htmlFor",
-        "children",
-        "className",
-        "style",
-        "id",
-        "type",
-        "value",
-        "defaultValue",
-        "placeholder",
-        "disabled",
-        "onChange",
-        "onClick",
-        "onFocus",
-        "onBlur",
-        "onKeyDown",
-        "aria-label",
-      ].includes(prop.name),
-    );
+    .filter((prop) => {
+      if (["dir", "htmlFor", "children", "className", "style", "id", "type", "placeholder", "disabled", "onClick", "onFocus", "onBlur", "onKeyDown", "aria-label"].includes(prop.name))
+        return true;
+      // `required` e companhia: o guia de formulário manda usá-los, e a ficha que os omitia fazia a IA duvidar.
+      if (["value", "defaultValue", "onChange", "required", "name", "autoComplete", "inputMode", "aria-describedby", "aria-invalid"].includes(prop.name)) return formControl.test(declaredIn(prop));
+      if (["checked", "defaultChecked"].includes(prop.name)) return checkable;
+      // `maxLength` do campo de texto e `form` do botão: as IAs do teste combinado de 23/12 cortaram o
+      // texto à mão e trocaram o submit por onClick porque a ficha não os listava.
+      if (["maxLength", "minLength"].includes(prop.name)) return /^(InputHTMLAttributes|TextareaHTMLAttributes)$/.test(declaredIn(prop));
+      if (prop.name === "form") return /^(ButtonHTMLAttributes|InputHTMLAttributes|SelectHTMLAttributes|TextareaHTMLAttributes)$/.test(declaredIn(prop));
+      return false;
+    });
   const chosen = [
     ...new Map(
       [...own, ...inherited].map((prop) => [prop.name, prop]),
@@ -492,6 +492,7 @@ function propsFor(symbol) {
     required: !(prop.flags & ts.SymbolFlags.Optional),
     description:
       ts.displayPartsToString(prop.getDocumentationComment(checker)) ||
+      nativeDescription(prop, declaredIn(prop), checkable) ||
       ({
         children: "Content shown by the component.",
         value: "Value in controlled state.",
@@ -508,10 +509,110 @@ function propsFor(symbol) {
         style: "The component's inline styles.",
         variant: "Visual variant.",
         size: "Size variant.",
+        maxLength: "Maximum number of characters the field accepts.",
+        minLength: "Minimum number of characters for the field to be valid.",
+        form: "Id of the form this control belongs to, so a button outside the <form> still submits it.",
       }[prop.name] ??
         ""),
   }));
-  return rows.length ? { name: symbol.name, props: rows } : null;
+  if (!rows.length) return null;
+  const member = { name: symbol.name, props: rows };
+  const types = new Map();
+  for (const prop of chosen)
+    for (const decl of prop.declarations ?? [])
+      if (ownFile(decl) && decl.type) collectTypes(decl.type, types, 0);
+  memberTypes.set(member, types);
+  return member;
+}
+
+// Tipo do refy citado nas props (`TabItem[]`, `BadgeTone`): o catálogo mostrava só o nome, e 16 de
+// 20 IAs da medição de 22/12 adivinharam o formato. Cada tipo vai definido na ficha, com os campos
+// ou os valores aceitos, até dois níveis abaixo da prop.
+const memberTypes = new WeakMap();
+const ownFile = (decl) => /\/src\/(components|contracts|lib)\//.test(decl.getSourceFile().fileName);
+const clean = (text) => text.replace(/\s+/g, " ").trim();
+const docOf = (symbol) => clean(ts.displayPartsToString(symbol.getDocumentationComment(checker)));
+const typeText = (type, node) =>
+  checker.typeToString(type, node, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias)
+    .replace(/import\("[^"]+"\)\./g, "")
+    .replace(/\bReact\./g, "");
+// Percorre a anotação de tipo como está escrita (o checker achata `BadgeTone | undefined` e perde o nome).
+function collectTypes(typeNode, found, depth) {
+  const visit = (node) => {
+    if (ts.isTypeReferenceNode(node)) {
+      const symbol = aliased(checker.getSymbolAtLocation(node.typeName));
+      const decl = symbol?.declarations?.find(ownFile);
+      if (decl && !found.has(symbol.name) && (ts.isTypeAliasDeclaration(decl) || ts.isInterfaceDeclaration(decl) || ts.isEnumDeclaration(decl))) {
+        found.set(symbol.name, null);
+        found.set(symbol.name, defineType(symbol, decl, found, depth));
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(typeNode);
+}
+function fieldsOf(members, found, depth) {
+  return members.filter((m) => m.name).map((m) => {
+    const symbol = checker.getSymbolAtLocation(m.name);
+    if (m.type && depth < 2) collectTypes(m.type, found, depth + 1);
+    const doc = symbol ? docOf(symbol) : "";
+    return {
+      name: m.name.getText().replace(/^['"]|['"]$/g, ""),
+      type: m.type ? clean(m.type.getText()) : "unknown",
+      required: !m.questionToken,
+      ...(doc ? { description: doc } : {}),
+    };
+  });
+}
+function defineType(symbol, decl, found, depth) {
+  const description = docOf(symbol);
+  const base = { name: symbol.name, ...(description ? { description } : {}) };
+  if (ts.isEnumDeclaration(decl)) return { ...base, values: decl.members.map((m) => m.name.getText()) };
+  if (ts.isInterfaceDeclaration(decl)) {
+    const type = checker.getDeclaredTypeOfSymbol(symbol);
+    if (type.getProperties().length > 40)
+      return { ...base, definition: `object with ${type.getProperties().length} fields; see the package types` };
+    return {
+      ...base,
+      fields: type.getProperties().map((field) => {
+        const fieldDecl = field.declarations?.[0];
+        if (fieldDecl?.type && ownFile(fieldDecl) && depth < 2) collectTypes(fieldDecl.type, found, depth + 1);
+        const doc = docOf(field);
+        return {
+          name: field.name,
+          type: fieldDecl?.type ? clean(fieldDecl.type.getText()) : typeText(checker.getTypeOfSymbolAtLocation(field, decl), decl),
+          required: !(field.flags & ts.SymbolFlags.Optional),
+          ...(doc ? { description: doc } : {}),
+        };
+      }),
+    };
+  }
+  const node = decl.type;
+  const parts = ts.isUnionTypeNode(node) ? node.types : [node];
+  if (parts.every((part) => ts.isLiteralTypeNode(part)))
+    return { ...base, values: parts.map((part) => part.getText()) };
+  if (ts.isTypeLiteralNode(node)) return { ...base, fields: fieldsOf(node.members, found, depth) };
+  if (parts.every((part) => ts.isTypeLiteralNode(part)))
+    return { ...base, variants: parts.map((part) => fieldsOf(part.members, found, depth)) };
+  if (depth < 2) collectTypes(node, found, depth + 1);
+  return { ...base, definition: clean(node.getText().replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")) };
+}
+
+// Caixa de marcar e interruptor: o estado é `checked`, não `value`.
+function checkableComponent(declaration) {
+  const text = declaration.getSourceFile().getFullText();
+  return /type=["'](checkbox|radio)["']|role=["']switch["']/.test(text);
+}
+function nativeDescription(prop, owner, checkable) {
+  if (!/^(InputHTMLAttributes|SelectHTMLAttributes|TextareaHTMLAttributes)$/.test(owner) && !(checkable && prop.name === "defaultChecked")) return "";
+  const target = checkable ? "event.target.checked" : "event.target.value";
+  return {
+    value: checkable ? "Value sent with the form when checked. The on/off state is `checked`." : "Value in controlled state.",
+    defaultValue: checkable ? "Value sent with the form when checked. The initial state is `defaultChecked`." : "Initial value in uncontrolled state.",
+    checked: "On/off state in controlled mode.",
+    defaultChecked: "Initial on/off state in uncontrolled mode.",
+    onChange: `Native change event: read \`${target}\`. \`onValueChange\` receives the value directly.`,
+  }[prop.name] ?? "";
 }
 // A marca `@deprecated` vai junto com a propriedade: sem ela, a doc mostrava como válida uma
 // propriedade que o código manda trocar. AI-05: `@deprecated Use value.` vira { replacement: "value" } na ficha e no catálogo de agentes.
@@ -557,6 +658,14 @@ function deprecatedUses(code, api) {
 }
 const collections = parseCollectionRegistry(readFileSync("src/catalog/collections.json", "utf8"), catalog.map(entry => entry.id));
 const allProps = exports.map(propsFor).filter(Boolean);
+const memberNames = new Set(allProps.map((item) => item.name));
+function typesFor(api) {
+  const merged = new Map();
+  for (const member of api)
+    for (const [name, definition] of memberTypes.get(member) ?? [])
+      if (definition && !memberNames.has(name) && !merged.has(name)) merged.set(name, definition);
+  return [...merged.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
 let total = 0;
 mkdirSync(dir, { recursive: true });
 const generated = [];
@@ -662,9 +771,11 @@ for (const entry of catalog) {
           ) === index,
       )
       .map((item) => ({ ...item, name: canonical(item.name) })),
+    types: typesFor(api),
     examples,
     tokens: familyTokens(entry.id),
     maturity: (({ state, gaps }) => (gaps ? { state, gaps } : { state }))(maturityRegistry.families[entry.id] ?? { state: "nao-avaliado" }),
+    ...(aiTests[entry.id] ? { aiTests: aiTestSummary(aiTests[entry.id]) } : {}),
   };
   assert(doc.api.length, `API vazia: ${entry.id}`);
   const path = `${dir}/${entry.id}.json`,
@@ -681,6 +792,47 @@ for (const entry of catalog) {
   }
   generated.push(doc);
   total += examples.length;
+}
+// ThemeProvider e LocaleProvider não são famílias do catálogo, mas toda tela usa um deles; a medição
+// de 22/12 achou 6 de 20 IAs procurando a ficha e recebendo "Unknown family".
+const providerSummary = {
+  ThemeProvider: "Applies a theme and a color mode to every refy component inside it. Put one around the app; nest another to show a part in a different theme.",
+  LocaleProvider: "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies.",
+};
+const providerDocs = Object.keys(providerSummary).map((name) => {
+  const symbol = exports.find((item) => item.name === name);
+  assert(symbol, `Export público ausente: ${name}`);
+  const target = aliased(symbol);
+  const declaration = target.valueDeclaration ?? target.declarations[0];
+  const param = checker.getTypeOfSymbolAtLocation(target, declaration).getCallSignatures()[0].parameters[0];
+  const propsType = checker.getTypeOfSymbolAtLocation(param, declaration);
+  const types = new Map();
+  const props = propsType.getProperties()
+    .filter((prop) => prop.declarations?.some(ownFile) || ["style", "className"].includes(prop.name))
+    .map((prop) => {
+      const decl = prop.declarations?.find(ownFile);
+      if (decl?.type) collectTypes(decl.type, types, 0);
+      const doc = docOf(prop);
+      return {
+        name: prop.name,
+        type: decl?.type ? clean(decl.type.getText()) : typeText(checker.getTypeOfSymbolAtLocation(prop, declaration), declaration),
+        required: !(prop.flags & ts.SymbolFlags.Optional),
+        ...(doc ? { description: doc } : {}),
+      };
+    });
+  return {
+    name,
+    description: providerSummary[name],
+    import: `import { ${name} } from '@refy-design/web';`,
+    props,
+    types: [...types.values()].filter(Boolean).sort((a, b) => a.name.localeCompare(b.name)),
+  };
+});
+{
+  const path = "src/pages/PlaygroundPage/providers.json";
+  const content = JSON.stringify(providerDocs, null, 2) + "\n";
+  if (check) assert.equal(readFileSync(path, "utf8"), content, "Documentação desatualizada: providers. Execute npm run docs:build.");
+  else if (!existsSync(path) || readFileSync(path, "utf8") !== content) writeFileSync(path, content);
 }
 console.log(
   `Documentação: ${generated.length} famílias / ${total} exemplos derivados das fontes reais.`,

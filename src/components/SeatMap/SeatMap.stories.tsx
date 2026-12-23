@@ -99,3 +99,9 @@ export const DoisPassageiros: Story = {
     ],
   },
 };
+
+/** Seats for a group that sits together: a seat away from the block starts the choice again. */
+export const LadoALado: Story = {
+  name: "Side by side",
+  args: { variant: "cinema", rows: cinema, categories: cinemaCategories, max: 4, adjacent: true, label: "Choose 4 seats together" },
+};

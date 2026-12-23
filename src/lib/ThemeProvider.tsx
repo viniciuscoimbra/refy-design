@@ -3,6 +3,8 @@ import { useContext, useEffect, useState } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import "../styles/scoped.css";
 import "../styles/motion.css";
+import "../styles/comfort.css";
+import { COMFORT_SIZES } from "./comfortSizes";
 
 export type { ThemeMode, ThemeTokens, RefyTheme } from "./themeScope";
 import type { ThemeMode, ThemeTokens, RefyTheme } from "./themeScope";
@@ -58,9 +60,12 @@ export function ThemeProvider({ theme, mode, isolate = false, style, children, .
       throw new Error(`Invalid theme token: ${key}`);
     }
   }
+  // Cópia de cada tamanho de texto do tema, que o comfort.css multiplica quando a pessoa escolhe
+  // texto maior no AccessibilityPanel; o token em si continua o valor do tema.
+  const raw = Object.fromEntries(COMFORT_SIZES.filter((key) => variables[key] !== undefined).map((key) => [`--refy-raw-${key.slice(2)}`, variables[key]]));
   return <Context.Provider value={{ theme: identity, mode: appearance, portal, nested: true, chain }}>
     <div {...rest} data-refy-scope="" data-refy-root={root ? "" : undefined} data-refy-brand={identity?.name ?? "refy"} data-refy-material={identity?.material === "glass" ? "glass" : undefined} data-theme={appearance} data-refy-mode-switch={modeChanged ? "" : undefined} data-mode-preference={preference} data-refy-motion={String(variables["--motion-reduced"]) === "1" ? "reduce" : undefined}
-      style={{ ...variables, ...style } as CSSProperties}>
+      style={{ ...variables, ...raw, ...style } as CSSProperties}>
       {children}
       <div ref={setPortal} data-refy-portal="" style={{ display: "contents" }} />
     </div>

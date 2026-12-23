@@ -43,3 +43,5 @@ export const Indisponivel: Story = { name: "Unavailable", args: { state: "unavai
 export const Vertical: Story = { args: { orientation: "vertical" } };
 
 export const Interativo: Story = { name: "Interactive", render: () => <DecisionActionsExample /> };
+/** Approve or reject only, without Save. */
+export const DuasAcoes: Story = { name: "Two actions", args: { actions: ["reject", "select"], labels: { reject: "Reject", select: "Approve" } } };

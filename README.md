@@ -116,7 +116,7 @@ refy is listed on [Glama](https://glama.ai/mcp/servers/viniciuscoimbra/refy-desi
 
 ## What is in the catalog
 
-- **Components:** 178 families (38 atoms, 93 molecules and 47 organisms), with usage, API, interactive examples and copyable code. The 805 snippets taken from the sources compile against the public API.
+- **Components:** 179 families (38 atoms, 93 molecules and 48 organisms), with usage, API, interactive examples and copyable code. The 857 snippets taken from the sources compile against the public API.
 - **Templates** (`Block` in code): full screens for a purpose, with responsive preview. [Guide](docs/BLOCKS.md).
 - **Charts:** a D3 catalog with 24 types, axes, legends, tooltip, zoom, brush and streaming. [Contracts](docs/CHARTS.md).
 - **Collections:** media, geolocation, conversation, data, collaboration, commerce, finance and content. [Collections](docs/COLLECTIONS.md).

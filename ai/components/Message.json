@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it for a message of a conversation with author and time: support chat, comments, an assistant.",
       "Fill `author`, `initials` and `time`; set `side` to tell who speaks.",
+      "Put Reactions or message actions in `footer`: they sit under the bubble, aligned to it.",
       "Your application sends and receives the messages."
     ],
     "alternatives": [
@@ -62,16 +63,29 @@
           "type": "ReactNode",
           "required": true,
           "description": "Content shown by the component."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "What sits under the bubble, aligned to it, such as Reactions or message actions. Outside the bubble, so its buttons keep their own surface."
         }
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Interativo",
       "label": "Interactive",
       "description": "",
       "code": "import { Message } from '@refy-design/web';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction MessageExample() {\n  return (\n    <div style={{ ...stack, maxWidth: '48rem' }}>\n      <Message author=\"Ana Lima\" initials=\"AL\" time=\"10:30\">\n        The library is ready for review. Check the references before approving the\n        material.\n      </Message>\n      <Message author=\"You\" initials=\"VC\" time=\"10:32\" side=\"end\">\n        I'll review the files and log the comments here.\n      </Message>\n    </div>\n  );\n}\nexport function Example() {\n  return <MessageExample />;\n}"
+    },
+    {
+      "id": "ComReacoes",
+      "label": "With reactions",
+      "description": "",
+      "code": "import { Message } from '@refy-design/web';\nimport { Reactions } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 12, maxWidth: 520 }}>\n      <Message\n        author=\"Ana Souza\"\n        time=\"10:42\"\n        footer={\n          <Reactions\n            reactions={[\n              { emoji: '👍', count: 3, reacted: true },\n              { emoji: '🎉', count: 1 },\n            ]}\n            onToggle={() => {}}\n          />\n        }\n      >\n        The new plan is live.\n      </Message>\n      <Message\n        author=\"You\"\n        side=\"end\"\n        time=\"10:43\"\n        footer={\n          <Reactions reactions={[{ emoji: '❤️', count: 2 }]} onToggle={() => {}} />\n        }\n      >\n        Great, thanks!\n      </Message>\n    </div>\n  );\n}"
     }
   ],
   "tokens": [],

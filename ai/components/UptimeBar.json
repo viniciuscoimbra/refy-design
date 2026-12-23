@@ -82,12 +82,6 @@
           "description": "Uptime percentage to show, from 0 to 100. Without it, it is calculated from the days shown: maintenance and \"nodata\" days do not count, \"partial\" counts as half a day."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -130,12 +124,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -147,6 +135,50 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "UptimeDay",
+      "description": "One day of the bar.",
+      "fields": [
+        {
+          "name": "date",
+          "type": "string | Date",
+          "required": true,
+          "description": "The day, as \"YYYY-MM-DD\" or a Date."
+        },
+        {
+          "name": "status",
+          "type": "UptimeStatus",
+          "required": true,
+          "description": "How the service did that day."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "description": "Short text for the tooltip, e.g. \"Slow builds for 40 minutes\"."
+        },
+        {
+          "name": "uptime",
+          "type": "number",
+          "required": false,
+          "description": "Share of the day the service was up, from 0 to 100. Without it, the status decides."
+        }
+      ]
+    },
+    {
+      "name": "UptimeStatus",
+      "description": "State of a service on one day. \"nodata\" is a day without monitoring.",
+      "values": [
+        "\"operational\"",
+        "\"degraded\"",
+        "\"partial\"",
+        "\"major\"",
+        "\"maintenance\"",
+        "\"nodata\""
       ]
     }
   ],

@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it for the result of an action that does not need a decision: \"Invoice sent\", \"Copied\".",
       "Put ToastRegion once in the app and keep the list of toasts in your state; remove them in `onDismiss`.",
-      "Add an action when it helps, such as \"Undo\". The toast stays while the pointer or the focus is on it."
+      "Add an action when it helps, such as \"Undo\". The toast stays while the pointer or the focus is on it.",
+      "`position` takes a corner or the middle of an edge: `bottom-center` and `top-center`."
     ],
     "alternatives": [
       "An error in a field: the `error` of the field.",
@@ -98,9 +99,9 @@
         {
           "name": "position",
           "defaultValue": "\"bottom-right\"",
-          "type": "\"bottom-right\" | \"bottom-left\" | \"top-right\" | undefined",
+          "type": "\"bottom-right\" | \"bottom-left\" | \"bottom-center\" | \"top-right\" | \"top-center\" | undefined",
           "required": false,
-          "description": "Screen corner. Default `bottom-right`."
+          "description": "Screen corner, or the middle of the bottom or top edge (`bottom-center`, `top-center`). Default `bottom-right`."
         },
         {
           "name": "className",
@@ -108,6 +109,54 @@
           "required": false,
           "description": "Extra CSS class."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ToastData",
+      "description": "Dados de um toast na pilha.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "ToastTone",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "{ label: string; onClick: () => void }",
+          "required": false,
+          "description": "Inline action (e.g. Undo)."
+        },
+        {
+          "name": "duration",
+          "type": "number | null",
+          "required": false,
+          "description": "ms until auto-dismiss. `null` = stays until closed. Default 5000."
+        }
+      ]
+    },
+    {
+      "name": "ToastTone",
+      "values": [
+        "\"default\"",
+        "\"success\"",
+        "\"danger\""
       ]
     }
   ],
@@ -129,6 +178,12 @@
       "label": "Local flow",
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport type { ToastData } from '@refy-design/web';\nimport { ToastRegion } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nconst actions = { display: 'flex', flexWrap: 'wrap', gap: 8 } as const;\nfunction ToastExample() {\n  const [location, setLocation] = useState('Library'),\n    [toasts, setToasts] = useState<ToastData[]>([]);\n  return (\n    <div style={stack}>\n      <p>Material location: {location}</p>\n      <div style={actions}>\n        <Button\n          onClick={() =>\n            setToasts([{ id: 'success', title: 'Preferences saved', tone: 'success' }])\n          }\n        >\n          Success\n        </Button>\n        <Button\n          onClick={() =>\n            setToasts([\n              {\n                id: 'error',\n                title: 'Could not save',\n                description: 'Simulated error to test the message.',\n                tone: 'danger',\n              },\n            ])\n          }\n        >\n          Error\n        </Button>\n        <Button\n          onClick={() => {\n            setLocation('File');\n            setToasts([\n              {\n                id: 'move',\n                title: 'Material moved to Archive',\n                duration: null,\n                action: {\n                  label: 'Undo',\n                  onClick: () => {\n                    setLocation('Library');\n                    setToasts([]);\n                  },\n                },\n              },\n            ]);\n          }}\n        >\n          With action\n        </Button>\n      </div>\n      <ToastRegion\n        toasts={toasts}\n        onDismiss={(id) => setToasts((rows) => rows.filter((row) => row.id !== id))}\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <ToastExample />;\n}"
+    },
+    {
+      "id": "NoCentro",
+      "label": "Bottom center",
+      "description": "",
+      "code": "import { ToastRegion } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ position: 'relative', height: 200, transform: 'translateZ(0)' }}>\n      <ToastRegion\n        position=\"bottom-center\"\n        toasts={[\n          {\n            id: 'a',\n            title: 'Task completed',\n            action: { label: 'Undo', onClick: () => {} },\n            duration: null,\n          },\n        ]}\n        onDismiss={() => {}}\n      />\n    </div>\n  );\n}"
     }
   ],
   "tokens": [
@@ -139,5 +194,39 @@
   ],
   "maturity": {
     "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "A Save button that shows a success notification that goes away on its own.",
+      "Deleting a list item shows the notification 'Item deleted' with an Undo action that brings the item back.",
+      "A form that shows an error notification when sending fails."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 8,
+        "total": 9,
+        "otherFamily": 2,
+        "errors": [
+          {
+            "text": "Native input fields instead of Input",
+            "count": 1
+          }
+        ]
+      }
+    ]
   }
 }

@@ -23,7 +23,7 @@ const DEFAULT_ENTRIES: MenuEntry[] = [
   { id: "profile", label: "Perfil", icon: <Glyph><Circle cx={12} cy={7} r={4} /><Path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /></Glyph> },
   { id: "settings", label: "Configurações", icon: <Glyph><Circle cx={12} cy={12} r={3} /><Path d="M12 1v4m0 14v4M4.2 4.2l2.8 2.8m10 10 2.8 2.8M1 12h4m14 0h4M4.2 19.8 7 17m10-10 2.8-2.8" /></Glyph> },
   { type: "separator" },
-  { id: "logout", label: "Sair", danger: true, icon: <Glyph><Path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><Polyline points="16 17 21 12 16 7" /><Line x1={21} y1={12} x2={9} y2={12} /></Glyph> },
+  { id: "logout", label: "Sair", tone: "danger", icon: <Glyph><Path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><Polyline points="16 17 21 12 16 7" /><Line x1={21} y1={12} x2={9} y2={12} /></Glyph> },
 ];
 
 /**

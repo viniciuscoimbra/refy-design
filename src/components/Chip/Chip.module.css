@@ -77,7 +77,7 @@
   display: inline-flex;
   width: 0;
   height: 14px;
-  margin-right: -6px;
+  margin-inline-end: -6px;
   overflow: hidden;
   opacity: 0;
   transform: scale(0.7) rotate(-90deg);
@@ -92,7 +92,7 @@
 }
 .selected .check {
   width: 14px;
-  margin-right: 0;
+  margin-inline-end: 0;
   opacity: 1;
   transform: scale(1) rotate(0);
 }
@@ -133,7 +133,7 @@
   height: 16px;
   border-radius: var(--chip-radius, var(--radius-pill));
   color: inherit;
-  margin-right: -2px;
+  margin-inline-end: -2px;
   transition:
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);

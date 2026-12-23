@@ -140,6 +140,18 @@
           "description": "Turns off the field and the remove buttons."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "type",
           "type": "HTMLInputTypeAttribute | undefined",
           "required": false,
@@ -198,10 +210,35 @@
           "type": "MouseEventHandler<HTMLInputElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        },
+        {
+          "name": "autoComplete",
+          "type": "HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum number of characters the field accepts."
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
         }
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Padrao",

@@ -75,3 +75,9 @@ export const Pessoa: Story = {
   },
   decorators: narrow,
 };
+
+export const ComAvatar: Story = {
+  name: "Person with avatar",
+  args: { title: "Clara Mendes", subtitle: "Design engineer · Acme", image: photos.personClara, imageAlt: "", imageShape: "avatar", price: undefined, meta: undefined, badge: undefined, rating: undefined, description: undefined, actions: [{ label: "Message" }, { label: "Call" }] },
+  decorators: narrow,
+};

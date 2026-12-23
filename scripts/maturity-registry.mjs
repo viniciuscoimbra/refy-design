@@ -25,7 +25,8 @@ function list(value, name) {
 }
 export function parseMaturityRegistry(raw, familyIds) {
   const registry = typeof raw === 'string' ? JSON.parse(raw) : raw;
-  fields(registry, ['schemaVersion', 'states', 'families'], 'registry');
+  // aiTestGrandfathered: estáveis de antes da regra do teste de IA (23/12/2026), dispensadas dele.
+  fields(registry, ['schemaVersion', 'states', ...('aiTestGrandfathered' in (registry ?? {}) ? ['aiTestGrandfathered'] : []), 'families'], 'registry');
   assert.equal(registry.schemaVersion, 1, 'Unsupported maturity schema');
   assert(Array.isArray(familyIds) && familyIds.every(id => typeof id === 'string'), 'familyIds must be strings');
   assert(Array.isArray(registry.states), 'states must be a list');
@@ -51,6 +52,10 @@ export function parseMaturityRegistry(raw, familyIds) {
       text(entry.migration, `${family}.migration`);
       text(entry.removal, `${family}.removal`);
     }
+  }
+  for (const family of registry.aiTestGrandfathered ?? []) {
+    assert(families.has(family), `Unknown family in aiTestGrandfathered: ${family}`);
+    assert.equal(registry.families[family]?.state, 'estavel', `${family}: aiTestGrandfathered only holds stable families`);
   }
   return registry;
 }

@@ -67,9 +67,9 @@ const toDate = (value: Date | string | undefined) => {
 };
 
 /** Hora "19:40" no locale e fuso pedidos; sem Intl com fuso no aparelho, cai na hora local. */
-export function deliveryHour(date: Date, locale = "pt-BR", timeZone?: string) {
+export function deliveryHour(date: Date, locale = "pt-BR", timeZone?: string, format?: Intl.DateTimeFormatOptions) {
   try {
-    return new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone }).format(date);
+    return new Intl.DateTimeFormat(locale, { ...(format ?? { hour: "numeric", minute: "2-digit" }), timeZone }).format(date);
   } catch {
     return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
   }
@@ -80,10 +80,11 @@ export function deliveryHour(date: Date, locale = "pt-BR", timeZone?: string) {
  * entregador e destino num desenho em react-native-svg. A mudança de etapa ou de estado é anunciada
  * uma vez pelo leitor de tela (nada ao montar).
  */
-export function DeliveryTracker({ stages, current, status = "active", eta, note, map, onMarkerSelect, label, locale = "pt-BR", timeZone, mapHeight = 200, style, ...rest }: DeliveryTrackerProps) {
+export function DeliveryTracker({ stages, current, status = "active", eta, note, map, onMarkerSelect, label, locale = "pt-BR", timeZone, stageTimeFormat, mapHeight = 200, style, ...rest }: DeliveryTrackerProps) {
   const t = useRefy();
   const [width, setWidth] = useState(0);
   const hour = (date: Date) => deliveryHour(date, locale, timeZone);
+  const stageTime = (date: Date) => deliveryHour(date, locale, timeZone, stageTimeFormat);
   const stageLabel = (stage: DeliveryStage) => stage.label ?? text.stage[stage.id] ?? stage.id;
   const currentIndex = Math.max(0, stages.findIndex((stage) => stage.id === current));
   const currentStage = stages[currentIndex];
@@ -195,7 +196,7 @@ export function DeliveryTracker({ stages, current, status = "active", eta, note,
             <View
               key={stage.id}
               accessible
-              accessibilityLabel={`${stageLabel(stage)}, ${text.state[state]}${time ? `, ${hour(time)}` : ""}`}
+              accessibilityLabel={`${stageLabel(stage)}, ${text.state[state]}${time ? `, ${stageTime(time)}` : ""}`}
               accessibilityState={{ selected: isCurrent }}
               style={{ flexDirection: "row", alignItems: "center", gap: s("--space-3", 12), minHeight: 44 }}
             >
@@ -206,7 +207,7 @@ export function DeliveryTracker({ stages, current, status = "active", eta, note,
                 {done ? <Text style={{ color: t.pick<string>("--on-good"), fontSize: xs, ...t.font("--font-body", "--weight-bold") }}>✓</Text> : <StatusDot tone={dotTone} />}
               </View>
               <Text style={{ flex: 1, minWidth: 0, color: state === "upcoming" || state === "missed" ? ink3 : ink1, fontSize: sm, textDecorationLine: state === "missed" ? "line-through" : "none", ...t.font("--font-body", isCurrent ? "--weight-semi" : "--weight-regular") }}>{stageLabel(stage)}</Text>
-              {time ? <Text style={{ color: ink2, fontSize: xs, fontVariant: ["tabular-nums"], ...t.font(["--font-mono", "--font-body"], "--weight-regular") }}>{hour(time)}</Text> : null}
+              {time ? <Text style={{ color: ink2, fontSize: xs, fontVariant: ["tabular-nums"], ...t.font(["--font-mono", "--font-body"], "--weight-regular") }}>{stageTime(time)}</Text> : null}
             </View>
           );
         })}

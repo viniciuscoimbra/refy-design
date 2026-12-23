@@ -5,6 +5,7 @@ import styles from "./Fab.module.css";
 
 export type FabSize = "md" | "lg";
 export type FabVariant = "primary" | "surface";
+export type FabPlacement = "inline" | "bottom-end" | "bottom-start";
 
 /** Props for the floating action button. */
 export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -15,14 +16,16 @@ export interface FabProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   extended?: boolean;
   size?: FabSize;
   variant?: FabVariant;
+  /** `inline` (default): stays where it is placed. `bottom-end` and `bottom-start`: fixed to a bottom corner of the screen, above the safe area, and does not scroll with the content. */
+  placement?: FabPlacement;
 }
 
 /**
  * FAB — floating action button. Redondo por padrão; com `extended` + `label`
- * vira pílula com texto. Fixe você mesmo via wrapper `position: fixed`.
+ * vira pílula com texto. `placement="bottom-end"` prende no canto da tela.
  */
 export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
-  { icon, label, extended = false, size = "lg", variant = "primary", className, ...rest },
+  { icon, label, extended = false, size = "lg", variant = "primary", placement = "inline", className, ...rest },
   ref
 ) {
   const isExtended = extended && !!label;
@@ -36,6 +39,8 @@ export const Fab = forwardRef<HTMLButtonElement, FabProps>(function Fab(
         styles[size],
         styles[variant],
         isExtended && styles.extended,
+        placement !== "inline" && styles.fixed,
+        placement === "bottom-start" && styles.start,
         className
       )}
       {...rest}

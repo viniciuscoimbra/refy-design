@@ -8,6 +8,7 @@
       "Pass a number with `currency` to format it as money in the page locale; the mask keeps the symbol (\"R$ ••••\"). A string is shown as is; set `mask` for a card (\"•••• 4242\").",
       "While hidden, the value is not on the page at all and screen readers hear \"Value hidden\". The width stays the same in both states.",
       "Keep the state with `visible` and `onVisibleChange` to remember it between visits, or start it with `defaultVisible`.",
+      "For a key people copy, such as an API key or a Pix key, turn on `copyable`: it copies the real value even while hidden.",
       "Wrap several values in MaskedValueGroup to hide and show them with one button; the values inside drop their own button."
     ],
     "alternatives": [
@@ -100,10 +101,17 @@
           "description": "Text size: \"lg\" for the main balance of a screen. Default \"md\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "copyable",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Shows a copy button next to the eye: it copies the real value even while hidden, as for an API key or a Pix key. On the web it uses the clipboard; on mobile the app copies in `onCopy`."
+        },
+        {
+          "name": "onCopy",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the real value after the copy button is pressed."
         },
         {
           "name": "className",
@@ -146,12 +154,6 @@
           "type": "FocusEventHandler<HTMLSpanElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -209,12 +211,6 @@
           "description": "The content, with one or more MaskedValue anywhere inside."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -257,12 +253,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -274,6 +264,16 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "MaskedValueSize",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
       ]
     }
   ],
@@ -313,6 +313,12 @@
       "label": "Locales",
       "description": "",
       "code": "import { LocaleProvider } from '@refy-design/web';\nimport { MaskedValue } from '@refy-design/web';\nconst caption = {\n  margin: 0,\n  fontSize: 'var(--text-sm)',\n  color: 'var(--ink-2)',\n} as const;\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      {[\n        { locale: 'en-US', currency: 'USD', label: 'balance' },\n        { locale: 'pt-BR', currency: 'BRL', label: 'saldo' },\n        { locale: 'es-ES', currency: 'EUR', label: 'saldo' },\n      ].map(({ locale, currency, label }) => (\n        <div\n          key={locale}\n          lang={locale}\n          style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}\n        >\n          <span style={{ ...caption, minWidth: 48 }}>{locale}</span>\n          <LocaleProvider locale={locale}>\n            <MaskedValue value={1234.56} currency={currency} label={label} />\n          </LocaleProvider>\n        </div>\n      ))}\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Copiavel",
+      "label": "Copyable",
+      "description": "`copyable` copies the real value even while hidden, as for an API key.",
+      "code": "import { MaskedValue } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof MaskedValue>,\n    'value' | 'currency' | 'label' | 'mask' | 'copyable'\n  > = {\n    value: 'sk_test_51H8xY2',\n    currency: 'USD',\n    label: 'API key',\n    mask: 'sk_test_••••',\n    copyable: true,\n  };\n  return <MaskedValue {...args} />;\n}"
     }
   ],
   "tokens": [],

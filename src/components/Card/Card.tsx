@@ -10,7 +10,8 @@ export type CardTone = "default" | "inverted";
 export interface CardProps extends HTMLAttributes<HTMLDivElement>, CardCoreProps {
   /** Shadow elevation (0–4). 0 = flat; 4 = overlay. */
   elevation?: 0 | 1 | 2 | 3 | 4;
-  padding?: "none" | "sm" | "md";
+  /** Inner spacing on the size scale used across the refy: "none", "sm", "md" (default) or "lg". */
+  padding?: "none" | "sm" | "md" | "lg";
   /**
    * Surface tone. `inverted` = dark (ink) surface with a radial brand
 gradient and inverted text tokens scoped to the card, the base of the

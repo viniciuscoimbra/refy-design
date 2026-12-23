@@ -153,6 +153,57 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "SplitButtonOption",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Sufixo mono à direita (ex.: extensão .csv)."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"danger\"",
+          "required": false,
+          "description": "\"danger\" marks a destructive option, in red."
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SplitButtonVariant",
+      "values": [
+        "\"primary\"",
+        "\"secondary\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Secondary",
@@ -213,7 +264,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

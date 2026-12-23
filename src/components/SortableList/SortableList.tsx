@@ -67,6 +67,11 @@ export const SortableList = forwardRef<HTMLUListElement, SortableListProps>(func
   const drag = useRef<Drag | null>(null);
   const moving = useRef(false);
   const refocus = useRef<string | null>(null);
+  // Sem arrastar (WCAG 2.5.7): um toque na alça pega, um toque em outra alça solta ali.
+  const placing = useRef(false);
+  const dragged = useRef(false);
+  // Espaço e Enter já agiram em `keys`; o clique que o navegador gera depois não repete.
+  const keyClick = useRef(false);
 
   // A lista segue `items` quando o app manda outra ordem; sem isso, guarda a ordem que a pessoa fez.
   useEffect(() => {
@@ -134,12 +139,27 @@ export const SortableList = forwardRef<HTMLUListElement, SortableListProps>(func
       stopDrag(true);
       return;
     }
+    // Com o foco em outra alça (o toque foi cancelado no meio), Esc ainda devolve o item pego.
+    if (event.key === "Escape" && grab && grab.id !== item.id) {
+      event.preventDefault();
+      cancelGrab(false);
+      return;
+    }
     const locked = disabled || item.disabled;
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
+      keyClick.current = true;
       if (event.repeat || locked) return;
+      // Um arraste que ainda não começou (botão do mouse preso) não convive com o teclado.
+      if (drag.current) stopDrag(true);
       if (grab?.id === item.id) drop();
-      else pick(item, index);
+      else if (grab) {
+        // O item pego ficou para trás (o foco saiu sem soltar): volta ao lugar e o novo é pego.
+        const original = grab.snapshot;
+        cancelGrab(false);
+        setGrab({ id: item.id, from: original.findIndex((entry) => entry.id === item.id), snapshot: original });
+        setLive(m.picked(item.label, original.findIndex((entry) => entry.id === item.id) + 1, original.length));
+      } else pick(item, index);
       return;
     }
     if (grab?.id !== item.id) return;
@@ -184,6 +204,8 @@ export const SortableList = forwardRef<HTMLUListElement, SortableListProps>(func
     setDragId(null);
     setDropAt(null);
     if (!d.active) return;
+    // Só um arraste que terminou solta um clique depois; um cancelado não.
+    dragged.current = !cancelled;
     const item = order[d.from];
     if (cancelled) {
       setLive(m.cancelled(item.label, d.from + 1, order.length));
@@ -199,8 +221,15 @@ export const SortableList = forwardRef<HTMLUListElement, SortableListProps>(func
   };
 
   const pointerDown = (event: PointerEvent<HTMLButtonElement>, item: SortableItem, index: number) => {
+    dragged.current = false;
+    keyClick.current = false;
+    // Com um item pego, o toque em uma alça é o destino, não um arraste: o foco que sai não cancela.
+    if (grab) {
+      placing.current = event.button === 0;
+      return;
+    }
+    placing.current = false;
     if (disabled || item.disabled || event.button !== 0 || !event.isPrimary) return;
-    if (grab) cancelGrab(false);
     event.preventDefault();
     event.currentTarget.focus({ preventScroll: true });
     const scroller = scrollParent(event.currentTarget, horizontal);
@@ -223,6 +252,11 @@ export const SortableList = forwardRef<HTMLUListElement, SortableListProps>(func
   const pointerMove = (event: PointerEvent<HTMLButtonElement>) => {
     const d = drag.current;
     if (!d || event.pointerId !== d.pointerId) return;
+    // Pegou pelo teclado com o botão preso: o ponteiro não arrasta mais.
+    if (grab) {
+      stopDrag(true);
+      return;
+    }
     d.x = event.clientX;
     d.y = event.clientY;
     if (!d.active) {
@@ -266,6 +300,35 @@ export const SortableList = forwardRef<HTMLUListElement, SortableListProps>(func
     return () => view.cancelAnimationFrame(frame);
   });
 
+  const tap = (item: SortableItem, index: number) => {
+    // O clique que vem do teclado já passou por `keys`; o que sobra de um arraste não conta. Um clique
+    // de tecnologia assistiva, sem tecla nem ponteiro, vale como toque.
+    const fromKey = keyClick.current;
+    const wasDrag = dragged.current;
+    keyClick.current = false;
+    dragged.current = false;
+    placing.current = false;
+    if (fromKey || wasDrag || disabled || item.disabled) return;
+    if (!grab) {
+      pick(item, index);
+      return;
+    }
+    if (grab.id === item.id) {
+      drop();
+      return;
+    }
+    const from = order.findIndex((entry) => entry.id === grab.id);
+    const next = order.slice();
+    const [moved] = next.splice(from, 1);
+    next.splice(index, 0, moved);
+    moving.current = true;
+    refocus.current = moved.id;
+    setOrder(next);
+    setGrab(null);
+    setLive(m.dropped(moved.label, index + 1, next.length));
+    finish(next, moved.id, grab.from);
+  };
+
   const others = dragId ? order.filter((item) => item.id !== dragId) : [];
   const markerFor = (id: string): "before" | "after" | undefined => {
     if (dropAt === null || !dragId) return undefined;
@@ -305,12 +368,23 @@ export const SortableList = forwardRef<HTMLUListElement, SortableListProps>(func
                 aria-disabled={locked || undefined}
                 onKeyDown={(event) => keys(event, item, index)}
                 onBlur={() => {
-                  if (grab?.id === item.id && !moving.current) cancelGrab(false);
+                  keyClick.current = false;
+                  if (grab?.id === item.id && !moving.current && !placing.current) cancelGrab(false);
+                }}
+                onClick={() => tap(item, index)}
+                onKeyUp={(event) => {
+                  if (event.key === " " || event.key === "Enter") setTimeout(() => (keyClick.current = false));
                 }}
                 onPointerDown={(event) => pointerDown(event, item, index)}
                 onPointerMove={pointerMove}
                 onPointerUp={() => stopDrag(false)}
-                onPointerCancel={() => stopDrag(true)}
+                onPointerCancel={() => {
+                  if (placing.current) {
+                    placing.current = false;
+                    cancelGrab(false);
+                  }
+                  stopDrag(true);
+                }}
                 onLostPointerCapture={() => drag.current && stopDrag(false)}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">

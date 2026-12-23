@@ -17,6 +17,8 @@ export interface PropertyActionGroupProps extends Omit<HTMLAttributes<HTMLDivEle
   disabledActions?: PropertyAction[];
   statusMessage?: ReactNode;
   labels?: Partial<Record<PropertyAction, string>>;
+  /** Which buttons show, always in the order reject, save, visit. Leave out "save" for a yes or no decision. */
+  actions?: PropertyAction[];
 }
 
 const icons: Record<PropertyAction, ReactNode> = {
@@ -40,13 +42,14 @@ export function PropertyActionGroup({
   disabledActions = [],
   statusMessage,
   labels: labelOverrides,
+  actions: shown,
   className,
   ...rest
 }: PropertyActionGroupProps) {
   const m = useComponentMessages("propertyActionGroup", enMessages.propertyActionGroup);
   const decisionLabels = useDecisionLabels();
   const labels = { ...decisionLabels, ...Object.fromEntries(Object.entries(labelOverrides ?? {}).filter(([, value]) => value !== undefined)) };
-  const actions: PropertyAction[] = ["reject", "save", "visit"];
+  const actions = (["reject", "save", "visit"] as PropertyAction[]).filter((action) => !shown || shown.includes(action));
   const unavailable = state === "unavailable";
 
   function buttonStatus(action: PropertyAction): ButtonStatus {
@@ -93,17 +96,20 @@ export function PropertyActionGroup({
 }
 
 export type DecisionAction = "reject" | "save" | "select";
-export interface DecisionActionsProps extends Omit<PropertyActionGroupProps, "activeAction" | "onAction" | "disabledActions" | "labels"> {
+export interface DecisionActionsProps extends Omit<PropertyActionGroupProps, "activeAction" | "onAction" | "disabledActions" | "labels" | "actions"> {
   activeAction?: DecisionAction;
   onAction?: (action: DecisionAction) => void;
   disabledActions?: DecisionAction[];
   labels?: Partial<Record<DecisionAction, string>>;
+  /** Which buttons show, always in the order reject, save, select. Leave out "save" for a yes or no decision. */
+  actions?: DecisionAction[];
 }
 /** Maps the legacy event name without changing existing consumers. */
-export function DecisionActions({ activeAction, onAction, disabledActions, labels, ...rest }: DecisionActionsProps) {
+export function DecisionActions({ activeAction, onAction, disabledActions, labels, actions, ...rest }: DecisionActionsProps) {
   return <PropertyActionGroup {...rest}
     activeAction={activeAction === "select" ? "visit" : activeAction}
     disabledActions={disabledActions?.map(action => action === "select" ? "visit" : action)}
     labels={labels ? { reject: labels.reject, save: labels.save, visit: labels.select } : undefined}
+    actions={actions?.map(action => action === "select" ? "visit" : action)}
     onAction={action => onAction?.(action === "visit" ? "select" : action)} />;
 }

@@ -22,7 +22,7 @@
   font-size: 22px;
   font-weight: var(--weight-semi);
   background: var(--surface, var(--surface-container-low));
-  border: var(--control-border-width, 1px) solid var(--line, var(--surface-container-high));
+  border: var(--control-border-width, 1px) solid var(--field-border, var(--line, var(--surface-container-high)));
   color: var(--ink-1, var(--on-surface));
   border-radius: var(--radius-default);
   outline: 0;

@@ -6,7 +6,7 @@
   overflow: auto;
   /* Cabeçalho fixo: a célula focada não some embaixo dele. */
   scroll-padding-top: calc(var(--data-grid-row-height, 40px) + 2px);
-  scroll-padding-left: var(--space-2);
+  scroll-padding-inline-start: var(--space-2);
 }
 .grid {
   border-collapse: separate;
@@ -32,11 +32,11 @@
   user-select: none;
   -webkit-user-select: none;
   background: var(--surface);
-  border-right: 1px solid var(--line-soft);
+  border-inline-end: 1px solid var(--line-soft);
   outline: none;
 }
 .cell:last-child {
-  border-right: 0;
+  border-inline-end: 0;
 }
 .grid tbody tr:last-child .cell {
   border-bottom: 0;
@@ -44,7 +44,7 @@
 .grid[data-sticky-first] .th:first-child,
 .grid[data-sticky-first] .cell:first-child {
   position: sticky;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 1;
   box-shadow: 1px 0 0 var(--line);
 }
@@ -84,7 +84,7 @@
   content: "";
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   border-style: solid;
   border-width: 0 8px 8px 0;
   border-color: transparent var(--critical) transparent transparent;

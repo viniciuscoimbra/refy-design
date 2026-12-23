@@ -157,3 +157,15 @@ export const RenderLinkInjetado: Story = {
     );
   },
 };
+
+/** Sections on one screen, without routes: `onChange` marks the item and returns its `href`. */
+export const SecoesSemRota: Story = {
+  name: "Sections without routes",
+  render: () => {
+    const [section, setSection] = useState("#account");
+    return <div style={{ display: "flex", gap: 24, maxWidth: "100%" }}>
+      <div style={{ width: 240 }}><SettingsSubnav groups={GROUPS} defaultActiveHref="#account" onChange={setSection} /></div>
+      <p role="status">Panel: {GROUPS.flatMap((group) => group.items).find((item) => item.href === section)?.label}</p>
+    </div>;
+  },
+};

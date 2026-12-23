@@ -24,6 +24,8 @@ export interface MessageCoreProps {
   time?: string;
   side?: "start" | "end";
   children: ReactNode;
+  /** What sits under the bubble, aligned to it, such as Reactions or message actions. */
+  footer?: ReactNode;
 }
 
 /** Props for the MessageScroller log. */
@@ -80,6 +82,8 @@ export interface PlanCardCoreProps {
   currentLabel?: string;
   highlighted?: boolean;
   highlightLabel?: string;
+  /** Imagem ou capa no topo do cartão, encostada nas bordas, como uma foto 1:1 do plano. */
+  media?: ReactNode;
 }
 
 /** Props for the DangerZone container. */
@@ -95,4 +99,6 @@ export interface DangerZoneRowCoreProps {
   actionLabel: ReactNode;
   onConfirm?: () => void;
   disabled?: boolean;
+  /** Variante do botão. "secondary" para ação que se desfaz, como arquivar. Padrão "danger". */
+  actionVariant?: "danger" | "secondary";
 }

@@ -17,7 +17,7 @@ export type { GuestCategory, GuestCategoryId, GuestCounts };
 /** Props for the GuestPicker component. */
 export interface GuestPickerProps extends GuestPickerCoreProps, Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {}
 
-type PluralForms = (typeof enMessages.guestPicker.units)[keyof typeof enMessages.guestPicker.units];
+type PluralForms = { zero?: string; one?: string; two?: string; few?: string; many?: string; other: string };
 
 /** "2 adultos", "1 criança": número e palavra no plural certo do idioma (Intl.PluralRules). */
 function usePlural() {
@@ -25,7 +25,7 @@ function usePlural() {
   return useMemo(() => {
     const rules = new Intl.PluralRules(locale);
     const number = new Intl.NumberFormat(locale);
-    return (n: number, forms: PluralForms) => `${number.format(n)} ${forms[rules.select(n)] ?? forms.other}`;
+    return (n: number, forms: PluralForms) => `${number.format(n)} ${(forms as Record<string, string>)[rules.select(n)] ?? forms.other}`;
   }, [locale]);
 }
 
@@ -50,9 +50,11 @@ export const GuestPicker = forwardRef<HTMLDivElement, GuestPickerProps>(function
   const rules = { requireAdult, maxTotal };
   const name = label ?? m.label;
 
-  const summary = categories.filter((c) => counts[c.id] > 0).map((c) => plural(counts[c.id], m.units[c.id])).join(", ") || m.empty;
+  const units = m.units as Record<string, PluralForms | undefined>;
+  const unitOf = (c: (typeof categories)[number]) => c.unit ?? units[c.id] ?? { one: c.label ?? c.id, other: c.label ?? c.id };
+  const summary = categories.filter((c) => counts[c.id] > 0).map((c) => plural(counts[c.id], unitOf(c))).join(", ") || m.empty;
 
-  const change = (category: GuestCategoryId, next: number | null) => {
+  const change = (category: string, next: number | null) => {
     const row = categories.find((c) => c.id === category)!;
     const result = setGuestCount(category, next ?? row.min, categories, counts, rules);
     if (result.counts[category] === counts[category] && !result.adultAdded) return;
@@ -77,7 +79,7 @@ export const GuestPicker = forwardRef<HTMLDivElement, GuestPickerProps>(function
   const panel = (
     <div className={styles.panel}>
       {categories.map((c) => {
-        const text = m.categories[c.id];
+        const text = (m.categories as Record<string, { label: string; description: string } | undefined>)[c.id] ?? { label: c.id, description: "" };
         const bounds = guestBounds(c, categories, counts, rules);
         const rowName = c.label ?? text.label;
         return (

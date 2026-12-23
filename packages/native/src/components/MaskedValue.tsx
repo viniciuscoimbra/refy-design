@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { ViewProps } from "react-native";
-import Svg, { Circle, Path } from "react-native-svg";
+import Svg, { Circle, Path, Rect } from "react-native-svg";
 import type { MaskedValueCoreProps, MaskedValueGroupCoreProps, MaskedValueSize } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { hitSlopFor } from "../primitives";
@@ -55,6 +55,27 @@ function EyeButton({ label, visible, onToggle, size }: { label: string; visible:
   );
 }
 
+/** Botão de copiar: o app copia em `onCopy` (React Native não traz área de transferência). */
+function CopyButton({ label, size, onCopy }: { label: string; size: MaskedValueSize; onCopy: () => void }) {
+  const t = useRefy();
+  const [done, setDone] = useState(false);
+  const box = size === "lg" ? 36 : 28;
+  const icon = size === "lg" ? 22 : 18;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={done ? "Copiado" : `Copiar ${label}`}
+      hitSlop={hitSlopFor(box, box)}
+      onPress={() => { onCopy(); setDone(true); setTimeout(() => setDone(false), 2000); }}
+      style={({ pressed }) => ({ width: box, height: box, alignItems: "center", justifyContent: "center", borderRadius: t.pick<number>("--radius-sm", 6), backgroundColor: pressed ? t.pick<string>("--surface-2") : "transparent" })}
+    >
+      <Svg width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke={t.pick<string>("--ink-2")} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+        {done ? <Path d="m5 12 5 5L20 7" /> : <><Rect x={9} y={9} width={11} height={11} rx={2} /><Path d="M5 15V5a2 2 0 0 1 2-2h8" /></>}
+      </Svg>
+    </Pressable>
+  );
+}
+
 /**
  * Valor sensível com botão de olho. Oculto, mostra a máscara ("R$ ••••") e o leitor de tela ouve
  * "Valor oculto"; o valor não é desenhado. O olho é `togglebutton` com `checked` e nome fixo
@@ -62,7 +83,7 @@ function EyeButton({ label, visible, onToggle, size }: { label: string; visible:
  * reservam a largura do maior estado, em dígitos tabulares.
  */
 export function MaskedValue({
-  value, currency, formatOptions, label, visible: visibleProp, defaultVisible = false, onVisibleChange, mask, toggle, size = "md",
+  value, currency, formatOptions, label, visible: visibleProp, defaultVisible = false, onVisibleChange, mask, toggle, size = "md", copyable = false, onCopy,
   locale = "pt-BR", style, ...rest
 }: MaskedValueProps) {
   const t = useRefy();
@@ -95,6 +116,7 @@ export function MaskedValue({
         </View>
       </View>
       {showToggle ? <EyeButton label={label} visible={visible} onToggle={flip} size={size} /> : null}
+      {copyable && onCopy ? <CopyButton label={label} size={size} onCopy={() => onCopy(formatted.text)} /> : null}
     </View>
   );
 }

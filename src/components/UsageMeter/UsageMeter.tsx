@@ -27,6 +27,8 @@ export interface UsageMeterProps extends HTMLAttributes<HTMLDivElement> {
   criticalAt?: number;
   /** Bar height (passed to ProgressBar). */
   size?: "sm" | "md";
+  /** `fraction` (default) writes "used / limit" and the unit. `percent` writes only the share of the limit, such as "42%" for CPU load. */
+  display?: "fraction" | "percent";
 }
 
 /** Props for the UsageMeterGroup list wrapper. */
@@ -49,6 +51,7 @@ export function UsageMeter({
   warnAt = 80,
   criticalAt = 100,
   size = "md",
+  display = "fraction",
   className,
   ...rest
 }: UsageMeterProps) {
@@ -59,14 +62,21 @@ export function UsageMeter({
   const tone = usageTone(percent, warnAt, criticalAt);
   const usedText = formatValue(used);
   const limitText = formatValue(limit);
+  const percentText = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(percent / 100);
   return (
     <div className={cn(styles.meter, className)} {...rest}>
       <div className={styles.head}>
         <span className={styles.label}>{label}</span>
         <span className={cn(styles.value, styles[`value-${tone}`])}>
-          <span className={styles.used}>{usedText}</span>
-          <span className={styles.limit}> / {limitText}</span>
-          {unit && <span className={styles.unit}> {unit}</span>}
+          {display === "percent" ? (
+            <span className={styles.used}>{percentText}</span>
+          ) : (
+            <>
+              <span className={styles.used}>{usedText}</span>
+              <span className={styles.limit}> / {limitText}</span>
+              {unit && <span className={styles.unit}> {unit}</span>}
+            </>
+          )}
         </span>
       </div>
       <ProgressBar
@@ -74,7 +84,7 @@ export function UsageMeter({
         tone={tone}
         size={size}
         aria-label={typeof label === "string" ? label : undefined}
-        aria-valuetext={`${usedText} ${m.of} ${limitText}${typeof unit === "string" ? ` ${unit}` : ""}`}
+        aria-valuetext={display === "percent" ? percentText : `${usedText} ${m.of} ${limitText}${typeof unit === "string" ? ` ${unit}` : ""}`}
       />
       {meta && <div className={styles.meta}>{meta}</div>}
     </div>

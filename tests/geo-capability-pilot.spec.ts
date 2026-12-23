@@ -77,7 +77,7 @@ for (const mode of ["light"])
       await expect(summary).toContainText("Vila Clóris");
       await expect(
         page.getByRole("button", {
-          name: "Remove Vila Clóris from the search",
+          name: "Included: Vila Clóris. Remove from the search",
           exact: true,
         }),
       ).toBeVisible();
@@ -85,7 +85,7 @@ for (const mode of ["light"])
       // Textual control updates the same drawn state.
       await page
         .getByRole("button", {
-          name: "Remove Vila Clóris from the search",
+          name: "Included: Vila Clóris. Remove from the search",
           exact: true,
         })
         .click();
@@ -128,7 +128,7 @@ for (const mode of ["light"])
       await expect(radius).toHaveAttribute("aria-valuenow", "5");
       await expect(
         page.getByRole("button", {
-          name: "Add Pampulha to the search",
+          name: "Include Pampulha in the search",
           exact: true,
         }),
       ).toBeVisible();
@@ -139,7 +139,7 @@ for (const mode of ["light"])
       await expect(summary).toContainText("Pampulha");
       await expect(
         page.getByRole("button", {
-          name: "Remove Pampulha from the search",
+          name: "Included: Pampulha. Remove from the search",
           exact: true,
         }),
       ).toBeVisible();
@@ -193,7 +193,7 @@ for (const mode of ["light"])
       ).toBeVisible();
       await page
         .getByRole("button", {
-          name: "Add Vila Clóris to the search",
+          name: "Include Vila Clóris in the search",
           exact: true,
         })
         .click();

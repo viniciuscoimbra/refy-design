@@ -112,12 +112,6 @@
           "description": "Button size. \"sm\" fits a dense chat. Default \"md\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -160,12 +154,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -177,6 +165,58 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Reaction",
+      "description": "One reaction: an emoji, how many people used it and whether the current person did.",
+      "fields": [
+        {
+          "name": "emoji",
+          "type": "string",
+          "required": true,
+          "description": "The emoji itself. Also the id returned by `onToggle`."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": true,
+          "description": "How many people reacted with it."
+        },
+        {
+          "name": "reacted",
+          "type": "boolean",
+          "required": false,
+          "description": "The current person reacted with it. The button shows as pressed."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Name read instead of the emoji, e.g. \"thumbs up\"."
+        },
+        {
+          "name": "users",
+          "type": "string[]",
+          "required": false,
+          "description": "Who reacted, for the tooltip: \"Ana, Bruno and 3 more\"."
+        }
+      ]
+    },
+    {
+      "name": "ReactionsPicker",
+      "values": [
+        "\"grid\"",
+        "\"full\""
+      ]
+    },
+    {
+      "name": "ReactionsSize",
+      "values": [
+        "\"sm\"",
+        "\"md\""
       ]
     }
   ],

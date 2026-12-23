@@ -76,7 +76,7 @@ export const SemIcones: Story = {
       { id: "billing", label: "Billing" },
       { id: "team", label: "Team" },
       { type: "separator" },
-      { id: "logout", label: "Sign out", danger: true },
+      { id: "logout", label: "Sign out", tone: "danger" },
     ],
   },
 };

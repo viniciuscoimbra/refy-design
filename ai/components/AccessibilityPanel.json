@@ -1,0 +1,338 @@
+{
+  "id": "AccessibilityPanel",
+  "description": "Reading comfort for the whole page: text size, spacing, readable font, high contrast, color filters, reading mode and read aloud, saved in the browser and applied before the first paint.",
+  "usage": {
+    "howToUse": [
+      "Use it for reading comfort on top of the WCAG floor the components already meet: text size, spacing, a readable font, high contrast, color filters, reading mode and read aloud.",
+      "Put it where people look for settings: a Drawer opened by an \"Accessibility\" button in the header, or a settings page. It applies to the whole page and saves in this browser under `storageKey`; panels with the same key share the settings. `null` saves nothing. Controlled with `value`, it applies but does not save: call `saveComfort`.",
+      "Add `<script dangerouslySetInnerHTML={{ __html: comfortBootScript() }} />` to `<head>` so saved settings apply before the first paint, with no flash, and `suppressHydrationWarning` on `<html>`, because the script adds attributes to it.",
+      "Text size multiplies the theme text tokens (`--text-*`), so text grows and the layout reflows; positions measured by script stay right. High contrast and the readable font swap theme tokens; the color filters sit on `<html>`, so fixed layers keep their place. Photos and videos keep their colors when the page inverts.",
+      "Show only what your product needs with `switches`, `profiles` and `saturation`. \"Read aloud\" uses the browser's speech and only shows where the browser has it; it reads the selection, else `readTarget`, else `<main>`.",
+      "Mark decorative blocks with `data-refy-reading=\"hide\"` so reading mode hides them.",
+      "`vlibras` shows the Libras option, which opens VLibras, the Brazilian government's Portuguese to Brazilian Sign Language translator. Its script comes from vlibras.gov.br only when the person picks Libras; `{ src }` loads your own copy, with the widget files next to it. In a Drawer, close it in `onLibrasOpen`, or the widget stays behind it. Mention VLibras in your privacy policy. With a Content-Security-Policy, allow `https://vlibras.gov.br` in `script-src` and in `frame-src`, where the interpreter runs, and in `font-src` together with `https://cdn.jsdelivr.net`, where its font comes from."
+    ],
+    "alternatives": [
+      "The light and dark choice of the theme: ThemeProvider `mode`.",
+      "A settings page with your own preferences: SettingsSubnav with Switch and Segmented."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Goes through the profiles, the text size, the saturation, each switch and the buttons."
+      },
+      {
+        "keys": "`←` / `→`",
+        "action": "Moves the text size and the saturation."
+      },
+      {
+        "keys": "`Space`",
+        "action": "Turns a switch or a profile on and off."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "AccessibilityPanel",
+  "selected": "Padrao",
+  "import": "import { AccessibilityPanel } from '@refy-design/web';",
+  "composition": [
+    "Button",
+    "COMFORT_DEFAULTS",
+    "COMFORT_PROFILES",
+    "Segmented",
+    "Switch"
+  ],
+  "api": [
+    {
+      "name": "AccessibilityPanel",
+      "props": [
+        {
+          "name": "value",
+          "type": "ComfortSettings | undefined",
+          "required": false,
+          "description": "Settings (controlled). The panel applies them to the page but saves nothing: save with `saveComfort`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "ComfortSettings | undefined",
+          "required": false,
+          "description": "Initial settings when `storageKey` is `null`. With a key, the panel shows what this browser saved."
+        },
+        {
+          "name": "onChange",
+          "type": "((settings: ComfortSettings) => void) | undefined",
+          "required": false,
+          "description": "Called with the new settings on every change."
+        },
+        {
+          "name": "storageKey",
+          "defaultValue": "\"refy-comfort\"",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "localStorage key; `null` saves nothing. Default: `\"refy-comfort\"`."
+        },
+        {
+          "name": "switches",
+          "defaultValue": "SWITCHES",
+          "type": "AccessibilityPanelSwitch[] | undefined",
+          "required": false,
+          "description": "Switches to show. Default: all."
+        },
+        {
+          "name": "profiles",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the profiles row. Default: true."
+        },
+        {
+          "name": "saturation",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the saturation control. Default: true."
+        },
+        {
+          "name": "readTarget",
+          "type": "(() => HTMLElement | null) | undefined",
+          "required": false,
+          "description": "What \"Read aloud\" reads when nothing is selected. Default: the page's `<main>`."
+        },
+        {
+          "name": "vlibras",
+          "defaultValue": "false",
+          "type": "boolean | { src?: string | undefined; } | undefined",
+          "required": false,
+          "description": "Shows the Libras option, which opens the VLibras widget (Brazilian Sign Language, a government service). Off by default: the widget comes from vlibras.gov.br, and nothing is requested until the person picks it. Pass `{ src }` to load your own copy; the widget files must sit next to the script. One VLibras per page: the first `src` loaded wins."
+        },
+        {
+          "name": "onLibrasOpen",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called after the VLibras widget opens. In a Drawer, close the drawer here, or the widget stays behind it."
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Panel heading. Default: \"Accessibility\" in the page language."
+        },
+        {
+          "name": "headingLevel",
+          "defaultValue": "2",
+          "type": "4 | 2 | 3 | undefined",
+          "required": false,
+          "description": "Heading level. Default: 2."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AccessibilityPanelSwitch",
+      "description": "Switches the panel can show; the order here is the order on screen.",
+      "values": [
+        "\"spacing\"",
+        "\"readableFont\"",
+        "\"alignStart\"",
+        "\"highContrast\"",
+        "\"grayscale\"",
+        "\"invert\"",
+        "\"readingMode\"",
+        "\"reduceMotion\""
+      ]
+    },
+    {
+      "name": "ComfortSaturation",
+      "description": "Color saturation.",
+      "values": [
+        "\"normal\"",
+        "\"low\"",
+        "\"high\""
+      ]
+    },
+    {
+      "name": "ComfortSettings",
+      "description": "Reading comfort settings. Every one is off by default.",
+      "fields": [
+        {
+          "name": "textScale",
+          "type": "ComfortTextScale",
+          "required": true,
+          "description": "Text size, as a percentage of the page. Scales the whole page, like the browser zoom."
+        },
+        {
+          "name": "spacing",
+          "type": "boolean",
+          "required": true,
+          "description": "WCAG 1.4.12 text spacing: line height 1.5, paragraph gap 2×, letters 0.12em, words 0.16em."
+        },
+        {
+          "name": "readableFont",
+          "type": "boolean",
+          "required": true,
+          "description": "Readable font: Atkinson Hyperlegible or OpenDyslexic when installed, else Verdana."
+        },
+        {
+          "name": "alignStart",
+          "type": "boolean",
+          "required": true,
+          "description": "Prose aligned to the start of the line, never justified or centered."
+        },
+        {
+          "name": "highContrast",
+          "type": "boolean",
+          "required": true,
+          "description": "Secondary text and borders take the strongest theme ink."
+        },
+        {
+          "name": "grayscale",
+          "type": "boolean",
+          "required": true,
+          "description": "Whole page in shades of gray."
+        },
+        {
+          "name": "saturation",
+          "type": "ComfortSaturation",
+          "required": true,
+          "description": "Color saturation."
+        },
+        {
+          "name": "invert",
+          "type": "boolean",
+          "required": true,
+          "description": "Inverted colors; photos and videos keep theirs."
+        },
+        {
+          "name": "readingMode",
+          "type": "boolean",
+          "required": true,
+          "description": "Reading mode: lines up to 70 characters, links underlined and no animation."
+        },
+        {
+          "name": "reduceMotion",
+          "type": "boolean",
+          "required": true,
+          "description": "No animation or transition."
+        }
+      ]
+    },
+    {
+      "name": "ComfortTextScale",
+      "description": "Text size steps, as a percentage of the page.",
+      "values": [
+        "100",
+        "115",
+        "130",
+        "150"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "The panel next to content, saving nothing (the story does not touch this browser's settings).",
+      "code": "import { AccessibilityPanel } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst article = (\n  <main style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 640 }}>\n    <h1 style={{ margin: 0, fontSize: 'var(--text-h3)' }}>Opening hours</h1>\n    <p style={{ margin: 0, textAlign: 'justify' }}>\n      The library opens from Monday to Friday, 8 am to 8 pm, and on Saturdays until\n      noon. Books can be returned at any branch, and the drop box by the main door takes\n      returns after hours.\n    </p>\n    <p style={{ margin: 0, color: 'var(--ink-3)' }}>Last updated in March.</p>\n    <a href=\"#hours\" style={{ color: 'var(--primary-ink, var(--primary))' }}>\n      See the holiday calendar\n    </a>\n  </main>\n);\nexport function Example() {\n  const args: Pick<ComponentProps<typeof AccessibilityPanel>, 'storageKey'> = {\n    storageKey: null,\n  };\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: 'minmax(0, 1fr) 320px',\n        gap: 'var(--space-6)',\n        alignItems: 'start',\n      }}\n    >\n      {article}\n      <AccessibilityPanel {...args} />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Salvo",
+      "label": "Saved in the browser",
+      "description": "Saves in this browser under its own key: reload the story and the choices come back.",
+      "code": "import { AccessibilityPanel } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst article = (\n  <main style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 640 }}>\n    <h1 style={{ margin: 0, fontSize: 'var(--text-h3)' }}>Opening hours</h1>\n    <p style={{ margin: 0, textAlign: 'justify' }}>\n      The library opens from Monday to Friday, 8 am to 8 pm, and on Saturdays until\n      noon. Books can be returned at any branch, and the drop box by the main door takes\n      returns after hours.\n    </p>\n    <p style={{ margin: 0, color: 'var(--ink-3)' }}>Last updated in March.</p>\n    <a href=\"#hours\" style={{ color: 'var(--primary-ink, var(--primary))' }}>\n      See the holiday calendar\n    </a>\n  </main>\n);\nexport function Example() {\n  const args: Pick<ComponentProps<typeof AccessibilityPanel>, 'storageKey'> = {\n    storageKey: 'refy-comfort-story',\n  };\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: 'minmax(0, 1fr) 320px',\n        gap: 'var(--space-6)',\n        alignItems: 'start',\n      }}\n    >\n      {article}\n      <AccessibilityPanel {...args} />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "NaGaveta",
+      "label": "In a drawer",
+      "description": "A button in the header opens the panel in a Drawer.",
+      "code": "import { AccessibilityPanel } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { Drawer } from '@refy-design/web';\nimport { useState } from 'react';\nconst article = (\n  <main style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 640 }}>\n    <h1 style={{ margin: 0, fontSize: 'var(--text-h3)' }}>Opening hours</h1>\n    <p style={{ margin: 0, textAlign: 'justify' }}>\n      The library opens from Monday to Friday, 8 am to 8 pm, and on Saturdays until\n      noon. Books can be returned at any branch, and the drop box by the main door takes\n      returns after hours.\n    </p>\n    <p style={{ margin: 0, color: 'var(--ink-3)' }}>Last updated in March.</p>\n    <a href=\"#hours\" style={{ color: 'var(--primary-ink, var(--primary))' }}>\n      See the holiday calendar\n    </a>\n  </main>\n);\nfunction InDrawer() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Accessibility</Button>\n      <Drawer open={open} onOpenChange={setOpen} title=\"Accessibility\">\n        <AccessibilityPanel\n          storageKey={null}\n          title=\"Reading comfort\"\n          headingLevel={3}\n        />\n      </Drawer>\n      {article}\n    </>\n  );\n}\nexport function Example() {\n  return <InDrawer />;\n}"
+    },
+    {
+      "id": "ComLibras",
+      "label": "With Libras (VLibras)",
+      "description": "Libras on demand: the VLibras widget (a Brazilian government service) is downloaded from vlibras.gov.br only when the person picks it. Saves nothing here.",
+      "code": "import { AccessibilityPanel } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst article = (\n  <main style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 640 }}>\n    <h1 style={{ margin: 0, fontSize: 'var(--text-h3)' }}>Opening hours</h1>\n    <p style={{ margin: 0, textAlign: 'justify' }}>\n      The library opens from Monday to Friday, 8 am to 8 pm, and on Saturdays until\n      noon. Books can be returned at any branch, and the drop box by the main door takes\n      returns after hours.\n    </p>\n    <p style={{ margin: 0, color: 'var(--ink-3)' }}>Last updated in March.</p>\n    <a href=\"#hours\" style={{ color: 'var(--primary-ink, var(--primary))' }}>\n      See the holiday calendar\n    </a>\n  </main>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof AccessibilityPanel>,\n    'storageKey' | 'vlibras'\n  > = { storageKey: null, vlibras: true };\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: 'minmax(0, 1fr) 320px',\n        gap: 'var(--space-6)',\n        alignItems: 'start',\n      }}\n    >\n      {article}\n      <AccessibilityPanel {...args} />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Enxuto",
+      "label": "Trimmed",
+      "description": "Only what this product needs: no profiles, no saturation, three switches.",
+      "code": "import { AccessibilityPanel } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof AccessibilityPanel>,\n    'storageKey' | 'profiles' | 'saturation' | 'switches'\n  > = {\n    storageKey: null,\n    profiles: false,\n    saturation: false,\n    switches: ['spacing', 'readableFont', 'highContrast'],\n  };\n  return <AccessibilityPanel {...args} />;\n}"
+    },
+    {
+      "id": "Idiomas",
+      "label": "Languages",
+      "description": "Labels in Portuguese and Spanish come from LocaleProvider.",
+      "code": "import { AccessibilityPanel } from '@refy-design/web';\nimport { LocaleProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',\n        gap: 'var(--space-6)',\n      }}\n    >\n      <LocaleProvider locale=\"pt-BR\">\n        <AccessibilityPanel storageKey={null} />\n      </LocaleProvider>\n      <LocaleProvider locale=\"es\">\n        <AccessibilityPanel storageKey={null} />\n      </LocaleProvider>\n    </div>\n  );\n}"
+    }
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
+    ]
+  }
+}

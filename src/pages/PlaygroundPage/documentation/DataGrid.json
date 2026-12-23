@@ -130,12 +130,6 @@
           "description": "Height after which the rows scroll under the fixed header, e.g. 320 or \"50vh\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -192,6 +186,132 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "DataGridCellChange",
+      "description": "One cell that changed, as `onRowsChange` and `onCellChange` report it.",
+      "fields": [
+        {
+          "name": "rowId",
+          "type": "string",
+          "required": true,
+          "description": "Id of the row, from `getRowId`."
+        },
+        {
+          "name": "columnKey",
+          "type": "string",
+          "required": true,
+          "description": "Key of the column."
+        },
+        {
+          "name": "value",
+          "type": "DataGridCellValue",
+          "required": true,
+          "description": "New value."
+        },
+        {
+          "name": "previous",
+          "type": "DataGridCellValue",
+          "required": true,
+          "description": "Value before the change."
+        }
+      ]
+    },
+    {
+      "name": "DataGridCellValue",
+      "description": "Value stored in a cell: text, a number, true or false, a date as \"YYYY-MM-DD\", or `null` when empty.",
+      "definition": "string | number | boolean | null"
+    },
+    {
+      "name": "DataGridColumn",
+      "description": "One column of a DataGrid.",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "description": "Key of the value in each row, e.g. \"price\". Also identifies the column in changes."
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "required": true,
+          "description": "Header text, also the accessible name of the column and of the cell editor."
+        },
+        {
+          "name": "type",
+          "type": "DataGridColumnType",
+          "required": false,
+          "description": "Kind of data. Default \"text\"."
+        },
+        {
+          "name": "options",
+          "type": "DataGridOption[]",
+          "required": false,
+          "description": "Choices of a `select` column."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "description": "Column width in pixels. Without it the column takes its share of the space."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Cells of this column can be read, selected and copied, but not edited, cleared or pasted over."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "An empty value is an error."
+        },
+        {
+          "name": "format",
+          "type": "Intl.NumberFormatOptions",
+          "required": false,
+          "description": "Number format of a `number` column, in the page locale, e.g. `{ style: \"currency\", currency: \"USD\" }`."
+        },
+        {
+          "name": "validate",
+          "type": "(value: DataGridCellValue, row: Row) => string | null | undefined",
+          "required": false,
+          "description": "Checks a value before it is saved. Return the error message, or nothing when it is valid."
+        }
+      ]
+    },
+    {
+      "name": "DataGridColumnType",
+      "description": "Kind of data a DataGrid column holds. It sets how the cell shows, edits, pastes and validates its value.",
+      "values": [
+        "\"text\"",
+        "\"number\"",
+        "\"select\"",
+        "\"checkbox\"",
+        "\"date\""
+      ]
+    },
+    {
+      "name": "DataGridOption",
+      "description": "One choice of a `select` column.",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Value stored in the row."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Text shown in the cell and in the list. Pasting matches it as well as `value`."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",
@@ -235,6 +355,9 @@
     }
   ],
   "maturity": {
-    "state": "estavel"
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de IA no modelo forte"
+    ]
   }
 }

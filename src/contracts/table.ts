@@ -21,6 +21,9 @@ export interface TablePagination {
   onPageChange?: (page: number) => void;
 }
 
+/** Tom de uma linha inteira: os mesmos nomes do `Badge`. */
+export type TableRowTone = "success" | "info" | "warn" | "danger";
+
 /** Props for the Table component, sem `columns` (tipo da coluna muda em `width`). */
 export interface TableCoreProps<Row> {
   rows: Row[];
@@ -35,4 +38,14 @@ export interface TableCoreProps<Row> {
   loading?: boolean;
   error?: ReactNode;
   pagination?: TablePagination;
+  /** Põe uma caixa de marcar no começo de cada linha e uma no cabeçalho, que marca todas as linhas filtradas. */
+  selectable?: boolean;
+  /** Chaves (`rowKey`) das linhas marcadas, no modo controlado. */
+  selectedKeys?: string[];
+  /** Linhas marcadas de início, no modo não controlado. */
+  defaultSelectedKeys?: string[];
+  /** Recebe as chaves marcadas a cada mudança. */
+  onSelectionChange?: (keys: string[]) => void;
+  /** Tom da linha inteira, por exemplo `warn` para estoque baixo. Sem retorno, a linha fica neutra. */
+  rowTone?: (row: Row) => TableRowTone | undefined;
 }

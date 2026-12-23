@@ -99,6 +99,33 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "SegmentedOption",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -149,5 +176,24 @@
   ],
   "maturity": {
     "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "Switch a list's view between List and Grid, and the content changes.",
+      "A Day, Week and Month period filter above a sales number that changes with the period.",
+      "Choosing the Monthly or Yearly plan, with the plan price changing on switch."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
+    ]
   }
 }

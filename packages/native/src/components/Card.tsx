@@ -32,7 +32,7 @@ export function Card({ elevation = 0, padding = "md", tone = "default", children
   const white = t.pick<string>("--legacy-white", "#ffffff");
   const ink = t.pick<string>("--legacy-ink-1");
   const primary = t.pick<string>("--primary");
-  const pad = padding === "none" ? 0 : padding === "sm" ? t.pick<number>("--space-3") : t.pick<number>("--card-padding", "--space-5");
+  const pad = padding === "none" ? 0 : padding === "sm" ? t.pick<number>("--space-3") : padding === "lg" ? t.pick<number>("--space-8") : t.pick<number>("--card-padding", "--space-5");
   const shadow = elevation > 0 ? t.pick<string>(`--elev-${elevation}`) : undefined;
   // Vidro (web: Card.tsx): cartão fosco; o invertido tinge com a tinta escura.
   const glass = useMaterial() === "glass";

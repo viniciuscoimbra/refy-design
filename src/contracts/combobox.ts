@@ -44,6 +44,10 @@ export interface ComboboxCoreProps {
 export interface MultiselectOption {
   value: string;
   label: string;
+  /** Segunda linha na lista, como cargo ou e-mail. Também entra na busca. */
+  description?: string;
+  /** Foto ou iniciais na linha da lista, para escolher pessoas. */
+  avatar?: ComboboxOptionAvatar;
   disabled?: boolean;
 }
 

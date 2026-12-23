@@ -1,0 +1,167 @@
+{
+  "components": {
+    "BulkActionBar": {
+      "reason": "Centraliza com left: 50% e translate de -50%, que só fica no centro com o lado físico.",
+      "selectors": [
+        ".link::after"
+      ]
+    },
+    "Charts": {
+      "reason": "Gráficos D3 desenham o eixo x da esquerda para a direita em qualquer direção, como Carbon e Material.",
+      "selectors": [
+        ".tooltip"
+      ]
+    },
+    "Citation": {
+      "reason": "Centraliza com left: 50% e translate de -50%, que só fica no centro com o lado físico.",
+      "selectors": [
+        ".panel"
+      ]
+    },
+    "ColorField": {
+      "reason": "Centraliza com left: 50% e translate de -50%, que só fica no centro com o lado físico.",
+      "selectors": [
+        ".preset::after"
+      ]
+    },
+    "DeliveryTracker": {
+      "reason": "O mapa posiciona a rota por coordenada x calculada em JS; a legenda centraliza com left: 50%.",
+      "selectors": [
+        ".caption"
+      ]
+    },
+    "Drawer": {
+      "reason": "side=\"left\" e side=\"right\" são lados físicos da API; a borda acompanha o lado.",
+      "selectors": [
+        ".left",
+        ".right"
+      ]
+    },
+    "Gantt": {
+      "reason": "A linha do tempo e as barras vêm de posições em px calculadas em JS, do passado à esquerda ao futuro à direita.",
+      "selectors": [
+        ".nameCell",
+        ".unit",
+        ".unit:first-child",
+        ".todayLine",
+        ".arrows"
+      ]
+    },
+    "Matrix2x2": {
+      "reason": "Matriz de prioridade: os eixos e os pontos são coordenadas de gráfico, não fluxo de texto.",
+      "selectors": [
+        ".axisX",
+        ".axisY",
+        ".tl",
+        ".tr",
+        ".bl",
+        ".br"
+      ]
+    },
+    "Popover": {
+      "reason": "side=\"left\" e side=\"right\" são lados físicos da API; align=\"center\" centraliza com translate.",
+      "selectors": [
+        ".pop[data-side=\"right\"]",
+        ".pop[data-side=\"left\"]",
+        ".pop[data-side=\"bottom\"][data-align=\"center\"]"
+      ]
+    },
+    "PropertyMedia": {
+      "reason": "Setas e pontos da galeria seguem a rolagem horizontal da galeria; os pontos centralizam com translate.",
+      "selectors": [
+        ".previous",
+        ".next",
+        ".dots"
+      ]
+    },
+    "Range": {
+      "reason": "Faixa e alças posicionadas em JS por porcentagem a partir da esquerda; espelhar em RTL ainda falta.",
+      "selectors": [
+        ".track"
+      ]
+    },
+    "Segmented": {
+      "reason": "O indicador desliza para o offsetLeft medido em JS.",
+      "selectors": [
+        ".indicator"
+      ]
+    },
+    "Slider": {
+      "reason": "Trilho, preenchimento e alça posicionados em JS por porcentagem a partir da esquerda; espelhar em RTL ainda falta.",
+      "selectors": [
+        ".track",
+        ".fill"
+      ]
+    },
+    "Snackbar": {
+      "reason": "Centraliza com left: 50% e translate de -50%, que só fica no centro com o lado físico.",
+      "selectors": [
+        ".action::after"
+      ]
+    },
+    "StickyFooter": {
+      "reason": "Recebe a borda esquerda do conteúdo medida pelo AppShell em px.",
+      "selectors": [
+        ".fixed"
+      ]
+    },
+    "SwipeDeck": {
+      "reason": "Rejeitar fica à esquerda e visitar à direita porque são os sentidos do gesto de arrastar.",
+      "selectors": [
+        ".rejectLabel",
+        ".visitLabel",
+        ".saveLabel"
+      ]
+    },
+    "Switch": {
+      "reason": "O Material vidro posiciona a alça em porcentagem e o canvas desenha o trilho da esquerda para a direita; espelhar o vidro em RTL ainda falta.",
+      "selectors": [
+        ".glassThumb"
+      ]
+    },
+    "Table": {
+      "reason": "Centraliza com left: 50% e translate de -50%, que só fica no centro com o lado físico.",
+      "selectors": [
+        ".sortBtn::after"
+      ]
+    },
+    "Toast": {
+      "reason": "position=\"bottom-right\", \"bottom-left\" e \"top-right\" são cantos físicos da API; \"top-center\" centraliza com left: 50% e translate de -50%, que só fica no centro com o lado físico.",
+      "selectors": [
+        ".bottom_right",
+        ".bottom_left",
+        ".top_right",
+        ".top_center"
+      ]
+    },
+    "Tooltip": {
+      "reason": "side=\"left\" e side=\"right\" são lados físicos da API; topo e base centralizam com translate; o portal fixa a posição medida em px.",
+      "selectors": [
+        ".portal",
+        ".bubble[data-side=\"top\"]",
+        ".bubble[data-side=\"top\"]::after",
+        ".bubble[data-side=\"bottom\"]",
+        ".bubble[data-side=\"bottom\"]::after",
+        ".bubble[data-side=\"left\"]",
+        ".bubble[data-side=\"left\"]::after",
+        ".bubble[data-side=\"right\"]",
+        ".bubble[data-side=\"right\"]::after"
+      ]
+    },
+    "Video": {
+      "reason": "O botão de play centraliza com translate, e o triângulo tem ajuste ótico de 3 px para a direita.",
+      "selectors": [
+        ".play",
+        ".play svg"
+      ]
+    },
+    "WeekCalendar": {
+      "reason": "Colunas de dia e linha de agora vêm de porcentagens calculadas em JS; a alça centraliza com translate.",
+      "selectors": [
+        ".event",
+        ".handle::after",
+        ".now"
+      ]
+    }
+  }
+}

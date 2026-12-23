@@ -73,3 +73,13 @@ export const Isolado: Story = {
 };
 
 export const FluxoLocal = { name: "Local flow", render: () => <ToastExample /> };
+
+export const NoCentro: Story = {
+  name: "Bottom center",
+  args: { toasts: [], onDismiss: () => {} },
+  render: () => (
+    <div style={{ position: "relative", height: 200, transform: "translateZ(0)" }}>
+      <ToastRegion position="bottom-center" toasts={[{ id: "a", title: "Task completed", action: { label: "Undo", onClick: () => {} }, duration: null }]} onDismiss={() => {}} />
+    </div>
+  ),
+};

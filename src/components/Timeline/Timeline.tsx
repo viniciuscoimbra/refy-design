@@ -11,6 +11,7 @@ import { useLocale, useComponentMessages } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 export interface TimelineMilestone {
   id: string;
+  /** A `Date` or an ISO 8601 string (`"2026-12-22"`): the card shows its month, day and year. */
   timestamp: Date | string;
   title: ReactNode;
   description?: ReactNode;

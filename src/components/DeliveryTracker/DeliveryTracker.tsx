@@ -98,7 +98,7 @@ function MarkerLayer({ label, children }: { label: string; children: ReactNode }
  * A mudança de etapa ou de estado é anunciada uma vez numa região live educada.
  */
 export const DeliveryTracker = forwardRef<HTMLElement, DeliveryTrackerProps>(function DeliveryTracker(
-  { stages, current, status = "active", eta, note, map, onMarkerSelect, label: labelProp, locale: localeProp, timeZone, mapHeight = 240, className, ...rest },
+  { stages, current, status = "active", eta, note, map, onMarkerSelect, label: labelProp, locale: localeProp, timeZone, stageTimeFormat, mapHeight = 240, className, ...rest },
   ref,
 ) {
   const m = useComponentMessages("deliveryTracker", enMessages.deliveryTracker);
@@ -110,6 +110,11 @@ export const DeliveryTracker = forwardRef<HTMLElement, DeliveryTrackerProps>(fun
     const format = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone });
     return (value: Date) => format.format(value);
   }, [locale, timeZone]);
+  const stageTime = useMemo(() => {
+    if (!stageTimeFormat) return hour;
+    const format = new Intl.DateTimeFormat(locale, { ...stageTimeFormat, timeZone });
+    return (value: Date) => format.format(value);
+  }, [hour, locale, timeZone, stageTimeFormat]);
   const km = useMemo(() => {
     const format = new Intl.NumberFormat(locale, { style: "unit", unit: "kilometer", maximumFractionDigits: 1 });
     const meters = new Intl.NumberFormat(locale, { style: "unit", unit: "meter", maximumFractionDigits: 0 });
@@ -259,7 +264,7 @@ export const DeliveryTracker = forwardRef<HTMLElement, DeliveryTrackerProps>(fun
                 </span>
                 {time && (
                   <time className={styles.time} dateTime={time.toISOString()}>
-                    {hour(time)}
+                    {stageTime(time)}
                   </time>
                 )}
               </li>

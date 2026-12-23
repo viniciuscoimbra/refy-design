@@ -38,7 +38,7 @@ const purposeGroups = [
   [
     "feedback",
     "Confirmar estado do controle sem deslocar a página",
-    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap InlineEdit RichTextEditor InstallmentPicker MaskedValue KeyValueEditor",
+    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker SeatMap InlineEdit RichTextEditor InstallmentPicker MaskedValue KeyValueEditor AccessibilityPanel",
   ],
   [
     "navigation",

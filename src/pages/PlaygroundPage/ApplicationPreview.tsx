@@ -345,7 +345,7 @@ export function ApplicationPreview({
           cell: (r) => (
             <div className={styles.progress}>
               <span>{r.progress}%</span>
-              <ProgressBar value={r.progress} size="sm" />
+              <ProgressBar value={r.progress} size="sm" aria-label={`${tr("Progresso")}: ${r.name}`} />
             </div>
           ),
         },

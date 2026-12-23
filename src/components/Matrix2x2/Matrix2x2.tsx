@@ -39,6 +39,8 @@ export interface Matrix2x2Props {
   defaultSelectedId?: string | null;
   /** Fired when a point is clicked (or `null` when deselected). */
   onPointClick?: (point: MatrixPoint | null) => void;
+  /** Writes each point's `label` beside it. Points past 70% of the width get the name on their left. */
+  showLabels?: boolean;
   className?: string;
 }
 
@@ -62,6 +64,7 @@ export function Matrix2x2({
   selectedId,
   defaultSelectedId = null,
   onPointClick,
+  showLabels = false,
   className,
 }: Matrix2x2Props) {
   const m = useComponentMessages("matrix2x2", enMessages.matrix2x2);
@@ -84,7 +87,7 @@ export function Matrix2x2({
 
   return (
     <div className={cn(styles.block, className)}>
-      <div className={styles.canvas} role="img" aria-label={m.aria(yLabel, xLabel, points.length)}>
+      <div className={styles.canvas} role="group" aria-label={m.aria(yLabel, xLabel, points.length)}>
         <span className={cn(styles.axis, styles.axisX)} aria-hidden="true">{xLabel}</span>
         <span className={cn(styles.axis, styles.axisY)} aria-hidden="true">{yLabel}</span>
 
@@ -111,6 +114,17 @@ export function Matrix2x2({
             {i + 1}
           </button>
         ))}
+        {showLabels &&
+          points.map((point) => (
+            <span
+              key={`label-${point.id}`}
+              className={cn(styles.pointLabel, point.x > 70 && styles.pointLabelStart, selected === point.id && styles.pointLabelSelected)}
+              style={{ left: `${point.x}%`, bottom: `${point.y}%` }}
+              aria-hidden="true"
+            >
+              {point.label}
+            </span>
+          ))}
       </div>
       <div className={styles.legend} aria-hidden="true">
         <span>{legend[0]}</span>

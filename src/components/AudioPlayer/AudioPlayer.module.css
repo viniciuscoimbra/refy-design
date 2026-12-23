@@ -89,7 +89,25 @@
 .skip:hover {
   background: var(--surface-2, var(--surface-container-low));
 }
+.rate {
+  flex: 0 0 auto;
+  min-width: 40px;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: var(--surface-border-width, 1px) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--interface-detail-font, var(--font-mono));
+  font-size: var(--text-2xs);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.rate:hover {
+  background: var(--surface-2, var(--surface-container-low));
+}
 .play:focus-visible,
+.rate:focus-visible,
 .skip:focus-visible,
 .track:focus-visible {
   outline: var(--control-focus-outline, 2px solid var(--primary-ink));

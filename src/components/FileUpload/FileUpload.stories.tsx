@@ -42,3 +42,12 @@ export const Teclado: Story = { name: "Keyboard", args: { label: "Attach documen
 
 /** Explicit public state; it does not call external services. */
 export const Desabilitado: Story = { name: "Disabled", args: { disabled: true, label: "Upload unavailable", hint: "You need permission to add files." } };
+
+/** `maxFiles` caps the list; `fileProgress` gives each file its own bar during the upload. */
+export const LimiteEProgressoPorArquivo: Story = {
+  name: "File limit and progress per file",
+  render: (args) => {
+    const [files, setFiles] = useState(() => typeFiles());
+    return <FileUpload {...args} multiple maxFiles={3} files={files} onFilesChange={setFiles} state="uploading" fileProgress={[100, 45, undefined]} />;
+  },
+};

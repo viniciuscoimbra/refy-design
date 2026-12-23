@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { MouseEventHandler, ReactElement, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import styles from "./SettingsSubnav.module.css";
@@ -37,6 +38,8 @@ export interface SettingsSubnavProps {
   groups?: SettingsSubnavGroup[];
   /** `href` of the active item (gets `aria-current="page"`). */
   activeHref?: string;
+  /** Initial active item when uncontrolled: a click changes it on its own. */
+  defaultActiveHref?: string;
   /** `aria-label` of the `<nav>`. */
   label?: string;
   /**
@@ -47,6 +50,8 @@ Default: `<a {...p} />`.
   renderLink?: (item: SettingsSubnavItem, linkProps: SettingsSubnavLinkProps) => ReactElement;
   /** Fired on any item click (besides navigation). */
   onNavigate?: (item: SettingsSubnavItem) => void;
+  /** Switches sections on the same screen: with it, a click does not follow the link (Ctrl/Cmd-click still opens it), marks the item active and returns its `href`. Use with `activeHref` or `defaultActiveHref`. */
+  onChange?: (href: string, item: SettingsSubnavItem) => void;
   className?: string;
 }
 
@@ -62,14 +67,18 @@ Default: `<a {...p} />`.
 export function SettingsSubnav({
   items,
   groups,
-  activeHref,
+  activeHref: activeHrefProp,
+  defaultActiveHref,
   label: labelProp,
   renderLink,
   onNavigate,
+  onChange,
   className,
 }: SettingsSubnavProps) {
   const m = useComponentMessages("settingsSubnav", enMessages.settingsSubnav);
   const label = labelProp ?? m.label;
+  const [internalHref, setInternalHref] = useState(defaultActiveHref);
+  const activeHref = activeHrefProp ?? internalHref;
   const resolvedGroups: SettingsSubnavGroup[] = groups ?? (items ? [{ items }] : []);
 
   function renderItem(item: SettingsSubnavItem) {
@@ -78,7 +87,16 @@ export function SettingsSubnav({
       href: item.href,
       className: cn(styles.item, isActive && styles.active),
       "aria-current": isActive ? "page" : undefined,
-      onClick: onNavigate ? () => onNavigate(item) : undefined,
+      onClick:
+        onNavigate || onChange || defaultActiveHref !== undefined
+          ? (event) => {
+              onNavigate?.(item);
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+              if (onChange) event.preventDefault();
+              if (activeHrefProp === undefined) setInternalHref(item.href);
+              onChange?.(item.href, item);
+            }
+          : undefined,
       children: (
         <>
           {item.icon != null && (

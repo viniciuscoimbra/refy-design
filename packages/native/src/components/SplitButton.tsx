@@ -25,7 +25,7 @@ export function SplitButton({ label, variant = "secondary", menuAlign = "end", l
   const firstEnabled = options.findIndex((option) => !option.disabled);
   const [selectedId, setSelectedId] = useState(defaultOptionId ?? (firstEnabled >= 0 ? optionId(options[firstEnabled], firstEnabled) : undefined));
   const selected = options.find((option, index) => optionId(option, index) === selectedId || option.label === selectedId);
-  const entries: MenuEntry[] = options.map((option, index) => ({ id: optionId(option, index), label: option.label, meta: option.hint, disabled: option.disabled, danger: option.danger, onSelect: option.onSelect }));
+  const entries: MenuEntry[] = options.map((option, index) => ({ id: optionId(option, index), label: option.label, meta: option.hint, disabled: option.disabled, tone: option.tone ?? (option.danger ? "danger" : undefined), onSelect: option.onSelect }));
   const turn = useRef(new Animated.Value(isOpen ? 1 : 0)).current;
   useEffect(() => {
     const run = Animated.timing(turn, { toValue: isOpen ? 1 : 0, duration: reduced ? 0 : t.pick<number>("--duration-fast", 150), easing: Easing.bezier(...t.easing("--ease-emph")), useNativeDriver: true });

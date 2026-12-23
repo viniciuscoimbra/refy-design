@@ -14,7 +14,8 @@ test("desktop: trocar a variante muda o componente e o código", async ({ page }
   const panel = studio.getByRole("complementary", { name: "Personalizar" });
   const button = page.frameLocator("iframe").first().locator("button").first();
   const primary = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
-  await panel.getByRole("radio", { name: "danger", exact: true }).click();
+  // Com cinco variantes (primary, secondary, ghost, danger, link) o painel usa um Select, não rádios.
+  await panel.getByRole("combobox", { name: "variant", exact: true }).selectOption("danger");
   await expect(studio.getByRole("region", { name: "Código de Button" })).toContainText('variant="danger"');
   await expect(studio.getByRole("region", { name: "Código de Button" })).toContainText('from "@refy-design/web"');
   await expect.poll(() => button.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(primary);
@@ -42,7 +43,7 @@ test("celular: a gaveta abre pelo rodapé sem cobrir o componente", async ({ pag
   await expect(sheet).toBeVisible();
   const button = page.frameLocator("iframe").first().locator("button").first();
   const primary = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
-  await sheet.getByRole("radio", { name: "danger", exact: true }).click();
+  await sheet.getByRole("combobox", { name: "variant", exact: true }).selectOption("danger");
   await expect.poll(() => button.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(primary);
   const sheetBox = await sheet.boundingBox();
   const buttonBox = await button.boundingBox();

@@ -8,7 +8,8 @@ export type CardTone = "default" | "inverted";
 export interface CardCoreProps {
   /** Elevação da sombra (0–4). 0 = plano; 4 = overlay. */
   elevation?: 0 | 1 | 2 | 3 | 4;
-  padding?: "none" | "sm" | "md";
+  /** Inner spacing on the size scale used across the refy: "none", "sm", "md" (default) or "lg". */
+  padding?: "none" | "sm" | "md" | "lg";
   /**
    * Tom da superfície. `inverted` = superfície escura (tinta) com gradiente
    * radial da marca e tokens de texto invertidos no escopo do card — base dos

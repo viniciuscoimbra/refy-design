@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 export type FabSize = "md" | "lg";
 export type FabVariant = "primary" | "surface";
+export type FabPlacement = "inline" | "bottom-end" | "bottom-start";
 
 /** Props for the floating action button. */
 export interface FabCoreProps {
@@ -14,4 +15,6 @@ export interface FabCoreProps {
   extended?: boolean;
   size?: FabSize;
   variant?: FabVariant;
+  /** `inline` (padrão): fica onde foi posto. `bottom-end` e `bottom-start`: preso no canto de baixo da tela, acima da área segura, e não rola com o conteúdo. */
+  placement?: FabPlacement;
 }

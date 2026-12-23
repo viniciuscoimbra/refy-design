@@ -6,7 +6,8 @@
       "Use it to pick several options from a long list: tags, people, cities.",
       "Each choice becomes a chip in the field, with its own remove button. Limit how many show with `maxVisibleChips`; the rest becomes a \"+N\" count.",
       "Use `listPlacement=\"overlay\"` when the list must not push the content below.",
-      "Set `emptyMessage` to say what to do when nothing matches."
+      "Set `emptyMessage` to say what to do when nothing matches.",
+      "For people, give each option `avatar` and a `description` with the role or e-mail; the search also reads the description."
     ],
     "alternatives": [
       "Only one choice: Combobox.",
@@ -42,6 +43,7 @@
   "selected": "Controlled",
   "import": "import { Multiselect } from '@refy-design/web';",
   "composition": [
+    "Avatar",
     "Chip"
   ],
   "api": [
@@ -123,6 +125,18 @@
           "description": "Disables interaction."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "type",
           "type": "HTMLInputTypeAttribute | undefined",
           "required": false,
@@ -183,10 +197,92 @@
           "description": "Activation callback."
         },
         {
+          "name": "autoComplete",
+          "type": "HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum number of characters the field accepts."
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
           "name": "placeholder",
           "type": "string | undefined",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ComboboxOptionAvatar",
+      "description": "Avatar de uma opção \"pessoa ou equipe\".",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "MultiselectOption",
+      "description": "Uma opção selecionável do Multiselect.",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Identificador estável da opção."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Texto do chip e da lista."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Second line in the list, such as a role or an e-mail. Also matched by the search."
+        },
+        {
+          "name": "avatar",
+          "type": "ComboboxOptionAvatar",
+          "required": false,
+          "description": "Photo or initials on the list row, for picking people."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
         }
       ]
     }
@@ -239,6 +335,12 @@
       "label": "Overlaid",
       "description": "Overlaid list, without pushing the content below.",
       "code": "import { Multiselect } from '@refy-design/web';\nimport type { MultiselectOption } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst areas: MultiselectOption[] = [\n  { value: 'design', label: 'Documentation' },\n  { value: 'content', label: 'Content' },\n  { value: 'links', label: 'Files' },\n  { value: 'perf', label: 'Performance' },\n  { value: 'a11y', label: 'Accessibility' },\n  { value: 'schema', label: 'Schema · JSON-LD' },\n  { value: 'intl', label: 'Internationalization' },\n  { value: 'mobile', label: 'Mobile UX' },\n  { value: 'social', label: 'Open Graph · Cards' },\n  { value: 'index', label: 'Indexing' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Multiselect>,\n    'label' | 'options' | 'defaultValue' | 'listPlacement'\n  > = {\n    label: 'Materials',\n    options: areas,\n    defaultValue: ['design', 'content'],\n    listPlacement: 'overlay',\n  };\n  return <Multiselect {...args} />;\n}"
+    },
+    {
+      "id": "Pessoas",
+      "label": "People",
+      "description": "People with photo or initials and a second line: `avatar` and `description` on each option.",
+      "code": "import { Multiselect } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [value, setValue] = useState<string[]>(['ana']);\n  return (\n    <Multiselect\n      label=\"Assignees\"\n      value={value}\n      onChange={setValue}\n      options={[\n        {\n          value: 'ana',\n          label: 'Ana Souza',\n          description: 'Design',\n          avatar: { name: 'Ana Souza' },\n        },\n        {\n          value: 'bruno',\n          label: 'Bruno Lima',\n          description: 'Engineering',\n          avatar: { name: 'Bruno Lima' },\n        },\n        {\n          value: 'carla',\n          label: 'Carla Dias',\n          description: 'Product',\n          avatar: { name: 'Carla Dias' },\n        },\n      ]}\n    />\n  );\n}"
     }
   ],
   "tokens": [
@@ -250,7 +352,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

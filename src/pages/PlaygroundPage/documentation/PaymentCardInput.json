@@ -97,12 +97,6 @@
           "description": "\"auto\" (default) follows the container width; \"inline\" or \"stacked\" fix the layout."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "dir",
           "type": "string | undefined",
           "required": false,
@@ -149,6 +143,98 @@
           "type": "MouseEventHandler<HTMLFieldSetElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "PaymentCardBrand",
+      "description": "Card brand found from the first digits. \"unknown\" until a prefix matches.",
+      "values": [
+        "\"visa\"",
+        "\"mastercard\"",
+        "\"amex\"",
+        "\"elo\"",
+        "\"hipercard\"",
+        "\"discover\"",
+        "\"diners\"",
+        "\"unknown\""
+      ]
+    },
+    {
+      "name": "PaymentCardError",
+      "description": "Why a field is not valid yet: \"incomplete\" (too short or empty), \"invalid\" (fails Luhn or a bad month) or \"expired\".",
+      "values": [
+        "\"incomplete\"",
+        "\"invalid\"",
+        "\"expired\""
+      ]
+    },
+    {
+      "name": "PaymentCardField",
+      "description": "Field of the card form.",
+      "values": [
+        "\"number\"",
+        "\"expiry\"",
+        "\"cvc\"",
+        "\"name\""
+      ]
+    },
+    {
+      "name": "PaymentCardLayout",
+      "description": "Layout: \"auto\" puts the fields in one row when the container is wide and stacks them when narrow.",
+      "values": [
+        "\"auto\"",
+        "\"inline\"",
+        "\"stacked\""
+      ]
+    },
+    {
+      "name": "PaymentCardValue",
+      "description": "What `onChange` receives on every change.",
+      "fields": [
+        {
+          "name": "number",
+          "type": "string",
+          "required": true,
+          "description": "Card number, digits only."
+        },
+        {
+          "name": "expiry",
+          "type": "string",
+          "required": true,
+          "description": "Expiry as \"MM/YY\"."
+        },
+        {
+          "name": "cvc",
+          "type": "string",
+          "required": true,
+          "description": "Security code, digits only."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Name on the card; empty without `showName`."
+        },
+        {
+          "name": "brand",
+          "type": "PaymentCardBrand",
+          "required": true,
+          "description": "Brand found from the number."
+        },
+        {
+          "name": "complete",
+          "type": "boolean",
+          "required": true,
+          "description": "True when every field is filled and valid."
+        },
+        {
+          "name": "errors",
+          "type": "Partial<Record<PaymentCardField, PaymentCardError>>",
+          "required": true,
+          "description": "Current error of each field that is not valid, shown or not."
         }
       ]
     }

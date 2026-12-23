@@ -113,22 +113,16 @@
           "description": "Disables interaction."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
           "name": "type",
           "type": "\"submit\" | \"reset\" | \"button\" | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "value",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Value in controlled state."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
         },
         {
           "name": "className",
@@ -179,12 +173,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLButtonElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
           "required": false,
@@ -196,6 +184,49 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ButtonProgressEffect",
+      "values": [
+        "\"spinner\"",
+        "\"fill-horizontal\"",
+        "\"fill-vertical\"",
+        "\"shrink-horizontal\"",
+        "\"shrink-vertical\"",
+        "\"rotate-angle-bottom\"",
+        "\"rotate-angle-top\"",
+        "\"rotate-angle-left\"",
+        "\"rotate-angle-right\"",
+        "\"rotate-side-down\"",
+        "\"rotate-side-up\"",
+        "\"rotate-side-left\"",
+        "\"rotate-side-right\"",
+        "\"rotate-back\"",
+        "\"flip-open\"",
+        "\"slide-down\"",
+        "\"move-up\"",
+        "\"top-line\"",
+        "\"lateral-lines\""
+      ]
+    },
+    {
+      "name": "ButtonSize",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
+      ]
+    },
+    {
+      "name": "ButtonStatus",
+      "values": [
+        "\"idle\"",
+        "\"loading\"",
+        "\"success\"",
+        "\"error\""
       ]
     }
   ],
@@ -247,7 +278,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

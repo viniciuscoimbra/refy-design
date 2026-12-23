@@ -51,5 +51,7 @@ export interface DatePickerCoreProps {
   onChange?: (date: Date | null) => void;
   min?: Date;
   max?: Date;
+  /** Desliga dias avulsos no calendário, como fins de semana ou feriados. Devolva `true` para o dia que não pode ser escolhido. Vale junto com `min` e `max`. */
+  isDateDisabled?: (date: Date) => boolean;
   disabled?: boolean;
 }

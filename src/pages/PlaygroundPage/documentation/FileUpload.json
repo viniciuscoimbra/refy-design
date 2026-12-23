@@ -5,8 +5,8 @@
     "howToUse": [
       "Use it to attach files to a form: documents, photos, spreadsheets.",
       "Say what is accepted in `accept` and `maxSize`, and repeat it in `hint` (\"PDF or JPG, up to 10 MB\").",
-      "Turn on `multiple` when more than one file makes sense.",
-      "Your application uploads the files. While it does, pass `state` and `progress`; if it fails, show `errorMessage` with what to do."
+      "Turn on `multiple` when more than one file makes sense, and cap the total with `maxFiles`.",
+      "Your application uploads the files. While it does, pass `state` and `progress`, or `fileProgress` with one number per file; if it fails, show `errorMessage` with what to do."
     ],
     "alternatives": [
       "A voice message: VoiceRecorder.",
@@ -77,7 +77,13 @@
           "defaultValue": "10 * 1024 * 1024",
           "type": "number | undefined",
           "required": false,
-          "description": ""
+          "description": "Largest size per file, in bytes. Default 10 MB."
+        },
+        {
+          "name": "maxFiles",
+          "type": "number | undefined",
+          "required": false,
+          "description": "With `multiple`, how many files the list accepts in total. Over it, nothing is added and the error states the limit; at the limit, the drop area hides."
         },
         {
           "name": "state",
@@ -90,7 +96,13 @@
           "name": "progress",
           "type": "number | undefined",
           "required": false,
-          "description": ""
+          "description": "Overall progress from 0 to 100 during `uploading`; without it the bar is indeterminate."
+        },
+        {
+          "name": "fileProgress",
+          "type": "(number | undefined)[] | undefined",
+          "required": false,
+          "description": "Progress of each file, 0 to 100, in list order, during `uploading`. Each row shows its own bar; `undefined` at a position leaves that file's bar indeterminate. Without it, every row shows `progress`."
         },
         {
           "name": "errorMessage",
@@ -123,6 +135,17 @@
           "required": false,
           "description": "Extra CSS class."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "FileUploadState",
+      "values": [
+        "\"idle\"",
+        "\"uploading\"",
+        "\"success\"",
+        "\"error\""
       ]
     }
   ],
@@ -174,13 +197,20 @@
       "label": "Disabled",
       "description": "Explicit public state; it does not call external services.",
       "code": "import { FileUpload } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof FileUpload>,\n    'accept' | 'maxSize' | 'disabled' | 'label' | 'hint'\n  > = {\n    accept: 'image/*,.pdf',\n    maxSize: 10 * 1024 * 1024,\n    disabled: true,\n    label: 'Upload unavailable',\n    hint: 'You need permission to add files.',\n  };\n  return <FileUpload {...args} />;\n}"
+    },
+    {
+      "id": "LimiteEProgressoPorArquivo",
+      "label": "File limit and progress per file",
+      "description": "`maxFiles` caps the list; `fileProgress` gives each file its own bar during the upload.",
+      "code": "import { FileUpload } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nfunction imageFile() {\n  return new File(\n    [\n      `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"200\"><rect width=\"320\" height=\"200\" fill=\"#bedcf0\"/><path d=\"M40 150 160 40l120 110\" fill=\"#fff8f2\" stroke=\"#bd4b30\" stroke-width=\"12\"/></svg>`,\n    ],\n    'composicao.svg',\n    { type: 'image/svg+xml', lastModified: 2 },\n  );\n}\nfunction typeFiles() {\n  return [\n    new File(['pdf'], 'articles-of-incorporation.pdf', {\n      type: 'application/pdf',\n      lastModified: 3,\n    }),\n    new File(['docx'], 'power-of-attorney.docx', {\n      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',\n      lastModified: 4,\n    }),\n    imageFile(),\n  ];\n}\nexport function Example() {\n  const args: Pick<ComponentProps<typeof FileUpload>, 'accept' | 'maxSize'> = {\n    accept: 'image/*,.pdf',\n    maxSize: 10 * 1024 * 1024,\n  };\n  const [files, setFiles] = useState(() => typeFiles());\n  return (\n    <FileUpload\n      {...args}\n      multiple\n      maxFiles={3}\n      files={files}\n      onFilesChange={setFiles}\n      state=\"uploading\"\n      fileProgress={[100, 45, undefined]}\n    />\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

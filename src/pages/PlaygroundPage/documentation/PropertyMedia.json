@@ -97,12 +97,6 @@
           "description": ""
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -165,6 +159,23 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "PropertyMediaItem",
+      "fields": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Paisagem",
@@ -213,7 +224,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

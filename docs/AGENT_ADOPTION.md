@@ -20,7 +20,7 @@ npm exec --offline -- refy-agent inspect src/Tela.tsx src/tela.css
 npm exec --offline -- refy-agent check src/Tela.tsx src/tela.css
 ```
 
-`catalog` e `component` só exigem Node. `inspect`/`check` usam TypeScript do ambiente de desenvolvimento do consumidor para analisar AST. A ferramenta é somente leitura; recebe arquivos explícitos dentro do projeto, rejeita caminhos externos e extensões desconhecidas. Não é um crawler de todo o repositório e não resolve automaticamente CSS/imports transitivos. `inspect` informa achados sem exigir correção; `check` retorna exit 1 para achados de erro não justificados e exit 2 para configuração/entrada inválida.
+`catalog` e `component` só exigem Node. `inspect`/`check` usam o TypeScript do ambiente de desenvolvimento do consumidor (5 ou 7) para analisar AST. A ferramenta é somente leitura; recebe arquivos explícitos dentro do projeto, rejeita caminhos externos e extensões desconhecidas. Não é um crawler de todo o repositório e não resolve automaticamente CSS/imports transitivos. `inspect` informa achados sem exigir correção; `check` retorna exit 1 para achados de erro não justificados e exit 2 para configuração/entrada inválida.
 
 O resultado JSON identifica arquivos analisados, imports Refy, regra, linha, coluna, mensagem e exceção aplicada. Integre o comando ao check/CI da aplicação conforme seu escopo. A ferramenta não altera AGENTS.md ou configurações do editor do usuário.
 

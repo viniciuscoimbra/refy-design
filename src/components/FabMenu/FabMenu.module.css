@@ -50,3 +50,16 @@
     transition: none;
   }
 }
+
+/* Preso no canto da tela, acima da área segura do aparelho. */
+.fixed {
+  display: inline-flex;
+  position: fixed;
+  z-index: var(--z-sticky);
+  bottom: calc(var(--fab-offset, var(--space-5, 20px)) + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: calc(var(--fab-offset, var(--space-5, 20px)) + env(safe-area-inset-right, 0px));
+}
+.fixed.start {
+  inset-inline-end: auto;
+  inset-inline-start: calc(var(--fab-offset, var(--space-5, 20px)) + env(safe-area-inset-left, 0px));
+}

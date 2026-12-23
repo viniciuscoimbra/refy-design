@@ -20,12 +20,13 @@ export function usageTone(percent: number, warnAt = 80, criticalAt = 100): Progr
 }
 
 /** Uso de uma cota: rótulo, "usado / limite" e a barra, que muda de cor perto do limite. */
-export function UsageMeter({ label, used, limit, unit, meta, formatValue = defaultFormat, warnAt = 80, criticalAt = 100, size = "md", style, ...rest }: UsageMeterProps) {
+export function UsageMeter({ label, used, limit, unit, meta, formatValue = defaultFormat, warnAt = 80, criticalAt = 100, size = "md", display = "fraction", style, ...rest }: UsageMeterProps) {
   const t = useRefy();
   const percent = limit > 0 ? (used / limit) * 100 : 0;
   const tone = usageTone(percent, warnAt, criticalAt);
   const usedText = formatValue(used);
   const limitText = formatValue(limit);
+  const percentText = `${ptBR.format(Math.round(percent))}%`;
   const sm = t.pick<number>("--text-sm", 13);
   const mono = (weight: string) => ({ fontSize: sm, ...t.font(["--interface-detail-font", "--font-mono"], weight), fontVariant: ["tabular-nums" as const] });
   return (
@@ -33,9 +34,9 @@ export function UsageMeter({ label, used, limit, unit, meta, formatValue = defau
       <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: t.pick<number>("--space-3", 12) }}>
         <View style={{ flexShrink: 1, minWidth: 0 }}>{renderText(label, { fontSize: sm, color: t.pick<string>("--ink-1"), ...t.font("--font-body", "--weight-medium") })}</View>
         <Text numberOfLines={1} style={{ flexShrink: 0 }}>
-          <Text style={{ ...mono("--weight-semi"), color: tone === "warn" ? t.pick<string>("--weak") : tone === "critical" ? t.pick<string>("--critical") : t.pick<string>("--ink-1") }}>{usedText}</Text>
-          <Text style={{ ...mono("--weight-regular"), color: t.pick<string>("--ink-3") }}>{` / ${limitText}`}</Text>
-          {unit != null && <Text style={{ ...mono("--weight-regular"), color: t.pick<string>("--ink-3") }}> {unit}</Text>}
+          <Text style={{ ...mono("--weight-semi"), color: tone === "warn" ? t.pick<string>("--weak") : tone === "critical" ? t.pick<string>("--critical") : t.pick<string>("--ink-1") }}>{display === "percent" ? percentText : usedText}</Text>
+          {display !== "percent" && <Text style={{ ...mono("--weight-regular"), color: t.pick<string>("--ink-3") }}>{` / ${limitText}`}</Text>}
+          {display !== "percent" && unit != null && <Text style={{ ...mono("--weight-regular"), color: t.pick<string>("--ink-3") }}> {unit}</Text>}
         </Text>
       </View>
       <ProgressBar
@@ -43,7 +44,7 @@ export function UsageMeter({ label, used, limit, unit, meta, formatValue = defau
         tone={tone}
         size={size}
         accessibilityLabel={typeof label === "string" ? label : undefined}
-        accessibilityValue={{ min: 0, max: 100, now: Math.min(100, Math.round(percent)), text: `${usedText} de ${limitText}${typeof unit === "string" ? ` ${unit}` : ""}` }}
+        accessibilityValue={{ min: 0, max: 100, now: Math.min(100, Math.round(percent)), text: display === "percent" ? percentText : `${usedText} de ${limitText}${typeof unit === "string" ? ` ${unit}` : ""}` }}
       />
       {meta != null && renderText(meta, { fontSize: t.pick<number>("--text-2xs", 11), color: t.pick<string>("--ink-3"), ...t.font(["--interface-detail-font", "--font-mono"], "--weight-regular") })}
     </View>

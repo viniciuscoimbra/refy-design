@@ -736,6 +736,12 @@
       "storyId": "components-molecules-card--simples"
     },
     {
+      "id": "AccessibilityPanel",
+      "label": "AccessibilityPanel",
+      "story": "Padrao",
+      "storyId": "components-organisms-accessibilitypanel--padrao"
+    },
+    {
       "id": "Accordion",
       "label": "Accordion",
       "story": "AccordionSingle",

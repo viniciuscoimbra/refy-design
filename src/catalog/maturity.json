@@ -9,18 +9,78 @@
     {
       "id": "experimental",
       "label": "Beta",
-      "criteria": "Em uso, com a lista do que falta para estável: teste de interação, axe no teste ou ficha com como usar e alternativas."
+      "criteria": "Em uso, com a lista do que falta para estável: teste de interação, axe no teste, ficha com como usar e alternativas ou teste de IA."
     },
     {
       "id": "estavel",
       "label": "Estável",
-      "criteria": "Teste de interação marcado, axe no mesmo teste, contraste conferido nos temas e ficha com como usar e alternativas, calculado por scripts/maturity-evidence.mjs."
+      "criteria": "Teste de interação marcado, axe no mesmo teste, contraste conferido nos temas, ficha com como usar e alternativas e teste de IA com 9 de 9 telas certas no modelo forte, calculado por scripts/maturity-evidence.mjs."
     },
     {
       "id": "depreciado",
       "label": "Depreciado",
       "criteria": "Alternativa, migração, consumidores e condição/versão de remoção documentados."
     }
+  ],
+  "aiTestGrandfathered": [
+    "Accordion",
+    "Badge",
+    "BottomNav",
+    "BulkActionBar",
+    "Button",
+    "CommentThread",
+    "CompareSlider",
+    "Countdown",
+    "DeliveryTracker",
+    "DiffView",
+    "Drawer",
+    "EmojiPicker",
+    "EntityCard",
+    "EventTimeline",
+    "FilterBar",
+    "Gantt",
+    "GuestPicker",
+    "ImageCropper",
+    "ImageGallery",
+    "InlineEdit",
+    "Input",
+    "InstallmentPicker",
+    "KeyValueEditor",
+    "LogViewer",
+    "MaskedValue",
+    "Masonry",
+    "Mentions",
+    "Menu",
+    "Message",
+    "MessageScroller",
+    "MiniPlayer",
+    "Modal",
+    "NumberInput",
+    "OverflowList",
+    "PasswordInput",
+    "PaymentCardInput",
+    "PresenceAvatars",
+    "PropertyPicker",
+    "QRCode",
+    "Reactions",
+    "RichTextEditor",
+    "SeatMap",
+    "Segmented",
+    "SetupChecklist",
+    "SlashMenu",
+    "SortableList",
+    "StatusDot",
+    "StoryViewer",
+    "Tabs",
+    "TagsInput",
+    "TimePicker",
+    "Timeline",
+    "Toast",
+    "Truncate",
+    "UptimeBar",
+    "VariantPicker",
+    "VirtualList",
+    "WeekCalendar"
   ],
   "families": {
     "Button": {
@@ -37,56 +97,64 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ButtonGroup": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "SplitButton": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "OAuthButton": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "GoogleButton": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Fab": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "FabMenu": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PropertyActionGroup": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Input": {
@@ -100,7 +168,8 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Select": {
@@ -114,14 +183,16 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Multiselect": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Checkbox": {
@@ -135,14 +206,15 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Switch": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "O teste de interação não roda o axe"
+      "state": "estavel",
+      "since": "1.21.0",
+      "evidence": [
+        "tests/direction-rtl.spec.ts:45"
       ]
     },
     "Segmented": {
@@ -157,49 +229,55 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Range": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Slider": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Otp": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PhoneInput": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PostalCodeInput": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ColorField": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "Sem teste de IA no modelo forte"
       ]
     },
     "NumberInput": {
@@ -269,6 +347,14 @@
         "tests/template-document-bank.spec.ts:177"
       ]
     },
+    "AccessibilityPanel": {
+      "state": "experimental",
+      "since": "1.20.0",
+      "gaps": [
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
+      ]
+    },
     "MaskedValue": {
       "state": "estavel",
       "since": "1.19.0",
@@ -321,10 +407,10 @@
       ]
     },
     "TreeView": {
-      "state": "estavel",
-      "since": "1.19.0",
-      "evidence": [
-        "tests/curated-components.spec.ts:74"
+      "state": "experimental",
+      "since": "1.21.0",
+      "gaps": [
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Masonry": {
@@ -490,15 +576,10 @@
       ]
     },
     "DataGrid": {
-      "state": "estavel",
-      "since": "1.20.0",
-      "evidence": [
-        "tests/curated-grid-property.spec.ts:118",
-        "tests/curated-grid-property.spec.ts:184",
-        "tests/curated-grid-property.spec.ts:237",
-        "tests/curated-grid-property.spec.ts:63",
-        "tests/template-week-sheet-deploy.spec.ts:165",
-        "tests/template-week-sheet-deploy.spec.ts:220"
+      "state": "experimental",
+      "since": "1.21.0",
+      "gaps": [
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PropertyPicker": {
@@ -597,31 +678,34 @@
       ]
     },
     "Rating": {
-      "state": "estavel",
-      "since": "1.19.0",
-      "evidence": [
-        "tests/template-product-status.spec.ts:109"
+      "state": "experimental",
+      "since": "1.21.0",
+      "gaps": [
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Quote": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "KeyValueList": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ComparisonTable": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Agenda": {
@@ -649,85 +733,94 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "AudioPlayer": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "LinkCard": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Citation": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "FollowUp": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Calendar": {
-      "state": "estavel",
-      "since": "1.19.0",
-      "evidence": [
-        "tests/curated-known-limits.spec.ts:75",
-        "tests/template-stay-search.spec.ts:161",
-        "tests/template-stay-search.spec.ts:73"
+      "state": "experimental",
+      "since": "1.21.0",
+      "gaps": [
+        "Sem teste de IA no modelo forte"
       ]
     },
     "VisitSchedulePicker": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ChoiceCard": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "FileUpload": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "GeoAreaPicker": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Breadcrumb": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Tabs": {
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
+        "tests/direction-rtl.spec.ts:67",
         "tests/template-product-status.spec.ts:109",
         "tests/template-week-sheet-deploy.spec.ts:315"
       ]
@@ -736,58 +829,63 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Pagination": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "SettingsSubnav": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "TableOfContents": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "WorkspaceSwitcher": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "UserMenu": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "HelpMenu": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "WizardStepper": {
-      "state": "estavel",
-      "since": "1.19.0",
-      "evidence": [
-        "tests/template-roadmap-seat.spec.ts:220",
-        "tests/wizard-stepper.spec.ts:19",
-        "tests/wizard-stepper.spec.ts:39"
+      "state": "experimental",
+      "since": "1.21.0",
+      "gaps": [
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Menu": {
@@ -808,7 +906,8 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "StatusDot": {
@@ -836,21 +935,24 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ProgressBar": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "UsageMeter": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Toast": {
@@ -864,49 +966,56 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "NotificationBell": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Tooltip": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Popover": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "HoverCard": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "HelpField": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "GuidedTour": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Modal": {
@@ -928,7 +1037,8 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Table": {
@@ -956,21 +1066,24 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Matrix2x2": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ActivityItem": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Timeline": {
@@ -993,21 +1106,24 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "KanbanBoard": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ApprovalWorkbench": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Avatar": {
@@ -1021,21 +1137,24 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "BrandLogo": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PersonCell": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Card": {
@@ -1056,77 +1175,88 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PropertyCard": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Coverflow": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PropertyMedia": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "SwipeDeck": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "VoiceRecorder": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "IntentComposer": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Kbd": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "AppShell": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Sidebar": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Topbar": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PageHeader": {
@@ -1140,91 +1270,104 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Hero": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Section": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "DeviceFrame": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "SiteFooter": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Divider": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "StickyBar": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "StickyFooter": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "SettingRow": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "PlanCard": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "BillingCard": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ConnectorCard": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "DangerZone": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "AlertDialog": {
@@ -1238,77 +1381,88 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Bubble": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Carousel": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Collapsible": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ContextMenu": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "DatePicker": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "Direction": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Item": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe"
+        "O teste de interação não roda o axe",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Label": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Marker": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Menubar": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Message": {
@@ -1331,49 +1485,56 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Questionnaire": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Resizable": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "ScrollArea": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Spinner": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Trace": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     },
     "Prose": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "Sem teste de interação marcado",
+        "Sem teste de IA no modelo forte"
       ]
     }
   }

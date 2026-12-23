@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it for environment variables, secrets and other name and value pairs of a project or a service.",
       "Pass `value` and `onChange` with a list of `{ key, value }`; give `label` the name of the list (\"Environment variables\").",
+      "For pairs that are not variables, such as file metadata, rename the columns and the button with `keyLabel`, `valueLabel` and `addLabel`.",
       "Keys must be variable names: letters, digits and \"_\", not starting with a digit. A wrong key and a key already in the list are marked on the field and read with the error. Change the rule with `keyPattern`.",
       "Saved values stay hidden behind an eye button, like MaskedValue, and are not in the page until shown. Set `secret: false` on a pair, or `maskValues={false}`, for values that are not secret.",
       "People can paste a whole .env into a key field or into \"Paste .env\": each `KEY=value` line becomes a row, comments, quotes and `export` are accepted, and a key already in the list gets the new value.",
@@ -126,6 +127,36 @@
           "description": "Every field is read only and the buttons that change the list are gone."
         },
         {
+          "name": "keyLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Name of the key column, for a list that is not variables, e.g. \"Field\". Default \"Key\"."
+        },
+        {
+          "name": "valueLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Name of the value column. Default \"Value\"."
+        },
+        {
+          "name": "addLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text of the add button, e.g. \"Add field\". Default \"Add variable\"."
+        },
+        {
+          "name": "keyPlaceholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Placeholder of an empty key. Default \"KEY_NAME\"."
+        },
+        {
+          "name": "valuePlaceholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Placeholder of an empty value. Default \"value\"."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -182,6 +213,32 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "KeyValuePair",
+      "description": "One variable of a KeyValueEditor.",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "description": "Name of the variable, e.g. \"DATABASE_URL\"."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Value of the variable."
+        },
+        {
+          "name": "secret",
+          "type": "boolean",
+          "required": false,
+          "description": "Hides this value even when `maskValues` is off, or shows it with `false` even when it is on."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",
@@ -212,6 +269,12 @@
       "label": "Read only",
       "description": "",
       "code": "import { KeyValueEditor } from '@refy-design/web';\nimport type { KeyValuePair } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst variables: KeyValuePair[] = [\n  { key: 'DATABASE_URL', value: 'postgres://app:example@db.internal:5432/app' },\n  { key: 'API_BASE_URL', value: 'https://api.example.com', secret: false },\n  { key: 'SESSION_SECRET', value: 'change-me-in-production' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof KeyValueEditor>,\n    'label' | 'defaultValue' | 'allowExport' | 'readOnly'\n  > = {\n    label: 'Inherited from the team',\n    defaultValue: variables,\n    allowExport: true,\n    readOnly: true,\n  };\n  return <KeyValueEditor {...args} />;\n}"
+    },
+    {
+      "id": "Metadados",
+      "label": "File metadata",
+      "description": "",
+      "code": "import { KeyValueEditor } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof KeyValueEditor>,\n    | 'label'\n    | 'defaultValue'\n    | 'allowExport'\n    | 'keyLabel'\n    | 'valueLabel'\n    | 'addLabel'\n    | 'keyPlaceholder'\n    | 'valuePlaceholder'\n    | 'maskValues'\n    | 'allowPaste'\n    | 'keyPattern'\n  > = {\n    label: 'Metadata',\n    defaultValue: [\n      { key: 'content-type', value: 'image/png' },\n      { key: 'cache-control', value: 'max-age=3600' },\n    ],\n    allowExport: true,\n    keyLabel: 'Field',\n    valueLabel: 'Content',\n    addLabel: 'Add field',\n    keyPlaceholder: 'field',\n    valuePlaceholder: 'content',\n    maskValues: false,\n    allowPaste: false,\n    keyPattern: /^[a-z][a-z0-9-]*$/,\n  };\n  return <KeyValueEditor {...args} />;\n}"
     }
   ],
   "tokens": [],

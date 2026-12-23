@@ -29,6 +29,8 @@
 .affix {
   display: inline-flex;
   align-items: center;
+  /* Prefixo como example.com/ mantém a ordem dos caracteres também em dir="rtl". */
+  unicode-bidi: plaintext;
   color: var(--ink-3);
   font-family: var(--interface-detail-font, var(--font-mono));
   font-size: var(--text-xs);
@@ -40,10 +42,10 @@
      tema que arredonda o campo mais que --radius-default deixa o canto quadrado à mostra. */
   margin-inline-start: calc(-1 * var(--field-padding-inline, 12px));
   padding: 0 var(--space-3);
-  border-right: 1px solid var(--line);
-  border-radius:
-    calc(var(--field-radius, var(--radius-default)) - var(--field-border-width, 1px)) 0 0
-    calc(var(--field-radius, var(--radius-default)) - var(--field-border-width, 1px));
+  border-inline-end: 1px solid var(--line);
+  border-radius: 0;
+  border-start-start-radius: calc(var(--field-radius, var(--radius-default)) - var(--field-border-width, 1px));
+  border-end-start-radius: calc(var(--field-radius, var(--radius-default)) - var(--field-border-width, 1px));
   background: var(--surface-2);
   color: var(--input-prefix-color, var(--ink-2));
   font-weight: var(--weight-medium);
@@ -51,7 +53,7 @@
 /* Icon-only prefix (search, mail): themes may draw it inline instead of as an addon. */
 .affix:first-child:has(> svg:only-child) {
   padding-inline-end: var(--input-icon-prefix-gap, var(--space-3));
-  border-right-color: var(--input-icon-prefix-border, var(--line));
+  border-inline-end-color: var(--input-icon-prefix-border, var(--line));
   background: var(--input-icon-prefix-background, var(--surface-2));
 }
 .affix svg { width: var(--input-affix-icon-size, 14px); height: var(--input-affix-icon-size, 14px); }
@@ -63,3 +65,35 @@
   line-height: var(--leading-snug);
 }
 .helpError { color: var(--critical); }
+
+/* Botão de copiar (copyable): ocupa a ponta direita do campo, com o mesmo alvo dos outros ícones. */
+.copy {
+  appearance: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-inline-end: calc(-1 * var(--space-2, 8px));
+  border: 0;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.copy:hover { background: var(--surface-2); color: var(--ink-1); }
+.copy:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: var(--control-focus-offset, 2px);
+}
+.copy:disabled { cursor: not-allowed; opacity: 0.5; }
+.copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

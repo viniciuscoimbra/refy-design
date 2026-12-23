@@ -7,7 +7,8 @@
       "Keep one `primary` button per area. Other actions in the same area use `secondary` or `ghost`.",
       "Use `danger` only for an action that deletes or cannot be undone, and confirm it first with AlertDialog.",
       "While the action runs, set `loading` (or `status=\"loading\"`): the button shows progress and ignores new clicks. Use `status=\"success\"` or `\"error\"` to show the result in the button itself.",
-      "Use `block` in narrow columns and on mobile, where the button takes the full width."
+      "Use `block` in narrow columns and on mobile, where the button takes the full width.",
+      "For a text link such as \"See all\" at the end of a header, use `variant=\"link\"` with `href`."
     ],
     "alternatives": [
       "Going to another page: Button with `href`, which renders a link, or NavCard.",
@@ -41,7 +42,7 @@
           "defaultValue": "\"secondary\"",
           "type": "ButtonVariant | undefined",
           "required": false,
-          "description": "Visual hierarchy. Primary uses the text set by the on-primary token."
+          "description": "Visual hierarchy. Primary uses the text set by the on-primary token. `link` is text only in the action color, with no background, border or control height, for a \"See all\" at the end of a header; with `href` it is a real `<a>`."
         },
         {
           "name": "appearance",
@@ -134,22 +135,16 @@
           "description": "Disables interaction."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
           "name": "type",
           "type": "\"submit\" | \"reset\" | \"button\" | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "value",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Value in controlled state."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
         },
         {
           "name": "className",
@@ -200,12 +195,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLButtonElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
           "required": false,
@@ -217,6 +206,59 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ButtonProgressEffect",
+      "values": [
+        "\"spinner\"",
+        "\"fill-horizontal\"",
+        "\"fill-vertical\"",
+        "\"shrink-horizontal\"",
+        "\"shrink-vertical\"",
+        "\"rotate-angle-bottom\"",
+        "\"rotate-angle-top\"",
+        "\"rotate-angle-left\"",
+        "\"rotate-angle-right\"",
+        "\"rotate-side-down\"",
+        "\"rotate-side-up\"",
+        "\"rotate-side-left\"",
+        "\"rotate-side-right\"",
+        "\"rotate-back\"",
+        "\"flip-open\"",
+        "\"slide-down\"",
+        "\"move-up\"",
+        "\"top-line\"",
+        "\"lateral-lines\""
+      ]
+    },
+    {
+      "name": "ButtonSize",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
+      ]
+    },
+    {
+      "name": "ButtonStatus",
+      "values": [
+        "\"idle\"",
+        "\"loading\"",
+        "\"success\"",
+        "\"error\""
+      ]
+    },
+    {
+      "name": "ButtonVariant",
+      "values": [
+        "\"primary\"",
+        "\"secondary\"",
+        "\"ghost\"",
+        "\"danger\"",
+        "\"link\""
       ]
     }
   ],
@@ -244,6 +286,12 @@
       "label": "Danger",
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Button>, 'children' | 'variant' | 'size'> = {\n    children: 'Cancel plan',\n    variant: 'danger',\n    size: 'md',\n  };\n  return <Button {...args} />;\n}"
+    },
+    {
+      "id": "Link",
+      "label": "Link",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Button>,\n    'children' | 'variant' | 'size' | 'href'\n  > = { children: 'See all', variant: 'link', size: 'md', href: '#plans' };\n  return <Button {...args} />;\n}"
     },
     {
       "id": "ComIcone",
@@ -378,6 +426,10 @@
       "fallback": "28px"
     },
     {
+      "name": "--button-link-foreground",
+      "fallback": "var(--primary-ink, var(--primary))"
+    },
+    {
       "name": "--button-padding-lg",
       "fallback": "18px"
     },
@@ -464,5 +516,43 @@
   ],
   "maturity": {
     "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "A document action bar: Save (primary), Cancel (secondary), Delete (destructive), and Save shows loading for 2 seconds when clicked.",
+      "Small, medium and large buttons side by side, an icon-only trash button with an accessible label, and a disabled button with the reason next to it.",
+      "A 'See plans' link styled as a button that opens /planos, and a full-width 'Continue' button at the end of a card."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 7,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "IconButton without its required icon prop: the icon went in as children",
+            "count": 1
+          },
+          {
+            "text": "Box drawn with loose border and font size instead of Card and theme tokens",
+            "count": 1
+          }
+        ]
+      }
+    ]
   }
 }

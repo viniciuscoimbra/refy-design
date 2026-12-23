@@ -127,12 +127,100 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "MenuEntry",
+      "description": "Item acionável, separador ou rótulo de seção.",
+      "variants": [
+        [
+          {
+            "name": "type",
+            "type": "\"item\"",
+            "required": false
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "description": "Supporting line under the name, as in the product panels of a NavigationMenu."
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false
+          },
+          {
+            "name": "shortcut",
+            "type": "string",
+            "required": false,
+            "description": "Atalho exibido em `kbd` à direita."
+          },
+          {
+            "name": "meta",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Metadado simples à direita, sem semântica de atalho."
+          },
+          {
+            "name": "danger",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "tone",
+            "type": "\"danger\"",
+            "required": false,
+            "description": "\"danger\" marks a destructive item, in red."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "onSelect",
+            "type": "() => void",
+            "required": false
+          }
+        ],
+        [
+          {
+            "name": "type",
+            "type": "\"separator\"",
+            "required": true
+          }
+        ],
+        [
+          {
+            "name": "type",
+            "type": "\"label\"",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
       "label": "Playground",
       "description": "Account menu with sections, shortcut and a destructive item.",
-      "code": "import { Button } from '@refy-design/web';\nimport { Menu } from '@refy-design/web';\nimport type { MenuEntry } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst UserIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <circle cx=\"12\" cy=\"7\" r=\"4\" />\n    <path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\" />\n  </svg>\n);\nconst GearIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\">\n    <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n  </svg>\n);\nconst PlusIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n  >\n    <path d=\"M12 5v14M5 12h14\" />\n  </svg>\n);\nconst TrashIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <polyline points=\"3 6 5 6 21 6\" />\n    <path d=\"M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6\" />\n  </svg>\n);\nconst entries: MenuEntry[] = [\n  { type: 'label', label: 'Account' },\n  { id: 'profile', label: 'Profile', icon: UserIcon, shortcut: '⌘P' },\n  { id: 'config', label: 'Settings', icon: GearIcon },\n  { type: 'separator' },\n  { type: 'label', label: 'Actions' },\n  { id: 'new', label: 'New project', icon: PlusIcon },\n  { type: 'separator' },\n  { id: 'delete', label: 'Delete analysis', icon: TrashIcon, danger: true },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Menu>,\n    'open' | 'onOpenChange' | 'entries' | 'children'\n  > = { open: false, onOpenChange: () => {}, entries, children: null };\n  const [open, setOpen] = useState(args.open);\n  return (\n    <Menu {...args} open={open} onOpenChange={setOpen}>\n      <Button onClick={() => setOpen(!open)}>Actions ▾</Button>\n    </Menu>\n  );\n}"
+      "code": "import { Button } from '@refy-design/web';\nimport { Menu } from '@refy-design/web';\nimport type { MenuEntry } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst UserIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <circle cx=\"12\" cy=\"7\" r=\"4\" />\n    <path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\" />\n  </svg>\n);\nconst GearIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\">\n    <circle cx=\"12\" cy=\"12\" r=\"3\" />\n    <path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\" />\n  </svg>\n);\nconst PlusIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n  >\n    <path d=\"M12 5v14M5 12h14\" />\n  </svg>\n);\nconst TrashIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <polyline points=\"3 6 5 6 21 6\" />\n    <path d=\"M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6\" />\n  </svg>\n);\nconst entries: MenuEntry[] = [\n  { type: 'label', label: 'Account' },\n  { id: 'profile', label: 'Profile', icon: UserIcon, shortcut: '⌘P' },\n  { id: 'config', label: 'Settings', icon: GearIcon },\n  { type: 'separator' },\n  { type: 'label', label: 'Actions' },\n  { id: 'new', label: 'New project', icon: PlusIcon },\n  { type: 'separator' },\n  { id: 'delete', label: 'Delete analysis', icon: TrashIcon, tone: 'danger' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Menu>,\n    'open' | 'onOpenChange' | 'entries' | 'children'\n  > = { open: false, onOpenChange: () => {}, entries, children: null };\n  const [open, setOpen] = useState(args.open);\n  return (\n    <Menu {...args} open={open} onOpenChange={setOpen}>\n      <Button onClick={() => setOpen(!open)}>Actions ▾</Button>\n    </Menu>\n  );\n}"
     },
     {
       "id": "Interativo",
@@ -187,5 +275,57 @@
   ],
   "maturity": {
     "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "A project list where each row has a three-dot button that opens a menu with Edit, Duplicate and Delete. Delete appears in red and apart from the others.",
+      "An editor toolbar with an Export button that opens a menu in two groups: Format (PDF, PNG) and Share (Copy link, Send by email), with the keyboard shortcut next to each item.",
+      "A file card with a More actions button that opens Rename, Move and Download."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Earlier prompts, one of which led the AI to another family",
+        "prompts": [
+          "A project list where each row has a three-dot button that opens a menu with Edit, Duplicate and Delete. Delete appears in red and apart from the others.",
+          "An editor toolbar with an Export button that opens a menu in two groups: Format (PDF, PNG) and Share (Copy link, Send by email), with the keyboard shortcut next to each item.",
+          "A header with the person's avatar that opens a menu with name and email at the top, then Profile, Settings and Sign out. Choosing an item shows which one below the header."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Earlier prompts, one of which led the AI to another family",
+        "prompts": [
+          "A project list where each row has a three-dot button that opens a menu with Edit, Duplicate and Delete. Delete appears in red and apart from the others.",
+          "An editor toolbar with an Export button that opens a menu in two groups: Format (PDF, PNG) and Share (Copy link, Send by email), with the keyboard shortcut next to each item.",
+          "A header with the person's avatar that opens a menu with name and email at the top, then Profile, Settings and Sign out. Choosing an item shows which one below the header."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Prompt 3 replaced; the other screens come from the previous run",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
+    ]
   }
 }

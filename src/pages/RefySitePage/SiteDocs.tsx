@@ -939,7 +939,7 @@ const es: Record<BaseTopic, DocPage> = {
 // Ordem da barra lateral e do anterior/próximo: começar, fundamentos, guias por tarefa, uso, referência, IA.
 export const docTopics: DocTopic[] = [
   "primeiros-passos", "instalacao", "quando-usar", "como-funciona",
-  "cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "movimento",
+  "cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "direcao", "movimento",
   "formularios", "carregamento", "avisos", "dados",
   "tela-de-entrada", "tema-da-marca", "nextjs", "expo",
   "tema-por-arquivo", "sem-bundler",

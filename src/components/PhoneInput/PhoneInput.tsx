@@ -36,6 +36,8 @@ export interface PhoneInputProps
   countries?: PhoneCountry[];
   onCountryChange?: (country: PhoneCountry) => void;
   onChange?: InputHTMLAttributes<HTMLInputElement>["onChange"];
+  /** Receives the number as shown in the field. `onChange` keeps receiving the native event. */
+  onValueChange?: (value: string) => void;
 }
 
 /** Telefone com país e código internacional explícitos no mesmo campo. */
@@ -51,6 +53,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
     id,
     disabled,
     onChange,
+    onValueChange,
     value,
     ...rest
   },
@@ -107,6 +110,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
           onChange={(event) => {
             if (country === "BR") event.currentTarget.value = formatBrazilianPhone(event.currentTarget.value);
             onChange?.(event);
+            onValueChange?.(event.currentTarget.value);
           }}
           className={styles.input}
           disabled={disabled}

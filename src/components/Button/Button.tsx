@@ -6,7 +6,7 @@ import { cn } from "../../lib/cn";
 import styles from "./Button.module.css";
 import { GlassFill, useGlassHost } from "../../material/Glass";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link";
 export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonStatus = "idle" | "loading" | "success" | "error";
 export type ButtonProgressEffect =
@@ -32,7 +32,7 @@ export type ButtonProgressEffect =
 
 /** Props for the base Refy button. */
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, ButtonCoreProps {
-  /** Visual hierarchy. Primary uses the text set by the on-primary token. */
+  /** Visual hierarchy. Primary uses the text set by the on-primary token. `link` is text only in the action color, with no background, border or control height, for a "See all" at the end of a header; with `href` it is a real `<a>`. */
   variant?: ButtonVariant;
   /** Web: `field` makes the button read as a field (search, picker), with field background and text. */
   appearance?: "default" | "field";
@@ -96,7 +96,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       currentStatus === "success" || currentStatus === "error";
     // Ghost não tem superfície; primary e danger tingem o vidro com o próprio fundo.
     const glassHost = useGlassHost();
-    const glassed = variant !== "ghost" && appearance !== "field";
+    const glassed = variant !== "ghost" && variant !== "link" && appearance !== "field";
     const glass = glassed ? glassHost : {};
 
     const content = (

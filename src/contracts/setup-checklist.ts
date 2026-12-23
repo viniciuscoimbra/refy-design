@@ -55,4 +55,6 @@ export interface SetupChecklistCoreProps {
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Called when the person dismisses the list. The dismiss button shows only when this is set; hide the list in your state. */
   onDismiss?: () => void;
+  /** What the progress line counts: "done" writes "2 of 5 completed", "remaining" writes "3 of 5 left". Default "done". */
+  countMode?: "done" | "remaining";
 }

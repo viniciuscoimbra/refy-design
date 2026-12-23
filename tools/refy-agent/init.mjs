@@ -124,11 +124,10 @@ export async function init(argv, { cwd = process.cwd(), log = console.log } = {}
   const resolvable = (name) => { try { createRequire(join(root, "package.json")).resolve(name + "/package.json"); return true; } catch { return false; } };
   const peers = ["react", "react-dom"].filter((name) => !resolvable(name));
   if (peers.length) { npm(["install", "--save", peers.join(" ")]); changes.push({ file: "node_modules/" + peers.join("+"), status: "instalado" }); }
-  // The checker parses with the TypeScript JS API; TypeScript 7 (native) no longer ships it.
+  // O check lê o código com o parser do TypeScript do projeto (5 ou 7); sem TypeScript, instala.
   let tsVersion;
   try { tsVersion = JSON.parse(readFileSync(createRequire(join(root, "package.json")).resolve("typescript/package.json"), "utf8")).version; } catch {}
   if (!tsVersion) { npm(["install", "--save-dev", "typescript@^5"]); changes.push({ file: "node_modules/typescript", status: "instalado" }); }
-  else if (Number(tsVersion.split(".")[0]) >= 7) notes.push(`typescript ${tsVersion} não tem a API JS usada pelo refy check; instale typescript@^5 como dependência de desenvolvimento.`);
 
   // 2. Entry: CSS imports and ThemeProvider.
   const entry = opts.entry ? posix(relative(root, resolve(cwd, opts.entry))) : (() => {

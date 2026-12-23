@@ -2,15 +2,16 @@ import { useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import Svg, { Circle, Line, Path, Polyline } from "react-native-svg";
-import type { TableColumnCore, TableCoreProps, TablePagination } from "@refy-design/web/contracts";
+import type { TableColumnCore, TableCoreProps, TablePagination, TableRowTone } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { hitSlopFor, renderText } from "../primitives";
 import { AnchoredLayer, panelSurface } from "../overlay";
 import { Pagination } from "./Pagination";
 import { Select } from "./Select";
 import { Skeleton } from "./Skeleton";
+import { Checkbox } from "./Checkbox";
 
-export type { TablePagination };
+export type { TablePagination, TableRowTone };
 export interface Column<Row> extends TableColumnCore<Row> {
   /** Largura fixa em pt. Sem ela, a coluna divide o espaço com as outras. */
   width?: number;
@@ -55,8 +56,14 @@ export function tableRows<Row>(rows: Row[], columns: Column<Row>[], o: { query?:
  * Tabela de dados com busca, filtros por coluna, ordem pelo cabeçalho (cresce, decresce,
  * original) e paginação. Com `minTableWidth` maior que a tela, a grade rola de lado.
  */
-export function Table<Row>({ columns, rows, rowKey, onRowClick, rowLabel, caption, empty, searchable, searchPlaceholder = "Buscar…", searchMatch = defaultSearchMatch, loading = false, error, pagination, minTableWidth, style }: TableProps<Row>) {
+export function Table<Row>({ columns, rows, rowKey, onRowClick, rowLabel, caption, empty, searchable, searchPlaceholder = "Buscar…", searchMatch = defaultSearchMatch, loading = false, error, pagination, minTableWidth, selectable = false, selectedKeys, defaultSelectedKeys, onSelectionChange, rowTone, style }: TableProps<Row>) {
   const t = useRefy();
+  const [internalSelected, setInternalSelected] = useState<string[]>(defaultSelectedKeys ?? []);
+  const selected = selectedKeys ?? internalSelected;
+  // Mesma regra da web: a chave da seleção usa a posição em `rows`, e ordenar não troca a linha marcada.
+  const keyOf = (row: Row) => rowKey(row, rows.indexOf(row));
+  const setSelected = (next: string[]) => { if (selectedKeys === undefined) setInternalSelected(next); onSelectionChange?.(next); };
+  const toneColor = (tone: TableRowTone) => t.pick<string>(({ success: "--good", info: "--info", warn: "--weak", danger: "--critical" } as const)[tone]);
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDir, setSortDir] = useState<SortDir>("asc");
@@ -72,6 +79,10 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick, rowLabel, captio
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const currentPage = Math.min(Math.max(pagination?.page ?? internalPage, 1), pageCount);
   const displayed = pagination ? visible.slice((currentPage - 1) * pageSize, currentPage * pageSize) : visible;
+  const visibleKeys = selectable ? visible.map(keyOf) : [];
+  const allOn = visibleKeys.length > 0 && visibleKeys.every((k) => selected.includes(k));
+  const someOn = visibleKeys.some((k) => selected.includes(k));
+  const selectBox = { width: 44, alignItems: "center" as const, justifyContent: "center" as const };
   const changePage = (n: number) => { if (pagination?.page == null) setInternalPage(n); pagination?.onPageChange?.(n); };
   const resetPage = () => changePage(1);
   const toggleSort = (c: Column<Row>) => {
@@ -111,6 +122,12 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick, rowLabel, captio
   const grid = (
     <View accessibilityLabel={caption} accessibilityState={{ busy: loading }} style={{ minWidth: minTableWidth ?? "100%", flexGrow: 1 }}>
       <View style={{ flexDirection: "row", borderBottomWidth: 1, borderBottomColor: line, backgroundColor: t.pick<string>("--surface-2") }}>
+        {selectable && (
+          <View style={selectBox}>
+            <Checkbox accessibilityLabel="Selecionar todas as linhas" checked={allOn} indeterminate={someOn && !allOn} disabled={loading || visibleKeys.length === 0}
+              onCheckedChange={(on) => setSelected(on ? Array.from(new Set([...selected, ...visibleKeys])) : selected.filter((k) => !visibleKeys.includes(k)))} />
+          </View>
+        )}
         {columns.map((c) => {
           const sorted = sortKey === c.key;
           const head = renderText(c.header, { ...label, color: sorted ? ink1 : ink3 });
@@ -136,6 +153,7 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick, rowLabel, captio
       </View>
       {loading ? Array.from({ length: Math.min(pagination?.pageSize ?? 5, 5) }, (_, r) => (
         <View key={r} style={{ flexDirection: "row", borderBottomWidth: r === 4 ? 0 : 1, borderBottomColor: lineSoft }}>
+          {selectable && <View style={selectBox} />}
           {columns.map((c, ci) => <View key={c.key} style={[cellBox(c), { padding: 14 }]}><Skeleton width={ci === 0 ? "72%" : ci % 2 ? "54%" : "64%"} /></View>)}
         </View>
       )) : error != null ? (
@@ -152,10 +170,20 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick, rowLabel, captio
             {renderText(c.cell(row), c.align === "num" ? { color: ink1, fontSize: sm, fontVariant: ["tabular-nums"], ...mono("--weight-regular") } : { color: ink2, fontSize: sm, ...t.font("--font-body", "--weight-regular") })}
           </View>
         ));
-        const rowStyle: ViewStyle = { flexDirection: "row", minHeight: 44, borderBottomWidth: i === displayed.length - 1 ? 0 : 1, borderBottomColor: lineSoft };
+        const key = keyOf(row);
+        const on = selectable && selected.includes(key);
+        const tone = rowTone?.(row);
+        // Tom da linha: o mesmo fundo suave do Badge e uma borda no começo, para quem não distingue a cor.
+        const toneStyle: ViewStyle | null = tone ? { backgroundColor: t.mix(toneColor(tone), 10, t.pick<string>("--surface")), borderLeftWidth: 3, borderLeftColor: toneColor(tone) } : null;
+        const rowStyle: ViewStyle = { flexDirection: "row", minHeight: 44, borderBottomWidth: i === displayed.length - 1 ? 0 : 1, borderBottomColor: lineSoft, ...toneStyle, ...(on ? { backgroundColor: t.mix(t.pick<string>("--primary"), 8, t.pick<string>("--surface")) } : null) };
+        const box = selectable ? (
+          <View style={selectBox}>
+            <Checkbox accessibilityLabel={`Selecionar ${rowLabel?.(row) ?? key}`} checked={on} onCheckedChange={(next) => setSelected(next ? [...selected, key] : selected.filter((k) => k !== key))} />
+          </View>
+        ) : null;
         return onRowClick ? (
-          <Pressable key={rowKey(row, i)} accessibilityRole="button" accessibilityLabel={rowLabel?.(row)} onPress={() => onRowClick(row)} style={({ pressed }) => [rowStyle, pressed ? { backgroundColor: t.pick<string>("--surface-2") } : null]}>{cells}</Pressable>
-        ) : <View key={rowKey(row, i)} style={rowStyle}>{cells}</View>;
+          <Pressable key={rowKey(row, i)} accessibilityRole="button" accessibilityLabel={rowLabel?.(row)} onPress={() => onRowClick(row)} style={({ pressed }) => [rowStyle, pressed ? { backgroundColor: t.pick<string>("--surface-2") } : null]}>{box}{cells}</Pressable>
+        ) : <View key={rowKey(row, i)} style={rowStyle}>{box}{cells}</View>;
       })}
     </View>
   );

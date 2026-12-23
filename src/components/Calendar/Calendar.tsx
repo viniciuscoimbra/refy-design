@@ -6,6 +6,7 @@ import styles from "./Calendar.module.css";
 import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import type { CalendarDayInfo, CalendarDayTone } from "../../contracts/calendar";
+import { inlineKey } from "../../lib/direction";
 export type { CalendarDayInfo, CalendarDayTone };
 export type CalendarMode = "single" | "range";
 
@@ -188,7 +189,8 @@ export function Calendar({
     }
   }
   function onKeyDown(e: React.KeyboardEvent) {
-    switch (e.key) {
+    const key = inlineKey(e);
+    switch (key) {
       case "ArrowLeft": e.preventDefault(); moveFocus(-1); break;
       case "ArrowRight": e.preventDefault(); moveFocus(1); break;
       case "ArrowUp": e.preventDefault(); moveFocus(-7); break;

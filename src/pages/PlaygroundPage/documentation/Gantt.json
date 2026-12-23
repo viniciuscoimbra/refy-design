@@ -105,12 +105,6 @@
           "description": "Accessible name of the roadmap. Default \"Roadmap\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -153,12 +147,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -170,6 +158,112 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "GanttItem",
+      "description": "One row of the roadmap: a bar from `start` to `end`, or a diamond when it is a milestone.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Unique id. Also used by `dependsOn` and returned by `onItemClick`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name shown in the list and read first, e.g. \"Beta launch\"."
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": true,
+          "description": "First day, as \"YYYY-MM-DD\"."
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": true,
+          "description": "Last day, included, as \"YYYY-MM-DD\". A milestone uses the same day as `start`."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "description": "Name of the group the item belongs to. Items with the same group sit under one row that opens and closes."
+        },
+        {
+          "name": "progress",
+          "type": "number",
+          "required": false,
+          "description": "How much is done, from 0 to 100. Fills part of the bar."
+        },
+        {
+          "name": "status",
+          "type": "GanttStatus",
+          "required": false,
+          "description": "Where the item stands. Default \"planned\"."
+        },
+        {
+          "name": "milestone",
+          "type": "boolean",
+          "required": false,
+          "description": "Draws a diamond on `end` instead of a bar."
+        },
+        {
+          "name": "dependsOn",
+          "type": "string[]",
+          "required": false,
+          "description": "Ids of the items that must end before this one starts. Draws an arrow from each of them."
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "required": false,
+          "description": "Person responsible, shown next to the name."
+        }
+      ]
+    },
+    {
+      "name": "GanttRange",
+      "description": "First and last day the timeline shows, as \"YYYY-MM-DD\".",
+      "fields": [
+        {
+          "name": "start",
+          "type": "string",
+          "required": true,
+          "description": "First day shown."
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": true,
+          "description": "Last day shown."
+        }
+      ]
+    },
+    {
+      "name": "GanttScale",
+      "description": "How wide each column of the timeline is: one week, one month or one quarter.",
+      "values": [
+        "\"week\"",
+        "\"month\"",
+        "\"quarter\""
+      ]
+    },
+    {
+      "name": "GanttStatus",
+      "description": "Where an item stands. It sets the color of the bar and is read in its name.",
+      "values": [
+        "\"planned\"",
+        "\"on-track\"",
+        "\"at-risk\"",
+        "\"late\"",
+        "\"done\""
       ]
     }
   ],

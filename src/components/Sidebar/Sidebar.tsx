@@ -51,14 +51,14 @@ export interface SidebarProps {
   account?: { name: string; email?: string; initials: string; seed?: string; src?: string };
   footerActions?: ReactNode;
   showHeader?: boolean;
-  /** Account menu items (opens above the footer). Default: Profile/Settings/Sign out. */
+  /** Items of the menu that opens when the user clicks the account in the footer (opens upward). Without it, the menu shows Profile, Settings and Sign out, with ids `profile`, `settings` and `logout` sent to `onAccountSelect`. */
   accountMenu?: MenuEntry[];
   onAccountSelect?: (id: string) => void;
   /** Primary CTA at the top (e.g. New project). */
   cta?: { label: string; icon?: ReactNode; onClick?: () => void; href?: string };
   /** Wordmark/logo shown at the top. Accepts text or markup (e.g. `<img>`). Default `"refy"`. */
   brand?: ReactNode;
-  /** Starts collapsed. */
+  /** Starts collapsed to icons only (`compact` mode). The user expands and collapses it with the button at the top; use `mode` + `onModeChange` to control it from outside. */
   defaultCollapsed?: boolean;
   /** Controlled mode; `rail` shows icon + label and `compact` icon only. */
   mode?: SidebarMode;

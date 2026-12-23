@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it on address forms, so the street, district and city fill in from the postal code (CEP).",
       "Pass your lookup service in `lookup` and fill the other fields in `onAddressFound`.",
+      "Like the other fields, it takes `label`, `hint`, `required` and `id`.",
       "The search runs when the CEP is complete and the field loses focus, or on the Search button. If it fails, people can still type the address."
     ],
     "alternatives": [
@@ -44,9 +45,15 @@
         },
         {
           "name": "onChange",
-          "type": "ChangeEventHandler<HTMLInputElement>",
-          "required": true,
-          "description": "Callback called when the value changes."
+          "type": "ChangeEventHandler<HTMLInputElement> | undefined",
+          "required": false,
+          "description": "Native change event. Pass this or `onValueChange`."
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": "Receives the formatted postal code (00000-000). `onChange` keeps receiving the native event."
         },
         {
           "name": "lookup",
@@ -66,6 +73,31 @@
           "type": "string | undefined",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "label",
+          "defaultValue": "\"CEP\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Visible name of the field. Default `\"CEP\"`."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Help text under the field."
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Marks the field as required in the form."
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the input, for a `<label htmlFor>` or a link from an error summary."
         },
         {
           "name": "error",
@@ -94,6 +126,38 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "PostalCodeAddress",
+      "fields": [
+        {
+          "name": "postalCode",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "street",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "neighborhood",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",
@@ -118,13 +182,20 @@
       "label": "Pending lookup",
       "description": "Local lookup pending until explicit confirmation; it does not depend on network or timers.",
       "code": "import { Button } from '@refy-design/web';\nimport type { PostalCodeAddress } from '@refy-design/web';\nimport { PostalCodeInput } from '@refy-design/web';\nimport { useRef } from 'react';\nimport { useState } from 'react';\nexport function Example() {\n  const [value, setValue] = useState('30140-091');\n  const [pending, setPending] = useState(false);\n  const complete = useRef<(() => void) | null>(null);\n  return (\n    <div>\n      <PostalCodeInput\n        value={value}\n        onChange={(event) => setValue(event.target.value)}\n        lookup={() =>\n          new Promise<PostalCodeAddress | null>((resolve) => {\n            setPending(true);\n            complete.current = () => {\n              resolve({\n                postalCode: '30140-091',\n                street: 'Sample Street',\n                neighborhood: 'Downtown',\n                city: 'Belo Horizonte',\n                state: 'MG',\n              });\n              setPending(false);\n              complete.current = null;\n            };\n          })\n        }\n        onAddressFound={() => {}}\n      />\n      <Button disabled={!pending} onClick={() => complete.current?.()}>\n        Finish simulated lookup\n      </Button>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ObrigatorioComAjuda",
+      "label": "Required with hint",
+      "description": "`label`, `hint`, `required` and `id`, like the other fields, for a form with an error summary.",
+      "code": "import { PostalCodeInput } from '@refy-design/web';\nexport function Example() {\n  return (\n    <PostalCodeInput\n      id=\"delivery-postal-code\"\n      label=\"Delivery postal code\"\n      hint=\"We fill in the address for you.\"\n      required\n      value=\"\"\n      onChange={() => {}}\n      lookup={async () => null}\n      onAddressFound={() => {}}\n    />\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

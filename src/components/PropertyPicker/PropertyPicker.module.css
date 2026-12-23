@@ -143,7 +143,7 @@
   flex: none;
   width: 14px;
   height: 14px;
-  margin-left: auto;
+  margin-inline-start: auto;
   fill: none;
   stroke: var(--primary-ink);
   stroke-width: 2;

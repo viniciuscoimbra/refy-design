@@ -5,7 +5,7 @@ import Svg, { Path } from "react-native-svg";
 import type { FabMenuAction, FabMenuCoreProps } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { useControllable, useReducedMotion } from "../hooks";
-import { Fab } from "./Fab";
+import { Fab, fabCorner } from "./Fab";
 import { Menu } from "./Menu";
 import type { MenuEntry } from "./Menu";
 
@@ -18,7 +18,7 @@ export interface FabMenuProps extends FabMenuCoreProps {
  * Botão flutuante que abre um Menu acima dele, com o fundo escurecido. O ícone + gira para
  * virar ×. Quem posiciona o botão na tela é o app, como no Fab.
  */
-export function FabMenu({ actions, label = "Abrir ações", open, defaultOpen = false, onOpenChange, onSelect, align = "end", style }: FabMenuProps) {
+export function FabMenu({ actions, label = "Abrir ações", open, defaultOpen = false, onOpenChange, onSelect, align = "end", placement = "inline", style }: FabMenuProps) {
   const t = useRefy();
   const reduced = useReducedMotion(t.pick("--motion-reduced", 0) === 1);
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
@@ -28,10 +28,10 @@ export function FabMenu({ actions, label = "Abrir ações", open, defaultOpen = 
     run.start();
     return () => run.stop();
   }, [isOpen, reduced, turn, t]);
-  const entries: MenuEntry[] = actions.map((action) => ({ type: "item", id: action.id, label: action.label, icon: action.icon, disabled: action.disabled, danger: action.danger, onSelect: action.onSelect }));
+  const entries: MenuEntry[] = actions.map((action) => ({ type: "item", id: action.id, label: action.label, icon: action.icon, disabled: action.disabled, tone: action.tone ?? (action.danger ? "danger" : undefined), onSelect: action.onSelect }));
   const fg = t.pick<string>("--button-primary-foreground", "--on-primary");
   return (
-    <Menu open={isOpen} onOpenChange={setOpen} onSelect={onSelect} entries={entries} align={align} side="top" scrim={t.mix(t.pick<string>("--ink-1"), 24, "transparent")} style={style}>
+    <Menu open={isOpen} onOpenChange={setOpen} onSelect={onSelect} entries={entries} align={align} side="top" scrim={t.mix(t.pick<string>("--ink-1"), 24, "transparent")} style={[fabCorner(t, placement), style]}>
       <Fab
         label={isOpen ? "Fechar ações" : label}
         accessibilityState={{ expanded: isOpen }}

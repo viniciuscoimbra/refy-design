@@ -82,12 +82,6 @@
           "description": "Text below the code, e.g. \"Scan with your bank app\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "dir",
           "type": "string | undefined",
           "required": false,
@@ -124,12 +118,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -141,6 +129,18 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "QRCodeLevel",
+      "description": "Error correction level: L recovers about 7% of the symbol, M 15%, Q 25%, H 30%.",
+      "values": [
+        "\"L\"",
+        "\"M\"",
+        "\"Q\"",
+        "\"H\""
       ]
     }
   ],

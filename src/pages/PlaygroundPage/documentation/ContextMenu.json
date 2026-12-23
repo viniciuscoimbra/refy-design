@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it for the actions of an item that people open with a right-click or a long press: a file, a card, a table row.",
       "Pass the actions in `entries`, handle them in `onSelect`, and name the area with `label`.",
+      "The area has no frame of its own: it takes the size of what you put inside.",
       "Offer the same actions in a visible place too, such as a Menu on the item: many people never right-click."
     ],
     "alternatives": [
@@ -57,7 +58,107 @@
           "type": "((id: string) => void) | undefined",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Class of the area that opens the menu. The area has no frame of its own: it takes the size of `children`."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "MenuEntry",
+      "description": "Item acionável, separador ou rótulo de seção.",
+      "variants": [
+        [
+          {
+            "name": "type",
+            "type": "\"item\"",
+            "required": false
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "description": "Supporting line under the name, as in the product panels of a NavigationMenu."
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false
+          },
+          {
+            "name": "shortcut",
+            "type": "string",
+            "required": false,
+            "description": "Atalho exibido em `kbd` à direita."
+          },
+          {
+            "name": "meta",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Metadado simples à direita, sem semântica de atalho."
+          },
+          {
+            "name": "danger",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "tone",
+            "type": "\"danger\"",
+            "required": false,
+            "description": "\"danger\" marks a destructive item, in red."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "onSelect",
+            "type": "() => void",
+            "required": false
+          }
+        ],
+        [
+          {
+            "name": "type",
+            "type": "\"separator\"",
+            "required": true
+          }
+        ],
+        [
+          {
+            "name": "type",
+            "type": "\"label\"",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
       ]
     }
   ],
@@ -66,14 +167,15 @@
       "id": "Interativo",
       "label": "Interactive",
       "description": "",
-      "code": "import { ContextMenu } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction ContextMenuExample() {\n  const [value, setValue] = useState('Material available');\n  return (\n    <div style={stack}>\n      <ContextMenu\n        entries={[\n          { id: 'copy', label: 'Duplicate material' },\n          { id: 'archive', label: 'Archive material' },\n        ]}\n        onSelect={(id) =>\n          setValue(id === 'copy' ? 'Material copy created' : 'Material archived')\n        }\n      >\n        Right-click or use Shift + F10.\n      </ContextMenu>\n      <p role=\"status\">{value}</p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ContextMenuExample />;\n}"
+      "code": "import { ContextMenu } from '@refy-design/web';\nimport { useState } from 'react';\nconst stack = { display: 'grid', gap: 'var(--space-4)', minWidth: 0 } as const;\nfunction ContextMenuExample() {\n  const [value, setValue] = useState('Material available');\n  return (\n    <div style={stack}>\n      <ContextMenu\n        entries={[\n          { id: 'copy', label: 'Duplicate material' },\n          { id: 'archive', label: 'Archive material' },\n        ]}\n        onSelect={(id) =>\n          setValue(id === 'copy' ? 'Material copy created' : 'Material archived')\n        }\n        style={{\n          padding: 'var(--space-5)',\n          border: '1px dashed var(--outline)',\n          borderRadius: 'var(--radius-md)',\n        }}\n      >\n        Right-click or use Shift + F10.\n      </ContextMenu>\n      <p role=\"status\">{value}</p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ContextMenuExample />;\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

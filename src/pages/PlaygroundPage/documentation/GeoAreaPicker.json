@@ -142,6 +142,29 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "GeoNeighborhood",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "required": true,
+          "description": "Distância em km a partir do bairro principal."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "MapaLocal",
@@ -184,7 +207,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

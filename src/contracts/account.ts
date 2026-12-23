@@ -79,8 +79,12 @@ export interface SettingsSubnavCoreProps {
   items?: SettingsSubnavItem[];
   groups?: SettingsSubnavGroup[];
   activeHref?: string;
+  /** Item ativo de início, sem controle externo: o toque muda o ativo sozinho. */
+  defaultActiveHref?: string;
   label?: string;
   onNavigate?: (item: SettingsSubnavItem) => void;
+  /** Troca de seção na mesma tela: com ele, o toque não segue o link, marca o item e devolve o `href`. Use com `activeHref` ou `defaultActiveHref`. */
+  onChange?: (href: string, item: SettingsSubnavItem) => void;
 }
 
 export interface KanbanCardItem {
@@ -112,6 +116,8 @@ export interface PropertyActionGroupCoreProps {
   disabledActions?: PropertyAction[];
   statusMessage?: ReactNode;
   labels?: Partial<Record<PropertyAction, string>>;
+  /** Which buttons show, always in the order reject, save, visit. Leave out "save" for a yes or no decision. Default all three. */
+  actions?: PropertyAction[];
 }
 
 export interface PropertyMediaItem {

@@ -54,6 +54,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Desfazer",
@@ -78,7 +79,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

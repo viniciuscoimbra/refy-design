@@ -13,7 +13,7 @@
   list-style: none;
 }
 .stack > li + li {
-  margin-left: calc(var(--presence-overlap, var(--space-1)) * -1);
+  margin-inline-start: calc(var(--presence-overlap, var(--space-1)) * -1);
 }
 
 .layer {
@@ -45,7 +45,7 @@
 
 .dot {
   position: absolute;
-  right: -2px;
+  inset-inline-end: -2px;
   bottom: -2px;
   width: var(--presence-dot-size, 10px);
   height: var(--presence-dot-size, 10px);

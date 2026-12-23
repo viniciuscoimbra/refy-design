@@ -9,7 +9,8 @@ export interface CalloutCoreProps {
   tone?: CalloutTone;
   /** Ícone à esquerda. */
   icon?: ReactNode;
-  title: ReactNode;
+  /** Título em negrito. Sem ele, o texto de `children` fica sozinho. */
+  title?: ReactNode;
   children?: ReactNode;
   /** Ação opcional à direita. */
   action?: ReactNode;

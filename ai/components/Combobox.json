@@ -152,6 +152,18 @@
           "description": "Disables interaction."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "type",
           "type": "HTMLInputTypeAttribute | undefined",
           "required": false,
@@ -212,10 +224,113 @@
           "description": "Activation callback."
         },
         {
+          "name": "autoComplete",
+          "type": "HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum number of characters the field accepts."
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
           "name": "placeholder",
           "type": "string | undefined",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ComboboxOption",
+      "description": "Uma opção sugerida pelo Combobox.",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Identificador estável da opção."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Texto exibido (recebe destaque do trecho digitado)."
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "description": "Badge curto à esquerda (iniciais, \"/\", etc.)."
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "required": false,
+          "description": "Texto mono à direita (ex.: \"DA 78\", \"2.3k/mês\")."
+        },
+        {
+          "name": "avatar",
+          "type": "ComboboxOptionAvatar",
+          "required": false,
+          "description": "Avatar (foto/iniciais) à esquerda — variante \"pessoas\". Tem precedência sobre `lead`."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Linha secundária sob o label (ex.: \"CRECI 34.512\")."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "description": "Rótulo de seção — opções com o mesmo `group` ficam juntas."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ComboboxOptionAvatar",
+      "description": "Avatar de uma opção \"pessoa ou equipe\".",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Nome — origem das iniciais quando não há foto."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "URL da foto."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "Cor de fundo das iniciais (repassada ao Avatar)."
         }
       ]
     }
@@ -279,7 +394,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

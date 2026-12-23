@@ -28,6 +28,18 @@
   top: var(--space-6);
   right: var(--space-6);
 }
+.bottom_center,
+.top_center {
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+.bottom_center {
+  bottom: var(--space-6);
+}
+.top_center {
+  top: var(--space-6);
+}
 
 .toast {
   display: flex;

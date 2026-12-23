@@ -7,6 +7,7 @@
       "Give seats a `category` and list the `categories` with `label`, `price` and `tone`; the legend shows them with their price. Use `formatPrice` for the currency.",
       "Mark seats that cannot be picked with `status` \"occupied\" (a cross) or \"blocked\" (a slash); they are read but not selectable.",
       "Set `max` for the number of travelers or tickets; with 1, picking another seat swaps them. Keep the choice in `value` and `onChange` to show the total next to it.",
+      "Set `adjacent` when the group must sit together: a seat away from the block starts the choice again from it and the map says why.",
       "For a seat per traveler, pass `passengers`: each seat goes to the traveler picked in the list, the map announces who got it, and once everyone has a seat, picking another one moves the active traveler.",
       "`variant=\"cinema\"` shows the screen at the top; \"plane\" shows the front and reads window seats.",
       "On a narrow screen the map scrolls inside the component, seats stay at least 28 px, and the page never scrolls sideways."
@@ -97,6 +98,13 @@
           "type": "number | undefined",
           "required": false,
           "description": "Most seats that can be picked. With 1, picking another seat swaps them. Default: no limit."
+        },
+        {
+          "name": "adjacent",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Keeps the picked seats side by side in one row, with no aisle between them. A seat away from the block starts the selection again from it, and dropping a seat in the middle keeps the longer side. Not used with `passengers`. Default false."
         },
         {
           "name": "formatPrice",
@@ -203,6 +211,143 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "Seat",
+      "description": "One seat of a row.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Unique id. Returned in `onChange`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name shown and read, e.g. \"12C\"."
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "description": "Id of one of the `categories`. Sets the color and the price."
+        },
+        {
+          "name": "status",
+          "type": "SeatStatus",
+          "required": false,
+          "description": "\"occupied\" shows a cross and \"blocked\" a slash; neither can be picked. Default \"available\"."
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": false,
+          "description": "Price of this seat. Overrides the price of its category."
+        }
+      ]
+    },
+    {
+      "name": "SeatAssignments",
+      "description": "Seat of each traveler: the traveler id points to the seat id. A traveler without a seat is left out.",
+      "definition": "Record<string, string>"
+    },
+    {
+      "name": "SeatCategory",
+      "description": "A kind of seat, such as standard, extra legroom or emergency exit.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id used by `Seat.category`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name shown in the legend and read with each seat, e.g. \"Comfort\"."
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": false,
+          "description": "Price of every seat of this category, unless the seat has its own."
+        },
+        {
+          "name": "tone",
+          "type": "SeatCategoryTone",
+          "required": false,
+          "description": "Color of the seats and of the legend. Default \"neutral\"."
+        }
+      ]
+    },
+    {
+      "name": "SeatCategoryTone",
+      "description": "Color of a category in the map and in the legend.",
+      "values": [
+        "\"neutral\"",
+        "\"primary\"",
+        "\"info\"",
+        "\"good\"",
+        "\"weak\""
+      ]
+    },
+    {
+      "name": "SeatMapVariant",
+      "description": "Plane shows the nose at the top and window seats; cinema shows the screen at the top.",
+      "values": [
+        "\"plane\"",
+        "\"cinema\""
+      ]
+    },
+    {
+      "name": "SeatPassenger",
+      "description": "A traveler who gets one seat of the map.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Unique id. Key of `assignments`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Name shown in the list of travelers and read with the seat, e.g. \"Ana Souza\"."
+        }
+      ]
+    },
+    {
+      "name": "SeatRow",
+      "description": "One row of seats. `null` marks an aisle.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the row, shown at its side, e.g. \"12\" or \"F\"."
+        },
+        {
+          "name": "seats",
+          "type": "(Seat | null)[]",
+          "required": true,
+          "description": "Seats from left to right, with `null` where the aisle is."
+        }
+      ]
+    },
+    {
+      "name": "SeatStatus",
+      "description": "State of a seat that does not depend on the selection. Selected seats come from `value`.",
+      "values": [
+        "\"available\"",
+        "\"occupied\"",
+        "\"blocked\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",
@@ -239,6 +384,12 @@
       "label": "Two travelers",
       "description": "",
       "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst planeTaken = new Set([\n  '1A',\n  '1B',\n  '2F',\n  '3C',\n  '4D',\n  '5A',\n  '5B',\n  '6E',\n  '8C',\n  '8D',\n  '9F',\n  '11A',\n  '12B',\n  '12C',\n]);\nconst planeBlocked = new Set(['10A', '10F']);\nconst plane: SeatRow[] = Array.from({ length: 12 }, (_, i) => {\n  const row = String(i + 1);\n  const category = i < 3 ? 'comfort' : i === 9 || i === 10 ? 'exit' : 'standard';\n  return {\n    label: row,\n    seats: ['A', 'B', 'C', null, 'D', 'E', 'F'].map((letter) => {\n      if (letter === null) return null;\n      const id = `${row}${letter}`;\n      return {\n        id,\n        label: id,\n        category,\n        status: planeTaken.has(id)\n          ? 'occupied'\n          : planeBlocked.has(id)\n            ? 'blocked'\n            : 'available',\n      };\n    }),\n  };\n});\nconst planeCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 12, tone: 'neutral' },\n  { id: 'comfort', label: 'Comfort', price: 45, tone: 'primary' },\n  { id: 'exit', label: 'Emergency exit', price: 30, tone: 'info' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SeatMap>,\n    'rows' | 'categories' | 'formatPrice' | 'max' | 'label' | 'passengers'\n  > = {\n    rows: plane,\n    categories: planeCategories,\n    formatPrice: usd,\n    max: undefined,\n    label: 'Seats for 2 travelers',\n    passengers: [\n      { id: 'ana', name: 'Ana' },\n      { id: 'leo', name: 'Leo' },\n    ],\n  };\n  return <SeatMap {...args} />;\n}"
+    },
+    {
+      "id": "LadoALado",
+      "label": "Side by side",
+      "description": "Seats for a group that sits together: a seat away from the block starts the choice again.",
+      "code": "import type { SeatCategory } from '@refy-design/web';\nimport { SeatMap } from '@refy-design/web';\nimport type { SeatRow } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction cinemaRows(letters: string[], seats: number, aisles: number[]): SeatRow[] {\n  return letters.map((row, r) => ({\n    label: row,\n    seats: Array.from({ length: seats + aisles.length }, (_, i) => i).map((i) => {\n      if (aisles.includes(i)) return null;\n      const n = i + 1 - aisles.filter((a) => a < i).length;\n      const id = `${row}${n}`;\n      return {\n        id,\n        label: id,\n        category: r >= letters.length - 2 ? 'vip' : 'standard',\n        status: (r * 7 + n) % 5 === 0 ? 'occupied' : 'available',\n      };\n    }),\n  }));\n}\nconst cinema = cinemaRows(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], 12, [2, 11]);\nconst cinemaCategories: SeatCategory[] = [\n  { id: 'standard', label: 'Standard', price: 14, tone: 'neutral' },\n  { id: 'vip', label: 'Recliner', price: 22, tone: 'primary' },\n];\nconst usd = (n: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n    maximumFractionDigits: 0,\n  }).format(n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SeatMap>,\n    'rows' | 'categories' | 'formatPrice' | 'max' | 'label' | 'variant' | 'adjacent'\n  > = {\n    rows: cinema,\n    categories: cinemaCategories,\n    formatPrice: usd,\n    max: 4,\n    label: 'Choose 4 seats together',\n    variant: 'cinema',\n    adjacent: true,\n  };\n  return <SeatMap {...args} />;\n}"
     }
   ],
   "tokens": [],

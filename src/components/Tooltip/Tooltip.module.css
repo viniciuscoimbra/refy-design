@@ -22,7 +22,7 @@
   font-weight: var(--weight-medium);
   line-height: 1.4;
   letter-spacing: var(--interface-label-tracking, 0.02em);
-  text-align: left;
+  text-align: start;
   pointer-events: auto;
   box-shadow: var(--elev-3);
   animation: tooltip-in var(--duration-fast) var(--ease-out);

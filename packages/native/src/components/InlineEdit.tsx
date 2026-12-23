@@ -22,7 +22,7 @@ export const inlineEditLabel = (label: string, value: string) => `Editar ${inSen
  */
 export function InlineEdit({
   label, value: valueProp, defaultValue = "", onConfirm, onCancel, validate, placeholder, multiline = false,
-  confirmOnBlur = true, showActions = true, maxLength, size = "md", disabled = false, style, ...rest
+  confirmOnBlur = true, showActions = true, maxLength, size = "md", disabled = false, activateOn = "click", headingLevel, style, ...rest
 }: InlineEditProps) {
   const t = useRefy();
   const [inner, setInner] = useState(defaultValue);
@@ -37,6 +37,7 @@ export function InlineEdit({
   // Tocar em Salvar ou Cancelar tira o foco do campo antes do toque terminar: esse blur não decide nada.
   const pressing = useRef(false);
   const display = useRef<View>(null);
+  const lastTap = useRef(0);
   const field = useRef<TextInput>(null);
   useEffect(() => () => { alive.current = false; }, []);
   useEffect(() => {
@@ -111,11 +112,18 @@ export function InlineEdit({
       <View {...rest} style={style}>
         <Pressable
           ref={display}
-          accessibilityRole="button"
+          // React Native dá um papel só: como título, a edição fica na dica e no toque.
+          accessibilityRole={headingLevel ? "header" : "button"}
+          accessibilityHint={headingLevel && !disabled ? `Toque para editar ${name}` : undefined}
           accessibilityLabel={empty ? placeholder ?? `Adicionar ${name}` : inlineEditLabel(label, value)}
           accessibilityState={{ disabled }}
           disabled={disabled}
-          onPress={start}
+          onPress={activateOn === "click" ? start : () => {
+            const now = Date.now();
+            if (now - lastTap.current < 320) { lastTap.current = 0; start(); } else lastTap.current = now;
+          }}
+          accessibilityActions={activateOn === "doubleClick" ? [{ name: "activate" }] : undefined}
+          onAccessibilityAction={activateOn === "doubleClick" ? (event) => { if (event.nativeEvent.actionName === "activate") start(); } : undefined}
           style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", paddingHorizontal: 8, paddingVertical: 6, borderRadius: t.pick<number>("--radius-sm", 4), backgroundColor: pressed ? t.pick<string>("--surface-2") : "transparent" })}
         >
           <Text style={{ fontSize, color: empty ? ink2 : ink1, fontStyle: empty ? "italic" : "normal", ...t.font("--font-body", weight) }}>

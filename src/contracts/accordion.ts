@@ -20,7 +20,8 @@ export interface AccordionCoreProps {
   /** plain remove a caixa externa, preservando os divisores entre itens. */
   variant?: "default" | "plain" | "joined";
   /** Escala compacta para composições densas. */
-  size?: "default" | "sm";
+  /** "md" (same as "default") or "sm" for dense panels. */
+  size?: "default" | "md" | "sm";
   /** Seta também à esquerda do título. */
   leadingIndicator?: boolean;
   /** Com `leadingIndicator`, recua o conteúdo até o texto do título. */

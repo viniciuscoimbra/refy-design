@@ -69,3 +69,7 @@ function SavingDemo() {
 export const Salvando: Story = { name: "Saving", render: () => <SavingDemo /> };
 
 export const Desligado: Story = { name: "Disabled", args: { disabled: true } };
+
+export const DoisCliques: Story = { name: "Double click", args: { size: "sm", activateOn: "doubleClick", defaultValue: "Ana Souza" } };
+/** The page title, editable in place and still an h1. */
+export const TituloDaPagina: Story = { name: "Page title", args: { size: "lg", headingLevel: 1, defaultValue: "Onboarding procedure" } };

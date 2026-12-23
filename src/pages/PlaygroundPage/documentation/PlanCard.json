@@ -6,6 +6,7 @@
       "Use it side by side to compare plans on a pricing or upgrade page.",
       "Fill `name`, `price`, `period` and the `features`, in the same order in every card.",
       "Mark the recommended plan with `highlighted` and the current one with `current`, which turns off its button.",
+      "A photo or cover of the plan goes in `media`, flush with the top of the card.",
       "Choosing only starts the change: your application confirms and charges."
     ],
     "alternatives": [
@@ -109,19 +110,28 @@
           "defaultValue": "false",
           "type": "boolean | undefined",
           "required": false,
-          "description": "Visual highlight of the recommended plan."
+          "description": "Marks the recommended plan: stronger border and a tag above the name."
         },
         {
           "name": "highlightLabel",
           "type": "string | undefined",
           "required": false,
-          "description": "Tag text when `highlighted` (and not `current`)."
+          "description": "Text of the tag shown when `highlighted` is on and `current` is off. Default: \"Recommended\" in the interface language."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "media",
+          "type": "ReactNode",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Image or cover at the top of the card, flush with its edges, such as a square photo of the plan inside an `AspectRatio`."
+        },
+        {
+          "name": "children",
+          "deprecated": {
+            "note": "The card never showed `children`; put an image in `media` and the rest in `features` or `cta`. Removed in 2.0.0."
+          },
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
         },
         {
           "name": "className",
@@ -154,12 +164,6 @@
           "description": "Defines a string value that labels the current element."
         },
         {
-          "name": "children",
-          "type": "ReactNode",
-          "required": false,
-          "description": "Content shown by the component."
-        },
-        {
           "name": "onFocus",
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -170,12 +174,6 @@
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -192,6 +190,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Padrao",
@@ -228,6 +227,12 @@
       "label": "Button at the bottom",
       "description": "`description` under the name, `ctaPosition=\"bottom\"` puts the button last, the tag goes right through `--plan-card-tag-inset-inline`, and the highlighted plan is a dark nested scope.",
       "code": "import { Button } from '@refy-design/web';\nimport { PlanCard } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <ThemeProvider\n      theme={{\n        name: 'Pricing',\n        tokens: { '--plan-card-tag-inset-inline': 'auto var(--space-5)' },\n      }}\n    >\n      <div\n        data-testid=\"plans-bottom\"\n        style={{\n          display: 'grid',\n          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',\n          gap: 'var(--space-4)',\n          paddingTop: 'var(--space-3)',\n        }}\n      >\n        <PlanCard\n          name=\"Starter\"\n          description=\"For one seller testing the market.\"\n          price=\"$ 0\"\n          period=\"/month\"\n          features={['10 listings', 'Chat with buyers']}\n          ctaPosition=\"bottom\"\n          cta={\n            <Button variant=\"secondary\" block>\n              Start free\n            </Button>\n          }\n        />\n        <ThemeProvider mode=\"dark\">\n          <PlanCard\n            highlighted\n            name=\"Pro\"\n            description=\"For shops with weekly listings.\"\n            price=\"$ 29\"\n            period=\"/month\"\n            features={['Unlimited listings', 'Featured placement', 'Sales report']}\n            ctaPosition=\"bottom\"\n            cta={\n              <Button variant=\"primary\" block>\n                Choose Pro\n              </Button>\n            }\n          />\n        </ThemeProvider>\n        <PlanCard\n          name=\"Business\"\n          description=\"For teams with several stores.\"\n          price=\"$ 99\"\n          period=\"/month\"\n          features={['Everything in Pro', '5 members']}\n          ctaPosition=\"bottom\"\n          cta={\n            <Button variant=\"secondary\" block>\n              Talk to sales\n            </Button>\n          }\n        />\n      </div>\n    </ThemeProvider>\n  );\n}"
+    },
+    {
+      "id": "ComCapa",
+      "label": "With cover",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { PlanCard } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ maxWidth: 280, paddingTop: 'var(--space-3)' }}>\n      <PlanCard\n        highlighted\n        media={\n          <div\n            style={{\n              aspectRatio: '1 / 1',\n              background:\n                'linear-gradient(135deg, var(--primary-soft, var(--surface-2)), var(--surface-2))',\n            }}\n          />\n        }\n        name=\"Pro\"\n        price=\"$ 29\"\n        period=\"/month\"\n        features={['Unlimited listings', 'Sales report']}\n        cta={\n          <Button variant=\"primary\" block>\n            Choose Pro\n          </Button>\n        }\n      />\n    </div>\n  );\n}"
     }
   ],
   "tokens": [
@@ -239,7 +244,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

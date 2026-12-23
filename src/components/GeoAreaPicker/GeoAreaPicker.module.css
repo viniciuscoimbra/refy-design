@@ -46,7 +46,7 @@
 .controls > :global(*) { max-width: none; }
 .explanation {
   padding: var(--space-3);
-  border-left: 2px solid var(--primary);
+  border-inline-start: 2px solid var(--primary);
   background: var(--surface-2);
   color: var(--ink-2);
   font-size: var(--text-xs);
@@ -79,7 +79,7 @@
   place-items: center;
   min-width: 26px;
   height: 26px;
-  margin-left: auto;
+  margin-inline-start: auto;
   border-radius: var(--radius-pill);
   background: var(--surface-2);
   color: var(--ink-2);

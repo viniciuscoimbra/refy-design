@@ -137,6 +137,26 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "VoiceRecorderState",
+      "values": [
+        "\"idle\"",
+        "\"listening\"",
+        "\"paused\"",
+        "\"error\"",
+        "\"fallback\""
+      ]
+    },
+    {
+      "name": "VoiceRecorderVariant",
+      "description": "`panel`: three-band panel. `compact`: one row that takes the place of the composer while recording.",
+      "values": [
+        "\"panel\"",
+        "\"compact\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Idle",
@@ -197,7 +217,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

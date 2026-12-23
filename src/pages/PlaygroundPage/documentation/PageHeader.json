@@ -60,12 +60,6 @@
           "description": "Trail slot above the eyebrow: pass the `Breadcrumb` atom. A breadcrumb always leads back to the parent."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -114,12 +108,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -134,6 +122,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Playground",
@@ -171,6 +160,41 @@
     "state": "experimental",
     "gaps": [
       "Sem teste de interação marcado"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "Header of the Customers page with a description, the customer count and a 'New customer' button.",
+      "A header with the breadcrumb Home > Orders > #1234 and the actions Print and Cancel order.",
+      "Header of the settings page with the Profile, Security and Notifications tabs right below."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 8,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Comparison between two fixed numbers, which TypeScript rejects",
+            "count": 1,
+            "screenCode": true
+          }
+        ]
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

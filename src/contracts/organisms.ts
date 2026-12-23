@@ -8,15 +8,26 @@ import type { StatusDotTone } from "./status-dot";
 
 /** Props for the AlertDialog component. */
 export interface AlertDialogCoreProps {
+  /** Shows the dialog. */
   open: boolean;
+  /** Receives `false` when Cancel or Esc closes the dialog. Confirm does not close it: close it in `onConfirm` once the action ends. */
   onOpenChange: (open: boolean) => void;
+  /** Question in the dialog title, such as "Delete the account?". */
   title: string;
+  /** What happens if the person confirms. A failure message also goes here. */
   children: ReactNode;
+  /** Runs the action. The dialog stays open until `open` turns `false`. */
   onConfirm: () => void;
+  /** Text of the confirm button, a verb with its object such as "Delete account". Default "Confirm" in the active language. */
   confirmLabel?: string;
+  /** Text of the cancel button. Default "Cancel" in the active language. */
   cancelLabel?: string;
+  /** Paints the confirm button as danger, for an action that cannot be undone. */
   destructive?: boolean;
+  /** While the action runs: confirm shows loading, and Cancel and Esc do nothing. */
   pending?: boolean;
+  /** Keeps the confirm button off until a condition holds, such as typing the project name. */
+  confirmDisabled?: boolean;
 }
 
 export type DrawerSide = "left" | "right" | "bottom" | "full";
@@ -35,6 +46,7 @@ export interface DrawerCoreProps {
 
 export interface TimelineMilestone {
   id: string;
+  /** A `Date` or an ISO 8601 string (`"2026-12-22"`): the card shows its month, day and year. */
   timestamp: Date | string;
   title: ReactNode;
   description?: ReactNode;
@@ -56,6 +68,7 @@ export interface TimelineCoreProps {
 
 export interface TimelineEventCore {
   id: string;
+  /** A `Date` or an ISO 8601 string (`"2026-12-22T14:30"`). Other text, such as `"10 min ago"`, is shown as written, after the dated events and outside any day group. */
   timestamp: Date | string;
   title: ReactNode;
   description?: ReactNode;
@@ -123,4 +136,6 @@ export interface Matrix2x2CoreProps {
   selectedId?: string | null;
   defaultSelectedId?: string | null;
   onPointClick?: (point: MatrixPoint | null) => void;
+  /** Writes each point's `label` beside it, so the matrix reads without a separate list. Points past 70% of the width get the name on their left. Default false: the name only goes to the tooltip and screen readers. */
+  showLabels?: boolean;
 }

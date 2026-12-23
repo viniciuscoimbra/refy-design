@@ -53,4 +53,8 @@ export interface CommentThreadCoreProps {
   now?: string | number;
   /** Accessible name of the thread. Default "Comments", from the locale. */
   label?: string;
+  /** The conversation is resolved: it shows "Resolved" and takes no new comments or replies. */
+  resolved?: boolean;
+  /** Shows "Resolve" (and "Reopen" once resolved) and is called with the new state. Keep it in your state with `resolved`. */
+  onResolvedChange?: (resolved: boolean) => void;
 }

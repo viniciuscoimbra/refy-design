@@ -6,13 +6,115 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.22.0] - 2026-12-23
+
+Mobile: `@refy-design/mobile` acompanha na 1.12.0 com as mudanças desta versão que valem no celular (as mesmas props da web onde elas existem lá), e `@refy-design/a2ui` fica na 0.4.0.
+
+### Adicionado
+
+- Editor de tema: Começar de uma cor recebe a cor da marca e monta o modo claro e o escuro de uma vez (superfícies, texto, ação principal, linhas e as oito séries de gráfico), com o mesmo gerador e o contraste medido do `refy_theme_generate`, no Playground e no painel Personalizar do site.
+- Docs: os Fundamentos ganham a página Direção de escrita em português, inglês e espanhol: como ligar a leitura da direita para a esquerda com `dir="rtl"` ou `Direction`, os mesmos componentes lado a lado nas duas direções, o que espelha, o que ainda não espelha (Slider, Range e o Switch do Material vidro) e as propriedades lógicas de CSS para usar na sua tela.
+- Storybook: um controle na barra troca qualquer história entre esquerda para a direita e direita para a esquerda.
+- `AccessibilityPanel` (Organismos): conforto de leitura para a página inteira além do piso WCAG: tamanho do texto, espaçamento do WCAG 1.4.12, fonte legível, alinhamento à esquerda, alto contraste, tons de cinza, saturação, cores invertidas, modo leitura, menos movimento e leitura em voz alta com a voz do próprio navegador, mais perfis para baixa visão, daltonismo, TDAH e leitura confortável. Tudo começa desligado, segue o tema e fica salvo no navegador; `comfortBootScript()` no `<head>` aplica antes da primeira pintura. Só na web: no celular esses ajustes são do sistema. Obrigado a @iosbilario pela proposta do pacote de acessibilidade (#21).
+- `AccessibilityPanel`: Libras sob demanda com `vlibras`. A opção abre o VLibras, o tradutor de português para Libras do governo federal, baixado de vlibras.gov.br só quando a pessoa escolhe, nunca antes; `{ src }` carrega uma cópia sua. Obrigado a @iosbilario (#21).
+- Docs: a página Acessibilidade dos Fundamentos ganha um checklist WCAG 2.2 AA (cada critério, o que o refy faz e o que fica com você, com a ABNT NBR 17225 na mesma base) e um modelo de declaração de acessibilidade, em português, inglês e espanhol. O refy ajuda o site a ficar conforme; quem declara a conformidade é o dono do site.
+- Docs: a página Acessibilidade dos Fundamentos ganha a seção Painel de conforto em português, inglês e espanhol.
+- `onValueChange` nos sete campos que desenham um controle nativo (`Input`, `Textarea`, `Select`, `Checkbox`, `Switch`, `PhoneInput`, `PostalCodeInput`): recebe o valor (um `string`, ou um `boolean` no `Checkbox` e no `Switch`), como o `onChange` dos outros campos. O `onChange` deles continua recebendo o evento nativo.
+- `tone: "danger"` nos itens do `Menu`, nas opções do `SplitButton` e nas ações do `FabMenu`, o mesmo nome que `Badge`, `Callout` e `BulkActionBar` usam, na web e no celular.
+- `Card` aceita `padding="lg"` e `Accordion` aceita `size="md"` (o mesmo que `"default"`), e os dois seguem a escala `sm`, `md`, `lg` das outras famílias, na web e no celular.
+- Docs: toda ficha de componente ganha a seção Tipos em português, inglês e espanhol, com os campos ou os valores aceitos de cada tipo que as propriedades citam (320 tipos em 128 famílias, como `TabItem`, `MenuEntry` e `BadgeTone`). `ai/components/*.json` e `refy_component` levam os tipos em `types`.
+- Kit de IA: `ThemeProvider` e `LocaleProvider` ganham props e tipos em `ai/providers.json`, e `refy component` e `refy_component` respondem por eles.
+- `Modal` aceita `onOpenChange`, que recebe `false` ao fechar, o mesmo nome que `AlertDialog`, `Drawer` e `Popover` usam, na web e no celular. `onClose` continua funcionando e passa a ser opcional.
+- `Table` aceita `selectable`, `selectedKeys`, `onSelectionChange` e `rowTone`, na web e no celular: uma caixa de marcar por linha, com a do cabeçalho marcando todas as linhas filtradas, e um tom que pinta a linha inteira. As seis sessões de IA que montaram tabela no teste do lote 2 relataram a falta de seleção e de destaque da linha.
+- `Checkbox` aceita `indeterminate`, para um "Selecionar todos" com só parte dos itens marcados: desenha um traço e o leitor de tela ouve "misto", na web e no celular. No teste de IA, as seis telas de "Selecionar todos" mexiam no DOM à mão para chegar nisso.
+- `Checkbox` aceita `error`, como os outros campos: o texto aparece abaixo do rótulo e a caixa fica marcada como inválida, na web e no celular.
+- `AlertDialog` aceita `confirmDisabled`, que deixa o botão de confirmar desligado até uma condição valer, como digitar o nome do projeto, na web e no celular. No teste de IA, as três telas do Sonnet desse caso trocavam o `AlertDialog` pelo `Modal`.
+- `Select` aceita `placeholder` na web, como no celular: uma primeira opção vazia que pede a escolha e que o `required` recusa.
+- `DatePicker` aceita `isDateDisabled`, como o `Calendar`: fins de semana, feriados ou dias esgotados não podem ser escolhidos, na web e no celular. No teste de IA, toda sessão que precisava pular fins de semana trocou o `DatePicker` pelo `Calendar`.
+- `FileUpload` aceita `maxFiles`, que limita a lista e diz o limite quando uma seleção passa dele, e `fileProgress`, uma barra de progresso por arquivo durante o envio, na web e no celular.
+- `Textarea` aceita `showCount`: o contador embaixo do campo mostra os caracteres digitados, e o limite quando há `maxLength` (`42/280`), na web e no celular.
+- `ProgressBar` aceita `label`, o texto acima da barra que também a nomeia para leitores de tela, e `showValue`, a porcentagem à direita, na web e no celular.
+- `SettingsSubnav` aceita `onChange` e `defaultActiveHref`, para trocar de seção numa tela sem rotas: o clique marca o item e devolve o `href`, na web e no celular.
+- `PostalCodeInput` aceita `label`, `hint`, `required` e `id`, como os outros campos, na web e no celular (`id` na web). As duas sessões de IA do teste combinado o embrulharam num `div` pra ligar um resumo de erros a ele.
+- As opções do `Multiselect` aceitam `avatar` e `description`, como no `Combobox`, pra escolher pessoas; a busca também lê a descrição, na web e no celular.
+- `GuestPicker` aceita linhas do app, como quartos: qualquer outro `id` em `categories`, com `label` e `unit`. Elas não contam como hóspede nem pedem adulto (`needsAdult`), na web e no celular.
+- `ButtonGroup` aceita `selection="none"` pra ações avulsas, como Desfazer e Refazer, sem botão ativo e sem `aria-pressed`, na web e no celular.
+- `MaskedValue` aceita `copyable` e `onCopy`: um botão de copiar ao lado do olho que copia o valor real mesmo oculto, na web e no celular (no celular o app copia em `onCopy`).
+- Os itens de menu aceitam `description`, uma segunda linha embaixo do nome, no `Menu`, no `NavigationMenu`, no `ContextMenu` e nas outras famílias que recebem `MenuEntry`, na web e no celular.
+- `Topbar` aceita `composition="plain"`, uma barra sem busca, abas ou segmentos.
+- `AppShell` aceita `bottomNav`: uma barra mostrada embaixo com 720 px ou menos, no lugar do Sidebar.
+- `Fab` e `FabMenu` aceitam `placement` (`bottom-end`, `bottom-start`), que prende o botão num canto de baixo da tela acima da área segura, na web e no celular.
+- `Button` aceita `variant="link"`: só texto na cor de ação, sem fundo, borda ou altura de controle, pra um "Ver tudo" no fim de um cabeçalho, na web e no celular. As duas sessões de IA do teste combinado usaram `ghost` pra isso.
+- `PlanCard` aceita `media`, uma foto ou capa encostada no topo do cartão, na web e no celular.
+- `Countdown` aceita `format="dhm"`, sem segundos, com os minutos arredondados pra cima, na web e no celular.
+- `ToastRegion` aceita `position="bottom-center"` e `"top-center"`, na web e no celular.
+- `UsageMeter` aceita `display="percent"`, que escreve só a parte do limite, como "42%" pra carga de CPU, na web e no celular.
+- `DangerZoneRow` aceita `actionVariant="secondary"` pra uma ação que se desfaz, como Arquivar, ao lado de um Excluir, na web e no celular.
+- `SetupChecklist` aceita `countMode="remaining"`, que conta os passos que faltam ("Faltam 3 de 5") em vez dos concluídos, na web e no celular.
+- `IntentComposer` aceita `rows` e `submitOnEnter` pra caixa compacta de um chat: Enter envia e Shift+Enter quebra a linha, na web e no celular. As duas sessões de IA do teste combinado montaram a caixa de chat na mão.
+- `Message` aceita `footer`, pra Reactions ou ações embaixo do balão, alinhadas a ele, na web e no celular.
+- Os passos do `Trace` aceitam `content`, conteúdo livre como uma lista de arquivos ou links, e `detailLanguage` pro `detail`, que agora é opcional, na web e no celular.
+- `LogViewer` aceita `onLineSelect` e `selectedLine`, pra escolher uma linha e mostrar o detalhe ao lado do log, na web e no celular.
+- `InlineEdit` aceita `activateOn="doubleClick"`, pra uma célula de tabela em que um clique seleciona a linha, na web e no celular.
+- `KeyValueEditor` aceita `keyLabel`, `valueLabel`, `addLabel`, `keyPlaceholder` e `valuePlaceholder`, pra pares que não são variáveis, como metadados de arquivo, na web e no celular.
+- `AudioPlayer` aceita `playbackRates`, um botão de velocidade, e `playing`, `onPlayingChange` e `onTimeUpdate`, pra espelhar num MiniPlayer, na web e no celular. As duas sessões de IA do teste combinado mexeram no `<audio>` interno pra isso.
+- `Modal` aceita `fullScreen`, pra uma foto ou um vídeo em tela inteira, na web e no celular.
+- `EntityCard` aceita `imageShape="avatar"` e `"logo"`, uma foto redonda pequena ou um logo quadrado acima do título no lugar da capa, na web e no celular.
+- `CommentThread` aceita `resolved` e `onResolvedChange`: "Resolver" e "Reabrir", e uma conversa resolvida não aceita respostas novas, na web e no celular.
+- `DeliveryTracker` aceita `stageTimeFormat`, para mostrar a data junto da hora de cada etapa numa entrega de vários dias, na web e no celular.
+- `Matrix2x2` aceita `showLabels`, que escreve cada nome ao lado do seu ponto, na web e no celular. As duas sessões de IA do teste combinado mantinham uma lista à parte para nomear os pontos.
+- `Questionnaire` aceita `value`, `defaultValue` e `onChange`, para guardar um rascunho das respostas e trazê-lo de volta, na web e no celular.
+- `SeatMap` aceita `adjacent`, que mantém os lugares de um grupo lado a lado na mesma fileira, na web e no celular.
+- `Input` aceita `copyable` e `onCopy`: um botão de copiar no fim do campo, para um link de convite ou uma chave de API, na web e no celular.
+- `DecisionDeck` (`SwipeDeck`) e `DecisionActions` (`PropertyActionGroup`) aceitam `actions`, para mostrar só recusar e escolher sem Salvar, e a fila aceita `labels`, na web e no celular. As duas sessões de IA do teste combinado não conseguiam esconder o Salvar.
+- `InlineEdit` aceita `headingLevel`, para um título de página editável continuar sendo título, na web e no celular.
+- `OverflowList` aceita `readOnly`, para etiquetas: texto simples, e o "+N" lista as escondidas sem ações, na web e no celular.
+- `Topbar` aceita `logo`, o logo ou o nome do seu produto no lugar da marca refy.
+- `refy_validate` no servidor local roda o TypeScript do projeto (5 ou 7) na tela e devolve cada erro de tipo em `types.errors`, com linha, código e mensagem, como `.startsWith` num `string | Date`. A conferência do contrato sozinha não via esses erros. O servidor remoto não confere tipos e diz isso em `types.reason`.
+- Docs: toda página de componente ganha a seção Teste com IA em português, inglês e espanhol: uma IA monta três pedidos fixos só com o catálogo, três vezes num modelo forte e três num leve, e a tabela mostra data, versão, modelo, telas certas e cada erro. Família sem teste diz que ainda não foi medida; Menu, Input e Agenda são as três primeiras. `refy_component` traz os resultados em `aiTests`. Família nova, ou com API mudada, só fica estável com 9 de 9 telas certas no modelo forte; as 63 famílias que já eram estáveis continuam estáveis até um teste registrado falhar.
+
+### Alterado
+
+- Docs: a ficha do BrandLogo mandava passar a sua marca em `brand`, que só aceita "refy"; agora diz para passar o seu logo em `children`.
+- Kit de IA: atributo HTML herdado só aparece na ficha quando é do controle de formulário que o componente desenha. `Button`, `Avatar` e outras famílias que não são campo deixam de listar `value`, `defaultValue` e `onChange`; `Checkbox` e `Switch` listam `checked` e `defaultChecked`, e o `onChange` nativo deles diz para ler `event.target.checked`.
+- `PlanCard` não lista mais `children` entre as props: o cartão nunca as mostrava. Use `media` pra uma capa.
+- `ContextMenu` não desenha mais moldura tracejada nem espaço interno em volta da área: a área fica do tamanho de `children` e aceita `className` e `style` na web.
+- Kit de IA: as páginas de `Input` e `Textarea` listam `maxLength` e `minLength`, e a de `Button` lista `form`; a página do `Sidebar` explica `defaultCollapsed` e o menu de conta padrão, e a do `PlanCard` explica `highlighted` e `highlightLabel`. No teste combinado de IA, as sessões cortaram texto à mão e trocaram um submit por `onClick` porque as páginas não os listavam.
+- `refy catalog` e `refy search` mostram primeiro as famílias encontradas e por último a lista de coleções, e quem corta a saída fica com a resposta.
+- `Callout` aceita aviso sem `title`: o texto de `children` fica sozinho, na web e no celular. Três das 80 telas medidas escreveram assim e não compilavam.
+- Direita para a esquerda: o CSS dos componentes passa a usar propriedades lógicas (início e fim em vez de esquerda e direita), então margens, bordas, cantos arredondados, alinhamento de texto e posições espelham com `dir="rtl"`. O `npm run check` reprova qualquer esquerda ou direita física nova no CSS dos componentes sem motivo escrito em `scripts/logical-css-exceptions.json` (22 famílias mantêm uma: eixo de gráfico, posição calculada em JavaScript e props `side="left"`/`"right"`).
+- Teclado da direita para a esquerda: em `Tabs`, `Segmented`, `Menubar`, `Calendar`, grupos de `Chip`, `ChoiceCard`, `Rating`, `TreeView`, `WizardStepper` e `DataGrid`, a seta para a esquerda avança e a seta para a direita volta com `dir="rtl"`, como pedem as práticas de autoria do WAI-ARIA; na `TreeView` a seta para a esquerda abre a pasta. O `Switch` desliza a alça para a esquerda quando ligado.
+- `Input`: um prefixo como `example.com/` mantém a ordem dos caracteres com `dir="rtl"`.
+- Maturidade dos componentes: `Switch` e `ColorField` passam a Estável com os testes de interação novos que rodam o axe; o selo da Docs agora conta 65 famílias estáveis e 114 Beta.
+
+### Obsoleto
+
+- `danger: true` nos itens do `Menu`, nas opções do `SplitButton` e nas ações do `FabMenu`: use `tone: "danger"`. Continua funcionando.
+
+### Corrigido
+
+- `refy check`, `refy inspect` e `refy_validate` rodam com o TypeScript 7, que o `npm install typescript` instala desde 2026. Antes recusavam rodar e pediam o TypeScript 5.
+- `ActivityTimeline` não quebra mais a tela quando o `timestamp` de um evento é texto que não é data ("há 10 min"): mostra o texto como foi escrito, depois dos eventos com data, na web e no celular.
+- Docs: a ficha do `Badge` chamava os tons de "warning" e a do `ProgressBar` de "warning" e "danger"; os tipos são `warn` e `critical`. O kit de IA leva os nomes certos.
+- Kit de IA: as fichas dos campos listam `required`, `name`, `autoComplete`, `inputMode`, `aria-describedby` e `aria-invalid`, que o guia de formulário pede, e o `Callout` lista `role` e `tabIndex`, que o próprio exemplo de erro usava.
+- Kit de IA: o `ai/instructions.md` mandava o Desfazer só para o `Snackbar`, e a ficha do `Toast` o oferecia no toast. Agora o Desfazer vai num `Toast`, ou num `Snackbar` quando a tela decide onde ele fica e quando sai.
+- `SortableList` e `Resizable` funcionam sem arrastar (WCAG 2.5.7). No `SortableList`, um toque na alça pega o item e um toque em outra alça solta naquele lugar. No `Resizable`, um toque no divisor o pega e o toque seguinte, em qualquer painel, leva o divisor até ali; `Enter` recolhe o primeiro painel até `min` e devolve o tamanho que ele tinha, como no splitter da APG.
+- Rótulo no nome (WCAG 2.5.3): `UserMenu`, `WorkspaceSwitcher`, `Coverflow` e a busca do `Topbar` tiram o nome de texto em vez de `aria-label`, e o nome contém o nome ou rótulo que aparece; as iniciais do avatar e o atalho `⌘K` ficam de fora, lidos como foto da pessoa e como dica. Os botões do `AvatarGroup` dizem o nome inteiro, como antes. O leitor de tela ouve os mesmos nomes de antes. Os chips do `GeoAreaPicker` começam pela palavra do botão, como em "Incluir Vila Clóris na busca". Obrigado a @iosbilario pela proposta do Accessibility Pack (#21).
+- Os pontos de foto do `PropertyMedia`, usados também por `PropertyCard` e `SwipeDeck`, têm área de toque de 24 × 24 px (WCAG 2.5.8). O ponto continua desenhado com 8 px; agora os pontos ficam a 24 px um do outro e, com mais de sete fotos, a fileira mostra sete pontos que acompanham a foto atual.
+- `ButtonGroup` não define mais `aria-orientation`, que não vale em `role="group"`. `Matrix2x2` é um `group` em vez de `img`, porque os pontos recebem foco.
+- `Tabs` com a primeira aba desligada e sem `defaultValue` agora seleciona a primeira aba ligada, e o Tab chega à lista; a parada do Tab nunca cai numa aba desligada.
+- `HoverCard` aberto pelo ponteiro agora fecha com Esc, esteja o foco onde estiver (WCAG 1.4.13).
+- `Rating`: `Delete` ou `Backspace` limpa a avaliação, como o clique na estrela escolhida já fazia (WCAG 2.1.1), e o `Rating` interativo pequeno (`size="sm"`) tem estrelas de 24 × 24 px para tocar (WCAG 2.5.8); a estrela continua desenhada com 14 px.
+- `UsageMeter` em atenção mostra o número em `--weak-ink`: no branco, passou de 2,1:1 para mais de 4,5:1. As casas do `Otp` usam a borda de campo do tema (`--field-border`), como o `Input`.
+- Tema Vidro, modo escuro: os rótulos do `Segmented` (novo gancho `--segment-color`) e o texto do `Button` de perigo agora passam de 4,5:1, parados, no hover e pressionados.
+
 ## [1.21.0] - 2026-12-22
 
 Mobile: o `@refy-design/mobile` não acompanha e fica na 1.11.0, e o `@refy-design/a2ui` fica na 0.4.0; só web: documentação e catálogo dos agentes, sem mudança nos componentes.
 
 ### Adicionado
 
-- Docs: toda ficha de componente mostra um selo de maturidade em português, inglês e espanhol: Estável (63 famílias) ou Beta (115), e no Beta o que falta para ficar estável.
+- Docs: toda ficha de componente mostra um selo de maturidade em português, inglês e espanhol: Estável (63 famílias) ou Beta (116), e no Beta o que falta para ficar estável.
 - Docs: toda ficha de componente ganha a seção Tokens do componente em português, inglês e espanhol, com os tokens de tema que levam o nome do componente (53 famílias, o Button com 43) e o padrão de cada um quando o tema não define, como as tabelas de tokens por componente do Carbon e do Polaris.
 
 ### Alterado

@@ -4,8 +4,8 @@
   "usage": {
     "howToUse": [
       "Use it to show how much of a task is done: upload, import, steps of a sign-up.",
-      "Pass `value` from 0 to 100, and write the number or the step next to it (\"3 of 5\").",
-      "Use `indeterminate` when the end is unknown. Use `tone=\"warning\"` or `\"danger\"` when the value means trouble."
+      "Pass `value` from 0 to 100. `label` writes what is in progress above the bar, and `showValue` shows the percentage.",
+      "Use `indeterminate` when the end is unknown. Use `tone=\"warn\"` or `\"critical\"` when the value means trouble."
     ],
     "alternatives": [
       "Usage of a plan against its limit: UsageMeter.",
@@ -58,10 +58,17 @@
           "description": "Loading without known progress: the fill slides in a loop.\nExposes `aria-busy` and omits `aria-valuenow`. With `prefers-reduced-motion`\nthe animation stops (track filled at half opacity)."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "label",
+          "type": "string | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Visible text above the bar, on the left; also becomes the accessible name."
+        },
+        {
+          "name": "showValue",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the percentage above the bar, on the right. Hidden when `indeterminate`."
         },
         {
           "name": "className",
@@ -112,12 +119,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -132,49 +133,67 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "ProgressTone",
+      "values": [
+        "\"primary\"",
+        "\"neutral\"",
+        "\"warn\"",
+        "\"critical\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Saudavel",
       "label": "Healthy",
       "description": "",
-      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof ProgressBar>, 'value' | 'tone' | 'size'> = {\n    value: 49,\n    tone: 'primary',\n    size: 'md',\n  };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} />\n    </div>\n  );\n}"
+      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ProgressBar>,\n    'value' | 'tone' | 'size' | 'aria-label'\n  > = { value: 49, tone: 'primary', size: 'md', 'aria-label': 'Credits used' };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} />\n    </div>\n  );\n}"
     },
     {
       "id": "Atencao",
       "label": "Warning",
       "description": "",
-      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof ProgressBar>, 'value' | 'tone' | 'size'> = {\n    value: 72,\n    tone: 'warn',\n    size: 'md',\n  };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} />\n    </div>\n  );\n}"
+      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ProgressBar>,\n    'value' | 'tone' | 'size' | 'aria-label'\n  > = { value: 72, tone: 'warn', size: 'md', 'aria-label': 'Credits used' };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} />\n    </div>\n  );\n}"
     },
     {
       "id": "Critico",
       "label": "Critical",
       "description": "",
-      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof ProgressBar>, 'value' | 'tone' | 'size'> = {\n    value: 94,\n    tone: 'critical',\n    size: 'md',\n  };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} />\n    </div>\n  );\n}"
+      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ProgressBar>,\n    'value' | 'tone' | 'size' | 'aria-label'\n  > = { value: 94, tone: 'critical', size: 'md', 'aria-label': 'Credits used' };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} />\n    </div>\n  );\n}"
     },
     {
       "id": "CotaNeutra",
       "label": "Neutral quota",
       "description": "Neutral tone (ink): informative quota bar for settings screens, a ratio without judging state (e.g. \"5 / 20 active projects\").",
-      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof ProgressBar>, 'value' | 'tone' | 'size'> = {\n    value: 25,\n    tone: 'neutral',\n    size: 'md',\n  };\n  return (\n    <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 8 }}>\n      <ProgressBar {...args} aria-label=\"5 of 20 active projects\" />\n    </div>\n  );\n}"
+      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ProgressBar>,\n    'value' | 'tone' | 'size' | 'aria-label'\n  > = { value: 25, tone: 'neutral', size: 'md', 'aria-label': 'Credits used' };\n  return (\n    <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 8 }}>\n      <ProgressBar {...args} aria-label=\"5 of 20 active projects\" />\n    </div>\n  );\n}"
     },
     {
       "id": "ValorAnimado",
       "label": "Animated value",
       "description": "The fill width is animated (motion token): click the buttons and watch the bar \"grow\"/\"shrink\" to the new value instead of jumping.",
-      "code": "import { Button } from '@refy-design/web';\nimport { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof ProgressBar>, 'value' | 'tone' | 'size'> = {\n    value: 49,\n    tone: 'primary',\n    size: 'md',\n  };\n  const [value, setValue] = useState(20);\n  return (\n    <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 12 }}>\n      <ProgressBar {...args} value={value} />\n      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => setValue((v) => Math.max(0, v - 25))}\n        >\n          −25\n        </Button>\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => setValue((v) => Math.min(100, v + 25))}\n        >\n          +25\n        </Button>\n        <code\n          style={{\n            fontFamily: 'var(--font-mono)',\n            fontSize: 12,\n            color: 'var(--ink-2)',\n          }}\n        >\n          value = {value}\n        </code>\n      </div>\n    </div>\n  );\n}"
+      "code": "import { Button } from '@refy-design/web';\nimport { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ProgressBar>,\n    'value' | 'tone' | 'size' | 'aria-label'\n  > = { value: 49, tone: 'primary', size: 'md', 'aria-label': 'Credits used' };\n  const [value, setValue] = useState(20);\n  return (\n    <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 12 }}>\n      <ProgressBar {...args} value={value} aria-label=\"Upload progress\" />\n      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => setValue((v) => Math.max(0, v - 25))}\n        >\n          −25\n        </Button>\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => setValue((v) => Math.min(100, v + 25))}\n        >\n          +25\n        </Button>\n        <code\n          style={{\n            fontFamily: 'var(--font-mono)',\n            fontSize: 12,\n            color: 'var(--ink-2)',\n          }}\n        >\n          value = {value}\n        </code>\n      </div>\n    </div>\n  );\n}"
     },
     {
       "id": "Carregando",
       "label": "Loading",
       "description": "`indeterminate`: continuous loading without a known percentage; the fill slides in a loop. Accessibility: `aria-busy`, no `aria-valuenow`. With `prefers-reduced-motion`, the animation stops and the track is filled at half opacity.",
-      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ProgressBar>,\n    'value' | 'tone' | 'size' | 'indeterminate'\n  > = { value: 49, tone: 'primary', size: 'md', indeterminate: true };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} aria-label=\"Loading\" />\n    </div>\n  );\n}"
+      "code": "import { ProgressBar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ProgressBar>,\n    'value' | 'tone' | 'size' | 'aria-label' | 'indeterminate'\n  > = {\n    value: 49,\n    tone: 'primary',\n    size: 'md',\n    'aria-label': 'Credits used',\n    indeterminate: true,\n  };\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar {...args} aria-label=\"Loading\" />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ComRotulo",
+      "label": "With label",
+      "description": "`label` above the bar and `showValue` with the percentage.",
+      "code": "import { ProgressBar } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ width: 320 }}>\n      <ProgressBar label=\"Importing contacts\" value={42} showValue />\n    </div>\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

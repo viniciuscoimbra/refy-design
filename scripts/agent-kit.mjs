@@ -65,6 +65,7 @@ for (const file of [
   "src/tokens/foundations.tokens.json",
   "src/tokens/component-hooks.json",
   "src/pages/RefySitePage/nativeComponents.json",
+  "src/pages/PlaygroundPage/providers.json",
   "packages/native/DIVERGENCIAS.md",
   ...docs.map((d) => d.file),
   ...entries.flatMap((entry) => familyCss(entry.id)),
@@ -123,6 +124,13 @@ const catalog = {
   ),
   instructions: "instructions.md",
   choices: "control-choices.md",
+  // ThemeProvider e LocaleProvider: props e tipos em providers.json; `refy component <Nome>` responde por eles.
+  providers: JSON.parse(read("src/pages/PlaygroundPage/providers.json")).map(({ name, description, import: importLine }) => ({
+    name,
+    description,
+    import: importLine,
+    document: "providers.json",
+  })),
   limits: [
     "Static checks cover selected files and known syntax only.",
     "Typecheck, browser interactions, visual comparison and human review remain necessary.",
@@ -157,6 +165,7 @@ const catalog = {
 const output = new Map([
   ["ai/catalog.json", JSON.stringify(catalog, null, 2) + "\n"],
   // Links relativos de docs/ não resolvem em ai/ nem no pacote; viram endereço do repositório público.
+  ["ai/providers.json", read("src/pages/PlaygroundPage/providers.json")],
   ["ai/control-choices.md", read("docs/CONTROL_CHOICES.md").replace(/\]\((?![a-z][\w+.-]*:|#|\/)([^)\s]+)\)/gi, "](https://github.com/viniciuscoimbra/refy-design/blob/main/docs/$1)")],
 ]);
 for (const name of ["Before.tsx", "After.tsx", "de-para.md"])

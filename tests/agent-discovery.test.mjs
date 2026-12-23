@@ -37,7 +37,7 @@ test('derived API discovery refuses ambiguity and escaped document paths', () =>
   try {
     mkdirSync(join(temp, 'tools/refy-agent'), { recursive: true });
     mkdirSync(join(temp, 'ai/components'), { recursive: true });
-    for (const file of ['cli.mjs', 'check.mjs', 'search.mjs']) cpSync(join(root, 'tools/refy-agent', file), join(temp, 'tools/refy-agent', file));
+    for (const file of ['cli.mjs', 'check.mjs', 'search.mjs', 'typescript.mjs']) cpSync(join(root, 'tools/refy-agent', file), join(temp, 'tools/refy-agent', file));
     const cli = join(temp, 'tools/refy-agent/cli.mjs');
     const components = ['One', 'Two'].map(id => ({ id, publicName: id, document: `components/${id}.json` }));
     for (const entry of components) writeFileSync(join(temp, 'ai', entry.document), JSON.stringify({ id: entry.id, api: [{ name: 'SharedApi' }], examples: [] }));

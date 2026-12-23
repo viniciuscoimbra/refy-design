@@ -4,7 +4,7 @@
   "usage": {
     "howToUse": [
       "Use it for a short label next to something: state (\"Paid\"), category (\"Design\"), count (\"12\").",
-      "Choose the `tone` by meaning: success, warning, danger, info or neutral. Write the state in the text too, not only in the color.",
+      "Choose the `tone` by meaning: `success`, `warn`, `danger`, `info` or `neutral`. Write the state in the text too, not only in the color.",
       "Add `dot` for a state that changes, such as online or offline."
     ],
     "alternatives": [
@@ -50,12 +50,6 @@
           "description": "Content shown by the component."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -98,12 +92,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLSpanElement> | undefined",
           "required": false,
@@ -115,6 +103,18 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "BadgeTone",
+      "values": [
+        "\"success\"",
+        "\"info\"",
+        "\"warn\"",
+        "\"danger\"",
+        "\"neutral\""
       ]
     }
   ],
@@ -160,5 +160,73 @@
   ],
   "maturity": {
     "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "A simple orders table with the status Paid, Pending or Canceled in badges of different colors.",
+      "A list of three plans where the middle one has a 'Most chosen' badge next to its name.",
+      "A user card with the 'Admin' and 'New' badges."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Before the fixes found by this test",
+        "prompts": [
+          "A simple orders table with the status Paid, Pending or Canceled in badges of different colors.",
+          "A notifications button with the unread count.",
+          "A user card with the 'Admin' and 'New' badges."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Before the fixes found by this test",
+        "prompts": [
+          "A simple orders table with the status Paid, Pending or Canceled in badges of different colors.",
+          "A notifications button with the unread count.",
+          "A user card with the 'Admin' and 'New' badges."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 1,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "After the fixes found by this test",
+        "prompts": [
+          "A simple orders table with the status Paid, Pending or Canceled in badges of different colors.",
+          "A notifications button with the unread count.",
+          "A user card with the 'Admin' and 'New' badges."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Prompt 2 replaced; the other screens come from the previous run",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
+    ]
   }
 }

@@ -30,7 +30,7 @@
   color: var(--ink-1);
 }
 .value-warn .used {
-  color: var(--weak);
+  color: var(--weak-ink, var(--weak));
 }
 .value-critical .used {
   color: var(--critical);

@@ -137,11 +137,15 @@ export function Toast({ id, title, description, tone = "default", action, durati
 export function ToastRegion({ toasts, onDismiss, position = "bottom-right", style, ...rest }: ToastRegionProps) {
   const t = useRefy();
   const edge = t.size("--space-6", 24);
-  const place = position === "top-right" ? { top: edge, right: edge } : position === "bottom-left" ? { bottom: edge, left: edge } : { bottom: edge, right: edge };
+  const fromTop = position.startsWith("top");
+  const centered = position.endsWith("center");
+  const place = centered
+    ? { [fromTop ? "top" : "bottom"]: edge, left: edge, right: edge }
+    : position === "top-right" ? { top: edge, right: edge } : position === "bottom-left" ? { bottom: edge, left: edge } : { bottom: edge, right: edge };
   if (!toasts.length) return null;
   return (
-    <View pointerEvents="box-none" {...rest} style={[{ position: "absolute", ...place, gap: 10, zIndex: 1300, elevation: 1300, alignItems: position === "bottom-left" ? "flex-start" : "flex-end" }, style]}>
-      {toasts.map((toast) => <Toast key={toast.id} {...toast} onDismiss={onDismiss} fromTop={position === "top-right"} />)}
+    <View pointerEvents="box-none" {...rest} style={[{ position: "absolute", ...place, gap: 10, zIndex: 1300, elevation: 1300, alignItems: centered ? "center" : position === "bottom-left" ? "flex-start" : "flex-end" }, style]}>
+      {toasts.map((toast) => <Toast key={toast.id} {...toast} onDismiss={onDismiss} fromTop={fromTop} />)}
     </View>
   );
 }

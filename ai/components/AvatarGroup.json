@@ -70,12 +70,6 @@
           "description": "If present, \"+N\" becomes a button (e.g. open the full member list)."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -124,12 +118,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -141,6 +129,48 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AvatarGroupItem",
+      "description": "Uma pessoa (ou workspace) dentro do AvatarGroup.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Nome completo — vira tooltip e origem das iniciais."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "URL da foto; se ausente, mostra iniciais derivadas do nome."
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "required": false,
+          "description": "Iniciais explícitas (sobrepõem as derivadas de `name`)."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "Cor de fundo das iniciais (repassada ao Avatar)."
+        }
+      ]
+    },
+    {
+      "name": "AvatarSize",
+      "values": [
+        "\"xs\"",
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\"",
+        "\"xl\""
       ]
     }
   ],
@@ -197,7 +227,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

@@ -77,22 +77,34 @@
           "description": "Callback called when the value changes."
         },
         {
+          "name": "onValueChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": "Receives the number as shown in the field. `onChange` keeps receiving the native event."
+        },
+        {
           "name": "disabled",
           "type": "boolean | undefined",
           "required": false,
           "description": "Disables interaction."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "value",
           "type": "string | number | readonly string[] | undefined",
           "required": false,
           "description": "Value in controlled state."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
         },
         {
           "name": "className",
@@ -155,10 +167,61 @@
           "description": "Activation callback."
         },
         {
+          "name": "autoComplete",
+          "type": "HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum number of characters the field accepts."
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
           "name": "placeholder",
           "type": "string | undefined",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "PhoneCountry",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "callingCode",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "flag",
+          "type": "string",
+          "required": true
         }
       ]
     }
@@ -198,7 +261,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

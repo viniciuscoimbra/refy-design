@@ -36,4 +36,14 @@ export interface KeyValueEditorCoreProps {
   allowExport?: boolean;
   /** Every field is read only and the buttons that change the list are gone. */
   readOnly?: boolean;
+  /** Name of the key column, for a list that is not variables, e.g. "Field". Default "Key". */
+  keyLabel?: string;
+  /** Name of the value column. Default "Value". */
+  valueLabel?: string;
+  /** Text of the add button, e.g. "Add field". Default "Add variable". */
+  addLabel?: string;
+  /** Placeholder of an empty key. Default "KEY_NAME". */
+  keyPlaceholder?: string;
+  /** Placeholder of an empty value. Default "value". */
+  valuePlaceholder?: string;
 }

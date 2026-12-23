@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { useCommandShortcut } from "../../_demo/shortcuts";
 import { AppShell } from "./AppShell";
+import { BottomNav } from "../BottomNav";
 import { Card } from "../Card";
 import { Button } from "../Button";
 import { Command, type CommandItem } from "../Command";
@@ -307,6 +308,25 @@ export const Completo: Story = { name: "Complete",
           items={commands}
         />
       </>
+    );
+  },
+};
+
+/** `bottomNav`: at 720 px or less the shell shows the bar at the bottom in place of the Sidebar. */
+export const BarraInferiorNoCelular: Story = {
+  name: "Bottom bar on mobile",
+  render: () => {
+    const [tab, setTab] = useState("home");
+    return (
+      <div style={{ width: "min(100%, 390px)", height: 560, overflow: "auto", border: "1px solid var(--line)", borderRadius: "var(--radius-lg)" }}>
+        <AppShell
+          sidebar={sidebar}
+          topbar={{ composition: "plain", crumbs: [{ label: "Home" }] }}
+          bottomNav={<BottomNav value={tab} onSelect={setTab} items={[{ id: "home", label: "Home", icon: Icons.dashboard }, { id: "orders", label: "Orders", icon: Icons.projects }, { id: "profile", label: "Profile", icon: Icons.settings }]} />}
+        >
+          <Card>Content of the {tab} tab.</Card>
+        </AppShell>
+      </div>
     );
   },
 };

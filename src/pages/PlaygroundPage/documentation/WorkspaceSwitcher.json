@@ -91,6 +91,34 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "Workspace",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "description": "Papel/plano exibido em mono (ex.: \"Workspace · Pro\")."
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -115,7 +143,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

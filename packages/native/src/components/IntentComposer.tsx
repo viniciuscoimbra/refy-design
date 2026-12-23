@@ -41,7 +41,7 @@ export function IntentComposer({
   examples = [], submitLabel = "Continuar", understoodSummary,
   errorMessage = "Não conseguimos interpretar uma parte do pedido. Ajuste o texto e tente novamente.",
   onSubmit, onVoiceStart, onEditRequest, onEditDetails, voiceRecorderProps, leadingActions, submitIcon,
-  voiceButtonVariant = "ghost", actionSize = "md", showVoiceControl = true, processingContent, style,
+  voiceButtonVariant = "ghost", actionSize = "md", showVoiceControl = true, processingContent, rows = 5, submitOnEnter = false, style,
 }: IntentComposerProps) {
   const fadeId = `intent-fade-${useId().replace(/:/g, "")}`;
   const t = useRefy();
@@ -97,13 +97,14 @@ export function IntentComposer({
           label={label}
           value={text}
           placeholder={placeholder}
-          rows={5}
+          rows={rows}
           editable={!readOnly}
+          {...(submitOnEnter ? { submitBehavior: "submit" as const, returnKeyType: "send" as const, onSubmitEditing: () => { if (!readOnly && text.trim()) onSubmit?.(); } } : null)}
           aria-busy={state === "processing" || undefined}
           onChangeText={changeText}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          style={{ minHeight: t.pick<number>("--composer-input-min-height", 126), paddingVertical: 0, paddingHorizontal: 0, borderWidth: 0, borderRadius: 0, backgroundColor: "transparent", boxShadow: undefined }}
+          style={{ minHeight: rows >= 5 ? t.pick<number>("--composer-input-min-height", 126) : undefined, paddingVertical: 0, paddingHorizontal: 0, borderWidth: 0, borderRadius: 0, backgroundColor: "transparent", boxShadow: undefined }}
         />
       </View>
       {state === "listening" && (

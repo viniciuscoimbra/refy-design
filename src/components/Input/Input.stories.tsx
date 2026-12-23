@@ -47,3 +47,6 @@ export const PrefixoEFonte: Story = { name: "Prefix and font",
     </ThemeProvider>
   ),
 };
+export const Copiar: Story = { name: "Copy button",
+  args: { label: "Invite link", defaultValue: "https://app.example.com/invite/8F2K-QX", readOnly: true, copyable: true },
+};

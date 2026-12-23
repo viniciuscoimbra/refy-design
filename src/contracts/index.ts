@@ -24,7 +24,7 @@ export type { OAuthProvider, OAuthButtonCoreProps } from "./oauth-button";
 export type { ChipTone, ChipSelectionMode, ChipCoreProps } from "./chip";
 export type { IconButtonVariant, IconButtonSize, IconButtonCoreProps } from "./icon-button";
 export type { AvatarSize, AvatarShape, AvatarCoreProps } from "./avatar";
-export type { FabSize, FabVariant, FabCoreProps } from "./fab";
+export type { FabSize, FabVariant, FabPlacement, FabCoreProps } from "./fab";
 export type { DividerOrientation, DividerSpacing, DividerCoreProps } from "./divider";
 export type { SkeletonCoreProps } from "./skeleton";
 export type { StatusDotTone, StatusDotCoreProps } from "./status-dot";
@@ -60,7 +60,7 @@ export type { CarouselItem, CarouselCoreProps, MessageCoreProps, MessageScroller
 export type { UserMenuUser, UserMenuCoreProps, HelpMenuCoreProps, NotificationItem, NotificationBellCoreProps, Workspace, WorkspaceSwitcherCoreProps, SettingsSubnavItem, SettingsSubnavGroup, SettingsSubnavCoreProps, KanbanCardItem, KanbanCardCoreProps, PropertyAction, PropertyActionGroupState, PropertyActionGroupCoreProps, PropertyMediaItem, PropertyMediaCoreProps } from "./account";
 export type { FileUploadState, FileUploadCoreProps, VoiceRecorderState, VoiceRecorderVariant, VoiceRecorderCoreProps } from "./capture";
 export type { AlertDialogCoreProps, DrawerSide, DrawerCoreProps, TimelineMilestone, TimelineCoreProps, TimelineEventCore, EventTimelineCoreProps, PropertyCardLayout, PropertyCardBadge, PropertyCardFact, PropertyCardCoreProps, MatrixPoint, Matrix2x2CoreProps } from "./organisms";
-export type { TableColumnCore, TablePagination, TableCoreProps } from "./table";
+export type { TableColumnCore, TablePagination, TableCoreProps, TableRowTone } from "./table";
 export type { KanbanColumnItem, KanbanBoardCoreProps, SwipeDeckItemCore, SwipeDeckCoreProps } from "./boards";
 export type { Question, QuestionnaireCoreProps, GuidedTourAction, GuidedTourStep, GuidedTourCoreProps, GuidedTourAnchorCoreProps, CoverflowItem, CoverflowCoreProps } from "./guided";
 export type { ApprovalWorkbenchItemState, ApprovalWorkbenchItem, ApprovalWorkbenchCoreProps, TraceStep, TraceCoreProps, VisitAvailability, VisitSchedulePickerCoreProps, GeoNeighborhood, GeoAreaPickerCoreProps, IntentComposerState, IntentFilterOption, IntentFilterGroup, IntentComposerCoreProps } from "./workflow";

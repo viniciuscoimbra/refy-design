@@ -77,7 +77,7 @@
   line-height: var(--leading-normal);
 }
 .time {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--ink-2);
   font-family: var(--interface-detail-font, var(--font-mono));
   font-size: var(--text-sm);

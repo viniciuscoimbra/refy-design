@@ -123,12 +123,6 @@
           "description": "Shows the folder and file icons. Default `true`."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -171,12 +165,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLUListElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLUListElement> | undefined",
           "required": false,
@@ -187,6 +175,56 @@
           "type": "MouseEventHandler<HTMLUListElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "TreeNode",
+      "description": "One item of a TreeView: a folder when it has `children` or `hasChildren`, a file otherwise.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Unique id in the whole tree."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible name, also used by type-ahead."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon before the name. Default: folder or file."
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Short text after the name, e.g. size or count."
+        },
+        {
+          "name": "children",
+          "type": "TreeNode[]",
+          "required": false,
+          "description": "Children already known."
+        },
+        {
+          "name": "hasChildren",
+          "type": "boolean",
+          "required": false,
+          "description": "Has children to load later with `loadChildren`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Can be focused but not selected."
         }
       ]
     }
@@ -213,6 +251,9 @@
   ],
   "tokens": [],
   "maturity": {
-    "state": "estavel"
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de IA no modelo forte"
+    ]
   }
 }

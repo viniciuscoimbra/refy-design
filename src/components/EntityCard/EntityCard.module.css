@@ -22,7 +22,7 @@
 .badge {
   position: absolute;
   top: var(--space-3);
-  left: var(--space-3);
+  inset-inline-start: var(--space-3);
 }
 .top {
   margin: 0;
@@ -127,4 +127,24 @@
 }
 .compact .price {
   font-size: var(--text-sm);
+}
+
+/* Foto de pessoa ou logo de empresa acima do título, no lugar da capa. */
+.thumb {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  margin-bottom: var(--space-1);
+  background: var(--surface-2, var(--surface-container-low));
+}
+.thumb-avatar {
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}
+.thumb-logo {
+  border-radius: var(--radius-md, 8px);
+  border: var(--surface-border-width, 1px) solid var(--line-soft, var(--border));
+  object-fit: contain;
+  padding: 4px;
+  box-sizing: border-box;
 }

@@ -1,4 +1,19 @@
 {
+  "src/components/AccessibilityPanel/AccessibilityPanel.stories.tsx": {
+    "With Libras (VLibras)": "Con Libras (VLibras)",
+    "Libras on demand: the VLibras widget (a Brazilian government service) is downloaded from vlibras.gov.br only when the person picks it. Saves nothing here.": "Libras bajo demanda: el widget de VLibras (servicio del gobierno de Brasil) se descarga de vlibras.gov.br solo cuando la persona lo elige. Aquí no se guarda nada.",
+    "Default": "Predeterminado",
+    "Saved in the browser": "Guardado en el navegador",
+    "In a drawer": "En un cajón",
+    "Trimmed": "Reducido",
+    "Languages": "Idiomas",
+    "Opening hours": "Horario de atención",
+    "The library opens from Monday to Friday, 8 am to 8 pm, and on Saturdays until noon. Books can be returned at any branch, and the drop box by the main door takes returns after hours.": "La biblioteca abre de lunes a viernes, de 8 a 20 h, y los sábados hasta el mediodía. Los libros se pueden devolver en cualquier sede, y el buzón junto a la puerta principal recibe devoluciones fuera de horario.",
+    "Last updated in March.": "Actualizado en marzo.",
+    "See the holiday calendar": "Ver el calendario de feriados",
+    "Accessibility": "Accesibilidad",
+    "Reading comfort": "Comodidad de lectura"
+  },
   "src/components/GuestPicker/GuestPicker.stories.tsx": {
     "Guests": "Huéspedes",
     "Who's staying": "Quiénes se alojan",

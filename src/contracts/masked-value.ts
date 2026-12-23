@@ -27,6 +27,10 @@ export interface MaskedValueCoreProps {
   toggle?: boolean;
   /** Text size: "lg" for the main balance of a screen. Default "md". */
   size?: MaskedValueSize;
+  /** Shows a copy button next to the eye: it copies the real value even while hidden, as for an API key or a Pix key. On the web it uses the clipboard; on mobile the app copies in `onCopy`. */
+  copyable?: boolean;
+  /** Called with the real value after the copy button is pressed. */
+  onCopy?: (value: string) => void;
 }
 
 /** Props for the MaskedValueGroup component. */

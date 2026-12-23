@@ -127,6 +127,7 @@ export type { TooltipProps } from "./components/Tooltip";
 
 export { Table } from "./components/Table";
 export type { TableProps, Column } from "./components/Table";
+export type { TableRowTone } from "./contracts/table";
 
 // Interativos promovidos do UI Explorer (funcionais, isolados)
 export { Calendar } from "./components/Calendar";
@@ -537,3 +538,6 @@ export { Citation } from "./components/Citation";
 export type { CitationProps, CitationSource } from "./components/Citation";
 export { FollowUp } from "./components/FollowUp";
 export type { FollowUpProps, FollowUpLayout, FollowUpSuggestion } from "./components/FollowUp";
+export { AccessibilityPanel } from "./components/AccessibilityPanel";
+export type { AccessibilityPanelProps, AccessibilityPanelSwitch, ComfortProfile, ComfortSaturation, ComfortSettings, ComfortTextScale } from "./components/AccessibilityPanel";
+export { COMFORT_DEFAULTS, COMFORT_PROFILES, COMFORT_STORAGE_KEY, applyComfort, comfortBootScript, normalizeComfort, readComfort, saveComfort } from "./lib/comfort";

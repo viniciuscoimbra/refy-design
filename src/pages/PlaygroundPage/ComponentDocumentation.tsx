@@ -81,8 +81,61 @@ export interface ComponentDocument extends DocumentationGuidanceData {
   examples: ExampleSource[];
   /** Ganchos de tema que só esta família lê, com o valor quando o tema não define. */
   tokens: Array<{ name: string; fallback: string }>;
+  /** Tipos do refy citados nas propriedades, com campos, formas ou valores aceitos. */
+  types?: TypeDefinition[];
   /** Estado calculado por scripts/maturity-evidence.mjs; gaps lista o que falta para estável. */
   maturity: { state: "nao-avaliado" | "experimental" | "estavel" | "depreciado"; gaps?: string[] };
+  /** Teste de IA da família (scripts/ai-tests.mjs); ausente quando ainda não foi medida. */
+  aiTests?: { prompts: string[]; runs: AiTestRun[] };
+}
+interface AiTestRun {
+  date: string;
+  version: string;
+  model: string;
+  role: "strong" | "light";
+  /** O que a rodada mediu, quando a família tem mais de uma no mesmo dia (antes e depois de um conserto). */
+  note?: string;
+  passed: number;
+  total: number;
+  otherFamily: number;
+  errors: Array<{ text: string; count: number; screenCode?: boolean }>;
+}
+interface TypeField { name: string; type: string; required: boolean; description?: string }
+interface TypeDefinition {
+  name: string;
+  description?: string;
+  values?: string[];
+  fields?: TypeField[];
+  variants?: TypeField[][];
+  definition?: string;
+}
+function FieldTable({ fields, caption }: { fields: TypeField[]; caption: string }) {
+  return (
+    <div className={styles.tableScroll}>
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th>{tr("Campo")}</th>
+            <th>{tr("Tipo")}</th>
+            <th>{tr("Uso")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {fields.map((field) => (
+            <tr key={field.name}>
+              <td>
+                <code>{field.name}</code>
+                {field.required && <span className={styles.required}>{tr("Obrigatória")}</span>}
+              </td>
+              <td><code>{field.type}</code></td>
+              <td>{field.description ? tr(field.description) : tr(field.required ? "Informe este campo." : "Opcional.")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 const sources = import.meta.glob<ComponentDocument>("./documentation/*.json", {
   import: "default",
@@ -198,7 +251,9 @@ export function ComponentDocumentation({
       label: exampleLabel(example.label),
     })),
     { id: "api-reference", label: tr("Referência da API") },
+    ...(doc.types?.length ? [{ id: "types", label: tr("Tipos") }] : []),
     ...(doc.tokens.length ? [{ id: "tokens", label: tr("Tokens do componente") }] : []),
+    { id: "ai-tests", label: tr("Teste com IA") },
   ];
   const slots =
     doc.api
@@ -367,6 +422,28 @@ export function ComponentDocumentation({
             </div>
           ))}
         </Section>
+        {doc.types && doc.types.length > 0 && (
+          <Section id="types" title={tr("Tipos")}>
+            <p>
+              {tr("Formato de cada tipo citado nas propriedades acima: os campos de um item ou os valores aceitos.")}</p>
+            {doc.types.map((type) => (
+              <div key={type.name} className={styles.apiGroup}>
+                <h3>{type.name}</h3>
+                {type.description && <p>{tr(type.description)}</p>}
+                {type.values && (
+                  <p>{tr("Valores aceitos:")} {type.values.map((value, index) => (
+                    <span key={value}>{index > 0 && " · "}<code>{value}</code></span>
+                  ))}</p>
+                )}
+                {type.fields && <FieldTable fields={type.fields} caption={`${tr("Campos de")} ${type.name}`} />}
+                {type.variants?.map((variant, index) => (
+                  <FieldTable key={index} fields={variant} caption={`${type.name}, ${tr("forma")} ${index + 1}`} />
+                ))}
+                {type.definition && <p><code>{type.definition}</code></p>}
+              </div>
+            ))}
+          </Section>
+        )}
         {doc.tokens.length > 0 && (
           <Section id="tokens" title={tr("Tokens do componente")}>
             <p>
@@ -392,6 +469,45 @@ export function ComponentDocumentation({
             </div>
           </Section>
         )}
+        <Section id="ai-tests" title={tr("Teste com IA")}>
+          {doc.aiTests ? (<>
+            <p>
+              {tr("Uma IA montou cada pedido abaixo só com o catálogo do refy, sem compilar, três vezes por modelo. A tela conta como certa quando compila, passa no refy check e abre sem erro.")}</p>
+            <ol>
+              {doc.aiTests.prompts.map((prompt) => <li key={prompt}>{tr(prompt)}</li>)}
+            </ol>
+            <div className={styles.tableScroll}>
+              <table>
+                <caption>{tr("Teste com IA de")} {entry.label}</caption>
+                <thead>
+                  <tr>
+                    <th>{tr("Modelo")}</th>
+                    <th>{tr("Telas certas")}</th>
+                    <th>{tr("Erros")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {doc.aiTests.runs.map((run, index) => (
+                    <tr key={index}>
+                      <td>
+                        {run.model} ({tr(run.role === "strong" ? "forte" : "leve")})
+                        <span className={styles.aiTestWhen}>{run.date} · {run.version === "unreleased" ? tr("Próxima versão") : run.version}</span>
+                        {run.note && <span className={styles.aiTestWhen}>{tr(run.note)}</span>}
+                      </td>
+                      <td>{run.passed}/{run.total}</td>
+                      <td>
+                        {run.errors.length ? run.errors.map((error) => `${tr(error.text)} (${error.count})${error.screenCode ? ` ${tr("(erro do código da tela, não da biblioteca: não tira o selo)")}` : ""}`).join("; ") : tr("Nenhum")}
+                        {run.otherFamily > 0 && <span className={styles.aiTestWhen}>{tr("Em")} {run.otherFamily} {tr("telas a IA usou outra família.")}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>) : (
+            <p>{tr("Ainda não medido. Família nova ou com API mudada só fica estável com 9 de 9 telas certas no modelo forte.")}</p>
+          )}
+        </Section>
         </>)}
       </article>
       <aside className={styles.toc}>

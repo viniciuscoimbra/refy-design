@@ -32,3 +32,7 @@
 .textarea::placeholder { color: var(--ink-4); }
 .help { margin: 0; font-size: var(--text-xs); color: var(--ink-3); line-height: var(--leading-snug); }
 .helpError { color: var(--critical); }
+.footer { display: flex; align-items: flex-start; gap: var(--space-3, 12px); }
+.footer .help { flex: 1; min-width: 0; }
+.count { margin-inline-start: auto; font-size: var(--text-xs); line-height: var(--leading-snug); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.countFull { color: var(--critical); }

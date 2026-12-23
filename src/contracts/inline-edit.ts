@@ -31,4 +31,8 @@ export interface InlineEditCoreProps {
   size?: InlineEditSize;
   /** Shows the text without letting it be edited. */
   disabled?: boolean;
+  /** What opens the field: one click or tap (default), or `doubleClick`, as in a table cell that a single click only selects. Enter, F2 and screen readers still open it at once. */
+  activateOn?: "click" | "doubleClick";
+  /** Makes the text a heading of this level, for the title of a page or a section: `1` gives an `<h1>` around the edit button on the web and a header for screen readers on mobile. Default: no heading. */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 }

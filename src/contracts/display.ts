@@ -171,4 +171,6 @@ export interface EntityCardCoreProps {
   actions?: EntityCardAction[];
   /** "vertical": photo on top; "horizontal": photo on the left. Default "vertical". */
   layout?: EntityCardLayout;
+  /** How `image` shows: "cover" fills the top or the side (default), "avatar" is a round photo of a person above the title, "logo" is a square logo of a company above the title. */
+  imageShape?: "cover" | "avatar" | "logo";
 }

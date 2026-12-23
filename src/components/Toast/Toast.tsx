@@ -225,8 +225,8 @@ export interface ToastRegionProps extends ToastRegionCoreProps {
   toasts: ToastData[];
   /** Removes a toast from the list (auto-dismiss, ×, or after the action). */
   onDismiss: (id: string) => void;
-  /** Screen corner. Default `bottom-right`. */
-  position?: "bottom-right" | "bottom-left" | "top-right";
+  /** Screen corner, or the middle of the bottom or top edge (`bottom-center`, `top-center`). Default `bottom-right`. */
+  position?: "bottom-right" | "bottom-left" | "bottom-center" | "top-right" | "top-center";
   className?: string;
 }
 

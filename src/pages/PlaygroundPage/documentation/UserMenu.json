@@ -95,6 +95,126 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "MenuEntry",
+      "description": "Item acionável, separador ou rótulo de seção.",
+      "variants": [
+        [
+          {
+            "name": "type",
+            "type": "\"item\"",
+            "required": false
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "description": "Supporting line under the name, as in the product panels of a NavigationMenu."
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false
+          },
+          {
+            "name": "shortcut",
+            "type": "string",
+            "required": false,
+            "description": "Atalho exibido em `kbd` à direita."
+          },
+          {
+            "name": "meta",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Metadado simples à direita, sem semântica de atalho."
+          },
+          {
+            "name": "danger",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "tone",
+            "type": "\"danger\"",
+            "required": false,
+            "description": "\"danger\" marks a destructive item, in red."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "onSelect",
+            "type": "() => void",
+            "required": false
+          }
+        ],
+        [
+          {
+            "name": "type",
+            "type": "\"separator\"",
+            "required": true
+          }
+        ],
+        [
+          {
+            "name": "type",
+            "type": "\"label\"",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      ]
+    },
+    {
+      "name": "UserMenuUser",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "seed",
+          "type": "string",
+          "required": false,
+          "description": "Identificador estável usado para manter a mesma cor de avatar em qualquer tela."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "URL da foto (sobrepõe as iniciais)."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -118,7 +238,7 @@
       "id": "SemIcones",
       "label": "No icons",
       "description": "Items without icons, aligned to the start.",
-      "code": "import { UserMenu } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst user = { name: 'João Mendes', email: 'joao@example.com', initials: 'JM' };\nexport function Example() {\n  const args: Pick<ComponentProps<typeof UserMenu>, 'user' | 'align' | 'entries'> = {\n    user,\n    align: 'start',\n    entries: [\n      { id: 'profile', label: 'Profile' },\n      { id: 'billing', label: 'Billing' },\n      { id: 'team', label: 'Team' },\n      { type: 'separator' },\n      { id: 'logout', label: 'Sign out', danger: true },\n    ],\n  };\n  return <UserMenu {...args} />;\n}"
+      "code": "import { UserMenu } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst user = { name: 'João Mendes', email: 'joao@example.com', initials: 'JM' };\nexport function Example() {\n  const args: Pick<ComponentProps<typeof UserMenu>, 'user' | 'align' | 'entries'> = {\n    user,\n    align: 'start',\n    entries: [\n      { id: 'profile', label: 'Profile' },\n      { id: 'billing', label: 'Billing' },\n      { id: 'team', label: 'Team' },\n      { type: 'separator' },\n      { id: 'logout', label: 'Sign out', tone: 'danger' },\n    ],\n  };\n  return <UserMenu {...args} />;\n}"
     },
     {
       "id": "Interativo",
@@ -131,7 +251,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

@@ -106,21 +106,23 @@ try {
       : ranked.map((result) => catalog.components.find((component) => component.id === result.id));
     console.log(
       JSON.stringify(
+        // A resposta vem primeiro: quem lê com `head` (IA ou pessoa) via só o cabeçalho e as
+        // coleções, e o resultado ficava fora da tela.
         {
+          query: text,
+          matchedBy,
+          components: match,
+          ranking: ranked
+            .filter((result) => match.some((component) => component.id === result.id))
+            .map(({ id, score, matched, reasons }) => ({ id, score, matched, reasons })),
           schemaVersion: catalog.schemaVersion,
           package: catalog.package,
           packageVersion: catalog.packageVersion,
           sourceSha256: catalog.sourceSha256,
           instructions: catalog.instructions,
           choices: catalog.choices,
-          collections: definitions,
-          query: text,
-          matchedBy,
-          ranking: ranked
-            .filter((result) => match.some((component) => component.id === result.id))
-            .map(({ id, score, matched, reasons }) => ({ id, score, matched, reasons })),
-          components: match,
           limits: catalog.limits,
+          collections: definitions,
         },
         null,
         2,
@@ -135,6 +137,12 @@ try {
     const candidates = primary ? [primary] : catalog.components.filter((c) =>
       (documentFor(c).api ?? []).some((member) => member.name === args[0]),
     );
+    const provider = !candidates.length && (catalog.providers ?? []).find((p) => p.name === args[0]);
+    if (provider) {
+      const providers = JSON.parse(readFileSync(resolve(documentsRoot, provider.document), "utf8"));
+      console.log(JSON.stringify({ ...providers.find((p) => p.name === provider.name), kind: "provider" }, null, 2));
+      process.exit(0);
+    }
     if (!candidates.length) throw Error(`Unknown family or documented API member: ${args[0]}`);
     if (candidates.length > 1)
       throw Error(`Ambiguous API member ${args[0]}; use family id: ${candidates.map(c => c.id).join(", ")}`);

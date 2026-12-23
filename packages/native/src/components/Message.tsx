@@ -13,7 +13,7 @@ import { ScrollArea } from "./ScrollArea";
 export interface MessageProps extends MessageCoreProps, Omit<ViewProps, "children"> {}
 
 /** Avatar, autoria e balão numa linha de conversa. `end` espelha para quem enviou. */
-export function Message({ author, initials, time, side = "start", children, style, ...rest }: MessageProps) {
+export function Message({ author, initials, time, side = "start", children, footer, style, ...rest }: MessageProps) {
   const t = useRefy();
   const end = side === "end";
   return (
@@ -25,6 +25,7 @@ export function Message({ author, initials, time, side = "start", children, styl
           {time ? <Text style={{ color: t.pick<string>("--ink-3"), fontSize: t.pick<number>("--text-xs", 12), ...t.font("--font-body", "--weight-regular") }}>{time}</Text> : null}
         </View>
         <Bubble side={side}>{children}</Bubble>
+        {footer != null ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: t.pick<number>("--space-1", 4), justifyContent: end ? "flex-end" : "flex-start" }}>{footer}</View> : null}
       </View>
     </View>
   );

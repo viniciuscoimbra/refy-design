@@ -65,13 +65,13 @@ export function Menu({ anchorPoint, matchWidth = false, open, onOpenChange, entr
                 </View>
               );
             }
-            const color = entry.danger ? critical : ink1;
+            const color = entry.tone === "danger" || entry.danger ? critical : ink1;
             return (
               <Pressable
                 key={entry.id}
                 role="menuitem"
                 accessibilityState={{ disabled: Boolean(entry.disabled) }}
-                accessibilityLabel={typeof entry.label === "string" ? entry.label : undefined}
+                accessibilityLabel={typeof entry.label === "string" ? (entry.description ? `${entry.label}, ${entry.description}` : entry.label) : undefined}
                 disabled={entry.disabled}
                 onPress={() => choose(entry)}
                 style={({ pressed }) => ({
@@ -86,7 +86,10 @@ export function Menu({ anchorPoint, matchWidth = false, open, onOpenChange, entr
                 })}
               >
                 {entry.icon != null && <IconSlot size={14} color={color}>{entry.icon}</IconSlot>}
-                <View style={{ flex: 1, minWidth: 0 }}>{renderText(entry.label, { color, fontSize: t.pick<number>("--menu-item-size", sm), ...t.font("--font-body", t.pick<number>("--menu-item-weight", "--weight-regular")) })}</View>
+                <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+                  {renderText(entry.label, { color, fontSize: t.pick<number>("--menu-item-size", sm), ...t.font("--font-body", t.pick<number>("--menu-item-weight", "--weight-regular")) })}
+                  {entry.description ? <Text style={{ color: ink3, fontSize: t.pick<number>("--text-xs", 12), ...t.font("--font-body", "--weight-regular") }}>{entry.description}</Text> : null}
+                </View>
                 {entry.meta != null && (typeof entry.meta === "string" || typeof entry.meta === "number"
                   ? <Text style={{ color: ink3, fontSize: 10.5, ...mono }}>{entry.meta}</Text>
                   : entry.meta)}

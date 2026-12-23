@@ -68,4 +68,6 @@ export interface DeliveryTrackerCoreProps {
   locale?: string;
   /** IANA time zone of the hours, such as "America/Sao_Paulo". Default: the device zone. */
   timeZone?: string;
+  /** `Intl.DateTimeFormat` options for the time of each stage, such as `{ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }` for a delivery over several days. Default: hour and minute. */
+  stageTimeFormat?: Intl.DateTimeFormatOptions;
 }

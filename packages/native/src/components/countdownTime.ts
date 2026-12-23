@@ -21,6 +21,14 @@ export function countdownParts(total: number, format: CountdownFormat = "auto"):
   const resolved = format === "auto" ? (total >= 86400 ? "dhms" : "hms") : format;
   const s = total % 60;
   if (resolved === "ms") return [{ unit: "minute", value: Math.floor(total / 60) }, { unit: "second", value: s }];
+  if (resolved === "dhm") {
+    const minutes = Math.ceil(total / 60);
+    return [
+      { unit: "day", value: Math.floor(minutes / 1440) },
+      { unit: "hour", value: Math.floor(minutes / 60) % 24 },
+      { unit: "minute", value: minutes % 60 },
+    ];
+  }
   const m = Math.floor(total / 60) % 60;
   if (resolved === "hms") return [{ unit: "hour", value: Math.floor(total / 3600) }, { unit: "minute", value: m }, { unit: "second", value: s }];
   return [

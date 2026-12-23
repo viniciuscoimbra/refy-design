@@ -91,6 +91,25 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "PopoverAlign",
+      "values": [
+        "\"start\"",
+        "\"center\"",
+        "\"end\""
+      ]
+    },
+    {
+      "name": "PopoverSide",
+      "values": [
+        "\"top\"",
+        "\"bottom\"",
+        "\"left\"",
+        "\"right\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -120,7 +139,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

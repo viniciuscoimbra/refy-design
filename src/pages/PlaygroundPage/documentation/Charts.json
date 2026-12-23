@@ -558,6 +558,459 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "BarChartItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "tone",
+          "type": "ChartTone",
+          "required": false,
+          "description": "Tom da barra. Padrão `primary`."
+        }
+      ]
+    },
+    {
+      "name": "CartesianType",
+      "values": [
+        "\"line\"",
+        "\"area\"",
+        "\"bar\"",
+        "\"scatter\"",
+        "\"bubble\""
+      ]
+    },
+    {
+      "name": "ChartAxis",
+      "fields": [
+        {
+          "name": "visible",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "line",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "ticks",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "tickCount",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "tickValues",
+          "type": "ChartX[]",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "type": "[number | Date, number | Date]",
+          "required": false
+        },
+        {
+          "name": "scale",
+          "type": "\"linear\" | \"log\" | \"symlog\" | \"sqrt\" | \"time\"",
+          "required": false
+        },
+        {
+          "name": "nice",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "createScale",
+          "type": "() => ScaleContinuousNumeric<number, number>",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "(value: ChartX) => string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ChartBrushSelection",
+      "fields": [
+        {
+          "name": "range",
+          "type": "[ChartX, ChartX]",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "ChartDatum[]",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ChartDatum",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "values",
+          "type": "Record<string, string | number>",
+          "required": true
+        },
+        {
+          "name": "seriesId",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ChartLayout",
+      "fields": [
+        {
+          "name": "width",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "top",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "right",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "bottom",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "left",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ChartLegendItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ChartMark",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "datum",
+          "type": "ChartDatum",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "element",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ChartPoint",
+      "fields": [
+        {
+          "name": "x",
+          "type": "ChartX",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "low",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "high",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "close",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ChartScene",
+      "fields": [
+        {
+          "name": "marks",
+          "type": "ChartMark[]",
+          "required": true
+        },
+        {
+          "name": "decorations",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "plot",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "ChartLegendItem[]",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "xScale",
+          "type": "(value: ChartX) => number",
+          "required": false
+        },
+        {
+          "name": "xInvert",
+          "type": "(pixel: number) => ChartX",
+          "required": false
+        },
+        {
+          "name": "yScale",
+          "type": "(value: number) => number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ChartStreamBatch",
+      "fields": [
+        {
+          "name": "seriesId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "points",
+          "type": "ChartPoint[]",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ChartStreamOptions",
+      "fields": [
+        {
+          "name": "subscribe",
+          "type": "( push: (batches: ChartStreamBatch[]) => void, ) => void | (() => void)",
+          "required": true,
+          "description": "Subscribe once per source; return cleanup for WebSocket/SSE/listeners/timers."
+        },
+        {
+          "name": "maxPoints",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onError",
+          "type": "(message: string) => void",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ChartTone",
+      "values": [
+        "\"primary\"",
+        "\"info\"",
+        "\"warn\"",
+        "\"critical\""
+      ]
+    },
+    {
+      "name": "ChartViewport",
+      "fields": [
+        {
+          "name": "k",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ChartX",
+      "description": "Data coordinates. Dates use a time scale; text uses categories.",
+      "definition": "number | string | Date"
+    },
+    {
+      "name": "DonutSegment",
+      "fields": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "description": "Fração do anel, na mesma unidade dos demais segmentos."
+        },
+        {
+          "name": "tone",
+          "type": "ChartTone | \"muted\"",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "HierarchyType",
+      "values": [
+        "\"treemap\"",
+        "\"pack\"",
+        "\"tree\"",
+        "\"cluster\"",
+        "\"partition\"",
+        "\"sunburst\""
+      ]
+    },
+    {
+      "name": "LineSeries",
+      "description": "Uma série do LineChart.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "data",
+          "type": "number[]",
+          "required": true
+        },
+        {
+          "name": "tone",
+          "type": "ChartTone",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "RadialType",
+      "values": [
+        "\"pie\"",
+        "\"donut\"",
+        "\"radial-bar\"",
+        "\"gauge\""
+      ]
+    },
+    {
+      "name": "RelationType",
+      "values": [
+        "\"network\"",
+        "\"chord\"",
+        "\"sankey\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Line",
@@ -769,6 +1222,25 @@
     "state": "experimental",
     "gaps": [
       "O teste de interação não roda o axe"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A line chart of sales over the last 7 days.",
+      "A bar chart with the month's 5 best-selling products.",
+      "A pie chart splitting traffic by source: search, social, direct and email."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

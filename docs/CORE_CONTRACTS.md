@@ -48,7 +48,7 @@ limitada à viewport. Não é Combobox/Select e não inventa estado de validaç�
 
 ## Modal — organismo
 
-Diálogo controlado (`open/onClose`), `width=520`, título opcional e ariaLabel
+Diálogo controlado (`open/onClose`, ou `onOpenChange(false)` para quem usa o par `open`/`onOpenChange`), `width=520`, título opcional e ariaLabel
 alternativo (`Janela modal`). Modal contém uma tarefa, não uma página completa.
 Foco inicial é o primeiro controle disponível, preservando foco já colocado no
 conteúdo; Tab permanece no diálogo ativo; Escape fecha após dispensar camadas

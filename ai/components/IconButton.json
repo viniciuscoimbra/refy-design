@@ -67,22 +67,16 @@
           "description": "Disables interaction."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
           "name": "type",
           "type": "\"submit\" | \"reset\" | \"button\" | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "value",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Value in controlled state."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
         },
         {
           "name": "className",
@@ -127,12 +121,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLButtonElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
           "required": false,
@@ -144,6 +132,24 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "IconButtonSize",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
+      ]
+    },
+    {
+      "name": "IconButtonVariant",
+      "values": [
+        "\"ghost\"",
+        "\"outline\"",
+        "\"solid\""
       ]
     }
   ],
@@ -204,7 +210,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

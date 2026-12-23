@@ -52,6 +52,16 @@ export interface AudioPlayerCoreProps {
   artwork?: string;
   /** Duration in seconds, shown before the file loads. */
   duration?: number;
+  /** Speeds offered by a button that cycles through them, e.g. `[1, 1.5, 2]`. Without it, there is no speed button. */
+  playbackRates?: number[];
+  /** Called with the new speed when the speed button is pressed. */
+  onRateChange?: (rate: number) => void;
+  /** Plays or pauses from outside (controlled), e.g. from a MiniPlayer that mirrors this player. */
+  playing?: boolean;
+  /** Called when playback starts or stops, by the play button, by the end of the file or by `playing`. */
+  onPlayingChange?: (playing: boolean) => void;
+  /** Called with the position in seconds as the audio plays or is moved. */
+  onTimeUpdate?: (seconds: number) => void;
 }
 
 export type LinkCardLayout = "horizontal" | "vertical";

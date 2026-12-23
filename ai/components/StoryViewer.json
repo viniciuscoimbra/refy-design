@@ -78,12 +78,6 @@
           "description": "Called with the person's id and the item's id each time an item shows. Mark it as seen there."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -124,12 +118,6 @@
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -174,12 +162,6 @@
           "description": "Accessible name of the row. Default \"Stories\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -222,12 +204,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -238,6 +214,103 @@
           "type": "MouseEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "StoryItem",
+      "description": "One item in a person's stories: a photo or a video.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, returned by `onSeen`."
+        },
+        {
+          "name": "type",
+          "type": "StoryItemType",
+          "required": true,
+          "description": "\"image\" or \"video\"."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "Address of the photo or the video."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true,
+          "description": "Text read in place of the media, e.g. \"Sunset over the beach\"."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Seconds on screen. Default 5 for a photo; a video uses its own length."
+        },
+        {
+          "name": "seen",
+          "type": "boolean",
+          "required": false,
+          "description": "The person already saw this item. Counts out of \"3 new\"."
+        }
+      ]
+    },
+    {
+      "name": "StoryItemType",
+      "description": "Media of a story item.",
+      "values": [
+        "\"image\"",
+        "\"video\""
+      ]
+    },
+    {
+      "name": "StoryRingSize",
+      "description": "Ring size. Default \"md\".",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
+      ]
+    },
+    {
+      "name": "StoryUser",
+      "description": "A person with stories.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, used by `startUserId` and `onSeen`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Name shown under the ring and at the top of the viewer."
+        },
+        {
+          "name": "avatar",
+          "type": "string",
+          "required": false,
+          "description": "Photo address. Without it, the initials show."
+        },
+        {
+          "name": "seen",
+          "type": "boolean",
+          "required": false,
+          "description": "Every item was seen: the ring turns gray."
+        },
+        {
+          "name": "items",
+          "type": "StoryItem[]",
+          "required": true,
+          "description": "Items in order."
         }
       ]
     }

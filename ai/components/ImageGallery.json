@@ -86,12 +86,6 @@
           "description": "\"grid\": photos the same size, caption under each; \"featured\": three columns of square photos, the first takes two columns and two rows, and captions sit on the photos. Default \"grid\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -134,12 +128,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -151,6 +139,37 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "GalleryImage",
+      "description": "One gallery photo.",
+      "fields": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true,
+          "description": "Alternative text; required because the photo is content."
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ImageGalleryLayout",
+      "values": [
+        "\"grid\"",
+        "\"featured\""
       ]
     }
   ],

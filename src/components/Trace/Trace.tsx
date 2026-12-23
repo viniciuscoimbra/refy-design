@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Accordion } from '../Accordion';
 import { Badge } from '../Badge';
 import { CodeBlock } from '../CodeBlock';
@@ -8,7 +9,12 @@ export interface TraceStep {
   title: string;
   status: 'pending' | 'running' | 'complete' | 'error';
   duration?: string;
-  detail: string;
+  /** Raw detail of the step, shown in a CodeBlock. */
+  detail?: string;
+  /** Language of `detail` in the CodeBlock. Default `"json"`; `"text"` for plain lines. */
+  detailLanguage?: string;
+  /** Free content of the step, such as a list of files or links, shown in place of the CodeBlock. */
+  content?: ReactNode;
 }
 export interface TraceProps {
   steps: TraceStep[];
@@ -41,9 +47,9 @@ export function Trace({ steps, label: labelProp }: TraceProps) {
               {step.duration}
             </span>
           ),
-          content: (
-            <CodeBlock label={step.title} code={step.detail} language="json" />
-          ),
+          content: step.content ?? (step.detail != null ? (
+            <CodeBlock label={step.title} code={step.detail} language={step.detailLanguage ?? "json"} />
+          ) : null),
         }))}
       />
     </section>

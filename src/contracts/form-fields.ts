@@ -33,6 +33,12 @@ export interface PostalCodeInputCoreProps {
   lookup: (postalCode: string) => Promise<PostalCodeAddress | null>;
   onAddressFound: (address: PostalCodeAddress) => void;
   name?: string;
+  /** Nome visível do campo. Padrão `"CEP"`. */
+  label?: string;
+  /** Texto de ajuda embaixo do campo. */
+  hint?: string;
+  /** Marca o campo como obrigatório no formulário. */
+  required?: boolean;
   error?: string;
   disabled?: boolean;
 }

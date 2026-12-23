@@ -104,6 +104,17 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    dir: {
+      description: "Direção de escrita",
+      toolbar: {
+        icon: "transfer",
+        items: [
+          { value: "ltr", title: "Esquerda para a direita" },
+          { value: "rtl", title: "Direita para a esquerda" },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   parameters: {
     layout: "fullscreen",
@@ -123,6 +134,8 @@ const preview: Preview = {
     (Story, context) => {
       const [globals, updateGlobals] = useGlobals();
       const config = usePlaygroundConfig(globals);
+      const dir = globals.dir === "rtl" ? "rtl" : "ltr";
+      if (typeof document !== "undefined") document.documentElement.dir = dir;
       const content = context.parameters.refyFullPage
         ? createElement(Story)
         : createElement(

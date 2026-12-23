@@ -134,6 +134,7 @@ export function ContextMenuExample() {
             id === "copy" ? "Material copy created" : "Material archived",
           )
         }
+        style={{ padding: "var(--space-5)", border: "1px dashed var(--outline)", borderRadius: "var(--radius-md)" }}
       >
         Right-click or use Shift + F10.
       </ContextMenu>
@@ -302,8 +303,8 @@ export function NavigationMenuExample() {
             id: "resources",
             label: "Resources",
             entries: [
-              { id: "guides", label: "Guides" },
-              { id: "templates", label: "Templates" },
+              { id: "guides", label: "Guides", description: "Step by step for each task" },
+              { id: "templates", label: "Templates", description: "Ready screens to start from" },
             ],
           },
         ]}

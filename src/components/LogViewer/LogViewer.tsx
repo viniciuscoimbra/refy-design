@@ -116,6 +116,8 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
     lineHref,
     onCopy,
     emptyState,
+    selectedLine,
+    onLineSelect,
     className,
     style,
     ...rest
@@ -389,8 +391,15 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
         data-level={line.level}
         data-highlighted={highlighted === line.n || undefined}
         data-current={currentK >= 0 || undefined}
+        data-selected={selectedLine === line.n || undefined}
+        data-selectable={onLineSelect ? "" : undefined}
+        onClick={onLineSelect ? (event) => { if (!(event.target as HTMLElement).closest("button")) onLineSelect(line.n); } : undefined}
       >
-        <span className={styles.number}>{line.n}</span>
+        {onLineSelect ? (
+          <button type="button" className={cn(styles.number, styles.numberButton)} aria-label={m.selectLine(line.n)} aria-pressed={selectedLine === line.n} tabIndex={tab} onClick={() => onLineSelect(line.n)}>{line.n}</button>
+        ) : (
+          <span className={styles.number}>{line.n}</span>
+        )}
         <span className={styles.tag}>{line.level ? m.tag[line.level] : ""}</span>
         {hasTime ? (
           <span className={styles.time}>{line.time ? <time dateTime={line.time.toISOString()}>{timeFmt.format(line.time)}</time> : null}</span>

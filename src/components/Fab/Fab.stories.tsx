@@ -31,3 +31,14 @@ export const FabMedio: Story = { name: "Medium", args: { size: "md" } };
 
 /** Explicit public state; it does not call external services. */
 export const Desabilitado: Story = { name: "Disabled", args: { disabled: true } };
+
+/** `placement="bottom-end"` fixes the button to the bottom corner of the screen. */
+export const NoCanto: Story = {
+  name: "In the corner",
+  render: () => (
+    // A moldura com transform faz o papel da tela: sem ela o botão iria para o canto da página.
+    <div style={{ position: "relative", height: 160, transform: "translateZ(0)", border: "1px solid var(--line)", borderRadius: "var(--radius-md)" }}>
+      <Fab icon={Icons.plus} label="New file" extended placement="bottom-end" />
+    </div>
+  ),
+};

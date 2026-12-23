@@ -115,7 +115,7 @@
 }
 
 .shortcut {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .empty {

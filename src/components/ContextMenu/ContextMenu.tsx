@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Menu } from '../Menu';
 import type { MenuEntry } from '../Menu';
 import { useComponentMessages } from "../../lib/locale";
@@ -10,12 +10,18 @@ export interface ContextMenuProps {
   entries: MenuEntry[];
   label?: string;
   onSelect?: (id: string) => void;
+  /** Class of the area that opens the menu. The area has no frame of its own: it takes the size of `children`. */
+  className?: string;
+  style?: CSSProperties;
 }
+/** Abre um menu no clique direito, em Shift+F10 ou na tecla de menu, sobre qualquer área. */
 export function ContextMenu({
   children,
   entries,
   label: labelProp,
   onSelect,
+  className,
+  style,
 }: ContextMenuProps) {
   const m = useComponentMessages("contextMenu", enMessages.contextMenu);
   const label = labelProp ?? m.label;
@@ -54,11 +60,8 @@ export function ContextMenu({
             setOpen(true);
           }
         }}
-        style={{
-          padding: 'var(--space-5)',
-          border: '1px dashed var(--outline)',
-          borderRadius: 'var(--radius-md)',
-        }}
+        className={className}
+        style={style}
       >
         {children}
       </div>

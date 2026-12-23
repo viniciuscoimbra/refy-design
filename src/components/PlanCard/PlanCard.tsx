@@ -6,7 +6,7 @@ import styles from "./PlanCard.module.css";
 import { useComponentMessages } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 /** Props for the PlanCard component. */
-export interface PlanCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+export interface PlanCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "children"> {
   /** Plan name. E.g. "Pro". */
   name: ReactNode;
   /** Short text between the name and the price. E.g. "For small teams". */
@@ -29,10 +29,14 @@ export interface PlanCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
   current?: boolean;
   /** Tag/CTA text when `current`. */
   currentLabel?: string;
-  /** Visual highlight of the recommended plan. */
+  /** Marks the recommended plan: stronger border and a tag above the name. */
   highlighted?: boolean;
-  /** Tag text when `highlighted` (and not `current`). */
+  /** Text of the tag shown when `highlighted` is on and `current` is off. Default: "Recommended" in the interface language. */
   highlightLabel?: string;
+  /** Image or cover at the top of the card, flush with its edges, such as a square photo of the plan inside an `AspectRatio`. */
+  media?: ReactNode;
+  /** @deprecated The card never showed `children`; put an image in `media` and the rest in `features` or `cta`. Removed in 2.0.0. */
+  children?: ReactNode;
 }
 
 const defaultCheck = (
@@ -61,6 +65,7 @@ export function PlanCard({
   currentLabel: currentLabelProp,
   highlighted = false,
   highlightLabel: highlightLabelProp,
+  media,
   className,
   ...rest
 }: PlanCardProps) {
@@ -89,6 +94,7 @@ export function PlanCard({
       )}
       {...rest}
     >
+      {media != null && <div className={styles.media}>{media}</div>}
       {tag && (
         <span className={cn(styles.tag, current && !highlighted && styles.tagNeutral)}>{tag}</span>
       )}

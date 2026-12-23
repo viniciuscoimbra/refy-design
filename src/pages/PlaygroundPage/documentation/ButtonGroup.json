@@ -6,6 +6,7 @@
       "Use it to join buttons that act on the same thing, such as align left, center and right, or zoom out and zoom in.",
       "Give the group a `label` that names the set (\"Text alignment\").",
       "When one button stays marked as active, control it with `activeIndex` and `onActiveIndexChange`.",
+      "For separate actions, such as Undo and Redo, use `selection=\"none\"`: no button stays active.",
       "Use `orientation=\"vertical\"` in toolbars on the side of the screen."
     ],
     "alternatives": [
@@ -67,10 +68,11 @@
           "description": ""
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "selection",
+          "defaultValue": "\"single\"",
+          "type": "\"single\" | \"none\" | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "`single` (default): one button stays active, with `aria-pressed`. `none`: the buttons are separate actions (Undo, Redo, Zoom in), with no active one and no `aria-pressed`."
         },
         {
           "name": "className",
@@ -121,12 +123,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -141,6 +137,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Horizontal",
@@ -159,13 +156,20 @@
       "label": "Vertical",
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { ButtonGroup } from '@refy-design/web';\nfunction SelectionDemo({\n  orientation = 'horizontal',\n  labels,\n}: {\n  orientation?: 'horizontal' | 'vertical';\n  labels: string[];\n}) {\n  return (\n    <ButtonGroup orientation={orientation} label=\"View format\" defaultActiveIndex={0}>\n      {labels.map((label) => (\n        <Button key={label}>{label}</Button>\n      ))}\n    </ButtonGroup>\n  );\n}\nexport function Example() {\n  return (\n    <SelectionDemo orientation=\"vertical\" labels={['Compact', 'Comfortable', 'Wide']} />\n  );\n}"
+    },
+    {
+      "id": "Acoes",
+      "label": "Actions",
+      "description": "`selection=\"none\"`: separate actions, with no active button and no `aria-pressed`.",
+      "code": "import { Button } from '@refy-design/web';\nimport { ButtonGroup } from '@refy-design/web';\nexport function Example() {\n  return (\n    <ButtonGroup label=\"History\" selection=\"none\">\n      <Button>Undo</Button>\n      <Button>Redo</Button>\n      <Button>Duplicate</Button>\n    </ButtonGroup>\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

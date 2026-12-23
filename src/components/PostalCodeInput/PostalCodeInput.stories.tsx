@@ -66,3 +66,6 @@ export const ConsultaPendente: Story = { name: "Pending lookup",
     </div>;
   },
 };
+
+/** `label`, `hint`, `required` and `id`, like the other fields, for a form with an error summary. */
+export const ObrigatorioComAjuda: Story = { name: "Required with hint", render: () => <PostalCodeInput id="delivery-postal-code" label="Delivery postal code" hint="We fill in the address for you." required value="" onChange={() => {}} lookup={async () => null} onAddressFound={() => {}} /> };

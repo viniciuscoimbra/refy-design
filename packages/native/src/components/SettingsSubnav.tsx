@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import type { SettingsSubnavCoreProps, SettingsSubnavGroup, SettingsSubnavItem } from "@refy-design/web/contracts";
@@ -14,8 +15,10 @@ export interface SettingsSubnavProps extends SettingsSubnavCoreProps {
  * O item de `activeHref` fica marcado; o toque chama `onNavigate`, e o app navega.
  * Na web cada item é um link real (`renderLink`); no nativo não há href a seguir.
  */
-export function SettingsSubnav({ items, groups, activeHref, label = "Configurações", onNavigate, style }: SettingsSubnavProps) {
+export function SettingsSubnav({ items, groups, activeHref: activeHrefProp, defaultActiveHref, label = "Configurações", onNavigate, onChange, style }: SettingsSubnavProps) {
   const t = useRefy();
+  const [internalHref, setInternalHref] = useState(defaultActiveHref);
+  const activeHref = activeHrefProp ?? internalHref;
   const resolved: SettingsSubnavGroup[] = groups ?? (items ? [{ items }] : []);
   const ink1 = t.pick<string>("--ink-1");
   const ink2 = t.pick<string>("--ink-2");
@@ -49,7 +52,7 @@ export function SettingsSubnav({ items, groups, activeHref, label = "Configuraç
                   role="link"
                   accessibilityLabel={item.description ? `${item.label}, ${item.description}` : item.label}
                   accessibilityState={{ selected: active }}
-                  onPress={() => onNavigate?.(item)}
+                  onPress={() => { onNavigate?.(item); if (activeHrefProp === undefined) setInternalHref(item.href); onChange?.(item.href, item); }}
                   style={({ pressed }) => ({
                     minHeight: 44, flexDirection: "row", alignItems: t.pick<string>("--subnav-item-align", "flex-start") as "flex-start",
                     gap: t.pick<number>("--subnav-icon-gap", "--space-2", 8),

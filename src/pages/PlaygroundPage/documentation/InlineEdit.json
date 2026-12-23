@@ -5,6 +5,8 @@
     "howToUse": [
       "Use it for text people change often without opening a form: the title of a card, a project name, a short description.",
       "Give `label` the name of the text (\"Title\"): the button reads \"Edit title: Launch plan\" and the field is named \"Title\".",
+      "In a table cell where one click selects the row, use `activateOn=\"doubleClick\"`.",
+      "For the title of a page or a section, set `headingLevel` (1 for the page title): the text stays editable and is still the heading screen readers jump to.",
       "Keep the saved text with `value` and `onConfirm`, or start it with `defaultValue`. Return a Promise from `onConfirm` to show \"Saving…\"; if it rejects, the field stays open with the error.",
       "Block bad text with `validate`, which returns the message to show; it is read aloud and the field stays open.",
       "Set `multiline` for longer text: Enter adds a line and Ctrl or Cmd + Enter saves. Use `size=\"lg\"` for a page title.",
@@ -133,6 +135,19 @@
           "description": "Shows the text without letting it be edited."
         },
         {
+          "name": "activateOn",
+          "defaultValue": "\"click\"",
+          "type": "\"click\" | \"doubleClick\" | undefined",
+          "required": false,
+          "description": "What opens the field: one click or tap (default), or `doubleClick`, as in a table cell that a single click only selects. Enter, F2 and screen readers still open it at once."
+        },
+        {
+          "name": "headingLevel",
+          "type": "4 | 1 | 2 | 3 | 6 | 5 | undefined",
+          "required": false,
+          "description": "Makes the text a heading of this level, for the title of a page or a section: `1` gives an `<h1>` around the edit button on the web and a header for screen readers on mobile. Default: no heading."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -189,6 +204,16 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "InlineEditSize",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",
@@ -231,6 +256,18 @@
       "label": "Disabled",
       "description": "",
       "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InlineEdit>,\n    'label' | 'defaultValue' | 'disabled'\n  > = {\n    label: 'Title',\n    defaultValue: 'Launch plan for the spring release',\n    disabled: true,\n  };\n  return <InlineEdit {...args} />;\n}"
+    },
+    {
+      "id": "DoisCliques",
+      "label": "Double click",
+      "description": "",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InlineEdit>,\n    'label' | 'defaultValue' | 'size' | 'activateOn'\n  > = {\n    label: 'Title',\n    defaultValue: 'Ana Souza',\n    size: 'sm',\n    activateOn: 'doubleClick',\n  };\n  return <InlineEdit {...args} />;\n}"
+    },
+    {
+      "id": "TituloDaPagina",
+      "label": "Page title",
+      "description": "The page title, editable in place and still an h1.",
+      "code": "import { InlineEdit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof InlineEdit>,\n    'label' | 'defaultValue' | 'size' | 'headingLevel'\n  > = {\n    label: 'Title',\n    defaultValue: 'Onboarding procedure',\n    size: 'lg',\n    headingLevel: 1,\n  };\n  return <InlineEdit {...args} />;\n}"
     }
   ],
   "tokens": [],

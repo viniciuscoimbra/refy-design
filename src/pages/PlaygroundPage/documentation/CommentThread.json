@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it under an issue, a document or a task: pass `comments`, oldest first, each with `author`, `body` and `createdAt`, and the replies in `replies` (one level).",
       "Pass `currentUser` and handle `onReply`, `onEdit`, `onDelete` and `onReact` in your app; the component never changes `comments` by itself. Without `currentUser`, the thread is read only.",
+      "To close a conversation, keep `resolved` with `onResolvedChange`: it shows \"Resolve\" and, once resolved, \"Resolved\" and \"Reopen\", and takes no new replies.",
       "`onReply` gets the text, the id of the comment answered (`null` for a new comment at the bottom) and the mentions; pass `mentionOptions` to suggest people after \"@\".",
       "Only comments whose author has the id of `currentUser` show Edit and Delete; deleting asks for confirmation first, and the header says \"edited\" when you set `edited`.",
       "Dates show as relative time in the locale (\"2 hours ago\", \"yesterday\"), with the full date on hover; pass `now` to fix the reference time.",
@@ -47,6 +48,7 @@
   "composition": [
     "AlertDialog",
     "Avatar",
+    "Badge",
     "Button",
     "Mentions",
     "Reactions",
@@ -119,10 +121,17 @@
           "description": "Accessible name of the thread. Default \"Comments\", from the locale."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "resolved",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "The conversation is resolved: it shows \"Resolved\" and takes no new comments or replies."
+        },
+        {
+          "name": "onResolvedChange",
+          "type": "((resolved: boolean) => void) | undefined",
+          "required": false,
+          "description": "Shows \"Resolve\" (and \"Reopen\" once resolved) and is called with the new state. Keep it in your state with `resolved`."
         },
         {
           "name": "className",
@@ -167,12 +176,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -183,6 +186,182 @@
           "type": "MouseEventHandler<HTMLElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "CommentAuthor",
+      "description": "Who wrote a comment, or who is writing now.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id. Comments whose author has the id of `currentUser` can be edited and deleted."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Name shown in the header of the comment."
+        },
+        {
+          "name": "avatar",
+          "type": "string",
+          "required": false,
+          "description": "Photo URL. Without it, the avatar shows the initials."
+        }
+      ]
+    },
+    {
+      "name": "MentionOption",
+      "description": "One suggestion of the Mentions list: a person, a team or a channel.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, returned in `MentionRef.id`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name inserted after the trigger, e.g. \"Ana Souza\" becomes \"@Ana Souza\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Second line in the list, e.g. a username or a role."
+        },
+        {
+          "name": "avatar",
+          "type": "string",
+          "required": false,
+          "description": "Photo URL shown in the list."
+        }
+      ]
+    },
+    {
+      "name": "MentionRef",
+      "description": "One mention inside the text. `start` and `end` are string offsets; `end` is exclusive and the space after the mention is not part of it.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id of the chosen option."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name as inserted, without the trigger."
+        },
+        {
+          "name": "trigger",
+          "type": "string",
+          "required": true,
+          "description": "Trigger that started it, e.g. \"@\" or \"#\"."
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "required": true,
+          "description": "Offset of the trigger in the text."
+        },
+        {
+          "name": "end",
+          "type": "number",
+          "required": true,
+          "description": "Offset right after the last letter of the name (exclusive)."
+        }
+      ]
+    },
+    {
+      "name": "Reaction",
+      "description": "One reaction: an emoji, how many people used it and whether the current person did.",
+      "fields": [
+        {
+          "name": "emoji",
+          "type": "string",
+          "required": true,
+          "description": "The emoji itself. Also the id returned by `onToggle`."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": true,
+          "description": "How many people reacted with it."
+        },
+        {
+          "name": "reacted",
+          "type": "boolean",
+          "required": false,
+          "description": "The current person reacted with it. The button shows as pressed."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Name read instead of the emoji, e.g. \"thumbs up\"."
+        },
+        {
+          "name": "users",
+          "type": "string[]",
+          "required": false,
+          "description": "Who reacted, for the tooltip: \"Ana, Bruno and 3 more\"."
+        }
+      ]
+    },
+    {
+      "name": "ThreadComment",
+      "description": "One comment, with its replies.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, returned by the callbacks."
+        },
+        {
+          "name": "author",
+          "type": "CommentAuthor",
+          "required": true,
+          "description": "Who wrote it."
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "Plain text. Line breaks are kept and"
+        },
+        {
+          "name": "createdAt",
+          "type": "string | number",
+          "required": true,
+          "description": "When it was written, as an ISO 8601 date or a timestamp in milliseconds. Shown as relative time."
+        },
+        {
+          "name": "edited",
+          "type": "boolean",
+          "required": false,
+          "description": "It was changed after posting. The header says \"edited\"."
+        },
+        {
+          "name": "reactions",
+          "type": "Reaction[]",
+          "required": false,
+          "description": "Reactions under the comment."
+        },
+        {
+          "name": "replies",
+          "type": "ThreadComment[]",
+          "required": false,
+          "description": "Replies, one level deep. Replies inside a reply are ignored."
         }
       ]
     }
@@ -211,6 +390,12 @@
       "label": "Empty",
       "description": "",
       "code": "import type { CommentAuthor } from '@refy-design/web';\nimport { CommentThread } from '@refy-design/web';\nimport type { ThreadComment } from '@refy-design/web';\nimport { useState } from 'react';\nconst ana: CommentAuthor = { id: 'ana', name: 'Ana Souza' };\nconst NOW = '2026-12-20T15:00:00Z';\nlet next = 100;\nfunction EmptyDemo() {\n  const [comments, setComments] = useState<ThreadComment[]>([]);\n  return (\n    <div style={{ maxWidth: 640 }}>\n      <CommentThread\n        comments={comments}\n        currentUser={ana}\n        now={NOW}\n        onReply={(body) =>\n          setComments((list) => [\n            ...list,\n            { id: `n${next++}`, author: ana, body, createdAt: NOW },\n          ])\n        }\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <EmptyDemo />;\n}"
+    },
+    {
+      "id": "Resolver",
+      "label": "Resolve",
+      "description": "",
+      "code": "import type { CommentAuthor } from '@refy-design/web';\nimport { CommentThread } from '@refy-design/web';\nimport type { ThreadComment } from '@refy-design/web';\nimport { useState } from 'react';\nconst bruno: CommentAuthor = { id: 'bruno', name: 'Bruno Lima' };\nconst clara: CommentAuthor = { id: 'clara', name: 'Clara Reis' };\nconst ana: CommentAuthor = { id: 'ana', name: 'Ana Souza' };\nconst seed: ThreadComment[] = [\n  {\n    id: 'c1',\n    author: bruno,\n    body: 'The export button times out on files over 50 MB. Can we stream the download instead of building it in memory?',\n    createdAt: '2026-12-20T13:00:00Z',\n    reactions: [\n      { emoji: '👍', count: 3, users: ['Ana Souza', 'Clara Reis', 'Diego'] },\n      { emoji: '👀', count: 1, users: ['Clara Reis'] },\n    ],\n    replies: [\n      {\n        id: 'c2',\n        author: clara,\n        body: 'Agreed. @Ana Souza, does the progress bar still make sense if we stream?',\n        createdAt: '2026-12-20T13:40:00Z',\n      },\n      {\n        id: 'c3',\n        author: ana,\n        body: 'Yes, we can show bytes sent. I will update the mockup today.',\n        createdAt: '2026-12-20T14:10:00Z',\n        edited: true,\n        reactions: [{ emoji: '🙏', count: 1, users: ['Bruno Lima'] }],\n      },\n    ],\n  },\n  {\n    id: 'c4',\n    author: ana,\n    body: 'Added the new empty state to the file. Feedback welcome before Friday.',\n    createdAt: '2026-12-19T11:00:00Z',\n  },\n];\nconst NOW = '2026-12-20T15:00:00Z';\nfunction ResolveDemo() {\n  const [resolved, setResolved] = useState(false);\n  return (\n    <div style={{ maxWidth: 640 }}>\n      <CommentThread\n        comments={seed}\n        currentUser={ana}\n        now={NOW}\n        onReply={() => {}}\n        resolved={resolved}\n        onResolvedChange={setResolved}\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <ResolveDemo />;\n}"
     }
   ],
   "tokens": [],

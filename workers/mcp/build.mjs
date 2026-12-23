@@ -65,12 +65,12 @@ const shim = (name) => join(here, "shims", name);
 const ALIAS = {
   fs: shim("fs.mjs"), path: shim("path.mjs"), module: shim("module.mjs"), net: shim("net.mjs"),
   os: shim("os-url.mjs"), url: shim("os-url.mjs"),
-  "dns/promises": shim("unavailable.mjs"), http: shim("unavailable.mjs"), https: shim("unavailable.mjs"), zlib: shim("unavailable.mjs"),
+  "dns/promises": shim("unavailable.mjs"), child_process: shim("unavailable.mjs"), http: shim("unavailable.mjs"), https: shim("unavailable.mjs"), zlib: shim("unavailable.mjs"),
 };
 const nodeShims = {
   name: "refy-node-shims",
   setup(b) {
-    b.onResolve({ filter: /^(node:)?(fs|path|module|net|os|url|dns\/promises|http|https|zlib)$/ }, (args) => ({ path: ALIAS[args.path.replace(/^node:/, "")] }));
+    b.onResolve({ filter: /^(node:)?(fs|path|module|net|os|url|dns\/promises|http|https|zlib|child_process)$/ }, (args) => ({ path: ALIAS[args.path.replace(/^node:/, "")] }));
     // Qualquer outro módulo do Node é recusado aqui, no build, em vez de falhar no Worker.
     b.onResolve({ filter: /^node:|^(crypto|child_process|readline|buffer|stream|util|events|tty|worker_threads|perf_hooks|inspector)$/ }, (args) =>
       args.importer.includes(`${sep}typescript${sep}`) ? { path: args.path, namespace: "empty" } : { errors: [{ text: `${args.path} não existe no Worker (importado por ${relative(root, args.importer)})` }] });

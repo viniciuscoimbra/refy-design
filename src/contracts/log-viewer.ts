@@ -73,4 +73,8 @@ export interface LogViewerCoreProps {
   onCopy?: (text: string, kind: "line" | "link") => void;
   /** Shown when there are no lines yet. */
   emptyState?: ReactNode;
+  /** Number of the selected line (1 for the first), marked in the list. Use with `onLineSelect` to show its detail beside the log. */
+  selectedLine?: number;
+  /** Turns on selecting a line by click, Enter or tap, and is called with its number (1 for the first, the index in `lines` or `entries` plus 1). */
+  onLineSelect?: (line: number) => void;
 }

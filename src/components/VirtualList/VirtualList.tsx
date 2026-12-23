@@ -35,9 +35,10 @@ function indexAt(offsets: Float64Array, count: number, y: number) {
   return Math.max(0, lo);
 }
 
+// "Parar animações" e o modo leitura do AccessibilityPanel valem como movimento reduzido.
 function reducedMotion(node: HTMLElement) {
   const view = node.ownerDocument.defaultView;
-  return !!view?.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !!node.closest('[data-refy-motion="reduce"]');
+  return !!view?.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !!node.closest('[data-refy-motion="reduce"], [data-refy-comfort~="motion"], [data-refy-comfort~="reading"]');
 }
 
 /**

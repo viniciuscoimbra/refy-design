@@ -25,6 +25,7 @@ How to use:
 - Use `danger` only for an action that deletes or cannot be undone, and confirm it first with AlertDialog.
 - While the action runs, set `loading` (or `status="loading"`): the button shows progress and ignores new clicks. Use `status="success"` or `"error"` to show the result in the button itself.
 - Use `block` in narrow columns and on mobile, where the button takes the full width.
+- For a text link such as "See all" at the end of a header, use `variant="link"` with `href`.
 
 Choose something else:
 
@@ -82,6 +83,7 @@ How to use:
 
 - Use it for the one action people take most on a mobile screen: new message, new task, add photo.
 - Keep one per screen, in the lower corner, above the content.
+- `placement="bottom-end"` fixes it to the lower corner of the screen.
 - Pass an `icon` and an `aria-label`. Use `extended` with `label` when the icon alone is not clear.
 
 Choose something else:
@@ -106,6 +108,7 @@ How to use:
 - Set the right `type` (`email`, `url`, `tel`, `number`): the mobile keyboard changes with it.
 - For a password, use `type="password"`: the browser hides the characters and can offer to save it.
 - Use `prefix` and `suffix` for fixed parts, such as a currency symbol or a domain.
+- For a value people copy, such as an invite link or an API key, set `readOnly` and `copyable`; on mobile, copy in `onCopy`.
 
 Choose something else:
 
@@ -124,7 +127,7 @@ Choose something else:
 How to use:
 
 - Use it for text that can take more than one line: description, comment, message.
-- Give it a `label`, and a `hint` with the limit or the tone expected ("Up to 500 characters").
+- Give it a `label`, and a `hint` with the tone expected. For a limit, pass `maxLength` with `showCount`: the counter under the field shows "42/500".
 - Show `error` below the field, saying how to fix it.
 
 Choose something else:
@@ -392,7 +395,7 @@ Choose something else:
 How to use:
 
 - Use it for a short label next to something: state ("Paid"), category ("Design"), count ("12").
-- Choose the `tone` by meaning: success, warning, danger, info or neutral. Write the state in the text too, not only in the color.
+- Choose the `tone` by meaning: `success`, `warn`, `danger`, `info` or `neutral`. Write the state in the text too, not only in the color.
 - Add `dot` for a state that changes, such as online or offline.
 
 Choose something else:
@@ -468,8 +471,8 @@ Choose something else:
 How to use:
 
 - Use it to show how much of a task is done: upload, import, steps of a sign-up.
-- Pass `value` from 0 to 100, and write the number or the step next to it ("3 of 5").
-- Use `indeterminate` when the end is unknown. Use `tone="warning"` or `"danger"` when the value means trouble.
+- Pass `value` from 0 to 100. `label` writes what is in progress above the bar, and `showValue` shows the percentage.
+- Use `indeterminate` when the end is unknown. Use `tone="warn"` or `"critical"` when the value means trouble.
 
 Choose something else:
 
@@ -524,7 +527,7 @@ How to use:
 
 - Use it for the refy brand in headers, footers and splash screens.
 - Use `markOnly` where only the symbol fits, and `tone` for dark or light backgrounds. The symbol takes the main color of the theme.
-- For your product's brand, pass it in `brand` with an `aria-label` that names it.
+- For your product's brand, pass your logo (an image or an SVG) as `children` with an `aria-label` that names it; `brand` only knows "refy". In the top bar, use the `logo` of Topbar.
 
 Choose something else:
 
@@ -720,6 +723,7 @@ How to use:
 - Use it to join buttons that act on the same thing, such as align left, center and right, or zoom out and zoom in.
 - Give the group a `label` that names the set ("Text alignment").
 - When one button stays marked as active, control it with `activeIndex` and `onActiveIndexChange`.
+- For separate actions, such as Undo and Redo, use `selection="none"`: no button stays active.
 - Use `orientation="vertical"` in toolbars on the side of the screen.
 
 Choose something else:
@@ -782,6 +786,7 @@ How to use:
 - Use it when the main action of the screen has three to five variants: new note, new photo, new list.
 - List them in `actions` with short labels, and give the closed button a `label` ("Create").
 - Handle the choice in `onSelect`.
+- `placement="bottom-end"` fixes it to the lower corner of the screen.
 
 Choose something else:
 
@@ -803,6 +808,7 @@ How to use:
 - Use it for the decision on one item: accept or decline, approve or reject, save or skip.
 - Handle the choice in `onAction`. While your server answers, set `state` to processing; when it confirms, to done.
 - Turn off an action that does not apply with `disabledActions`, and say why in `statusMessage`.
+- Show only the buttons the decision has with `actions`: `["reject", "select"]` for approve or reject, with the text in `labels`. A button that exists but cannot be used now goes in `disabledActions`.
 
 Choose something else:
 
@@ -900,6 +906,7 @@ How to use:
 - Each choice becomes a chip in the field, with its own remove button. Limit how many show with `maxVisibleChips`; the rest becomes a "+N" count.
 - Use `listPlacement="overlay"` when the list must not push the content below.
 - Set `emptyMessage` to say what to do when nothing matches.
+- For people, give each option `avatar` and a `description` with the role or e-mail; the search also reads the description.
 
 Choose something else:
 
@@ -1085,6 +1092,7 @@ How to use:
 
 - Use it on address forms, so the street, district and city fill in from the postal code (CEP).
 - Pass your lookup service in `lookup` and fill the other fields in `onAddressFound`.
+- Like the other fields, it takes `label`, `hint`, `required` and `id`.
 - The search runs when the CEP is complete and the field loses focus, or on the Search button. If it fails, people can still type the address.
 
 Choose something else:
@@ -1139,6 +1147,7 @@ Choose something else:
 | `Tab` | Moves into the group, onto the chosen star. |
 | `←` `→` `↑` `↓` | Changes the rating by one star. |
 | `Home` / `End` | Goes to the lowest or highest rating. |
+| `Delete` / `Backspace` | Clears the rating, like a click on the chosen star. |
 #### Quote
 
 [API and examples](../ai/components/Quote.json)
@@ -1223,6 +1232,7 @@ How to use:
 
 - Fill only what the item has: every field except `title` is optional and the card closes the gaps.
 - The first action is the main one; keep at most three.
+- For a person or a company, `imageShape="avatar"` or `"logo"` puts a small round photo or a square logo above the title instead of a cover.
 - `layout="horizontal"` puts the photo on the left for lists; on screens under 420px it stacks again.
 - Without `image` the card becomes compact: `category` and `badge` share the first line, as in a chat answer or a search result.
 
@@ -1284,6 +1294,7 @@ How to use:
 - Pass `duration` in seconds when you know it, so the total shows before the file loads.
 - The file only downloads when the person presses play (`preload="none"`).
 - Use `description` for episode, author or date; `artwork` takes a square cover.
+- `playbackRates={[1, 1.5, 2]}` adds a speed button. To mirror it in a MiniPlayer, keep `playing` with `onPlayingChange` and the position with `onTimeUpdate`.
 
 Choose something else:
 
@@ -1406,8 +1417,8 @@ How to use:
 
 - Use it to attach files to a form: documents, photos, spreadsheets.
 - Say what is accepted in `accept` and `maxSize`, and repeat it in `hint` ("PDF or JPG, up to 10 MB").
-- Turn on `multiple` when more than one file makes sense.
-- Your application uploads the files. While it does, pass `state` and `progress`; if it fails, show `errorMessage` with what to do.
+- Turn on `multiple` when more than one file makes sense, and cap the total with `maxFiles`.
+- Your application uploads the files. While it does, pass `state` and `progress`, or `fileProgress` with one number per file; if it fails, show `errorMessage` with what to do.
 
 Choose something else:
 
@@ -1425,7 +1436,7 @@ Choose something else:
 How to use:
 
 - Use it for a date inside a form: birth date, due date, start of a booking.
-- Give it a `label` and block the days out of range with `min` and `max`.
+- Give it a `label` and block the days out of range with `min` and `max`. Weekends, holidays and sold-out days go off with `isDateDisabled`.
 - People pick the date in the calendar; there is no typing. For dates far away, such as birth dates, offer separate fields.
 
 Choose something else:
@@ -1523,6 +1534,7 @@ How to use:
 - Set `maxTotal` for the most guests the place takes. Adults and children count toward it, infants and pets do not; change that per row with `countsTowardTotal`. The + buttons turn off at the limit and the limit is announced.
 - With `requireAdult` (on by default), adding a child, an infant or a pet when there are no adults adds one adult and says so to screen readers.
 - Words and plurals ("1 child", "2 children") follow the page locale with Intl.PluralRules.
+- Rooms or beds go in a row of your own: any other `id` with `label` and `unit` (`{ one: "room", other: "rooms" }`). It does not count as a guest nor need an adult.
 
 Choose something else:
 
@@ -1570,6 +1582,7 @@ How to use:
 
 - Use it for environment variables, secrets and other name and value pairs of a project or a service.
 - Pass `value` and `onChange` with a list of `{ key, value }`; give `label` the name of the list ("Environment variables").
+- For pairs that are not variables, such as file metadata, rename the columns and the button with `keyLabel`, `valueLabel` and `addLabel`.
 - Keys must be variable names: letters, digits and "_", not starting with a digit. A wrong key and a key already in the list are marked on the field and read with the error. Change the rule with `keyPattern`.
 - Saved values stay hidden behind an eye button, like MaskedValue, and are not in the page until shown. Set `secret: false` on a pair, or `maskValues={false}`, for values that are not secret.
 - People can paste a whole .env into a key field or into "Paste .env": each `KEY=value` line becomes a row, comments, quotes and `export` are accepted, and a key already in the list gets the new value.
@@ -1596,6 +1609,8 @@ How to use:
 
 - Use it for text people change often without opening a form: the title of a card, a project name, a short description.
 - Give `label` the name of the text ("Title"): the button reads "Edit title: Launch plan" and the field is named "Title".
+- In a table cell where one click selects the row, use `activateOn="doubleClick"`.
+- For the title of a page or a section, set `headingLevel` (1 for the page title): the text stays editable and is still the heading screen readers jump to.
 - Keep the saved text with `value` and `onConfirm`, or start it with `defaultValue`. Return a Promise from `onConfirm` to show "Saving…"; if it rejects, the field stays open with the error.
 - Block bad text with `validate`, which returns the message to show; it is read aloud and the field stays open.
 - Set `multiline` for longer text: Enter adds a line and Ctrl or Cmd + Enter saves. Use `size="lg"` for a page title.
@@ -1684,6 +1699,7 @@ How to use:
 - Use it on the left of a settings screen, to move between its areas: Profile, Team, Billing, Security.
 - Split long lists with `groups`, and mark the area open with `activeHref`.
 - Pass your router's link in `renderLink`, so the navigation does not reload the page.
+- Without routes, pass `onChange` with `defaultActiveHref`: the click marks the area and you show its panel.
 
 Choose something else:
 
@@ -1845,6 +1861,7 @@ How to use:
 
 - Use it for the main navigation of a site or a simple app, at the top: Product, Docs, Pricing.
 - Pass the `items` and mark the page open with `activeId`. Group related pages under one item with a panel.
+- Give each entry of a panel a `description` line.
 
 Choose something else:
 
@@ -1904,6 +1921,7 @@ How to use:
 - Use it in plan and billing screens to show what was used of a limit: credits, storage, seats.
 - Pass `label`, `used`, `limit` and `unit`. Put the detail in `meta` ("8 analyses this month").
 - The color changes by itself at `warnAt` and `criticalAt`. Next to it, offer what to do when it is about to run out.
+- For a load in percent, such as CPU, use `display="percent"`: it writes only "42%".
 
 Choose something else:
 
@@ -1922,6 +1940,7 @@ How to use:
 - Use it for the result of an action that does not need a decision: "Invoice sent", "Copied".
 - Put ToastRegion once in the app and keep the list of toasts in your state; remove them in `onDismiss`.
 - Add an action when it helps, such as "Undo". The toast stays while the pointer or the focus is on it.
+- `position` takes a corner or the middle of an edge: `bottom-center` and `top-center`.
 
 Choose something else:
 
@@ -2061,6 +2080,7 @@ How to use:
 
 - Use it for the actions of an item that people open with a right-click or a long press: a file, a card, a table row.
 - Pass the actions in `entries`, handle them in `onSelect`, and name the area with `label`.
+- The area has no frame of its own: it takes the size of what you put inside.
 - Offer the same actions in a visible place too, such as a Menu on the item: many people never right-click.
 
 Choose something else:
@@ -2084,6 +2104,7 @@ How to use:
 - Pass a number with `currency` to format it as money in the page locale; the mask keeps the symbol ("R$ ••••"). A string is shown as is; set `mask` for a card ("•••• 4242").
 - While hidden, the value is not on the page at all and screen readers hear "Value hidden". The width stays the same in both states.
 - Keep the state with `visible` and `onVisibleChange` to remember it between visits, or start it with `defaultVisible`.
+- For a key people copy, such as an API key or a Pix key, turn on `copyable`: it copies the real value even while hidden.
 - Wrap several values in MaskedValueGroup to hide and show them with one button; the values inside drop their own button.
 
 Choose something else:
@@ -2106,6 +2127,7 @@ How to use:
 - Use it when the order is the point: priorities, the steps of a plan, the songs of a playlist, the columns of a board.
 - Pass `items` in the current order, each with `id` and `label`, and save the new order from `onReorder`, which also says `from` and `to`.
 - People drag the handle with the mouse, a finger or a pen; a line marks where the item lands, and the list scrolls near its edge.
+- Without dragging, tap the handle to pick the item up and tap another handle to drop it in that place; tapping the same handle again drops it where it is.
 - With the keyboard the handle is a button: Space or Enter picks the item up, the arrows move it, Space or Enter drops it and Escape puts it back. Each step is announced.
 - Mark items that must stay put with `disabled`; draw richer rows with `renderItem`. Use `orientation="horizontal"` for a row of tabs or columns.
 
@@ -2206,6 +2228,7 @@ How to use:
 - Use it for an offer, a launch or a reservation that ends at a set time: pass `to` as a Date, an ISO string or a timestamp, and `label` with what ends ("Offer ends in").
 - `variant="boxes"` puts each unit in a box with its name below ("3 days", "1 hour"), in the plural of the locale; `inline` fits a line of text or a product card.
 - `format="auto"` shows days only while one day or more is left; `hms` and `ms` keep the same units until the end.
+- `format="dhm"` leaves the seconds out, as on a free-trial banner; the minutes round up.
 - Screen readers do not hear every second: the timer's name says "Ends in 2 hours and 5 minutes" and changes once a minute, and the end is announced once with `completedLabel`.
 - Use `onComplete` to hide the offer or release the reservation. It also runs when `to` is already in the past.
 - When the page is rendered on the server, pass `now` with the same time on both sides so the first render matches; the clock takes over in the browser.
@@ -2466,6 +2489,7 @@ How to use:
 
 - Use it for a message of a conversation with author and time: support chat, comments, an assistant.
 - Fill `author`, `initials` and `time`; set `side` to tell who speaks.
+- Put Reactions or message actions in `footer`: they sit under the bubble, aligned to it.
 - Your application sends and receives the messages.
 
 Choose something else:
@@ -2529,6 +2553,7 @@ How to use:
 - Leave `collapseFrom="end"` for actions, so the first ones stay; use `"start"` for a breadcrumb trail, so the current page stays and "+N" comes first.
 - Keep the items that must never hide with `minVisible`, and cap the row with `maxVisible` even when there is room.
 - Draw your own items with `renderItem`; the width is measured from what you draw. `renderOverflow` replaces the "+N" button and its menu with your own control and receives the hidden items.
+- For tags or other items that are not actions, set `readOnly`: the items are plain text and "+N" opens a list of the hidden ones to read.
 - The widths are measured once before the first paint and the row follows its container with a ResizeObserver, so nothing jumps; if the item in focus is hidden by a resize, the focus moves to "+N".
 
 Choose something else:
@@ -2657,6 +2682,7 @@ How to use:
 - Use it side by side to compare plans on a pricing or upgrade page.
 - Fill `name`, `price`, `period` and the `features`, in the same order in every card.
 - Mark the recommended plan with `highlighted` and the current one with `current`, which turns off its button.
+- A photo or cover of the plan goes in `media`, flush with the top of the card.
 - Choosing only starts the change: your application confirms and charges.
 
 Choose something else:
@@ -2714,6 +2740,7 @@ How to use:
 - Use it at the end of a settings page for actions that delete or cannot be undone: delete project, transfer ownership.
 - Say what is lost in each action, in plain words.
 - Each button opens an AlertDialog before running: the zone does not confirm by itself.
+- An action that can be undone, such as Archive, takes `actionVariant="secondary"` so it does not look like Delete.
 
 Choose something else:
 
@@ -2731,6 +2758,7 @@ How to use:
 
 - Use it for two panels side by side whose width people adjust: list and detail, code and preview.
 - Pass the panels in `first` and `second`, the start size in `defaultSize`, and limits in `min` and `max`. Save the size in `onSizeChange` to keep it.
+- Without dragging, a tap on the divider picks it up and the next tap, on either panel, moves it there. `Enter` collapses the first panel to `min` and brings back the size it had.
 - On mobile, show one panel at a time.
 
 Choose something else:
@@ -2742,9 +2770,35 @@ Choose something else:
 | `Tab` | Moves focus to the divider. |
 | `←` or `→` | Moves the divider by 2%. |
 | `Home` or `End` | Moves it to the minimum or the maximum. |
+| `Enter` | Collapses the first panel to the minimum, or brings back the size it had. |
 ## Organisms
 
 ### Forms and choices
+
+#### AccessibilityPanel
+
+[API and examples](../ai/components/AccessibilityPanel.json)
+
+How to use:
+
+- Use it for reading comfort on top of the WCAG floor the components already meet: text size, spacing, a readable font, high contrast, color filters, reading mode and read aloud.
+- Put it where people look for settings: a Drawer opened by an "Accessibility" button in the header, or a settings page. It applies to the whole page and saves in this browser under `storageKey`; panels with the same key share the settings. `null` saves nothing. Controlled with `value`, it applies but does not save: call `saveComfort`.
+- Add `<script dangerouslySetInnerHTML={{ __html: comfortBootScript() }} />` to `<head>` so saved settings apply before the first paint, with no flash, and `suppressHydrationWarning` on `<html>`, because the script adds attributes to it.
+- Text size multiplies the theme text tokens (`--text-*`), so text grows and the layout reflows; positions measured by script stay right. High contrast and the readable font swap theme tokens; the color filters sit on `<html>`, so fixed layers keep their place. Photos and videos keep their colors when the page inverts.
+- Show only what your product needs with `switches`, `profiles` and `saturation`. "Read aloud" uses the browser's speech and only shows where the browser has it; it reads the selection, else `readTarget`, else `<main>`.
+- Mark decorative blocks with `data-refy-reading="hide"` so reading mode hides them.
+- `vlibras` shows the Libras option, which opens VLibras, the Brazilian government's Portuguese to Brazilian Sign Language translator. Its script comes from vlibras.gov.br only when the person picks Libras; `{ src }` loads your own copy, with the widget files next to it. In a Drawer, close it in `onLibrasOpen`, or the widget stays behind it. Mention VLibras in your privacy policy. With a Content-Security-Policy, allow `https://vlibras.gov.br` in `script-src` and in `frame-src`, where the interpreter runs, and in `font-src` together with `https://cdn.jsdelivr.net`, where its font comes from.
+
+Choose something else:
+
+- The light and dark choice of the theme: ThemeProvider `mode`.
+- A settings page with your own preferences: SettingsSubnav with Switch and Segmented.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Goes through the profiles, the text size, the saturation, each switch and the buttons. |
+| `←` / `→` | Moves the text size and the saturation. |
+| `Space` | Turns a switch or a profile on and off. |
 
 #### ImageCropper
 
@@ -2846,6 +2900,7 @@ How to use:
 
 - Use it for questions asked one at a time: onboarding, a short survey, a quiz to recommend something.
 - Pass the `questions` with their answers, and save the result in `onSubmit`. Keep it short: five to seven questions.
+- To keep a half-filled questionnaire, save the answers in `onChange` and bring them back in `defaultValue`, or hold them in `value` and `onChange`.
 
 Choose something else:
 
@@ -2891,6 +2946,7 @@ How to use:
 - Give seats a `category` and list the `categories` with `label`, `price` and `tone`; the legend shows them with their price. Use `formatPrice` for the currency.
 - Mark seats that cannot be picked with `status` "occupied" (a cross) or "blocked" (a slash); they are read but not selectable.
 - Set `max` for the number of travelers or tickets; with 1, picking another seat swaps them. Keep the choice in `value` and `onChange` to show the total next to it.
+- Set `adjacent` when the group must sit together: a seat away from the block starts the choice again from it and the map says why.
 - For a seat per traveler, pass `passengers`: each seat goes to the traveler picked in the list, the map announces who got it, and once everyone has a seat, picking another one moves the active traveler.
 - `variant="cinema"` shows the screen at the top; "plane" shows the front and reads window seats.
 - On a narrow screen the map scrolls inside the component, seats stay at least 28 px, and the page never scrolls sideways.
@@ -2920,6 +2976,7 @@ How to use:
 - Use it on the home screen of a new account to list the steps that make it ready: verify the email, add business details, connect a bank.
 - Pass `items` in order, each with `id`, `title`, `description` and an `action`; mark finished steps with `done`. The header shows "3 of 5 completed" and the bar.
 - The first step not done starts open. Use `type="multiple"` to let several steps stay open, and `value` with `onChange` to control which are open.
+- To count what is left instead ("3 of 5 left"), use `countMode="remaining"`.
 - When a step turns `done`, it is announced politely ("Step completed: Add a bank account. 3 of 5 completed."), and a finished step is read as "completed".
 - People fold the steps away with the arrow button, leaving the title and the progress; set `collapsible={false}` to keep them open. Pass `onDismiss` to show the dismiss button, and hide the list in your state.
 
@@ -2963,6 +3020,7 @@ How to use:
 - Use it for a short task that must be finished or cancelled before going on: edit a record, invite a person, confirm details.
 - Give it a `title` that says the task, and put the actions in `footer`, with the main one last.
 - Control it with `open` and `onClose`. Use `width` for wider content, up to a form with two columns.
+- For a photo or a video in full view, use `fullScreen`.
 - When it closes, focus goes back to the button that opened it.
 
 Choose something else:
@@ -3050,6 +3108,8 @@ How to use:
 - Turn on `searchable` for long lists, and `filterable` on columns with a few repeated values, such as status or owner.
 - Mark `sortable` only on the columns people sort by, such as date or amount.
 - When a row opens a detail, pass `onRowClick` and `rowLabel`, which names the row for screen readers.
+- For actions on several rows, turn on `selectable` and read the checked keys in `onSelectionChange`; the header box checks every filtered row.
+- To flag a whole row, such as low stock, return a tone from `rowTone`: `success`, `info`, `warn` or `danger`, the same names as `Badge`.
 - Show `loading`, `error` and `empty` in place of the rows instead of hiding the table.
 - On mobile, set `minTableWidth`: the table scrolls sideways instead of squeezing the columns.
 
@@ -3131,6 +3191,7 @@ How to use:
 - Use it to place items by two criteria and see which quadrant each one falls in: impact and effort, risk and likelihood.
 - Name the axes with `xLabel` and `yLabel`, and each quadrant in `quadrants` ("Do now", "Plan").
 - Pass the `points` in order of priority; open the detail of the chosen point in `onPointClick`.
+- Set `showLabels` to write each name beside its point when the matrix has to read without a list; with many points close together, leave it off and show the chosen one in `onPointClick`.
 
 Choose something else:
 
@@ -3229,6 +3290,7 @@ How to use:
 
 - Use it to show the steps of a process people want to follow or audit: what an assistant did, a deploy, an import.
 - Pass the `steps` with their state and result; each one opens to show the details and the code.
+- A step's `detail` is shown as code (`detailLanguage`, default JSON); a list of files or links goes in `content`.
 
 Choose something else:
 
@@ -3301,6 +3363,7 @@ How to use:
 
 - Use it for the output of a build, a deploy, a job or a server: pass `lines` as plain text, or `entries` with `level`, `time` and `group`. Thousands of lines are fine; only the ones in view are in the page.
 - Each line shows its number and its level as a word ("ERROR", "WARN") and a color. Without `level`, it is read from the start of the text.
+- To show the detail of a line beside the log, pass `onLineSelect` and `selectedLine`.
 - Set `streaming` while lines arrive. The view follows the end until the person scrolls up; then "Jump to end" appears. Keep it with `follow` and `onFollowChange`.
 - Search marks every match and shows "3 of 12"; `Enter` and `Shift` + `Enter` move between them, opening a folded step when needed. The level buttons hide and show each level, with its count.
 - Pass `groups` to fold lines into steps, as in a CI run. Each line can be copied, or its link (`#L12` by default, or `lineHref`).
@@ -3387,6 +3450,7 @@ How to use:
 
 - Use it to follow an order after checkout, as in food and parcel apps: pass `stages` in order and the id of the stage it is in now in `current`. The ids "placed", "preparing", "out-for-delivery", "arriving" and "delivered" get a translated label; any other id needs its own `label`.
 - Give each stage that already happened a `time`; it shows as the hour in the page locale. Pass `timeZone` when the hours must follow the store or the customer and not the device.
+- For a delivery over several days, pass `stageTimeFormat` with `day` and `month` (as in `{ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }`) so each stage shows the date too.
 - Pass `eta` with `from` and `to` for the arrival window. Set `status` to "delayed" with a `note` saying why, "cancelled" to stop at the stage reached, or "delivered" to close every stage and show the delivery time.
 - Add `map` with `destination`, `courier` and `route` as [longitude, latitude]. Nothing is fetched: update the props as the courier moves. The courier and the destination are buttons that screen readers read with the distance, and a sentence under the map says the same in text.
 - Each change of `current` or `status` is announced once to screen readers; the first render says nothing. Leave the map out on screens where the stages are enough.
@@ -3478,6 +3542,7 @@ How to use:
 
 - Use it to decide on items one at a time, like or skip: candidates, listings, suggestions.
 - Save each decision in `onAction`. The buttons do the same as the gesture, so people who do not swipe can decide too.
+- For a yes or no queue, pass `actions={["reject", "select"]}` so Save leaves, and rename the buttons with `labels` (`{ reject: "Pass", select: "Like" }`); the drag label follows the same text.
 - Offer to start over in `onReset` when the cards end. In new code, import it as DecisionDeck.
 
 Choose something else:
@@ -3498,6 +3563,7 @@ How to use:
 
 - Use it as the box where people describe what they want in their own words, by text or voice: a search, an order, a question to an assistant.
 - Offer `examples` of good requests and the `filters` that narrow it. Handle the request in `onSubmit`.
+- For the compact box of a chat, use `rows={1}` and `submitOnEnter`: Enter sends and Shift+Enter breaks the line.
 - While your service processes, set `state`; then show what was understood in `understoodSummary`, with a way to edit.
 - The component does not run AI: your application interprets the text.
 
@@ -3539,6 +3605,7 @@ How to use:
 
 - Use it under an issue, a document or a task: pass `comments`, oldest first, each with `author`, `body` and `createdAt`, and the replies in `replies` (one level).
 - Pass `currentUser` and handle `onReply`, `onEdit`, `onDelete` and `onReact` in your app; the component never changes `comments` by itself. Without `currentUser`, the thread is read only.
+- To close a conversation, keep `resolved` with `onResolvedChange`: it shows "Resolve" and, once resolved, "Resolved" and "Reopen", and takes no new replies.
 - `onReply` gets the text, the id of the comment answered (`null` for a new comment at the bottom) and the mentions; pass `mentionOptions` to suggest people after "@".
 - Only comments whose author has the id of `currentUser` show Edit and Delete; deleting asks for confirmation first, and the header says "edited" when you set `edited`.
 - Dates show as relative time in the locale ("2 hours ago", "yesterday"), with the full date on hover; pass `now` to fix the reference time.
@@ -3616,6 +3683,7 @@ How to use:
 - Use it as the frame of an app: sidebar on the left, top bar and the content of the page.
 - Configure the sidebar in `sidebar` and the top bar in `topbar`; the page goes in `children`.
 - Turn on `responsiveSidebar` so the sidebar becomes a drawer on mobile. Limit the reading width with `contentMaxWidth`.
+- Pass a BottomNav in `bottomNav`: it shows at the bottom at 720 px or less, in place of the sidebar.
 - The page keeps 72 px clear under the fixed top bar when the browser scrolls to a focused control. With a taller top bar, set `--app-shell-scroll-padding` on `html`: scroll padding belongs to the document, so the `ThemeProvider` cannot set it.
 
 Choose something else:
@@ -3678,6 +3746,8 @@ How to use:
 - Use it at the top of each app page: where the person is, search, and the global actions.
 - Show the path in `crumbs`, open the search in `onSearchClick`, and switch views with `tabs` or `segments`.
 - Put NotificationBell, HelpMenu and UserMenu in `actions`.
+- Put your product's logo or name in `logo` (an image, an SVG or text); `brand` only knows the refy brand.
+- With no search, tabs or segments, use `composition="plain"`.
 
 Choose something else:
 

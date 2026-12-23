@@ -442,3 +442,8 @@
   color: var(--ink-3);
   font-size: var(--text-sm);
 }
+
+.aiTestWhen {
+  display: block;
+  color: var(--ink-3);
+}

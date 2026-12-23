@@ -13,6 +13,7 @@ import { buildIndex, searchCatalog, normalize } from "./search.mjs";
 import { checkContract, loadTypeScript, readTypeAliases, readRuntimeExports } from "./contract.mjs";
 import { generateTheme, validateTheme } from "./theme.mjs";
 import { inspectFiles, localFile } from "./check.mjs";
+import { typeCheck } from "./typecheck.mjs";
 import { comparePng, decodePng, encodePng } from "./compare.mjs";
 import { SITE_PROBE, fetchSite, observeCss, observeHtml, probeWithBrowser, themeFromObservations } from "./theme-extract.mjs";
 
@@ -38,9 +39,17 @@ function loadContext(root) {
     }
     return documents.get(component.id);
   };
-  let aliases, runtimeExports;
+  let aliases, runtimeExports, providers;
+  // ThemeProvider e LocaleProvider ficam fora das famílias; versões antigas do catálogo não os têm.
+  const providerFor = (name) => {
+    const entry = (catalog.providers ?? []).find((p) => normalize(p.name) === normalize(name));
+    if (!entry) return null;
+    providers ??= JSON.parse(readFileSync(join(aiRoot, entry.document), "utf8"));
+    return providers.find((p) => p.name === entry.name) ?? null;
+  };
   return {
     catalog,
+    providerFor,
     choices,
     documentFor,
     index: buildIndex(catalog, documentFor, choices),
@@ -105,11 +114,19 @@ function typeScriptDir(roots) {
 
 async function validate({ code, filename = "Tela.tsx", files, version, theme }, mode = LOCAL) {
   const versioned = contextFor(version);
-  const { catalog, documentFor } = versioned;
   if (mode.remote && typeof code !== "string") throw Error("No servidor remoto passe o código da tela em code; ele não lê arquivos da sua máquina.");
   const roots = [projectRoot(), packageRoot];
-  const ts = loadTypeScript(roots);
-  if (!ts) throw Error("A validação usa o TypeScript do projeto: npm install --save-dev typescript@^5.");
+  const ts = await loadTypeScript(roots);
+  if (!ts) throw Error("A validação usa o TypeScript do projeto: npm install --save-dev typescript.");
+  try {
+    return await validateWith(ts, { code, filename, files, theme, version }, versioned, roots, mode);
+  } finally {
+    ts.close();
+  }
+}
+
+async function validateWith(ts, { code, filename, files, theme, version }, versioned, roots, mode) {
+  const { catalog, documentFor } = versioned;
   const context = { catalog, documentFor, aliases: versioned.typeAliases(), exports: versioned.exportedNames() };
   const contract = [], used = new Set();
   let staticReport;
@@ -141,20 +158,38 @@ async function validate({ code, filename = "Tela.tsx", files, version, theme }, 
       result.components.forEach((c) => used.add(c));
     }
   } else throw Error("Passe code (o código da tela) ou files (caminhos dentro do projeto).");
+  const types = await screenTypes({ code, filename, files, version, roots, scanned: staticReport.scanned }, mode);
   const staticFindings = (staticReport.findings ?? []).map((f) => ({ ...f, severity: f.severity ?? "error" }));
-  const blocking = [...staticFindings.filter((f) => f.severity === "error" && !f.exception), ...contract.filter((f) => f.severity === "error")];
+  const blocking = [...staticFindings.filter((f) => f.severity === "error" && !f.exception), ...contract.filter((f) => f.severity === "error"), ...(types.errors ?? [])];
   return {
     ...versioned.header,
     passed: blocking.length === 0,
     errors: blocking.length,
     contract: { findings: contract, components: [...used].sort(), aliasesVerified: context.aliases.size > 0, exportsVerified: context.exports.size > 0 },
     static: staticReport,
+    types,
     limits: [
-      "Confere a API documentada e regras estáticas; não roda o TypeScript do projeto nem o navegador.",
+      types.ran
+        ? "Confere a API documentada, regras estáticas e os tipos com o TypeScript do projeto; não roda o navegador."
+        : "Confere a API documentada e regras estáticas; os tipos não foram conferidos (veja types.reason) e o navegador não roda.",
       "Valores vindos de variável, spread ou expressão não são conferidos.",
       ...(catalog.limits ?? []),
     ],
   };
+}
+
+// Os tipos só se conferem com o TypeScript da máquina de quem usa: o Worker do plano gratuito tem
+// 10 ms de CPU por pedido, e montar o lib.dom leva perto de um segundo.
+async function screenTypes({ code, filename, files, version, roots, scanned }, mode) {
+  if (mode.remote) return { ran: false, reason: "O servidor remoto não confere tipos. Rode o tsc do projeto, ou use o servidor local (refy-mcp, ou o plugin refy-local), que devolve os erros de tipo aqui." };
+  if (version && version !== catalog.packageVersion) return { ran: false, reason: `Os tipos vêm do pacote instalado (${catalog.packageVersion}), não da ${version} pedida.` };
+  if (typeof code === "string") {
+    if (!/\.tsx?$/.test(filename)) return { ran: false, reason: "Só arquivos .ts e .tsx têm tipos a conferir." };
+    return typeCheck({ code, filename, roots });
+  }
+  const typed = (scanned ?? files).filter((file) => /\.tsx?$/.test(file));
+  if (!typed.length) return { ran: false, reason: "Nenhum arquivo .ts ou .tsx entre os conferidos." };
+  return typeCheck({ files: typed, root: projectRoot(), roots });
 }
 
 const LOCAL = { remote: false };
@@ -232,17 +267,19 @@ const TOOLS = [
     name: "refy_component",
     title: "Read a component's API",
     description:
-      "Returns the real API of one refy component family or documented member (e.g. Button, CardHeader, D3Chart): props with types and which are required, code examples, usage guidance, alternatives, keyboard behavior, maturity and React Native support. Call it after refy_search picks a family and before writing code, so props come from the API and not from memory. To find a family by need, use refy_search; to check code you already wrote, use refy_validate. Read-only. An unknown name returns an error with the closest family names; a member shared by several families asks for the family name.",
+      "Returns the real API of one refy component family or documented member (e.g. Button, CardHeader, D3Chart): props with types and which are required, the fields or accepted values of each type the props name (types), code examples, usage guidance, alternatives, keyboard behavior, maturity, AI test results when the family was measured (aiTests) and React Native support. Call it after refy_search picks a family and before writing code, so props come from the API and not from memory. To find a family by need, use refy_search; to check code you already wrote, use refy_validate. Read-only. An unknown name returns an error with the closest family names; a member shared by several families asks for the family name.",
     inputSchema: {
       type: "object",
       properties: {
-        name: { type: "string", description: "Family id or documented member name, e.g. Button, Combobox, CardHeader. Case-insensitive." },
+        name: { type: "string", description: "Family id, documented member name or provider (ThemeProvider, LocaleProvider), e.g. Button, Combobox, CardHeader. Case-insensitive." },
         version: VERSION,
       },
       required: ["name"],
     },
     run: ({ name, version }) => {
       const context = contextFor(version);
+      const provider = context.providerFor(String(name));
+      if (provider) return { ...context.header, ...provider, kind: "provider" };
       const { component, member } = findComponent(String(name), context);
       return { ...context.header, ...context.documentFor(component), maturity: component.maturity, mobile: component.mobile, ...(member ? { resolution: { family: component.id, apiMember: member } } : {}) };
     },
@@ -273,7 +310,7 @@ const TOOLS = [
     name: "refy_validate",
     title: "Check screen code against refy",
     description:
-      "Checks screen code that uses refy against the real component API and the library rules: missing required props, values outside an accepted union, props the component does not have, raw HTML controls where a refy component exists, literal colors or fonts instead of theme tokens, and imports from internal paths. Returns a list of findings with line, rule and fix; an empty list means the code passed. Call it after writing or changing a screen, and fix every finding before showing the result. It checks code only; to check a theme object, use refy_theme_validate. Read-only: it never edits files. Takes the screen code in code or project paths in files.",
+      "Checks screen code that uses refy against the real component API and the library rules: missing required props, values outside an accepted union, props the component does not have, raw HTML controls where a refy component exists, literal colors or fonts instead of theme tokens, imports from internal paths, and, on the local server, type errors from the project's TypeScript (types.errors, with line and message, such as a method called on a string | Date or a missing field in an item). Returns a list of findings with line, rule and fix; an empty list means the code passed. Call it after writing or changing a screen, and fix every finding before showing the result. It checks code only; to check a theme object, use refy_theme_validate. Read-only: it never edits files. Takes the screen code in code or project paths in files.",
     inputSchema: {
       type: "object",
       properties: {
@@ -423,7 +460,7 @@ function toolsFor(mode) {
   return TOOLS.filter((t) => t.name !== "refy_compare").map((t) => {
     if (t.name === "refy_validate") {
       const { files, ...properties } = t.inputSchema.properties;
-      return { ...t, description: t.description.replace(" Takes the screen code in code or project paths in files.", " Takes the screen code in code."), inputSchema: { ...t.inputSchema, properties, required: ["code"] } };
+      return { ...t, description: t.description.replace(", and, on the local server, type errors from the project's TypeScript (types.errors, with line and message, such as a method called on a string | Date or a missing field in an item).", ". Type errors are not checked here: run the project's tsc, or use the local server.").replace(" Takes the screen code in code or project paths in files.", " Takes the screen code in code."), inputSchema: { ...t.inputSchema, properties, required: ["code"] } };
     }
     if (t.name === "refy_theme_extract") {
       const { browser, ...properties } = t.inputSchema.properties;

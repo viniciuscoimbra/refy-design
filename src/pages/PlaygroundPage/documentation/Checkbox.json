@@ -66,22 +66,53 @@
           "description": "Boxed variant: a selectable row with a border (property lists,\nchoices in a modal). The border lights up when checked."
         },
         {
+          "name": "onValueChange",
+          "type": "((checked: boolean) => void) | undefined",
+          "required": false,
+          "description": "Receives `true` when it turns on and `false` when it turns off. `onChange` keeps receiving the native event."
+        },
+        {
+          "name": "indeterminate",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Partly checked, as in a \"Select all\" with only some items checked: draws a dash and screen readers hear \"mixed\". It wins over `checked` in the drawing; a click still sends the next `checked`."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error below the label, such as \"Accept the terms to continue\". Marks the box invalid for screen readers."
+        },
+        {
           "name": "disabled",
           "type": "boolean | undefined",
           "required": false,
           "description": "Disables interaction."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "value",
           "type": "string | number | readonly string[] | undefined",
           "required": false,
-          "description": "Value in controlled state."
+          "description": "Value sent with the form when checked. The on/off state is `checked`."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "defaultChecked",
+          "type": "boolean | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Initial on/off state in uncontrolled mode."
         },
         {
           "name": "className",
@@ -135,7 +166,7 @@
           "name": "onChange",
           "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
           "required": false,
-          "description": "Callback called when the value changes."
+          "description": "Native change event: read `event.target.checked`. `onValueChange` receives the value directly."
         },
         {
           "name": "onKeyDown",
@@ -150,14 +181,45 @@
           "description": "Activation callback."
         },
         {
+          "name": "autoComplete",
+          "type": "HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "checked",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "On/off state in controlled mode."
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum number of characters the field accepts."
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
           "name": "placeholder",
           "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
           "required": false,
           "description": ""
         }
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "CheckboxPadrao",
@@ -194,6 +256,18 @@
       "label": "Checkbox group",
       "description": "",
       "code": "import { Badge } from '@refy-design/web';\nimport { Checkbox } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 380 }}>\n      <Checkbox\n        label=\"analyses:read\"\n        description=\"Reads workspace analyses.\"\n        defaultChecked\n      />\n      <Checkbox\n        label=\"analyses:create\"\n        description=\"Runs new analyses.\"\n        defaultChecked\n      />\n      <Checkbox label=\"analyses:publish\" description=\"Publishes to Viewers.\" />\n      <Checkbox\n        label=\"analyses:delete\"\n        description=\"Deletes analyses permanently.\"\n        tag={<Badge tone=\"danger\">destructive</Badge>}\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "CheckboxSelecionarTodos",
+      "label": "Select all",
+      "description": "",
+      "code": "import { Checkbox } from '@refy-design/web';\nimport { useState } from 'react';\nconst permissions = ['Read', 'Create', 'Publish'];\nexport function Example() {\n  const [chosen, setChosen] = useState<string[]>(['Read']);\n  const all = chosen.length === permissions.length;\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 380 }}>\n      <Checkbox\n        label=\"Select all\"\n        checked={all}\n        indeterminate={chosen.length > 0 && !all}\n        onValueChange={(on) => setChosen(on ? permissions : [])}\n      />\n      {permissions.map((item) => (\n        <Checkbox\n          key={item}\n          label={item}\n          checked={chosen.includes(item)}\n          onValueChange={(on) =>\n            setChosen((list) => (on ? [...list, item] : list.filter((x) => x !== item)))\n          }\n        />\n      ))}\n    </div>\n  );\n}"
+    },
+    {
+      "id": "CheckboxComErro",
+      "label": "Checkbox with error",
+      "description": "",
+      "code": "import { Checkbox } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Checkbox>,\n    'label' | 'defaultChecked' | 'required' | 'error'\n  > = {\n    label: 'I accept the terms of use',\n    defaultChecked: false,\n    required: true,\n    error: 'Accept the terms to continue.',\n  };\n  return <Checkbox {...args} />;\n}"
     }
   ],
   "tokens": [
@@ -206,6 +280,53 @@
     "state": "experimental",
     "gaps": [
       "Sem teste de interação marcado"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A task list with a checkbox on each item and a count of completed ones.",
+      "Terms acceptance: Continue only proceeds with the box checked, and an error message appears on trying without it.",
+      "A 'Select all' box that becomes indeterminate when only some of the four items are checked."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Before the fixes found by this test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Before the fixes found by this test",
+        "passed": 6,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Page title with a loose font size (20 px), outside the theme",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "After the fixes found by this test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

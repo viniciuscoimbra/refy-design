@@ -42,7 +42,7 @@
 .search:hover { background: var(--line-soft); border-color: var(--line); }
 .search:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; background: var(--surface); }
 .search svg { width: 14px; height: 14px; flex: none; }
-.searchText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.searchText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; }
 .kbd { flex: none; height: 18px; min-width: 18px; font-size: 9px; }
 
 .tabs { flex: none; max-width: min(54vw, 640px); gap: 0; }
@@ -54,8 +54,9 @@
   .crumb,
   .divider { display: none; }
   .search { flex: none; min-width: 36px; width: 36px; padding: 0; justify-content: center; }
-  .searchText,
   .kbd { display: none; }
+  /* Fora da vista, mas ainda dá o nome ao botão. */
+  .searchText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; flex: none; }
   .tabs,
   .segmented { max-width: calc(100cqw - 150px); }
 }
@@ -72,3 +73,16 @@
 
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .search:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }
+
+/* logo: marca do produto no lugar da do refy; imagem e SVG seguem a altura da barra. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--space-2);
+  color: var(--ink-1);
+  font-family: var(--font-headline, var(--font-body));
+  font-weight: var(--weight-bold, 600);
+  font-size: var(--text-md, 15px);
+}
+.logo :is(img, svg) { height: 24px; width: auto; display: block; }

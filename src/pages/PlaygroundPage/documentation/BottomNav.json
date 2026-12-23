@@ -133,12 +133,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -150,6 +144,94 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "BottomNavAction",
+      "description": "The raised primary action in the middle of the bar, such as \"Create\".",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the action, read aloud."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Icon of the action."
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when the action is pressed."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Link target, when the action opens a page."
+        }
+      ]
+    },
+    {
+      "name": "BottomNavItem",
+      "description": "One destination in the BottomNav.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id returned by `onSelect` and compared with `value`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Label shown under the icon. It is also the name read aloud."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Icon of the destination. It is decorative: the name comes from `label`."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Link target. With `href` the item is a link; without it, a button that calls `onSelect`."
+        },
+        {
+          "name": "badge",
+          "type": "boolean | number",
+          "required": false,
+          "description": "Notice on the icon: `true` draws a dot, a number draws a counter. `0` and `false` draw nothing."
+        },
+        {
+          "name": "badgeLabel",
+          "type": "string",
+          "required": false,
+          "description": "What screen readers hear for the notice, e.g. \"3 unread messages\". Default from the locale messages."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Turns off this destination."
+        }
+      ]
+    },
+    {
+      "name": "BottomNavPosition",
+      "values": [
+        "\"sticky\"",
+        "\"fixed\"",
+        "\"static\""
       ]
     }
   ],

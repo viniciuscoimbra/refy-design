@@ -22,7 +22,7 @@ export interface KeyValueEditorProps extends KeyValueEditorCoreProps, Omit<ViewP
 }
 
 // Os mesmos textos da web em português (src/lib/messages/pt.ts, keyValueEditor).
-const text = {
+const defaultText = {
   key: "Chave",
   value: "Valor",
   keyOf: (row: number) => `Chave, linha ${row}`,
@@ -73,11 +73,26 @@ export function KeyValueEditor({
   allowPaste = true,
   allowExport = false,
   readOnly = false,
+  keyLabel,
+  valueLabel,
+  addLabel,
+  keyPlaceholder,
+  valuePlaceholder,
   copyToClipboard,
   style,
   ...rest
 }: KeyValueEditorProps) {
   const t = useRefy();
+  const text = {
+    ...defaultText,
+    key: keyLabel ?? defaultText.key,
+    value: valueLabel ?? defaultText.value,
+    add: addLabel ?? defaultText.add,
+    keyPlaceholder: keyPlaceholder ?? defaultText.keyPlaceholder,
+    valuePlaceholder: valuePlaceholder ?? defaultText.valuePlaceholder,
+    keyOf: (row: number) => (keyLabel ? defaultText.keyOf(row).replace(defaultText.key, keyLabel) : defaultText.keyOf(row)),
+    valueOf: (key: string, row: number) => (valueLabel ? defaultText.valueOf(key, row).replace(defaultText.value, valueLabel) : defaultText.valueOf(key, row)),
+  };
   const [inner, setInner] = useState<KeyValuePair[]>(() => [...(defaultValue ?? [])]);
   const pairs = value ?? inner;
   const ids = useRef<number[]>([]);

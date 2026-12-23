@@ -4,7 +4,6 @@
 // TypeScript do consumidor usa; sem dist/, o valor fica como "não verificado", nunca como aprovado.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createRequire } from "node:module";
 
 const PACKAGE = "@refy-design/web";
 const HTML_PASSTHROUGH = new Set(
@@ -16,15 +15,7 @@ const HTML_PASSTHROUGH = new Set(
   ).split(" "),
 );
 
-export function loadTypeScript(roots) {
-  for (const root of roots) {
-    try {
-      const ts = createRequire(join(root, "package.json"))("typescript");
-      if (typeof ts.createSourceFile === "function") return ts;
-    } catch {}
-  }
-  return null;
-}
+export { loadTypeScript } from "./typescript.mjs";
 
 // Nomes exportados pelo pacote: `export { A, B as C }` e `export type { ... }` da entrada pública e,
 // para cobrir `export * from`, toda declaração exportada nos .d.ts de dist/.

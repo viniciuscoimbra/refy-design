@@ -67,34 +67,45 @@
   bottom: var(--space-3);
   display: flex;
   align-items: center;
-  gap: 7px;
   transform: translateX(-50%);
-  padding: 7px 9px;
+  padding: 0 var(--space-1);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--legacy-black) 72%, transparent);
   backdrop-filter: blur(8px);
 }
 
+/* O botão tem 24 px (WCAG 2.5.8); o ponto de 8 px é só o desenho dentro dele. */
 .dot {
-  width: 8px;
-  height: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--legacy-white) 58%, transparent);
-  cursor: pointer;
   transition: background-color var(--motion-context-duration) ease;
 }
 
-.dot:hover { background: var(--legacy-white); }
-.dot:focus-visible { outline: 2px solid var(--legacy-white); outline-offset: 2px; }
-.activeDot { width: 22px; border-radius: var(--radius-pill); background: var(--legacy-white); }
+.dot:hover::before { background: var(--legacy-white); }
+.dot:focus-visible { outline: 2px solid var(--legacy-white); outline-offset: -2px; }
+.activeDot { width: 30px; }
+.activeDot::before { width: 22px; border-radius: var(--radius-pill); background: var(--legacy-white); }
 
 .counter {
   position: absolute;
   z-index: 2;
   top: var(--space-3);
-  right: var(--space-3);
+  inset-inline-end: var(--space-3);
   padding: 5px 9px;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--legacy-black) 72%, transparent);
@@ -110,7 +121,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot { transition: none; }
+  .dot::before { transition: none; }
 }
 
 @media (prefers-reduced-motion: reduce) { .image { animation: none; } }

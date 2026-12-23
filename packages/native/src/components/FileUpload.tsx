@@ -59,18 +59,22 @@ export function fileUploadStatus(state: FileUploadState, count: number, progress
  * Envio de arquivos. A lista fica com o app; o componente valida o tamanho, mostra miniatura,
  * progresso e remoção. No celular não há arrastar e soltar: a escolha vem de `pickFiles`.
  */
-export function FileUpload({ files, defaultFiles = [], onFilesChange, pickFiles, accept, multiple = false, maxSize = 10 * 1024 * 1024, state = "idle", progress, errorMessage, disabled = false, label = "Adicionar arquivos", hint = "Escolha no seu dispositivo.", style }: FileUploadProps) {
+export function FileUpload({ files, defaultFiles = [], onFilesChange, pickFiles, accept, multiple = false, maxSize = 10 * 1024 * 1024, maxFiles, state = "idle", progress: progressProp, fileProgress, errorMessage, disabled = false, label = "Adicionar arquivos", hint = "Escolha no seu dispositivo.", style }: FileUploadProps) {
   const t = useRefy();
   const { width } = useWindowDimensions();
   const [internal, setInternal] = useState(defaultFiles);
   const [validationError, setValidationError] = useState<string>();
   const current = files ?? internal;
   const busy = state === "uploading";
+  const full = multiple && maxFiles !== undefined && current.length >= maxFiles;
+  const known = fileProgress?.filter((value): value is number => typeof value === "number") ?? [];
+  const progress = progressProp ?? (fileProgress && known.length === current.length && known.length ? known.reduce((a, b) => a + b, 0) / known.length : undefined);
   const commit = (next: NativeFile[]) => { if (files === undefined) setInternal(next); onFilesChange?.(next); };
   const validate = (incoming: NativeFile[]) => {
     if (!incoming.length) return;
     const oversized = incoming.find((f) => f.size > maxSize);
     if (oversized) { setValidationError(`${oversized.name} excede o limite de ${(maxSize / 1024 / 1024).toLocaleString("pt-BR")} MB.`); return; }
+    if (multiple && maxFiles !== undefined && current.length + incoming.length > maxFiles) { setValidationError(`Dá pra adicionar até ${maxFiles} ${plural(maxFiles, "arquivo", "arquivos")}.`); return; }
     setValidationError(undefined);
     commit(multiple ? [...current, ...incoming] : incoming.slice(0, 1));
   };
@@ -88,7 +92,7 @@ export function FileUpload({ files, defaultFiles = [], onFilesChange, pickFiles,
 
   return (
     <View accessibilityLabel={label} accessibilityState={{ busy }} style={[{ width: "100%", gap: space3 }, style]}>
-      {(multiple || current.length === 0) && (
+      {((multiple && !full) || current.length === 0) && (
         <View style={{
           flexDirection: stacked ? "column" : "row", alignItems: stacked ? "flex-start" : "center", gap: t.size("--space-4", 16), minHeight: 112, padding: t.size("--space-5", 20),
           borderWidth: t.pick<number>("--surface-border-width", 1), borderStyle: "dashed", borderColor: t.pick<string>("--border"), borderRadius: t.pick<number>("--radius-lg", 12),
@@ -129,7 +133,7 @@ export function FileUpload({ files, defaultFiles = [], onFilesChange, pickFiles,
                 <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
                   <Text numberOfLines={1} style={{ color: ink1, fontSize: sm, ...t.font("--font-body", "--weight-semi") }}>{file.name}</Text>
                   <Text style={{ color: ink3, fontSize: xs, ...t.font("--font-body", "--weight-regular") }}>{(file.size / 1024).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} KB</Text>
-                  {busy && <ProgressBar value={progress} indeterminate={progress === undefined} size="sm" accessibilityLabel={`Upload de ${file.name}`} style={{ marginTop: t.size("--space-1", 4) }} />}
+                  {busy && <ProgressBar value={fileProgress ? fileProgress[index] : progress} indeterminate={(fileProgress ? fileProgress[index] : progress) === undefined} size="sm" accessibilityLabel={`Upload de ${file.name}`} style={{ marginTop: t.size("--space-1", 4) }} />}
                 </View>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: space2 }}>
                   {state === "success" && <Badge tone="success">Enviado</Badge>}

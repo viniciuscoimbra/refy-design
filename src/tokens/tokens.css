@@ -210,6 +210,17 @@
   --radius-xl: 1rem;
   --radius-xl-token: var(--radius-lg);
   --radius-xs: 0.125rem;
+  --refy-raw-text-2xs: 11px;
+  --refy-raw-text-base: 14px;
+  --refy-raw-text-display: 52px;
+  --refy-raw-text-eyebrow: 11px;
+  --refy-raw-text-h1: 42px;
+  --refy-raw-text-h2: 34px;
+  --refy-raw-text-h3: 30px;
+  --refy-raw-text-h4: 20px;
+  --refy-raw-text-h5: 17px;
+  --refy-raw-text-sm: 13px;
+  --refy-raw-text-xs: 12px;
   --scope-overflow-wrap: normal;
   --secondary-fixed: #d4e4fa;
   --secondary-fixed-dim: #b9c8de;
@@ -1187,6 +1198,7 @@
   --button-field-weight: initial;
   --button-ghost-border-width: initial;
   --button-height-lg: initial;
+  --button-link-foreground: initial;
   --button-padding-lg: initial;
   --button-padding-md: initial;
   --button-padding-sm: initial;
@@ -1315,6 +1327,7 @@
   --embedded-clear-size: initial;
   --fab-extended-radius: initial;
   --fab-hover-shadow: initial;
+  --fab-offset: initial;
   --fab-radius: initial;
   --fab-shadow: initial;
   --fab-surface: initial;
@@ -1482,6 +1495,7 @@
   --segment-active-background: initial;
   --segment-active-color: initial;
   --segment-active-weight: initial;
+  --segment-color: initial;
   --segment-height: initial;
   --segment-icon-height: initial;
   --segment-icon-width: initial;

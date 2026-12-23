@@ -42,9 +42,25 @@ export function HoverCard({
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const hovering = useRef(false);
+  // Fechado pelo Esc, o foco que volta ao gatilho não reabre o cartão.
+  const escaped = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Aberto pelo ponteiro, o foco pode estar em qualquer lugar: o Esc fecha mesmo assim (WCAG 1.4.13).
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      escaped.current = true;
+      clearTimeout(timer.current);
+      setOpen(false);
+    };
+    // Na captura: um campo focado que pare a propagação do Esc não deixa o cartão aberto.
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [open]);
 
   function schedule(next: boolean, delay: number) {
     clearTimeout(timer.current);
@@ -64,16 +80,21 @@ export function HoverCard({
       ref={root}
       onMouseEnter={() => {
         hovering.current = true;
+        escaped.current = false;
         schedule(true, openDelay);
       }}
       onMouseLeave={leave}
-      onFocus={() => schedule(true, 0)}
+      onFocus={() => {
+        if (escaped.current) return;
+        schedule(true, 0);
+      }}
       onBlur={(event) => {
         if (
           !event.currentTarget.contains(event.relatedTarget as Node | null) &&
           !hovering.current
         )
           schedule(false, 0);
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) escaped.current = false;
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {

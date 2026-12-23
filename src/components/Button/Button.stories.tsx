@@ -22,7 +22,7 @@ const meta = {
   },
   argTypes: {
     onClick: { action: "onClick" },
-    variant: { control: "inline-radio", options: ["primary", "secondary", "ghost", "danger"] },
+    variant: { control: "inline-radio", options: ["primary", "secondary", "ghost", "danger", "link"] },
     size: { control: "inline-radio", options: ["sm", "md"] },
     loading: { control: "boolean" },
     status: { control: "inline-radio", options: ["idle", "loading", "success", "error"] },
@@ -38,6 +38,7 @@ export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: "secondary", children: "Cancel" } };
 export const Ghost: Story = { args: { variant: "ghost", children: "View details" } };
 export const Danger: Story = { args: { variant: "danger", children: "Cancel plan" } };
+export const Link: Story = { args: { variant: "link", href: "#plans", children: "See all" } };
 export const ComIcone: Story = { name: "With icon", args: { leadingIcon: PlusIcon, children: "New project" } };
 export const Carregando: Story = { name: "Loading", args: { loading: true, children: "Analyzing" } };
 export const Concluido: Story = { name: "Done", args: { status: "success", children: "Completed" } };

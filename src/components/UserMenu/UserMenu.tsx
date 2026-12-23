@@ -60,7 +60,7 @@ const defaultEntries = (m: RefyMessages["userMenu"]): MenuEntry[] => [
   { id: "profile", label: m.profile, icon: UserIcon },
   { id: "settings", label: m.settings, icon: GearIcon },
   { type: "separator" },
-  { id: "logout", label: m.logout, icon: LogoutIcon, danger: true },
+  { id: "logout", label: m.logout, icon: LogoutIcon, tone: "danger" },
 ];
 
 /**
@@ -106,12 +106,13 @@ export function UserMenu({
         aria-describedby={describedBy}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={m.account(user.name)}
         onClick={() => setOpen((v) => !v)}
       >
-        <Avatar size="md" initials={user.initials} src={user.src} seed={user.seed} />
+        {/* Nome sem aria-label: o texto oculto contém o nome que se vê (WCAG 2.5.3). */}
+        <span className={styles.srOnly}>{m.account(user.name)}</span>
+        <Avatar size="md" initials={user.initials} src={user.src} seed={user.seed} aria-hidden="true" />
         {!compact && (
-          <span className={styles.meta}>
+          <span className={styles.meta} aria-hidden="true">
             <span className={styles.name}>{user.name}</span>
             {user.email && <span className={styles.email}>{user.email}</span>}
           </span>

@@ -15,7 +15,8 @@ export interface ModalProps extends ModalCoreProps, Omit<ViewProps, "children" |
  * Modal centralizado com scrim. Fecha no botão voltar do Android (onRequestClose), no toque
  * fora e no ✕. O foco preso da web vem do próprio Modal do RN (accessibilityViewIsModal).
  */
-export function Modal({ role = "dialog", hideCloseButton = false, closeOnBackdrop = true, ariaDescribedBy, open, onClose, title, ariaLabel = "Janela modal", footer, width = 520, children, style, ...rest }: ModalProps) {
+export function Modal({ role = "dialog", hideCloseButton = false, closeOnBackdrop = true, ariaDescribedBy, open, onClose: onCloseProp, onOpenChange, title, ariaLabel = "Janela modal", footer, width = 520, fullScreen = false, children, style, ...rest }: ModalProps) {
+  const onClose = () => { onCloseProp?.(); onOpenChange?.(false); };
   const t = useRefy();
   const glass = useMaterial() === "glass";
   const reduced = useReducedMotion(t.pick("--motion-reduced", 0) === 1);
@@ -77,7 +78,7 @@ export function Modal({ role = "dialog", hideCloseButton = false, closeOnBackdro
           accessible={false}
           importantForAccessibility="no"
           onPress={open && closeOnBackdrop ? onClose : undefined}
-          style={{ flex: 1, padding: scrimPadding, alignItems: "center", justifyContent: t.pick<string>("--dialog-align", "center") as "center" }}
+          style={{ flex: 1, padding: fullScreen ? 0 : scrimPadding, alignItems: fullScreen ? "stretch" : "center", justifyContent: t.pick<string>("--dialog-align", "center") as "center" }}
         >
           <Animated.View
             accessibilityViewIsModal
@@ -88,13 +89,14 @@ export function Modal({ role = "dialog", hideCloseButton = false, closeOnBackdro
             {...rest}
             style={[{
               width: "100%",
-              maxWidth: width,
-              maxHeight,
+              maxWidth: fullScreen ? undefined : width,
+              maxHeight: fullScreen ? undefined : maxHeight,
+              ...(fullScreen ? { flex: 1 } : null),
               overflow: glass ? "visible" : "hidden",
               backgroundColor: glass ? undefined : t.pick<string>("--dialog-surface", "--surface"),
-              borderWidth: t.size("--dialog-border-width", 0),
+              borderWidth: fullScreen ? 0 : t.size("--dialog-border-width", 0),
               borderColor: t.pick<string>("--dialog-border-color", "--line"),
-              borderRadius: t.size("--dialog-radius", t.pick<number>("--radius-xl", 16)),
+              borderRadius: fullScreen ? 0 : t.size("--dialog-radius", t.pick<number>("--radius-xl", 16)),
               boxShadow: glass ? undefined : t.pick<string>("--dialog-shadow", "--elev-5", "") || undefined,
               opacity: glass && open ? 1 : progress,
               transform: [

@@ -12,7 +12,7 @@ export type { MaskedValueSize };
 export { formatMaskedValue };
 
 /** Props for the MaskedValue component. */
-export interface MaskedValueProps extends MaskedValueCoreProps, Omit<HTMLAttributes<HTMLSpanElement>, "children"> {}
+export interface MaskedValueProps extends MaskedValueCoreProps, Omit<HTMLAttributes<HTMLSpanElement>, "children" | "onCopy"> {}
 
 /** Props for the MaskedValueGroup component. */
 export interface MaskedValueGroupProps extends MaskedValueGroupCoreProps, Omit<HTMLAttributes<HTMLDivElement>, "children"> {}
@@ -62,6 +62,8 @@ export const MaskedValue = forwardRef<HTMLSpanElement, MaskedValueProps>(functio
     mask,
     toggle,
     size = "md",
+    copyable = false,
+    onCopy,
     className,
     ...rest
   },
@@ -74,6 +76,18 @@ export const MaskedValue = forwardRef<HTMLSpanElement, MaskedValueProps>(functio
   const visible = group ? group.visible : visibleProp ?? inner;
   const showToggle = toggle ?? !group;
   const formatted = useMemo(() => formatMaskedValue(value, locale, currency, formatOptions, mask), [value, locale, currency, formatOptions, mask]);
+
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard?.writeText(formatted.text);
+    } catch {
+      // Sem permissão de área de transferência: o app ainda recebe o valor em onCopy.
+    }
+    onCopy?.(formatted.text);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
 
   const flip = () => {
     const next = !visible;
@@ -98,6 +112,14 @@ export const MaskedValue = forwardRef<HTMLSpanElement, MaskedValueProps>(functio
         <span className={styles.ghost} aria-hidden="true">{formatted.mask}</span>
       </span>
       {showToggle && <EyeButton name={m.show(label)} visible={visible} onToggle={flip} size={size} />}
+      {copyable && (
+        <button type="button" className={cn(styles.eye, styles[`eye-${size}`])} aria-label={m.copy(label)} onClick={copy}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {copied ? <path d="m5 12 5 5L20 7" /> : <><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></>}
+          </svg>
+        </button>
+      )}
+      {copyable && <span className={styles.srOnly} role="status">{copied ? m.copied : ""}</span>}
     </span>
   );
 });

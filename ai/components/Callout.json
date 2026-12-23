@@ -52,8 +52,8 @@
         {
           "name": "title",
           "type": "ReactNode",
-          "required": true,
-          "description": "Banner title."
+          "required": false,
+          "description": "Banner title, in bold. Without it, the `children` text stands alone."
         },
         {
           "name": "children",
@@ -87,10 +87,16 @@
           "description": "Accessible label of the close button (default: \"Dismiss notice\", in the active language)."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "role",
+          "type": "AriaRole | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Role for screen readers (default `\"note\"`). Use `\"alert\"` for an error the person must hear now, such as a form that failed."
+        },
+        {
+          "name": "tabIndex",
+          "type": "number | undefined",
+          "required": false,
+          "description": "`-1` lets the code move focus to the banner, as in an error summary after a failed submit."
         },
         {
           "name": "className",
@@ -135,12 +141,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -152,6 +152,19 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "CalloutTone",
+      "values": [
+        "\"info\"",
+        "\"note\"",
+        "\"success\"",
+        "\"warn\"",
+        "\"danger\"",
+        "\"upsell\""
       ]
     }
   ],
@@ -251,6 +264,35 @@
     "state": "experimental",
     "gaps": [
       "Sem teste de interação marcado"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A success notice after saving that the person can close.",
+      "A warning that the plan expires in 3 days, with a 'Renew' link.",
+      "A status page with an error notice, an info notice and a warning notice."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 2,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

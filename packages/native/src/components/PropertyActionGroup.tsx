@@ -25,11 +25,11 @@ export function propertyActionMessage(state: PropertyActionGroupState, activeAct
 }
 
 /** Decisões sobre um item (descartar, salvar, selecionar). Empilha em 360 pt ou menos, como a web. */
-export function PropertyActionGroup({ state = "idle", activeAction, onAction, orientation = "auto", disabledActions = [], statusMessage, labels: overrides, style }: PropertyActionGroupProps) {
+export function PropertyActionGroup({ state = "idle", activeAction, onAction, orientation = "auto", disabledActions = [], statusMessage, labels: overrides, actions: shown, style }: PropertyActionGroupProps) {
   const t = useRefy();
   const [width, setWidth] = useState(0);
   const labels = { ...decisionLabels, ...Object.fromEntries(Object.entries(overrides ?? {}).filter(([, v]) => v !== undefined)) } as Record<PropertyAction, string>;
-  const actions: PropertyAction[] = ["reject", "save", "visit"];
+  const actions = (["reject", "save", "visit"] as PropertyAction[]).filter((action) => !shown || shown.includes(action));
   const unavailable = state === "unavailable";
   const vertical = orientation === "vertical" || (orientation === "auto" && width > 0 && width <= 360);
   const gap = t.size("--space-2", 8);

@@ -8,6 +8,7 @@ import styles from "./WizardStepper.module.css";
 
 import { useComponentMessages } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
+import { inlineKey } from "../../lib/direction";
 export interface WizardStep {
   id: string;
   label: string;
@@ -79,18 +80,19 @@ export function WizardStepper({
     step.disabled && state === "future" ? m.unavailable : state === "complete" ? m.complete : state === "current" ? m.current : m.notStarted;
 
   function onStepKey(event: KeyboardEvent<HTMLButtonElement>, id: string, keys: readonly [string, string], pool: Record<string, HTMLButtonElement | null>) {
-    if (event.key === "Enter" || event.key === " ") {
+    const key = inlineKey(event);
+    if (key === "Enter" || key === " ") {
       event.preventDefault();
       onStepChange?.(id);
       return;
     }
-    if (![keys[0], keys[1], "Home", "End"].includes(event.key)) return;
+    if (![keys[0], keys[1], "Home", "End"].includes(key)) return;
     event.preventDefault();
     const index = navigable.findIndex((step) => step.id === id);
     let next = index;
-    if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = navigable.length - 1;
-    else if (event.key === keys[0]) next = (index - 1 + navigable.length) % navigable.length;
+    if (key === "Home") next = 0;
+    else if (key === "End") next = navigable.length - 1;
+    else if (key === keys[0]) next = (index - 1 + navigable.length) % navigable.length;
     else next = (index + 1) % navigable.length;
     const target = navigable[next];
     if (target) pool[target.id]?.focus();

@@ -5,7 +5,8 @@
     "howToUse": [
       "Pass `duration` in seconds when you know it, so the total shows before the file loads.",
       "The file only downloads when the person presses play (`preload=\"none\"`).",
-      "Use `description` for episode, author or date; `artwork` takes a square cover."
+      "Use `description` for episode, author or date; `artwork` takes a square cover.",
+      "`playbackRates={[1, 1.5, 2]}` adds a speed button. To mirror it in a MiniPlayer, keep `playing` with `onPlayingChange` and the position with `onTimeUpdate`."
     ],
     "alternatives": [
       "Recording a voice note: VoiceRecorder.",
@@ -68,10 +69,34 @@
           "description": "Duration in seconds, shown before the file loads."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "playbackRates",
+          "type": "number[] | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Speeds offered by a button that cycles through them, e.g. `[1, 1.5, 2]`. Without it, there is no speed button."
+        },
+        {
+          "name": "onRateChange",
+          "type": "((rate: number) => void) | undefined",
+          "required": false,
+          "description": "Called with the new speed when the speed button is pressed."
+        },
+        {
+          "name": "playing",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Plays or pauses from outside (controlled), e.g. from a MiniPlayer that mirrors this player."
+        },
+        {
+          "name": "onPlayingChange",
+          "type": "((playing: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called when playback starts or stops, by the play button, by the end of the file or by `playing`."
+        },
+        {
+          "name": "onTimeUpdate",
+          "type": "((seconds: number) => void) | undefined",
+          "required": false,
+          "description": "Called with the position in seconds as the audio plays or is moved."
         },
         {
           "name": "className",
@@ -122,12 +147,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -142,6 +161,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Padrao",
@@ -154,13 +174,20 @@
       "label": "Without artwork",
       "description": "",
       "code": "import { AudioPlayer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst media = {\n  tones: 'https://refy.design/demo/tons.mp3',\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof AudioPlayer>,\n    'src' | 'title' | 'description' | 'artwork' | 'duration'\n  > = {\n    src: media.tones,\n    title: 'Four tones',\n    description: 'Voice note from Bruno',\n    artwork: undefined,\n    duration: 10,\n  };\n  return <AudioPlayer {...args} />;\n}"
+    },
+    {
+      "id": "Velocidade",
+      "label": "With speed",
+      "description": "",
+      "code": "import { AudioPlayer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst media = {\n  tones: 'https://refy.design/demo/tons.mp3',\n};\nconst photos = {\n  coverPlaylist: 'https://refy.design/demo/capa-playlist.webp',\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof AudioPlayer>,\n    'src' | 'title' | 'description' | 'artwork' | 'duration' | 'playbackRates'\n  > = {\n    src: media.tones,\n    title: 'Four tones',\n    description: 'Sound check · 10 s',\n    artwork: photos.coverPlaylist,\n    duration: 10,\n    playbackRates: [1, 1.5, 2],\n  };\n  return <AudioPlayer {...args} />;\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

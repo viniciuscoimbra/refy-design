@@ -51,12 +51,6 @@
           "description": ""
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -99,12 +93,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLSpanElement> | undefined",
           "required": false,
@@ -115,6 +103,41 @@
           "type": "MouseEventHandler<HTMLSpanElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "CitationSource",
+      "description": "The source behind a citation.",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "snippet",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Excerpt of the source that backs the sentence."
+        },
+        {
+          "name": "siteName",
+          "type": "string",
+          "required": false,
+          "description": "Site name. Default: the domain of `href`."
+        },
+        {
+          "name": "favicon",
+          "type": "string",
+          "required": false
         }
       ]
     }
@@ -137,7 +160,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

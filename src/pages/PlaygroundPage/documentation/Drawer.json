@@ -101,6 +101,17 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "DrawerSide",
+      "values": [
+        "\"left\"",
+        "\"right\"",
+        "\"bottom\"",
+        "\"full\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Direita",

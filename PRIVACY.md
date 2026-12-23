@@ -1,10 +1,16 @@
 # Privacidade
 
-Vale para o pacote `@refy-design/web`, os plugins `refy` e `refy-local` para Claude e Codex, o servidor MCP local (`refy-mcp`) e o servidor MCP remoto em `https://refy.design/mcp`. Atualizado em 12/11/2026.
+Vale para o pacote `@refy-design/web`, os plugins `refy` e `refy-local` para Claude e Codex, o servidor MCP local (`refy-mcp`) e o servidor MCP remoto em `https://refy.design/mcp`. Atualizado em 21/12/2026.
 
 ## O que o refy coleta
 
 Nada. O refy não tem conta, login, cookie de rastreio nem banco de dados. Não pede nome, e-mail ou chave.
+
+## No navegador de quem usa o seu produto
+
+O `AccessibilityPanel` guarda as preferências de conforto (tamanho do texto, contraste e as outras) no `localStorage` do navegador da pessoa, na chave `refy-comfort` ou na que você passar em `storageKey`. Elas não saem do navegador nem chegam ao refy; `storageKey={null}` não guarda nada. "Ler em voz alta" usa a voz do próprio navegador (`speechSynthesis`); alguns navegadores mandam o texto a um serviço de voz do fabricante, conforme a política dele.
+
+Com a opção `vlibras` ligada, o painel mostra Libras. Só quando a pessoa escolhe Libras o navegador baixa o widget do VLibras de `vlibras.gov.br` (serviço do governo federal), ou do endereço que você passar em `src`; a partir daí o VLibras recebe o que qualquer site recebe de quem o visita (endereço IP, navegador) e o texto que traduz, conforme a política dele. Antes da escolha nenhum pedido sai para lá. Desligado por padrão.
 
 ## Servidor local (`refy-mcp` e o plugin `refy-local`)
 
@@ -37,9 +43,10 @@ Dúvidas: abra uma [issue](https://github.com/viniciuscoimbra/refy-design/issues
 
 # Privacy (English)
 
-Applies to the `@refy-design/web` package, the `refy` and `refy-local` plugins for Claude and Codex, the local MCP server (`refy-mcp`) and the remote MCP server at `https://refy.design/mcp`. Updated November 12, 2026.
+Applies to the `@refy-design/web` package, the `refy` and `refy-local` plugins for Claude and Codex, the local MCP server (`refy-mcp`) and the remote MCP server at `https://refy.design/mcp`. Updated December 21, 2026.
 
 - **Collected data:** none. No account, login, tracking cookie or database. refy never asks for a name, email or key.
+- **In the browser of the people using your product:** `AccessibilityPanel` keeps the comfort settings (text size, contrast and the rest) in that browser's `localStorage`, under `refy-comfort` or the key you pass in `storageKey`. They never leave the browser or reach refy; `storageKey={null}` keeps nothing. "Read aloud" uses the browser's own speech (`speechSynthesis`); some browsers send the text to their vendor's speech service, under the vendor's policy. With `vlibras` on, the Libras option downloads the VLibras widget from `vlibras.gov.br` (a Brazilian federal government service), or from your `src`, only when the person picks it; from then on VLibras receives what any site gets from its visitors (IP address, browser) and the text it translates, under its own policy. Off by default.
 - **Local server and the `refy-local` plugin:** run on your machine and send nothing to refy. From your project they read the installed TypeScript (every `refy_validate` check), the files you pass to `refy_validate` plus `refy-agent.config.json`, the root `theme.json` and the board registry when present, the two images you pass to `refy_compare`, and the installed Playwright when `refy_theme_extract` opens a site. Nothing is stored except the `refy_compare` diff image, written to the system temp folder. `npx` downloads the package from the npm registry, under npm's own policy.
 - **Remote server and the `refy` plugin:** a Cloudflare Worker with no storage and request logging turned off. Each request is answered and discarded; the code or URL your agent sends is not kept. Cloudflare processes the IP address and connection data to deliver the response, under the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).
 - **Network:** `refy_theme_extract` with `url` reads the page you named and the stylesheets it loads (up to 12, including other domains such as a CDN); with the project's Playwright the page loads as in a normal browser. Every address goes through the internal-address refusal. The remote server also asks the npm registry for the latest package version. No data is sold or shared.

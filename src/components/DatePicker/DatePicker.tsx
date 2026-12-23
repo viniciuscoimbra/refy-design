@@ -11,8 +11,12 @@ export interface DatePickerProps {
   value?: Date | null;
   defaultValue?: Date | null;
   onChange?: (date: Date | null) => void;
+  /** Earliest date that can be picked. */
   min?: Date;
+  /** Latest date that can be picked. */
   max?: Date;
+  /** Turns off single days, such as weekends or holidays. Return `true` for a day that cannot be picked. Works with `min` and `max`. */
+  isDateDisabled?: (date: Date) => boolean;
   disabled?: boolean;
 }
 export function DatePicker({
@@ -22,6 +26,7 @@ export function DatePicker({
   onChange,
   min,
   max,
+  isDateDisabled,
   disabled,
 }: DatePickerProps) {
   const m = useComponentMessages("datePicker", enMessages.datePicker);
@@ -52,6 +57,7 @@ export function DatePicker({
               defaultMonth={date ?? undefined}
               min={min}
               max={max}
+              isDateDisabled={isDateDisabled}
               onChange={(next) => {
                 if (next instanceof Date) select(next);
               }}

@@ -162,3 +162,10 @@
     outline-offset: 2px;
   }
 }
+
+/* Caixa compacta (rows < 5): a altura segue as linhas pedidas, não o mínimo do compositor. */
+.textarea.compact :global(textarea),
+.textarea.compact :global(textarea:hover),
+.textarea.compact :global(textarea:focus) {
+  min-height: 0;
+}

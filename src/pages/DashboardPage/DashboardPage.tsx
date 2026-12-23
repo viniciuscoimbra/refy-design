@@ -126,7 +126,7 @@ export function DashboardPage() {
           <Card key={k.label} elevation={1}>
             <p className={styles.kpiLabel}>{k.label}</p>
             <p className={styles.kpiValue}>{k.value}</p>
-            <ProgressBar value={k.pct} tone={k.tone} size="sm" />
+            <ProgressBar value={k.pct} tone={k.tone} size="sm" aria-label={k.label} />
             <p className={styles.kpiFoot}>{k.foot}</p>
           </Card>
         ))}
@@ -150,7 +150,7 @@ export function DashboardPage() {
                 </div>
                 <div className={styles.projScore}>
                   <span className={styles.mono}>{p.score}</span>
-                  <ProgressBar value={p.score} tone={p.tone} size="sm" />
+                  <ProgressBar value={p.score} tone={p.tone} size="sm" aria-label={p.name} />
                 </div>
                 <Badge tone={p.bt}>{p.badge}</Badge>
               </div>
@@ -174,7 +174,7 @@ export function DashboardPage() {
                   <span>{u.label}</span>
                   <b className={styles.mono}>{u.val}</b>
                 </div>
-                <ProgressBar value={u.pct} tone={u.tone} size="sm" />
+                <ProgressBar value={u.pct} tone={u.tone} size="sm" aria-label={u.label} />
               </div>
             ))}
           </div>

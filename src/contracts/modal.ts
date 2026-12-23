@@ -9,7 +9,10 @@ export interface ModalCoreProps {
   closeOnBackdrop?: boolean;
   ariaDescribedBy?: string;
   open: boolean;
-  onClose: () => void;
+  /** Chamada ao fechar (Esc, clique fora, botão ✕). */
+  onClose?: () => void;
+  /** Recebe `false` ao fechar, como AlertDialog, Drawer e Popover. */
+  onOpenChange?: (open: boolean) => void;
   title?: ReactNode;
   /** Nome acessível quando não há título visível. */
   ariaLabel?: string;
@@ -17,5 +20,7 @@ export interface ModalCoreProps {
   footer?: ReactNode;
   /** Largura máxima em px. Default 520. */
   width?: number;
+  /** Ocupa a tela inteira, sem margem nem cantos, como o visor de uma foto. Ignora `width`. */
+  fullScreen?: boolean;
   children: ReactNode;
 }

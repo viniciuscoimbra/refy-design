@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button, CodeBlock, EmptyState } from "../../index";
+import { Button, CodeBlock, Direction, EmptyState, Input, Switch, Tabs } from "../../index";
 import contrast from "../../../docs/CONTRAST.json";
 import styles from "./RefySitePage.module.css";
 import sample from "./SiteFoundations.module.css";
@@ -380,6 +380,157 @@ const motionTheme = `{
   "tokens": { "--motion-reduced": "1" }
 }`;
 
+/** Texto com `nome` entre crases vira <code>nome</code>. */
+function inlineCode(text: string): ReactNode {
+  return text.split(/`([^`]+)`/).map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part));
+}
+
+// Critério da WCAG 2.2 (nível A e AA), o que o refy já faz e o que fica com quem constrói o site.
+// O teste de site-foundations confere que todo componente citado existe.
+const wcagRows: Array<[string, L3, L3, L3]> = [
+  ["1.1.1", l("Conteúdo não textual", "Non-text content", "Contenido no textual"),
+    l("`IconButton` exige aria-label, que vira o nome lido pelo leitor de tela.", "`IconButton` requires aria-label, which becomes the name the screen reader reads.", "`IconButton` exige aria-label, que es el nombre que lee el lector de pantalla."),
+    l("Texto alternativo de cada imagem que diz algo; alt vazio na decorativa.", "Alt text for every image that says something; empty alt on decorative ones.", "Texto alternativo en cada imagen que dice algo; alt vacío en las decorativas.")],
+  ["1.2.2", l("Legendas (pré-gravado)", "Captions (prerecorded)", "Subtítulos (grabado)"),
+    l("`Video` aceita faixas de legenda (captions) no arquivo de vídeo.", "`Video` takes caption tracks (captions) for video files.", "`Video` acepta pistas de subtítulos (captions) en archivos de video."),
+    l("Escrever as legendas de cada vídeo com fala.", "Write captions for every video with speech.", "Escribir los subtítulos de cada video con habla.")],
+  ["1.3.1", l("Informações e relações", "Info and relationships", "Información y relaciones"),
+    l("`Label` é o label nativo; `Table` usa cabeçalhos de verdade; `Tabs` e `Menu` têm os papéis ARIA.", "`Label` is the native label; `Table` uses real headers; `Tabs` and `Menu` carry their ARIA roles.", "`Label` es el label nativo; `Table` usa encabezados reales; `Tabs` y `Menu` tienen sus roles ARIA."),
+    l("Ligar cada `Label` ao campo (htmlFor e id, ou envolvendo o campo); títulos em ordem; listas como listas.", "Tie each `Label` to its field (htmlFor and id, or wrapping the field); headings in order; lists as lists.", "Unir cada `Label` a su campo (htmlFor e id, o envolviendo el campo); títulos en orden; listas como listas.")],
+  ["1.4.1", l("Uso de cor", "Use of color", "Uso del color"),
+    l("`Badge` e `Callout` mostram o texto que você escreve; o tom muda só a cor, sem palavra de estado automática.", "`Badge` and `Callout` show the text you write; the tone changes only the color, with no automatic status word.", "`Badge` y `Callout` muestran el texto que escribes; el tono cambia solo el color, sin palabra de estado automática."),
+    l("Escrever o estado no texto do `Badge` e do `Callout` (Erro, Pronto) e não passar informação só por cor nas suas telas e gráficos.", "Write the status in the `Badge` and `Callout` text (Error, Done) and do not convey information by color alone in your screens and charts.", "Escribir el estado en el texto de `Badge` y `Callout` (Error, Listo) y no transmitir información solo con color en tus pantallas y gráficos.")],
+  ["1.4.3", l("Contraste mínimo", "Contrast (minimum)", "Contraste mínimo"),
+    l("Os pares de texto e fundo da fundação que o check de contraste mede passam de 4,5:1 a cada mudança (tabela em Cor).", "The foundation text and background pairs the contrast check measures pass 4.5:1 on every change (table on the Color page).", "Los pares de texto y fondo de la fundación que mide el check de contraste superan 4,5:1 en cada cambio (tabla en Color)."),
+    l("Validar as cores da sua marca (refy_theme_validate) e o texto sobre imagem.", "Validate your brand colors (refy_theme_validate) and text over images.", "Validar los colores de tu marca (refy_theme_validate) y el texto sobre imagen.")],
+  ["1.4.4", l("Redimensionar texto", "Resize text", "Cambiar el tamaño del texto"),
+    l("Os tamanhos de texto vêm de tokens, e o `AccessibilityPanel` os aumenta até 150%.", "Text sizes come from tokens, and `AccessibilityPanel` enlarges them up to 150%.", "Los tamaños de texto vienen de tokens, y `AccessibilityPanel` los agranda hasta 150%."),
+    l("Testar o zoom de 200% do navegador nas suas páginas.", "Test the browser's 200% zoom on your pages.", "Probar el zoom de 200% del navegador en tus páginas.")],
+  ["1.4.10", l("Reflow", "Reflow", "Reajuste"),
+    l("Cada família é testada em 390 px de largura; `AppShell` com `responsiveSidebar` leva a barra lateral para uma gaveta.", "Every family is tested at 390 px wide; `AppShell` with `responsiveSidebar` moves the sidebar into a drawer.", "Cada familia se prueba a 390 px de ancho; `AppShell` con `responsiveSidebar` lleva la barra lateral a un cajón."),
+    l("Testar a 320 px, ligar `responsiveSidebar` e evitar larguras fixas no seu conteúdo.", "Test at 320 px, turn on `responsiveSidebar` and avoid fixed widths in your content.", "Probar a 320 px, activar `responsiveSidebar` y evitar anchos fijos en tu contenido.")],
+  ["1.4.11", l("Contraste não textual", "Non-text contrast", "Contraste no textual"),
+    l("Em andamento: o anel de foco passa de 3:1, e a borda de campo sem tema (`--outline`) também, 4,5:1 no claro e 5,2:1 no escuro. O tema Refy do site troca essa borda por `--line`, perto de 1,3:1 no claro e 1,6:1 no escuro, e o `refy_theme_validate` ainda não mede a `--field-border`.", "In progress: the focus ring passes 3:1, and so does the unthemed field border (`--outline`), 4.5:1 in light and 5.2:1 in dark. The site's Refy theme swaps that border for `--line`, about 1.3:1 in light and 1.6:1 in dark, and `refy_theme_validate` does not measure `--field-border` yet.", "En curso: el anillo de foco supera 3:1, y también el borde de campo sin tema (`--outline`), 4,5:1 en claro y 5,2:1 en oscuro. El tema Refy del sitio cambia ese borde por `--line`, cerca de 1,3:1 en claro y 1,6:1 en oscuro, y `refy_theme_validate` todavía no mide `--field-border`."),
+    l("Se o campo só se reconhece pela borda, medir a `--field-border` do seu tema contra o fundo (3:1). Conferir também ícones e gráficos.", "If a field is recognizable only by its border, measure your theme's `--field-border` against the background (3:1). Also check icons and charts.", "Si el campo solo se reconoce por su borde, medir la `--field-border` de tu tema contra el fondo (3:1). Comprobar también iconos y gráficos.")],
+  ["1.4.12", l("Espaçamento do texto", "Text spacing", "Espaciado del texto"),
+    l("`AccessibilityPanel` aplica os valores do critério na página inteira.", "`AccessibilityPanel` applies the criterion's values to the whole page.", "`AccessibilityPanel` aplica los valores del criterio en toda la página."),
+    l("Não cortar texto com altura fixa no seu CSS.", "Do not clip text with fixed heights in your CSS.", "No cortar texto con alturas fijas en tu CSS.")],
+  ["1.4.13", l("Conteúdo em hover ou foco", "Content on hover or focus", "Contenido en hover o foco"),
+    l("`HoverCard` fica aberto com o ponteiro em cima; `Tooltip` e `HoverCard` fecham com Esc, mesmo com o foco em outro lugar.", "`HoverCard` stays open while the pointer is over it; `Tooltip` and `HoverCard` close with Esc, even with focus elsewhere.", "`HoverCard` queda abierto con el puntero encima; `Tooltip` y `HoverCard` se cierran con Esc, aunque el foco esté en otro lugar."),
+    l("Não pôr informação essencial só no hover.", "Do not put essential information in hover only.", "No poner información esencial solo en el hover.")],
+  ["2.1.1", l("Teclado", "Keyboard", "Teclado"),
+    l("Toda família funciona pelo teclado e a ficha de cada uma lista as teclas; no `Rating`, Delete volta a zero, como o clique na estrela escolhida.", "Every family works by keyboard and each component page lists the keys; in `Rating`, Delete goes back to zero, like a click on the chosen star.", "Toda familia funciona con el teclado y la ficha de cada una enumera las teclas; en `Rating`, Supr vuelve a cero, como el clic en la estrella elegida."),
+    l("Controles próprios com elemento nativo ou teclas equivalentes.", "Your own controls with a native element or equivalent keys.", "Controles propios con elemento nativo o teclas equivalentes.")],
+  ["2.1.2", l("Sem armadilha de teclado", "No keyboard trap", "Sin trampa de teclado"),
+    l("`Modal` e `Drawer` prendem o foco só enquanto abertos, fecham com Esc e devolvem o foco.", "`Modal` and `Drawer` hold focus only while open, close with Esc and give focus back.", "`Modal` y `Drawer` retienen el foco solo mientras están abiertos, se cierran con Esc y devuelven el foco."),
+    l("Conferir embeds de terceiros (mapas, vídeos).", "Check third-party embeds (maps, videos).", "Revisar embeds de terceros (mapas, videos).")],
+  ["2.2.2", l("Pausar, parar, ocultar", "Pause, stop, hide", "Pausar, detener, ocultar"),
+    l("O autoplay do `Coverflow` tem botão visível de pausa e não roda com movimento reduzido.", "`Coverflow` autoplay has a visible pause button and does not run with reduced motion.", "El autoplay de `Coverflow` tiene un botón visible de pausa y no corre con movimiento reducido."),
+    l("Todo movimento seu de mais de 5 segundos com pausa.", "Every motion of yours longer than 5 seconds with a pause.", "Todo movimiento tuyo de más de 5 segundos con pausa.")],
+  ["2.4.1", l("Ignorar blocos", "Bypass blocks", "Evitar bloques"),
+    l("`AppShell` traz o link Pular para o conteúdo como primeira parada do Tab.", "`AppShell` has a Skip to content link as the first Tab stop.", "`AppShell` trae el enlace Saltar al contenido como primera parada de Tab."),
+    l("Sem AppShell, pôr um link desses e o conteúdo dentro de main.", "Without AppShell, add such a link and the content inside main.", "Sin AppShell, poner un enlace así y el contenido dentro de main.")],
+  ["2.4.3", l("Ordem do foco", "Focus order", "Orden del foco"),
+    l("Camadas devolvem o foco a quem abriu e a ordem segue o DOM. O `GuidedTour` termina com o foco no alvo do último passo, não em quem o abriu.", "Layers give focus back to whoever opened them and order follows the DOM. `GuidedTour` ends with focus on the last step's target, not on whoever opened it.", "Las capas devuelven el foco a quien las abrió y el orden sigue el DOM. `GuidedTour` termina con el foco en el objetivo del último paso, no en quien lo abrió."),
+    l("Não usar tabIndex positivo nem reordenar só com CSS.", "Do not use positive tabIndex or reorder with CSS alone.", "No usar tabIndex positivo ni reordenar solo con CSS.")],
+  ["2.4.7", l("Foco visível", "Focus visible", "Foco visible"),
+    l("Todo controle mostra o foco do teclado, também no alto contraste do Windows; um teste percorre o catálogo com Tab a cada mudança.", "Every control shows keyboard focus, also in Windows high contrast; a test tabs through the catalog on every change.", "Todo control muestra el foco del teclado, también en el alto contraste de Windows; una prueba recorre el catálogo con Tab en cada cambio."),
+    l("Não apagar o outline no seu CSS.", "Do not remove the outline in your CSS.", "No borrar el outline en tu CSS.")],
+  ["2.4.11", l("Foco não encoberto", "Focus not obscured (minimum)", "Foco no oculto"),
+    l("`AppShell` reserva a altura da barra fixa ao rolar até o foco.", "`AppShell` keeps the sticky bar's height clear when scrolling to focus.", "`AppShell` reserva la altura de la barra fija al desplazarse hasta el foco."),
+    l("Banners e barras fixas suas não podem cobrir o foco.", "Your own banners and sticky bars must not cover focus.", "Tus banners y barras fijas no pueden tapar el foco.")],
+  ["2.5.3", l("Rótulo no nome", "Label in name", "Etiqueta en el nombre"),
+    l("`Button` usa o texto visível como nome; em `UserMenu`, `WorkspaceSwitcher`, `Coverflow` e na busca do `Topbar` o nome contém o nome ou rótulo que aparece. Iniciais de avatar contam como foto da pessoa: o nome é o nome inteiro.", "`Button` uses its visible text as its name; in `UserMenu`, `WorkspaceSwitcher`, `Coverflow` and the `Topbar` search the name contains the visible name or label. Avatar initials count as a picture of the person: the name is the full name.", "`Button` usa el texto visible como nombre; en `UserMenu`, `WorkspaceSwitcher`, `Coverflow` y la búsqueda del `Topbar` el nombre contiene el nombre o la etiqueta visible. Las iniciales del avatar cuentan como foto de la persona: el nombre es el nombre completo."),
+    l("Um aria-label seu começa pelo texto que aparece.", "An aria-label of yours starts with the visible text.", "Un aria-label tuyo empieza por el texto visible.")],
+  ["2.5.7", l("Movimentos de arrastar", "Dragging movements", "Movimientos de arrastre"),
+    l("`Slider`, `Range` e `CompareSlider` mudam com um toque na trilha; `KanbanBoard` move pelo menu do cartão; `SortableList` pega com um toque na alça e solta com um toque em outra; um toque no divisor do `Resizable` o pega e o toque seguinte o leva até ali.", "`Slider`, `Range` and `CompareSlider` change with a tap on the track; `KanbanBoard` moves through the card menu; `SortableList` picks up with a tap on the handle and drops with a tap on another; a tap on the `Resizable` divider picks it up and the next tap moves it there.", "`Slider`, `Range` y `CompareSlider` cambian con un toque en la pista; `KanbanBoard` mueve con el menú de la tarjeta; `SortableList` toma con un toque en el asa y suelta con un toque en otra; un toque en el divisor de `Resizable` lo toma y el siguiente lo lleva hasta allí."),
+    l("Todo arraste seu com alternativa de clique ou toque.", "Every drag of yours with a click or tap alternative.", "Todo arrastre tuyo con alternativa de clic o toque.")],
+  ["2.5.8", l("Tamanho do alvo", "Target size (minimum)", "Tamaño del objetivo"),
+    l("Botões e controles têm pelo menos 24 × 24 px, inclusive o fechar do `Toast`, o limpar do `Combobox`, os pontos de foto do `PropertyMedia` e as estrelas do `Rating` pequeno; o separador do `Resizable` é mais fino e conta com o espaço em volta.", "Buttons and controls are at least 24 × 24 px, including the `Toast` close, the `Combobox` clear button, the `PropertyMedia` photo dots and the small `Rating` stars; the `Resizable` handle is thinner and relies on the space around it.", "Botones y controles tienen al menos 24 × 24 px, incluidos el cerrar del `Toast`, el limpiar del `Combobox`, los puntos de foto de `PropertyMedia` y las estrellas del `Rating` pequeño; el separador de `Resizable` es más fino y cuenta con el espacio alrededor."),
+    l("Controles seus com 24 × 24 px ou espaço em volta.", "Your own controls at 24 × 24 px or with space around them.", "Controles propios de 24 × 24 px o con espacio alrededor.")],
+  ["3.1.1", l("Idioma da página", "Language of page", "Idioma de la página"),
+    l("Os textos dos componentes vêm em pt, en e es pelo idioma que o app escolhe.", "Component texts come in pt, en and es from the language the app picks.", "Los textos de los componentes vienen en pt, en y es según el idioma que elige la app."),
+    l("Pôr lang no html com o idioma da página.", "Set lang on html to the page language.", "Poner lang en el html con el idioma de la página.")],
+  ["3.2.6", l("Ajuda consistente", "Consistent help", "Ayuda consistente"),
+    l("`HelpMenu` reúne os caminhos de ajuda num lugar.", "`HelpMenu` gathers the help options in one place.", "`HelpMenu` reúne los caminos de ayuda en un lugar."),
+    l("Manter a ajuda no mesmo lugar em todas as páginas.", "Keep help in the same place on every page.", "Mantener la ayuda en el mismo lugar en todas las páginas.")],
+  ["3.3.1", l("Identificação do erro", "Error identification", "Identificación del error"),
+    l("O erro sai em texto, ligado ao campo pela descrição acessível, em `Input`, `Combobox` e `Otp`.", "Errors in text, tied to the field through its accessible description, in `Input`, `Combobox` and `Otp`.", "Error en texto, unido al campo por la descripción accesible, en `Input`, `Combobox` y `Otp`."),
+    l("Escrever o que deu errado e como corrigir.", "Write what went wrong and how to fix it.", "Escribir qué salió mal y cómo corregirlo.")],
+  ["3.3.2", l("Rótulos ou instruções", "Labels or instructions", "Etiquetas o instrucciones"),
+    l("`Input` mostra rótulo e dica, e passa `required` ao campo.", "`Input` shows label and hint, and passes `required` to the field.", "`Input` muestra etiqueta y pista, y pasa `required` al campo."),
+    l("Marcar no rótulo o que é obrigatório e dizer o formato esperado antes do envio.", "Mark required fields in the label and say the expected format before submitting.", "Marcar en la etiqueta lo obligatorio y decir el formato esperado antes del envío.")],
+  ["3.3.7", l("Entrada redundante", "Redundant entry", "Entrada redundante"),
+    l("Nada específico: depende do fluxo do seu produto.", "Nothing specific: it depends on your product's flow.", "Nada específico: depende del flujo de tu producto."),
+    l("Mostrar ou preencher o que a pessoa já informou no mesmo processo, em vez de pedir de novo.", "Show or prefill what the person already gave in the same process instead of asking again.", "Mostrar o rellenar lo que la persona ya dio en el mismo proceso, en vez de pedirlo de nuevo.")],
+  ["3.3.8", l("Autenticação acessível", "Accessible authentication (minimum)", "Autenticación accesible"),
+    l("`Otp` aceita o código que o sistema preenche; `PasswordInput` mostra a senha e não bloqueia colar.", "`Otp` takes the code the system fills in; `PasswordInput` shows the password and does not block paste.", "`Otp` acepta el código que rellena el sistema; `PasswordInput` muestra la contraseña y no bloquea pegar."),
+    l("Não usar teste cognitivo (quebra-cabeça, conta) como única forma de entrar.", "Do not use a cognitive test (puzzle, sum) as the only way to sign in.", "No usar una prueba cognitiva (rompecabezas, cuenta) como única forma de entrar.")],
+  ["4.1.2", l("Nome, função, valor", "Name, role, value", "Nombre, función, valor"),
+    l("`Switch`, `Tabs`, `Menu` e os demais anunciam papel e estado; o nome vem do rótulo que você passa.", "`Switch`, `Tabs`, `Menu` and the rest announce role and state; the name comes from the label you pass.", "`Switch`, `Tabs`, `Menu` y los demás anuncian rol y estado; el nombre viene de la etiqueta que pasas."),
+    l("Dar nome a cada controle (label ou aria-label) e usar elemento nativo ou os atributos ARIA certos nos seus.", "Name every control (label or aria-label) and use a native element or the right ARIA attributes in your own.", "Dar nombre a cada control (label o aria-label) y usar elemento nativo o los atributos ARIA correctos en los tuyos.")],
+  ["4.1.3", l("Mensagens de status", "Status messages", "Mensajes de estado"),
+    l("`Toast` anuncia pela região ao vivo, sem tirar o foco.", "`Toast` announces through a live region, without moving focus.", "`Toast` anuncia por la región en vivo, sin mover el foco."),
+    l("Avisos seus de sucesso ou carregamento numa região ao vivo.", "Your own success or loading notices in a live region.", "Tus avisos de éxito o carga en una región en vivo.")],
+];
+
+const statement: L3 = l(
+`# Declaração de acessibilidade
+
+[Nome do site] quer ser usado por todas as pessoas, inclusive com deficiência. A Lei Brasileira de Inclusão (Lei 13.146/2015) pede isso.
+
+## Referência e avaliação
+Avaliamos o site em [data] contra as Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.2, nível AA, e a ABNT NBR 17225. Quem avaliou e como: [equipe ou empresa; ferramentas automáticas, teclado, leitor de tela, pessoas com deficiência].
+
+## Resultado
+[Conforme | Parcialmente conforme | Não conforme] com a WCAG 2.2 nível AA, segundo essa avaliação. Partes que ainda não atendem:
+- [O que não atende, por que e até quando será corrigido]
+
+## Recursos
+- Navegação por teclado e link para pular ao conteúdo.
+- Painel de acessibilidade: tamanho do texto, espaçamento, contraste e leitura em voz alta.
+- [Libras pelo VLibras, se estiver ligado]
+
+## Contato
+Achou uma barreira? Escreva para [e-mail] ou ligue para [telefone]. Respondemos em até [prazo] dias úteis.`,
+`# Accessibility statement
+
+[Site name] aims to be usable by everyone, including people with disabilities.
+
+## Reference and assessment
+We assessed the site on [date] against the Web Content Accessibility Guidelines (WCAG) 2.2, level AA [and, for Brazil, ABNT NBR 17225 and the Brazilian Inclusion Law, Lei 13.146/2015]. Who assessed it and how: [team or company; automated tools, keyboard, screen reader, people with disabilities].
+
+## Result
+[Conformant | Partially conformant | Not conformant] with WCAG 2.2 level AA, according to that assessment. Parts that do not meet it yet:
+- [What does not meet it, why, and when it will be fixed]
+
+## Features
+- Keyboard navigation and a skip to content link.
+- Accessibility panel: text size, spacing, contrast and read aloud.
+- [Libras through VLibras, if turned on]
+
+## Contact
+Found a barrier? Write to [email] or call [phone]. We reply within [time] business days.`,
+`# Declaración de accesibilidad
+
+[Nombre del sitio] quiere que todas las personas puedan usarlo, incluidas las personas con discapacidad.
+
+## Referencia y evaluación
+Evaluamos el sitio el [fecha] según las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA [y, para Brasil, la ABNT NBR 17225 y la Ley Brasileña de Inclusión, Lei 13.146/2015]. Quién evaluó y cómo: [equipo o empresa; herramientas automáticas, teclado, lector de pantalla, personas con discapacidad].
+
+## Resultado
+[Conforme | Parcialmente conforme | No conforme] con la WCAG 2.2 nivel AA, según esa evaluación. Partes que aún no cumplen:
+- [Qué no cumple, por qué y cuándo se corregirá]
+
+## Recursos
+- Navegación por teclado y enlace para saltar al contenido.
+- Panel de accesibilidad: tamaño del texto, espaciado, contraste y lectura en voz alta.
+- [Libras con VLibras, si está activado]
+
+## Contacto
+¿Encontraste una barrera? Escribe a [correo] o llama al [teléfono]. Respondemos en hasta [plazo] días hábiles.`,
+);
+
 function accessibilityPage(locale: Locale): ReactNode {
   const h = foundationHeadings("acessibilidade", locale);
   const t = {
@@ -394,9 +545,9 @@ function accessibilityPage(locale: Locale): ReactNode {
       "Con el alto contraste de Windows activo, el navegador borra las sombras y cambia los colores por los del sistema. El foco dibujado con sombra desaparece. En refy todo control dibuja el foco con un contorno en el color Highlight del sistema, y una prueba de navegador recorre el catálogo con Tab en ese modo en cada cambio.",
     )[locale],
     cor: l(
-      "Os pares de texto e fundo que os componentes usam passam de 4,5:1, e borda e foco de 3:1, nos modos claro e escuro. A tabela com cada razão medida está em Cor.",
-      "The text and background pairs the components use pass 4.5:1, and borders and focus 3:1, in light and dark mode. The table with each measured ratio is on the Color page.",
-      "Los pares de texto y fondo que usan los componentes superan 4,5:1, y borde y foco 3:1, en modo claro y oscuro. La tabla con cada relación medida está en Color.",
+      "Os pares de texto e fundo da fundação passam de 4,5:1, e a borda do campo e o foco de 3:1, nos modos claro e escuro. A tabela com cada razão medida está em Cor.",
+      "The foundation text and background pairs pass 4.5:1, and the field border and focus 3:1, in light and dark mode. The table with each measured ratio is on the Color page.",
+      "Los pares de texto y fondo de la fundación superan 4,5:1, y el borde del campo y el foco 3:1, en modo claro y oscuro. La tabla con cada relación medida está en Color.",
     )[locale],
     teclado: l(
       "Cada ficha de componente tem a seção Teclado e foco, com as teclas e o que cada uma faz. Grupos como Tabs, Segmented e RadioGroup ocupam uma parada só do Tab, e as setas andam por dentro.",
@@ -407,6 +558,26 @@ function accessibilityPage(locale: Locale): ReactNode {
       "Quando o sistema pede menos movimento (prefers-reduced-motion), as animações do refy viram troca instantânea. Para desligar o movimento num produto inteiro, independente do sistema, use --motion-reduced no tema.",
       "When the system asks for less motion (prefers-reduced-motion), refy animations become instant changes. To turn motion off for a whole product, regardless of the system, use --motion-reduced in the theme.",
       "Cuando el sistema pide menos movimiento (prefers-reduced-motion), las animaciones de refy pasan a ser cambios instantáneos. Para apagar el movimiento en todo un producto, sin importar el sistema, usa --motion-reduced en el tema.",
+    )[locale],
+    conforto: l(
+      "Além do piso WCAG, o AccessibilityPanel deixa a pessoa ajustar a leitura na página inteira: tamanho do texto, espaçamento do WCAG 1.4.12, fonte legível, alinhamento à esquerda, alto contraste, tons de cinza, saturação, inversão de cores, modo leitura, menos movimento e leitura em voz alta, com perfis prontos para baixa visão, daltonismo, TDAH e leitura confortável. A escolha fica salva no navegador, e o script comfortBootScript, no <head>, aplica antes da primeira pintura. Tudo começa desligado e sai no tema do produto.",
+      "On top of the WCAG floor, AccessibilityPanel lets people adjust reading on the whole page: text size, WCAG 1.4.12 spacing, a readable font, left alignment, high contrast, grayscale, saturation, inverted colors, reading mode, less motion and read aloud, with ready profiles for low vision, color blindness, ADHD and comfortable reading. The choice is saved in the browser, and the comfortBootScript script, in <head>, applies it before the first paint. Everything starts off and follows the product theme.",
+      "Además del mínimo WCAG, AccessibilityPanel permite ajustar la lectura en toda la página: tamaño del texto, espaciado del WCAG 1.4.12, fuente legible, alineación a la izquierda, alto contraste, escala de grises, saturación, colores invertidos, modo lectura, menos movimiento y lectura en voz alta, con perfiles listos para baja visión, daltonismo, TDAH y lectura cómoda. La elección queda guardada en el navegador, y el script comfortBootScript, en el <head>, la aplica antes del primer pintado. Todo empieza desactivado y sigue el tema del producto.",
+    )[locale],
+    libras: l(
+      "Com vlibras ligado, o AccessibilityPanel mostra a opção Libras, que abre o VLibras: o tradutor de português para Libras do governo federal. O script vem do servidor do VLibras, e só quando a pessoa escolhe Libras; antes disso a página não faz nenhum pedido a ele. Diga isso na política de privacidade do seu site.",
+      "With vlibras on, AccessibilityPanel shows the Libras option, which opens VLibras: the Brazilian federal government's Portuguese to Brazilian Sign Language translator. The script comes from the VLibras server, and only when the person picks Libras; before that the page makes no request to it. Say so in your site's privacy policy.",
+      "Con vlibras activado, AccessibilityPanel muestra la opción Libras, que abre VLibras: el traductor de portugués a la lengua de señas brasileña del gobierno federal. El script viene del servidor de VLibras, y solo cuando la persona elige Libras; antes la página no le hace ningún pedido. Dilo en la política de privacidad de tu sitio.",
+    )[locale],
+    checklist: l(
+      "Os critérios da WCAG 2.2 nível A e AA em que os componentes têm parte, o que o refy já faz e o que fica com você. A ABNT NBR 17225 segue a mesma base. O refy ajuda o seu site a ficar conforme; quem declara a conformidade é você, depois de avaliar as suas páginas.",
+      "The WCAG 2.2 level A and AA criteria where components play a part, what refy already does and what stays with you. ABNT NBR 17225 builds on the same base. refy helps your site conform; you declare conformance, after assessing your own pages.",
+      "Los criterios de la WCAG 2.2 nivel A y AA en los que los componentes tienen parte, lo que refy ya hace y lo que queda contigo. La ABNT NBR 17225 sigue la misma base. refy ayuda a que tu sitio sea conforme; quien declara la conformidad eres tú, después de evaluar tus páginas.",
+    )[locale],
+    declaracao: l(
+      "Um modelo para a página de acessibilidade do seu site. Troque o que está entre colchetes, escolha o resultado que a sua avaliação deu e apague o que não se aplica.",
+      "A template for your site's accessibility page. Replace what is in brackets, pick the result your assessment gave and delete what does not apply.",
+      "Un modelo para la página de accesibilidad de tu sitio. Cambia lo que está entre corchetes, elige el resultado que dio tu evaluación y borra lo que no aplica.",
     )[locale],
     voce: [
       l("Dê nome a todo botão só com ícone: o aria-label do IconButton, obrigatório, vira o nome que o leitor de tela lê.", "Name every icon-only button: the IconButton aria-label, which is required, becomes the name the screen reader reads.", "Da nombre a todo botón con solo icono: el aria-label del IconButton, obligatorio, es el nombre que lee el lector de pantalla."),
@@ -422,6 +593,17 @@ function accessibilityPage(locale: Locale): ReactNode {
       <section id="contraste"><h2>{h.contraste}</h2><p>{t.cor} <a href="/docs/cor#contraste">{l("Ver a tabela", "See the table", "Ver la tabla")[locale]}</a>.</p></section>
       <section id="teclado"><h2>{h.teclado}</h2><p>{t.teclado}</p></section>
       <section id="movimento"><h2>{h.movimento}</h2><p>{t.movimento}</p><CodeBlock code={motionTheme} language="json" /></section>
+      <section id="conforto"><h2>{h.conforto}</h2><p>{t.conforto} <a href="/componentes/accessibility-panel">{l("Ver o componente", "See the component", "Ver el componente")[locale]}</a>.</p></section>
+      <section id="libras"><h2>{h.libras}</h2><p>{t.libras}</p></section>
+      <section id="checklist"><h2>{h.checklist}</h2><p>{t.checklist}</p>
+        <div className={`${styles.compareTable} ${styles.foundationTable}`} role="region" aria-label={h.checklist} tabIndex={0}><table>
+          <thead><tr><th scope="col">{l("Critério", "Criterion", "Criterio")[locale]}</th><th scope="col">{l("O refy faz", "refy does", "refy hace")[locale]}</th><th scope="col">{l("Fica com você", "Stays with you", "Queda contigo")[locale]}</th></tr></thead>
+          <tbody>{wcagRows.map(([id, name, refy, you]) => (
+            <tr key={id}><th scope="row">{id} {name[locale]}</th><td>{inlineCode(refy[locale])}</td><td>{you[locale]}</td></tr>
+          ))}</tbody>
+        </table></div>
+      </section>
+      <section id="declaracao"><h2>{h.declaracao}</h2><p>{t.declaracao}</p><CodeBlock code={statement[locale]} language="markdown" /></section>
       <section id="voce"><h2>{h.voce}</h2><ul>{t.voce.map((item) => <li key={item.en}>{item[locale]}</li>)}</ul></section>
   </>);
 }
@@ -657,6 +839,89 @@ function contentPage(locale: Locale): ReactNode {
   </>);
 }
 
+const directionOn = `<html lang="ar" dir="rtl">
+
+// ou só uma parte da tela
+import { Direction } from "@refy-design/web";
+
+<Direction dir="rtl">
+  <Form />
+</Direction>`;
+
+const directionRows: Array<[string, string]> = [
+  ["margin-left", "margin-inline-start"],
+  ["padding-right", "padding-inline-end"],
+  ["border-left", "border-inline-start"],
+  ["left: 0", "inset-inline-start: 0"],
+  ["text-align: left", "text-align: start"],
+  ["border-top-left-radius", "border-start-start-radius"],
+];
+
+function DirectionSample({ dir, locale }: { dir: "ltr" | "rtl"; locale: Locale }) {
+  const rtl = dir === "rtl";
+  const text = rtl
+    ? { caption: "RTL", tabs: ["نظرة عامة", "المهام", "السجل"], label: "رابط المساحة", value: "التحرير", toggle: "إشعارات" }
+    : { caption: "LTR", tabs: l("Resumo|Tarefas|Histórico", "Overview|Tasks|History", "Resumen|Tareas|Historial")[locale].split("|"), label: l("Endereço do espaço", "Workspace URL", "Dirección del espacio")[locale], value: l("editorial", "editorial", "editorial")[locale], toggle: l("Avisos", "Notifications", "Avisos")[locale] };
+  return (
+    <figure className={sample.directionSample}>
+      <figcaption>{text.caption}</figcaption>
+      <Direction dir={dir} lang={rtl ? "ar" : undefined}>
+        <Tabs variant="underline" items={text.tabs.map((label, i) => ({ id: `${dir}-${i}`, label, content: null }))} />
+        <Input label={text.label} prefix="example.com/" defaultValue={text.value} />
+        <Switch label={text.toggle} defaultChecked />
+      </Direction>
+    </figure>
+  );
+}
+
+function directionPage(locale: Locale): ReactNode {
+  const h = foundationHeadings("direcao", locale);
+  const t = {
+    ligar: l(
+      "Ponha dir=\"rtl\" no html da página, junto do lang do idioma. Para só uma parte da tela, use o Direction, que embrulha o conteúdo num div com dir. Os componentes leem a direção herdada; não há prop de direção em cada um.",
+      "Put dir=\"rtl\" on the page html, next to the language lang. For only part of the screen, use Direction, which wraps the content in a div with dir. Components read the inherited direction; there is no direction prop on each one.",
+      "Pon dir=\"rtl\" en el html de la página, junto al lang del idioma. Para solo una parte de la pantalla, usa Direction, que envuelve el contenido en un div con dir. Los componentes leen la dirección heredada; no hay prop de dirección en cada uno.",
+    )[locale],
+    exemplo: l(
+      "Os mesmos três componentes nas duas direções. Em RTL, a primeira aba fica à direita, o prefixo do campo troca de lado e a alça do Switch ligado vai para a esquerda.",
+      "The same three components in both directions. In RTL, the first tab sits on the right, the field prefix switches sides and the thumb of the on Switch moves to the left.",
+      "Los mismos tres componentes en las dos direcciones. En RTL, la primera pestaña queda a la derecha, el prefijo del campo cambia de lado y la manija del Switch encendido va a la izquierda.",
+    )[locale],
+    espelha: [
+      l("Layout: o CSS dos componentes usa propriedades lógicas (início e fim da linha), então margem, recuo, borda, canto arredondado, alinhamento de texto e posição viram sozinhos. Um teste do repositório reprova qualquer esquerda ou direita nova sem motivo escrito.", "Layout: component CSS uses logical properties (start and end of the line), so margin, padding, border, rounded corner, text alignment and position flip on their own. A repository check fails any new left or right without a written reason.", "Layout: el CSS de los componentes usa propiedades lógicas (inicio y fin de la línea), así que margen, relleno, borde, esquina redondeada, alineación de texto y posición se invierten solos. Una prueba del repositorio reprueba cualquier izquierda o derecha nueva sin motivo escrito."),
+      l("Teclado: em Tabs, Segmented, Menubar, Calendar, grupo de Chip, ChoiceCard, Rating, TreeView, WizardStepper e DataGrid, a seta para a esquerda avança e a seta para a direita volta, como pede o guia de teclado do W3C (APG). Na TreeView, a seta para a esquerda abre a pasta.", "Keyboard: in Tabs, Segmented, Menubar, Calendar, Chip group, ChoiceCard, Rating, TreeView, WizardStepper and DataGrid, the left arrow moves forward and the right arrow moves back, as the W3C keyboard guide (APG) asks. In TreeView, the left arrow opens the folder.", "Teclado: en Tabs, Segmented, Menubar, Calendar, grupo de Chip, ChoiceCard, Rating, TreeView, WizardStepper y DataGrid, la flecha izquierda avanza y la derecha retrocede, como pide la guía de teclado del W3C (APG). En TreeView, la flecha izquierda abre la carpeta."),
+      l("Switch: ligado, a alça fica no fim da leitura, à esquerda.", "Switch: when on, the thumb sits at the end of the reading order, on the left.", "Switch: encendido, la manija queda al final de la lectura, a la izquierda."),
+      l("Reactions, EmojiPicker, StoryViewer, Coverflow e SortableList já liam a direção antes desta página.", "Reactions, EmojiPicker, StoryViewer, Coverflow and SortableList already read the direction before this page.", "Reactions, EmojiPicker, StoryViewer, Coverflow y SortableList ya leían la dirección antes de esta página."),
+    ],
+    naoEspelha: [
+      l("Gráficos, Gantt, WeekCalendar e Matrix2x2 desenham o eixo da esquerda para a direita em qualquer direção.", "Charts, Gantt, WeekCalendar and Matrix2x2 draw the axis from left to right in any direction.", "Los gráficos, Gantt, WeekCalendar y Matrix2x2 dibujan el eje de izquierda a derecha en cualquier dirección."),
+      l("Drawer, Popover e Tooltip com side=\"left\" ou side=\"right\", e Toast com position=\"bottom-right\", ficam no lado físico que o nome diz.", "Drawer, Popover and Tooltip with side=\"left\" or side=\"right\", and Toast with position=\"bottom-right\", stay on the physical side the name says.", "Drawer, Popover y Tooltip con side=\"left\" o side=\"right\", y Toast con position=\"bottom-right\", quedan en el lado físico que dice el nombre."),
+      l("Ainda falta: Slider e Range enchem da esquerda para a direita, e o Switch do Material vidro ainda não espelha.", "Still missing: Slider and Range fill from left to right, and the Liquid Glass Switch does not mirror yet.", "Aún falta: Slider y Range se llenan de izquierda a derecha, y el Switch del Material vidrio todavía no se refleja."),
+    ],
+    seuCss: l(
+      "No CSS da sua tela, troque esquerda e direita por início e fim. A propriedade lógica vira junto com a direção, sem regra extra para RTL.",
+      "In your screen CSS, swap left and right for start and end. The logical property flips with the direction, with no extra RTL rule.",
+      "En el CSS de tu pantalla, cambia izquierda y derecha por inicio y fin. La propiedad lógica se invierte con la dirección, sin regla extra para RTL.",
+    )[locale],
+    insteadOf: l("Em vez de", "Instead of", "En vez de")[locale],
+    write: l("Escreva", "Write", "Escribe")[locale],
+  };
+  return (<>
+    <section id="ligar"><h2>{h.ligar}</h2><p>{t.ligar}</p><CodeBlock code={directionOn} language="tsx" /></section>
+    <section id="exemplo"><h2>{h.exemplo}</h2><p>{t.exemplo}</p>
+      <div className={sample.directionPair}><DirectionSample dir="ltr" locale={locale} /><DirectionSample dir="rtl" locale={locale} /></div>
+    </section>
+    <section id="espelha"><h2>{h.espelha}</h2><ul>{t.espelha.map((item) => <li key={item.en}>{item[locale]}</li>)}</ul></section>
+    <section id="nao-espelha"><h2>{h["nao-espelha"]}</h2><ul>{t.naoEspelha.map((item) => <li key={item.en}>{item[locale]}</li>)}</ul></section>
+    <section id="seu-css"><h2>{h["seu-css"]}</h2><p>{t.seuCss}</p>
+      <div className={`${styles.foundationTable} ${styles.foundationStatesTable}`}><table>
+        <thead><tr><th scope="col">{t.insteadOf}</th><th scope="col">{t.write}</th></tr></thead>
+        <tbody>{directionRows.map(([before, after]) => <tr key={before}><td><code>{before}</code></td><td><code>{after}</code></td></tr>)}</tbody>
+      </table></div>
+    </section>
+  </>);
+}
+
 export const foundationTokens = [
   ...colorGroups.flatMap((g) => g.rows.map((r) => r.token)),
   ...spaceSteps.map((s) => `--space-${s}`),
@@ -665,7 +930,7 @@ export const foundationTokens = [
 ];
 
 const pages: Record<FoundationTopic, (locale: Locale) => ReactNode> = {
-  cor: colorPage, espaco: spacePage, densidade: densityPage, forma: shapePage, elevacao: elevationPage, estados: statesPage, acessibilidade: accessibilityPage, conteudo: contentPage,
+  cor: colorPage, espaco: spacePage, densidade: densityPage, forma: shapePage, elevacao: elevationPage, estados: statesPage, acessibilidade: accessibilityPage, conteudo: contentPage, direcao: directionPage,
 };
 
 /** Corpo de uma página dos Fundamentos. Rótulo, descrição e sumário ficam em SiteFoundationsMeta. */

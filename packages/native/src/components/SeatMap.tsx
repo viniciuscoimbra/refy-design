@@ -5,6 +5,7 @@ import Svg, { Path } from "react-native-svg";
 import type { Seat, SeatAssignments, SeatCategory, SeatCategoryTone, SeatMapCoreProps, SeatMapVariant, SeatPassenger, SeatRow, SeatStatus } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { baseText, hitSlopFor } from "../primitives";
+import { dropAdjacent, pickAdjacent } from "./seatAdjacency";
 
 export type { Seat, SeatAssignments, SeatCategory, SeatCategoryTone, SeatMapVariant, SeatPassenger, SeatRow, SeatStatus };
 export interface SeatMapProps extends SeatMapCoreProps, Omit<ViewProps, "children"> {}
@@ -47,7 +48,7 @@ export function seatMapCount(n: number, max: number | undefined, labels: string[
  * A contagem de escolhidos vai numa região live. Em tela estreita o mapa rola de lado por dentro.
  */
 export function SeatMap({
-  rows, categories = [], variant = "plane", value, defaultValue, onChange, max, formatPrice, label = "Mapa de assentos",
+  rows, categories = [], variant = "plane", value, defaultValue, onChange, max, adjacent = false, formatPrice, label = "Mapa de assentos",
   passengers, assignments, defaultAssignments, onAssignmentsChange, activePassenger, onActivePassengerChange, style, ...rest
 }: SeatMapProps) {
   const t = useRefy();
@@ -92,8 +93,15 @@ export function SeatMap({
   const toggle = (seat: Seat) => {
     if ((seat.status ?? "available") !== "available") return;
     if (seated) return pickFor(seat);
-    if (selected.includes(seat.id)) return commit(selected.filter((id) => id !== seat.id));
+    if (selected.includes(seat.id)) return commit(adjacent ? dropAdjacent(rows, selected, seat.id) : selected.filter((id) => id !== seat.id));
     if (max === 1) return commit([seat.id]);
+    if (adjacent) {
+      const { next, restarted } = pickAdjacent(rows, selected, seat.id);
+      if (!restarted && max != null && next.length > max) return setNotice(`Você pode escolher até ${max} ${max === 1 ? "assento" : "assentos"}`);
+      commit(next);
+      if (restarted) setNotice(`Os lugares precisam ficar lado a lado. Recomeçamos pelo ${seat.label}`);
+      return;
+    }
     if (max != null && selected.length >= max) return setNotice(`Você pode escolher até ${max} ${max === 1 ? "assento" : "assentos"}`);
     commit([...selected, seat.id]);
   };

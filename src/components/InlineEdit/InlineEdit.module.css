@@ -179,3 +179,10 @@
 
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .display:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }
+
+/* headingLevel: o título envolve o botão sem mudar o tamanho, que vem de `size`. */
+.heading {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import type { ChangeEvent, ReactNode } from "react";
+import type { ChangeEvent, KeyboardEvent, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Button } from "../Button";
 import { Callout } from "../Callout";
@@ -59,6 +59,10 @@ export interface IntentComposerProps {
   actionSize?: IconButtonProps["size"];
   showVoiceControl?: boolean;
   processingContent?: ReactNode;
+  /** Visible lines of the field. Default 5; 1 or 2 make the compact box of a chat. */
+  rows?: number;
+  /** Enter sends (calls `onSubmit`) and Shift+Enter breaks the line, as in a chat. Default `false`. */
+  submitOnEnter?: boolean;
   className?: string;
 }
 
@@ -107,6 +111,8 @@ export function IntentComposer({
   actionSize = "md",
   showVoiceControl = true,
   processingContent,
+  rows = 5,
+  submitOnEnter = false,
   className,
 }: IntentComposerProps) {
   const m = useComponentMessages("intentComposer", enMessages.intentComposer);
@@ -190,13 +196,19 @@ export function IntentComposer({
 
       <div className={styles.shell}>
         <Textarea
-          className={styles.textarea}
+          className={cn(styles.textarea, rows < 5 && styles.compact)}
           label={label}
           aria-label={label}
           value={text}
           placeholder={placeholder}
-          rows={5}
+          rows={rows}
           readOnly={readOnly}
+          onKeyDown={submitOnEnter ? (event: KeyboardEvent<HTMLTextAreaElement>) => {
+            if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              if (!readOnly && text.trim()) onSubmit?.();
+            }
+          } : undefined}
           aria-busy={state === "processing" || undefined}
           onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
             changeText(event.target.value)

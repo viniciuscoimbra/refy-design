@@ -93,10 +93,10 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function
                 type="button"
                 className={styles.item}
                 style={{ zIndex: z }}
-                aria-label={item.name}
                 onClick={() => onItemClick(item, index)}
               >
-                {avatar}
+                <span aria-hidden="true">{avatar}</span>
+                <span className={styles.srOnly}>{item.name}</span>
               </button>
             ) : (
               // The item says the name, with a photo or with initials; the photo itself stays alt="".

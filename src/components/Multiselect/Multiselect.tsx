@@ -17,6 +17,10 @@ import type { InputHTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
 import { GlassFill, useGlassHost } from "../../material/Glass";
 import styles from "./Multiselect.module.css";
+import { Avatar } from "../Avatar";
+import type { ComboboxOptionAvatar } from "../../contracts/combobox";
+
+const initialsOf = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]!.toUpperCase()).join("");
 
 import { useComponentMessages } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
@@ -26,6 +30,10 @@ export interface MultiselectOption {
   value: string;
   /** Texto do chip e da lista. */
   label: string;
+  /** Second line in the list, such as a role or an e-mail. Also matched by the search. */
+  description?: string;
+  /** Photo or initials on the list row, for picking people. */
+  avatar?: ComboboxOptionAvatar;
   disabled?: boolean;
 }
 
@@ -120,7 +128,7 @@ export const Multiselect = forwardRef<HTMLInputElement, MultiselectProps>(
     const filtered = useMemo(() => {
       const q = query.trim().toLowerCase();
       return q
-        ? options.filter((o) => o.label.toLowerCase().includes(q))
+        ? options.filter((o) => o.label.toLowerCase().includes(q) || Boolean(o.description?.toLowerCase().includes(q)))
         : options;
     }, [options, query]);
 
@@ -295,7 +303,19 @@ export const Multiselect = forwardRef<HTMLInputElement, MultiselectProps>(
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </span>
-              {option.label}
+              {option.avatar && (
+                <span className={styles.avatar} aria-hidden="true">
+                  <Avatar size="sm" src={option.avatar.src} alt="" initials={initialsOf(option.avatar.name)} color={option.avatar.color} />
+                </span>
+              )}
+              {option.description ? (
+                <span className={styles.optionText}>
+                  <span>{option.label}</span>
+                  <span className={styles.optionDescription}>{option.description}</span>
+                </span>
+              ) : (
+                option.label
+              )}
             </div>
           );
         })

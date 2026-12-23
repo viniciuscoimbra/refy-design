@@ -129,3 +129,16 @@ export const Entendido: Story = { name: "Understood", render: () => <ComposerDem
 
 /** A persistent error uses critical and keeps the request available for correction. */
 export const Erro: Story = { name: "Error", render: () => <ComposerDemo initialState="error" /> };
+
+function ChatBox() {
+  const [text, setText] = useState("");
+  const [sent, setSent] = useState<string[]>([]);
+  return (
+    <div style={{ maxWidth: 520, display: "grid", gap: 8 }}>
+      {sent.map((item, i) => <p key={i} style={{ margin: 0 }}>{item}</p>)}
+      <IntentComposer label="Message" placeholder="Ask anything" rows={1} submitOnEnter showVoiceControl={false} value={text} onChange={setText} onSubmit={() => { setSent([...sent, text]); setText(""); }} />
+    </div>
+  );
+}
+
+export const Chat: Story = { name: "Chat box", render: () => <ChatBox /> };

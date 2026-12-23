@@ -23,7 +23,7 @@ export function priorityMix(index: number, count: number) {
  * Matriz impacto × esforço com pontos numerados por prioridade. A cor vai de crítico (1º) a
  * informação (último). Tocar num ponto seleciona; tocar de novo desmarca.
  */
-export function Matrix2x2({ points, xLabel = "Esforço →", yLabel = "Impacto →", quadrants, legend = ["Prioridade alta", "Prioridade baixa"], selectedId, defaultSelectedId = null, onPointClick, height = 460, style }: Matrix2x2Props) {
+export function Matrix2x2({ points, xLabel = "Esforço →", yLabel = "Impacto →", quadrants, legend = ["Prioridade alta", "Prioridade baixa"], selectedId, defaultSelectedId = null, onPointClick, showLabels = false, height = 460, style }: Matrix2x2Props) {
   const t = useRefy();
   const [internal, setInternal] = useState<string | null>(defaultSelectedId);
   const [yLabelW, setYLabelW] = useState(0);
@@ -93,6 +93,28 @@ export function Matrix2x2({ points, xLabel = "Esforço →", yLabel = "Impacto �
             </Pressable>
           );
         })}
+        {showLabels
+          ? points.map((point) => {
+              const start = point.x > 70;
+              return (
+                <Text
+                  key={`label-${point.id}`}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no"
+                  numberOfLines={1}
+                  style={{
+                    position: "absolute", zIndex: 3, bottom: `${point.y}%`, marginBottom: -8, maxWidth: "40%",
+                    ...(start ? { right: `${100 - point.x}%`, marginRight: size / 2 + 6 } : { left: `${point.x}%`, marginLeft: size / 2 + 6 }),
+                    color: selected === point.id ? ink1 : ink3, fontSize: xs,
+                    backgroundColor: t.mix(surface, 82, "transparent"), borderRadius: 4, paddingHorizontal: 4,
+                    ...t.font(["--font-body"], selected === point.id ? "--weight-bold" : "--weight-regular"),
+                  }}
+                >
+                  {point.label}
+                </Text>
+              );
+            })
+          : null}
       </View>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14, marginTop: t.size("--space-3", 12) }}>
         <Text style={[axisStyle, { fontSize: t.size("--text-2xs", 11), ...mono("--weight-regular") }]}>{legend[0]}</Text>

@@ -79,6 +79,16 @@ export const ComErro: Story = { name: "With error",
   ),
 };
 
+/** A first empty option asks for a choice; with `required`, the form refuses it. */
+export const ComPlaceholder: Story = { name: "With placeholder",
+  render: (args) => (
+    <Select {...args} label="State" placeholder="Choose" required>
+      <option value="SP">São Paulo</option>
+      <option value="RJ">Rio de Janeiro</option>
+    </Select>
+  ),
+};
+
 /** Descriptions from the consumer are kept with the field's help and validation. */
 export const DescricoesAssociadas: Story = { name: "Linked descriptions",
   render: () => (

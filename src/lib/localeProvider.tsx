@@ -3,7 +3,7 @@
 // todo componente importa) para quem não usa o LocaleProvider não levar pt e es juntos com o en.
 import { useMemo } from "react";
 import type { ReactNode } from "react";
-import { en } from "./messages/en";
+import { en } from "./messages/all";
 import { pt } from "./messages/pt";
 import { es } from "./messages/es";
 import { LocaleScopeProvider } from "./locale";

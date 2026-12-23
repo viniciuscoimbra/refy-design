@@ -147,9 +147,9 @@
 .glass { gap: 0; border: 0; background: transparent; overflow: visible; }
 .glass .item { border: 0; border-radius: 0; overflow: visible; transition: border-radius var(--motion-context-duration) var(--motion-ease-enter); }
 .glass .item + .item { border-top: 0; margin-top: -1px; }
-.glass .item:first-child { border-top-left-radius: var(--accordion-item-radius, 18px); border-top-right-radius: var(--accordion-item-radius, 18px); }
-.glass .item:last-child { border-bottom-left-radius: var(--accordion-item-radius, 18px); border-bottom-right-radius: var(--accordion-item-radius, 18px); }
+.glass .item:first-child { border-start-start-radius: var(--accordion-item-radius, 18px); border-start-end-radius: var(--accordion-item-radius, 18px); }
+.glass .item:last-child { border-end-start-radius: var(--accordion-item-radius, 18px); border-end-end-radius: var(--accordion-item-radius, 18px); }
 .glass .item.itemOpen { margin-block: 10px; border-radius: var(--accordion-item-radius, 18px); background: transparent; }
-.glass .itemOpen + .item { margin-top: 0; border-top-left-radius: var(--accordion-item-radius, 18px); border-top-right-radius: var(--accordion-item-radius, 18px); }
-.glass .item:has(+ .itemOpen) { border-bottom-left-radius: var(--accordion-item-radius, 18px); border-bottom-right-radius: var(--accordion-item-radius, 18px); }
+.glass .itemOpen + .item { margin-top: 0; border-start-start-radius: var(--accordion-item-radius, 18px); border-start-end-radius: var(--accordion-item-radius, 18px); }
+.glass .item:has(+ .itemOpen) { border-end-start-radius: var(--accordion-item-radius, 18px); border-end-end-radius: var(--accordion-item-radius, 18px); }
 .glass .item:not(.itemOpen) .trigger:hover { background: transparent; }

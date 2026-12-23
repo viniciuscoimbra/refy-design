@@ -4,7 +4,8 @@
   "usage": {
     "howToUse": [
       "Use it to show the steps of a process people want to follow or audit: what an assistant did, a deploy, an import.",
-      "Pass the `steps` with their state and result; each one opens to show the details and the code."
+      "Pass the `steps` with their state and result; each one opens to show the details and the code.",
+      "A step's `detail` is shown as code (`detailLanguage`, default JSON); a list of files or links goes in `content`."
     ],
     "alternatives": [
       "A history of what people did: ActivityTimeline."
@@ -50,6 +51,51 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "TraceStep",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "'pending' | 'running' | 'complete' | 'error'",
+          "required": true
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "description": "Raw detail of the step, shown in a CodeBlock."
+        },
+        {
+          "name": "detailLanguage",
+          "type": "string",
+          "required": false,
+          "description": "Language of `detail` in the CodeBlock. Default `\"json\"`; `\"text\"` for plain lines."
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Free content of the step, such as a list of files or links, shown in place of the CodeBlock."
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Interativo",
@@ -62,13 +108,20 @@
       "label": "With error",
       "description": "Explicit public state; it does not call external services.",
       "code": "import { Trace } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Trace\n      steps={[\n        {\n          id: 'read',\n          title: 'Read references',\n          status: 'complete',\n          detail: '{\"references\": 3}',\n        },\n        {\n          id: 'process',\n          title: 'Process content',\n          status: 'error',\n          detail: '{\"error\": \"Could not process. Try again.\"}',\n        },\n      ]}\n    />\n  );\n}"
+    },
+    {
+      "id": "ConteudoLivre",
+      "label": "Free content",
+      "description": "",
+      "code": "import { Trace } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Trace\n      steps={[\n        {\n          id: 'search',\n          title: 'Searched the web',\n          status: 'complete',\n          duration: '1.2s',\n          content: (\n            <ul style={{ margin: 0 }}>\n              <li>\n                <a href=\"#a\">Pricing page</a>\n              </li>\n              <li>\n                <a href=\"#b\">Changelog</a>\n              </li>\n            </ul>\n          ),\n        },\n        {\n          id: 'read',\n          title: 'Read 3 files',\n          status: 'complete',\n          detail: 'src/app.ts\\nsrc/routes.ts\\nREADME.md',\n          detailLanguage: 'text',\n        },\n      ]}\n    />\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

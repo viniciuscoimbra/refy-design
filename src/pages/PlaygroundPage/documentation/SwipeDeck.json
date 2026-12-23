@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it to decide on items one at a time, like or skip: candidates, listings, suggestions.",
       "Save each decision in `onAction`. The buttons do the same as the gesture, so people who do not swipe can decide too.",
+      "For a yes or no queue, pass `actions={[\"reject\", \"select\"]}` so Save leaves, and rename the buttons with `labels` (`{ reject: \"Pass\", select: \"Like\" }`); the drag label follows the same text.",
       "Offer to start over in `onReset` when the cards end. In new code, import it as DecisionDeck."
     ],
     "alternatives": [
@@ -111,6 +112,211 @@
           "type": "\"hidden\" | \"visible\" | undefined",
           "required": false,
           "description": "\"hidden\" removes the gesture and keyboard instructions from the screen and keeps them for screen readers."
+        },
+        {
+          "name": "actions",
+          "type": "PropertyAction[] | undefined",
+          "required": false,
+          "description": "Which decision buttons show under the card. Leave out \"save\" for a yes or no queue; the gestures keep reject and visit."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<Record<PropertyAction, string>> | undefined",
+          "required": false,
+          "description": "Text of the buttons and of the label shown while the card is dragged, such as `{ reject: \"Pass\", visit: \"Like\" }`."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "BadgeTone",
+      "values": [
+        "\"success\"",
+        "\"info\"",
+        "\"warn\"",
+        "\"danger\"",
+        "\"neutral\""
+      ]
+    },
+    {
+      "name": "DecisionAction",
+      "values": [
+        "\"reject\"",
+        "\"save\"",
+        "\"select\""
+      ]
+    },
+    {
+      "name": "DecisionDeckItem",
+      "definition": "SwipeDeckItem"
+    },
+    {
+      "name": "PropertyAction",
+      "values": [
+        "\"reject\"",
+        "\"save\"",
+        "\"visit\""
+      ]
+    },
+    {
+      "name": "PropertyActionGroupProps",
+      "definition": "object with 285 fields; see the package types"
+    },
+    {
+      "name": "PropertyCardBadge",
+      "fields": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "tone",
+          "type": "BadgeTone",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PropertyCardFact",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PropertyCardLayout",
+      "values": [
+        "\"grid\"",
+        "\"list\"",
+        "\"deck\""
+      ]
+    },
+    {
+      "name": "PropertyMediaItem",
+      "fields": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PropertyMediaProps",
+      "definition": "object with 286 fields; see the package types"
+    },
+    {
+      "name": "SwipeDeckItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "valueSuffix",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "address",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "price",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "priceSuffix",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "media",
+          "type": "PropertyMediaItem[]",
+          "required": true
+        },
+        {
+          "name": "mediaProps",
+          "type": "Omit<PropertyMediaProps, \"items\">",
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "PropertyCardLayout",
+          "required": false
+        },
+        {
+          "name": "matchScore",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "badges",
+          "type": "PropertyCardBadge[]",
+          "required": false
+        },
+        {
+          "name": "facts",
+          "type": "PropertyCardFact[]",
+          "required": false
+        },
+        {
+          "name": "summary",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "Omit<PropertyActionGroupProps, \"className\"> | false",
+          "required": false
+        },
+        {
+          "name": "headerAction",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "detailsAction",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
         }
       ]
     }
@@ -139,13 +345,20 @@
       "label": "End of queue",
       "description": "",
       "code": "import type { ContentCardProps } from '@refy-design/web';\nimport { DecisionDeck } from '@refy-design/web';\nimport type { DecisionDeckItem } from '@refy-design/web';\nimport { useState } from 'react';\nfunction sampleArtwork(color = '#c7d9ce', width = 1200, height = 800) {\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"${width}\" height=\"${height}\" viewBox=\"0 0 1200 800\"><rect width=\"1200\" height=\"800\" fill=\"${color}\"/><rect x=\"240\" y=\"110\" width=\"720\" height=\"580\" rx=\"16\" fill=\"#fafbf8\"/><rect x=\"300\" y=\"170\" width=\"280\" height=\"340\" rx=\"8\" fill=\"#254e3e\"/><circle cx=\"440\" cy=\"305\" r=\"86\" fill=\"${color}\"/><path d=\"M354 430h172\" stroke=\"#fafbf8\" stroke-width=\"8\"/><path d=\"M630 194h256m-256 40h182m-182 80h256m-256 32h256m-256 32h210m-210 132h220M300 570h586m-586 32h380\" stroke=\"#91a69a\" stroke-width=\"12\" stroke-linecap=\"round\"/></svg>`;\n  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;\n}\nconst sampleContent: ContentCardProps = {\n  title: 'Collaboration guide',\n  subtitle: 'Reference collection · updated today',\n  value: '12 files',\n  media: [\n    { src: sampleArtwork(), alt: 'Preview of a guide with an editorial layout' },\n    { src: sampleArtwork('#cbd4e4'), alt: 'Second version of the layout' },\n    { src: sampleArtwork('#e5d5bd'), alt: 'Third version of the layout' },\n  ],\n  badges: [\n    { label: 'New', tone: 'info' },\n    { label: 'Available', tone: 'success' },\n  ],\n  facts: [\n    { label: 'Format', value: 'PDF and images' },\n    { label: 'Size', value: '24 MB' },\n    { label: 'Version', value: '1.2' },\n  ],\n  summary:\n    'References and guidelines to organize work and share decisions with the team.',\n};\nconst items: DecisionDeckItem[] = [\n  { id: 'a', ...sampleContent },\n  {\n    id: 'b',\n    ...sampleContent,\n    title: 'Interface references',\n    subtitle: 'Design collection · updated yesterday',\n    media: [{ src: sampleArtwork('#cbd4e4'), alt: 'Interface references preview' }],\n  },\n  {\n    id: 'c',\n    ...sampleContent,\n    title: 'File organization',\n    subtitle: 'Team collection · version 2',\n    media: [{ src: sampleArtwork('#e5d5bd'), alt: 'File organization preview' }],\n  },\n];\nexport function Example() {\n  const [index, setIndex] = useState(items.length);\n  return <DecisionDeck items={items} index={index} onReset={() => setIndex(0)} />;\n}"
+    },
+    {
+      "id": "SimOuNao",
+      "label": "Yes or no",
+      "description": "A yes or no queue: no Save button, and the buttons say Pass and Like.",
+      "code": "import type { ContentCardProps } from '@refy-design/web';\nimport { DecisionDeck } from '@refy-design/web';\nimport type { DecisionDeckItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction sampleArtwork(color = '#c7d9ce', width = 1200, height = 800) {\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"${width}\" height=\"${height}\" viewBox=\"0 0 1200 800\"><rect width=\"1200\" height=\"800\" fill=\"${color}\"/><rect x=\"240\" y=\"110\" width=\"720\" height=\"580\" rx=\"16\" fill=\"#fafbf8\"/><rect x=\"300\" y=\"170\" width=\"280\" height=\"340\" rx=\"8\" fill=\"#254e3e\"/><circle cx=\"440\" cy=\"305\" r=\"86\" fill=\"${color}\"/><path d=\"M354 430h172\" stroke=\"#fafbf8\" stroke-width=\"8\"/><path d=\"M630 194h256m-256 40h182m-182 80h256m-256 32h256m-256 32h210m-210 132h220M300 570h586m-586 32h380\" stroke=\"#91a69a\" stroke-width=\"12\" stroke-linecap=\"round\"/></svg>`;\n  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;\n}\nconst sampleContent: ContentCardProps = {\n  title: 'Collaboration guide',\n  subtitle: 'Reference collection · updated today',\n  value: '12 files',\n  media: [\n    { src: sampleArtwork(), alt: 'Preview of a guide with an editorial layout' },\n    { src: sampleArtwork('#cbd4e4'), alt: 'Second version of the layout' },\n    { src: sampleArtwork('#e5d5bd'), alt: 'Third version of the layout' },\n  ],\n  badges: [\n    { label: 'New', tone: 'info' },\n    { label: 'Available', tone: 'success' },\n  ],\n  facts: [\n    { label: 'Format', value: 'PDF and images' },\n    { label: 'Size', value: '24 MB' },\n    { label: 'Version', value: '1.2' },\n  ],\n  summary:\n    'References and guidelines to organize work and share decisions with the team.',\n};\nconst items: DecisionDeckItem[] = [\n  { id: 'a', ...sampleContent },\n  {\n    id: 'b',\n    ...sampleContent,\n    title: 'Interface references',\n    subtitle: 'Design collection · updated yesterday',\n    media: [{ src: sampleArtwork('#cbd4e4'), alt: 'Interface references preview' }],\n  },\n  {\n    id: 'c',\n    ...sampleContent,\n    title: 'File organization',\n    subtitle: 'Team collection · version 2',\n    media: [{ src: sampleArtwork('#e5d5bd'), alt: 'File organization preview' }],\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DecisionDeck>,\n    'items' | 'actions' | 'labels'\n  > = {\n    items,\n    actions: ['reject', 'select'],\n    labels: { reject: 'Pass', select: 'Like' },\n  };\n  return <DecisionDeck {...args} />;\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "O teste de interação não roda o axe"
+      "O teste de interação não roda o axe",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

@@ -2,7 +2,7 @@
 // A web estende este tipo com os atributos do DOM; o nativo, com os do React Native.
 import type { ReactNode } from "react";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link";
 
 export type ButtonSize = "sm" | "md" | "lg";
 

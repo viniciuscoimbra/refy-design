@@ -320,7 +320,7 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 
 ## Só na web
 
-Estas peças não têm versão nativa, porque dependem de navegador, de página longa ou de mouse e teclado: Direction, Kbd, Prose, Breadcrumb, DeviceFrame, HoverCard, Menubar, NavigationMenu, Resizable, TableOfContents, AppShell, Command, Hero, Section, Sidebar, SiteFooter e Topbar. No app, a navegação vem do roteador do app (abas, pilha, gaveta) e o texto longo vem dos componentes de conteúdo. Por isso o recolhimento do Breadcrumb em largura estreita (níveis do meio no menu "…", nível atual inteiro em até duas linhas) existe só na web; no app, o título da tela e o botão de voltar do roteador fazem esse papel.
+Estas peças não têm versão nativa, porque dependem de navegador, de página longa ou de mouse e teclado: Direction, Kbd, Prose, Breadcrumb, DeviceFrame, HoverCard, Menubar, NavigationMenu, Resizable, TableOfContents, AppShell, Command, Hero, Section, Sidebar, SiteFooter e Topbar. No app, a navegação vem do roteador do app (abas, pilha, gaveta) e o texto longo vem dos componentes de conteúdo. O AccessibilityPanel também fica só na web: no app, tamanho do texto, contraste, cores invertidas, tons de cinza, menos movimento e leitura em voz alta são ajustes do próprio sistema (iOS e Android), que o React Native já segue em `allowFontScaling`, `useColorScheme` e `AccessibilityInfo`. Por isso o recolhimento do Breadcrumb em largura estreita (níveis do meio no menu "…", nível atual inteiro em até duas linhas) existe só na web; no app, o título da tela e o botão de voltar do roteador fazem esse papel.
 
 ## Comparação visual
 

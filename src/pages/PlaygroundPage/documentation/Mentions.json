@@ -146,6 +146,18 @@
           "description": "Turns off the field."
         },
         {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "dir",
           "type": "string | undefined",
           "required": false,
@@ -198,6 +210,92 @@
           "type": "MouseEventHandler<HTMLTextAreaElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        },
+        {
+          "name": "autoComplete",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "MentionOption",
+      "description": "One suggestion of the Mentions list: a person, a team or a channel.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id, returned in `MentionRef.id`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name inserted after the trigger, e.g. \"Ana Souza\" becomes \"@Ana Souza\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Second line in the list, e.g. a username or a role."
+        },
+        {
+          "name": "avatar",
+          "type": "string",
+          "required": false,
+          "description": "Photo URL shown in the list."
+        }
+      ]
+    },
+    {
+      "name": "MentionRef",
+      "description": "One mention inside the text. `start` and `end` are string offsets; `end` is exclusive and the space after the mention is not part of it.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id of the chosen option."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name as inserted, without the trigger."
+        },
+        {
+          "name": "trigger",
+          "type": "string",
+          "required": true,
+          "description": "Trigger that started it, e.g. \"@\" or \"#\"."
+        },
+        {
+          "name": "start",
+          "type": "number",
+          "required": true,
+          "description": "Offset of the trigger in the text."
+        },
+        {
+          "name": "end",
+          "type": "number",
+          "required": true,
+          "description": "Offset right after the last letter of the name (exclusive)."
         }
       ]
     }

@@ -6,6 +6,7 @@
       "Use it for a short task that must be finished or cancelled before going on: edit a record, invite a person, confirm details.",
       "Give it a `title` that says the task, and put the actions in `footer`, with the main one last.",
       "Control it with `open` and `onClose`. Use `width` for wider content, up to a form with two columns.",
+      "For a photo or a video in full view, use `fullScreen`.",
       "When it closes, focus goes back to the button that opened it."
     ],
     "alternatives": [
@@ -72,9 +73,15 @@
         },
         {
           "name": "onClose",
-          "type": "() => void",
-          "required": true,
-          "description": ""
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called on close (Esc, click outside, ✕ button)."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void) | undefined",
+          "required": false,
+          "description": "Receives `false` on close, like AlertDialog, Drawer and Popover."
         },
         {
           "name": "title",
@@ -102,6 +109,13 @@
           "description": "Max width in px. Default 520."
         },
         {
+          "name": "fullScreen",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Takes the whole screen, with no margin or corners, as a photo viewer does. `width` is ignored."
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "required": true,
@@ -116,6 +130,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "CancelarPlano",
@@ -134,10 +149,52 @@
       "label": "Long content",
       "description": "",
       "code": "import { Button } from '@refy-design/web';\nimport { Modal } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Open terms</Button>\n      <Modal\n        open={open}\n        onClose={() => setOpen(false)}\n        title=\"Operation terms\"\n        footer={<Button onClick={() => setOpen(false)}>Got it</Button>}\n      >\n        {Array.from({ length: 12 }, (_, index) => (\n          <p key={index}>\n            Clause {index + 1}: the information stays available for review before\n            confirmation.\n          </p>\n        ))}\n      </Modal>\n    </>\n  );\n}"
+    },
+    {
+      "id": "TelaCheia",
+      "label": "Full screen",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { Modal } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Open photo</Button>\n      <Modal open={open} onClose={() => setOpen(false)} ariaLabel=\"Photo\" fullScreen>\n        <div\n          style={{ height: '100%', minHeight: 320, background: 'var(--surface-2)' }}\n        />\n      </Modal>\n    </>\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "A 'New project' button that opens a dialog with name and description, Cancel and Create.",
+      "A 'See terms' button that opens a dialog with the long terms of use, its own scroll and a Close button in the footer.",
+      "An invite dialog: the person's email and role (Read or Edit), and the Invite button only turns on with the email filled in."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Earlier prompts, one of which led the AI to another family",
+        "prompts": [
+          "A 'New project' button that opens a dialog with name and description, Cancel and Create.",
+          "Clicking a gallery photo opens it large in a dialog, with a title and a close button.",
+          "An invite dialog: the person's email and role (Read or Edit), and the Invite button only turns on with the email filled in."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Prompt 2 replaced; the other screens come from the previous run",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
+    ]
   }
 }

@@ -123,12 +123,6 @@
           "description": "Accessible name of the calendar. Default from the locale messages (\"Week calendar\")."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -171,12 +165,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -188,6 +176,109 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "WeekCalendarChange",
+      "description": "New start and end of a moved or resized event.",
+      "fields": [
+        {
+          "name": "start",
+          "type": "Date",
+          "required": true,
+          "description": "When it starts now."
+        },
+        {
+          "name": "end",
+          "type": "Date",
+          "required": true,
+          "description": "When it ends now."
+        }
+      ]
+    },
+    {
+      "name": "WeekCalendarDate",
+      "description": "A date and time: a `Date`, or text that `new Date()` reads, such as \"2027-01-11T09:30\".",
+      "definition": "Date | string"
+    },
+    {
+      "name": "WeekCalendarEvent",
+      "description": "One event of a WeekCalendar. It shows on the day it starts, cut at `endHour`.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Unique id. It is also what `onEventChange` and `onEventSelect` give back."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Visible title, also read aloud with the day and the time."
+        },
+        {
+          "name": "start",
+          "type": "WeekCalendarDate",
+          "required": true,
+          "description": "When it starts. Text without a time zone is local time."
+        },
+        {
+          "name": "end",
+          "type": "WeekCalendarDate",
+          "required": true,
+          "description": "When it ends."
+        },
+        {
+          "name": "tone",
+          "type": "WeekCalendarTone",
+          "required": false,
+          "description": "Color from the theme. Default \"primary\"."
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "description": "Short second line, such as a room or a person."
+        },
+        {
+          "name": "locked",
+          "type": "boolean",
+          "required": false,
+          "description": "Can be selected but not moved or resized."
+        }
+      ]
+    },
+    {
+      "name": "WeekCalendarSlot",
+      "description": "Empty time the person picked by clicking a cell or pressing Enter on it.",
+      "fields": [
+        {
+          "name": "start",
+          "type": "Date",
+          "required": true,
+          "description": "Start, at the step the person clicked."
+        },
+        {
+          "name": "end",
+          "type": "Date",
+          "required": true,
+          "description": "End, one hour later (cut at `endHour`)."
+        }
+      ]
+    },
+    {
+      "name": "WeekCalendarTone",
+      "description": "Color of an event, from the theme tokens.",
+      "values": [
+        "\"primary\"",
+        "\"info\"",
+        "\"good\"",
+        "\"warning\"",
+        "\"critical\"",
+        "\"neutral\""
       ]
     }
   ],

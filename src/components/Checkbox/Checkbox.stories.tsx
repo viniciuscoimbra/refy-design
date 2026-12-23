@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Checkbox } from "./Checkbox";
 import { Badge } from "../Badge";
@@ -80,4 +81,37 @@ export const CheckboxGrupo: Story = { name: "Checkbox group",
       />
     </div>
   ),
+};
+
+const permissions = ["Read", "Create", "Publish"];
+
+export const CheckboxSelecionarTodos: Story = {
+  name: "Select all",
+  render: function SelectAll() {
+    const [chosen, setChosen] = useState<string[]>(["Read"]);
+    const all = chosen.length === permissions.length;
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 380 }}>
+        <Checkbox
+          label="Select all"
+          checked={all}
+          indeterminate={chosen.length > 0 && !all}
+          onValueChange={(on) => setChosen(on ? permissions : [])}
+        />
+        {permissions.map((item) => (
+          <Checkbox
+            key={item}
+            label={item}
+            checked={chosen.includes(item)}
+            onValueChange={(on) => setChosen((list) => (on ? [...list, item] : list.filter((x) => x !== item)))}
+          />
+        ))}
+      </div>
+    );
+  },
+};
+
+export const CheckboxComErro: Story = {
+  name: "Checkbox with error",
+  args: { label: "I accept the terms of use", defaultChecked: false, required: true, error: "Accept the terms to continue." },
 };

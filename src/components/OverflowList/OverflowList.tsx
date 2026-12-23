@@ -7,6 +7,7 @@ import { cn } from "../../lib/cn";
 import { useComponentMessages } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import { Menu } from "../Menu";
+import { Popover } from "../Popover";
 import type { MenuEntry } from "../Menu";
 import styles from "./OverflowList.module.css";
 
@@ -37,7 +38,7 @@ export function fitCount(widths: number[], gap: number, moreWidth: number, avail
  * ResizeObserver a partir do que mediu. Colapsa do fim (ações) ou do início (trilha de navegação).
  */
 export const OverflowList = forwardRef<HTMLDivElement, OverflowListProps>(function OverflowList(
-  { items, collapseFrom = "end", minVisible = 0, maxVisible, renderItem, renderOverflow, onSelect, onOverflowChange, label, className, ...rest },
+  { items, collapseFrom = "end", minVisible = 0, maxVisible, renderItem, renderOverflow, onSelect, onOverflowChange, label, readOnly = false, className, ...rest },
   ref,
 ) {
   const m = useComponentMessages("overflowList", enMessages.overflowList);
@@ -119,6 +120,7 @@ export const OverflowList = forwardRef<HTMLDivElement, OverflowListProps>(functi
         <span className={styles.text}>{item.label}</span>
       </>
     );
+    if (readOnly) return <span className={cn(styles.item, styles.static)}>{content}</span>;
     return item.href && !item.disabled ? (
       <a className={styles.item} href={item.href} onClick={() => activate(item)}>{content}</a>
     ) : (
@@ -139,6 +141,24 @@ export const OverflowList = forwardRef<HTMLDivElement, OverflowListProps>(functi
   const shownHidden = hidden.length || n;
   const overflow = renderOverflow ? (
     renderOverflow(hidden)
+  ) : readOnly ? (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      align={collapseFrom === "end" ? "end" : "start"}
+      label={m.more(shownHidden)}
+      content={
+        <ul className={styles.hiddenList}>
+          {hidden.map((item) => (
+            <li key={item.id}>{item.label}</li>
+          ))}
+        </ul>
+      }
+    >
+      <button type="button" className={styles.more} aria-label={m.more(shownHidden)} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        {`+${shownHidden}`}
+      </button>
+    </Popover>
   ) : (
     <Menu open={open} onOpenChange={setOpen} entries={entries} onSelect={onSelect} align={collapseFrom === "end" ? "end" : "start"} ariaLabel={m.more(shownHidden)}>
       <button type="button" className={styles.more} aria-label={m.more(shownHidden)} onClick={() => setOpen((value) => !value)}>

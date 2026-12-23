@@ -7,6 +7,7 @@
       "Leave `collapseFrom=\"end\"` for actions, so the first ones stay; use `\"start\"` for a breadcrumb trail, so the current page stays and \"+N\" comes first.",
       "Keep the items that must never hide with `minVisible`, and cap the row with `maxVisible` even when there is room.",
       "Draw your own items with `renderItem`; the width is measured from what you draw. `renderOverflow` replaces the \"+N\" button and its menu with your own control and receives the hidden items.",
+      "For tags or other items that are not actions, set `readOnly`: the items are plain text and \"+N\" opens a list of the hidden ones to read.",
       "The widths are measured once before the first paint and the row follows its container with a ResizeObserver, so nothing jumps; if the item in focus is hidden by a resize, the focus moves to \"+N\"."
     ],
     "alternatives": [
@@ -40,7 +41,8 @@
   "selected": "Padrao",
   "import": "import { OverflowList } from '@refy-design/web';",
   "composition": [
-    "Menu"
+    "Menu",
+    "Popover"
   ],
   "api": [
     {
@@ -103,10 +105,11 @@
           "description": "Accessible name of the list, e.g. \"Actions\"."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "readOnly",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "For items that are not actions, such as the tags of a product: the items are plain text and \"+N\" opens a list of the hidden ones to read, with nothing to press. Default false."
         },
         {
           "name": "className",
@@ -151,12 +154,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -167,6 +164,57 @@
           "type": "MouseEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "OverflowListCollapse",
+      "values": [
+        "\"start\"",
+        "\"end\""
+      ]
+    },
+    {
+      "name": "OverflowListItem",
+      "description": "One item in an OverflowList, such as an action, a tag or a breadcrumb.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id returned by `onSelect`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Text of the item, in the row and in the menu."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon shown before the label."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Link target. In the row the item is a link; in the menu, it opens the link."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Turns off this item, in the row and in the menu."
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when the item is pressed, in the row or in the menu."
         }
       ]
     }
@@ -207,6 +255,12 @@
       "label": "Custom overflow",
       "description": "",
       "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst tags = [\n  'Design',\n  'Accessibility',\n  'Mobile',\n  'Research',\n  'Prototype',\n  'Usability',\n  'Typography',\n  'Color',\n  'Motion',\n].map((label): OverflowListItem => ({ id: label.toLowerCase(), label }));\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof OverflowList>,\n    'items' | 'label' | 'renderOverflow'\n  > = {\n    items: tags,\n    label: 'Tags',\n    renderOverflow: (hidden) => (\n      <span\n        title={hidden.map((item) => item.label).join(', ')}\n        style={{\n          color: 'var(--ink-2)',\n          fontSize: 'var(--text-sm)',\n          whiteSpace: 'nowrap',\n          padding: '0 var(--space-2)',\n        }}\n      >\n        {`and ${hidden.length} more`}\n      </span>\n    ),\n  };\n  return <OverflowList {...args} />;\n}"
+    },
+    {
+      "id": "SoLeitura",
+      "label": "Read only",
+      "description": "Tags to read: plain text, and \"+N\" lists the rest without actions.",
+      "code": "import { OverflowList } from '@refy-design/web';\nimport type { OverflowListItem } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst tags = [\n  'Design',\n  'Accessibility',\n  'Mobile',\n  'Research',\n  'Prototype',\n  'Usability',\n  'Typography',\n  'Color',\n  'Motion',\n].map((label): OverflowListItem => ({ id: label.toLowerCase(), label }));\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof OverflowList>,\n    'items' | 'label' | 'readOnly' | 'maxVisible'\n  > = { items: tags, label: 'Tags', readOnly: true, maxVisible: 3 };\n  return <OverflowList {...args} />;\n}"
     }
   ],
   "tokens": [

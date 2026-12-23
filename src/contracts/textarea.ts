@@ -7,4 +7,6 @@ export interface TextareaCoreProps {
   hint?: string;
   error?: string;
   block?: boolean;
+  /** Mostra embaixo do campo quantos caracteres foram digitados, e o limite quando há `maxLength` (`42/280`). */
+  showCount?: boolean;
 }

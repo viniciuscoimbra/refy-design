@@ -40,4 +40,6 @@ export interface OverflowListCoreProps {
   onOverflowChange?: (hidden: OverflowListItem[]) => void;
   /** Accessible name of the list, e.g. "Actions". */
   label?: string;
+  /** For items that are not actions, such as the tags of a product: the items are plain text and "+N" opens a list of the hidden ones to read, with nothing to press. Default false. */
+  readOnly?: boolean;
 }

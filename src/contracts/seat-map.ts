@@ -71,6 +71,8 @@ export interface SeatMapCoreProps {
   onChange?: (value: string[]) => void;
   /** Most seats that can be picked. With 1, picking another seat swaps them. Default: no limit. */
   max?: number;
+  /** Keeps the picked seats side by side in one row, with no aisle between them. A seat away from the block starts the selection again from it, and dropping a seat in the middle keeps the longer side. Not used with `passengers`. Default false. */
+  adjacent?: boolean;
   /** Turns a price into text, e.g. "$45". Default: the number in the locale format. */
   formatPrice?: (price: number) => string;
   /** Accessible name of the map. Default "Seat map". */

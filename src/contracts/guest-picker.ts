@@ -5,23 +5,27 @@
 /** Kind of guest a GuestPicker counts. Each one gets a translated name, description and plural. */
 export type GuestCategoryId = "adults" | "children" | "infants" | "pets";
 
-/** How many guests of each kind. A missing kind counts as 0 (or as its `min`). */
-export type GuestCounts = Partial<Record<GuestCategoryId, number>>;
+/** How many of each row. A missing row counts as 0 (or as its `min`). Rows of the app, such as `rooms`, use their own id. */
+export type GuestCounts = Partial<Record<GuestCategoryId | (string & {}), number>>;
 
 /** One row of the GuestPicker panel. */
 export interface GuestCategory {
-  /** Which kind of guest the row counts. */
-  id: GuestCategoryId;
+  /** Which kind of guest the row counts. Another id (`"rooms"`, `"beds"`) makes a row of the app: give it `label` and `unit`. */
+  id: GuestCategoryId | (string & {});
   /** Name of the row. Default from the locale messages ("Adults", "Children", "Infants", "Pets"). */
   label?: string;
   /** Short text under the name, e.g. "Ages 13 or above". Default from the locale messages. */
   description?: string;
+  /** Word for the summary of a row of the app, singular and plural: `{ one: "room", other: "rooms" }`. The four guest kinds take it from the locale messages. */
+  unit?: { one: string; other: string };
   /** Fewest allowed. Default 1 for adults, 0 for the others. */
   min?: number;
   /** Most allowed for this row. Default 16 for adults, 15 for children, 5 for infants and pets. */
   max?: number;
   /** Whether the row counts toward `maxTotal`. Default `true` for adults and children, `false` for infants and pets. */
   countsTowardTotal?: boolean;
+  /** Whether adding one brings an adult along (with `requireAdult`). Default `true` for children, infants and pets, `false` for adults and rows of the app. */
+  needsAdult?: boolean;
 }
 
 /** Props for the GuestPicker component. */

@@ -11,6 +11,7 @@ import {
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import styles from "./ChoiceCard.module.css";
+import { inlineKey } from "../../lib/direction";
 
 export type ChoiceCardMode = "single" | "multiple";
 
@@ -108,6 +109,7 @@ export function ChoiceCardGroup({
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const key = inlineKey(e);
     const keys = [
       "ArrowRight",
       "ArrowLeft",
@@ -116,7 +118,7 @@ export function ChoiceCardGroup({
       "Home",
       "End",
     ];
-    if (!keys.includes(e.key)) return;
+    if (!keys.includes(key)) return;
     const root = groupRef.current;
     if (!root) return;
     const cards = Array.from(
@@ -128,9 +130,9 @@ export function ChoiceCardGroup({
     e.preventDefault();
     const current = cards.indexOf(e.target as HTMLButtonElement);
     let next: number;
-    if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = cards.length - 1;
-    else if (e.key === "ArrowRight" || e.key === "ArrowDown")
+    if (key === "Home") next = 0;
+    else if (key === "End") next = cards.length - 1;
+    else if (key === "ArrowRight" || key === "ArrowDown")
       next = current < 0 ? 0 : (current + 1) % cards.length;
     else next = current < 0 ? 0 : (current - 1 + cards.length) % cards.length;
     const target = cards[next];

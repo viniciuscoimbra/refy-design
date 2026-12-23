@@ -6,6 +6,7 @@
       "Use it when the order is the point: priorities, the steps of a plan, the songs of a playlist, the columns of a board.",
       "Pass `items` in the current order, each with `id` and `label`, and save the new order from `onReorder`, which also says `from` and `to`.",
       "People drag the handle with the mouse, a finger or a pen; a line marks where the item lands, and the list scrolls near its edge.",
+      "Without dragging, tap the handle to pick the item up and tap another handle to drop it in that place; tapping the same handle again drops it where it is.",
       "With the keyboard the handle is a button: Space or Enter picks the item up, the arrows move it, Space or Enter drops it and Escape puts it back. Each step is announced.",
       "Mark items that must stay put with `disabled`; draw richer rows with `renderItem`. Use `orientation=\"horizontal\"` for a row of tabs or columns."
     ],
@@ -87,12 +88,6 @@
           "description": "Turns off reordering for the whole list."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -145,6 +140,63 @@
           "type": "MouseEventHandler<HTMLUListElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SortableItem",
+      "description": "One item in a SortableList.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id. The new order comes back as items in `onReorder`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name shown and read aloud: \"Reorder Write the brief\", \"moved to position 3 of 8\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Second line under the label."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "The item cannot be picked up. Other items can still move past it."
+        }
+      ]
+    },
+    {
+      "name": "SortableListOrientation",
+      "values": [
+        "\"vertical\"",
+        "\"horizontal\""
+      ]
+    },
+    {
+      "name": "SortableMove",
+      "description": "Where an item went: indexes from 0, in the order before the move.",
+      "fields": [
+        {
+          "name": "from",
+          "type": "number",
+          "required": true,
+          "description": "Index the item left."
+        },
+        {
+          "name": "to",
+          "type": "number",
+          "required": true,
+          "description": "Index the item now has."
         }
       ]
     }

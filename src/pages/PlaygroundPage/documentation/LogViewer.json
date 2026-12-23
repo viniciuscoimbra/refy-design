@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it for the output of a build, a deploy, a job or a server: pass `lines` as plain text, or `entries` with `level`, `time` and `group`. Thousands of lines are fine; only the ones in view are in the page.",
       "Each line shows its number and its level as a word (\"ERROR\", \"WARN\") and a color. Without `level`, it is read from the start of the text.",
+      "To show the detail of a line beside the log, pass `onLineSelect` and `selectedLine`.",
       "Set `streaming` while lines arrive. The view follows the end until the person scrolls up; then \"Jump to end\" appears. Keep it with `follow` and `onFollowChange`.",
       "Search marks every match and shows \"3 of 12\"; `Enter` and `Shift` + `Enter` move between them, opening a folded step when needed. The level buttons hide and show each level, with its count.",
       "Pass `groups` to fold lines into steps, as in a CI run. Each line can be copied, or its link (`#L12` by default, or `lineHref`).",
@@ -185,7 +186,7 @@
         },
         {
           "name": "onCopy",
-          "type": "((text: string, kind: \"line\" | \"link\") => void) | undefined",
+          "type": "((text: string, kind: \"link\" | \"line\") => void) | undefined",
           "required": false,
           "description": "Called after a line or its link is copied."
         },
@@ -196,10 +197,16 @@
           "description": "Shown when there are no lines yet."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "selectedLine",
+          "type": "number | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Number of the selected line (1 for the first), marked in the list. Use with `onLineSelect` to show its detail beside the log."
+        },
+        {
+          "name": "onLineSelect",
+          "type": "((line: number) => void) | undefined",
+          "required": false,
+          "description": "Turns on selecting a line by click, Enter or tap, and is called with its number (1 for the first, the index in `lines` or `entries` plus 1)."
         },
         {
           "name": "className",
@@ -244,12 +251,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -261,6 +262,77 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "LogEntry",
+      "description": "One line of the log.",
+      "fields": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "The text of the line. ANSI color codes (as printed by a terminal) become theme colors."
+        },
+        {
+          "name": "level",
+          "type": "LogLevel",
+          "required": false,
+          "description": "Level of the line. Shown as a word and a color; when missing, it is read from the start of the text (\"ERROR\", \"[warn]\")."
+        },
+        {
+          "name": "time",
+          "type": "Date | number | string",
+          "required": false,
+          "description": "When the line was written. Shown in the page locale when `showTimestamps` is on."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "description": "Id of the group (step) the line belongs to, from `groups`."
+        }
+      ]
+    },
+    {
+      "name": "LogGroup",
+      "description": "A step that folds its lines away, as in a CI run.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id that the lines point to in `group`."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Title of the step, e.g. \"Install dependencies\"."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the step starts open. Default `true`."
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "required": false,
+          "description": "Short text at the end of the step's header, e.g. \"12s\"."
+        }
+      ]
+    },
+    {
+      "name": "LogLevel",
+      "values": [
+        "\"debug\"",
+        "\"info\"",
+        "\"warn\"",
+        "\"error\""
       ]
     }
   ],
@@ -294,6 +366,12 @@
       "label": "Wrapped lines",
       "description": "",
       "code": "import { LogViewer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof LogViewer>,\n    | 'label'\n    | 'entries'\n    | 'groups'\n    | 'height'\n    | 'defaultWrap'\n    | 'showTimestamps'\n    | 'defaultLevels'\n  > = {\n    label: 'Build log',\n    entries: [\n      {\n        level: 'info',\n        text: 'Starting the build of the documentation site with the default theme and every locale enabled',\n      },\n      { level: 'debug', text: 'Reading the configuration file' },\n      {\n        level: 'warn',\n        text: 'The image docs/hero.png is 2.4 MB; images over 1 MB slow down the first visit on mobile connections. Consider compressing it.',\n      },\n      {\n        level: 'error',\n        text: 'Error: the page /guides/start links to /guides/setup, which does not exist. Fix the link or add the page before publishing.',\n      },\n      { level: 'info', text: 'Build finished with 1 error and 1 warning' },\n    ],\n    groups: undefined,\n    height: 360,\n    defaultWrap: true,\n    showTimestamps: false,\n    defaultLevels: ['info', 'warn', 'error'],\n  };\n  return <LogViewer {...args} />;\n}"
+    },
+    {
+      "id": "LinhaSelecionavel",
+      "label": "Selectable line",
+      "description": "",
+      "code": "import type { LogEntry } from '@refy-design/web';\nimport { LogViewer } from '@refy-design/web';\nimport { useState } from 'react';\nconst templates: Pick<LogEntry, 'level' | 'text'>[] = [\n  { level: 'info', text: 'GET /api/orders 200 in 42ms' },\n  { level: 'debug', text: 'cache hit for key orders:list' },\n  { level: 'info', text: 'POST /api/checkout 201 in 118ms' },\n  { level: 'warn', text: 'Slow query on orders (812ms)' },\n  { level: 'info', text: 'GET /api/products 200 in 35ms' },\n  { level: 'error', text: 'Error: connection reset by the payment service' },\n];\nconst start = Date.UTC(2026, 10, 20, 14, 2, 0);\nconst at = (second: number) => new Date(start + second * 1000);\nconst serverLine = (i: number): LogEntry => ({\n  ...templates[i % templates.length],\n  time: at(i),\n});\nfunction SelectDemo() {\n  const lines = Array.from({ length: 40 }, (_, i) => serverLine(i));\n  const [selected, setSelected] = useState<number | undefined>(6);\n  const entry = selected ? lines[selected - 1] : undefined;\n  return (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <LogViewer\n        label=\"Server log\"\n        entries={lines}\n        height={260}\n        selectedLine={selected}\n        onLineSelect={setSelected}\n      />\n      <p style={{ margin: 0 }}>\n        {entry ? `Line ${selected}: ${entry.level} ${entry.text}` : 'Choose a line'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <SelectDemo />;\n}"
     }
   ],
   "tokens": [

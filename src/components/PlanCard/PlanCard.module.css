@@ -24,6 +24,20 @@
   );
 }
 
+/* Capa: encosta nas bordas do cartão, por cima do padding. */
+.media {
+  margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-4);
+  border-radius: var(--radius-lg-token) var(--radius-lg-token) 0 0;
+  overflow: hidden;
+}
+.media img,
+.media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ===== Tag (Plano atual / Recomendado) ===== */
 .tag {
   position: absolute;

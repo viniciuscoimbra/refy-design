@@ -73,12 +73,6 @@
           "description": "Value scale (default: \"md\")."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -125,12 +119,6 @@
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -156,12 +144,6 @@
           "description": "Content shown by the component."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -204,12 +186,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -221,6 +197,55 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "StatDelta",
+      "description": "Delta/variação exibida ao lado do valor.",
+      "fields": [
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Texto do delta. Ex.: \"+12%\" ou \"-3 pts\"."
+        },
+        {
+          "name": "trend",
+          "type": "StatTrend",
+          "required": true,
+          "description": "Direção da seta."
+        },
+        {
+          "name": "sentiment",
+          "type": "StatDeltaSentiment",
+          "required": false,
+          "description": "Cor semântica. Padrão derivado da direção: up → positive, down → negative. Use \"neutral\" (ou inverta) quando subir NÃO é bom (ex.: custo)."
+        }
+      ]
+    },
+    {
+      "name": "StatDeltaSentiment",
+      "values": [
+        "\"positive\"",
+        "\"negative\"",
+        "\"neutral\""
+      ]
+    },
+    {
+      "name": "StatSize",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
+      ]
+    },
+    {
+      "name": "StatTrend",
+      "values": [
+        "\"up\"",
+        "\"down\""
       ]
     }
   ],
@@ -261,6 +286,25 @@
     "state": "experimental",
     "gaps": [
       "Sem teste de interação marcado"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A dashboard with four numbers: monthly revenue, orders, average order value and new customers, each with the change against the previous month.",
+      "A goal card showing how much of an R$ 50,000 target has been sold.",
+      "A website summary: visits today, a falling bounce rate (good news) and average time on page."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

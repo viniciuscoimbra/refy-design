@@ -7,7 +7,8 @@
       "Always give it a `label`. Use `hint` for the format expected (\"Only numbers\"), and `error` to say what is wrong and how to fix it.",
       "Set the right `type` (`email`, `url`, `tel`, `number`): the mobile keyboard changes with it.",
       "For a password, use `type=\"password\"`: the browser hides the characters and can offer to save it.",
-      "Use `prefix` and `suffix` for fixed parts, such as a currency symbol or a domain."
+      "Use `prefix` and `suffix` for fixed parts, such as a currency symbol or a domain.",
+      "For a value people copy, such as an invite link or an API key, set `readOnly` and `copyable`; on mobile, copy in `onCopy`."
     ],
     "alternatives": [
       "Several lines of text: Textarea.",
@@ -67,6 +68,12 @@
           "description": "Fixed content on the right (icon or suffix)."
         },
         {
+          "name": "onValueChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": "Receives the typed text. `onChange` keeps receiving the native event."
+        },
+        {
           "name": "block",
           "defaultValue": "true",
           "type": "boolean | undefined",
@@ -74,10 +81,35 @@
           "description": ""
         },
         {
+          "name": "copyable",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows a copy button at the end of the field that copies the value to the clipboard."
+        },
+        {
+          "name": "onCopy",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the value when the copy button is pressed."
+        },
+        {
           "name": "disabled",
           "type": "boolean | undefined",
           "required": false,
           "description": "Disables interaction."
+        },
+        {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
         },
         {
           "name": "type",
@@ -90,12 +122,6 @@
           "type": "string | number | readonly string[] | undefined",
           "required": false,
           "description": "Value in controlled state."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
         },
         {
           "name": "className",
@@ -149,7 +175,7 @@
           "name": "onChange",
           "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
           "required": false,
-          "description": "Callback called when the value changes."
+          "description": "Native change event: read `event.target.value`. `onValueChange` receives the value directly."
         },
         {
           "name": "onKeyDown",
@@ -164,14 +190,39 @@
           "description": "Activation callback."
         },
         {
+          "name": "autoComplete",
+          "type": "HTMLInputAutoCompleteAttribute | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Maximum number of characters the field accepts."
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Minimum number of characters for the field to be valid."
+        },
+        {
           "name": "placeholder",
           "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
           "required": false,
           "description": ""
         }
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "InputPadrao",
@@ -208,6 +259,12 @@
       "label": "Prefix and font",
       "description": "Prefix color and field font come from `--input-prefix-color` and `--field-font-family`.",
       "code": "import { Input } from '@refy-design/web';\nimport { ThemeProvider } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst SearchIcon = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.8}\n    strokeLinecap=\"round\"\n  >\n    <circle cx=\"11\" cy=\"11\" r=\"7\" />\n    <path d=\"m21 21-4.3-4.3\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Input>, 'label' | 'placeholder' | 'block'> = {\n    label: 'Workspace name',\n    placeholder: 'Example team',\n    block: true,\n  };\n  return (\n    <ThemeProvider\n      theme={{\n        name: 'Search field',\n        tokens: {\n          '--input-prefix-color': 'var(--ink-4)',\n          '--field-font-family': 'system-ui, sans-serif',\n        },\n      }}\n    >\n      <div data-testid=\"input-measures\">\n        <Input\n          {...args}\n          label=\"Search\"\n          prefix={SearchIcon}\n          placeholder=\"Bikes, sofas, phones\"\n        />\n      </div>\n    </ThemeProvider>\n  );\n}"
+    },
+    {
+      "id": "Copiar",
+      "label": "Copy button",
+      "description": "",
+      "code": "import { Input } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Input>,\n    'label' | 'placeholder' | 'block' | 'defaultValue' | 'readOnly' | 'copyable'\n  > = {\n    label: 'Invite link',\n    placeholder: 'Example team',\n    block: true,\n    defaultValue: 'https://app.example.com/invite/8F2K-QX',\n    readOnly: true,\n    copyable: true,\n  };\n  return <Input {...args} />;\n}"
     }
   ],
   "tokens": [
@@ -234,5 +291,47 @@
   ],
   "maturity": {
     "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "Contact form: required name, email validated on blur with an error message, phone, and a Send button disabled until name and email are valid.",
+      "A search field with a magnifier icon on the left and a clear button when there is text, and below it a fruit list filtered as the person types.",
+      "Address form: postal code (CEP) in the 00000-000 format, street, a number that accepts only digits, an optional complement with help text, and a summary below that updates as the person types."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Before the fixes found by the batch 1 test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Before the fixes found by the batch 1 test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "After the fixes found by the batch 1 test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
+    ]
   }
 }

@@ -14,6 +14,12 @@ export interface Question {
 export interface QuestionnaireCoreProps {
   questions: Question[];
   onSubmit: (answers: Record<string, string>) => void;
+  /** Answers by question id (controlled). Keep them in your state to bring back a half-filled questionnaire. */
+  value?: Record<string, string>;
+  /** Answers already filled when it opens (uncontrolled), such as a draft saved earlier. */
+  defaultValue?: Record<string, string>;
+  /** Called on every answer with all the answers so far, so you can save a draft. */
+  onChange?: (answers: Record<string, string>) => void;
 }
 
 export interface GuidedTourAction {

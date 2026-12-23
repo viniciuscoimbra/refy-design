@@ -5,7 +5,7 @@
 
 .card {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   z-index: var(--z-popover);
   width: 280px;
   padding: var(--space-4);

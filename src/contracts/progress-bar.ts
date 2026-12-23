@@ -20,4 +20,8 @@ export interface ProgressBarCoreProps {
    * a animação para (trilha preenchida a meia opacidade).
    */
   indeterminate?: boolean;
+  /** Texto visível acima da barra, à esquerda; vira também o nome acessível. */
+  label?: string;
+  /** Mostra a porcentagem acima da barra, à direita. Some quando `indeterminate`. */
+  showValue?: boolean;
 }

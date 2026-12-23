@@ -5,7 +5,9 @@
     "howToUse": [
       "Use it at the top of each app page: where the person is, search, and the global actions.",
       "Show the path in `crumbs`, open the search in `onSearchClick`, and switch views with `tabs` or `segments`.",
-      "Put NotificationBell, HelpMenu and UserMenu in `actions`."
+      "Put NotificationBell, HelpMenu and UserMenu in `actions`.",
+      "Put your product's logo or name in `logo` (an image, an SVG or text); `brand` only knows the refy brand.",
+      "With no search, tabs or segments, use `composition=\"plain\"`."
     ],
     "alternatives": [
       "The title and actions of one page: PageHeader."
@@ -53,6 +55,12 @@
           "description": ""
         },
         {
+          "name": "logo",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Your product's logo or name in place of the refy brand: an `<img>`, an SVG or text. Hidden with `showBrand={false}`."
+        },
+        {
           "name": "showBrand",
           "defaultValue": "true",
           "type": "boolean | undefined",
@@ -64,7 +72,7 @@
           "defaultValue": "\"search\"",
           "type": "TopbarComposition | undefined",
           "required": false,
-          "description": ""
+          "description": "What sits in the middle of the bar: `search` (default) the search button, `tabs` the `tabs`, `dense` a compact bar with `segments`, `plain` nothing, only brand, `leading`, crumbs and `actions`."
         },
         {
           "name": "searchPlaceholder",
@@ -149,6 +157,104 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "BrandLogoBrand",
+      "values": [
+        "\"refy\""
+      ]
+    },
+    {
+      "name": "Crumb",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SegmentedOption",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "TabItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "badge",
+          "type": "string | number",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"complete\" | \"warning\"",
+          "required": false,
+          "description": "Estado da parte representada pela aba."
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "TopbarComposition",
+      "values": [
+        "\"search\"",
+        "\"tabs\"",
+        "\"dense\"",
+        "\"plain\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Padrao",
@@ -173,13 +279,26 @@
       "label": "Responsive",
       "description": "A narrow container proves the Topbar's local response, without depending on the documentation viewport.",
       "code": "import { Topbar } from '@refy-design/web';\nimport { UserMenu } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ minHeight: 320 }}>\n      <Topbar\n        brand=\"refy\"\n        crumbs={[{ label: 'Portfolio' }, { label: 'Activities scheduled this week' }]}\n        onSearchClick={() => {}}\n        actions={\n          <UserMenu\n            user={{ name: 'Ana Silva', email: 'ana@example.com', initials: 'AS' }}\n            compact\n          />\n        }\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Simples",
+      "label": "Plain",
+      "description": "`composition=\"plain\"`: no search, tabs or segments, only brand, crumbs and actions.",
+      "code": "import { Topbar } from '@refy-design/web';\nimport { UserMenu } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Topbar\n      brand=\"refy\"\n      composition=\"plain\"\n      crumbs={[{ label: 'Settings' }]}\n      actions={\n        <UserMenu\n          user={{ name: 'João Mendes', email: 'joao@example.com', initials: 'JM' }}\n          compact\n        />\n      }\n    />\n  );\n}"
+    },
+    {
+      "id": "LogoProprio",
+      "label": "Own logo",
+      "description": "",
+      "code": "import { Topbar } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Topbar logo=\"Acme Docs\" composition=\"plain\" crumbs={[{ label: 'Settings' }]} />\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

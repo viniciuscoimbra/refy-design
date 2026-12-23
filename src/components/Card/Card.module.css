@@ -19,6 +19,9 @@
 .p-md {
   padding: var(--card-padding, var(--space-5));
 }
+.p-lg {
+  padding: var(--space-8);
+}
 .e0 {
   box-shadow: none;
 }
@@ -133,7 +136,7 @@
   flex-shrink: 0;
 }
 .action {
-  margin-left: auto;
+  margin-inline-start: auto;
   flex-shrink: 0;
 }
 

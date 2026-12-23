@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it when the main action of the screen has three to five variants: new note, new photo, new list.",
       "List them in `actions` with short labels, and give the closed button a `label` (\"Create\").",
-      "Handle the choice in `onSelect`."
+      "Handle the choice in `onSelect`.",
+      "`placement=\"bottom-end\"` fixes it to the lower corner of the screen."
     ],
     "alternatives": [
       "Only one action: Fab.",
@@ -89,10 +90,60 @@
           "description": ""
         },
         {
+          "name": "placement",
+          "defaultValue": "\"inline\"",
+          "type": "\"inline\" | \"bottom-end\" | \"bottom-start\" | undefined",
+          "required": false,
+          "description": "`inline` (default): stays where it is placed. `bottom-end` and `bottom-start`: fixed to a bottom corner of the screen, above the safe area, and does not scroll with the content."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
           "description": "Extra CSS class."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "FabMenuAction",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"danger\"",
+          "required": false,
+          "description": "\"danger\" marks a destructive action, in red."
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "required": false
         }
       ]
     }
@@ -133,7 +184,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

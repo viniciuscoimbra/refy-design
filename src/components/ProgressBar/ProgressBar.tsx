@@ -1,5 +1,7 @@
 import type { ProgressBarCoreProps } from "../../contracts/progress-bar";
+import { useId } from "react";
 import type { HTMLAttributes } from "react";
+import { useLocale } from "../../lib/locale";
 import { cn } from "../../lib/cn";
 import styles from "./ProgressBar.module.css";
 
@@ -22,6 +24,10 @@ Exposes `aria-busy` and omits `aria-valuenow`. With `prefers-reduced-motion`
 the animation stops (track filled at half opacity).
    */
   indeterminate?: boolean;
+  /** Visible text above the bar, on the left; also becomes the accessible name. */
+  label?: string;
+  /** Shows the percentage above the bar, on the right. Hidden when `indeterminate`. */
+  showValue?: boolean;
 }
 
 /** Barra de progresso horizontal (uso de créditos, consumo por projeto). */
@@ -30,13 +36,19 @@ export function ProgressBar({
   tone = "primary",
   size = "md",
   indeterminate = false,
+  label,
+  showValue = false,
   className,
   ...rest
 }: ProgressBarProps) {
   const pct = Math.max(0, Math.min(100, value));
-  return (
+  const locale = useLocale();
+  const labelId = useId();
+  const withHeader = Boolean(label) || (showValue && !indeterminate);
+  const bar = (
     <div
-      className={cn(styles.track, styles[size], className)}
+      className={cn(styles.track, styles[size], !withHeader && className)}
+      aria-labelledby={label && !rest["aria-label"] ? labelId : undefined}
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}
@@ -47,6 +59,20 @@ export function ProgressBar({
         className={cn(styles.fill, styles[tone], indeterminate && styles.indeterminate)}
         style={indeterminate ? undefined : { transform: `scaleX(${pct / 100})` }}
       />
+    </div>
+  );
+  if (!withHeader) return bar;
+  return (
+    <div className={cn(styles.labeled, className)}>
+      <div className={styles.header}>
+        {label && <span id={labelId} className={styles.label}>{label}</span>}
+        {showValue && !indeterminate && (
+          <span className={styles.value} aria-hidden="true">
+            {new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(pct / 100)}
+          </span>
+        )}
+      </div>
+      {bar}
     </div>
   );
 }

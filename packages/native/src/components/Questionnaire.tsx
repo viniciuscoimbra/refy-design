@@ -14,10 +14,11 @@ export interface QuestionnaireProps extends QuestionnaireCoreProps {
 }
 
 /** Uma pergunta por vez, com progresso, obrigatoriedade e revisão depois do envio. Mesmo fluxo da web. */
-export function Questionnaire({ questions, onSubmit, style }: QuestionnaireProps) {
+export function Questionnaire({ questions, onSubmit, value, defaultValue, onChange, style }: QuestionnaireProps) {
   const t = useRefy();
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [internalAnswers, setInternalAnswers] = useState<Record<string, string>>(defaultValue ?? {});
+  const answers = value ?? internalAnswers;
   const [error, setError] = useState("");
   const [complete, setComplete] = useState(false);
   const gap = t.size("--space-4", 16);
@@ -32,8 +33,10 @@ export function Questionnaire({ questions, onSubmit, style }: QuestionnaireProps
       </View>
     );
   }
-  const update = (value: string) => {
-    setAnswers((current) => ({ ...current, [question.id]: value }));
+  const update = (answer: string) => {
+    const next = { ...answers, [question.id]: answer };
+    if (value === undefined) setInternalAnswers(next);
+    onChange?.(next);
     setError("");
   };
   const submit = () => {

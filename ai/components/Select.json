@@ -68,16 +68,52 @@
           "description": ""
         },
         {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text of a first empty option, shown while nothing is chosen, such as \"Choose\". With `required`, the form refuses it."
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": "Receives the chosen option value. `onChange` keeps receiving the native event."
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "required": true,
           "description": "Content shown by the component."
         },
         {
+          "name": "autoComplete",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
           "name": "disabled",
           "type": "boolean | undefined",
           "required": false,
           "description": "Disables interaction."
+        },
+        {
+          "name": "form",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the form this control belongs to, so a button outside the <form> still submits it."
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
         },
         {
           "name": "value",
@@ -89,13 +125,7 @@
           "name": "onChange",
           "type": "ChangeEventHandler<HTMLSelectElement, HTMLSelectElement> | undefined",
           "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "Native change event: read `event.target.value`. `onValueChange` receives the value directly."
         },
         {
           "name": "className",
@@ -154,6 +184,7 @@
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "SelectPadrao",
@@ -186,6 +217,12 @@
       "code": "import { Select } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Select>, 'label' | 'block'> = {\n    label: 'Role',\n    block: true,\n  };\n  return (\n    <Select {...args} error=\"Select an available role.\" defaultValue=\"\">\n      <option value=\"\">Select a role</option>\n      <option>Member</option>\n    </Select>\n  );\n}"
     },
     {
+      "id": "ComPlaceholder",
+      "label": "With placeholder",
+      "description": "A first empty option asks for a choice; with `required`, the form refuses it.",
+      "code": "import { Select } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Select>, 'label' | 'block'> = {\n    label: 'Role',\n    block: true,\n  };\n  return (\n    <Select {...args} label=\"State\" placeholder=\"Choose\" required>\n      <option value=\"SP\">São Paulo</option>\n      <option value=\"RJ\">Rio de Janeiro</option>\n    </Select>\n  );\n}"
+    },
+    {
       "id": "DescricoesAssociadas",
       "label": "Linked descriptions",
       "description": "Descriptions from the consumer are kept with the field's help and validation.",
@@ -197,6 +234,57 @@
     "state": "experimental",
     "gaps": [
       "O teste de interação não roda o axe"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A required state (UF) selector, showing 'Choose' before a choice is made.",
+      "Two chained selectors: country and then city, and the cities change with the country.",
+      "Sort a product list by price or by name with a selector, and the list reorders."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Before the fixes found by this test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Before the fixes found by this test",
+        "passed": 5,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Page title with a loose font size (20 px), outside the theme",
+            "count": 3
+          },
+          {
+            "text": "Native button instead of Button",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "After the fixes found by this test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

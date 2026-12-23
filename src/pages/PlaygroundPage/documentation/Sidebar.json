@@ -111,7 +111,7 @@
           "name": "accountMenu",
           "type": "MenuEntry[] | undefined",
           "required": false,
-          "description": "Account menu items (opens above the footer). Default: Profile/Settings/Sign out."
+          "description": "Items of the menu that opens when the user clicks the account in the footer (opens upward). Without it, the menu shows Profile, Settings and Sign out, with ids `profile`, `settings` and `logout` sent to `onAccountSelect`."
         },
         {
           "name": "onAccountSelect",
@@ -137,7 +137,7 @@
           "defaultValue": "false",
           "type": "boolean | undefined",
           "required": false,
-          "description": "Starts collapsed."
+          "description": "Starts collapsed to icons only (`compact` mode). The user expands and collapses it with the button at the top; use `mode` + `onModeChange` to control it from outside."
         },
         {
           "name": "mode",
@@ -162,6 +162,179 @@
           "type": "((item: SidebarNavItem) => void) | undefined",
           "required": false,
           "description": ""
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "MenuEntry",
+      "description": "Item acionável, separador ou rótulo de seção.",
+      "variants": [
+        [
+          {
+            "name": "type",
+            "type": "\"item\"",
+            "required": false
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "description": "Supporting line under the name, as in the product panels of a NavigationMenu."
+          },
+          {
+            "name": "icon",
+            "type": "ReactNode",
+            "required": false
+          },
+          {
+            "name": "shortcut",
+            "type": "string",
+            "required": false,
+            "description": "Atalho exibido em `kbd` à direita."
+          },
+          {
+            "name": "meta",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Metadado simples à direita, sem semântica de atalho."
+          },
+          {
+            "name": "danger",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "tone",
+            "type": "\"danger\"",
+            "required": false,
+            "description": "\"danger\" marks a destructive item, in red."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "onSelect",
+            "type": "() => void",
+            "required": false
+          }
+        ],
+        [
+          {
+            "name": "type",
+            "type": "\"separator\"",
+            "required": true
+          }
+        ],
+        [
+          {
+            "name": "type",
+            "type": "\"label\"",
+            "required": true
+          },
+          {
+            "name": "label",
+            "type": "ReactNode",
+            "required": true
+          }
+        ]
+      ]
+    },
+    {
+      "name": "SidebarMode",
+      "values": [
+        "\"expanded\"",
+        "\"rail\"",
+        "\"compact\""
+      ]
+    },
+    {
+      "name": "SidebarNavGroup",
+      "fields": [
+        {
+          "name": "section",
+          "type": "string",
+          "required": false,
+          "description": "Título do grupo (some quando colapsado)."
+        },
+        {
+          "name": "items",
+          "type": "SidebarNavItem[]",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SidebarNavItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "badge",
+          "type": "string | number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Workspace",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "description": "Papel/plano exibido em mono (ex.: \"Workspace · Pro\")."
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "required": true
         }
       ]
     }
@@ -203,7 +376,8 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

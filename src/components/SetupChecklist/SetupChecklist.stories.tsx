@@ -30,7 +30,7 @@ const actions: Record<string, string> = {
 };
 
 /** A step's main action finishes it: the list moves to the next step and announces the progress. */
-function Guide({ initialDone = ["email", "business"], type, collapsed }: { initialDone?: string[]; type?: "single" | "multiple"; collapsed?: boolean }) {
+function Guide({ initialDone = ["email", "business"], type, collapsed, countMode }: { initialDone?: string[]; type?: "single" | "multiple"; collapsed?: boolean; countMode?: "done" | "remaining" }) {
   const [done, setDone] = useState<string[]>(initialDone);
   const [open, setOpen] = useState<string[]>(() => {
     const next = steps.find((step) => !initialDone.includes(step.id));
@@ -60,6 +60,7 @@ function Guide({ initialDone = ["email", "business"], type, collapsed }: { initi
   }
   return (
     <SetupChecklist
+      countMode={countMode}
       title="Set up your account"
       description="Finish these steps to start accepting payments."
       items={items}
@@ -95,3 +96,5 @@ export const Simples: Story = {
     ],
   },
 };
+
+export const QuantasFaltam: Story = { name: "How many are left", render: () => <Guide countMode="remaining" initialDone={["email"]} /> };

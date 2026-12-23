@@ -16,3 +16,5 @@ type Story = StoryObj<typeof AudioPlayer>;
 
 export const Padrao: Story = { name: "Default" };
 export const SemCapa: Story = { name: "Without artwork", args: { artwork: undefined, description: "Voice note from Bruno" } };
+
+export const Velocidade: Story = { name: "With speed", args: { playbackRates: [1, 1.5, 2] } };

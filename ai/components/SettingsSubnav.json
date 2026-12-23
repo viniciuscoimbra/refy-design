@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it on the left of a settings screen, to move between its areas: Profile, Team, Billing, Security.",
       "Split long lists with `groups`, and mark the area open with `activeHref`.",
-      "Pass your router's link in `renderLink`, so the navigation does not reload the page."
+      "Pass your router's link in `renderLink`, so the navigation does not reload the page.",
+      "Without routes, pass `onChange` with `defaultActiveHref`: the click marks the area and you show its panel."
     ],
     "alternatives": [
       "Steps that must be followed in order: WizardStepper.",
@@ -52,6 +53,12 @@
           "description": "`href` of the active item (gets `aria-current=\"page\"`)."
         },
         {
+          "name": "defaultActiveHref",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Initial active item when uncontrolled: a click changes it on its own."
+        },
+        {
           "name": "label",
           "type": "string | undefined",
           "required": false,
@@ -70,10 +77,93 @@
           "description": "Fired on any item click (besides navigation)."
         },
         {
+          "name": "onChange",
+          "type": "((href: string, item: SettingsSubnavItem) => void) | undefined",
+          "required": false,
+          "description": "Switches sections on the same screen: with it, a click does not follow the link (Ctrl/Cmd-click still opens it), marks the item active and returns its `href`. Use with `activeHref` or `defaultActiveHref`."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
           "description": "Extra CSS class."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SettingsSubnavGroup",
+      "description": "Grupo de subpáginas com título opcional (ex.: \"Pessoal\", \"Workspace\").",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "SettingsSubnavItem[]",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SettingsSubnavItem",
+      "description": "Uma subpágina do menu secundário.",
+      "fields": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Linha secundária opcional (ex.: \"Perfil, senha, 2FA\")."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Ícone opcional via ReactNode (não bundleamos ícones)."
+        }
+      ]
+    },
+    {
+      "name": "SettingsSubnavLinkProps",
+      "description": "Props que o link padrão (ou o `renderLink` injetado) recebe prontas.",
+      "fields": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "aria-current",
+          "type": "\"page\"",
+          "required": false
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLAnchorElement>",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
         }
       ]
     }
@@ -102,13 +192,20 @@
       "label": "Injected renderLink (router)",
       "description": "Injectable `renderLink`, here simulating a router Link that intercepts navigation and switches the active item by state (same signature as Next `<Link>`).",
       "code": "import { SettingsSubnav } from '@refy-design/web';\nimport type { SettingsSubnavGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst GROUPS: SettingsSubnavGroup[] = [\n  {\n    title: 'Personal',\n    items: [\n      { href: '#account', label: 'Account', description: 'Profile, password, 2FA' },\n      {\n        href: '#general',\n        label: 'Overall',\n        description: 'Language, theme, notifications',\n      },\n    ],\n  },\n  {\n    title: 'Workspace',\n    items: [\n      { href: '#workspace', label: 'Workspace', description: 'Name, domain, logo' },\n      { href: '#team', label: 'Team', description: 'Members and roles' },\n      { href: '#projects', label: 'Projects', description: 'Team work areas' },\n      { href: '#billing', label: 'Billing', description: 'Plan, payment, invoices' },\n    ],\n  },\n  {\n    title: 'Integrations',\n    items: [\n      { href: '#connectors', label: 'Connectors', description: 'External apps' },\n      { href: '#api', label: 'API & Webhooks', description: 'Keys and endpoints' },\n    ],\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof SettingsSubnav>, 'groups'> = {\n    groups: GROUPS,\n  };\n  const [active, setActive] = useState('#account');\n  return (\n    <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>\n      <div\n        style={{\n          width: 220,\n          padding: 16,\n          background: 'var(--surface-2)',\n          borderRadius: 8,\n        }}\n      >\n        <SettingsSubnav\n          {...args}\n          activeHref={active}\n          renderLink={(item, p) => (\n            <a\n              {...p}\n              onClick={(e) => {\n                e.preventDefault();\n                setActive(item.href);\n              }}\n            />\n          )}\n        />\n      </div>\n      <code\n        style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--ink-2)' }}\n      >\n        current route: {active}\n      </code>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "SecoesSemRota",
+      "label": "Sections without routes",
+      "description": "Sections on one screen, without routes: `onChange` marks the item and returns its `href`.",
+      "code": "import { SettingsSubnav } from '@refy-design/web';\nimport type { SettingsSubnavGroup } from '@refy-design/web';\nimport { useState } from 'react';\nconst GROUPS: SettingsSubnavGroup[] = [\n  {\n    title: 'Personal',\n    items: [\n      { href: '#account', label: 'Account', description: 'Profile, password, 2FA' },\n      {\n        href: '#general',\n        label: 'Overall',\n        description: 'Language, theme, notifications',\n      },\n    ],\n  },\n  {\n    title: 'Workspace',\n    items: [\n      { href: '#workspace', label: 'Workspace', description: 'Name, domain, logo' },\n      { href: '#team', label: 'Team', description: 'Members and roles' },\n      { href: '#projects', label: 'Projects', description: 'Team work areas' },\n      { href: '#billing', label: 'Billing', description: 'Plan, payment, invoices' },\n    ],\n  },\n  {\n    title: 'Integrations',\n    items: [\n      { href: '#connectors', label: 'Connectors', description: 'External apps' },\n      { href: '#api', label: 'API & Webhooks', description: 'Keys and endpoints' },\n    ],\n  },\n];\nexport function Example() {\n  const [section, setSection] = useState('#account');\n  return (\n    <div style={{ display: 'flex', gap: 24, maxWidth: '100%' }}>\n      <div style={{ width: 240 }}>\n        <SettingsSubnav\n          groups={GROUPS}\n          defaultActiveHref=\"#account\"\n          onChange={setSection}\n        />\n      </div>\n      <p role=\"status\">\n        Panel:{' '}\n        {\n          GROUPS.flatMap((group) => group.items).find((item) => item.href === section)\n            ?.label\n        }\n      </p>\n    </div>\n  );\n}"
     }
   ],
   "tokens": [],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "Sem teste de interação marcado",
+      "Sem teste de IA no modelo forte"
     ]
   }
 }

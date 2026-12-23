@@ -224,3 +224,14 @@ Na mesma versão saíram mais duas coisas que a home carregava sem mostrar:
 | Sem as versões das props | 244.211 |
 
 O orçamento continua em 256.000 B. Em en a home deixa de baixar os textos de pt e de es; em es, os de pt.
+
+## Dicionário inglês fora da primeira carga, 22/12/2026
+
+Com o `AccessibilityPanel` (refy-design#21), a home em pt chegou a 256.371 B gzip, acima do orçamento. O site importava o dicionário en inteiro para a página em inglês, que não precisa dele: cada componente já traz o próprio texto em inglês. E o `LocaleProvider` das histórias puxava o mesmo objeto para o pedaço comum. O objeto completo foi para `src/lib/messages/all.ts`, que só o `LocaleProvider` e o `useMessages` importam.
+
+| Home (pt), primeira carga | JS gzip |
+|---|---:|
+| Com o `AccessibilityPanel`, antes | 256.371 |
+| Sem o dicionário en inteiro | 255.442 |
+
+O orçamento continua em 256.000 B. O texto em inglês dos componentes que a home não mostra ainda vai no pedaço comum, porque `en.ts` é um módulo só e as histórias do catálogo usam todos os textos.

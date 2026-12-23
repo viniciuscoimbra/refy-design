@@ -6,6 +6,7 @@ import { cn } from "../../lib/cn";
 import { useComponentMessages } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import styles from "./TreeView.module.css";
+import { inlineKey } from "../../lib/direction";
 
 export type { TreeNode };
 
@@ -118,6 +119,7 @@ export function TreeView({
   };
 
   const keys = (event: KeyboardEvent<HTMLUListElement>) => {
+    const key = inlineKey(event);
     onKeyDown?.(event);
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     const at = index(tabbable);
@@ -125,7 +127,7 @@ export function TreeView({
     if (!row) return;
     const isOpen = expanded.includes(row.node.id);
     const handled = () => event.preventDefault();
-    switch (event.key) {
+    switch (key) {
       case "ArrowDown": handled(); return focus(rows[at + 1]?.node.id);
       case "ArrowUp": handled(); return focus(rows[at - 1]?.node.id);
       case "Home": handled(); return focus(rows[0]?.node.id);
@@ -150,10 +152,10 @@ export function TreeView({
         return open(rows.filter((other) => other.parent === row.parent).map((other) => other.node));
       }
     }
-    if (event.key.length === 1 && /\S/.test(event.key)) {
+    if (key.length === 1 && /\S/.test(key)) {
       handled();
       const now = Date.now();
-      typed.current = { text: (now - typed.current.at < 600 ? typed.current.text : "") + event.key.toLowerCase(), at: now };
+      typed.current = { text: (now - typed.current.at < 600 ? typed.current.text : "") + key.toLowerCase(), at: now };
       const query = typed.current.text;
       const start = query.length > 1 ? at : at + 1;
       const order = [...rows.slice(start), ...rows.slice(0, start)];

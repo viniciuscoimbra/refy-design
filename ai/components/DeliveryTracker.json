@@ -5,6 +5,7 @@
     "howToUse": [
       "Use it to follow an order after checkout, as in food and parcel apps: pass `stages` in order and the id of the stage it is in now in `current`. The ids \"placed\", \"preparing\", \"out-for-delivery\", \"arriving\" and \"delivered\" get a translated label; any other id needs its own `label`.",
       "Give each stage that already happened a `time`; it shows as the hour in the page locale. Pass `timeZone` when the hours must follow the store or the customer and not the device.",
+      "For a delivery over several days, pass `stageTimeFormat` with `day` and `month` (as in `{ day: \"numeric\", month: \"short\", hour: \"numeric\", minute: \"2-digit\" }`) so each stage shows the date too.",
       "Pass `eta` with `from` and `to` for the arrival window. Set `status` to \"delayed\" with a `note` saying why, \"cancelled\" to stop at the stage reached, or \"delivered\" to close every stage and show the delivery time.",
       "Add `map` with `destination`, `courier` and `route` as [longitude, latitude]. Nothing is fetched: update the props as the courier moves. The courier and the destination are buttons that screen readers read with the distance, and a sentence under the map says the same in text.",
       "Each change of `current` or `status` is announced once to screen readers; the first render says nothing. Leave the map out on screens where the stages are enough."
@@ -110,10 +111,10 @@
           "description": "IANA time zone of the hours, such as \"America/Sao_Paulo\". Default: the device zone."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
+          "name": "stageTimeFormat",
+          "type": "DateTimeFormatOptions | undefined",
           "required": false,
-          "description": "Initial value in uncontrolled state."
+          "description": "`Intl.DateTimeFormat` options for the time of each stage, such as `{ day: \"numeric\", month: \"short\", hour: \"numeric\", minute: \"2-digit\" }` for a delivery over several days. Default: hour and minute."
         },
         {
           "name": "className",
@@ -158,12 +159,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLElement> | undefined",
           "required": false,
@@ -175,6 +170,109 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "DeliveryCoordinate",
+      "description": "A point on the map as [longitude, latitude], in degrees.",
+      "definition": "[number, number]"
+    },
+    {
+      "name": "DeliveryEta",
+      "description": "Arrival window, such as \"between 7:40 and 7:50 PM\".",
+      "fields": [
+        {
+          "name": "from",
+          "type": "Date | string",
+          "required": true,
+          "description": "Earliest arrival time."
+        },
+        {
+          "name": "to",
+          "type": "Date | string",
+          "required": true,
+          "description": "Latest arrival time."
+        }
+      ]
+    },
+    {
+      "name": "DeliveryMapData",
+      "description": "What the map shows. Everything comes from props; the component never fetches tiles or routes.",
+      "fields": [
+        {
+          "name": "destination",
+          "type": "DeliveryCoordinate",
+          "required": true,
+          "description": "Where the order goes."
+        },
+        {
+          "name": "courier",
+          "type": "DeliveryCoordinate",
+          "required": false,
+          "description": "Where the courier is now. Hidden once the order is delivered or cancelled."
+        },
+        {
+          "name": "route",
+          "type": "DeliveryCoordinate[]",
+          "required": false,
+          "description": "Path from the store to the destination, drawn as a line."
+        },
+        {
+          "name": "destinationLabel",
+          "type": "string",
+          "required": false,
+          "description": "Name of the destination read by screen readers, such as the street address. Default \"Destination\"."
+        },
+        {
+          "name": "courierLabel",
+          "type": "string",
+          "required": false,
+          "description": "Name of the courier read by screen readers, such as their first name. Default \"Courier\"."
+        }
+      ]
+    },
+    {
+      "name": "DeliveryMarker",
+      "description": "Marker of the map that was pressed.",
+      "values": [
+        "\"courier\"",
+        "\"destination\""
+      ]
+    },
+    {
+      "name": "DeliveryStage",
+      "description": "One stage of the delivery, such as \"Order placed\" or \"Out for delivery\".",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id used by `current`. The ids in `DeliveryStageId` get a translated label when `label` is empty."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Text of the stage. Default: the ready-made label of a known id, or the id itself."
+        },
+        {
+          "name": "time",
+          "type": "Date | string",
+          "required": false,
+          "description": "When the stage happened. Shown as the hour in the page language. Leave empty for stages still ahead."
+        }
+      ]
+    },
+    {
+      "name": "DeliveryTrackerStatus",
+      "description": "State of the whole delivery. \"active\" is on schedule.",
+      "values": [
+        "\"active\"",
+        "\"delayed\"",
+        "\"cancelled\"",
+        "\"delivered\""
       ]
     }
   ],
@@ -214,6 +312,12 @@
       "label": "Without map",
       "description": "",
       "code": "import { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone'\n  > = {\n    stages: [\n      { id: 'placed', label: 'Order confirmed', time: at('10:15') },\n      { id: 'preparing', label: 'Packing your items', time: at('10:40') },\n      { id: 'shipped', label: 'Handed to the carrier' },\n      { id: 'delivered' },\n    ],\n    current: 'preparing',\n    eta: { from: at('15:00'), to: at('18:00') },\n    map: undefined,\n    timeZone: zone,\n  };\n  return <DeliveryTracker {...args} />;\n}"
+    },
+    {
+      "id": "VariosDias",
+      "label": "Over several days",
+      "description": "A parcel over several days: each stage shows the day as well as the hour.",
+      "code": "import { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst eta = { from: at('19:40'), to: at('19:50') };\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone' | 'stageTimeFormat'\n  > = {\n    stages: [\n      { id: 'placed', label: 'Order confirmed', time: '2027-03-09T10:15:00-03:00' },\n      { id: 'preparing', label: 'Packed', time: '2027-03-10T16:40:00-03:00' },\n      {\n        id: 'shipped',\n        label: 'Handed to the carrier',\n        time: '2027-03-11T08:05:00-03:00',\n      },\n      { id: 'delivered' },\n    ],\n    current: 'shipped',\n    eta,\n    map: undefined,\n    timeZone: zone,\n    stageTimeFormat: {\n      day: 'numeric',\n      month: 'short',\n      hour: 'numeric',\n      minute: '2-digit',\n    },\n  };\n  return <DeliveryTracker {...args} />;\n}"
     }
   ],
   "tokens": [],

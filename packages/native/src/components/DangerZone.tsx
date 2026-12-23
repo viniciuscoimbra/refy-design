@@ -38,7 +38,7 @@ export function DangerZone({ title, children, style, ...rest }: DangerZoneProps)
 }
 
 /** Linha de ação destrutiva: o que acontece, a consequência e o botão de perigo. */
-export function DangerZoneRow({ title, description, actionLabel, onConfirm, disabled = false, style, ...rest }: DangerZoneRowProps) {
+export function DangerZoneRow({ title, description, actionLabel, onConfirm, disabled = false, actionVariant = "danger", style, ...rest }: DangerZoneRowProps) {
   const t = useRefy();
   return (
     <View {...rest} style={[{ flexDirection: "row", alignItems: "center", gap: t.pick<number>("--space-4", 16) }, style]}>
@@ -46,7 +46,7 @@ export function DangerZoneRow({ title, description, actionLabel, onConfirm, disa
         <View style={{ marginBottom: 2 }}>{renderText(title, { color: t.pick<string>("--ink-1"), fontSize: t.pick<number>("--text-sm", 13), ...t.font("--font-body", "--weight-semi") })}</View>
         {description != null && renderText(description, { color: t.pick<string>("--ink-3"), fontSize: t.pick<number>("--text-xs", 12), ...t.font("--font-body", "--weight-regular") })}
       </View>
-      <Button variant="danger" size="sm" disabled={disabled} onPress={onConfirm}>{actionLabel}</Button>
+      <Button variant={actionVariant} size="sm" disabled={disabled} onPress={onConfirm}>{actionLabel}</Button>
     </View>
   );
 }

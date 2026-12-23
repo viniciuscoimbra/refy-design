@@ -44,13 +44,13 @@
   animation: slide-right var(--motion-orientation-duration) var(--motion-ease-enter);
 }
 .bottom {
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   max-height: 85vh;
   border-top: 1px solid var(--line, var(--surface-container-high));
-  border-top-left-radius: var(--drawer-radius, 20px);
-  border-top-right-radius: var(--drawer-radius, 20px);
+  border-start-start-radius: var(--drawer-radius, 20px);
+  border-start-end-radius: var(--drawer-radius, 20px);
   box-shadow: var(--elev-5);
   animation: slide-up var(--motion-orientation-duration) var(--motion-ease-enter);
 }
@@ -112,7 +112,7 @@
 }
 /* IconButton composto — só o posicionamento é local */
 .close {
-  margin-left: auto;
+  margin-inline-start: auto;
   flex: none;
 }
 

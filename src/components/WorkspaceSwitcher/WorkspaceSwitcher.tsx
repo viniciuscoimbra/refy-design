@@ -128,12 +128,13 @@ export function WorkspaceSwitcher({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
-        aria-label={m.current(current.name)}
         onClick={() => setOpen((v) => !v)}
       >
-        <Avatar size="md" initials={current.initials} shape="square" />
+        {/* Nome sem aria-label: o texto oculto contém o nome que se vê (WCAG 2.5.3). */}
+        <span className={styles.srOnly}>{m.current(current.name)}</span>
+        <Avatar size="md" initials={current.initials} shape="square" aria-hidden="true" />
         {!compact && (
-          <span className={styles.meta}>
+          <span className={styles.meta} aria-hidden="true">
             <span className={styles.name}>{current.name}</span>
             {current.role && <span className={styles.role}>{current.role}</span>}
           </span>

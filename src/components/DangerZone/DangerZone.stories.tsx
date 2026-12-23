@@ -79,3 +79,13 @@ export const AcaoBloqueada: Story = {
 };
 
 export const Interativo: Story = { name: "Interactive", render: () => <DangerZoneExample /> };
+
+export const ArquivarEExcluir: Story = {
+  name: "Archive and delete",
+  render: () => (
+    <DangerZone style={{ maxWidth: 640 }}>
+      <DangerZoneRow title="Archive project" description="The project leaves the list. You can bring it back from Archived." actionLabel="Archive" actionVariant="secondary" />
+      <DangerZoneRow title="Delete project" description="Deletes the project and its files. This cannot be undone." actionLabel="Delete project" />
+    </DangerZone>
+  ),
+};

@@ -1,0 +1,94 @@
+/* Conforto de leitura (viniciuscoimbra/refy-design#21). O AccessibilityPanel e o script de boot
+   escrevem as preferências como atributos no <html>; nada aqui vale sem eles.
+   Os tokens do tema chegam em linha no escopo; !important na folha é o que passa por cima deles. */
+
+/* Tamanho: troca cada token de texto por calc(cópia * escala). A cópia (--refy-raw-*) vem de
+   tokens.css e do ThemeProvider, então o tamanho do tema é o ponto de partida. Sem o atributo,
+   nada muda e quem lê o token recebe o valor de sempre. Zoom não serve: quem mede com
+   getBoundingClientRect (menus ancorados, listas virtuais) ampliaria duas vezes. Sem cópia
+   (--prose-size fora do tema), o calc fica inválido e o componente usa o fallback dele. */
+html[data-refy-text-scale="115"] { --refy-text-scale: 1.15; }
+html[data-refy-text-scale="130"] { --refy-text-scale: 1.3; }
+html[data-refy-text-scale="150"] { --refy-text-scale: 1.5; }
+html[data-refy-text-scale]:is([data-refy-text-scale="115"], [data-refy-text-scale="130"], [data-refy-text-scale="150"]),
+html[data-refy-text-scale]:is([data-refy-text-scale="115"], [data-refy-text-scale="130"], [data-refy-text-scale="150"]) [data-refy-scope] {
+  --text-display: calc(var(--refy-raw-text-display) * var(--refy-text-scale)) !important;
+  --text-h1: calc(var(--refy-raw-text-h1) * var(--refy-text-scale)) !important;
+  --text-h2: calc(var(--refy-raw-text-h2) * var(--refy-text-scale)) !important;
+  --text-h3: calc(var(--refy-raw-text-h3) * var(--refy-text-scale)) !important;
+  --text-h4: calc(var(--refy-raw-text-h4) * var(--refy-text-scale)) !important;
+  --text-h5: calc(var(--refy-raw-text-h5) * var(--refy-text-scale)) !important;
+  --text-base: calc(var(--refy-raw-text-base) * var(--refy-text-scale)) !important;
+  --text-sm: calc(var(--refy-raw-text-sm) * var(--refy-text-scale)) !important;
+  --text-xs: calc(var(--refy-raw-text-xs) * var(--refy-text-scale)) !important;
+  --text-2xs: calc(var(--refy-raw-text-2xs) * var(--refy-text-scale)) !important;
+  --text-eyebrow: calc(var(--refy-raw-text-eyebrow) * var(--refy-text-scale)) !important;
+  --prose-size: calc(var(--refy-raw-prose-size) * var(--refy-text-scale)) !important;
+}
+
+/* Espaçamento do WCAG 1.4.12. */
+html[data-refy-comfort~="spacing"] body * {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+html[data-refy-comfort~="spacing"] body p { margin-block-end: 2em !important; }
+
+/* Fonte legível: troca as fontes do tema; código continua monoespaçado. */
+html[data-refy-comfort~="font"] [data-refy-scope] {
+  --font-body: "Atkinson Hyperlegible", "OpenDyslexic", Verdana, Tahoma, sans-serif !important;
+  --font-headline: "Atkinson Hyperlegible", "OpenDyslexic", Verdana, Tahoma, sans-serif !important;
+  --font-heading: "Atkinson Hyperlegible", "OpenDyslexic", Verdana, Tahoma, sans-serif !important;
+}
+html[data-refy-comfort~="font"] body :where(p, li, dd, dt, blockquote, h1, h2, h3, h4, h5, h6, td, th, label, figcaption) {
+  font-family: "Atkinson Hyperlegible", "OpenDyslexic", Verdana, Tahoma, sans-serif !important;
+}
+
+/* Alinhamento: texto corrido sempre do começo da linha. Célula de tabela fica de fora: número alinha à direita. */
+html[data-refy-comfort~="align"] body :where(p, li, dd, dt, blockquote, h1, h2, h3, h4, h5, h6, figcaption) {
+  text-align: start !important;
+}
+
+/* Alto contraste: o texto secundário e as bordas tomam a tinta mais forte do próprio tema. */
+html[data-refy-comfort~="contrast"] [data-refy-scope] {
+  --ink-2: var(--ink-1) !important;
+  --ink-3: var(--ink-1) !important;
+  --ink-4: var(--ink-1) !important;
+  --line-soft: var(--line-strong) !important;
+  --line: var(--line-strong) !important;
+}
+html[data-refy-comfort~="contrast"] body a { text-decoration-line: underline !important; }
+
+/* Filtros de cor no <html>: no escopo eles prenderiam o position: fixed dos portais. */
+html[data-refy-comfort~="gray"] { --refy-comfort-gray: grayscale(1); }
+html[data-refy-comfort~="sat-low"] { --refy-comfort-saturation: saturate(0.5); }
+html[data-refy-comfort~="sat-high"] { --refy-comfort-saturation: saturate(1.8); }
+html[data-refy-comfort~="invert"] { --refy-comfort-invert: invert(1) hue-rotate(180deg); }
+html:is([data-refy-comfort~="gray"], [data-refy-comfort~="sat-low"], [data-refy-comfort~="sat-high"], [data-refy-comfort~="invert"]) {
+  filter: var(--refy-comfort-gray,) var(--refy-comfort-saturation,) var(--refy-comfort-invert,);
+}
+/* Foto e vídeo voltam às cores deles quando a página inverte. */
+html[data-refy-comfort~="invert"] body :where(img, video, picture, canvas, iframe):not(picture img) { filter: invert(1) hue-rotate(180deg); }
+
+/* Modo leitura: linhas curtas, links sublinhados e nada se mexe. */
+html[data-refy-comfort~="reading"] body :where(p, li, dd, blockquote, figcaption) { max-width: 70ch; }
+html[data-refy-comfort~="reading"] body a { text-decoration-line: underline !important; }
+html[data-refy-comfort~="reading"] body [data-refy-reading="hide"] { display: none !important; }
+
+html:is([data-refy-comfort~="motion"], [data-refy-comfort~="reading"]) { scroll-behavior: auto !important; }
+/* As animações por script (Web Animations, autoplay) leem --motion-reduced pelo motionTiming. */
+html:is([data-refy-comfort~="motion"], [data-refy-comfort~="reading"]) [data-refy-scope] { --motion-reduced: 1 !important; }
+html:is([data-refy-comfort~="motion"], [data-refy-comfort~="reading"]) *,
+html:is([data-refy-comfort~="motion"], [data-refy-comfort~="reading"]) *::before,
+html:is([data-refy-comfort~="motion"], [data-refy-comfort~="reading"]) *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* WCAG 1.4.12: com espaçamento ou texto maior, uma palavra longa quebra dentro da coluna em vez
+   de passar por baixo do que está ao lado e sumir. */
+html[data-refy-comfort~="spacing"] body *,
+html[data-refy-text-scale]:is([data-refy-text-scale="115"], [data-refy-text-scale="130"], [data-refy-text-scale="150"]) body * {
+  overflow-wrap: anywhere;
+}

@@ -7,6 +7,7 @@ import { Tooltip } from "../Tooltip";
 import styles from "./Segmented.module.css";
 import { GlassLens, useGlassHost } from "../../material/Glass";
 import { useMaterial } from "../../lib/themeScope";
+import { inlineKey } from "../../lib/direction";
 
 export interface SegmentedOption {
   value: string;
@@ -95,13 +96,14 @@ export function Segmented({
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const key = inlineKey(e);
+    if (key !== "ArrowLeft" && key !== "ArrowRight") return;
     e.preventDefault();
     const enabled = options.filter((o) => !o.disabled);
     const at = enabled.findIndex((o) => o.value === current);
     const next =
       enabled[
-        (at + (e.key === "ArrowRight" ? 1 : enabled.length - 1)) %
+        (at + (key === "ArrowRight" ? 1 : enabled.length - 1)) %
           enabled.length
       ];
     if (next) {

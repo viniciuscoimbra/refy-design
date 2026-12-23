@@ -1,6 +1,6 @@
 # Escolher e compor controles
 
-[Orientação das 178 famílias](COMPONENT_USAGE.md): usos, alternativas e teclado por Atomic Design.
+[Orientação das 179 famílias](COMPONENT_USAGE.md): usos, alternativas e teclado por Atomic Design.
 
 | Necessidade | Componente | Razão / limite |
 |---|---|---|

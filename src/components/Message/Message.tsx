@@ -11,6 +11,8 @@ export interface MessageProps {
   time?: string;
   side?: "start" | "end";
   children: ReactNode;
+  /** What sits under the bubble, aligned to it, such as Reactions or message actions. Outside the bubble, so its buttons keep their own surface. */
+  footer?: ReactNode;
 }
 /** Avatar, autoria e corpo formam uma única linha de conversa. */
 export function Message({
@@ -19,6 +21,7 @@ export function Message({
   time,
   side = "start",
   children,
+  footer,
 }: MessageProps) {
   const m = useComponentMessages("message", enMessages.message);
   return (
@@ -39,6 +42,7 @@ export function Message({
           {time && <time>{time}</time>}
         </header>
         <Bubble side={side}>{children}</Bubble>
+        {footer != null && <div className={styles.footer}>{footer}</div>}
       </div>
     </article>
   );

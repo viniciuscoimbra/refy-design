@@ -81,7 +81,7 @@ export function Callout({ tone = "info", icon, title, children, action, dismissi
         </View>
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
-        {renderText(title, { fontSize: titleSize, lineHeight: lineHeight(titleSize, t.pick<number>("--leading-snug", 1.35)), color: t.pick<string>("--ink-1"), ...t.font("--font-body", "--weight-semi") })}
+        {title != null && renderText(title, { fontSize: titleSize, lineHeight: lineHeight(titleSize, t.pick<number>("--leading-snug", 1.35)), color: t.pick<string>("--ink-1"), ...t.font("--font-body", "--weight-semi") })}
         {children != null && (
           <View style={{ marginTop: t.pick<number>("--callout-description-gap", 2) }}>
             {renderText(children, { fontSize: textSize, lineHeight: lineHeight(textSize, t.pick<number>("--leading-normal", 1.55)), color: t.pick<string>("--ink-2"), ...t.font("--font-body", "--weight-regular") })}

@@ -15,7 +15,7 @@
   border: var(--control-border-width, 1px) solid var(--border);
   border-radius: var(--radius-lg-token);
   font-family: var(--font-body);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     transform var(--motion-feedback-duration) var(--motion-ease-enter),

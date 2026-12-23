@@ -6,7 +6,7 @@
 .menu {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: var(--z-dropdown);
   min-width: var(--menu-min-width, 200px);
   padding: 6px;
@@ -19,8 +19,8 @@
   animation: menu-in var(--duration-fast) var(--ease-emph);
 }
 .menuEnd {
-  left: auto;
-  right: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
 }
 .menuTop {
   top: auto;
@@ -95,13 +95,16 @@
   flex: 1;
   min-width: 0;
 }
+.itemText { display: flex; flex-direction: column; gap: 2px; }
+.description { font-size: var(--text-xs); line-height: var(--leading-snug); color: var(--ink-3); white-space: normal; }
+.item.active .description { color: var(--ink-2); }
 
 .kbd {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .meta {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--interface-detail-font, var(--font-mono));
   font-size: 10.5px;
   color: var(--ink-3, var(--on-surface-variant));

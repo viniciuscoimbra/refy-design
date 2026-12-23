@@ -49,12 +49,6 @@
           "description": "Mono uppercase label to the right of the dot (e.g. \"Connected · primary\")."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -97,12 +91,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLSpanElement> | undefined",
           "required": false,
@@ -114,6 +102,19 @@
           "required": false,
           "description": "Activation callback."
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "StatusDotTone",
+      "values": [
+        "\"good\"",
+        "\"ok\"",
+        "\"warn\"",
+        "\"critical\"",
+        "\"info\"",
+        "\"neutral\""
       ]
     }
   ],

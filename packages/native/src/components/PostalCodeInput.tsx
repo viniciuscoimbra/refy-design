@@ -18,7 +18,7 @@ export interface PostalCodeInputProps extends PostalCodeInputCoreProps {
 export const maskPostalCode = (value: string) => value.replace(/\D/g, "").slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
 
 /** Consulta um CEP (a busca vem do app, em `lookup`) e devolve o endereço ao formulário. */
-export function PostalCodeInput({ value, onChangeText, lookup, onAddressFound, error, disabled, onBlur, style }: PostalCodeInputProps) {
+export function PostalCodeInput({ value, onChangeText, lookup, onAddressFound, label = "CEP", hint, required, error, disabled, onBlur, style }: PostalCodeInputProps) {
   const t = useRefy();
   const { width } = useWindowDimensions();
   const stacked = width <= 480;
@@ -54,7 +54,9 @@ export function PostalCodeInput({ value, onChangeText, lookup, onAddressFound, e
       <View style={{ flexDirection: stacked ? "column" : "row", alignItems: stacked ? "stretch" : "flex-start", gap: t.pick<number>("--space-2", 8) }}>
         <View style={{ flex: stacked ? undefined : 1, minWidth: 0 }}>
           <Input
-            label="CEP"
+            label={label}
+            hint={hint}
+            aria-required={required}
             value={value}
             onChangeText={(text) => { lastFound.current = null; setStatus("idle"); setMessage(""); onChangeText(maskPostalCode(text)); }}
             onBlur={(event) => { onBlur?.(event); if (value.replace(/\D/g, "").length === 8) void search(value); }}

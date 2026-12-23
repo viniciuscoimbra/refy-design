@@ -33,7 +33,7 @@ export function Trace({ steps, label = "Etapas da execução", codeBlockProps, s
               {step.duration ? <Text style={{ color: t.pick<string>("--ink-3"), fontSize: t.pick<number>("--text-xs", 12), ...t.font(["--interface-detail-font", "--font-mono"], "--weight-regular") }}>{step.duration}</Text> : null}
             </View>
           ),
-          content: <CodeBlock label={step.title} code={step.detail} language="json" {...codeBlockProps} />,
+          content: step.content ?? (step.detail != null ? <CodeBlock label={step.title} code={step.detail} language={step.detailLanguage ?? "json"} {...codeBlockProps} /> : null),
         }))}
       />
     </View>

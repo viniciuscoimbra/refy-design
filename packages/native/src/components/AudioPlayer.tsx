@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Image, Linking, Pressable, Text, View } from "react-native";
 import type { ViewProps } from "react-native";
 import Svg, { Path } from "react-native-svg";
@@ -19,6 +19,8 @@ export interface AudioPlayerController {
   seek(seconds: number): void;
   /** Avisa mudanças de estado; devolve a função que cancela a inscrição. */
   subscribe(listener: (state: AudioPlayerState) => void): () => void;
+  /** Troca a velocidade, para `playbackRates`. */
+  setRate?(rate: number): void;
 }
 
 export interface AudioPlayerProps extends AudioPlayerCoreProps, Omit<ViewProps, "children"> {
@@ -35,11 +37,32 @@ export function formatClock(seconds: number) {
 }
 
 /** Tocar e pausar, linha do tempo que se toca para pular, tempo e saltos de 15 segundos. */
-export function AudioPlayer({ src, title, description, artwork, duration: durationProp, controller, style, ...rest }: AudioPlayerProps) {
+export function AudioPlayer({ src, title, description, artwork, duration: durationProp, playbackRates, onRateChange, playing: playingProp, onPlayingChange, onTimeUpdate, controller, style, ...rest }: AudioPlayerProps) {
   const t = useRefy();
   const [state, setState] = useState<AudioPlayerState>({ playing: false, position: 0, duration: durationProp });
   const [track, setTrack] = useState(0);
-  useEffect(() => controller?.subscribe((next) => setState((prev) => ({ ...prev, ...next, duration: next.duration ?? prev.duration }))), [controller]);
+  const [rate, setRate] = useState(playbackRates?.[0] ?? 1);
+  const last = useRef<AudioPlayerState | null>(null);
+  useEffect(() => controller?.subscribe((next) => {
+    const before = last.current;
+    last.current = next;
+    if (!before || before.playing !== next.playing) onPlayingChange?.(next.playing);
+    if (!before || before.position !== next.position) onTimeUpdate?.(next.position);
+    setState((prev) => ({ ...prev, ...next, duration: next.duration ?? prev.duration }));
+  }), [controller, onPlayingChange, onTimeUpdate]);
+  useEffect(() => {
+    if (!controller || playingProp === undefined || playingProp === state.playing) return;
+    if (playingProp) controller.play();
+    else controller.pause();
+  }, [controller, playingProp, state.playing]);
+  const nextRate = () => {
+    if (!playbackRates?.length) return;
+    const next = playbackRates[(playbackRates.indexOf(rate) + 1) % playbackRates.length];
+    setRate(next);
+    controller?.setRate?.(next);
+    onRateChange?.(next);
+  };
+  const rateText = (value: number) => `${String(value).replace(".", ",")}×`;
   const duration = state.duration ?? durationProp ?? 0;
   const progress = duration ? Math.min(1, state.position / duration) : 0;
   const toggle = () => {
@@ -84,6 +107,11 @@ export function AudioPlayer({ src, title, description, artwork, duration: durati
           </Pressable>
           <Text style={mono}>{duration ? formatClock(duration) : "--:--"}</Text>
           {skip(false)}
+          {playbackRates?.length ? (
+            <Pressable accessibilityRole="button" accessibilityLabel={`Velocidade ${rateText(rate)}`} onPress={nextRate} hitSlop={hitSlopFor(32, 40)} style={{ minWidth: 40, height: 32, paddingHorizontal: 8, borderRadius: 16, borderWidth: 1, borderColor: t.pick<string>("--border", "--line"), alignItems: "center", justifyContent: "center" }}>
+              <Text style={[mono, { color: t.pick<string>("--ink-2") }]}>{rateText(rate)}</Text>
+            </Pressable>
+          ) : null}
         </View>
       </View>
     </View>

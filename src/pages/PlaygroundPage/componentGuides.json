@@ -144,6 +144,7 @@
   "PropertyPicker": "Row of properties edited in place, as in Linear: status, priority, assignee, date and labels, each a compact button that opens a menu with search, moved through with the keyboard and opened by its shortcut.",
   "InlineEdit": "Text that turns into a field when clicked, like the title of a task card: Enter saves, Escape cancels, with validation and async saving.",
   "SetupChecklist": "First steps of a new account with progress, like the setup guide of a payments dashboard: steps open with a description and an action, finished ones are checked and announced.",
+  "AccessibilityPanel": "Reading comfort for the whole page: text size, spacing, readable font, high contrast, color filters, reading mode and read aloud, saved in the browser and applied before the first paint.",
   "MaskedValue": "A sensitive value, such as a balance or a card number, with an eye button that hides and shows it, alone or for a whole group, without the width jumping.",
   "LogViewer": "Streaming build or server log, as in Vercel and GitHub Actions: thousands of lines with numbers and a level per line, search with \"3 of 12\", a level filter, steps that fold, follow the end until you scroll up, copy a line or its link, and terminal colors in theme colors.",
   "KeyValueEditor": "Environment variables editor, as in deploy platforms: key and value rows with the key checked as a variable name and duplicates marked, values hidden behind an eye, a whole .env pasted into rows and an optional copy as .env.",

@@ -154,6 +154,64 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "CalendarDayInfo",
+      "description": "Short content under the number of a day, such as the price per night.",
+      "fields": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "Short text under the number, e.g. \"R$ 420\". Keep it to a few characters."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Joins the day's accessible name, e.g. \"R$ 420 per night\". Start it with `text`, so the name keeps what is on screen. Default: `text`."
+        },
+        {
+          "name": "tone",
+          "type": "CalendarDayTone",
+          "required": false,
+          "description": "Color of the text. Default \"default\"."
+        }
+      ]
+    },
+    {
+      "name": "CalendarDayTone",
+      "description": "Color of the text under a day: \"positive\" marks the best option, such as the cheapest night.",
+      "values": [
+        "\"default\"",
+        "\"positive\"",
+        "\"muted\""
+      ]
+    },
+    {
+      "name": "CalendarMode",
+      "values": [
+        "\"single\"",
+        "\"range\""
+      ]
+    },
+    {
+      "name": "DateRange",
+      "description": "Intervalo de datas (modo `range`).",
+      "fields": [
+        {
+          "name": "start",
+          "type": "Date | null",
+          "required": true
+        },
+        {
+          "name": "end",
+          "type": "Date | null",
+          "required": true
+        }
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -283,6 +341,9 @@
     }
   ],
   "maturity": {
-    "state": "estavel"
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de IA no modelo forte"
+    ]
   }
 }

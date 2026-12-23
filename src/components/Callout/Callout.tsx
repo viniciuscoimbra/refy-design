@@ -26,8 +26,8 @@ export interface CalloutProps extends Omit<
   tone?: CalloutTone;
   /** Icon on the left (the DS bundles no icons; pass one by prop). */
   icon?: ReactNode;
-  /** Banner title. */
-  title: ReactNode;
+  /** Banner title, in bold. Without it, the `children` text stands alone. */
+  title?: ReactNode;
   /** Banner body. */
   children?: ReactNode;
   /** Optional action on the right (e.g. `<Button size="sm">Upgrade</Button>`). */
@@ -38,6 +38,10 @@ export interface CalloutProps extends Omit<
   onDismiss?: () => void;
   /** Accessible label of the close button (default: "Dismiss notice", in the active language). */
   dismissLabel?: string;
+  /** Role for screen readers (default `"note"`). Use `"alert"` for an error the person must hear now, such as a form that failed. */
+  role?: HTMLAttributes<HTMLDivElement>["role"];
+  /** `-1` lets the code move focus to the banner, as in an error summary after a failed submit. */
+  tabIndex?: number;
 }
 
 /**
@@ -95,7 +99,7 @@ export const Callout = forwardRef<HTMLDivElement, CalloutProps>(
           </span>
         )}
         <div className={styles.body}>
-          <p className={styles.title}>{title}</p>
+          {title != null && <p className={styles.title}>{title}</p>}
           {children != null && <div className={styles.text}>{children}</div>}
         </div>
         {action != null && <div className={styles.action}>{action}</div>}

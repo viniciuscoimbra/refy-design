@@ -160,12 +160,6 @@
           "description": ""
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -208,12 +202,6 @@
           "description": ""
         },
         {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
-        },
-        {
           "name": "onKeyDown",
           "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
           "required": false,
@@ -224,6 +212,53 @@
           "type": "MouseEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "VirtualListAlign",
+      "description": "Where the row lands in the view after `scrollToIndex`. \"auto\" scrolls only as much as needed.",
+      "values": [
+        "\"start\"",
+        "\"center\"",
+        "\"end\"",
+        "\"auto\""
+      ]
+    },
+    {
+      "name": "VirtualListHandle",
+      "description": "What the ref of the list gives back.",
+      "fields": [
+        {
+          "name": "scrollToIndex",
+          "type": "(index: number, options?: VirtualListScrollOptions) => void",
+          "required": true,
+          "description": "Scrolls until the row at `index` is in view, even if it was never drawn."
+        }
+      ]
+    },
+    {
+      "name": "VirtualListKey",
+      "description": "Key of an item: what `getKey` returns and what `selectedKey` holds.",
+      "definition": "string | number"
+    },
+    {
+      "name": "VirtualListScrollOptions",
+      "description": "Options of `scrollToIndex`.",
+      "fields": [
+        {
+          "name": "align",
+          "type": "VirtualListAlign",
+          "required": false,
+          "description": "Where the row lands in the view. Default \"auto\"."
+        },
+        {
+          "name": "smooth",
+          "type": "boolean",
+          "required": false,
+          "description": "Animates the scroll. Default `true`; with reduced motion it always jumps."
         }
       ]
     }

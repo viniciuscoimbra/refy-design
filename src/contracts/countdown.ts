@@ -1,8 +1,8 @@
 // Contrato do Countdown (curadoria lote 3, 20/12/2026): contagem regressiva de oferta, como na
 // Amazon e no Mercado Livre. Web e Mobile implementam o mesmo contrato.
 
-/** Which units show. "auto" shows days only while one day or more is left. */
-export type CountdownFormat = "dhms" | "hms" | "ms" | "auto";
+/** Which units show. "auto" shows days only while one day or more is left. "dhm" leaves the seconds out, as on a free-trial banner; its minutes round up, so "0 min" never shows before the end. */
+export type CountdownFormat = "dhms" | "dhm" | "hms" | "ms" | "auto";
 
 /** "inline" is one line of text; "boxes" puts each unit in a box with its name below. */
 export type CountdownVariant = "inline" | "boxes";

@@ -36,7 +36,7 @@ const entries: MenuEntry[] = [
   { type: "label", label: "Actions" },
   { id: "new", label: "New project", icon: PlusIcon },
   { type: "separator" },
-  { id: "delete", label: "Delete analysis", icon: TrashIcon, danger: true },
+  { id: "delete", label: "Delete analysis", icon: TrashIcon, tone: "danger" },
 ];
 
 /**

@@ -1,0 +1,73 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 100%;
+  color: var(--ink-1);
+  font-family: var(--font-body);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semi);
+  line-height: var(--leading-tight, 1.25);
+}
+.profiles,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--ink-2);
+}
+.switches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Rótulo à esquerda e interruptor na borda direita, como no SettingRow: todos na mesma coluna.
+   O rótulo encolhe e quebra para o interruptor nunca sair da coluna, nem com espaçamento e 150%. */
+.switches .switch {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.switches .switch > span:not([aria-hidden]) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* O vidro desenha o interruptor num canvas maior que o trilho; a folga evita rolagem lateral. */
+.switches .switch:has(canvas) {
+  padding-inline-end: 14px;
+}
+/* Com o texto a 130% ou 150%, as quatro opções dividem a largura numa linha só, com menos
+   folga lateral, em vez de rolar e encostar na borda. Numa linha, a lente do vidro e o
+   formato de cápsula continuam valendo. */
+.row .scales {
+  display: flex;
+  width: 100%;
+}
+.row .scales > [role="radio"] {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  padding-inline: var(--space-1);
+}
+.note {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}

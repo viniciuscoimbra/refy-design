@@ -34,3 +34,6 @@ export const TextareaComErro: Story = { name: "Textarea with error", args: { err
 
 /** Explicit public state; it does not call external services. */
 export const Desabilitado: Story = { name: "Disabled", args: { disabled: true, defaultValue: "Content available read-only." } };
+
+/** `showCount` with `maxLength`: the counter under the field shows typed and allowed characters. */
+export const Contador: Story = { name: "Character counter", args: { label: "Bio", maxLength: 160, showCount: true, defaultValue: "Designer in São Paulo." } };

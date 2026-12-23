@@ -45,67 +45,81 @@
           "name": "open",
           "type": "boolean",
           "required": true,
-          "description": ""
+          "description": "Shows the dialog."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
           "required": true,
-          "description": ""
+          "description": "Receives `false` when Cancel or Esc closes the dialog. Confirm does not close it: close it in `onConfirm` once the action ends."
         },
         {
           "name": "title",
           "type": "string",
           "required": true,
-          "description": "Content title."
+          "description": "Question in the dialog title, such as \"Delete the account?\"."
         },
         {
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "Content shown by the component."
+          "description": "What happens if the person confirms. A failure message also goes here."
         },
         {
           "name": "onConfirm",
           "type": "() => void",
           "required": true,
-          "description": ""
+          "description": "Runs the action. The dialog stays open until `open` turns `false`."
         },
         {
           "name": "confirmLabel",
           "type": "string | undefined",
           "required": false,
-          "description": ""
+          "description": "Text of the confirm button, a verb with its object such as \"Delete account\". Default \"Confirm\" in the active language."
         },
         {
           "name": "cancelLabel",
           "type": "string | undefined",
           "required": false,
-          "description": ""
+          "description": "Text of the cancel button. Default \"Cancel\" in the active language."
         },
         {
           "name": "destructive",
           "defaultValue": "false",
           "type": "boolean | undefined",
           "required": false,
-          "description": ""
+          "description": "Paints the confirm button as danger, for an action that cannot be undone."
         },
         {
           "name": "pending",
           "defaultValue": "false",
           "type": "boolean | undefined",
           "required": false,
-          "description": ""
+          "description": "While the action runs: confirm shows loading, and Cancel and Esc do nothing."
+        },
+        {
+          "name": "confirmDisabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Keeps the confirm button off until a condition holds, such as typing the project name."
         }
       ]
     }
   ],
+  "types": [],
   "examples": [
     {
       "id": "Interativo",
       "label": "Interactive",
       "description": "",
       "code": "import { AlertDialog } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { useState } from 'react';\nfunction AlertDialogExample() {\n  const [open, setOpen] = useState(false),\n    [removed, setRemoved] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)} disabled={removed}>\n        Remove material\n      </Button>\n      <AlertDialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Remove this material?\"\n        confirmLabel=\"Remove\"\n        destructive\n        onConfirm={() => {\n          setRemoved(true);\n          setOpen(false);\n        }}\n      >\n        The sample material will be removed from this session.\n      </AlertDialog>\n      {removed && (\n        <>\n          <p role=\"status\">Material removed.</p>\n          <Button onClick={() => setRemoved(false)}>Restore material</Button>\n        </>\n      )}\n    </>\n  );\n}\nexport function Example() {\n  return <AlertDialogExample />;\n}"
+    },
+    {
+      "id": "DigitarParaConfirmar",
+      "label": "Type to confirm",
+      "description": "The confirm button stays off until the person types the project name.",
+      "code": "import { AlertDialog } from '@refy-design/web';\nimport { Button } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { useState } from 'react';\nfunction TypeToConfirm() {\n  const [open, setOpen] = useState(false);\n  const [name, setName] = useState('');\n  const project = 'website';\n  return (\n    <>\n      <Button variant=\"danger\" onClick={() => setOpen(true)}>\n        Delete project\n      </Button>\n      <AlertDialog\n        open={open}\n        onOpenChange={(next) => {\n          setOpen(next);\n          if (!next) setName('');\n        }}\n        title=\"Delete the website project?\"\n        confirmLabel=\"Delete project\"\n        destructive\n        confirmDisabled={name !== project}\n        onConfirm={() => {\n          setOpen(false);\n          setName('');\n        }}\n      >\n        <p>\n          The project and its files are deleted for everyone. Type{' '}\n          <strong>{project}</strong> to confirm.\n        </p>\n        <Input\n          label=\"Project name\"\n          value={name}\n          onValueChange={setName}\n          autoComplete=\"off\"\n        />\n      </AlertDialog>\n    </>\n  );\n}\nexport function Example() {\n  return <TypeToConfirm />;\n}"
     }
   ],
   "tokens": [],
@@ -113,6 +127,48 @@
     "state": "experimental",
     "gaps": [
       "Sem teste de interação marcado"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A 'Delete account' button that opens a destructive confirmation with Cancel and Delete.",
+      "When Back is clicked with unsaved changes, ask whether to discard them.",
+      "A confirmation that only enables the Delete button after the person types the project name."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Before the fixes found by this test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Before the fixes found by this test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-23",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "After the fixes found by this test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
     ]
   }
 }

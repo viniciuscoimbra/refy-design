@@ -24,6 +24,10 @@
       {
         "keys": "`Home` / `End`",
         "action": "Goes to the lowest or highest rating."
+      },
+      {
+        "keys": "`Delete` / `Backspace`",
+        "action": "Clears the rating, like a click on the chosen star."
       }
     ]
   },
@@ -173,6 +177,16 @@
       ]
     }
   ],
+  "types": [
+    {
+      "name": "RatingSize",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Leitura",
@@ -190,7 +204,7 @@
       "id": "Escolha",
       "label": "Pick a rating",
       "description": "",
-      "code": "import { Rating } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [value, setValue] = useState(3);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>\n      <Rating label=\"Your rating\" value={value} onChange={setValue} size=\"lg\" />\n      <p>Value: {value}</p>\n    </div>\n  );\n}"
+      "code": "import { Rating } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Rating>,\n    'label' | 'value' | 'readOnly' | 'count' | 'size'\n  > = {\n    label: 'Restaurant rating',\n    value: 4.5,\n    readOnly: true,\n    count: 128,\n    size: 'lg',\n  };\n  const [value, setValue] = useState(3);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>\n      <Rating label=\"Your rating\" value={value} onChange={setValue} size={args.size} />\n      <p>Value: {value}</p>\n    </div>\n  );\n}"
     },
     {
       "id": "Tamanhos",
@@ -207,6 +221,9 @@
   ],
   "tokens": [],
   "maturity": {
-    "state": "estavel"
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de IA no modelo forte"
+    ]
   }
 }

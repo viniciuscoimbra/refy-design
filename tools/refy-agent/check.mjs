@@ -1,6 +1,6 @@
+import { loadTypeScript } from "./typescript.mjs";
 import { readFileSync, realpathSync, existsSync, lstatSync, readdirSync, statSync } from "node:fs";
 import { resolve, relative, extname, sep, isAbsolute, join } from "node:path";
-import { createRequire } from "node:module";
 
 const controls = {
   button: "Button ou IconButton",
@@ -168,16 +168,18 @@ export async function inspectFiles(root, files, catalog, options = {}) {
     ? { file: null, theme: options.theme }
     : readProjectTheme(root, options.theme);
   const projectTokens = projectThemeTokens(project?.theme);
-  let ts;
-  try {
-    ts = createRequire(resolve(root, "package.json"))("typescript");
-  } catch {
+  const ts = await loadTypeScript([root]);
+  if (!ts)
     throw Error(
-      "inspect/check require TypeScript in the consumer: npm install --save-dev typescript@^5",
+      "inspect/check require TypeScript in the consumer: npm install --save-dev typescript",
     );
+  try {
+    return await inspectWith(ts, root, files, catalog, options, projectTokens, project);
+  } finally {
+    ts.close();
   }
-  if (typeof ts.createSourceFile !== "function")
-    throw Error(`TypeScript ${ts.version ?? ""} has no JavaScript API (TypeScript 7+); install typescript@^5 as a dev dependency for refy check.`);
+}
+async function inspectWith(ts, root, files, catalog, options, projectTokens, project) {
   const staticText = (node) =>
     node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
       ? node.text

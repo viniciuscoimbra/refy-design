@@ -10,7 +10,7 @@ import { Button } from "./Button";
 export interface PlanCardProps extends PlanCardCoreProps, Omit<ViewProps, "children"> {}
 
 /** Cartão de plano: nome, preço, CTA e lista de recursos. `current` trava o CTA; `highlighted` destaca o recomendado. */
-export function PlanCard({ name, description, price, period, priceNote, features, checkIcon, cta, ctaPosition = "top", current = false, currentLabel = "Plano atual", highlighted = false, highlightLabel = "Recomendado", style, ...rest }: PlanCardProps) {
+export function PlanCard({ name, description, price, period, priceNote, features, checkIcon, cta, ctaPosition = "top", current = false, currentLabel = "Plano atual", highlighted = false, highlightLabel = "Recomendado", media, style, ...rest }: PlanCardProps) {
   const t = useRefy();
   const tag = current ? currentLabel : highlighted ? highlightLabel : null;
   const neutralTag = current && !highlighted;
@@ -44,6 +44,9 @@ export function PlanCard({ name, description, price, period, priceNote, features
           <Defs><LinearGradient id="plan" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={t.mix(primary, 7, surface)} /><Stop offset="0.18" stopColor={surface} /></LinearGradient></Defs>
           <Rect width="100%" height="100%" fill="url(#plan)" />
         </Svg>
+      )}
+      {media != null && (
+        <View style={{ marginTop: -s5, marginHorizontal: -s5, marginBottom: t.pick<number>("--space-4", 16), borderTopLeftRadius: radius, borderTopRightRadius: radius, overflow: "hidden" }}>{media}</View>
       )}
       {tag && (
         <View style={{ position: "absolute", top: -10, left: s5 - (highlighted ? 2 : 1), paddingVertical: t.pick<number>("--space-1", 4), paddingHorizontal: t.pick<number>("--space-2", 8), borderRadius: t.pick<number>("--radius-pill", 999), backgroundColor: neutralTag ? t.pick<string>("--surface-2") : primary, borderWidth: neutralTag ? t.pick<number>("--surface-border-width", 1) : 0, borderColor: t.pick<string>("--border", "--line") }}>

@@ -142,3 +142,16 @@ export const Disabled: Story = {
 
 /** Overlaid list, without pushing the content below. */
 export const Sobreposto: Story = { name: "Overlaid", args: { label: "Materials", options: areas, defaultValue: ["design", "content"], listPlacement: "overlay" } };
+
+/** People with photo or initials and a second line: `avatar` and `description` on each option. */
+export const Pessoas: Story = {
+  name: "People",
+  render: () => {
+    const [value, setValue] = useState<string[]>(["ana"]);
+    return <Multiselect label="Assignees" value={value} onChange={setValue} options={[
+      { value: "ana", label: "Ana Souza", description: "Design", avatar: { name: "Ana Souza" } },
+      { value: "bruno", label: "Bruno Lima", description: "Engineering", avatar: { name: "Bruno Lima" } },
+      { value: "carla", label: "Carla Dias", description: "Product", avatar: { name: "Carla Dias" } },
+    ]} />;
+  },
+};

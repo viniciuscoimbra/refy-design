@@ -67,13 +67,13 @@
   border-color: var(--primary);
 }
 .surface.connected:has([data-side="bottom"]) {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
   border-bottom-color: var(--border-soft, var(--border));
 }
 .surface.connected:has([data-side="top"]) {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
   border-top-color: var(--border-soft, var(--border));
 }
 .connectedOptions {
@@ -88,13 +88,13 @@
 }
 .connectedOptions[data-side="bottom"] {
   border-top: 0;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 .connectedOptions[data-side="top"] {
   border-bottom: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .surface.connected.error:has([data-ds-floating]),

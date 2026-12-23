@@ -11,4 +11,6 @@ export interface ButtonGroupCoreProps {
   /** Índice ativo controlado. */
   activeIndex?: number;
   onActiveIndexChange?: (index: number) => void;
+  /** `single` (padrão): um botão fica ativo, com `aria-pressed`. `none`: os botões são ações avulsas (Desfazer, Refazer, Aumentar zoom), sem ativo nem `aria-pressed`. */
+  selection?: "single" | "none";
 }

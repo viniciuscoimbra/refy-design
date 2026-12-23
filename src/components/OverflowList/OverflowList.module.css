@@ -74,3 +74,16 @@
 
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .item:not(:disabled, [aria-disabled="true"]):active, .more:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }
+
+/* readOnly: item só de leitura (etiqueta), sem cursor nem fundo ao passar. */
+.static { cursor: default; }
+.static:hover { background: transparent; }
+.hiddenList {
+  display: grid;
+  gap: var(--space-1, 4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+}

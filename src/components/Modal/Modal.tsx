@@ -24,7 +24,10 @@ export interface ModalProps extends ModalCoreProps {
   closeOnBackdrop?: boolean;
   ariaDescribedBy?: string;
   open: boolean;
-  onClose: () => void;
+  /** Called on close (Esc, click outside, ✕ button). */
+  onClose?: () => void;
+  /** Receives `false` on close, like AlertDialog, Drawer and Popover. */
+  onOpenChange?: (open: boolean) => void;
   title?: ReactNode;
   /** Accessible name when there is no visible title. */
   ariaLabel?: string;
@@ -32,12 +35,15 @@ export interface ModalProps extends ModalCoreProps {
   footer?: ReactNode;
   /** Max width in px. Default 520. */
   width?: number;
+  /** Takes the whole screen, with no margin or corners, as a photo viewer does. `width` is ignored. */
+  fullScreen?: boolean;
   children: ReactNode;
   className?: string;
 }
 
 /** Modal centralizado com scrim, fecha no Esc / clique fora / botão ✕. */
-export function Modal({ role = "dialog", hideCloseButton = false, closeOnBackdrop = true, ariaDescribedBy, open, onClose, title, ariaLabel: ariaLabelProp, footer, width = 520, children, className }: ModalProps) {
+export function Modal({ role = "dialog", hideCloseButton = false, closeOnBackdrop = true, ariaDescribedBy, open, onClose: onCloseProp, onOpenChange, title, ariaLabel: ariaLabelProp, footer, width = 520, fullScreen = false, children, className }: ModalProps) {
+  const onClose = () => { onCloseProp?.(); onOpenChange?.(false); };
   const m = useComponentMessages("modal", enMessages.modal);
   const common = useComponentMessages("common", enMessages.common);
   const ariaLabel = ariaLabelProp ?? m.label;
@@ -50,7 +56,7 @@ export function Modal({ role = "dialog", hideCloseButton = false, closeOnBackdro
   if (!present) return null;
 
   return (
-    <div className={styles.scrim} data-glass-skip={glassHost["data-glass-host"] !== undefined ? "" : undefined} data-motion-state={open ? "open" : "closing"} onClick={open && closeOnBackdrop ? onClose : undefined}>
+    <div className={cn(styles.scrim, fullScreen && styles.fullScreenScrim)} data-glass-skip={glassHost["data-glass-host"] !== undefined ? "" : undefined} data-motion-state={open ? "open" : "closing"} onClick={open && closeOnBackdrop ? onClose : undefined}>
       <div
         ref={modalRef}
         data-motion-state={open ? "open" : "closing"}
@@ -64,8 +70,8 @@ export function Modal({ role = "dialog", hideCloseButton = false, closeOnBackdro
         tabIndex={-1}
         {...glassHost}
         data-glass-pane={glassHost["data-glass-host"] !== undefined ? "" : undefined}
-        className={cn(styles.modal, className)}
-        style={{ maxWidth: width }}
+        className={cn(styles.modal, fullScreen && styles.fullScreen, className)}
+        style={fullScreen ? undefined : { maxWidth: width }}
         onClick={(e) => e.stopPropagation()}
       >
         <GlassFill kind="pane" />

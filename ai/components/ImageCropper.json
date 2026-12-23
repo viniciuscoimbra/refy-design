@@ -128,12 +128,6 @@
           "description": "Accessible name of the crop area. Default from the locale messages (\"Crop photo\")."
         },
         {
-          "name": "defaultValue",
-          "type": "string | number | readonly string[] | undefined",
-          "required": false,
-          "description": "Initial value in uncontrolled state."
-        },
-        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -174,12 +168,6 @@
           "type": "FocusEventHandler<HTMLDivElement> | undefined",
           "required": false,
           "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
-          "required": false,
-          "description": "Callback called when the value changes."
         },
         {
           "name": "onKeyDown",
@@ -234,6 +222,45 @@
           "required": true,
           "description": ""
         }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "CropArea",
+      "description": "The cropped region, in pixels of the original image.",
+      "fields": [
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "description": "Left edge, in image pixels."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "description": "Top edge, in image pixels."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": true,
+          "description": "Width, in image pixels."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": true,
+          "description": "Height, in image pixels."
+        }
+      ]
+    },
+    {
+      "name": "ImageCropperShape",
+      "values": [
+        "\"circle\"",
+        "\"rect\""
       ]
     }
   ],

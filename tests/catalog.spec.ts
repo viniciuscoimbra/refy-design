@@ -107,6 +107,22 @@ test('todas as famílias juntas mantêm rótulos e referências acessíveis sem 
   expect(failures).toEqual([]);
 });
 
+// A11Y-11 (refy-design#21): todas as regras WCAG 2.0, 2.1 e 2.2 nível A e AA do axe, em todas as
+// famílias e em todos os temas, inclusive o Vidro. Nenhuma regra desligada.
+const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
+// light e dark sozinhos já são o refy-site: dez combinações distintas.
+for (const [skin, mode] of ['refy-site', 'cobalto', 'gradient', 'terracota', 'vidro'].flatMap(skin => [[skin, 'light'], [skin, 'dark']])) test(`axe WCAG A/AA em todas as famílias: ${skin} / ${mode}`, async ({ page }) => {
+  test.setTimeout(180000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${url}&globals=theme:${skin};mode:${mode}`);
+  const scope = page.getByTestId('playground');
+  await scope.getByRole('radio', { name: `All (${componentCatalog.length})`, exact: true }).click();
+  await expect(scope.locator('[data-demo-ready]')).toHaveCount(componentCatalog.length);
+  await page.addScriptTag({ content: axe });
+  const failures = await scope.evaluate(async (el, tags) => (await (window as any).axe.run(el, { runOnly: { type: 'tag', values: tags } })).violations.flatMap((v: any) => v.nodes.map((n: any) => `${v.id} · ${document.querySelector(n.target[0])?.closest('[data-component]')?.getAttribute('data-component') ?? '?'} · ${n.html.slice(0, 120)}`)), WCAG_TAGS);
+  expect(failures).toEqual([]);
+});
+
 test('atalhos de um exemplo não abrem os diálogos dos outros exemplos da galeria', async ({ page }) => {
   await page.goto(url);
   const scope = page.getByTestId('playground');

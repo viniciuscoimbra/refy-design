@@ -111,3 +111,19 @@ export const SemMapa: Story = {
     eta: { from: at("15:00"), to: at("18:00") },
   },
 };
+
+/** A parcel over several days: each stage shows the day as well as the hour. */
+export const VariosDias: Story = {
+  name: "Over several days",
+  args: {
+    map: undefined,
+    current: "shipped",
+    stages: [
+      { id: "placed", label: "Order confirmed", time: "2027-03-09T10:15:00-03:00" },
+      { id: "preparing", label: "Packed", time: "2027-03-10T16:40:00-03:00" },
+      { id: "shipped", label: "Handed to the carrier", time: "2027-03-11T08:05:00-03:00" },
+      { id: "delivered" },
+    ],
+    stageTimeFormat: { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" },
+  },
+};

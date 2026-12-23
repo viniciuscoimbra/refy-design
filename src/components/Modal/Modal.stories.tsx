@@ -85,3 +85,17 @@ export const ConteudoLongo: Story = { name: "Long content",
     );
   },
 };
+
+export const TelaCheia: Story = { name: "Full screen",
+  render: () => {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open photo</Button>
+        <Modal open={open} onClose={() => setOpen(false)} ariaLabel="Photo" fullScreen>
+          <div style={{ height: "100%", minHeight: 320, background: "var(--surface-2)" }} />
+        </Modal>
+      </>
+    );
+  },
+};

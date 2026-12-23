@@ -9,11 +9,11 @@
 .list { margin: 0; padding: 0; list-style: none; }
 .item { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-4); padding-bottom: var(--space-5); }
 .item:last-child { padding-bottom: 0; }
-.item:not(:last-child)::before { content: ""; position: absolute; top: 32px; bottom: 0; left: 15px; width: 1px; background: var(--timeline-line, var(--outline)); }
+.item:not(:last-child)::before { content: ""; position: absolute; top: 32px; bottom: 0; inset-inline-start: 15px; width: 1px; background: var(--timeline-line, var(--outline)); }
 .marker { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--surface); border: var(--surface-border-width, 1px) solid var(--line-soft); border-radius: var(--control-radius, var(--radius-md)); color: var(--ink-2); }
 .marker > svg { width: 16px; height: 16px; }
 .compact { gap: var(--space-4); }
 .compact .item { padding-bottom: var(--space-5); gap: var(--space-3); }
 .compact .item:last-child { padding-bottom: 0; }
-.compact .item:not(:last-child)::before { background: none; border-left: 1px dashed var(--timeline-line, var(--outline)); }
+.compact .item:not(:last-child)::before { background: none; border-inline-start: 1px dashed var(--timeline-line, var(--outline)); }
 @container (max-width: 380px) { .item { gap: var(--space-2); } }

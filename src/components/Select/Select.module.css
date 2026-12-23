@@ -25,7 +25,7 @@
 }
 .caret {
   position: absolute;
-  right: 11px;
+  inset-inline-end: 11px;
   width: 14px;
   height: 14px;
   color: var(--ink-3);

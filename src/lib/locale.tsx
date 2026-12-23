@@ -1,8 +1,8 @@
 "use client";
 import { createContext, useContext, useMemo } from "react";
 import type { ReactNode } from "react";
-import { en } from "./messages/en";
-import type { RefyMessages } from "./messages/en";
+import { en } from "./messages/all";
+import type { RefyMessages } from "./messages/all";
 
 export type { RefyMessages };
 

@@ -120,3 +120,10 @@ function EmptyDemo() {
   );
 }
 export const Vazio: Story = { name: "Empty", render: () => <EmptyDemo /> };
+
+function ResolveDemo() {
+  const [resolved, setResolved] = useState(false);
+  return <div style={{ maxWidth: 640 }}><CommentThread comments={seed} currentUser={ana} now={NOW} onReply={() => {}} resolved={resolved} onResolvedChange={setResolved} /></div>;
+}
+
+export const Resolver: Story = { name: "Resolve", render: () => <ResolveDemo /> };

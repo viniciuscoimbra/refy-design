@@ -172,13 +172,13 @@
   position: absolute;
   top: calc(50% + 12px);
   bottom: calc(-50% + 12px);
-  left: 11.5px;
+  inset-inline-start: 11.5px;
   width: 1px;
   background: var(--line);
 }
 .stage[data-state="done"]:not(:last-child)::before {
   width: 2px;
-  left: 11px;
+  inset-inline-start: 11px;
   background: var(--good);
 }
 .dot {
