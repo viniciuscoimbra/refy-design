@@ -15,7 +15,8 @@ import { generateTheme, validateTheme } from "./theme.mjs";
 import { inspectFiles, localFile } from "./check.mjs";
 import { typeCheck } from "./typecheck.mjs";
 import { comparePng, decodePng, encodePng } from "./compare.mjs";
-import { SITE_PROBE, fetchSite, observeCss, observeHtml, probeWithBrowser, themeFromObservations } from "./theme-extract.mjs";
+import { SITE_PROBE, fetchSite, guardedPage, launchGuarded, observeCss, observeHtml, probeWithBrowser, resolvePublic, themeFromObservations } from "./theme-extract.mjs";
+import { READING_SCHEMA, mergeReadings, readingRequest, translateDescription, translateHtml } from "./translate.mjs";
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(join(packageRoot, path), "utf8");
@@ -47,8 +48,18 @@ function loadContext(root) {
     providers ??= JSON.parse(readFileSync(join(aiRoot, entry.document), "utf8"));
     return providers.find((p) => p.name === entry.name) ?? null;
   };
+  // Template: os arquivos copiáveis de uma tela inteira; versões antigas do catálogo não têm.
+  const templateFor = (id) => {
+    const entry = (catalog.templates ?? []).find((t) => normalize(t.id) === normalize(id));
+    if (!entry) return null;
+    const path = realpathSync(resolve(aiRoot, entry.document));
+    const local = relative(aiRoot, path);
+    if (isAbsolute(local) || local.startsWith(".." + sep)) throw Error(`Documento fora do catálogo: ${entry.id}`);
+    return { ...entry, ...JSON.parse(readFileSync(path, "utf8")) };
+  };
   return {
     catalog,
+    templateFor,
     providerFor,
     choices,
     documentFor,
@@ -240,6 +251,78 @@ async function extractTheme({ url, html, css, observations, name, label, descrip
     next: "Grave o tema em <name>.theme.json no projeto, mostre as decisões (evidence) à pessoa e monte uma tela de exemplo com ThemeProvider para ela ver o resultado.",
   };
 }
+// HTML da página: no computador, o Playwright do projeto devolve o que o navegador montou (sites
+// feitos em JavaScript); sem ele, ou no remoto, o HTML servido.
+async function pageHtml(url, mode) {
+  const notes = [];
+  if (!mode.remote)
+    for (const root of [projectRoot(), packageRoot]) {
+      let playwright;
+      for (const name of ["playwright", "@playwright/test"]) {
+        try { playwright = await import(createRequire(join(root, "package.json")).resolve(name)); break; } catch {}
+      }
+      if (!playwright) continue;
+      try {
+        const chromium = playwright.chromium ?? playwright.default?.chromium;
+        const { url: checked } = await resolvePublic(url);
+        const browser = await launchGuarded(chromium);
+        try {
+          const page = await guardedPage(browser, { viewport: { width: 1440, height: 900 } });
+          await page.goto(checked.href, { waitUntil: "networkidle", timeout: 30_000 });
+          return { html: await page.content(), reading: "página montada no Playwright do projeto", notes };
+        } finally { await browser.close(); }
+      } catch (error) {
+        notes.push(`O navegador do projeto não abriu o site (${error.message.split("\n")[0]}); li o HTML servido.`);
+        break;
+      }
+    }
+  const site = await (mode.fetchSite ?? fetchSite)(url);
+  return { html: site.html, reading: "HTML servido", notes };
+}
+
+function searchTemplatesFor(context, text) {
+  return (context.catalog.templates ?? [])
+    .filter((t) => normalize(`${t.id} ${t.title} ${Object.values(t.locales ?? {}).map((l) => l.title).join(" ")}`).includes(normalize(text).split(/[-\s]/)[0]))
+    .slice(0, 5)
+    .map((t) => t.id);
+}
+
+async function translate({ url, html, description, reading, version }, mode = LOCAL) {
+  const context = contextFor(version);
+  let result, observed = true;
+  if (typeof html === "string" && html.trim()) result = { ...translateHtml(html, context.index, { url }), reading: "HTML passado na chamada" };
+  else if (typeof url === "string" && url.trim()) {
+    const page = await pageHtml(url, mode);
+    const read = translateHtml(page.html, context.index, { url });
+    result = { ...read, reading: page.reading, ...(page.notes.length || read.notes ? { notes: [...page.notes, ...(read.notes ?? [])] } : {}) };
+  } else if (typeof description === "string" && description.trim()) {
+    // Sem a leitura da IA, descrição em texto só devolve o pedido de leitura: com a montagem da regra
+    // na mão, o Haiku a usava ou a ignorava e não mandava a leitura (rodadas de 24/12).
+    if (!(reading && typeof reading === "object")) return { ...context.header, ...screenReading(description, context) };
+    result = translateDescription(description, context.index);
+    observed = false;
+  } else throw Error("Passe url (endereço público do site), html (o HTML da página, de preferência o renderizado no navegador) ou description (as partes da tela em texto).");
+  if (reading && typeof reading === "object") {
+    const merged = mergeReadings(result, reading, context.index, { observed });
+    return { ...context.header, ...result, merged, next: merged.doubts.length || merged.suggestions.length ? "Build from merged.assembly (your template plus the rule's fixed choices). Before writing code, show the person each doubt (both options) and each suggestion (a region only your reading saw) and apply only what they confirm." : "Both readings agree: build from merged.assembly with refy_component and refy_template, then refy_validate." };
+  }
+  return { ...context.header, ...result, readingRequest: readingRequest(result.regions, context.index) };
+}
+
+// A IA barata chama a busca sempre e o tradutor nunca (benchmark de 24/12: 0 em 12 sessões). Com a
+// montagem da regra na resposta, 16 sessões do Haiku aceitaram ou ignoraram a montagem e nenhuma
+// mandou a própria leitura, que é a parte que acerta. Para tela inteira a busca pede primeiro a
+// leitura (templates e candidatos) e a montagem só sai com ela.
+export function screenReading(description, context = contextFor()) {
+  const result = translateDescription(description, context.index);
+  const quoted = String(description).replace(/"/g, "'");
+  return {
+    step: "reading-required",
+    readingRequest: readingRequest(result.regions, context.index),
+    next: `Whole screen: before choosing families, pick the template (readingRequest.templates) and the family for each region (readingRequest.candidates), then send that reading in one line to get the assembly: refy_translate with description and reading, or CLI npx -p @refy-design/web refy translate --reading '{"screen":"site|app|form|flow","regions":[{"name":"...","purpose":"...","family":"...","template":"..."}]}' "${quoted}". Build from merged.assembly. Ask the person only about the screen: each doubt has a plain question and preview links. Content they did not give (prices, policies, payment terms) goes in as visible placeholder text, never as a question.`,
+  };
+}
+
 const TOOLS = [
   {
     name: "refy_search",
@@ -260,7 +343,8 @@ const TOOLS = [
       const context = contextFor(version);
       const wanted = Number.isInteger(Number(limit)) && Number(limit) > 0 ? Number(limit) : 5;
       const result = searchCatalog(context.index, String(query ?? ""), { limit: Math.min(20, wanted), collection });
-      return { ...context.header, ...result, empty: result.results.length === 0, next: "Leia a API da família escolhida com refy_component antes de escrever o código." };
+      if (!result.next) return { ...context.header, ...result, empty: result.results.length === 0, next: "Leia a API da família escolhida com refy_component antes de escrever o código." };
+      return { ...context.header, ...result, empty: result.results.length === 0, translation: screenReading(String(query), context) };
     },
   },
   {
@@ -354,6 +438,47 @@ const TOOLS = [
     },
   },
   {
+    name: "refy_translate",
+    title: "Translate a site or screen into refy",
+    description:
+      "Reads an existing screen and says, region by region, what refy uses there: a whole template, a ready family, a composition, the closest family to extend (with what is lost) or a gap. Use it before rebuilding a website or migrating a screen, and when a request describes a whole page (\"clinic site with services and booking\") rather than one control. It compares by behavior, not by name: a select with search becomes Combobox, a field labelled phone becomes PhoneInput, a CPF field is flagged as a gap. Takes url (public address; read with the project's Playwright when available, otherwise the served HTML), html (best: the rendered page) or description (plain text in English, Portuguese or Spanish). For url or html it returns regions with evidence, decision and reason, form fields, templates, gaps, a tree and readingRequest; for a description it returns only readingRequest. Answer readingRequest with your own reading and call again with reading: merged.assembly takes your pieces where the rule only matched words and keeps the rule's fixed choices, with doubts and suggestions to confirm with the person. Read-only. For colors and fonts use refy_theme_extract.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", description: "Public address of the page to translate, http or https." },
+        html: { type: "string", description: "HTML of the page, instead of url. For sites built with JavaScript, pass document.documentElement.outerHTML after the page loads." },
+        description: { type: "string", description: "The parts of the screen in plain text, e.g. \"landing page with hero, testimonials, FAQ, plans and footer\"." },
+        reading: { ...READING_SCHEMA, description: "Your own reading of the same original, in the closed format of readingRequest. Families and templates only from its candidates." },
+        version: VERSION,
+      },
+    },
+    run: translate,
+  },
+  {
+    name: "refy_template",
+    title: "Read a whole-screen template",
+    description:
+      "Returns the files of one refy template, a whole screen built only with refy families (Pix transfer, checkout, bank home, booking, sign-in, dashboard...), ready to copy into the project and adapt. Use it when refy_search or refy_translate points to a template, instead of composing the same screen piece by piece. Without id it lists every template with its purpose and the families it uses. Read-only. An unknown id returns an error with the closest templates.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: { type: "string", description: "Template id, e.g. pix-01, checkout-01, login-02. Leave empty to list all templates." },
+        version: VERSION,
+      },
+    },
+    run: ({ id, version }) => {
+      const context = contextFor(version);
+      const list = context.catalog.templates ?? [];
+      if (!id) return { ...context.header, templates: list.map(({ id, title, description, category, families, url }) => ({ id, title, description, category, families, url })), next: "Call refy_template with the id of the screen that fits." };
+      const template = context.templateFor(String(id));
+      if (!template) {
+        const close = searchTemplatesFor(context, String(id));
+        throw Error(`Template desconhecido: ${id}.${close.length ? ` Parecidos: ${close.join(", ")}.` : ` Ids: ${list.map((t) => t.id).join(", ")}.`}`);
+      }
+      return { ...context.header, ...template, next: "Copy the files into the project (page.tsx shows how to mount it), keep the imports from @refy-design/web, change texts and data, and check the result with refy_validate. photos.ts, when present, holds sample images to replace." };
+    },
+  },
+  {
     name: "refy_theme_extract",
     title: "Extract a theme from a website",
     description:
@@ -424,7 +549,7 @@ const TOOLS = [
 // anotação, o protocolo manda o cliente presumir escrita destrutiva e pedir aprovação a cada uso.
 // refy_theme_extract lê um site público (mundo aberto); refy_compare grava só na pasta temporária.
 for (const tool of TOOLS)
-  tool.annotations = { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: tool.name === "refy_theme_extract" };
+  tool.annotations = { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: tool.name === "refy_theme_extract" || tool.name === "refy_translate" };
 
 // Só o remoto confere o npm (o local não tem rede e serve o pacote instalado, que é instalável).
 async function withPublished(result, mode) {
@@ -451,7 +576,7 @@ const RESOURCES = [
 const componentUri = /^refy:\/\/component\/([\w-]+)$/;
 
 const SERVER_INSTRUCTIONS =
-  "refy is a design system for web and React Native. To build a screen: refy_search with the need, refy_component for the chosen family, write the code, then refy_validate on the result. For the visual identity: refy_theme_generate and refy_theme_validate; to start from a website, refy_theme_extract. Color, font and radius come from the theme, never from loose CSS.";
+  "refy is a design system for web and React Native. To build a screen: refy_search with the need, refy_component for the chosen family, write the code, then refy_validate on the result. For a whole page or an existing site: refy_translate first (region by region: template, family, composition or gap), then refy_template for the screen it points to. For the visual identity: refy_theme_generate and refy_theme_validate; to start from a website, refy_theme_extract. Color, font and radius come from the theme, never from loose CSS.";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // Ferramenta no remoto: sem as que dependem do computador de quem usa, e sem o campo files.
@@ -462,6 +587,7 @@ function toolsFor(mode) {
       const { files, ...properties } = t.inputSchema.properties;
       return { ...t, description: t.description.replace(", and, on the local server, type errors from the project's TypeScript (types.errors, with line and message, such as a method called on a string | Date or a missing field in an item).", ". Type errors are not checked here: run the project's tsc, or use the local server.").replace(" Takes the screen code in code or project paths in files.", " Takes the screen code in code."), inputSchema: { ...t.inputSchema, properties, required: ["code"] } };
     }
+    if (t.name === "refy_translate") return { ...t, description: t.description.replace("url (public address; read with the project's Playwright when available, otherwise the served HTML)", "url (public address; the served HTML is read)") };
     if (t.name === "refy_theme_extract") {
       const { browser, ...properties } = t.inputSchema.properties;
       return { ...t, description: t.description.replace("Takes url (read with the project's Playwright when available, otherwise from the served HTML and CSS)", "Takes url (read from the served HTML and CSS)"), inputSchema: { ...t.inputSchema, properties } };

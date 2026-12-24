@@ -46,6 +46,12 @@
           "description": "Label that identifies the control."
         },
         {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Same as `label`: `<Switch>Gluten free</Switch>`. `label` wins when both are given."
+        },
+        {
           "name": "icon",
           "type": "ReactNode",
           "required": false,
@@ -117,12 +123,6 @@
           "type": "CSSProperties | undefined",
           "required": false,
           "description": "The component's inline styles."
-        },
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "required": false,
-          "description": "Content shown by the component."
         },
         {
           "name": "onFocus",

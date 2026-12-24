@@ -1407,6 +1407,12 @@
         "onlyMobile": true
       },
       {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "defaultChecked",
         "type": "boolean",
         "required": false,
@@ -9823,6 +9829,12 @@
         "type": "boolean",
         "required": false,
         "onlyMobile": true
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
       },
       {
         "name": "defaultChecked",

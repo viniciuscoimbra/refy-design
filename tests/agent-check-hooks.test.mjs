@@ -77,3 +77,21 @@ test("AI-09: token do tema do projeto não gera aviso; o que falta sai uma vez, 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("input-children: campo que desenha <input> com texto dentro reprova; Switch e Checkbox com texto passam", () => {
+  const dir = project({
+    "bad.tsx": 'import { Input, NumberInput } from "@refy-design/web";\nexport const A = () => <><Input>Nome</Input><NumberInput children="2" /></>;\n',
+    "ok.tsx": 'import { Switch, Checkbox, Input } from "@refy-design/web";\nexport const B = () => <><Switch checked onValueChange={() => {}}>Só sem glúten</Switch><Checkbox>Aceito</Checkbox><Input label="Nome" /></>;\n',
+  });
+  try {
+    const bad = check(dir, "bad.tsx");
+    assert.equal(bad.status, 1);
+    const found = rules(bad.report, "input-children");
+    assert.equal(found.length, 2);
+    assert.match(found[0].message, /#137/);
+    const ok = check(dir, "ok.tsx");
+    assert.deepEqual(rules(ok.report, "input-children"), [], ok.stderr);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

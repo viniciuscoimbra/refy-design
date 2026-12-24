@@ -31,6 +31,7 @@ assert.equal(note.status, 202);
 const names = (await rpc("tools/list")).tools.map((t) => t.name);
 console.log(`  ferramentas: ${names.join(", ")}`);
 assert.ok(!names.includes("refy_compare"));
+assert.ok(names.includes("refy_translate") && names.includes("refy_template"));
 
 const search = await tool("refy_search", { query: "confirmar antes de apagar", limit: 3 });
 assert.equal(search.isError, false);
@@ -52,6 +53,15 @@ const raw = await tool("refy_validate", { code: `export const T = () => <button 
 assert.equal(raw.structuredContent.passed, false);
 const files = await tool("refy_validate", { files: ["src/App.tsx"] });
 assert.equal(files.isError, true);
+const asked = await tool("refy_translate", { description: "site de clínica com serviços, depoimentos e agendamento" });
+assert.equal(asked.isError, false);
+assert.equal(asked.structuredContent.step, "reading-required");
+const translated = await tool("refy_translate", { description: "site de clínica com serviços, depoimentos e agendamento", reading: { screen: "site", regions: [{ name: "depoimentos", purpose: "ler o que clientes dizem", family: "Quote" }] } });
+assert.equal(translated.isError, false);
+assert.ok(translated.structuredContent.merged.assembly.some((r) => r.refy.includes("Quote")));
+console.log(`    → tradução: ${translated.structuredContent.merged.assembly.map((r) => r.template ?? r.refy.at(-1)).join(", ")}`);
+const pix = await tool("refy_template", { id: "pix-01" });
+assert.equal(pix.isError, false);
 const theme = await tool("refy_theme_generate", { name: "teste", primary: "#2163ad" });
 assert.equal(theme.isError, false);
 const checked = await tool("refy_theme_validate", { theme: theme.structuredContent.theme });

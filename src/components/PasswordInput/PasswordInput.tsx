@@ -16,6 +16,8 @@ export { passwordStrength };
 export interface PasswordInputProps
   extends PasswordInputCoreProps,
     Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "type" | "size" | "autoComplete" | "disabled"> {
+  /** @deprecated An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0. */
+  children?: import("react").ReactNode;
   /** Class of the outer wrapper. */
   className?: string;
 }
@@ -28,7 +30,7 @@ const ANNOUNCE_DELAY = 800;
  * announced after a pause in typing.
  */
 export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(function PasswordInput(
-  {
+  { children: _droppedChildren,
     label,
     hideLabel = false,
     value: valueProp,

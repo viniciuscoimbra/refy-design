@@ -52,6 +52,16 @@
       "name": "TagsInput",
       "props": [
         {
+          "name": "children",
+          "deprecated": {
+            "replacement": "label",
+            "note": "An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0."
+          },
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -180,12 +190,6 @@
           "type": "string | undefined",
           "required": false,
           "description": "Defines a string value that labels the current element."
-        },
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "required": false,
-          "description": "Content shown by the component."
         },
         {
           "name": "onFocus",

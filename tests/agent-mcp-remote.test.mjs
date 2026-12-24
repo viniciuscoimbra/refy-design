@@ -52,7 +52,7 @@ test("HTTP: lote devolve as respostas na ordem e ignora notificação", async ()
 
 test("remoto lista as ferramentas sem refy_compare, sem files e sem browser", async () => {
   const { tools } = (await rpc("tools/list")).result;
-  assert.deepEqual(tools.map((t) => t.name), ["refy_search", "refy_component", "refy_collections", "refy_validate", "refy_theme_generate", "refy_theme_extract", "refy_theme_validate"]);
+  assert.deepEqual(tools.map((t) => t.name), ["refy_search", "refy_component", "refy_collections", "refy_validate", "refy_theme_generate", "refy_translate", "refy_template", "refy_theme_extract", "refy_theme_validate"]);
   const validate = tools.find((t) => t.name === "refy_validate");
   assert.deepEqual(validate.inputSchema.required, ["code"]);
   assert.equal("files" in validate.inputSchema.properties, false);
@@ -73,9 +73,9 @@ test("remoto recusa arquivo da máquina e endereço interno, e valida código pa
   assert.equal(bad.structuredContent.passed, false);
 });
 
-test("o stdio continua com as oito ferramentas", () => {
+test("o stdio continua com as dez ferramentas", () => {
   const out = spawnSync(process.execPath, ["tools/refy-agent/mcp.mjs"], { input: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) + "\n", encoding: "utf8" });
-  assert.equal(JSON.parse(out.stdout).result.tools.length, 8);
+  assert.equal(JSON.parse(out.stdout).result.tools.length, 10);
 });
 
 test("MCP-05: catálogo igual ao npm não avisa; à frente do npm, avisa qual versão instalar", async () => {
@@ -117,9 +117,9 @@ test("MCP-07: toda ferramenta, no local e no remoto, se declara só de leitura",
   const local = JSON.parse(out.stdout).result.tools;
   const remote = (await rpc("tools/list")).result.tools;
   for (const tool of [...local, ...remote]) {
-    assert.deepEqual(tool.annotations, { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: tool.name === "refy_theme_extract" }, tool.name);
+    assert.deepEqual(tool.annotations, { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: ["refy_theme_extract", "refy_translate"].includes(tool.name) }, tool.name);
   }
-  assert.deepEqual(remote.filter((t) => t.annotations.openWorldHint).map((t) => t.name), ["refy_theme_extract"]);
+  assert.deepEqual(remote.filter((t) => t.annotations.openWorldHint).map((t) => t.name), ["refy_translate", "refy_theme_extract"]);
 });
 
 test("RMCP-04: publicação do remoto para quando a versão do pacote não está no npm", () => {

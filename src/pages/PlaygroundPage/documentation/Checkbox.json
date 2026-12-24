@@ -41,6 +41,12 @@
           "description": "Label to the right of the box."
         },
         {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Same as `label`: `<Checkbox>Accept the terms</Checkbox>`. `label` wins when both are given."
+        },
+        {
           "name": "description",
           "type": "ReactNode",
           "required": false,
@@ -143,12 +149,6 @@
           "type": "string | undefined",
           "required": false,
           "description": "Defines a string value that labels the current element."
-        },
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "required": false,
-          "description": "Content shown by the component."
         },
         {
           "name": "onFocus",
@@ -279,7 +279,7 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "O teste de interação não roda o axe"
     ]
   },
   "aiTests": {

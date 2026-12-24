@@ -106,7 +106,7 @@ El mismo kit funciona como servidor MCP. En Claude Code:
 claude mcp add refy -- npx --no-install refy-mcp
 ```
 
-Tiene 8 herramientas: `refy_search` encuentra la familia por la necesidad escrita en español, inglés o portugués; `refy_component` lee la API; `refy_collections` lista las colecciones; `refy_validate` revisa el código contra la API y las reglas del `check`; `refy_theme_generate` y `refy_theme_validate` generan y revisan un tema con contraste AA; `refy_theme_extract` saca el tema de un sitio; `refy_compare` compara la captura del original con la pantalla de refy. El servidor remoto (refy.design/mcp) tiene las siete primeras, porque no lee archivos de tu máquina. [Otros clientes y límites](docs/MCP.md).
+Tiene 10 herramientas: `refy_search` encuentra la familia por la necesidad escrita en español, inglés o portugués; `refy_component` lee la API; `refy_collections` lista las colecciones; `refy_validate` revisa el código contra la API y las reglas del `check`; `refy_theme_generate` y `refy_theme_validate` generan y revisan un tema con contraste AA; `refy_theme_extract` saca el tema de un sitio; `refy_translate` lee un sitio o la descripción de una pantalla y dice qué usa refy en cada región; `refy_template` entrega una plantilla de pantalla entera; `refy_compare` compara la captura del original con la pantalla de refy. El servidor remoto (refy.design/mcp) tiene todas menos `refy_compare`, porque no lee archivos de tu máquina. [Otros clientes y límites](docs/MCP.md).
 
 ### Probar en Glama
 

@@ -1,6 +1,7 @@
 import { loadTypeScript } from "./typescript.mjs";
 import { readFileSync, realpathSync, existsSync, lstatSync, readdirSync, statSync } from "node:fs";
 import { resolve, relative, extname, sep, isAbsolute, join } from "node:path";
+const inputOnly = new Set(["Input", "NumberInput", "PasswordInput", "PhoneInput", "TagsInput", "TimePicker", "Combobox", "Multiselect"]);
 
 const controls = {
   button: "Button ou IconButton",
@@ -86,6 +87,11 @@ export function literalSuggestion(property, value, catalog) {
 // AI-07: hook ou token do tema declarado com outro token (`--card-radius: var(--app-radius)`) é o
 // caminho documentado de personalizar por região, breakpoint ou estado.
 const tokenReference = (value) => /^var\(\s*--[\w-]+\s*\)$/.test(String(value).trim());
+// Família e escala de texto são do tema. Na página, até `var(--text-h2)` é escolha da IA: num teste
+// com o mesmo pedido 5 vezes, cada rodada pegou outro token para o mesmo título.
+const typographyProperty = /^(?:font-family|font-size|fontFamily|fontSize)$/;
+const typographyMessage = (property) =>
+  `${property} on a page picks the type for the theme. Leave the text to the component that owns it (Hero, SectionHeader, PageHeader, Card, Stat) or to the plain element, and change family or scale in the theme.`;
 // Blocos do CSS com o seletor de cada um, para saber a que regra pertence uma declaração.
 function cssBlocks(clean) {
   const blocks = [], stack = [];
@@ -213,7 +219,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
     throw Error(
       "Provide explicit .tsx/.jsx/.ts/.js/.mjs/.cjs/.css files or directories inside this project, or list them in refy-agent.config.json include.",
     );
-  const rules = ["raw-control", "appearance-literal", "color-literal", "internal-import", "absolute-import", "board-source"];
+  const rules = ["input-children", "raw-control", "appearance-literal", "typography-local", "color-literal", "internal-import", "absolute-import", "board-source"];
   for (const item of config.exceptions) {
     if (
       !item ||
@@ -337,6 +343,10 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
         /([\w-]+)\s*:\s*([^;{}]+)(?:;|(?=\}))/g,
       )) {
         if (themes.has(file)) continue;
+        if (typographyProperty.test(match[1]) && tokenReference(match[2])) {
+          add(file, code, match.index, "typography-local", typographyMessage(match[1]));
+          continue;
+        }
         if (colorLiteral.test(match[2])) {
           add(file, code, match.index, "color-literal", `${match[1]} uses a literal color; colors belong to the theme (ThemeProvider/theme file) as tokens.`);
           continue;
@@ -432,6 +442,16 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
               `${localRefy.get(tag)} ${prop} is deprecated${replacement ? `; use ${replacement}` : ""}.`, "warning",
               { suggestion: replacement ? `Troque ${prop} por ${replacement}: a prop antiga continua funcionando, mas sai numa versão futura.` : `Veja a ficha de ${localRefy.get(tag)} para a substituta.` });
           }
+        // Campos que desenham um <input>, elemento vazio: texto dentro derruba a página no React (#137).
+        // Switch e Checkbox aceitam children como rótulo; estes não têm onde pôr.
+        if (inputOnly.has(localRefy.get(tag))) {
+          const inner = ts.isJsxOpeningElement(node) && node.parent.children.some((c) => !ts.isJsxText(c) || c.text.trim());
+          const attr = props.some((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "children");
+          if (inner || attr)
+            add(file, code, node.getStart(sf), "input-children",
+              `${localRefy.get(tag)} renders an <input>, which takes no children; React throws error #137 at runtime. Use label.`,
+              "error", { suggestion: `Passe o texto em label: <${tag} label="…" />.` });
+        }
         if (controls[tag])
           add(
             file,
@@ -488,6 +508,10 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
             if (!appearance.test(key)) continue;
             const value = prop.initializer;
             const text = staticText(value);
+            if (typographyProperty.test(key) && text !== undefined && tokenReference(text)) {
+              add(file, code, prop.getStart(sf), "typography-local", typographyMessage(key));
+              continue;
+            }
             if (text !== undefined)
               warnUnknown(file, code, prop.getStart(sf), text);
             if (
@@ -508,6 +532,14 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
       ts.forEachChild(node, visit);
     };
     visit(sf);
+    // Página inteira montada peça por peça: a IA barata busca família por família e nunca passa pelo
+    // tradutor, que diz o template de partida e a peça de cada região. O aviso não reprova.
+    const used = new Set(localRefy.values());
+    const frame = ["SiteHeader", "SiteFooter", "Hero", "AppShell", "Sidebar", "Topbar"].filter((name) => used.has(name));
+    if (frame.length || used.size >= 8)
+      add(file, code, 0, "page-without-translate",
+        `This file builds a whole page (${frame.length ? frame.join(", ") : `${used.size} refy families`}). Compare it with the assembly from npx -p @refy-design/web refy translate "<what the page has, in plain words>" (MCP: refy_translate): template to start from, piece per region and what to ask the person.`,
+        "warning");
   }
   for (const rule of cssRules) {
     const component = subjectClasses(rule.selector).map((name) => componentClasses.get(name)).find(Boolean);

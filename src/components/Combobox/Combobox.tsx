@@ -44,6 +44,8 @@ export interface ComboboxProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "value" | "defaultValue" | "onChange" | "onSelect" | "size"
 > {
+  /** @deprecated An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0. */
+  children?: import("react").ReactNode;
   /** Suggested options. With `filter` (default) they are filtered by the typed text. */
   options: ComboboxOption[];
   /** `value` of the selected option (controlled). `null` = nothing selected. */
@@ -142,7 +144,7 @@ const SearchIcon = (
  */
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
   function Combobox(
-    {
+    { children: _droppedChildren,
       options,
       value,
       defaultValue = null,

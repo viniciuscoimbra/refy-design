@@ -41,6 +41,8 @@ export interface MultiselectProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "value" | "defaultValue" | "onChange" | "size"
 > {
+  /** @deprecated An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0. */
+  children?: import("react").ReactNode;
   /** Available options. The typed text filters the list. */
   options: MultiselectOption[];
   /** Selected values (controlled). */
@@ -76,7 +78,7 @@ export interface MultiselectProps extends Omit<
  */
 export const Multiselect = forwardRef<HTMLInputElement, MultiselectProps>(
   function Multiselect(
-    {
+    { children: _droppedChildren,
       options,
       value,
       defaultValue = [],

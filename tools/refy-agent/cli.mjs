@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, relative, isAbsolute, sep } from "node:path";
 import { inspectFiles } from "./check.mjs";
@@ -44,6 +44,8 @@ try {
             "search <need>  (ranked search only, same as refy_search)",
             "collections [id-or-query]",
             "component <family-or-documented-api>",
+            "translate [--reading reading.json] <url | page.html | \"description of the screen\">  (same as refy_translate: region by region, template, family, composition or gap)",
+            "template [id]  (same as refy_template: files of a whole screen; no id lists them)",
             "init [--from <tgz>] [--entry <file>] [--dry-run] [--offline]",
             "contribute <Nome> [--refy <repo>]  (refy-extensions/<Nome> → refy-contrib/<Nome>, sem PR nem push)",
             "inspect [files-or-dirs...]",
@@ -87,9 +89,8 @@ try {
     try {
       choicesMarkdown = readFileSync(fileURLToPath(new URL("../../ai/control-choices.md", import.meta.url)), "utf8");
     } catch {}
-    const ranked = query
-      ? searchCatalog(buildIndex(catalog, documentFor, choicesMarkdown), text, { limit: 12 }).results
-      : [];
+    const found = query ? searchCatalog(buildIndex(catalog, documentFor, choicesMarkdown), text, { limit: 12 }) : { results: [], templates: [] };
+    const ranked = found.results;
     const rank = new Map(ranked.map((result, position) => [result.id, position]));
     // Só nome casa literalmente: o texto livre do catálogo cita "botão" e "formulário" em famílias
     // que não são nem uma coisa nem outra, e o literal vencia a busca por intenção.
@@ -109,12 +110,15 @@ try {
         // A resposta vem primeiro: quem lê com `head` (IA ou pessoa) via só o cabeçalho e as
         // coleções, e o resultado ficava fora da tela.
         {
+          ...(found.next ? { next: found.next, translation: (await import("./mcp-server.mjs")).screenReading(text) } : {}),
+          ...(query ? {} : { start: "For a whole page or screen, run: npx -p @refy-design/web refy translate \"<what the page has, in plain words>\". For one control, run: npx -p @refy-design/web refy search \"<need>\"." }),
           query: text,
           matchedBy,
           components: match,
           ranking: ranked
             .filter((result) => match.some((component) => component.id === result.id))
             .map(({ id, score, matched, reasons }) => ({ id, score, matched, reasons })),
+          templates: found.templates ?? [],
           schemaVersion: catalog.schemaVersion,
           package: catalog.package,
           packageVersion: catalog.packageVersion,
@@ -128,6 +132,25 @@ try {
         2,
       ),
     );
+  } else if (command === "translate" || command === "template") {
+    const { handle } = await import("./mcp-server.mjs");
+    let input = {};
+    if (command === "template") input = args[0] ? { id: args[0] } : {};
+    else {
+      const at = args.indexOf("--reading");
+      if (at >= 0 && !args[at + 1]) throw Error("--reading requires a JSON file with your reading: refy translate --reading reading.json \"<description>\"");
+      // Aceita o arquivo ou o JSON na própria linha: a IA barata pula o passo que pede escrever arquivo.
+      const reading = at >= 0 ? JSON.parse(args[at + 1].trim().startsWith("{") ? args[at + 1] : readFileSync(args[at + 1], "utf8")) : undefined;
+      const text = (at >= 0 ? args.filter((_, i) => i !== at && i !== at + 1) : args).join(" ").trim();
+      if (!text) throw Error("translate requires a url, an .html file or a description of the screen.");
+      if (/^https?:\/\//i.test(text)) input = { url: text };
+      else if (/\.html?$/i.test(text) && existsSync(text)) input = { html: readFileSync(text, "utf8") };
+      else input = { description: text };
+      if (reading) input.reading = reading;
+    }
+    const reply = await handle({ method: "tools/call", params: { name: command === "translate" ? "refy_translate" : "refy_template", arguments: input } });
+    if (reply.isError) throw Error(JSON.parse(reply.content[0].text).error);
+    console.log(JSON.stringify(reply.structuredContent, null, 2));
   } else if (command === "component") {
     if (args.length !== 1)
       throw Error("component requires one family id, public name or documented API member.");

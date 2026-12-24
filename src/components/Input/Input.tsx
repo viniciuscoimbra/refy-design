@@ -12,6 +12,8 @@ import * as enMessages from "../../lib/messages/en";
 
 /** Props for the text Input field. */
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "prefix" | "onCopy">, InputCoreProps {
+  /** @deprecated An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0. */
+  children?: import("react").ReactNode;
   /** Uppercase mono label above the field. */
   label?: string;
   /** Help text below the field. */
@@ -36,7 +38,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
  * Números/URLs devem usar a família mono via a prop `mono`… ou classe utilitária.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  {
+  { children: _droppedChildren,
     label,
     hint,
     error,

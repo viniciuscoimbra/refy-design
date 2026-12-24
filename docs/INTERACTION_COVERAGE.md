@@ -2,7 +2,7 @@
 
 Gerado por `node scripts/interaction-coverage.mjs` a partir das marcas `// interação: <Família>` nos specs de `tests/`. Render, tema, contraste e fonte de todas as famílias são cobertos por `tests/catalog.spec.ts`; esta tabela trata só de interação (clique, teclado, toque, foco).
 
-101 de 184 famílias têm teste de interação marcado; 83 não têm.
+102 de 184 famílias têm teste de interação marcado; 82 não têm.
 
 | Família | Teste |
 |---|---|
@@ -12,7 +12,8 @@ Gerado por `node scripts/interaction-coverage.mjs` a partir das marcas `// inter
 | DateInput | `tests/curated-timer-date-signature.spec.ts:47` DateInput: três campos na ordem do idioma, pula sozinho, confere a data e axe (${mode}) |
 | Select | `tests/native-select-state.spec.ts:28` ${example.family} native open/close and trusted keyboard selection (${mode}/${width}) |
 | Combobox | `tests/combobox-focus-ring.spec.ts:8` Combobox aberto sem foco não mostra anel de foco |
-| Switch | `tests/control-focus-ring.spec.ts:45` anel de foco do tema em IconButton e Switch control (${theme}/${mode})<br>`tests/direction-rtl.spec.ts:45` Switch: ligado, a alça vai para o fim da leitura |
+| Checkbox | `tests/input-children-ssr.spec.ts:37` Switch e Checkbox com texto dentro: SSR e hidratação sem erro, texto vira o rótulo |
+| Switch | `tests/control-focus-ring.spec.ts:45` anel de foco do tema em IconButton e Switch control (${theme}/${mode})<br>`tests/direction-rtl.spec.ts:45` Switch: ligado, a alça vai para o fim da leitura<br>`tests/input-children-ssr.spec.ts:37` Switch e Checkbox com texto dentro: SSR e hidratação sem erro, texto vira o rótulo |
 | Segmented | `tests/template-bento.spec.ts:75` bento-01: Tab mostra o foco nos links e as setas trocam o período<br>`tests/template-checkout.spec.ts:75` checkout-01: Pix mostra QR com nome acessível, copiar avisa e Já paguei confirma<br>`tests/template-map-conversation.spec.ts:21` route-01: mapa e lista escolhem a mesma parada, por clique e teclado<br>`tests/template-map-conversation.spec.ts:72` inbox-01: abrir, responder, resolver e telas separadas no celular<br>`tests/template-map-conversation.spec.ts:175` inbox-01: voltar depois de resolver leva o foco a quem ficou na lista<br>`tests/template-roadmap-seat.spec.ts:44` roadmap-01: filtros por área e situação mudam o Gantt e a contagem |
 | Range | `tests/accessibility-floor.spec.ts:92` ${name}: foco do teclado com o contorno do tema |
 | Slider | `tests/accessibility-floor.spec.ts:92` ${name}: foco do teclado com o contorno do tema |
@@ -110,4 +111,4 @@ Gerado por `node scripts/interaction-coverage.mjs` a partir das marcas `// inter
 
 ## Sem teste de interação
 
-ButtonGroup, SplitButton, OAuthButton, GoogleButton, Fab, FabMenu, PropertyActionGroup, Textarea, Multiselect, Checkbox, RadioGroup, ToggleGroup, Otp, PostalCodeInput, ChoiceCard, FileUpload, GeoAreaPicker, NavCard, Pagination, SettingsSubnav, WorkspaceSwitcher, UserMenu, HelpMenu, Callout, Skeleton, ProgressBar, UsageMeter, Snackbar, NotificationBell, Tooltip, Popover, HoverCard, HelpField, GuidedTour, Table, Stat, ScoreGauge, ActivityItem, KanbanCard, ApprovalWorkbench, Avatar, AvatarGroup, BrandLogo, PersonCell, Card, CodeBlock, PropertyCard, PropertyMedia, VoiceRecorder, Kbd, Sidebar, Topbar, PageHeader, SectionHeader, Hero, DeviceFrame, SiteFooter, Divider, StickyBar, StickyFooter, SettingRow, PlanCard, BillingCard, ConnectorCard, DangerZone, AlertDialog, AspectRatio, Bubble, Carousel, Collapsible, ContextMenu, DatePicker, Direction, Label, Marker, Menubar, NavigationMenu, Questionnaire, Resizable, ScrollArea, Spinner, Trace, Prose
+ButtonGroup, SplitButton, OAuthButton, GoogleButton, Fab, FabMenu, PropertyActionGroup, Textarea, Multiselect, RadioGroup, ToggleGroup, Otp, PostalCodeInput, ChoiceCard, FileUpload, GeoAreaPicker, NavCard, Pagination, SettingsSubnav, WorkspaceSwitcher, UserMenu, HelpMenu, Callout, Skeleton, ProgressBar, UsageMeter, Snackbar, NotificationBell, Tooltip, Popover, HoverCard, HelpField, GuidedTour, Table, Stat, ScoreGauge, ActivityItem, KanbanCard, ApprovalWorkbench, Avatar, AvatarGroup, BrandLogo, PersonCell, Card, CodeBlock, PropertyCard, PropertyMedia, VoiceRecorder, Kbd, Sidebar, Topbar, PageHeader, SectionHeader, Hero, DeviceFrame, SiteFooter, Divider, StickyBar, StickyFooter, SettingRow, PlanCard, BillingCard, ConnectorCard, DangerZone, AlertDialog, AspectRatio, Bubble, Carousel, Collapsible, ContextMenu, DatePicker, Direction, Label, Marker, Menubar, NavigationMenu, Questionnaire, Resizable, ScrollArea, Spinner, Trace, Prose

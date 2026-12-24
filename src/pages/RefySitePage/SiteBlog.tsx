@@ -69,7 +69,7 @@ const whyAi: Record<Locale, BlogPost> = {
       </>],
       ["design-system-para-ia", "O que um design system para IA muda", <>
         <p>Um design system para IA guarda as mesmas regras num formato que o agente consulta, e tem uma ferramenta que diz não quando o código quebra uma delas. O refy chama isso de <a href="/para-ias/design-system-agentico">design system agêntico</a>.</p>
-        <p>No refy, o pacote <code>{packageName}</code> traz o catálogo em JSON, <code>ai/catalog.json</code>, gerado das mesmas fontes da documentação. Cada família de componentes aparece lá com a descrição, como usar, as alternativas (a situação em que outra família serve melhor) e o estado de maturidade. Junto vêm um servidor MCP com oito ferramentas e uma CLI, a <code>refy-agent</code>, que faz as mesmas consultas no terminal.</p>
+        <p>No refy, o pacote <code>{packageName}</code> traz o catálogo em JSON, <code>ai/catalog.json</code>, gerado das mesmas fontes da documentação. Cada família de componentes aparece lá com a descrição, como usar, as alternativas (a situação em que outra família serve melhor) e o estado de maturidade. Junto vêm um servidor MCP com dez ferramentas e uma CLI, a <code>refy-agent</code>, que faz as mesmas consultas no terminal.</p>
         <p>O catálogo acompanha a versão instalada. A ferramenta <code>refy_component</code> aceita a versão do pacote como parâmetro e, sem ela, lê a API da versão que o servidor traz. O agente lê a API do pacote que o projeto usa, e deixa de lado o exemplo antigo que viu em algum lugar.</p>
       </>],
       ["ciclo", "Consultar, escrever, conferir", <>
@@ -118,7 +118,7 @@ const whyAi: Record<Locale, BlogPost> = {
       </>],
       ["design-system-para-ia", "What an AI design system changes", <>
         <p>An AI design system keeps the same rules in a form the agent can query, plus a tool that says no when the code breaks one of them. refy calls this an <a href="/para-ias/design-system-agentico">agentic design system</a>.</p>
-        <p>In refy, the <code>{packageName}</code> package ships a JSON catalog, <code>ai/catalog.json</code>, generated from the same sources as the docs. Every component family is in it with its description, how to use it, its alternatives (the situation where another family fits better) and its maturity state. Next to it come an MCP server with eight tools and a CLI, <code>refy-agent</code>, that runs the same lookups in the terminal.</p>
+        <p>In refy, the <code>{packageName}</code> package ships a JSON catalog, <code>ai/catalog.json</code>, generated from the same sources as the docs. Every component family is in it with its description, how to use it, its alternatives (the situation where another family fits better) and its maturity state. Next to it come an MCP server with ten tools and a CLI, <code>refy-agent</code>, that runs the same lookups in the terminal.</p>
         <p>The catalog follows the installed version. The <code>refy_component</code> tool takes the package version as a parameter and, without it, reads the API of the version the server ships. The agent reads the API of the package your project uses, and leaves aside the old example it saw somewhere.</p>
       </>],
       ["ciclo", "Look up, write, check", <>
@@ -167,7 +167,7 @@ const whyAi: Record<Locale, BlogPost> = {
       </>],
       ["design-system-para-ia", "Qué cambia un design system para IA", <>
         <p>Un design system para IA guarda las mismas reglas en un formato que el agente consulta, y tiene una herramienta que dice no cuando el código rompe alguna. refy lo llama <a href="/para-ias/design-system-agentico">design system agéntico</a>.</p>
-        <p>En refy, el paquete <code>{packageName}</code> trae el catálogo en JSON, <code>ai/catalog.json</code>, generado de las mismas fuentes que la documentación. Cada familia de componentes aparece ahí con su descripción, cómo usarla, sus alternativas (la situación en la que otra familia sirve mejor) y su estado de madurez. Junto vienen un servidor MCP con ocho herramientas y una CLI, <code>refy-agent</code>, que hace las mismas consultas en la terminal.</p>
+        <p>En refy, el paquete <code>{packageName}</code> trae el catálogo en JSON, <code>ai/catalog.json</code>, generado de las mismas fuentes que la documentación. Cada familia de componentes aparece ahí con su descripción, cómo usarla, sus alternativas (la situación en la que otra familia sirve mejor) y su estado de madurez. Junto vienen un servidor MCP con diez herramientas y una CLI, <code>refy-agent</code>, que hace las mismas consultas en la terminal.</p>
         <p>El catálogo sigue la versión instalada. La herramienta <code>refy_component</code> acepta la versión del paquete como parámetro y, sin ella, lee la API de la versión que trae el servidor. El agente lee la API del paquete que usa tu proyecto, y deja de lado el ejemplo viejo que vio en algún lugar.</p>
       </>],
       ["ciclo", "Consultar, escribir, revisar", <>
@@ -243,10 +243,10 @@ const mcpHowTo: Record<Locale, BlogPost> = {
         <blockquote><p>{mcpTools("pt").prompt}</p></blockquote>
         <p>O agente chama <code>refy_search</code> e <code>refy_component</code> antes de escrever e <code>refy_validate</code> depois. Se ele escrever direto, sem consultar, peça de novo citando as ferramentas pelo nome. Lista de achados vazia no fim quer dizer que o código passou pelas regras da biblioteca.</p>
       </>],
-      ["ferramentas", "As oito ferramentas do servidor MCP do design system", <>
+      ["ferramentas", "As dez ferramentas do servidor MCP do design system", <>
         <p>Cada ferramenta tem uma tarefa e diz, na própria descrição, quando chamar outra:</p>
         {toolTable("pt")}
-        <p>O servidor remoto, em <code>{mcpSetup.remote}</code>, tem as sete primeiras. <code>refy_compare</code> só existe no servidor local, porque lê capturas de tela da sua máquina.</p>
+        <p>O servidor remoto, em <code>{mcpSetup.remote}</code>, tem todas menos <code>refy_compare</code>, que só existe no servidor local, porque lê capturas de tela da sua máquina.</p>
       </>],
       ["sem-mcp", "Sem MCP e no CI", <>
         <p>As mesmas consultas rodam no terminal com a <code>refy-agent</code>, que vem no pacote. Serve para agente sem MCP e para o CI:</p>
@@ -301,10 +301,10 @@ const mcpHowTo: Record<Locale, BlogPost> = {
         <blockquote><p>{mcpTools("en").prompt}</p></blockquote>
         <p>The agent calls <code>refy_search</code> and <code>refy_component</code> before writing and <code>refy_validate</code> after. If it writes straight away, without looking anything up, ask again and name the tools. An empty list of findings at the end means the code passed the library rules.</p>
       </>],
-      ["ferramentas", "The eight tools of the design system MCP server", <>
+      ["ferramentas", "The ten tools of the design system MCP server", <>
         <p>Each tool has one job, and its own description says when to call another one:</p>
         {toolTable("en")}
-        <p>The remote server, at <code>{mcpSetup.remote}</code>, has the first seven. <code>refy_compare</code> exists only in the local server, because it reads screenshots from your machine.</p>
+        <p>The remote server, at <code>{mcpSetup.remote}</code>, has all but <code>refy_compare</code>, which exists only in the local server, because it reads screenshots from your machine.</p>
       </>],
       ["sem-mcp", "Without MCP, and in CI", <>
         <p>The same lookups run in the terminal with <code>refy-agent</code>, which ships in the package. Use it for agents without MCP and for CI:</p>
@@ -359,10 +359,10 @@ const mcpHowTo: Record<Locale, BlogPost> = {
         <blockquote><p>{mcpTools("es").prompt}</p></blockquote>
         <p>El agente llama a <code>refy_search</code> y <code>refy_component</code> antes de escribir y a <code>refy_validate</code> después. Si escribe directo, sin consultar, pídelo de nuevo nombrando las herramientas. Una lista de hallazgos vacía al final quiere decir que el código pasó las reglas de la biblioteca.</p>
       </>],
-      ["ferramentas", "Las ocho herramientas del servidor MCP del design system", <>
+      ["ferramentas", "Las diez herramientas del servidor MCP del design system", <>
         <p>Cada herramienta tiene una tarea, y su propia descripción dice cuándo llamar a otra:</p>
         {toolTable("es")}
-        <p>El servidor remoto, en <code>{mcpSetup.remote}</code>, tiene las siete primeras. <code>refy_compare</code> existe solo en el servidor local, porque lee capturas de pantalla de tu máquina.</p>
+        <p>El servidor remoto, en <code>{mcpSetup.remote}</code>, tiene todas menos <code>refy_compare</code>, que existe solo en el servidor local, porque lee capturas de pantalla de tu máquina.</p>
       </>],
       ["sem-mcp", "Sin MCP y en el CI", <>
         <p>Las mismas consultas corren en la terminal con <code>refy-agent</code>, que viene en el paquete. Sirve para agentes sin MCP y para el CI:</p>
@@ -584,7 +584,7 @@ const mcpGuide: Record<Locale, BlogPost> = {
           <li>Servidor remoto, em <code>{mcpSetup.remote}</code>. Funciona no chat do navegador e do celular, sem instalar nada, sem conta e sem chave. É o caminho para o Claude e o ChatGPT.</li>
           <li>Servidor local, o <code>refy-mcp</code>, que vem dentro do pacote <code>{packageName}</code>. Roda na sua máquina e lê os arquivos do projeto. É o caminho para o Cursor, o Claude Code, o Codex e o VS Code.</li>
         </ul>
-        <p>Os dois respondem com o mesmo catálogo. O remoto tem sete ferramentas. O local tem oito, porque só ele compara capturas de tela da sua máquina, com <code>refy_compare</code>.</p>
+        <p>Os dois respondem com o mesmo catálogo. O remoto tem nove ferramentas. O local tem dez, porque só ele compara capturas de tela da sua máquina, com <code>refy_compare</code>.</p>
       </>],
       ["claude", "No Claude", <>
         <p>O caminho mais curto é a loja. Abra o {ext(storeLinks.claude, "refy no diretório de conectores do Claude")} e clique em Conectar. Não precisa de conta no refy.</p>
@@ -648,7 +648,7 @@ const mcpGuide: Record<Locale, BlogPost> = {
           <li>The remote server, at <code>{mcpSetup.remote}</code>. It works in the browser and phone chat, with nothing to install, no account and no key. This is the path for Claude and ChatGPT.</li>
           <li>The local server, <code>refy-mcp</code>, which ships inside the <code>{packageName}</code> package. It runs on your machine and reads the project files. This is the path for Cursor, Claude Code, Codex and VS Code.</li>
         </ul>
-        <p>Both answer from the same catalog. The remote one has seven tools. The local one has eight, because only it compares screenshots from your machine, with <code>refy_compare</code>.</p>
+        <p>Both answer from the same catalog. The remote one has nine tools. The local one has ten, because only it compares screenshots from your machine, with <code>refy_compare</code>.</p>
       </>],
       ["claude", "In Claude", <>
         <p>The shortest path is the store. Open {ext(storeLinks.claude, "refy in the Claude connector directory")} and click Connect. You do not need a refy account.</p>
@@ -712,7 +712,7 @@ const mcpGuide: Record<Locale, BlogPost> = {
           <li>El servidor remoto, en <code>{mcpSetup.remote}</code>. Funciona en el chat del navegador y del celular, sin instalar nada, sin cuenta y sin clave. Es el camino para Claude y ChatGPT.</li>
           <li>El servidor local, <code>refy-mcp</code>, que viene dentro del paquete <code>{packageName}</code>. Corre en tu máquina y lee los archivos del proyecto. Es el camino para Cursor, Claude Code, Codex y VS Code.</li>
         </ul>
-        <p>Los dos responden con el mismo catálogo. El remoto tiene siete herramientas. El local tiene ocho, porque solo él compara capturas de pantalla de tu máquina, con <code>refy_compare</code>.</p>
+        <p>Los dos responden con el mismo catálogo. El remoto tiene nueve herramientas. El local tiene diez, porque solo él compara capturas de pantalla de tu máquina, con <code>refy_compare</code>.</p>
       </>],
       ["claude", "En Claude", <>
         <p>El camino más corto es la tienda. Abre {ext(storeLinks.claude, "refy en el directorio de conectores de Claude")} y haz clic en Conectar. No necesitas cuenta en refy.</p>
@@ -958,7 +958,7 @@ const shadcnCompare: Record<Locale, BlogPost> = {
         <p>Os dois têm servidor MCP, mas as ferramentas respondem perguntas diferentes.</p>
         <p>Segundo a {ext(shadcnMcp, "página do MCP do shadcn/ui")}, o servidor deixa o assistente navegar, buscar e instalar itens de registros: listar componentes, blocos e templates, achar componente por nome ou função e adicionar com um pedido como "add a login form". A página cita Claude Code, Cursor, VS Code, Codex e OpenCode. A instalação começa com:</p>
         {code("Terminal", shadcnInit, "bash")}
-        <p>O servidor MCP do refy tem oito ferramentas. Três ajudam a escolher e usar: <code>refy_search</code> acha a família pela necessidade, <code>refy_component</code> lê a API e <code>refy_collections</code> lista as coleções. Uma confere o código: <code>refy_validate</code>. Três cuidam do tema: <code>refy_theme_generate</code>, <code>refy_theme_extract</code> e <code>refy_theme_validate</code>. E <code>refy_compare</code> compara capturas de tela. O servidor remoto, em <code>{mcpSetup.remote}</code>, funciona no Claude e no ChatGPT sem instalar nada.</p>
+        <p>O servidor MCP do refy tem dez ferramentas. Três ajudam a escolher e usar: <code>refy_search</code> acha a família pela necessidade, <code>refy_component</code> lê a API e <code>refy_collections</code> lista as coleções. Uma confere o código: <code>refy_validate</code>. Duas leem uma tela inteira: <code>refy_translate</code> diz, região por região, o que o refy usa, e <code>refy_template</code> entrega o template. Três cuidam do tema: <code>refy_theme_generate</code>, <code>refy_theme_extract</code> e <code>refy_theme_validate</code>. E <code>refy_compare</code> compara capturas de tela. O servidor remoto, em <code>{mcpSetup.remote}</code>, funciona no Claude e no ChatGPT sem instalar nada.</p>
       </>],
       ["conferencia", "A conferência depois que o agente escreve", <>
         <p>Este é o ponto que mais separa os dois. A página do MCP do shadcn/ui descreve navegar, buscar e instalar. Ela não descreve uma etapa que confira o código que o agente escreveu.</p>
@@ -1003,7 +1003,7 @@ const shadcnCompare: Record<Locale, BlogPost> = {
         <p>Both have an MCP server, but the tools answer different questions.</p>
         <p>According to the {ext(shadcnMcp, "shadcn/ui MCP page")}, the server lets the assistant browse, search and install items from registries: list components, blocks and templates, find a component by name or function and add it with a request like "add a login form". The page names Claude Code, Cursor, VS Code, Codex and OpenCode. Setup starts with:</p>
         {code("Terminal", shadcnInit, "bash")}
-        <p>The refy MCP server has eight tools. Three help pick and use: <code>refy_search</code> finds the family by need, <code>refy_component</code> reads the API and <code>refy_collections</code> lists the collections. One checks the code: <code>refy_validate</code>. Three handle the theme: <code>refy_theme_generate</code>, <code>refy_theme_extract</code> and <code>refy_theme_validate</code>. And <code>refy_compare</code> compares screenshots. The remote server, at <code>{mcpSetup.remote}</code>, works in Claude and ChatGPT with nothing to install.</p>
+        <p>The refy MCP server has ten tools. Three help pick and use: <code>refy_search</code> finds the family by need, <code>refy_component</code> reads the API and <code>refy_collections</code> lists the collections. One checks the code: <code>refy_validate</code>. Two read a whole screen: <code>refy_translate</code> says, region by region, what refy uses, and <code>refy_template</code> returns the template. Three handle the theme: <code>refy_theme_generate</code>, <code>refy_theme_extract</code> and <code>refy_theme_validate</code>. And <code>refy_compare</code> compares screenshots. The remote server, at <code>{mcpSetup.remote}</code>, works in Claude and ChatGPT with nothing to install.</p>
       </>],
       ["conferencia", "The check after the agent writes", <>
         <p>This is where the two differ most. The shadcn/ui MCP page describes browsing, searching and installing. It does not describe a step that checks the code the agent wrote.</p>
@@ -1048,7 +1048,7 @@ const shadcnCompare: Record<Locale, BlogPost> = {
         <p>Los dos tienen servidor MCP, pero las herramientas responden preguntas distintas.</p>
         <p>Según la {ext(shadcnMcp, "página del MCP de shadcn/ui")}, el servidor deja al asistente navegar, buscar e instalar ítems de registros: listar componentes, bloques y plantillas, encontrar un componente por nombre o función y agregarlo con un pedido como "add a login form". La página nombra Claude Code, Cursor, VS Code, Codex y OpenCode. La instalación empieza con:</p>
         {code("Terminal", shadcnInit, "bash")}
-        <p>El servidor MCP de refy tiene ocho herramientas. Tres ayudan a elegir y usar: <code>refy_search</code> encuentra la familia por necesidad, <code>refy_component</code> lee la API y <code>refy_collections</code> lista las colecciones. Una revisa el código: <code>refy_validate</code>. Tres se ocupan del tema: <code>refy_theme_generate</code>, <code>refy_theme_extract</code> y <code>refy_theme_validate</code>. Y <code>refy_compare</code> compara capturas de pantalla. El servidor remoto, en <code>{mcpSetup.remote}</code>, funciona en Claude y ChatGPT sin instalar nada.</p>
+        <p>El servidor MCP de refy tiene diez herramientas. Tres ayudan a elegir y usar: <code>refy_search</code> encuentra la familia por necesidad, <code>refy_component</code> lee la API y <code>refy_collections</code> lista las colecciones. Una revisa el código: <code>refy_validate</code>. Dos leen una pantalla entera: <code>refy_translate</code> dice, región por región, qué usa refy, y <code>refy_template</code> entrega la plantilla. Tres se ocupan del tema: <code>refy_theme_generate</code>, <code>refy_theme_extract</code> y <code>refy_theme_validate</code>. Y <code>refy_compare</code> compara capturas de pantalla. El servidor remoto, en <code>{mcpSetup.remote}</code>, funciona en Claude y ChatGPT sin instalar nada.</p>
       </>],
       ["conferencia", "La revisión después de que el agente escribe", <>
         <p>Aquí es donde más se separan. La página del MCP de shadcn/ui describe navegar, buscar e instalar. No describe un paso que revise el código que escribió el agente.</p>
@@ -1095,7 +1095,7 @@ const agenticCompare: Record<Locale, BlogPost> = {
         <p>Cada produto entrega isso de um jeito. Este comparativo junta o que refy, Once UI e Supernova dizem nas páginas deles, com link para cada fonte. Lemos as páginas em 19 de dezembro de 2026. Onde a página não diz, este texto também não diz.</p>
       </>],
       ["refy", "refy", <>
-        <p>O refy é uma biblioteca de componentes para React e React Native, no pacote <code>{packageName}</code>, com licença Apache 2.0 e sem custo. O agente fala com ela por um servidor MCP de oito ferramentas: busca por necessidade, leitura da API, coleções, conferência de código, criação e conferência de tema e comparação de capturas de tela.</p>
+        <p>O refy é uma biblioteca de componentes para React e React Native, no pacote <code>{packageName}</code>, com licença Apache 2.0 e sem custo. O agente fala com ela por um servidor MCP de dez ferramentas: busca por necessidade, leitura da API, coleções, conferência de código, criação e conferência de tema e comparação de capturas de tela.</p>
         <p>O servidor remoto <code>{mcpSetup.remote}</code> funciona no Claude e no ChatGPT, sem conta e sem chave. O servidor local vem no pacote e funciona no Claude Code, no Cursor, no Codex e no VS Code. A mesma conferência roda no terminal e no CI com <code>refy-agent check</code>.</p>
       </>],
       ["once-ui", "Once UI", <>
@@ -1148,7 +1148,7 @@ const agenticCompare: Record<Locale, BlogPost> = {
         <p>Each product delivers it differently. This comparison puts together what refy, Once UI and Supernova say on their own pages, with a link to each source. We read the pages on December 19, 2026. Where a page does not say something, this article does not say it either.</p>
       </>],
       ["refy", "refy", <>
-        <p>refy is a component library for React and React Native, in the <code>{packageName}</code> package, under the Apache 2.0 license and free of charge. The agent talks to it through an MCP server with eight tools: search by need, API lookup, collections, code check, theme creation and checking, and screenshot comparison.</p>
+        <p>refy is a component library for React and React Native, in the <code>{packageName}</code> package, under the Apache 2.0 license and free of charge. The agent talks to it through an MCP server with ten tools: search by need, API lookup, collections, code check, theme creation and checking, and screenshot comparison.</p>
         <p>The remote server <code>{mcpSetup.remote}</code> works in Claude and ChatGPT, with no account and no key. The local server ships in the package and works in Claude Code, Cursor, Codex and VS Code. The same check runs in the terminal and in CI with <code>refy-agent check</code>.</p>
       </>],
       ["once-ui", "Once UI", <>
@@ -1201,7 +1201,7 @@ const agenticCompare: Record<Locale, BlogPost> = {
         <p>Cada producto lo entrega de una forma. Esta comparativa junta lo que refy, Once UI y Supernova dicen en sus páginas, con enlace a cada fuente. Leímos las páginas el 19 de diciembre de 2026. Donde la página no dice algo, este texto tampoco lo dice.</p>
       </>],
       ["refy", "refy", <>
-        <p>refy es una biblioteca de componentes para React y React Native, en el paquete <code>{packageName}</code>, con licencia Apache 2.0 y sin costo. El agente habla con ella por un servidor MCP de ocho herramientas: búsqueda por necesidad, lectura de la API, colecciones, revisión de código, creación y revisión de tema y comparación de capturas de pantalla.</p>
+        <p>refy es una biblioteca de componentes para React y React Native, en el paquete <code>{packageName}</code>, con licencia Apache 2.0 y sin costo. El agente habla con ella por un servidor MCP de diez herramientas: búsqueda por necesidad, lectura de la API, colecciones, revisión de código, creación y revisión de tema y comparación de capturas de pantalla.</p>
         <p>El servidor remoto <code>{mcpSetup.remote}</code> funciona en Claude y ChatGPT, sin cuenta y sin clave. El servidor local viene en el paquete y funciona en Claude Code, Cursor, Codex y VS Code. La misma revisión corre en la terminal y en el CI con <code>refy-agent check</code>.</p>
       </>],
       ["once-ui", "Once UI", <>

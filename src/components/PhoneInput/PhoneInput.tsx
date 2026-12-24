@@ -29,6 +29,8 @@ export const phoneCountries: PhoneCountry[] = [
 
 export interface PhoneInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "onChange"> {
+  /** @deprecated An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0. */
+  children?: import("react").ReactNode;
   label?: string;
   hint?: string;
   error?: string;
@@ -42,7 +44,7 @@ export interface PhoneInputProps
 
 /** Telefone com país e código internacional explícitos no mesmo campo. */
 export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneInput(
-  {
+  { children: _droppedChildren,
     label,
     hint,
     error,

@@ -6,6 +6,8 @@ import type { ReactNode } from "react";
 export interface CheckboxCoreProps {
   /** Rótulo à direita da caixa. */
   label?: ReactNode;
+  /** Same as `label`: `<Checkbox>Accept the terms</Checkbox>`. `label` wins when both are given. */
+  children?: ReactNode;
   /** Texto de apoio abaixo do rótulo. */
   description?: ReactNode;
   /** Etiqueta inline após o rótulo (ex.: um Badge). */

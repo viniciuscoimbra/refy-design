@@ -79,6 +79,8 @@ const mcpText: Record<Locale, McpText> = {
       ["refy_validate", "Confere o código: prop obrigatória ausente, valor fora da união, controle HTML cru, cor ou fonte literal, import interno e, no servidor local, erro de tipo do TypeScript do projeto."],
       ["refy_theme_generate", "Gera tema claro e escuro a partir de uma cor, com contraste AA."],
       ["refy_theme_validate", "Confere um tema: tokens, referências e contraste AA."],
+      ["refy_translate", "Lê um site, um HTML ou a descrição de uma tela e diz, região por região, o template, a família, a composição ou o que falta, comparando pelo comportamento."],
+      ["refy_template", "Entrega os arquivos de um template (tela inteira feita só com o refy) para copiar e adaptar."],
       ["refy_theme_extract", "Tira tema claro e escuro das cores, fontes e raios de um site, com a razão de cada escolha e contraste AA conferido."],
       ["refy_compare", "Compara a captura do original com a da tela do refy e mostra onde diferem."],
     ],
@@ -115,6 +117,8 @@ const mcpText: Record<Locale, McpText> = {
       ["refy_validate", "Checks the code: missing required prop, value outside the union, raw HTML control, literal color or font, internal import and, on the local server, type errors from the project's TypeScript."],
       ["refy_theme_generate", "Generates light and dark themes from one color, with AA contrast."],
       ["refy_theme_validate", "Checks a theme: tokens, references and AA contrast."],
+      ["refy_translate", "Reads a website, HTML or a screen description and says, region by region, the template, family, composition or gap, comparing by behavior."],
+      ["refy_template", "Returns the files of a template (a whole screen made only with refy) to copy and adapt."],
       ["refy_theme_extract", "Builds light and dark themes from a site's colors, fonts and radii, with the reason for each choice and AA contrast checked."],
       ["refy_compare", "Compares a capture of the original with the refy screen and shows where they differ."],
     ],
@@ -151,6 +155,8 @@ const mcpText: Record<Locale, McpText> = {
       ["refy_validate", "Revisa el código: prop obligatoria ausente, valor fuera de la unión, control HTML crudo, color o fuente literal, import interno y, en el servidor local, error de tipo del TypeScript del proyecto."],
       ["refy_theme_generate", "Genera tema claro y oscuro a partir de un color, con contraste AA."],
       ["refy_theme_validate", "Revisa un tema: tokens, referencias y contraste AA."],
+      ["refy_translate", "Lee un sitio, un HTML o la descripción de una pantalla y dice, región por región, la plantilla, la familia, la composición o lo que falta, comparando por comportamiento."],
+      ["refy_template", "Entrega los archivos de una plantilla (pantalla entera hecha solo con refy) para copiar y adaptar."],
       ["refy_theme_extract", "Saca tema claro y oscuro de los colores, fuentes y radios de un sitio, con el motivo de cada elección y contraste AA revisado."],
       ["refy_compare", "Compara la captura del original con la pantalla de refy y muestra dónde difieren."],
     ],
@@ -270,7 +276,7 @@ const pluginText: Record<Locale, PluginText> = {
     codex: <>No terminal do Codex:</>,
     codexApp: <>No app do Codex, instale <strong>Refy</strong> na lista de plugins depois de adicionar o marketplace.</>,
     requires: <>O plugin <code>refy</code> liga o servidor remoto <code>https://refy.design/mcp</code>: sem conta, sem chave e sem instalar nada. O <code>refy-local</code> roda o servidor na sua máquina com <code>npx</code> (Node 20 ou mais) e chega com o <code>{packageName}</code> {packageVersion}.</>,
-    limits: <>O servidor lê o catálogo e os tokens que vêm no pacote. Não escreve no projeto e não chama modelo de IA. Só <code>refy_theme_extract</code> com <code>url</code> acessa a rede, e só o endereço público que você passou. O servidor remoto também consulta o registro do npm para saber a versão mais nova do pacote.</>,
+    limits: <>O servidor lê o catálogo e os tokens que vêm no pacote. Não escreve no projeto e não chama modelo de IA. Só <code>refy_theme_extract</code> e <code>refy_translate</code> com <code>url</code> acessam a rede, e só o endereço público que você passou. O servidor remoto também consulta o registro do npm para saber a versão mais nova do pacote.</>,
   },
   en: {
     sections: { lojas: "In the official stores", "o-que-traz": "What it adds", claude: "Claude Code and the Claude app", desktop: "Claude Desktop", codex: "Codex", requisitos: "Requirements", limites: "Limits" },
@@ -290,7 +296,7 @@ const pluginText: Record<Locale, PluginText> = {
     codex: <>In the Codex terminal:</>,
     codexApp: <>In the Codex app, install <strong>Refy</strong> from the plugin list after adding the marketplace.</>,
     requires: <>The <code>refy</code> plugin connects the remote server <code>https://refy.design/mcp</code>: no account, no key and nothing to install. <code>refy-local</code> runs the server on your machine with <code>npx</code> (Node 20 or later) and ships with <code>{packageName}</code> {packageVersion}.</>,
-    limits: <>The server reads the catalog and tokens that ship in the package. It does not write to the project and does not call an AI model. Only <code>refy_theme_extract</code> with <code>url</code> uses the network, and only for the public address you gave it. The remote server also asks the npm registry for the latest package version.</>,
+    limits: <>The server reads the catalog and tokens that ship in the package. It does not write to the project and does not call an AI model. Only <code>refy_theme_extract</code> and <code>refy_translate</code> with <code>url</code> use the network, and only for the public address you gave them. The remote server also asks the npm registry for the latest package version.</>,
   },
   es: {
     sections: { lojas: "En las tiendas oficiales", "o-que-traz": "Qué trae", claude: "Claude Code y la app de Claude", desktop: "Claude Desktop", codex: "Codex", requisitos: "Requisitos", limites: "Límites" },
@@ -310,7 +316,7 @@ const pluginText: Record<Locale, PluginText> = {
     codex: <>En la terminal de Codex:</>,
     codexApp: <>En la app de Codex, instala <strong>Refy</strong> en la lista de plugins después de agregar el marketplace.</>,
     requires: <>El plugin <code>refy</code> conecta el servidor remoto <code>https://refy.design/mcp</code>: sin cuenta, sin clave y sin instalar nada. <code>refy-local</code> corre el servidor en tu máquina con <code>npx</code> (Node 20 o superior) y llega con <code>{packageName}</code> {packageVersion}.</>,
-    limits: <>El servidor lee el catálogo y los tokens que vienen en el paquete. No escribe en el proyecto y no llama a un modelo de IA. Solo <code>refy_theme_extract</code> con <code>url</code> usa la red, y solo con la dirección pública que le diste. El servidor remoto también consulta el registro de npm para saber la versión más nueva del paquete.</>,
+    limits: <>El servidor lee el catálogo y los tokens que vienen en el paquete. No escribe en el proyecto y no llama a un modelo de IA. Solo <code>refy_theme_extract</code> y <code>refy_translate</code> con <code>url</code> usan la red, y solo con la dirección pública que les diste. El servidor remoto también consulta el registro de npm para saber la versión más nueva del paquete.</>,
   },
 };
 
@@ -521,7 +527,7 @@ const agenticText: Record<Locale, AgenticText> = {
     sections: { "o-que-e": "O que é", ciclo: "O ciclo do agente", regras: "O que o refy_validate recusa", tema: "Tema que o agente não quebra", a2ui: "Tela que o agente manda em tempo real", "onde-usar": "Onde funciona" },
     what: [
       <>Um design system documentado só para pessoas deixa o agente adivinhando: ele escreve a prop de memória, escolhe um hex parecido com a cor da marca e importa do caminho que compilou da última vez. A tela sai diferente a cada pedido.</>,
-      <>No design system agêntico, as mesmas regras ficam num formato que o agente consulta, e uma ferramenta diz não quando o código quebra alguma delas. No refy, o catálogo em JSON traz a API, o uso e os limites de cada família de componentes; o servidor MCP tem oito ferramentas que o agente chama enquanto trabalha; e cor, fonte e raio vêm sempre do tema, nunca de CSS solto.</>,
+      <>No design system agêntico, as mesmas regras ficam num formato que o agente consulta, e uma ferramenta diz não quando o código quebra alguma delas. No refy, o catálogo em JSON traz a API, o uso e os limites de cada família de componentes; o servidor MCP tem dez ferramentas que o agente chama enquanto trabalha; e cor, fonte e raio vêm sempre do tema, nunca de CSS solto.</>,
     ],
     loop: [
       <><code>refy_search</code>: o agente descreve a necessidade em português, inglês ou espanhol ("confirmar antes de apagar", "escolher um período") e recebe as famílias que servem, com o motivo e quando usar outra.</>,
@@ -553,7 +559,7 @@ const agenticText: Record<Locale, AgenticText> = {
     sections: { "o-que-e": "What it is", ciclo: "The agent's loop", regras: "What refy_validate rejects", tema: "A theme the agent can't break", a2ui: "Screens the agent sends at runtime", "onde-usar": "Where it runs" },
     what: [
       <>A design system documented only for people leaves the agent guessing: it writes props from memory, picks a hex close to the brand color and imports from whatever path compiled last time. The screen comes out different on every request.</>,
-      <>In an agentic design system, the same rules live in a form the agent can query, and a tool says no when the code breaks one of them. In refy, a JSON catalog holds the API, usage and limits of every component family; an MCP server gives the agent eight tools to call while it works; and color, font and radius always come from the theme, never from loose CSS.</>,
+      <>In an agentic design system, the same rules live in a form the agent can query, and a tool says no when the code breaks one of them. In refy, a JSON catalog holds the API, usage and limits of every component family; an MCP server gives the agent ten tools to call while it works; and color, font and radius always come from the theme, never from loose CSS.</>,
     ],
     loop: [
       <><code>refy_search</code>: the agent describes the need in English, Portuguese or Spanish ("confirm before deleting", "pick a date range") and gets the families that fit, with the reason and when to pick another.</>,
@@ -585,7 +591,7 @@ const agenticText: Record<Locale, AgenticText> = {
     sections: { "o-que-e": "Qué es", ciclo: "El ciclo del agente", regras: "Lo que refy_validate rechaza", tema: "Un tema que el agente no rompe", a2ui: "Pantallas que el agente envía en tiempo real", "onde-usar": "Dónde funciona" },
     what: [
       <>Un design system documentado solo para personas deja al agente adivinando: escribe la prop de memoria, elige un hex parecido al color de la marca e importa de la ruta que compiló la última vez. La pantalla sale distinta en cada pedido.</>,
-      <>En un design system agéntico, las mismas reglas están en un formato que el agente consulta, y una herramienta dice no cuando el código rompe alguna. En refy, el catálogo en JSON trae la API, el uso y los límites de cada familia de componentes; el servidor MCP tiene ocho herramientas que el agente llama mientras trabaja; y color, fuente y radio vienen siempre del tema, nunca de CSS suelto.</>,
+      <>En un design system agéntico, las mismas reglas están en un formato que el agente consulta, y una herramienta dice no cuando el código rompe alguna. En refy, el catálogo en JSON trae la API, el uso y los límites de cada familia de componentes; el servidor MCP tiene diez herramientas que el agente llama mientras trabaja; y color, fuente y radio vienen siempre del tema, nunca de CSS suelto.</>,
     ],
     loop: [
       <><code>refy_search</code>: el agente describe la necesidad en español, inglés o portugués ("confirmar antes de borrar", "elegir un período") y recibe las familias que sirven, con el motivo y cuándo usar otra.</>,

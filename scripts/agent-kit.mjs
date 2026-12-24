@@ -14,6 +14,7 @@ import ts from "typescript";
 import { parseCollectionRegistry, collectionIdsFor } from "./collection-registry.mjs";
 import { parseMaturityRegistry, maturityFor } from "./maturity-registry.mjs";
 import { source as tokenSource, declarations } from "./tokens.mjs";
+import { loadTemplates } from "./template-registry.mjs";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file) => readFileSync(resolve(root, file), "utf8");
 const source = ts.createSourceFile(
@@ -92,6 +93,8 @@ const tokenNames = new Set([
     Object.keys(declarations(tokenSource[mode])),
   ),
 ]);
+const docsDictionaries = {};
+const docsDictionary = (locale) => (docsDictionaries[locale] ??= JSON.parse(read(`src/pages/RefySitePage/locales/docs.${locale}.json`)));
 const catalog = {
   schemaVersion: 1,
   package: pkg.name,
@@ -138,6 +141,12 @@ const catalog = {
   ],
   components: docs.map(({ entry, file }) => {
     const doc = JSON.parse(read(file));
+    // Descrição e "quando usar outro componente" em pt e es, das mesmas traduções da ficha no site:
+    // a pergunta que o agente faz à pessoa sai daqui, na língua dela.
+    const localized = (locale) => {
+      const t = docsDictionary(locale);
+      return { description: t[doc.description] ?? doc.description, alternatives: (doc.usage.alternatives ?? []).map((line) => t[line] ?? line) };
+    };
     assert.equal(doc.id, entry.id);
     assert.deepEqual(doc.collections, collectionIdsFor(registry, entry.id), `Collection drift: ${entry.id}`);
     return {
@@ -152,6 +161,7 @@ const catalog = {
       // Escolha da família sem abrir cada ficha: como usar e qual outra família serve melhor em cada caso.
       howToUse: doc.usage.howToUse,
       alternatives: doc.usage.alternatives,
+      locales: { pt: localized("pt"), es: localized("es") },
       composition: doc.composition,
       hooks: [...new Set(familyCss(entry.id).flatMap((file) => [...read(file).matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1])))]
         .filter((name) => tokenNames.has(name))
@@ -162,6 +172,37 @@ const catalog = {
     };
   }),
 };
+// Templates: telas inteiras por finalidade, as mesmas de /templates no site. A IA precisa vê-las
+// para partir de uma tela pronta (Pix, checkout, agenda) em vez de montar peça por peça.
+const siteDictionary = (locale) => JSON.parse(read(`src/pages/RefySitePage/locales/${locale}.json`));
+const english = siteDictionary("en");
+const spanish = siteDictionary("es");
+const memberFamily = new Map();
+for (const { entry, file } of docs) {
+  memberFamily.set(entry.id, entry.id);
+  for (const member of JSON.parse(read(file)).api ?? []) if (!memberFamily.has(member.name)) memberFamily.set(member.name, entry.id);
+}
+const templateSources = await loadTemplates(root);
+catalog.templates = templateSources.map((template) => {
+  const families = [...new Set(template.composition.map((name) => memberFamily.get(name.replace(/\s*\(.*\)$/, ""))).filter(Boolean))];
+  return {
+    id: template.id,
+    title: english[template.title] ?? template.title,
+    description: english[template.description] ?? template.description,
+    category: template.category,
+    featured: template.featured,
+    families,
+    pieces: template.composition,
+    locales: {
+      pt: { title: template.title, description: template.description },
+      es: { title: spanish[template.title] ?? english[template.title] ?? template.title, description: spanish[template.description] ?? english[template.description] ?? template.description },
+    },
+    url: `https://refy.design/templates/${template.id}`,
+    document: `templates/${template.id}.json`,
+  };
+});
+for (const template of catalog.templates)
+  assert.ok(template.families.length, `Template sem família do catálogo: ${template.id}`);
 const output = new Map([
   ["ai/catalog.json", JSON.stringify(catalog, null, 2) + "\n"],
   // Links relativos de docs/ não resolvem em ai/ nem no pacote; viram endereço do repositório público.
@@ -172,6 +213,10 @@ for (const name of ["Before.tsx", "After.tsx", "de-para.md"])
   output.set(`ai/pilot/${name}`, read(`tests/agent-kit/pilot/${name}`));
 for (const { entry, file } of docs)
   output.set(`ai/components/${entry.id}.json`, read(file));
+for (const template of templateSources) {
+  const meta = catalog.templates.find((t) => t.id === template.id);
+  output.set(`ai/templates/${template.id}.json`, JSON.stringify({ id: template.id, title: meta.title, description: meta.description, families: meta.families, url: meta.url, files: template.files }, null, 2) + "\n");
+}
 if (process.argv.includes("--check")) {
   for (const [file, value] of output)
     assert(
@@ -186,11 +231,16 @@ if (process.argv.includes("--check")) {
     entries.map((e) => e.id + ".json").sort(),
     "Remove obsolete generated component documents",
   );
+  assert.deepEqual(
+    existsSync(resolve(root, "ai/templates")) ? readdirSync(resolve(root, "ai/templates")).filter((f) => f.endsWith(".json")).sort() : [],
+    templateSources.map((t) => t.id + ".json").sort(),
+    "Remove obsolete generated template documents",
+  );
 } else
   for (const [file, value] of output) {
     mkdirSync(dirname(resolve(root, file)), { recursive: true });
     writeFileSync(resolve(root, file), value);
   }
 console.log(
-  `Agent catalog: ${entries.length} families, generated from public documentation; ${process.argv.includes("--check") ? "current" : "written"}.`,
+  `Agent catalog: ${entries.length} families and ${templateSources.length} templates, generated from public documentation; ${process.argv.includes("--check") ? "current" : "written"}.`,
 );

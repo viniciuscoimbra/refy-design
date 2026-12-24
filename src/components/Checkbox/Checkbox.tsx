@@ -11,6 +11,8 @@ import { withValueChange } from "../../lib/valueChange";
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   /** Label to the right of the box. */
   label?: ReactNode;
+  /** Same as `label`: `<Checkbox>Accept the terms</Checkbox>`. `label` wins when both are given. */
+  children?: ReactNode;
   /** Supporting text below the label. */
   description?: ReactNode;
   /**
@@ -34,8 +36,9 @@ choices in a modal). The border lights up when checked.
 }
 
 /** Caixa de seleção com check customizado, mantendo o input nativo no DOM. */
-export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox({ boxed = false, onChange, onValueChange, indeterminate = false, ...rest }, ref) {
-  const props = { ...rest, onChange: withValueChange(onChange, onValueChange, (event) => event.currentTarget.checked) };
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox({ boxed = false, onChange, onValueChange, indeterminate = false, children, label, ...rest }, ref) {
+  // children vira o rótulo: num <input>, elemento vazio, o React derrubaria a página (erro #137).
+  const props = { ...rest, label: label ?? children, onChange: withValueChange(onChange, onValueChange, (event) => event.currentTarget.checked) };
   // `indeterminate` não existe como atributo HTML: só a propriedade do elemento liga o estado misto.
   const inner = useRef<HTMLInputElement | null>(null);
   useEffect(() => { if (inner.current) inner.current.indeterminate = indeterminate; });

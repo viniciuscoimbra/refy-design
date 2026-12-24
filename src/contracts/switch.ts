@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 /** Props for the Switch control. */
 export interface SwitchCoreProps {
   label?: ReactNode;
+  /** Same as `label`: `<Switch>Gluten free</Switch>`. `label` wins when both are given. */
+  children?: ReactNode;
   icon?: ReactNode;
   appearance?: "plain" | "control";
   checked?: boolean;

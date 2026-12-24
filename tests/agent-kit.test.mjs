@@ -254,6 +254,24 @@ test("assets e CLI funcionam em cópia isolada com TypeScript do consumidor", ()
   }
 });
 
+test("fonte e tamanho na página ficam com o tema, mesmo com token", async () => {
+  // Defeito que escapou (benchmark de 24/12): 5 rodadas do mesmo pedido, cada uma com outro token de título.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-typography-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "page.css"), ".titulo { font-size: var(--text-h2); font-family: var(--font-heading); }\n.reset { font: inherit; gap: var(--space-2); }\n");
+    writeFileSync(join(temp, "page.tsx"), 'export const Example = () => <p style={{fontSize:"var(--text-sm)", gap:"var(--space-2)"}}/>;');
+    const report = await inspectFiles(temp, ["page.css", "page.tsx"], catalog);
+    const local = report.findings.filter((finding) => finding.rule === "typography-local");
+    assert.deepEqual(local.map((finding) => `${finding.file}:${finding.line}`), ["page.css:1", "page.css:1", "page.tsx:1"]);
+    assert.equal(report.findings.length, 3, "font: inherit e gap com token continuam livres");
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
 test("literais estáticos equivalentes não contornam as regras por sintaxe", async () => {
   const temp = mkdtempSync(join(tmpdir(), "refy-agent-literals-"));
   try {

@@ -28,6 +28,8 @@ export type { TimePickerSize, TimeZoneOption };
 export interface TimePickerProps
   extends TimePickerCoreProps,
     Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "min" | "max" | "step" | "size" | "type" | "disabled"> {
+  /** @deprecated An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0. */
+  children?: import("react").ReactNode;
   /** Class of the outer wrapper. */
   className?: string;
 }
@@ -40,7 +42,7 @@ const zoneId = (zone: string | TimeZoneOption) => (typeof zone === "string" ? zo
  * O valor é sempre "HH:mm" (24h); a exibição segue o idioma (12h com AM/PM em inglês).
  */
 export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function TimePicker(
-  {
+  { children: _droppedChildren,
     label,
     value: valueProp,
     defaultValue = null,

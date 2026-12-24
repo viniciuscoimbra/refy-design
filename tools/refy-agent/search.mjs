@@ -56,7 +56,7 @@ const GLOSSARY = {
   pasos: ["steps"], assistente: ["wizard", "steps", "assistant"], wizard: ["wizard", "steps"],
   menu: ["menu"], lateral: ["side", "sidebar"], barra: ["bar"], topo: ["top", "topbar"], cabecalho: ["header"],
   encabezado: ["header"], rodape: ["footer"], pie: ["footer"], conta: ["account", "user"], usuario: ["user", "account"],
-  perfil: ["account", "user", "avatar"], ajuda: ["help"], ayuda: ["help"], atalho: ["shortcut", "command"], atajo: ["shortcut"],
+  perfil: ["profile", "account", "avatar"], ajuda: ["help"], ayuda: ["help"], atalho: ["shortcut", "command"], atajo: ["shortcut"],
   comando: ["command"], comandos: ["command"], paleta: ["palette", "command"],
   etiqueta: ["badge", "label", "tag"], tag: ["chip", "badge", "tag"], filtro: ["filter", "chip"], filtros: ["filter", "chip"],
   status: ["state", "status"], estado: ["state", "status"], situacao: ["state"], aviso: ["callout", "alert", "warning", "notice"],
@@ -87,7 +87,7 @@ const GLOSSARY = {
   divisor: ["divider", "separation"], separador: ["divider", "separation"], fixo: ["sticky"], fija: ["sticky"],
   configuracao: ["settings", "setting"], configuracoes: ["settings"], ajustes: ["settings"], configuracion: ["settings"],
   plano: ["plan", "price"], planos: ["plan", "price"], preco: ["price", "plan"], precio: ["price"], assinatura: ["plan", "billing"],
-  cobranca: ["billing", "payment"], pagamento: ["payment", "billing"], pago: ["payment"], fatura: ["billing"],
+  cobranca: ["billing", "payment"], pagamento: ["payment", "billing", "checkout"], pago: ["payment", "checkout"], fatura: ["billing"],
   integracao: ["integration", "connector"], integracion: ["integration"], conectar: ["connect", "connector"],
   chat: ["chat", "conversation", "message"], conversa: ["conversation", "message", "chat"], conversacion: ["conversation"],
   ia: ["ai", "conversation", "assistant"], assistente_ia: ["assistant"], voz: ["voice", "recording"], gravar: ["recording", "voice"],
@@ -117,6 +117,25 @@ const GLOSSARY = {
   encabezado_del_sitio: ["navigation", "site", "header"], site_header: ["navigation", "site", "header"],
   conteiner: ["container", "width", "section"], contenedor: ["container", "width", "section"], container: ["container", "width", "section"],
   largura: ["width"], ancho: ["width"], max_width: ["container", "width", "section"],
+  // Seções de site institucional (camada de tradução, 24/12): "depoimentos" e "perguntas frequentes"
+  // voltavam vazio ou em Questionnaire, e a IA montava cada uma à mão.
+  extrato: ["activity", "balance", "bank"], saldo: ["balance", "bank"], banco: ["bank", "balance"], gastos: ["spending", "chart"],
+  copia_e_cola: ["pix", "checkout", "qr", "payment"], comprovante: ["receipt"], comprovantes: ["receipt"], recibo: ["receipt"], antes_e_depois: ["compare", "before", "after"], antes_y_despues: ["compare", "before", "after"],
+  agendamento: ["schedule", "visit", "calendar"], agendamentos: ["schedule", "visit", "calendar"], reserva: ["schedule", "booking"], reservas: ["schedule", "booking"], booking: ["schedule", "booking"],
+  depoimento: ["quote", "testimonial"], depoimentos: ["quote", "testimonial"], testemunho: ["quote", "testimonial"],
+  testimonio: ["quote", "testimonial"], testimonios: ["quote", "testimonial"], testimonial: ["quote", "testimonial"], testimonials: ["quote", "testimonial"],
+  avaliacao: ["rating", "review"], avaliacoes: ["rating", "review", "quote"], resena: ["rating", "review"], resenas: ["rating", "review", "quote"],
+  faq: ["accordion", "expandable"], perguntas_frequentes: ["accordion", "expandable"], preguntas_frecuentes: ["accordion", "expandable"],
+  duvidas: ["accordion", "expandable"], duvidas_frequentes: ["accordion", "expandable"], frequently_asked: ["accordion", "expandable"],
+  servicos: ["card", "section"], servicios: ["card", "section"], services: ["card", "section"],
+  equipe: ["person", "avatar", "card"], nosso_time: ["person", "avatar", "card"], equipo: ["person", "avatar", "card"], team: ["person", "avatar", "card"],
+  whatsapp: ["floating", "fab", "action"], trello: ["kanban", "board"], chatgpt: ["assistant", "conversation", "ai"], recuperar: ["recovery", "recover"], recuperar_senha: ["recovery", "password"], esqueci_a_senha: ["recovery", "password"], olvide_mi_contrasena: ["recovery", "password"], forgot_password: ["recovery", "password"],
+  configuracoes: ["settings", "preferences"], configuraciones: ["settings", "preferences"], preferencias: ["preferences", "settings"],
+  cursos: ["course", "card", "plan"], curso: ["course", "card"], professores: ["person", "avatar", "card"], profesores: ["person", "avatar", "card"], teachers: ["person", "avatar", "card"],
+  chat_com_ia: ["conversation", "assistant", "intent"], chat_com_a_ia: ["conversation", "assistant", "intent"], chat_con_ia: ["conversation", "assistant", "intent"], chat_con_la_ia: ["conversation", "assistant", "intent"], ai_chat: ["conversation", "assistant", "intent"],
+  vendas: ["revenue", "stat", "value"], ventas: ["revenue", "stat", "value"], sales: ["revenue", "stat"], faturamento: ["revenue", "stat", "value"],
+  cartao_de_credito: ["payment", "card", "input"], tarjeta_de_credito: ["payment", "card", "input"], credit_card: ["payment", "card", "input"], contato: ["form", "input", "field"], contacto: ["form", "input", "field"],
+  precos: ["plan", "price"], precios: ["plan", "price"], pricing: ["plan", "price"],
   sozinho: ["duration", "temporary"], temporario: ["temporary"], breve: ["brief", "temporary"], submit: ["submit", "button"], send: ["send", "button"], rtl: ["direction", "reversed"], contexto: ["context", "contextual"], direito: ["right", "context"],
 };
 
@@ -230,7 +249,91 @@ export function buildIndex(catalog, documentFor, choicesMarkdown) {
     ...catalog.components.flatMap((component) => parseAlternatives(component, ids)),
     ...parseChoices(choicesMarkdown, ids),
   ];
-  return { families, df, averageLength, alternatives, total: families.length };
+  return { families, df, averageLength, alternatives, total: families.length, templates: buildTemplateIndex(catalog.templates ?? []) };
+}
+
+// Templates: tela inteira por finalidade. O título e a descrição vão nas três línguas, porque a
+// pessoa pede "comprovante pix" ou "pantalla de pago" e o texto em inglês sozinho perde a palavra.
+const TEMPLATE_FIELDS = { title: 5, description: 1.5, category: 1, families: 0.6 };
+function buildTemplateIndex(templates) {
+  const entries = templates.map((template) => {
+    const locales = Object.values(template.locales ?? {});
+    const fields = {
+      title: [template.title, ...locales.map((l) => l.title)],
+      description: [template.description, ...locales.map((l) => l.description)],
+      category: [template.category],
+      families: template.families ?? [],
+    };
+    const terms = {};
+    for (const [field, values] of Object.entries(fields)) {
+      const bag = new Map();
+      for (const word of values.flatMap((value) => words(field === "description" ? affirmed(value) : value))) {
+        if (STOP.has(word)) continue;
+        const key = stem(word);
+        bag.set(key, (bag.get(key) ?? 0) + 1);
+      }
+      terms[field] = bag;
+    }
+    const length = Object.values(terms).reduce((sum, bag) => sum + [...bag.values()].reduce((a, b) => a + b, 0), 0);
+    return { template, terms, length };
+  });
+  const df = new Map();
+  for (const entry of entries)
+    for (const term of new Set(Object.values(entry.terms).flatMap((bag) => [...bag.keys()]))) df.set(term, (df.get(term) ?? 0) + 1);
+  const averageLength = entries.reduce((sum, e) => sum + e.length, 0) / Math.max(1, entries.length);
+  return { entries, df, averageLength, total: entries.length };
+}
+
+// Templates para a consulta. Só entra o que casa no título ou em dois termos da descrição: um
+// template que só cita "botão" não responde por "botão".
+export function searchTemplates(index, query, { limit = 3, families = [] } = {}) {
+  const templates = index.templates;
+  if (!templates?.total) return [];
+  const terms = query instanceof Map ? query : expandQuery(query);
+  const k1 = 1.2, b = 0.4;
+  const wanted = new Set(families);
+  // Palavra que já entrou numa expressão ("perguntas frequentes") não casa sozinha com um título
+  // ("Perguntas sobre o projeto").
+  const inPhrase = new Set([...terms.values()].filter(({ from }) => from.includes(" ")).flatMap(({ from }) => from.split(" ")));
+  const scored = [];
+  for (const entry of templates.entries) {
+    let score = 0, titleHit = false;
+    const matched = new Set();
+    for (const [term, { weight, from }] of terms) {
+      if (inPhrase.has(from)) continue;
+      let tf = 0;
+      for (const [field, bag] of Object.entries(entry.terms)) tf += (bag.get(term) ?? 0) * TEMPLATE_FIELDS[field];
+      if (!tf) continue;
+      const n = templates.df.get(term) ?? 0;
+      const idf = Math.log(1 + (templates.total - n + 0.5) / (n + 0.5));
+      score += weight * idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * entry.length) / templates.averageLength)));
+      if (entry.terms.title.has(term)) titleHit = true;
+      matched.add(from);
+    }
+    const shared = (entry.template.families ?? []).filter((id) => wanted.has(id));
+    if (wanted.size) score += 4 * (shared.length / Math.max(3, entry.template.families.length));
+    if (!titleHit && matched.size < 2 && shared.length < 3) continue;
+    if (score > 0) scored.push({ entry, score, matched, shared, titleHit });
+  }
+  scored.sort((x, y) => y.score - x.score || x.entry.template.id.localeCompare(y.entry.template.id));
+  // Muito abaixo do primeiro é ruído de uma palavra comum, não outra tela que serve.
+  const floor = (scored[0]?.score ?? 0) * 0.5;
+  return scored
+    .filter(({ score }) => score >= floor)
+    .slice(0, limit)
+    .map(({ entry: { template }, score, matched, shared, titleHit }) => ({
+      id: template.id,
+      title: template.title,
+      description: template.description,
+      category: template.category,
+      families: template.families,
+      score: Math.round(score * 100) / 100,
+      matched: [...matched],
+      titleHit,
+      ...(shared.length ? { sharedFamilies: shared } : {}),
+      url: template.url,
+      code: `refy_template({ id: "${template.id}" })`,
+    }));
 }
 
 export function expandQuery(query) {
@@ -325,9 +428,25 @@ export function searchCatalog(index, query, { limit = 8, collection } = {}) {
     })
     .sort((a, b) => b.score - a.score || a.component.id.localeCompare(b.component.id))
     .slice(0, limit);
+  const templates = collection ? [] : searchTemplates(index, terms);
+  // A IA barata sempre chama a busca e pula a instrução de traduzir a tela inteira. Quando o pedido
+  // descreve uma página (tipo de página, várias partes ou um template que casa pelo título), a própria
+  // resposta da busca diz o próximo passo.
+  const plain = normalize(query);
+  const pageWords = /\b(site|landing|pagina|page|tela de|pantalla de|screen for|app|aplicativo|dashboard|painel|panel|sitio|home ?page|portal|loja|tienda|store)\b/;
+  const parts = plain.split(/,|;|\s(?:com|con|with|e|y|and)\s/).filter((x) => x.trim()).length;
+  // Lista de palavras sem vírgula ("hotel fazenda quartos atividades avaliacoes reserva") também é
+  // tela inteira: nas rodadas do Haiku, 3 das sessões que escaparam do tradutor buscaram assim.
+  const words = new Set([...terms.values()].map(({ from }) => from)).size;
+  // Pedido que começa nomeando um controle ("campo de data com intervalo e atalhos") é uma peça só,
+  // mesmo com várias partes.
+  const control = /^(campo|botao|boton|seletor|selector|input|field|button|picker|select|menu|modal|dialogo|tabela|tabla|table|lista|list|filtro|filter|aviso|toast|grafico|chart)\b/.test(plain);
+  const wholeScreen = !collection && (pageWords.test(plain) || (!control && (parts >= 3 || words >= 5)) || templates.some((t) => t.titleHit && t.score >= 7));
   return {
     query,
+    ...(wholeScreen ? { next: `This describes a whole screen, not one control. Before choosing families one by one, run refy_translate with this description (CLI: npx -p @refy-design/web refy translate "${String(query).replace(/"/g, "'")}"). It returns the template to start from, the piece for each region and what to ask the person.` } : {}),
     terms: [...terms.entries()].map(([term, { weight, from }]) => ({ term, weight, from })),
+    templates,
     results: ranked.map(({ component, score, matched, reasons }) => ({
       id: component.id,
       publicName: component.publicName,

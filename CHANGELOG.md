@@ -6,6 +6,26 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-24
+
+Mobile: `@refy-design/mobile` goes to 1.15.0 with `Switch` and `Checkbox` taking the label as children; `@refy-design/a2ui` stays at 0.5.0.
+
+### Added
+
+- `refy_translate` (MCP and CLI `refy translate`): reads a public website, a rendered HTML or a screen described in plain words and says, region by region, what refy uses there: a whole template, a ready family, a composition, the closest family to extend with what is lost, or a gap. It compares by behavior, not by name: a select with search becomes `Combobox`, a field labelled phone becomes `PhoneInput`, a CPF field is flagged as a gap. For a screen described in words it first asks for the agent's own reading (the 51 templates and the candidate families per region, in a closed format) and returns the assembly when that reading comes back: the agent's piece wins where the rule only matched words, the rule's piece wins where it has written evidence (frame, field, observed HTML), and a disagreement comes back as a question in the person's words, with a preview link for each option. The CLI takes the reading with `--reading`, as a file or inline JSON.
+- `refy_template` (MCP and CLI `refy template`): the 51 templates of the site enter the AI catalog (`ai/catalog.json` and `ai/templates/`) with their families, and `refy_search` returns the template when the need is a whole screen (Pix receipt, checkout, task board, booking).
+
+### Changed
+
+- `refy_search` understands testimonials, FAQ, pricing, team, WhatsApp, statement, balance, Pix copy and paste, before and after, credit card and sales in Portuguese, Spanish and English; before, "depoimentos" and "CPF" returned nothing and FAQ led to `Questionnaire`.
+- `refy_search` and `refy catalog <need>`: when the need is a whole screen (a kind of page, three parts or a template named by title), the answer brings the reading request of `refy_translate` and the one-line command to send it. Before, a cheap model called the search on every screen and never the translator.
+- `refy check` warns `page-without-translate`, without failing, when a file builds a whole page (a site or app frame, or eight families) so the agent compares it with `refy translate`.
+- `refy check` refuses `font-family` and `font-size` pointed at a theme token in a page (`typography-local`): the text goes to the component that owns it (`Hero`, `SectionHeader`, `PageHeader`, `Card`, `Stat`) and family and scale change in the theme. `ai/instructions.md` tells the agent to import `fonts.css` and to title with `Hero`, `PageHeader`, `SectionHeader` or `CardHeader`.
+
+### Fixed
+
+- `Switch` and `Checkbox` take the label as children too: `<Switch checked onValueChange={setOnly}>Gluten free</Switch>` passed type checks and then broke the page with React error #137, because the text went into the `<input>`, which takes no children. Web and mobile. `refy check` now refuses children in `Input`, `NumberInput`, `PasswordInput`, `PhoneInput`, `TagsInput`, `TimePicker`, `Combobox` and `Multiselect` and drops them at runtime; `children` on those fields is deprecated and leaves in 2.0.0.
+
 ## [1.24.0] - 2026-12-24
 
 Mobile: `@refy-design/mobile` goes to 1.14.0 with `Timer`, `DateInput`, `SignaturePad` and the Copied notice of `Input`; `@refy-design/a2ui` stays at 0.5.0.

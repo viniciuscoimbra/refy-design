@@ -13,6 +13,8 @@ import styles from "./TagsInput.module.css";
 export interface TagsInputProps
   extends TagsInputCoreProps,
     Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "max" | "size" | "disabled" | "placeholder"> {
+  /** @deprecated An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0. */
+  children?: import("react").ReactNode;
   /** Class of the outer wrapper. */
   className?: string;
 }
@@ -25,7 +27,7 @@ const SPLIT = /[,\n]/;
  * between tags. With `suggestions` it follows the combobox pattern with a filtered list.
  */
 export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function TagsInput(
-  {
+  { children: _droppedChildren,
     label,
     hideLabel = false,
     value: valueProp,

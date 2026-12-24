@@ -20,9 +20,11 @@ export interface CheckboxProps extends CheckboxCoreProps, Omit<PressableProps, "
 
 /** Caixa de seleção com check desenhado; `boxed` vira linha com borda que acende quando marcada. */
 export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
-  { label, description, tag, meta, boxed = false, checked, defaultChecked = false, disabled, indeterminate = false, error, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
+  { label: labelProp, children, description, tag, meta, boxed = false, checked, defaultChecked = false, disabled, indeterminate = false, error, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
   ref,
 ) {
+  // children vira o rótulo, como na web.
+  const label = labelProp ?? children;
   const t = useRefy();
   const [on, setOn] = useControllable(checked, defaultChecked, onCheckedChange);
   const primary = t.pick<string>("--primary");

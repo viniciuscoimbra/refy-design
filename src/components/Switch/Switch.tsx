@@ -13,6 +13,8 @@ export interface SwitchProps
   /** Accessible label when there is no associated visible <label>. */
   "aria-label"?: string;
   label?: ReactNode;
+  /** Same as `label`: `<Switch>Gluten free</Switch>`. `label` wins when both are given. */
+  children?: ReactNode;
   icon?: ReactNode;
   appearance?: "plain" | "control";
   /** Receives `true` when it turns on and `false` when it turns off. `onChange` keeps receiving the native event. */
@@ -20,8 +22,9 @@ export interface SwitchProps
 }
 
 /** Toggle on/off com semântica de switch; usa a cor primary do tema quando ligado. */
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch({ appearance = "plain", onChange, onValueChange, ...rest }, ref) {
-  const props = { ...rest, onChange: withValueChange(onChange, onValueChange, (event) => event.currentTarget.checked) };
+export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch({ appearance = "plain", onChange, onValueChange, children, label, ...rest }, ref) {
+  // children vira o rótulo: num <input>, elemento vazio, o React derrubaria a página (erro #137).
+  const props = { ...rest, label: label ?? children, onChange: withValueChange(onChange, onValueChange, (event) => event.currentTarget.checked) };
   return useMaterial() === "glass" ? <GlassSwitch ref={ref} appearance={appearance} {...props} /> : <SolidSwitch ref={ref} appearance={appearance} {...props} />;
 });
 

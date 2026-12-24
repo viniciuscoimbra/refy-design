@@ -20,9 +20,11 @@ export interface SwitchProps extends SwitchCoreProps, Omit<PressableProps, "chil
 
 /** Liga e desliga com papel de switch; ligado usa a cor primária do tema. */
 export const Switch = forwardRef<ViewType, SwitchProps>(function Switch(
-  { label, icon, appearance = "plain", checked, defaultChecked = false, disabled, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
+  { label: labelProp, children, icon, appearance = "plain", checked, defaultChecked = false, disabled, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
   ref,
 ) {
+  // children vira o rótulo, como na web.
+  const label = labelProp ?? children;
   const t = useRefy();
   const [on, setOn] = useControllable(checked, defaultChecked, onCheckedChange);
   const reduced = useReducedMotion(t.pick<number>("--motion-reduced", 0) === 1);

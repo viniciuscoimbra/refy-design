@@ -14,6 +14,8 @@ export type { NumberInputSize };
 export interface NumberInputProps
   extends NumberInputCoreProps,
     Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "min" | "max" | "step" | "size" | "type" | "readOnly" | "disabled"> {
+  /** @deprecated An `<input>` takes no children, and React throws error #137 when it gets some: they are dropped. Use `label`. Removed in 2.0.0. */
+  children?: import("react").ReactNode;
   /** Class of the outer wrapper. */
   className?: string;
 }
@@ -43,7 +45,7 @@ function parse(text: string, locale: string): number | null {
  * até o limite. O texto segue o locale (1,5 em pt-BR) e o leitor de tela ouve o valor formatado.
  */
 export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function NumberInput(
-  {
+  { children: _droppedChildren,
     label,
     hideLabel = false,
     value: valueProp,
