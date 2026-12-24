@@ -1,0 +1,63 @@
+.root {
+  --timer-size: var(--text-h3);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+}
+.sm {
+  --timer-size: var(--text-h5);
+  gap: var(--space-2);
+}
+.lg {
+  --timer-size: var(--text-h1);
+}
+.time {
+  font-family: var(--font-heading);
+  font-size: var(--timer-size);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+[data-done] > .time {
+  color: var(--good-ink);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.laps {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 24rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.laps li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-3);
+  padding-block: var(--space-1);
+  border-bottom: 1px solid var(--line);
+}
+.lapTime {
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+.lapTotal {
+  font-variant-numeric: tabular-nums;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -16,6 +16,7 @@ export const alertDialog = {
 export const appShell = {
   openNavigation: "Open navigation",
   navigation: "Navigation",
+  skipToContent: "Skip to content",
 };
 export const approvalWorkbench = {
   label: "Review items",
@@ -159,6 +160,7 @@ export const fileUpload = {
   sent: "Uploaded",
   done: "Upload complete.",
   tooLarge: (name: string, limit: string) => `${name} is over the ${limit} MB limit.`,
+  tooMany: (limit: number) => `You can add up to ${limit} ${limit === 1 ? "file" : "files"}.`,
   uploadOf: (name: string) => `Upload of ${name}`,
   remove: (name: string) => `Remove ${name}`,
   sending: (n: number) => `Uploading ${n} ${n === 1 ? "file" : "files"}.`,
@@ -193,8 +195,8 @@ export const geoAreaPicker = {
   inRadius: (n: number) => `${n} ${n === 1 ? "neighborhood" : "neighborhoods"} in the current radius`,
   distance: (km: string) => `${km} km from the main neighborhood`,
   isMain: (name: string) => `${name} is the main neighborhood`,
-  removeFrom: (name: string) => `Remove ${name} from the search`,
-  addTo: (name: string) => `Add ${name} to the search`,
+  removeFrom: (name: string) => `Included: ${name}. Remove from the search`,
+  addTo: (name: string) => `Include ${name} in the search`,
   summary: (areas: string, left: number) => `Searching in ${areas}; ${left} left out.`,
   include: "Include",
 };
@@ -385,6 +387,7 @@ export const range = {
 };
 export const resizable = {
   label: "Size of the first panel",
+  place: "Tap where the divider should go.",
 };
 export const settingsSubnav = {
   label: "Settings",
@@ -394,6 +397,7 @@ export const sidebar = {
   collapse: "Collapse menu",
   switchWorkspace: "Switch workspace",
   currentWorkspace: "Current workspace",
+  navigation: "Main",
   account: (name: string) => `${name}'s account`,
 };
 export const spinner = {
@@ -418,6 +422,7 @@ export const swipeDeck = {
   buttonsHint: "Decisions: use the buttons below.",
   recording: "Recording decision…",
   keyboardHint: "With the card focused: ← discards, → selects. To save, use the Save button.",
+  keyboardHintNoSave: "With the card focused: ← discards, → selects.",
   rejected: "Discarded",
   saved: "Saved",
   selected: "Selected",
@@ -436,6 +441,8 @@ export const table = {
   perPage: "Per page",
   perPageLabel: "Rows per page",
   filterBy: (label: string) => `Filter by ${label}`,
+  selectAll: "Select all rows",
+  selectRow: (label: string) => `Select ${label}`,
 };
 export const tableOfContents = {
   label: "On this page",
@@ -574,6 +581,7 @@ export const video = {
   play: (title: string) => `Play video: ${title}`,
 };
 export const audioPlayer = {
+  speed: (rate: string) => `Speed ${rate}`,
   play: (title: string) => `Play ${title}`,
   pause: (title: string) => `Pause ${title}`,
   back: (s: number) => `Back ${s} seconds`,
@@ -717,6 +725,9 @@ export const emojiPicker = {
   tones: ["Default", "Light", "Medium-light", "Medium", "Medium-dark", "Dark"],
 };
 export const commentThread = {
+  resolve: "Resolve",
+  reopen: "Reopen",
+  resolved: "Resolved",
   label: "Comments",
   reply: "Reply",
   edit: "Edit",
@@ -784,6 +795,7 @@ export const seatMap = {
   count: (n: number, max: number | undefined, labels: string[]) =>
     n === 0 ? "No seats selected" : `${max ? `${n} of ${max}` : n} ${(max ?? n) === 1 ? "seat" : "seats"} selected: ${labels.join(", ")}`,
   limit: (max: number) => `You can pick up to ${max} ${max === 1 ? "seat" : "seats"}`,
+  notAdjacent: (seat: string) => `Seats must be side by side. Started again from ${seat}`,
   screen: "Screen",
   front: "Front",
   legend: "Legend",
@@ -821,6 +833,19 @@ export const compareSlider = {
   after: "After",
   value: (before: string, beforeShare: number, after: string, afterShare: number) => `${before} ${beforeShare}%, ${after} ${afterShare}%`,
 };
+export const modifierGroup = {
+  required: "Required",
+  optional: "Optional",
+  choose: (min: number, max: number) =>
+    min > 0 && max === min ? `choose ${min}` : min > 0 && Number.isFinite(max) ? `choose ${min} to ${max}` : min > 0 ? `choose at least ${min}` : `Choose up to ${max}`,
+  free: (n: number) => `${n} free`,
+  included: "included",
+  soldOut: "sold out",
+  limitReached: "Limit reached",
+  option: (label: string, price: string, soldOut: boolean) => [label, price, soldOut ? "sold out" : ""].filter(Boolean).join(", "),
+  missing: (label: string, min: number) => (min === 1 ? `Choose an option in "${label}".` : `Choose ${min} options in "${label}".`),
+  tooMany: (label: string, max: number) => `Choose up to ${max} in "${label}".`,
+};
 export const variantPicker = {
   soldOut: "sold out",
   option: (label: string, soldOut: boolean, hint?: string) => [label, soldOut ? "sold out" : "", hint ?? ""].filter(Boolean).join(", "),
@@ -838,7 +863,7 @@ export const inlineEdit = {
 };
 export const sortableList = {
   handle: (item: string) => `Reorder ${item}`,
-  instructions: "Press Space or Enter to pick up. Use the arrow keys to move, Space or Enter to drop, Escape to cancel.",
+  instructions: "Press Space or Enter to pick up. Use the arrow keys to move, Space or Enter to drop, Escape to cancel. With a pointer, tap the handle to pick up and tap another handle to drop there.",
   picked: (item: string, position: number, total: number) => `${item} picked up, position ${position} of ${total}.`,
   moved: (item: string, position: number, total: number) => `${item} moved to position ${position} of ${total}.`,
   dropped: (item: string, position: number, total: number) => `${item} dropped at position ${position} of ${total}.`,
@@ -881,6 +906,56 @@ export const countdown = {
     minute: { one: "minute", other: "minutes" },
     second: { one: "second", other: "seconds" },
   },
+};
+export const timer = {
+  start: "Start",
+  pause: "Pause",
+  resume: "Resume",
+  resetButton: "Reset",
+  lap: "Lap",
+  lapsLabel: "Laps",
+  lapName: (n: number) => `Lap ${n}`,
+  lapTaken: (n: number, time: string) => `Lap ${n}: ${time}`,
+  started: (label: string) => `${label} started`,
+  resumed: (label: string) => `${label} resumed`,
+  paused: (label: string, status: string) => `${label} paused, ${status}`,
+  reset: (label: string) => `${label} reset`,
+  finished: (label: string) => `${label}: time is up`,
+  left: (duration: string) => `${duration} left`,
+  elapsed: (duration: string) => `${duration} elapsed`,
+};
+export const dateInput = {
+  day: "Day",
+  month: "Month",
+  year: "Year",
+  placeholder: { day: "DD", month: "MM", year: "YYYY" },
+  incomplete: "Complete the date",
+  invalid: "This date does not exist",
+  required: "Enter the date",
+  min: (date: string) => `Enter a date on or after ${date}`,
+  max: (date: string) => `Enter a date on or before ${date}`,
+};
+export const signaturePad = {
+  how: "How to sign",
+  draw: "Draw",
+  type: "Type the name",
+  placeholder: "Sign here",
+  roleDescription: "signature pad",
+  emptyState: "Empty",
+  drawnState: "Signed",
+  typedState: (name: string) => `Signed as ${name}`,
+  typeLabel: "Full name as signature",
+  typePlaceholder: "Your full name",
+  undo: "Undo",
+  clear: "Clear",
+  signed: "Signature drawn",
+  undone: "Last stroke removed",
+  cleared: "Signature cleared",
+  required: "Sign to continue",
+};
+export const siteHeader = {
+  menu: "Menu",
+  navigation: "Main navigation",
 };
 export const uptimeBar = {
   label: "Uptime",
@@ -949,6 +1024,7 @@ export const deliveryTracker = {
   cancelled: "This order was cancelled",
   map: "Delivery map",
   route: "Route",
+  routeText: "See the route as text",
   courier: "Courier",
   destination: "Destination",
   courierMarker: (name: string, distance: string) => `${name}, ${distance} from the destination`,
@@ -958,15 +1034,49 @@ export const deliveryTracker = {
 };
 export const setupChecklist = {
   progress: (done: number, total: number) => `${done} of ${total} completed`,
+  remaining: (left: number, total: number) => `${left} of ${total} left`,
   completed: "completed",
   itemDone: (title: string) => `Step completed: ${title}.`,
   allDone: "All steps completed.",
   steps: "Steps",
   dismiss: "Dismiss guide",
 };
+export const input = {
+  copy: (label?: string) => (label ? `Copy ${label}` : "Copy"),
+  copied: "Copied",
+};
 export const maskedValue = {
   show: (label: string) => `Show ${label}`,
+  copy: (label: string) => `Copy ${label}`,
+  copied: "Copied",
   hidden: "Value hidden",
+};
+export const accessibilityPanel = {
+  title: "Accessibility",
+  profiles: "Profiles",
+  lowVision: "Low vision",
+  colorBlindness: "Color blindness",
+  adhd: "Focus (ADHD)",
+  reading: "Comfortable reading",
+  textScale: "Text size",
+  spacing: "Text spacing",
+  readableFont: "Readable font",
+  alignStart: "Align text to the left",
+  highContrast: "High contrast",
+  grayscale: "Grayscale",
+  saturation: "Saturation",
+  saturationNormal: "Normal",
+  saturationLow: "Low",
+  saturationHigh: "High",
+  invert: "Invert colors",
+  readingMode: "Reading mode",
+  reduceMotion: "Stop animations",
+  readAloud: "Read aloud",
+  stopReading: "Stop reading",
+  reset: "Reset",
+  saved: "Saved in this browser.",
+  libras: "Sign language (Libras)",
+  librasError: "Libras could not load. Try again later.",
 };
 export const presenceAvatars = {
   label: (count: number) => (count === 1 ? "1 person viewing" : `${count} people viewing`),
@@ -1033,6 +1143,7 @@ export const logViewer = {
   follow: "Follow output",
   jumpToEnd: "Jump to end",
   live: "Live",
+  selectLine: (line: number) => `Select line ${line}`,
   copyLine: (line: number) => `Copy line ${line}`,
   copyLink: (line: number) => `Copy link to line ${line}`,
   copiedLine: (line: number) => `Line ${line} copied`,
@@ -1069,5 +1180,6 @@ export const keyValueEditor = {
   none: "No variables yet.",
   count: (count: number) => (count === 1 ? "1 variable" : `${count} variables`),
 };
-export const en = { presenceAvatars, imageCropper, logViewer,keyValueEditor,dataGrid, propertyPicker,guestPicker, weekCalendar, richTextEditor,slashMenu, setupChecklist, maskedValue,deliveryTracker,bottomNav, overflowList, virtualList,countdown, uptimeBar,mentions, timePicker,paymentCardInput, qrCode, compareSlider, variantPicker, inlineEdit, sortableList, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, emojiPicker, commentThread, storyViewer, diffView, installmentPicker, miniPlayer };
-export type RefyMessages = typeof en;
+// O dicionário inteiro mora em all.ts: um módulo só para ele, para o bundler não levar o texto de todos os
+// componentes para o pedaço comum quando alguém (LocaleProvider) precisa do objeto completo.
+export type { RefyMessages } from "./all";

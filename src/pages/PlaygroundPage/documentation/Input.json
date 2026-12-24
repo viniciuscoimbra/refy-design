@@ -8,7 +8,7 @@
       "Set the right `type` (`email`, `url`, `tel`, `number`): the mobile keyboard changes with it.",
       "For a password, use `type=\"password\"`: the browser hides the characters and can offer to save it.",
       "Use `prefix` and `suffix` for fixed parts, such as a currency symbol or a domain.",
-      "For a value people copy, such as an invite link or an API key, set `readOnly` and `copyable`; on mobile, copy in `onCopy`."
+      "For a value people copy, such as an invite link, a Pix copy and paste code or an API key, set `readOnly` and `copyable`. After copying, the field shows \"Copied\" for 2 seconds and screen readers hear it; on mobile, copy in `onCopy`. For a secret that starts hidden, use MaskedValue with `copyable`."
     ],
     "alternatives": [
       "Several lines of text: Textarea.",

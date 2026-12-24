@@ -1,6 +1,6 @@
 "use client";
 import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { HTMLAttributes } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 import type { CountdownCoreProps, CountdownFormat, CountdownSize, CountdownTone, CountdownVariant } from "../../contracts/countdown";
 import { cn } from "../../lib/cn";
 import { useComponentMessages, useLocale } from "../../lib/locale";
@@ -88,6 +88,8 @@ export const Countdown = forwardRef<HTMLSpanElement, CountdownProps>(function Co
     return forms[plural.select(value)] ?? forms.other;
   };
 
+  const unitForms = (unit: keyof typeof m.units) => [...new Set(Object.values(m.units[unit] as Record<string, string>))];
+  const unitChars = (unit: keyof typeof m.units) => Math.max(...unitForms(unit).map((form) => form.length));
   let visual;
   if (done) visual = <span className={styles.ended}>{ended}</span>;
   else if (variant === "boxes")
@@ -99,8 +101,8 @@ export const Countdown = forwardRef<HTMLSpanElement, CountdownProps>(function Co
               {pad(value)}
             </span>
             {/* Todas as formas ocupam a mesma célula e só a da vez aparece: a caixa não muda de largura entre "segundo" e "segundos". */}
-            <span className={styles.unit}>
-              {[...new Set(Object.values(m.units[unit] as Record<string, string>))].map((form) => (
+            <span className={styles.unit} style={{ "--unit-chars": unitChars(unit) } as CSSProperties}>
+              {unitForms(unit).map((form) => (
                 <span key={form} data-active={form === unitName(unit, value) || undefined} suppressHydrationWarning>
                   {form}
                 </span>

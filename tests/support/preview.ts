@@ -13,16 +13,9 @@ import type { Locator } from "@playwright/test";
  * distância do topo ao iframe) não o tira mais da tela. A largura não muda, então o layout que o
  * teste confere continua o mesmo.
  *
- * A janela cresce antes da espera, e o teste aguarda a página parar de travar. No
- * Tema Vidro, a parte da prévia que entra na tela ganha o vidro desenhado na hora (cópia do DOM num
- * canvas). No runner do GitHub, sem GPU, esse desenho prende a página por segundos (medido: 2,3 s
- * fora e 2,6 s dentro do iframe, com a CPU 6 vezes mais lenta). Quando o crescimento ficava dentro
- * da espera, uma só leitura gastava os 5 s dela e o teste caía sem ter visto nada errado (v1.20.0 e
- * v1.22.0 públicas, bento-01).
- *
- * Esta espera cobre a trava do Vidro, que é um bug da biblioteca, não do teste: o conserto é o
- * change fix-glass-resize-stall do OpenSpec (sem cópia durante o redimensionamento, vidro simples
- * sem GPU). Quando ele entrar, a espera de calma sai daqui, para o teste voltar a pegar a trava.
+ * O Tema Vidro sem GPU prendia a página por segundos quando a janela crescia (v1.20.0 e v1.22.0
+ * públicas, bento-01) e o teste esperava a calma aqui. Desde o change fix-glass-resize-stall, o vidro
+ * sem GPU é de CSS e não copia o DOM: a espera saiu, e uma trava nova volta a derrubar o teste.
  */
 export async function showPreview(block: Locator) {
   const page = block.page();
@@ -37,26 +30,6 @@ export async function showPreview(block: Locator) {
     });
     if (bottom + 40 <= height) break;
     await page.setViewportSize({ width, height: bottom + 40 });
-    // Espera 1 s seguido de quadros sem trava (nenhum intervalo acima de 100 ms). O vidro tira as
-    // cópias uma depois da outra, a partir de 120 ms depois do crescimento: dois quadros não
-    // bastavam (numa de quatro medições a trava veio depois deles), e com 1 s de calma nenhuma veio
-    // depois em seis. Teto de 15 s: se os quadros nunca acalmarem, a espera abaixo decide.
-    await iframe.evaluate(
-      () =>
-        new Promise<void>((done) => {
-          const start = performance.now();
-          let last = start;
-          let calm = 0;
-          const tick = (now: number) => {
-            const gap = now - last;
-            last = now;
-            calm = gap > 100 ? 0 : calm + gap;
-            if (calm >= 1000 || now - start > 15000) done();
-            else requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }),
-    );
   }
   await expect
     .poll(async () => {

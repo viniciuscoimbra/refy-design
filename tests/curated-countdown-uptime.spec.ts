@@ -83,6 +83,20 @@ test("Countdown: pausa com a aba oculta e recalcula pelo relógio ao voltar", as
   await expect(clock).toHaveText("02:05:04");
 });
 
+test("Countdown: as caixas têm a mesma largura com a fonte de reserva e com a do tema", async ({ page }) => {
+  const widths = async (block: boolean) => {
+    if (block) await page.route(/\.(woff2?|ttf|otf)(\?|$)/, (route) => route.abort());
+    else await page.unroute(/\.(woff2?|ttf|otf)(\?|$)/);
+    await story(page, "components-molecules-countdown--idiomas");
+    const timers = page.getByRole("timer");
+    await expect(timers).toHaveCount(3);
+    await settled(page);
+    return Promise.all([0, 1, 2].map((i) => timers.nth(i).locator("[data-unit]").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width * 10) / 10))));
+  };
+  const fallback = await widths(true);
+  expect(await widths(false)).toEqual(fallback);
+});
+
 test("Countdown: plural pelo Intl.PluralRules em inglês, português e espanhol; sem animação com movimento reduzido", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.clock.install({ time: NOW });

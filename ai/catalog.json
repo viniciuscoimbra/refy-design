@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.23.0",
-  "sourceSha256": "c2838aa6486ce8697525487431af4ba092a1371f70c35ce92d2424c0e48c85ef",
+  "packageVersion": "1.24.0",
+  "sourceSha256": "9961024ad14cbd9af4f70bbcebe83eee3ece8a996fa9897f39d1ab2e0504ab3d",
   "collections": [
     {
       "id": "core",
@@ -14,7 +14,7 @@
         "fundação",
         "interface"
       ],
-      "count": 111
+      "count": 113
     },
     {
       "id": "media",
@@ -95,7 +95,7 @@
         "colaboração",
         "equipe"
       ],
-      "count": 17
+      "count": 19
     },
     {
       "id": "commerce",
@@ -814,7 +814,10 @@
     "--section-order-2",
     "--section-order-3",
     "--section-order-4",
+    "--section-padding-inline",
     "--section-stacked-gap",
+    "--section-width-content",
+    "--section-width-wide",
     "--segment-active-background",
     "--segment-active-color",
     "--segment-active-weight",
@@ -845,12 +848,18 @@
     "--sidebar-width-compact",
     "--sidebar-width-expanded",
     "--sidebar-width-rail",
+    "--signature-pad-ink",
     "--site-footer-column-count",
     "--site-footer-columns",
     "--site-footer-gap",
     "--site-footer-heading-weight",
     "--site-footer-link-gap",
     "--site-footer-padding",
+    "--site-header-background",
+    "--site-header-height",
+    "--site-header-logo-plate-dark",
+    "--site-header-logo-plate-light",
+    "--site-header-max-width",
     "--space-1",
     "--space-10",
     "--space-12",
@@ -1833,7 +1842,7 @@
         "Set the right `type` (`email`, `url`, `tel`, `number`): the mobile keyboard changes with it.",
         "For a password, use `type=\"password\"`: the browser hides the characters and can offer to save it.",
         "Use `prefix` and `suffix` for fixed parts, such as a currency symbol or a domain.",
-        "For a value people copy, such as an invite link or an API key, set `readOnly` and `copyable`; on mobile, copy in `onCopy`."
+        "For a value people copy, such as an invite link, a Pix copy and paste code or an API key, set `readOnly` and `copyable`. After copying, the field shows \"Copied\" for 2 seconds and screen readers hear it; on mobile, copy in `onCopy`. For a secret that starts hidden, use MaskedValue with `copyable`."
       ],
       "alternatives": [
         "Several lines of text: Textarea.",
@@ -1880,6 +1889,7 @@
         "--interface-detail-font",
         "--leading-snug",
         "--line",
+        "--ok-ink",
         "--outline",
         "--primary",
         "--primary-ink",
@@ -1947,6 +1957,48 @@
       ],
       "mobile": "igual",
       "document": "components/Textarea.json"
+    },
+    {
+      "id": "DateInput",
+      "label": "DateInput",
+      "level": "Átomos",
+      "area": "forms",
+      "storyId": "components-atoms-dateinput--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "experimental",
+      "publicName": "DateInput",
+      "description": "Typed date in day, month and year fields, as on government and bank forms: fields in the order of the language, moves on by itself, accepts a pasted date, reads \"YYYY-MM-DD\" in local time and says why a date is not accepted (does not exist, before or after the limit).",
+      "usage": [],
+      "howToUse": [
+        "Use it for a date the person already knows and types faster than they would find it in a calendar: date of birth, issue and expiry dates of a document.",
+        "It shows day, month and year in the order of the language (month first in US English) and moves to the next field by itself. Pasting a whole date (\"31/12/2000\" or \"2000-12-31\") fills the three fields.",
+        "`value` and `onChange` use \"YYYY-MM-DD\", read in local time, and `onChange` gets null until the date is real and inside `min` and `max`. Sending that null back does not clear what the person is typing.",
+        "The error is written only once the year is complete or the person leaves the fields: \"This date does not exist\", or the earliest or latest date accepted. Put the rule in `hint` (\"You must be 18 or older\")."
+      ],
+      "alternatives": [
+        "A date near today, such as a booking or a delivery: DatePicker.",
+        "A range of dates: DateRangePicker."
+      ],
+      "composition": [],
+      "hooks": [
+        "--critical-ink",
+        "--field-font-family",
+        "--field-font-size",
+        "--field-height",
+        "--field-label-gap",
+        "--font-body",
+        "--ink-1",
+        "--ink-3",
+        "--ink-4",
+        "--space-1",
+        "--space-2",
+        "--text-sm",
+        "--text-xs"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/DateInput.json"
     },
     {
       "id": "Select",
@@ -3118,6 +3170,62 @@
       "document": "components/ModifierGroup.json"
     },
     {
+      "id": "SignaturePad",
+      "label": "SignaturePad",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-signaturepad--padrao",
+      "collections": [
+        "operations"
+      ],
+      "maturity": "experimental",
+      "publicName": "SignaturePad",
+      "description": "Area to sign with a finger, pen or mouse, as in e-signature and delivery apps: baseline with the signer's name, Undo and Clear, and \"Type the name\" for keyboard and screen reader users; the value is the same on web and mobile and becomes an SVG with signatureToSvg.",
+      "usage": [],
+      "howToUse": [
+        "Use it where a person signs on the screen: a lease, a delivery receipt, a consent form. Put `signer` under the line when you know who signs.",
+        "`onChange` gets the signature after each stroke, Undo, Clear or typed letter, and null when nothing is left. A drawn signature is a list of strokes in a 600 × 200 space, the same on web and mobile; `signatureToSvg` turns any value into an SVG to store or send.",
+        "\"Type the name\" is the way in for people who cannot draw with a mouse or finger, and for screen readers. Leave it on (`allowTyped`) unless the document requires a drawn signature.",
+        "With `required`, an empty pad says \"Sign to continue\" after the person tried; keep the submit button disabled until there is a value."
+      ],
+      "alternatives": [
+        "Agreeing to terms without a signature: Checkbox.",
+        "A name typed as plain text: Input."
+      ],
+      "composition": [
+        "Button"
+      ],
+      "hooks": [
+        "--critical",
+        "--critical-ink",
+        "--field-font-size",
+        "--field-height",
+        "--field-padding-inline",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--ink-4",
+        "--line",
+        "--outline",
+        "--primary",
+        "--radius-md",
+        "--shadow-1",
+        "--signature-pad-ink",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--surface-2",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semibold"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/SignaturePad.json"
+    },
+    {
       "id": "InlineEdit",
       "label": "InlineEdit",
       "level": "Moléculas",
@@ -3305,7 +3413,7 @@
       "collections": [
         "finance"
       ],
-      "maturity": "estavel",
+      "maturity": "experimental",
       "publicName": "MaskedValue",
       "description": "A sensitive value, such as a balance or a card number, with an eye button that hides and shows it, alone or for a whole group, without the width jumping.",
       "usage": [],
@@ -4644,6 +4752,51 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/Countdown.json"
+    },
+    {
+      "id": "Timer",
+      "label": "Timer",
+      "level": "Moléculas",
+      "area": "data",
+      "storyId": "components-molecules-timer--padrao",
+      "collections": [
+        "operations"
+      ],
+      "maturity": "experimental",
+      "publicName": "Timer",
+      "description": "Stopwatch or countdown the person starts, pauses and resets, as in focus, recipe and workout apps: counts from the clock so a background tab keeps the right time, takes laps, can run from a time already started (an order in a kitchen), and screen readers hear start, pause, each full minute and the end, never every second.",
+      "usage": [],
+      "howToUse": [
+        "Use it for time the person controls: a focus session, a recipe step, an exercise. `mode=\"countdown\"` with `duration` counts down; the default stopwatch counts up, and `laps` adds the Lap button.",
+        "For time that is already running somewhere else, such as an order in a kitchen, pass `startedAt` and `controls={false}`.",
+        "It counts from the clock, not from ticks, so a tab in the background or a phone that slept shows the right time when it comes back. `onFinish` is called once when a countdown reaches zero.",
+        "Screen readers hear start, pause with the time left, each full minute, each lap and the end; the seconds themselves are never announced."
+      ],
+      "alternatives": [
+        "Time until a fixed date, such as an offer or a launch: Countdown.",
+        "Progress of a task with known steps: ProgressBar."
+      ],
+      "composition": [
+        "Button"
+      ],
+      "hooks": [
+        "--font-body",
+        "--font-heading",
+        "--good-ink",
+        "--ink-1",
+        "--ink-2",
+        "--line",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--text-h1",
+        "--text-h3",
+        "--text-h5",
+        "--text-sm",
+        "--weight-bold"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/Timer.json"
     },
     {
       "id": "UptimeBar",
@@ -9592,7 +9745,7 @@
         "The page keeps 72 px clear under the fixed top bar when the browser scrolls to a focused control. With a taller top bar, set `--app-shell-scroll-padding` on `html`: scroll padding belongs to the document, so the `ThemeProvider` cannot set it."
       ],
       "alternatives": [
-        "A public site page: Hero, Section and SiteFooter."
+        "A public site page: SiteHeader, Hero, Section and SiteFooter."
       ],
       "composition": [
         "BrandLogo",
@@ -9720,7 +9873,8 @@
         "With no search, tabs or segments, use `composition=\"plain\"`."
       ],
       "alternatives": [
-        "The title and actions of one page: PageHeader."
+        "The title and actions of one page: PageHeader.",
+        "The header of a public site, with links that go to a drawer on the phone: SiteHeader."
       ],
       "composition": [
         "BrandLogo",
@@ -9924,12 +10078,13 @@
       ],
       "maturity": "experimental",
       "publicName": "Section",
-      "description": "Page block with text and proof side by side, stacked or in the theme's columns.",
+      "description": "Page block with text and proof side by side, stacked or in the theme's columns; `width` gives the page width from the theme (content, wide or full), so no page writes its own max-width container.",
       "usage": [],
       "howToUse": [
         "Use it for each block of a public page: an argument with its proof, such as text next to an image, a demo or numbers.",
         "Put the proof in `aside`. Use `layout=\"split\"` for side by side, and `reverse` to alternate sides down the page.",
-        "On mobile the parts stack, and screen readers always read the text first."
+        "On mobile the parts stack, and screen readers always read the text first.",
+        "Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`."
       ],
       "alternatives": [
         "Data grids inside an app: Table or Card."
@@ -9943,7 +10098,10 @@
         "--section-order-2",
         "--section-order-3",
         "--section-order-4",
+        "--section-padding-inline",
         "--section-stacked-gap",
+        "--section-width-content",
+        "--section-width-wide",
         "--space-10",
         "--space-4",
         "--space-8"
@@ -9993,6 +10151,64 @@
       ],
       "mobile": "so-web",
       "document": "components/DeviceFrame.json"
+    },
+    {
+      "id": "SiteHeader",
+      "label": "SiteHeader",
+      "level": "Organismos",
+      "area": "structure",
+      "storyId": "components-organisms-siteheader--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "experimental",
+      "publicName": "SiteHeader",
+      "description": "Header of a public site: logo that leads home, links, one call to action always in view and, on a narrow screen, the links in a drawer behind the Menu button; the header measures its background so the logo never disappears.",
+      "usage": [],
+      "howToUse": [
+        "Use it at the top of public pages: logo that leads home, up to five links and one call to action.",
+        "On a narrow screen the links go to a drawer behind the Menu button; the logo and the action stay in the bar.",
+        "Use `tone=\"brand\"` to paint the bar in the brand color. Pass `logo` (drawn for light backgrounds), `logoInverse` (drawn for dark backgrounds) or both: the header measures its own background and shows the one made for it. With only the other one, an image logo sits on a plate of the opposite tone, so it never disappears.",
+        "Pass `onNavigate` when the app has its own router; without it the links follow `href`."
+      ],
+      "alternatives": [
+        "The top bar of an app, with search, tabs or breadcrumbs: Topbar."
+      ],
+      "composition": [
+        "Button",
+        "Drawer",
+        "NavigationMenu"
+      ],
+      "hooks": [
+        "--ink-1",
+        "--ink-3",
+        "--legacy-white",
+        "--line-soft",
+        "--on-primary",
+        "--primary",
+        "--primary-ink",
+        "--radius-default",
+        "--radius-sm",
+        "--section-width-content",
+        "--site-header-background",
+        "--site-header-height",
+        "--site-header-logo-plate-dark",
+        "--site-header-logo-plate-light",
+        "--site-header-max-width",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--surface-2",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semi",
+        "--z-sticky"
+      ],
+      "mobile": "so-web",
+      "document": "components/SiteHeader.json"
     },
     {
       "id": "SiteFooter",

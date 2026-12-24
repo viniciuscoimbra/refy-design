@@ -10,7 +10,7 @@
       "The page keeps 72 px clear under the fixed top bar when the browser scrolls to a focused control. With a taller top bar, set `--app-shell-scroll-padding` on `html`: scroll padding belongs to the document, so the `ThemeProvider` cannot set it."
     ],
     "alternatives": [
-      "A public site page: Hero, Section and SiteFooter."
+      "A public site page: SiteHeader, Hero, Section and SiteFooter."
     ],
     "keyboard": [
       {

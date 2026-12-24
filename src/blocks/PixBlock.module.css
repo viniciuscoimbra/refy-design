@@ -68,3 +68,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.charge {
+  display: flex;
+  justify-content: center;
+}

@@ -1,0 +1,140 @@
+.root {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 36rem;
+  font-family: var(--font-body);
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.modes {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.mode {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: calc(var(--radius-md) - 2px);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+.mode[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink-1);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-1);
+}
+.mode:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.pad {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  border: 1px dashed var(--outline, var(--line));
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.pad[data-mode="drawn"] {
+  cursor: crosshair;
+}
+[data-disabled] .pad {
+  background: var(--surface-2);
+  cursor: not-allowed;
+}
+.padError {
+  border-color: var(--critical);
+}
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.baseline {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.ink {
+  fill: none;
+  stroke: var(--signature-pad-ink, var(--ink-1));
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.typed {
+  position: absolute;
+  inset-inline: var(--space-4);
+  bottom: 30%;
+  overflow: hidden;
+  color: var(--signature-pad-ink, var(--ink-1));
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 12%;
+  color: var(--ink-4);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+.signer {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 6%;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  text-align: center;
+  pointer-events: none;
+}
+.typeInput {
+  height: var(--field-height, 38px);
+  padding: 0 var(--field-padding-inline, 12px);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: var(--field-font-size, var(--text-sm));
+  outline: none;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+.help {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.helpError {
+  color: var(--critical-ink);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,2 +1,2 @@
 export { Section } from "./Section";
-export type { SectionProps, SectionLayout } from "./Section";
+export type { SectionProps, SectionLayout, SectionWidth } from "./Section";

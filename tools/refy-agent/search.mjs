@@ -107,6 +107,16 @@ const GLOSSARY = {
   tabela_de_dados: ["table", "data"], tabla_de_datos: ["table", "data"], data_table: ["table", "data"], data_grid: ["table", "data"],
   tela_de_login: ["sign", "login", "oauth"], pantalla_de_login: ["sign", "login"], sign_in: ["sign", "login"],
   lista: ["list"], listas: ["list"], upload: ["upload", "file"], some: ["temporary", "dismissal"],
+  // Página pública: a IA que pede "landing" ou "página inicial" montava cabeçalho, topo e seções
+  // à mão, cada rodada de um jeito (benchmark de 24/12). Estes termos levam a Hero, Section e SiteFooter.
+  landing: ["hero", "fold", "site", "section"], landing_page: ["hero", "fold", "site", "section"], home: ["hero", "fold", "site", "section"],
+  pagina_inicial: ["hero", "fold", "site", "section"], pagina_de_inicio: ["hero", "fold", "site", "section"], site_institucional: ["hero", "site", "section"],
+  sitio: ["site", "page"], sitio_web: ["site", "page"], website: ["site", "page"],
+  rodape: ["footer", "site"], pie_de_pagina: ["footer", "site"], footer: ["footer", "site"],
+  cabecalho: ["header"], encabezado: ["header"], cabecalho_do_site: ["navigation", "site", "header"],
+  encabezado_del_sitio: ["navigation", "site", "header"], site_header: ["navigation", "site", "header"],
+  conteiner: ["container", "width", "section"], contenedor: ["container", "width", "section"], container: ["container", "width", "section"],
+  largura: ["width"], ancho: ["width"], max_width: ["container", "width", "section"],
   sozinho: ["duration", "temporary"], temporario: ["temporary"], breve: ["brief", "temporary"], submit: ["submit", "button"], send: ["send", "button"], rtl: ["direction", "reversed"], contexto: ["context", "contextual"], direito: ["right", "context"],
 };
 

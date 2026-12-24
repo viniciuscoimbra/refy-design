@@ -9,5 +9,6 @@ export const FalhaDeComunicacao: StoryObj = { render: () => <PixBlock scenario="
 export const Bloqueado: StoryObj = { render: () => <PixBlock scenario="blocked" /> };
 export const ChaveMudouDeDono: StoryObj = { render: () => <PixBlock scenario="ownerChanged" /> };
 export const EmAnalise: StoryObj = { render: () => <PixBlock scenario="review" /> };
+export const CopiaECola: StoryObj = { render: () => <PixBlock variant="charge" /> };
 export const ComprovanteAgendado: StoryObj = { render: () => <PixReceiptBlock state="scheduled" /> };
 export const ComprovanteEmAnalise: StoryObj = { render: () => <PixReceiptBlock state="review" /> };

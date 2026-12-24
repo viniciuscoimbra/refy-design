@@ -4,6 +4,7 @@ import { cn } from "../../lib/cn";
 import styles from "./Section.module.css";
 
 export type SectionLayout = "split" | "stacked" | "columns";
+export type SectionWidth = "auto" | "content" | "wide" | "full";
 
 /** Props for the Section layout. */
 export interface SectionProps extends HTMLAttributes<HTMLElement> {
@@ -13,6 +14,8 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
   reverse?: boolean;
   /** In `split`, gives the proof more width. */
   wide?: boolean;
+  /** Page width of the section, read from the theme: `content` (`--section-width-content`, 72rem) for text and forms, `wide` (`--section-width-wide`, 90rem) for grids and galleries, `full` edge to edge. `content` and `wide` center the section with side padding. Default `auto` takes the parent's width. */
+  width?: SectionWidth;
   /** The section's proof or media (in `split` and `stacked`). */
   aside?: ReactNode;
   children?: ReactNode;
@@ -23,15 +26,16 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
  * os filhos pela grade do tema (`--section-columns`) e na ordem do tema (`--section-order-1..4`).
  */
 export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
-  { layout = "split", reverse = false, wide = false, aside, className, children, ...rest },
+  { layout = "split", reverse = false, wide = false, width = "auto", aside, className, children, ...rest },
   ref,
 ) {
+  const sized = width !== "auto" && styles[`width-${width}`];
   if (layout === "columns")
-    return <section ref={ref} className={cn(styles.columns, className)} {...rest}>{children}</section>;
+    return <section ref={ref} className={cn(styles.columns, sized, className)} {...rest}>{children}</section>;
   return (
     <section
       ref={ref}
-      className={cn(styles.section, styles[layout], reverse && styles.reverse, wide && styles.wide, className)}
+      className={cn(styles.section, styles[layout], reverse && styles.reverse, wide && styles.wide, sized, className)}
       {...rest}
     >
       <div className={styles.text}>{children}</div>

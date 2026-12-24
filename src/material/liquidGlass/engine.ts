@@ -1601,10 +1601,24 @@ void main() {
 }
 `
 
+/**
+ * WebGL desenhado pela CPU (SwiftShader, llvmpipe), como numa máquina virtual ou num navegador
+ * sem placa de vídeo. O Chromium não o trata como `failIfMajorPerformanceCaveat`, então o nome do
+ * renderizador decide. Nessas máquinas cada retrato da página custa segundos de CPU e prendia a
+ * página e os iframes da mesma origem ao abrir e ao redimensionar: o vidro fica no visual de CSS
+ * (change fix-glass-resize-stall).
+ */
+export const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i
+function softwareRenderer(gl: WebGL2RenderingContext) {
+  const info = gl.getExtension('WEBGL_debug_renderer_info')
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '')
+  return SOFTWARE_RENDERER.test(name)
+}
+
 function createEngine(): GlassEngine | null {
   const glCanvas = document.createElement('canvas')
-  const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false })
-  if (!gl) return null
+  const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, failIfMajorPerformanceCaveat: true })
+  if (!gl || softwareRenderer(gl)) return null
   const compile = (type: number, src: string) => {
     const s = gl.createShader(type)
     if (!s) return null

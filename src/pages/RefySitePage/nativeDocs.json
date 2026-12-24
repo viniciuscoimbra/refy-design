@@ -2446,6 +2446,12 @@
         "onlyMobile": false
       },
       {
+        "name": "dataTableLabel",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "dots",
         "type": "boolean",
         "required": false,
@@ -2604,7 +2610,6 @@
     ],
     "onlyWeb": [
       "brush",
-      "dataTableLabel",
       "renderMark",
       "renderOverlay",
       "stream",
@@ -2744,6 +2749,80 @@
     "onlyWeb": [],
     "example": "<DataGrid\n  label=\"Estoque\"\n  stickyFirstColumn\n  maxHeight={300}\n  getRowId={(row) => row.id}\n  columns={[\n    { key: \"name\", header: \"Produto\", required: true, width: 150 },\n    { key: \"kind\", header: \"Categoria\", type: \"select\", options: [{ value: \"luz\", label: \"Iluminação\" }, { value: \"movel\", label: \"Móveis\" }, { value: \"tecido\", label: \"Tecidos\" }] },\n    { key: \"price\", header: \"Preço\", type: \"number\", format: { style: \"currency\", currency: \"BRL\" }, validate: (v) => (typeof v === \"number\" && v < 0 ? \"O preço não pode ser negativo.\" : undefined) },\n    { key: \"active\", header: \"Ativo\", type: \"checkbox\", width: 80 },\n    { key: \"restock\", header: \"Reposição\", type: \"date\" },\n    { key: \"sku\", header: \"SKU\", readOnly: true, width: 100 },\n  ]}\n  rows={[\n    { id: \"1\", name: \"Luminária de mesa\", kind: \"luz\", price: 189.9, active: true, restock: \"2027-03-20\", sku: \"LMP-01\" },\n    { id: \"2\", name: \"Prateleira de carvalho\", kind: \"movel\", price: 420, active: true, restock: null, sku: \"SHF-02\" },\n    { id: \"3\", name: \"Tapete de lã\", kind: \"tecido\", price: 690, active: false, restock: \"2027-04-02\", sku: \"RUG-03\" },\n  ]}\n/>",
     "section": "DataGrid"
+  },
+  "DateInput": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "onlyMobile": true
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: string | null) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": null,
+    "section": null
   },
   "DatePicker": {
     "byType": false,
@@ -8906,6 +8985,68 @@
     "example": "<SetupChecklist\n  title=\"Configure sua conta\"\n  description=\"Conclua estes passos para começar a receber.\"\n  value={open}\n  onChange={setOpen}\n  onDismiss={() => setHidden(true)}\n  items={steps.map((step) => ({\n    id: step.id,\n    title: step.title,\n    description: step.description,\n    done: done.includes(step.id),\n    action: {\n      label: step.action,\n      onSelect: () => {\n        setDone((list) => (list.includes(step.id) ? list : [...list, step.id]));\n        const next = steps.find((other) => other.id !== step.id && !done.includes(other.id));\n        setOpen(next ? [next.id] : []);\n      },\n    },\n  }))}\n/>",
     "section": null
   },
+  "SignaturePad": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "allowTyped",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "SignatureValue | null",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "((value: SignatureValue | null) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "signer",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "SignatureValue | null",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": null,
+    "section": null
+  },
   "SiteMark": {
     "byType": false,
     "props": [
@@ -10208,6 +10349,92 @@
     "onlyWeb": [],
     "example": "<Timeline items={[\n  { id: \"m1\", timestamp: \"2026-09-02T12:00:00Z\", title: \"Primeiro arquivo organizado\", description: \"Relatório anual, versão de 2025.\", status: \"completed\" },\n  { id: \"m2\", timestamp: \"2026-10-15T12:00:00Z\", title: \"Espaço passou de 300 arquivos\", status: \"current\" },\n  { id: \"m3\", timestamp: \"2026-12-01T12:00:00Z\", title: \"Primeira revisão na reunião\", status: \"upcoming\" },\n]} />",
     "section": "Timeline / EventTimeline"
+  },
+  "Timer": {
+    "byType": false,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "controls",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultRunning",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "laps",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "mode",
+        "type": "TimerMode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onFinish",
+        "type": "(() => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onLap",
+        "type": "((lap: TimerLap) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onReset",
+        "type": "(() => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onRunningChange",
+        "type": "((running: boolean) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "running",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "size",
+        "type": "TimerSize",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "startedAt",
+        "type": "string | number | Date",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": null,
+    "section": null
   },
   "Toast": {
     "byType": false,

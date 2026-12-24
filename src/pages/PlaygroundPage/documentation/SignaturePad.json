@@ -1,0 +1,252 @@
+{
+  "id": "SignaturePad",
+  "description": "Area to sign with a finger, pen or mouse, as in e-signature and delivery apps: baseline with the signer's name, Undo and Clear, and \"Type the name\" for keyboard and screen reader users; the value is the same on web and mobile and becomes an SVG with signatureToSvg.",
+  "usage": {
+    "howToUse": [
+      "Use it where a person signs on the screen: a lease, a delivery receipt, a consent form. Put `signer` under the line when you know who signs.",
+      "`onChange` gets the signature after each stroke, Undo, Clear or typed letter, and null when nothing is left. A drawn signature is a list of strokes in a 600 × 200 space, the same on web and mobile; `signatureToSvg` turns any value into an SVG to store or send.",
+      "\"Type the name\" is the way in for people who cannot draw with a mouse or finger, and for screen readers. Leave it on (`allowTyped`) unless the document requires a drawn signature.",
+      "With `required`, an empty pad says \"Sign to continue\" after the person tried; keep the submit button disabled until there is a value."
+    ],
+    "alternatives": [
+      "Agreeing to terms without a signature: Checkbox.",
+      "A name typed as plain text: Input."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves between Draw, Type the name, the name field, Undo and Clear."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Chooses Draw or Type the name, or presses Undo and Clear."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "SignaturePad",
+  "selected": "Padrao",
+  "import": "import { SignaturePad } from '@refy-design/web';",
+  "composition": [
+    "Button"
+  ],
+  "api": [
+    {
+      "name": "SignaturePad",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the pad, read by screen readers, e.g. \"Signature\"."
+        },
+        {
+          "name": "signer",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Who signs, printed under the line, e.g. \"Ana Souza\"."
+        },
+        {
+          "name": "value",
+          "type": "SignatureValue | null | undefined",
+          "required": false,
+          "description": "The signature, when the parent controls it; null when there is none."
+        },
+        {
+          "name": "defaultValue",
+          "type": "SignatureValue | null | undefined",
+          "required": false,
+          "description": "First signature, when it controls itself."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: SignatureValue | null) => void) | undefined",
+          "required": false,
+          "description": "Called after each stroke, Undo, Clear or typed letter, with null when nothing is left."
+        },
+        {
+          "name": "allowTyped",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Offers typing the name instead of drawing, the way in for keyboard and screen reader users. Default true."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Disables interaction."
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Says \"Sign to continue\" after the pad was left empty."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Help text below the pad."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SignaturePoint",
+      "description": "A point of a stroke, in the pad's own space: 600 wide and 200 high, whatever size it is drawn at.",
+      "definition": "[x: number, y: number]"
+    },
+    {
+      "name": "SignatureValue",
+      "description": "One signature, drawn or typed: the same shape on the web and on mobile. There is no empty value: no signature is null.",
+      "variants": [
+        [
+          {
+            "name": "kind",
+            "type": "\"drawn\"",
+            "required": true
+          },
+          {
+            "name": "strokes",
+            "type": "SignaturePoint[][]",
+            "required": true
+          }
+        ],
+        [
+          {
+            "name": "kind",
+            "type": "\"typed\"",
+            "required": true
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": true
+          }
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { SignaturePad } from '@refy-design/web';\nimport type { SignatureValue } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ContractDemo() {\n  const [value, setValue] = useState<SignatureValue | null>(null);\n  const [done, setDone] = useState(false);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 560 }}>\n      <SignaturePad\n        label=\"Signature\"\n        signer=\"Ana Souza\"\n        value={value}\n        onChange={setValue}\n        required\n      />\n      <Button variant=\"primary\" disabled={!value} onClick={() => setDone(true)}>\n        Sign lease\n      </Button>\n      <p role=\"status\" data-testid=\"estado\">\n        {done ? 'Lease signed' : ''}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ContractDemo />;\n}"
+    },
+    {
+      "id": "Preenchida",
+      "label": "Signed",
+      "description": "",
+      "code": "import { SignaturePad } from '@refy-design/web';\nimport type { SignatureValue } from '@refy-design/web';\nconst sample: SignatureValue = {\n  kind: 'drawn',\n  strokes: [\n    [\n      [80, 140],\n      [110, 90],\n      [140, 135],\n      [170, 80],\n      [200, 130],\n    ],\n    [\n      [230, 120],\n      [280, 100],\n      [330, 125],\n      [380, 95],\n      [430, 120],\n      [500, 110],\n    ],\n  ],\n};\nexport function Example() {\n  return <SignaturePad label=\"Signature\" signer=\"Ana Souza\" defaultValue={sample} />;\n}"
+    },
+    {
+      "id": "Digitada",
+      "label": "Typed name",
+      "description": "",
+      "code": "import { SignaturePad } from '@refy-design/web';\nexport function Example() {\n  return (\n    <SignaturePad\n      label=\"Consent signature\"\n      defaultValue={{ kind: 'typed', text: 'Bruno Lima' }}\n    />\n  );\n}"
+    },
+    {
+      "id": "SemDigitar",
+      "label": "Drawing only",
+      "description": "",
+      "code": "import { SignaturePad } from '@refy-design/web';\nexport function Example() {\n  return (\n    <SignaturePad\n      label=\"Delivery receipt\"\n      signer=\"Customer\"\n      allowTyped={false}\n      hint=\"Ask the customer to sign on the screen\"\n    />\n  );\n}"
+    },
+    {
+      "id": "Exportar",
+      "label": "Export as SVG",
+      "description": "",
+      "code": "import { SignaturePad } from '@refy-design/web';\nimport { signatureToSvg } from '@refy-design/web';\nimport type { SignatureValue } from '@refy-design/web';\nimport { useState } from 'react';\nconst sample: SignatureValue = {\n  kind: 'drawn',\n  strokes: [\n    [\n      [80, 140],\n      [110, 90],\n      [140, 135],\n      [170, 80],\n      [200, 130],\n    ],\n    [\n      [230, 120],\n      [280, 100],\n      [330, 125],\n      [380, 95],\n      [430, 120],\n      [500, 110],\n    ],\n  ],\n};\nfunction ExportDemo() {\n  const [value, setValue] = useState<SignatureValue | null>(sample);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)', maxWidth: 560 }}>\n      <SignaturePad label=\"Signature\" value={value} onChange={setValue} />\n      <pre\n        style={{\n          whiteSpace: 'pre-wrap',\n          fontSize: 'var(--text-2xs)',\n          color: 'var(--ink-3)',\n        }}\n      >\n        {signatureToSvg(value).slice(0, 200)}…\n      </pre>\n    </div>\n  );\n}\nexport function Example() {\n  return <ExportDemo />;\n}"
+    },
+    {
+      "id": "Desativada",
+      "label": "Disabled",
+      "description": "",
+      "code": "import { SignaturePad } from '@refy-design/web';\nimport type { SignatureValue } from '@refy-design/web';\nconst sample: SignatureValue = {\n  kind: 'drawn',\n  strokes: [\n    [\n      [80, 140],\n      [110, 90],\n      [140, 135],\n      [170, 80],\n      [200, 130],\n    ],\n    [\n      [230, 120],\n      [280, 100],\n      [330, 125],\n      [380, 95],\n      [430, 120],\n      [500, 110],\n    ],\n  ],\n};\nexport function Example() {\n  return <SignaturePad label=\"Signature\" defaultValue={sample} disabled />;\n}"
+    },
+    {
+      "id": "Idiomas",
+      "label": "Languages",
+      "description": "",
+      "code": "import { LocaleProvider } from '@refy-design/web';\nimport { SignaturePad } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      {['en', 'pt-BR', 'es'].map((locale) => (\n        <LocaleProvider key={locale} locale={locale}>\n          <SignaturePad\n            label={\n              locale === 'en' ? 'Signature' : locale === 'es' ? 'Firma' : 'Assinatura'\n            }\n            signer=\"Ana Souza\"\n          />\n        </LocaleProvider>\n      ))}\n    </div>\n  );\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--signature-pad-ink",
+      "fallback": "var(--ink-1)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A lease signing step with the signer's name under the line and a Sign button that only turns on once there is a signature.",
+      "A delivery receipt where the courier asks the customer to sign on the phone and can clear it to sign again.",
+      "A consent form where the person can draw a signature or type their name as the signature."
+    ],
+    "runs": []
+  }
+}

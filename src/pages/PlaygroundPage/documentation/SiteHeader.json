@@ -1,0 +1,283 @@
+{
+  "id": "SiteHeader",
+  "description": "Header of a public site: logo that leads home, links, one call to action always in view and, on a narrow screen, the links in a drawer behind the Menu button; the header measures its background so the logo never disappears.",
+  "usage": {
+    "howToUse": [
+      "Use it at the top of public pages: logo that leads home, up to five links and one call to action.",
+      "On a narrow screen the links go to a drawer behind the Menu button; the logo and the action stay in the bar.",
+      "Use `tone=\"brand\"` to paint the bar in the brand color. Pass `logo` (drawn for light backgrounds), `logoInverse` (drawn for dark backgrounds) or both: the header measures its own background and shows the one made for it. With only the other one, an image logo sits on a plate of the opposite tone, so it never disappears.",
+      "Pass `onNavigate` when the app has its own router; without it the links follow `href`."
+    ],
+    "alternatives": [
+      "The top bar of an app, with search, tabs or breadcrumbs: Topbar."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves through the logo, the links, the action and, on a narrow screen, the Menu button."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Opens the link, or the drawer from the Menu button."
+      },
+      {
+        "keys": "`Esc`",
+        "action": "Closes the drawer and returns focus to the Menu button."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "SiteHeader",
+  "selected": "Padrao",
+  "import": "import { SiteHeader } from '@refy-design/web';",
+  "composition": [
+    "Button",
+    "Drawer",
+    "NavigationMenu"
+  ],
+  "api": [
+    {
+      "name": "SiteHeader",
+      "props": [
+        {
+          "name": "logo",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Logo drawn for light backgrounds: an `<img>`, an SVG or text. An SVG drawn in `currentColor` follows the bar by itself. Pass `logo`, `logoInverse` or both."
+        },
+        {
+          "name": "logoInverse",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Logo drawn for dark backgrounds. The header measures its own background and shows the logo made for it. When only one is given and the background does not suit it, an image logo sits on a plate of the opposite tone, so it never disappears."
+        },
+        {
+          "name": "homeLabel",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the link around the logo, e.g. \"Casa Lume, home\"."
+        },
+        {
+          "name": "homeHref",
+          "defaultValue": "\"/\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Where the logo leads. Default \"/\"."
+        },
+        {
+          "name": "links",
+          "type": "SiteHeaderLink[]",
+          "required": true,
+          "description": "Links of the site, in order. Up to five read well on a wide screen."
+        },
+        {
+          "name": "activeId",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the link of the current page."
+        },
+        {
+          "name": "onNavigate",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the id of the link chosen, for client routing; without it the links follow `href`. The logo always follows `homeHref`."
+        },
+        {
+          "name": "action",
+          "type": "SiteHeaderAction | undefined",
+          "required": false,
+          "description": "The single call to action. It stays in the bar at every width; on a narrow screen only the links go to the drawer."
+        },
+        {
+          "name": "tone",
+          "defaultValue": "\"surface\"",
+          "type": "SiteHeaderTone | undefined",
+          "required": false,
+          "description": "Default \"surface\"."
+        },
+        {
+          "name": "sticky",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Sticks to the top of the page while scrolling. Default false."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SiteHeaderAction",
+      "description": "The header's single call to action, such as \"Book a visit\" or \"Start free\".",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SiteHeaderLink",
+      "description": "One link of the header. `entries` opens a menu on wide screens and a group in the drawer.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "entries",
+          "type": "{ id: string; label: string; href?: string }[]",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SiteHeaderTone",
+      "description": "Background of the header: `surface` is the page surface; `brand` is the brand color, with text and logo in its readable color.",
+      "values": [
+        "\"surface\"",
+        "\"brand\""
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { SiteHeader } from '@refy-design/web';\nimport type { SiteHeaderLink } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst Mark = () => (\n  <svg viewBox=\"0 0 132 28\" height=\"28\" role=\"presentation\" aria-hidden=\"true\">\n    <circle cx=\"14\" cy=\"14\" r=\"11\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"3\" />\n    <circle cx=\"14\" cy=\"14\" r=\"4\" fill=\"currentColor\" />\n    <text\n      x=\"34\"\n      y=\"20\"\n      fontSize=\"17\"\n      fontWeight=\"700\"\n      fill=\"currentColor\"\n      fontFamily=\"inherit\"\n    >\n      Casa Lume\n    </text>\n  </svg>\n);\nconst links: SiteHeaderLink[] = [\n  { id: 'rooms', label: 'Rooms', href: '#rooms' },\n  {\n    id: 'experiences',\n    label: 'Experiences',\n    entries: [\n      { id: 'spa', label: 'Spa', href: '#spa' },\n      { id: 'tours', label: 'Tours', href: '#tours' },\n    ],\n  },\n  { id: 'about', label: 'About', href: '#about' },\n  { id: 'contact', label: 'Contact', href: '#contact' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SiteHeader>,\n    'logo' | 'homeLabel' | 'links' | 'activeId' | 'action' | 'tone'\n  > = {\n    logo: <Mark />,\n    homeLabel: 'Casa Lume, home',\n    links,\n    activeId: 'rooms',\n    action: { label: 'Book a stay', href: '#book' },\n    tone: 'surface',\n  };\n  return <SiteHeader {...args} />;\n}"
+    },
+    {
+      "id": "Marca",
+      "label": "Brand tone",
+      "description": "",
+      "code": "import { SiteHeader } from '@refy-design/web';\nimport type { SiteHeaderLink } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst Mark = () => (\n  <svg viewBox=\"0 0 132 28\" height=\"28\" role=\"presentation\" aria-hidden=\"true\">\n    <circle cx=\"14\" cy=\"14\" r=\"11\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"3\" />\n    <circle cx=\"14\" cy=\"14\" r=\"4\" fill=\"currentColor\" />\n    <text\n      x=\"34\"\n      y=\"20\"\n      fontSize=\"17\"\n      fontWeight=\"700\"\n      fill=\"currentColor\"\n      fontFamily=\"inherit\"\n    >\n      Casa Lume\n    </text>\n  </svg>\n);\nconst links: SiteHeaderLink[] = [\n  { id: 'rooms', label: 'Rooms', href: '#rooms' },\n  {\n    id: 'experiences',\n    label: 'Experiences',\n    entries: [\n      { id: 'spa', label: 'Spa', href: '#spa' },\n      { id: 'tours', label: 'Tours', href: '#tours' },\n    ],\n  },\n  { id: 'about', label: 'About', href: '#about' },\n  { id: 'contact', label: 'Contact', href: '#contact' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SiteHeader>,\n    'logo' | 'homeLabel' | 'links' | 'activeId' | 'action' | 'tone'\n  > = {\n    logo: <Mark />,\n    homeLabel: 'Casa Lume, home',\n    links,\n    activeId: 'rooms',\n    action: { label: 'Book a stay', href: '#book' },\n    tone: 'brand',\n  };\n  return <SiteHeader {...args} />;\n}"
+    },
+    {
+      "id": "LogoDeImagem",
+      "label": "Image logo",
+      "description": "",
+      "code": "import { SiteHeader } from '@refy-design/web';\nimport type { SiteHeaderLink } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst darkInk = `data:image/svg+xml,${encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 132 28\"><circle cx=\"14\" cy=\"14\" r=\"11\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"3\"/><circle cx=\"14\" cy=\"14\" r=\"4\" fill=\"#1a1a1a\"/><text x=\"34\" y=\"20\" font-size=\"17\" font-weight=\"700\" fill=\"#1a1a1a\" font-family=\"sans-serif\">Casa Lume</text></svg>')}`;\nconst lightInk = darkInk.replace(/%231a1a1a/g, '%23ffffff');\nconst Mark = () => (\n  <svg viewBox=\"0 0 132 28\" height=\"28\" role=\"presentation\" aria-hidden=\"true\">\n    <circle cx=\"14\" cy=\"14\" r=\"11\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"3\" />\n    <circle cx=\"14\" cy=\"14\" r=\"4\" fill=\"currentColor\" />\n    <text\n      x=\"34\"\n      y=\"20\"\n      fontSize=\"17\"\n      fontWeight=\"700\"\n      fill=\"currentColor\"\n      fontFamily=\"inherit\"\n    >\n      Casa Lume\n    </text>\n  </svg>\n);\nconst links: SiteHeaderLink[] = [\n  { id: 'rooms', label: 'Rooms', href: '#rooms' },\n  {\n    id: 'experiences',\n    label: 'Experiences',\n    entries: [\n      { id: 'spa', label: 'Spa', href: '#spa' },\n      { id: 'tours', label: 'Tours', href: '#tours' },\n    ],\n  },\n  { id: 'about', label: 'About', href: '#about' },\n  { id: 'contact', label: 'Contact', href: '#contact' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SiteHeader>,\n    'logo' | 'homeLabel' | 'links' | 'activeId' | 'action' | 'tone'\n  > = {\n    logo: <Mark />,\n    homeLabel: 'Casa Lume, home',\n    links,\n    activeId: 'rooms',\n    action: { label: 'Book a stay', href: '#book' },\n    tone: 'surface',\n  };\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <SiteHeader\n        {...args}\n        tone=\"surface\"\n        logo={<img src={darkInk} alt=\"\" height={28} />}\n      />\n      <SiteHeader\n        {...args}\n        tone=\"brand\"\n        logo={<img src={darkInk} alt=\"\" height={28} />}\n        logoInverse={<img src={lightInk} alt=\"\" height={28} />}\n      />\n      <SiteHeader\n        {...args}\n        tone=\"brand\"\n        logo={<img src={darkInk} alt=\"\" height={28} />}\n      />\n      <SiteHeader\n        {...args}\n        tone=\"surface\"\n        logo={undefined}\n        logoInverse={<img src={lightInk} alt=\"\" height={28} />}\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ComRoteador",
+      "label": "With router",
+      "description": "",
+      "code": "import { Section } from '@refy-design/web';\nimport { SiteHeader } from '@refy-design/web';\nimport type { SiteHeaderLink } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst Mark = () => (\n  <svg viewBox=\"0 0 132 28\" height=\"28\" role=\"presentation\" aria-hidden=\"true\">\n    <circle cx=\"14\" cy=\"14\" r=\"11\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"3\" />\n    <circle cx=\"14\" cy=\"14\" r=\"4\" fill=\"currentColor\" />\n    <text\n      x=\"34\"\n      y=\"20\"\n      fontSize=\"17\"\n      fontWeight=\"700\"\n      fill=\"currentColor\"\n      fontFamily=\"inherit\"\n    >\n      Casa Lume\n    </text>\n  </svg>\n);\nconst links: SiteHeaderLink[] = [\n  { id: 'rooms', label: 'Rooms', href: '#rooms' },\n  {\n    id: 'experiences',\n    label: 'Experiences',\n    entries: [\n      { id: 'spa', label: 'Spa', href: '#spa' },\n      { id: 'tours', label: 'Tours', href: '#tours' },\n    ],\n  },\n  { id: 'about', label: 'About', href: '#about' },\n  { id: 'contact', label: 'Contact', href: '#contact' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof SiteHeader>,\n    'logo' | 'homeLabel' | 'links' | 'activeId' | 'action' | 'tone'\n  > = {\n    logo: <Mark />,\n    homeLabel: 'Casa Lume, home',\n    links,\n    activeId: 'rooms',\n    action: { label: 'Book a stay', href: '#book' },\n    tone: 'surface',\n  };\n  const [page, setPage] = useState('rooms');\n  return (\n    <div>\n      <SiteHeader {...args} sticky activeId={page} onNavigate={setPage} />\n      <Section layout=\"stacked\" width=\"content\">\n        <p>\n          Page: <output data-testid=\"pagina\">{page}</output>\n        </p>\n      </Section>\n    </div>\n  );\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--site-header-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--site-header-height",
+      "fallback": "64px"
+    },
+    {
+      "name": "--site-header-logo-plate-dark",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--site-header-logo-plate-light",
+      "fallback": "var(--legacy-white)"
+    },
+    {
+      "name": "--site-header-max-width",
+      "fallback": "var(--section-width-content, 72rem)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "The header of a guesthouse site with four links, a Book a stay button and a menu that works on the phone.",
+      "A landing page header in the brand color with a logo that is a dark image.",
+      "The top of a clinic site where Services opens a list of specialties and the current page is marked."
+    ],
+    "runs": []
+  }
+}

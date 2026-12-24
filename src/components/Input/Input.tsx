@@ -1,6 +1,6 @@
 import type { InputCoreProps } from "../../contracts/input";
 import field from "./Field.module.css";
-import { forwardRef, useId, useRef, useState } from "react";
+import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { InputControl } from "./InputControl";
@@ -59,6 +59,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const m = useComponentMessages("input", enMessages.input);
   const inner = useRef<HTMLInputElement | null>(null);
   const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
   const setRef = (node: HTMLInputElement | null) => {
     inner.current = node;
     if (typeof ref === "function") ref(node);
@@ -73,7 +75,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     }
     onCopy?.(text);
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    // Copiar de novo antes dos 2 s recomeça a contagem, em vez de apagar o aviso no meio.
+    window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => setCopied(false), 2000);
   };
   const generatedId = useId();
   const fieldId = id ?? generatedId;
@@ -102,8 +106,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           onChange={withValueChange(onChange, onValueChange, (event) => event.currentTarget.value)}
         />
         {suffix && <span className={styles.affix}>{suffix}</span>}
+        {copyable && copied && (
+          <span className={styles.copied} aria-hidden="true">
+            {m.copied}
+          </span>
+        )}
         {copyable && (
-          <button type="button" className={styles.copy} aria-label={m.copy(label)} onClick={copy} disabled={disabled}>
+          <button type="button" className={styles.copy} data-copied={copied || undefined} aria-label={m.copy(label)} onClick={copy} disabled={disabled}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {copied ? <path d="m5 12 5 5L20 7" /> : <><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></>}
             </svg>

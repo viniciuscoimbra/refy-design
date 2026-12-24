@@ -352,6 +352,12 @@
       "storyId": "components-atoms-textarea--textarea-padrao"
     },
     {
+      "id": "DateInput",
+      "label": "DateInput",
+      "story": "Padrao",
+      "storyId": "components-atoms-dateinput--padrao"
+    },
+    {
       "id": "Select",
       "label": "Select",
       "story": "SelectPadrao",
@@ -1024,6 +1030,12 @@
       "storyId": "components-molecules-deviceframe--playground"
     },
     {
+      "id": "SiteHeader",
+      "label": "SiteHeader",
+      "story": "Padrao",
+      "storyId": "components-organisms-siteheader--padrao"
+    },
+    {
       "id": "SiteFooter",
       "label": "SiteFooter",
       "story": "Playground",
@@ -1192,6 +1204,12 @@
       "storyId": "components-molecules-countdown--padrao"
     },
     {
+      "id": "Timer",
+      "label": "Timer",
+      "story": "Padrao",
+      "storyId": "components-molecules-timer--padrao"
+    },
+    {
       "id": "UptimeBar",
       "label": "UptimeBar",
       "story": "Padrao",
@@ -1286,6 +1304,12 @@
       "label": "ModifierGroup",
       "story": "Padrao",
       "storyId": "components-molecules-modifiergroup--padrao"
+    },
+    {
+      "id": "SignaturePad",
+      "label": "SignaturePad",
+      "story": "Padrao",
+      "storyId": "components-molecules-signaturepad--padrao"
     },
     {
       "id": "VariantPicker",

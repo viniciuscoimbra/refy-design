@@ -47,7 +47,6 @@
     "InstallmentPicker",
     "KeyValueEditor",
     "LogViewer",
-    "MaskedValue",
     "Masonry",
     "Mentions",
     "Menu",
@@ -161,6 +160,7 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
+        "tests/curated-timer-date-signature.spec.ts:159",
         "tests/template-product-status.spec.ts:202"
       ]
     },
@@ -170,6 +170,13 @@
       "gaps": [
         "Sem teste de interação marcado",
         "Sem teste de IA no modelo forte"
+      ]
+    },
+    "DateInput": {
+      "state": "experimental",
+      "since": "1.24.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "Select": {
@@ -334,6 +341,13 @@
         "Sem teste de IA no modelo forte"
       ]
     },
+    "SignaturePad": {
+      "state": "experimental",
+      "since": "1.24.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
+      ]
+    },
     "InlineEdit": {
       "state": "estavel",
       "since": "1.19.0",
@@ -363,13 +377,10 @@
       ]
     },
     "MaskedValue": {
-      "state": "estavel",
-      "since": "1.19.0",
-      "evidence": [
-        "tests/curated-checklist-masked.spec.ts:158",
-        "tests/curated-checklist-masked.spec.ts:194",
-        "tests/curated-checklist-masked.spec.ts:226",
-        "tests/template-document-bank.spec.ts:254"
+      "state": "experimental",
+      "since": "1.24.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "LogViewer": {
@@ -574,11 +585,18 @@
         "tests/template-product-status.spec.ts:47"
       ]
     },
+    "Timer": {
+      "state": "experimental",
+      "since": "1.24.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
+      ]
+    },
     "UptimeBar": {
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/curated-countdown-uptime.spec.ts:112",
+        "tests/curated-countdown-uptime.spec.ts:126",
         "tests/template-product-status.spec.ts:164"
       ]
     },
@@ -1292,8 +1310,7 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
-        "Sem teste de IA no modelo forte"
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "DeviceFrame": {
@@ -1302,6 +1319,13 @@
       "gaps": [
         "Sem teste de interação marcado",
         "Sem teste de IA no modelo forte"
+      ]
+    },
+    "SiteHeader": {
+      "state": "experimental",
+      "since": "1.24.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "SiteFooter": {

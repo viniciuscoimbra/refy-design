@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Avatar, Button, Callout, Input, KeyValueList, MaskedValue, NumberInput, PersonCell, Segmented, Skeleton, Textarea, useLocale } from "../index";
+import { Avatar, Button, Callout, Input, KeyValueList, MaskedValue, NumberInput, PersonCell, QRCode, Segmented, Skeleton, Textarea, useLocale } from "../index";
 import styles from "./PixBlock.module.css";
 
 // Pix transfer as the Brazilian Central Bank asks banks to show it: one key field for any kind of key,
@@ -36,9 +36,43 @@ export function pixKeyKind(raw: string): KeyKind | null {
   return null;
 }
 
+/** A charge of R$ 89,90 as the bank app reads it (EMV with a valid CRC), made up for the demo. */
+const CHARGE_CODE = "00020126460014br.gov.bcb.pix0124marina.costa@example.com520400005303986540589.905802BR5912Marina Costa6009Sao Paulo62160512COBRANCA24126304F09F";
+const CHARGE_AMOUNT = 89.9;
+
+/**
+ * The other side of Pix: a charge to be paid. The QR code for whoever is at the screen and the copy and
+ * paste code, read-only, with the field's own copy button, for whoever pays on the same phone.
+ */
+function PixCharge() {
+  const locale = useLocale();
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency: CURRENCY }).format(CHARGE_AMOUNT);
+  return (
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <p className={styles.eyebrow}>Pix · Charge</p>
+        <h1 className={styles.title}>Pay {money} with Pix</h1>
+      </header>
+      <section className={styles.step} aria-labelledby="pix-charge-title">
+        <h2 id="pix-charge-title" className={styles.stepTitle}>Marina Costa · order 2412</h2>
+        <div className={styles.charge}>
+          <QRCode value={CHARGE_CODE} label={`Pix QR code to pay ${money} to Marina Costa`} size={184} caption="Open your bank app, choose Pix and scan the code." />
+        </div>
+        <Input label="Pix copy and paste" value={CHARGE_CODE} readOnly copyable hint="Paste it in your bank app under Pix copy and paste. The code expires in 30 minutes." block />
+      </section>
+    </div>
+  );
+}
+
 const kindLabel: Record<KeyKind, string> = { cpf: "CPF", cnpj: "CNPJ", phone: "Phone", email: "Email", random: "Random key" };
 
-export function PixBlock({ scenario = "ok" }: { scenario?: PixScenario }) {
+/** Send a Pix (default) or show a charge with QR code and copy and paste code (`variant="charge"`). */
+export function PixBlock({ scenario = "ok", variant = "send" }: { scenario?: PixScenario; variant?: "send" | "charge" }) {
+  if (variant === "charge") return <PixCharge />;
+  return <PixSend scenario={scenario} />;
+}
+
+function PixSend({ scenario }: { scenario: PixScenario }) {
   const locale = useLocale();
   const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency: CURRENCY }).format(value);
   const [step, setStep] = useState<Step>("key");

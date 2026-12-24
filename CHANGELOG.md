@@ -6,6 +6,29 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-24
+
+Mobile: `@refy-design/mobile` goes to 1.14.0 with `Timer`, `DateInput`, `SignaturePad` and the Copied notice of `Input`; `@refy-design/a2ui` stays at 0.5.0.
+
+### Added
+
+- `Timer` (Molecules): stopwatch or countdown the person starts, pauses and resets, with laps for the stopwatch. It counts from the clock, so a tab in the background or a phone that slept shows the right time when it comes back; `startedAt` runs it from a time that already started, such as an order in a kitchen. Screen readers hear start, pause with the time left, each full minute, each lap and the end, never every second. Web and mobile.
+- `DateInput` (Atoms): a typed date in day, month and year fields, in the order of the language, that moves to the next field by itself and accepts a pasted date. `value` is "YYYY-MM-DD" read in local time; the error says whether the date does not exist or is before or after `min` and `max`, and waits for the full year. Web and mobile.
+- `SignaturePad` (Molecules): area to sign with a finger, pen or mouse, with a baseline, the signer's name, Undo and Clear, and "Type the name" for keyboard and screen reader users. The value is the same on web and mobile, and `signatureToSvg` turns it into an SVG to store or send.
+- Template "Pix" (`pix-01`): the `PixBlock` code gets `variant="charge"`, the Pix copy and paste of a charge: the QR code and the code in a read-only `Input` with `copyable`.
+- `SiteHeader` (Organisms): header of a public site, built on `NavigationMenu` and `Drawer`: logo that leads home, links, one call to action that stays in the bar at every width and, on a narrow screen, the links in a drawer behind the Menu button. `tone="brand"` paints the bar in the brand color. The header measures its own background and shows the logo drawn for it (`logo` or `logoInverse`); with only the other one, an image logo sits on a plate of the opposite tone, so a light logo no longer disappears on a light bar. Web only: in an app, navigation comes from the router.
+- `Section` gets `width`: `content` (72rem) for text and forms, `wide` (90rem) for grids and galleries, `full` edge to edge, read from the theme (`--section-width-content`, `--section-width-wide`). With it, no page writes its own max-width container; the default `auto` keeps the current width.
+
+### Changed
+
+- `Input` with `copyable` shows "Copied" next to the button for 2 seconds, and screen readers hear it; copying again within the 2 seconds starts them over. The mobile `Input` does the same with `announceForAccessibility`.
+- `Countdown`: the boxes of `variant="boxes"` keep the same width when the theme font arrives, so the timer no longer jumps on load. The boxes are a little wider than before.
+- Site: the For AI pages (MCP, Plugin, CLI, A2UI and Agentic design system) load when opened, not with the home. The JavaScript of the first load of the home went from 256.6 kB to 241.9 kB gzip.
+
+### Fixed
+
+- Glass theme: in a browser without a graphics card (WebGL drawn in software, as on CI machines), the theme now uses its CSS look instead of redrawing the page, which held it for seconds. Opening a template with Glass in that case went from 4.2 s to 1.6 s.
+
 ## [1.23.0] - 2026-12-24
 
 Mobile: `@refy-design/mobile` goes to 1.13.0 with `ModifierGroup` (1.12.0 is only in the public 1.22.0 tag, which never reached npm), and `@refy-design/a2ui` goes to 0.5.0 with the 16 new pieces.

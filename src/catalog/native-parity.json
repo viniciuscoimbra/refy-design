@@ -1,10 +1,10 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: existe no mobile sem seção no DIVERGENCIAS.md; com-divergencia: existe e tem seção; so-web: não existe no mobile.",
-  "mobileVersion": "1.13.0",
+  "mobileVersion": "1.14.0",
   "summary": {
     "igual": 13,
-    "com-divergencia": 148,
-    "so-web": 19
+    "com-divergencia": 151,
+    "so-web": 20
   },
   "families": {
     "Button": "igual",
@@ -18,6 +18,7 @@
     "PropertyActionGroup": "com-divergencia",
     "Input": "igual",
     "Textarea": "igual",
+    "DateInput": "com-divergencia",
     "Select": "com-divergencia",
     "Combobox": "com-divergencia",
     "Multiselect": "com-divergencia",
@@ -39,6 +40,7 @@
     "CompareSlider": "com-divergencia",
     "VariantPicker": "com-divergencia",
     "ModifierGroup": "com-divergencia",
+    "SignaturePad": "com-divergencia",
     "InlineEdit": "com-divergencia",
     "SetupChecklist": "com-divergencia",
     "AccessibilityPanel": "so-web",
@@ -65,6 +67,7 @@
     "Gantt": "com-divergencia",
     "SeatMap": "com-divergencia",
     "Countdown": "com-divergencia",
+    "Timer": "com-divergencia",
     "UptimeBar": "com-divergencia",
     "DataGrid": "com-divergencia",
     "PropertyPicker": "com-divergencia",
@@ -157,6 +160,7 @@
     "Hero": "so-web",
     "Section": "so-web",
     "DeviceFrame": "so-web",
+    "SiteHeader": "so-web",
     "SiteFooter": "so-web",
     "Divider": "com-divergencia",
     "StickyBar": "com-divergencia",

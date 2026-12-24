@@ -1,0 +1,9 @@
+{
+  "family": "Section",
+  "prompts": [
+    "A service page with three blocks that line up with the header, text on the left and a photo on the right.",
+    "A gallery of twelve photos that uses more width than the text blocks above it.",
+    "A banner that goes edge to edge, followed by a block of text at reading width."
+  ],
+  "runs": []
+}

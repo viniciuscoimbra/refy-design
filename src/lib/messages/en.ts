@@ -907,6 +907,56 @@ export const countdown = {
     second: { one: "second", other: "seconds" },
   },
 };
+export const timer = {
+  start: "Start",
+  pause: "Pause",
+  resume: "Resume",
+  resetButton: "Reset",
+  lap: "Lap",
+  lapsLabel: "Laps",
+  lapName: (n: number) => `Lap ${n}`,
+  lapTaken: (n: number, time: string) => `Lap ${n}: ${time}`,
+  started: (label: string) => `${label} started`,
+  resumed: (label: string) => `${label} resumed`,
+  paused: (label: string, status: string) => `${label} paused, ${status}`,
+  reset: (label: string) => `${label} reset`,
+  finished: (label: string) => `${label}: time is up`,
+  left: (duration: string) => `${duration} left`,
+  elapsed: (duration: string) => `${duration} elapsed`,
+};
+export const dateInput = {
+  day: "Day",
+  month: "Month",
+  year: "Year",
+  placeholder: { day: "DD", month: "MM", year: "YYYY" },
+  incomplete: "Complete the date",
+  invalid: "This date does not exist",
+  required: "Enter the date",
+  min: (date: string) => `Enter a date on or after ${date}`,
+  max: (date: string) => `Enter a date on or before ${date}`,
+};
+export const signaturePad = {
+  how: "How to sign",
+  draw: "Draw",
+  type: "Type the name",
+  placeholder: "Sign here",
+  roleDescription: "signature pad",
+  emptyState: "Empty",
+  drawnState: "Signed",
+  typedState: (name: string) => `Signed as ${name}`,
+  typeLabel: "Full name as signature",
+  typePlaceholder: "Your full name",
+  undo: "Undo",
+  clear: "Clear",
+  signed: "Signature drawn",
+  undone: "Last stroke removed",
+  cleared: "Signature cleared",
+  required: "Sign to continue",
+};
+export const siteHeader = {
+  menu: "Menu",
+  navigation: "Main navigation",
+};
 export const uptimeBar = {
   label: "Uptime",
   grid: (name: string, n: number) => `${name}, last ${n} days`,

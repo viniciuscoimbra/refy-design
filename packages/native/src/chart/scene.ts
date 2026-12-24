@@ -1,4 +1,4 @@
-import { en } from "../messages/en";
+import { d3Chart } from "../messages/en";
 // Cena line/area: o mesmo cálculo de cartesianScene na web, sem JSX, para o renderizador
 // nativo desenhar com react-native-svg.
 import { area, line, stack, stackOffsetDiverging, stackOffsetExpand } from "d3-shape";
@@ -71,7 +71,7 @@ export function lineScene(props: D3ChartProps, layout: ChartLayout, hidden: stri
       paths.push({ id: `${s.id}-area`, kind: "area", color, d: area<(typeof points)[number]>().x((v) => x.at(v.p.x)).y0((v) => y(v.lo)).y1((v) => y(v.hi)).curve(curve)(points) ?? "" });
     paths.push({ id: `${s.id}-line`, kind: "line", color, d: line<(typeof points)[number]>().x((v) => x.at(v.p.x)).y((v) => y(v.hi)).curve(curve)(points) ?? "" });
     points.forEach(({ p, i, hi }) => {
-      const datum = row(`${s.id}-${i}`, formatX(p.x, props.locale), { [en.d3Chart.series]: s.label, [en.d3Chart.value]: p.y, ...(p.size === undefined ? {} : { [en.d3Chart.size]: p.size }) }, s.id);
+      const datum = row(`${s.id}-${i}`, formatX(p.x, props.locale), { [d3Chart.series]: s.label, [d3Chart.value]: p.y, ...(p.size === undefined ? {} : { [d3Chart.size]: p.size }) }, s.id);
       marks.push({ id: datum.id, datum, color, x: x.at(p.x), y: y(hi) });
     });
   });

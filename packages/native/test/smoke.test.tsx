@@ -2587,3 +2587,125 @@ test("ModifierGroup troca no rádio, trava esgotada, abre o grupo de dentro, con
   expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "adjustable").length + tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button").length).toBeGreaterThan(0);
   act(() => { tree.unmount(); });
 });
+
+test("Timer conta pelo relógio, avisa início, pausa e fim, e marca voltas", () => {
+  jest.useFakeTimers({ now: new Date("2026-12-24T15:00:00Z") });
+  const { Timer, timerDuration } = require("../src");
+  const { AccessibilityInfo, AppState } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  let appState: (state: string) => void = () => {};
+  jest.spyOn(AppState, "addEventListener").mockImplementation((...args: unknown[]) => { appState = args[1] as (state: string) => void; return { remove: () => {} }; });
+  const finished: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Timer label="Foco" mode="countdown" duration={61_000} onFinish={() => finished.push("fim")} /></RefyProvider>); });
+  const timer = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "timer");
+  const texts = () => tree.root.findAllByType(Text).map((n) => n.props.children);
+  const { Button } = require("../src");
+  const press = (label: string) => act(() => { tree.root.findAllByType(Button).find((b) => b.props.children === label)!.props.onPress(); });
+  expect(texts()).toContain("01:01");
+  expect(timer().props.accessibilityLabel).toBe("Foco, faltam 2 minutos");
+  press("Iniciar");
+  expect(announce).toHaveBeenLastCalledWith("Foco iniciado");
+  // Em segundo plano o relógio continua: ao voltar, o tempo vem do relógio, não dos tiques.
+  act(() => { appState("background"); jest.setSystemTime(Date.now() + 30_000); appState("active"); });
+  expect(texts()).toContain("00:31");
+  press("Pausar");
+  expect(announce).toHaveBeenLastCalledWith("Foco pausado, faltam 31 segundos");
+  press("Retomar");
+  act(() => { jest.advanceTimersByTime(31_000); });
+  expect(texts()).toContain("00:00");
+  expect(finished).toEqual(["fim"]);
+  expect(announce).toHaveBeenLastCalledWith("Foco: o tempo acabou");
+  expect(timerDuration(3_725_000, "stopwatch")).toBe("1 hora e 2 minutos");
+  act(() => { tree.update(<RefyProvider><Timer label="Treino" laps defaultRunning /></RefyProvider>); });
+  act(() => { tree.unmount(); });
+  jest.restoreAllMocks();
+  jest.useRealTimers();
+});
+
+test("DateInput confere a data por partes, aceita colar e não apaga o que se digita quando o pai devolve null", () => {
+  const { DateInput } = require("../src");
+  const seen: (string | null)[] = [];
+  function Controlled() {
+    const [value, setValue] = require("react").useState(null as string | null);
+    return <DateInput label="Data de nascimento" value={value} onChange={(v: string | null) => { seen.push(v); setValue(v); }} max="2008-12-24" />;
+  }
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Controlled /></RefyProvider>); });
+  const fields = () => tree.root.findAllByType(TextInput);
+  expect(fields().map((f) => f.props.accessibilityLabel)).toEqual(["Data de nascimento, Dia", "Data de nascimento, Mês", "Data de nascimento, Ano"]);
+  act(() => { fields()[0].props.onChangeText("31"); });
+  act(() => { fields()[1].props.onChangeText("02"); });
+  act(() => { fields()[2].props.onChangeText("2000"); });
+  // 31/02 não existe: o pai recebe null e devolve null, e os dígitos ficam.
+  expect(fields().map((f) => f.props.value)).toEqual(["31", "02", "2000"]);
+  expect(tree.root.findAllByType(Text).some((n) => n.props.children === "Essa data não existe")).toBe(true);
+  act(() => { fields()[0].props.onChangeText("29"); });
+  expect(seen[seen.length - 1]).toBe("2000-02-29");
+  act(() => { fields()[0].props.onChangeText("01/01/2010"); });
+  expect(fields().map((f) => f.props.value)).toEqual(["01", "01", "2010"]);
+  expect(tree.root.findAllByType(Text).some((n) => n.props.children === "Digite uma data até 24/12/2008")).toBe(true);
+  act(() => { tree.unmount(); });
+});
+
+test("a conta do Timer, do DateInput e do SignaturePad é a mesma da web", () => {
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  for (const [mine, web] of [["timerClock", "Timer/timerClock"], ["dateParts", "DateInput/dateParts"], ["signature", "SignaturePad/signature"]]) {
+    expect(readFileSync(join(__dirname, `../src/pure/${mine}.ts`), "utf8")).toBe(readFileSync(join(__dirname, `../../../src/components/${web}.ts`), "utf8"));
+  }
+});
+
+test("SignaturePad desenha com o dedo, desfaz, limpa e aceita o nome digitado com o mesmo valor", () => {
+  const { SignaturePad, signatureToSvg } = require("../src");
+  const values: unknown[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><SignaturePad label="Assinatura" signer="Ana Souza" onChange={(v: unknown) => values.push(v)} /></RefyProvider>); });
+  const pad = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "image");
+  expect(pad().props.accessibilityLabel).toBe("Assinatura. Vazia");
+  const touch = (x: number, y: number) => ({ nativeEvent: { locationX: x, locationY: y } });
+  act(() => { pad().props.onLayout({ nativeEvent: { layout: { width: 300, height: 100, x: 0, y: 0 } } }); });
+  act(() => {
+    pad().props.onResponderGrant(touch(30, 70));
+    pad().props.onResponderMove(touch(90, 40));
+    pad().props.onResponderMove(touch(150, 70));
+    pad().props.onResponderRelease(touch(150, 70));
+  });
+  expect(values[values.length - 1]).toEqual({ kind: "drawn", strokes: [[[60, 140], [180, 80], [300, 140]]] });
+  expect(pad().props.accessibilityLabel).toBe("Assinatura. Assinada");
+  expect(signatureToSvg(values[values.length - 1])).toContain('<path d="M60 140');
+  act(() => { tree.root.findAll((n) => n.props.children === "Desfazer" && typeof n.props.onPress === "function")[0].props.onPress(); });
+  expect(values[values.length - 1]).toBe(null);
+  act(() => { tree.root.findAll((n) => n.props.accessibilityRole === "button" && n.props.accessibilityState?.selected === false && typeof n.props.onPress === "function")[0].props.onPress(); });
+  const { TextInput: Field } = require("react-native");
+  act(() => { tree.root.findByType(Field).props.onChangeText("Ana Souza"); });
+  expect(values[values.length - 1]).toEqual({ kind: "typed", text: "Ana Souza" });
+  expect(pad().props.accessibilityLabel).toBe("Assinatura. Assinada como Ana Souza");
+  act(() => { tree.unmount(); });
+});
+
+test("Input copiável mostra Copiado por 2 s e avisa o leitor de tela", () => {
+  jest.useFakeTimers();
+  const { Input } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  const copied: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Input label="Pix copia e cola" value="00020126580014br.gov.bcb.pix" editable={false} copyable onCopy={(v: string) => copied.push(v)} /></RefyProvider>); });
+  const button = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button");
+  const visible = () => tree.root.findAllByType(Text).some((n) => n.props.children === "Copiado");
+  expect(button().props.accessibilityLabel).toBe("Copiar Pix copia e cola");
+  act(() => { button().props.onClick({}); });
+  expect(copied).toEqual(["00020126580014br.gov.bcb.pix"]);
+  expect(announce).toHaveBeenLastCalledWith("Copiado");
+  expect(visible()).toBe(true);
+  act(() => { jest.advanceTimersByTime(1500); });
+  act(() => { button().props.onClick({}); });
+  act(() => { jest.advanceTimersByTime(1500); });
+  // Copiar de novo recomeçou os 2 s.
+  expect(visible()).toBe(true);
+  act(() => { jest.advanceTimersByTime(600); });
+  expect(visible()).toBe(false);
+  act(() => { tree.unmount(); });
+  jest.useRealTimers();
+});

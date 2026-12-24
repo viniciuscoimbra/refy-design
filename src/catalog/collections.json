@@ -260,6 +260,12 @@
     "ModifierGroup": [
       "commerce"
     ],
+    "SignaturePad": [
+      "operations"
+    ],
+    "Timer": [
+      "operations"
+    ],
     "WeekCalendar": [
       "operations"
     ],

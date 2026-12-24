@@ -1,0 +1,200 @@
+{
+  "id": "DateInput",
+  "description": "Typed date in day, month and year fields, as on government and bank forms: fields in the order of the language, moves on by itself, accepts a pasted date, reads \"YYYY-MM-DD\" in local time and says why a date is not accepted (does not exist, before or after the limit).",
+  "usage": {
+    "howToUse": [
+      "Use it for a date the person already knows and types faster than they would find it in a calendar: date of birth, issue and expiry dates of a document.",
+      "It shows day, month and year in the order of the language (month first in US English) and moves to the next field by itself. Pasting a whole date (\"31/12/2000\" or \"2000-12-31\") fills the three fields.",
+      "`value` and `onChange` use \"YYYY-MM-DD\", read in local time, and `onChange` gets null until the date is real and inside `min` and `max`. Sending that null back does not clear what the person is typing.",
+      "The error is written only once the year is complete or the person leaves the fields: \"This date does not exist\", or the earliest or latest date accepted. Put the rule in `hint` (\"You must be 18 or older\")."
+    ],
+    "alternatives": [
+      "A date near today, such as a booking or a delivery: DatePicker.",
+      "A range of dates: DateRangePicker."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves between day, month and year."
+      },
+      {
+        "keys": "`Backspace`",
+        "action": "In an empty field, goes back to the previous one and erases its last digit."
+      },
+      {
+        "keys": "`←` / `→`",
+        "action": "At the start or end of a field, moves to the previous or next one."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "DateInput",
+  "selected": "Padrao",
+  "import": "import { DateInput } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "DateInput",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the date, shown above the fields and read with each of them, e.g. \"Date of birth\"."
+        },
+        {
+          "name": "value",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "The date as \"YYYY-MM-DD\", or null while there is none. A null sent back while the person is still typing does not clear what they typed."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": "First date, when it controls itself."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string | null) => void) | undefined",
+          "required": false,
+          "description": "Called with \"YYYY-MM-DD\" when the three fields make a real date inside `min` and `max`, and with null otherwise."
+        },
+        {
+          "name": "min",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Earliest date accepted, \"YYYY-MM-DD\"."
+        },
+        {
+          "name": "max",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Latest date accepted, \"YYYY-MM-DD\"."
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Says \"Enter the date\" when the fields are left empty."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Disables interaction."
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Help text below the fields, e.g. \"You must be 18 or older\"."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error from the app (shown instead of the component's own)."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { DateInput } from '@refy-design/web';\nimport { useState } from 'react';\nfunction eighteenYearsAgo() {\n  const today = new Date();\n  const pad = (n: number) => String(n).padStart(2, '0');\n  return `${today.getFullYear() - 18}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;\n}\nfunction BirthDemo() {\n  const [value, setValue] = useState<string | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)' }}>\n      <DateInput\n        label=\"Date of birth\"\n        value={value}\n        onChange={setValue}\n        max={eighteenYearsAgo()}\n        min=\"1900-01-01\"\n        required\n        hint=\"You must be 18 or older\"\n      />\n      <output data-testid=\"valor\">{value ?? '—'}</output>\n    </div>\n  );\n}\nexport function Example() {\n  return <BirthDemo />;\n}"
+    },
+    {
+      "id": "Documento",
+      "label": "Document dates",
+      "description": "",
+      "code": "import { DateInput } from '@refy-design/web';\nimport { useState } from 'react';\nfunction DocumentDemo() {\n  const [issued, setIssued] = useState<string | null>('2021-03-15');\n  const [expires, setExpires] = useState<string | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <DateInput\n        label=\"Issue date\"\n        value={issued}\n        onChange={setIssued}\n        max={new Date().toISOString().slice(0, 10)}\n      />\n      <DateInput\n        label=\"Expiry date\"\n        value={expires}\n        onChange={setExpires}\n        min={issued ?? undefined}\n        hint=\"After the issue date\"\n      />\n    </div>\n  );\n}\nexport function Example() {\n  return <DocumentDemo />;\n}"
+    },
+    {
+      "id": "Estados",
+      "label": "States",
+      "description": "",
+      "code": "import { DateInput } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <DateInput label=\"Filled\" defaultValue=\"1990-07-04\" />\n      <DateInput\n        label=\"With an app error\"\n        defaultValue=\"2030-01-01\"\n        error=\"This card has expired\"\n      />\n      <DateInput label=\"Disabled\" defaultValue=\"1990-07-04\" disabled />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Idiomas",
+      "label": "Languages",
+      "description": "",
+      "code": "import { DateInput } from '@refy-design/web';\nimport { LocaleProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <LocaleProvider locale=\"en-US\">\n        <DateInput label=\"Date of birth\" defaultValue=\"1990-07-04\" />\n      </LocaleProvider>\n      <LocaleProvider locale=\"pt-BR\">\n        <DateInput label=\"Data de nascimento\" defaultValue=\"1990-07-04\" />\n      </LocaleProvider>\n      <LocaleProvider locale=\"es\">\n        <DateInput label=\"Fecha de nacimiento\" defaultValue=\"1990-07-04\" />\n      </LocaleProvider>\n    </div>\n  );\n}"
+    }
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A sign-up with the date of birth of someone who is at least 18.",
+      "The details of a document with issue date and expiry date, the expiry after the issue.",
+      "A report filter with a start date and an end date typed in."
+    ],
+    "runs": []
+  }
+}

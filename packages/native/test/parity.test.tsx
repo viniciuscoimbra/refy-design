@@ -122,6 +122,7 @@ test("cenas do D3Chart nativo são cópia fiel das da web", () => {
     expect(readFileSync(join(root, "packages/native/src/chart/d3", file), "utf8")).toBe(web);
   }
   expect(readFileSync(join(root, "packages/native/src/messages/en.ts"), "utf8")).toBe(readFileSync(join(root, "src/lib/messages/en.ts"), "utf8"));
+  expect(readFileSync(join(root, "packages/native/src/messages/all.ts"), "utf8")).toBe(readFileSync(join(root, "src/lib/messages/all.ts"), "utf8"));
 });
 
 test("agrupamento da Agenda, leitura de vídeo e domínio são cópia fiel da web", () => {

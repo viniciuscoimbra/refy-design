@@ -108,7 +108,7 @@ How to use:
 - Set the right `type` (`email`, `url`, `tel`, `number`): the mobile keyboard changes with it.
 - For a password, use `type="password"`: the browser hides the characters and can offer to save it.
 - Use `prefix` and `suffix` for fixed parts, such as a currency symbol or a domain.
-- For a value people copy, such as an invite link or an API key, set `readOnly` and `copyable`; on mobile, copy in `onCopy`.
+- For a value people copy, such as an invite link, a Pix copy and paste code or an API key, set `readOnly` and `copyable`. After copying, the field shows "Copied" for 2 seconds and screen readers hear it; on mobile, copy in `onCopy`. For a secret that starts hidden, use MaskedValue with `copyable`.
 
 Choose something else:
 
@@ -139,6 +139,28 @@ Choose something else:
 |---|---|
 | `Tab` | Moves focus to the field. |
 | `Enter` | Starts a new line. |
+#### DateInput
+
+[API and examples](../ai/components/DateInput.json)
+
+How to use:
+
+- Use it for a date the person already knows and types faster than they would find it in a calendar: date of birth, issue and expiry dates of a document.
+- It shows day, month and year in the order of the language (month first in US English) and moves to the next field by itself. Pasting a whole date ("31/12/2000" or "2000-12-31") fills the three fields.
+- `value` and `onChange` use "YYYY-MM-DD", read in local time, and `onChange` gets null until the date is real and inside `min` and `max`. Sending that null back does not clear what the person is typing.
+- The error is written only once the year is complete or the person leaves the fields: "This date does not exist", or the earliest or latest date accepted. Put the rule in `hint` ("You must be 18 or older").
+
+Choose something else:
+
+- A date near today, such as a booking or a delivery: DatePicker.
+- A range of dates: DateRangePicker.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves between day, month and year. |
+| `Backspace` | In an empty field, goes back to the previous one and erases its last digit. |
+| `←` / `→` | At the start or end of a field, moves to the previous or next one. |
+
 #### Select
 
 [API and examples](../ai/components/Select.json)
@@ -1575,6 +1597,27 @@ Choose something else:
 | `↑` / `↓` | Moves between the options of a radio group, or adds and removes one unit in a quantity field. |
 | `Space` | Checks or clears the option in focus. |
 
+#### SignaturePad
+
+[API and examples](../ai/components/SignaturePad.json)
+
+How to use:
+
+- Use it where a person signs on the screen: a lease, a delivery receipt, a consent form. Put `signer` under the line when you know who signs.
+- `onChange` gets the signature after each stroke, Undo, Clear or typed letter, and null when nothing is left. A drawn signature is a list of strokes in a 600 × 200 space, the same on web and mobile; `signatureToSvg` turns any value into an SVG to store or send.
+- "Type the name" is the way in for people who cannot draw with a mouse or finger, and for screen readers. Leave it on (`allowTyped`) unless the document requires a drawn signature.
+- With `required`, an empty pad says "Sign to continue" after the person tried; keep the submit button disabled until there is a value.
+
+Choose something else:
+
+- Agreeing to terms without a signature: Checkbox.
+- A name typed as plain text: Input.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves between Draw, Type the name, the name field, Undo and Clear. |
+| `Enter` / `Space` | Chooses Draw or Type the name, or presses Undo and Clear. |
+
 #### PropertyPicker
 
 [API and examples](../ai/components/PropertyPicker.json)
@@ -2269,6 +2312,27 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | — | The countdown does not receive focus; it is read with the text around it. |
+#### Timer
+
+[API and examples](../ai/components/Timer.json)
+
+How to use:
+
+- Use it for time the person controls: a focus session, a recipe step, an exercise. `mode="countdown"` with `duration` counts down; the default stopwatch counts up, and `laps` adds the Lap button.
+- For time that is already running somewhere else, such as an order in a kitchen, pass `startedAt` and `controls={false}`.
+- It counts from the clock, not from ticks, so a tab in the background or a phone that slept shows the right time when it comes back. `onFinish` is called once when a countdown reaches zero.
+- Screen readers hear start, pause with the time left, each full minute, each lap and the end; the seconds themselves are never announced.
+
+Choose something else:
+
+- Time until a fixed date, such as an offer or a launch: Countdown.
+- Progress of a task with known steps: ProgressBar.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves between Start or Pause, Lap and Reset. |
+| `Enter` / `Space` | Presses the button in focus. |
+
 #### UptimeBar
 
 [API and examples](../ai/components/UptimeBar.json)
@@ -3716,7 +3780,7 @@ How to use:
 
 Choose something else:
 
-- A public site page: Hero, Section and SiteFooter.
+- A public site page: SiteHeader, Hero, Section and SiteFooter.
 
 | Key | What it does |
 |---|---|
@@ -3780,6 +3844,7 @@ How to use:
 Choose something else:
 
 - The title and actions of one page: PageHeader.
+- The header of a public site, with links that go to a drawer on the phone: SiteHeader.
 
 | Key | What it does |
 |---|---|
@@ -3811,6 +3876,7 @@ How to use:
 - Use it for each block of a public page: an argument with its proof, such as text next to an image, a demo or numbers.
 - Put the proof in `aside`. Use `layout="split"` for side by side, and `reverse` to alternate sides down the page.
 - On mobile the parts stack, and screen readers always read the text first.
+- Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`.
 
 Choose something else:
 
@@ -3819,6 +3885,26 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | `Tab` | Moves through the links and buttons of the section, in reading order. |
+#### SiteHeader
+
+[API and examples](../ai/components/SiteHeader.json)
+
+How to use:
+
+- Use it at the top of public pages: logo that leads home, up to five links and one call to action.
+- On a narrow screen the links go to a drawer behind the Menu button; the logo and the action stay in the bar.
+- Use `tone="brand"` to paint the bar in the brand color. Pass `logo` (drawn for light backgrounds), `logoInverse` (drawn for dark backgrounds) or both: the header measures its own background and shows the one made for it. With only the other one, an image logo sits on a plate of the opposite tone, so it never disappears.
+- Pass `onNavigate` when the app has its own router; without it the links follow `href`.
+
+Choose something else:
+
+- The top bar of an app, with search, tabs or breadcrumbs: Topbar.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves through the logo, the links, the action and, on a narrow screen, the Menu button. |
+| `Enter` | Opens the link, or the drawer from the Menu button. |
+| `Esc` | Closes the drawer and returns focus to the Menu button. |
 #### SiteFooter
 
 [API and examples](../ai/components/SiteFooter.json)

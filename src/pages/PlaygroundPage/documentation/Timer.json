@@ -1,0 +1,271 @@
+{
+  "id": "Timer",
+  "description": "Stopwatch or countdown the person starts, pauses and resets, as in focus, recipe and workout apps: counts from the clock so a background tab keeps the right time, takes laps, can run from a time already started (an order in a kitchen), and screen readers hear start, pause, each full minute and the end, never every second.",
+  "usage": {
+    "howToUse": [
+      "Use it for time the person controls: a focus session, a recipe step, an exercise. `mode=\"countdown\"` with `duration` counts down; the default stopwatch counts up, and `laps` adds the Lap button.",
+      "For time that is already running somewhere else, such as an order in a kitchen, pass `startedAt` and `controls={false}`.",
+      "It counts from the clock, not from ticks, so a tab in the background or a phone that slept shows the right time when it comes back. `onFinish` is called once when a countdown reaches zero.",
+      "Screen readers hear start, pause with the time left, each full minute, each lap and the end; the seconds themselves are never announced."
+    ],
+    "alternatives": [
+      "Time until a fixed date, such as an offer or a launch: Countdown.",
+      "Progress of a task with known steps: ProgressBar."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves between Start or Pause, Lap and Reset."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Presses the button in focus."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "Timer",
+  "selected": "Padrao",
+  "import": "import { Timer } from '@refy-design/web';",
+  "composition": [
+    "Button"
+  ],
+  "api": [
+    {
+      "name": "Timer",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is being timed, read by screen readers with the time, e.g. \"Focus\" or \"Order 42\"."
+        },
+        {
+          "name": "mode",
+          "defaultValue": "\"stopwatch\"",
+          "type": "TimerMode | undefined",
+          "required": false,
+          "description": "Default \"stopwatch\"."
+        },
+        {
+          "name": "duration",
+          "defaultValue": "0",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Length of a countdown in ms. Required for \"countdown\"."
+        },
+        {
+          "name": "startedAt",
+          "type": "string | number | Date | undefined",
+          "required": false,
+          "description": "When the timing started, for a timer that is already running: a Date, an ISO string or a timestamp in ms. The time shown is worked out from it, so it survives a reload."
+        },
+        {
+          "name": "running",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Whether it runs, when the parent controls it."
+        },
+        {
+          "name": "defaultRunning",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Whether it starts running, when it controls itself. Default false (true with `startedAt`)."
+        },
+        {
+          "name": "onRunningChange",
+          "type": "((running: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called when Start, Pause or Resume is pressed, and with false when a countdown finishes."
+        },
+        {
+          "name": "onFinish",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called once when a countdown reaches zero."
+        },
+        {
+          "name": "laps",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows a Lap button while running and the list of laps under the time. Stopwatch only."
+        },
+        {
+          "name": "onLap",
+          "type": "((lap: TimerLap) => void) | undefined",
+          "required": false,
+          "description": "Called with each new lap."
+        },
+        {
+          "name": "onReset",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Called when Reset is pressed."
+        },
+        {
+          "name": "controls",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows Start, Pause, Resume, Reset and Lap. Default true; false leaves only the time, run by `running`."
+        },
+        {
+          "name": "size",
+          "defaultValue": "\"md\"",
+          "type": "TimerSize | undefined",
+          "required": false,
+          "description": "Default \"md\"."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "TimerLap",
+      "description": "One lap: its number from 1, the time of that lap and the total time when it was taken, in ms.",
+      "fields": [
+        {
+          "name": "index",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lap",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "TimerMode",
+      "description": "\"stopwatch\" counts up from zero; \"countdown\" counts down from `duration` and finishes at zero.",
+      "values": [
+        "\"stopwatch\"",
+        "\"countdown\""
+      ]
+    },
+    {
+      "name": "TimerSize",
+      "values": [
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\""
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Timer } from '@refy-design/web';\nexport function Example() {\n  return <Timer label=\"Focus\" mode=\"countdown\" duration={25 * 60 * 1000} />;\n}"
+    },
+    {
+      "id": "Cronometro",
+      "label": "Stopwatch with laps",
+      "description": "",
+      "code": "import { Timer } from '@refy-design/web';\nexport function Example() {\n  return <Timer label=\"Workout\" laps />;\n}"
+    },
+    {
+      "id": "DesdeOPedido",
+      "label": "Since the order came in",
+      "description": "",
+      "code": "import { Timer } from '@refy-design/web';\nimport { useState } from 'react';\nfunction OrderDemo() {\n  const [since] = useState(() => Date.now() - (6 * 60 + 40) * 1000);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-2)', maxWidth: 320 }}>\n      <strong>Order 42 · 2 burgers, 1 fries</strong>\n      <Timer label=\"Order 42\" startedAt={since} controls={false} size=\"sm\" />\n    </div>\n  );\n}\nexport function Example() {\n  return <OrderDemo />;\n}"
+    },
+    {
+      "id": "AoTerminar",
+      "label": "When it finishes",
+      "description": "",
+      "code": "import { Timer } from '@refy-design/web';\nexport function Example() {\n  return <Timer label=\"Tea\" mode=\"countdown\" duration={5000} defaultRunning />;\n}"
+    },
+    {
+      "id": "Tamanhos",
+      "label": "Sizes",
+      "description": "",
+      "code": "import { Timer } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <Timer label=\"Small\" size=\"sm\" mode=\"countdown\" duration={5 * 60 * 1000} />\n      <Timer label=\"Medium\" mode=\"countdown\" duration={5 * 60 * 1000} />\n      <Timer label=\"Large\" size=\"lg\" mode=\"countdown\" duration={5 * 60 * 1000} />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Idiomas",
+      "label": "Languages",
+      "description": "",
+      "code": "import { LocaleProvider } from '@refy-design/web';\nimport { Timer } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <LocaleProvider locale=\"en\">\n        <Timer label=\"Focus\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      </LocaleProvider>\n      <LocaleProvider locale=\"pt-BR\">\n        <Timer label=\"Foco\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      </LocaleProvider>\n      <LocaleProvider locale=\"es\">\n        <Timer label=\"Enfoque\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      </LocaleProvider>\n    </div>\n  );\n}"
+    }
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A 25 minute focus timer with pause and a notice when it ends.",
+      "A workout stopwatch with laps and the list of laps below it.",
+      "The preparation time of an order in a kitchen, counting from when the order came in."
+    ],
+    "runs": []
+  }
+}

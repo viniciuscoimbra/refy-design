@@ -1,11 +1,12 @@
 {
   "id": "Section",
-  "description": "Page block with text and proof side by side, stacked or in the theme's columns.",
+  "description": "Page block with text and proof side by side, stacked or in the theme's columns; `width` gives the page width from the theme (content, wide or full), so no page writes its own max-width container.",
   "usage": {
     "howToUse": [
       "Use it for each block of a public page: an argument with its proof, such as text next to an image, a demo or numbers.",
       "Put the proof in `aside`. Use `layout=\"split\"` for side by side, and `reverse` to alternate sides down the page.",
-      "On mobile the parts stack, and screen readers always read the text first."
+      "On mobile the parts stack, and screen readers always read the text first.",
+      "Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`."
     ],
     "alternatives": [
       "Data grids inside an app: Table or Card."
@@ -48,6 +49,13 @@
           "type": "boolean | undefined",
           "required": false,
           "description": "In `split`, gives the proof more width."
+        },
+        {
+          "name": "width",
+          "defaultValue": "\"auto\"",
+          "type": "SectionWidth | undefined",
+          "required": false,
+          "description": "Page width of the section, read from the theme: `content` (`--section-width-content`, 72rem) for text and forms, `wide` (`--section-width-wide`, 90rem) for grids and galleries, `full` edge to edge. `content` and `wide` center the section with side padding. Default `auto` takes the parent's width."
         },
         {
           "name": "aside",
@@ -126,6 +134,15 @@
         "\"stacked\"",
         "\"columns\""
       ]
+    },
+    {
+      "name": "SectionWidth",
+      "values": [
+        "\"auto\"",
+        "\"content\"",
+        "\"wide\"",
+        "\"full\""
+      ]
     }
   ],
   "examples": [
@@ -146,6 +163,12 @@
       "label": "Columns",
       "description": "",
       "code": "import { Card } from '@refy-design/web';\nimport { Section } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Section>, 'layout' | 'children'> = {\n    layout: 'columns',\n    children: [\n      <Card key=\"a\">First</Card>,\n      <Card key=\"b\">Second</Card>,\n      <Card key=\"c\">Third</Card>,\n    ],\n  };\n  return <Section {...args} />;\n}"
+    },
+    {
+      "id": "Larguras",
+      "label": "Widths",
+      "description": "",
+      "code": "import { Card } from '@refy-design/web';\nimport { Section } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div\n      style={{ display: 'grid', gap: 'var(--space-6)', paddingBlock: 'var(--space-6)' }}\n    >\n      <Section layout=\"stacked\" width=\"content\">\n        <Card>content: text, forms and the header line up here</Card>\n      </Section>\n      <Section layout=\"columns\" width=\"wide\">\n        <Card>wide</Card>\n        <Card>for grids</Card>\n        <Card>and galleries</Card>\n      </Section>\n      <Section layout=\"stacked\" width=\"full\">\n        <Card>full: edge to edge</Card>\n      </Section>\n    </div>\n  );\n}"
     }
   ],
   "tokens": [
@@ -178,15 +201,34 @@
       "fallback": "3"
     },
     {
+      "name": "--section-padding-inline",
+      "fallback": "var(--space-4, 16px)"
+    },
+    {
       "name": "--section-stacked-gap",
       "fallback": "var(--space-8, 32px)"
+    },
+    {
+      "name": "--section-width-content",
+      "fallback": "72rem"
+    },
+    {
+      "name": "--section-width-wide",
+      "fallback": "90rem"
     }
   ],
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado",
-      "Sem teste de IA no modelo forte"
+      "O teste de IA não passou 9 de 9 no modelo forte"
     ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A service page with three blocks that line up with the header, text on the left and a photo on the right.",
+      "A gallery of twelve photos that uses more width than the text blocks above it.",
+      "A banner that goes edge to edge, followed by a block of text at reading width."
+    ],
+    "runs": []
   }
 }

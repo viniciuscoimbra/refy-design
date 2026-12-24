@@ -44,6 +44,14 @@ Para widgets intrínsecos, marca externa ou caso necessário, declare exceção 
 
 Sem curingas ou motivo vazio. Cada achado dispensado permanece no relatório com seu motivo; exceções não comprovam qualidade. Regras: raw-control, appearance-literal, internal-import. CSS estrutural pode usar dimensões locais da composição; cores/fontes/raios/sombras/bordas devem usar tokens. Uma configuração de tema é um artefato de identidade separado, não uma página com cores espalhadas.
 
+## Página pública
+
+Site de empresa, landing, página de serviço: a estrutura vem do refy, não da IA. Abra a página com `SiteHeader`, depois `Hero`, faça cada bloco seguinte com `Section` (título em `SectionHeader`, prova em `aside`) e feche com `SiteFooter`. Largura de bloco vem da prop `width` da `Section` (`content`, `wide` ou `full`); use o mesmo valor em todos os blocos e não escreva classe de contêiner. Espaço entre blocos, tamanho dos títulos e fontes vêm do tema: não escreva CSS de `font-size`, `font-family`, `max-width`, margem entre seções ou cor de fundo de seção. Num teste com o mesmo pedido repetido 5 vezes, cada rodada que escreveu o próprio CSS de página saiu com uma cara diferente.
+
+No tema, declare `--font-body` e `--font-heading` (e `--font-brand` se a marca tiver fonte própria); sem isso cada página cai numa fonte diferente. Fonte só local: importe `@refy-design/web/fonts.css` ou sirva o arquivo do próprio projeto.
+
+Cabeçalho de site é `SiteHeader`: marca (`logo`, `logoInverse`), links (`links`) e ação principal (`action`); no celular os links vão para a gaveta sozinhos. Não use `Topbar` em site: ela é barra de aplicativo e estoura a largura no celular. `SiteHeader` é só web; no app a navegação vem do roteador. Logo de marca: confira o contraste do arquivo com o fundo do cabeçalho; logo claro só vai sobre fundo escuro ou no tom de marca (`tone="brand"`).
+
 ## Texto de interface
 
 Escreva para a pessoa, de você, na palavra dela, fato primeiro, sem jargão de sistema e sem exclamação. Botão e link: verbo e objeto (`Salvar rascunho`, `Ver os planos`), só a primeira maiúscula, nunca `OK`, `Sim`, `Enviar` sozinho ou `Clique aqui`; um primário por área. Erro: o que aconteceu e o que fazer, com exemplo do formato, sem culpar e sem código; erro de campo vai na prop `error` do controle, falha da página num `Callout` de perigo. Vazio: `EmptyState` com `title` (o que vai aparecer), `message` (como encher) e `action`; vazio por filtro oferece limpar os filtros. Confirmação só para o que não se desfaz: `AlertDialog` com título em pergunta e o nome da coisa, `confirmLabel` com o verbo do título e `destructive`. Data, número e moeda pelo `Intl` no idioma do `LocaleProvider`, nunca à mão; número em tabela à direita e com `tabular-nums`. Textos prontos dos componentes mudam por `LocaleProvider messages`, não por cópia do componente. Detalhes e exemplos: /docs/conteudo.

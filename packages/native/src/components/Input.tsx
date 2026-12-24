@@ -1,5 +1,5 @@
-import { forwardRef, useId, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { forwardRef, useEffect, useId, useRef, useState } from "react";
+import { AccessibilityInfo, Pressable, Text, TextInput, View } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
 import type { TextInputProps } from "react-native";
 import type { InputCoreProps } from "@refy-design/web/contracts";
@@ -22,6 +22,8 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   const [focused, setFocused] = useState(false);
   const [typed, setTyped] = useState(rest.defaultValue ?? "");
   const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(copiedTimer.current), []);
   const labelId = useId();
   const height = t.pick<number>("--field-height", 38);
   const glass = useMaterial() === "glass";
@@ -51,6 +53,9 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
           style={[{ flex: 1, minWidth: 0, height: "100%", padding: 0, color: t.pick<string>("--ink-1"), fontSize: t.pick<number>("--field-font-size", "--text-sm"), ...t.font("--font-body", "--weight-regular") }, style]}
         />
         {suffix != null && <View style={{ flexShrink: 0 }}>{renderText(suffix, affixText)}</View>}
+        {copyable && onCopy && copied ? (
+          <Text accessibilityElementsHidden importantForAccessibility="no" style={{ flexShrink: 0, color: t.pick<string>("--ok-ink"), fontSize: t.pick<number>("--text-xs"), ...t.font(["--interface-detail-font", "--font-mono"], "--weight-regular") }}>Copiado</Text>
+        ) : null}
         {copyable && onCopy ? (
           // React Native não traz área de transferência: o app copia em onCopy.
           <Pressable
@@ -59,7 +64,13 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
             accessibilityState={{ disabled }}
             disabled={disabled}
             hitSlop={8}
-            onPress={() => { onCopy(rest.value ?? typed); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
+            onPress={() => {
+              onCopy(rest.value ?? typed);
+              setCopied(true);
+              AccessibilityInfo.announceForAccessibility?.("Copiado");
+              clearTimeout(copiedTimer.current);
+              copiedTimer.current = setTimeout(() => setCopied(false), 2000);
+            }}
             style={({ pressed }) => ({ width: 28, height: 28, marginRight: -8, alignItems: "center", justifyContent: "center", borderRadius: t.pick<number>("--radius-sm", 6), backgroundColor: pressed ? t.pick<string>("--surface-2") : "transparent", opacity: disabled ? 0.5 : 1 })}
           >
             <Svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke={t.pick<string>("--ink-2")} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">

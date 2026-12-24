@@ -36,6 +36,10 @@ import type { TruncateProps } from "../components/Truncate/Truncate";
 import type { PasswordInputProps } from "../components/PasswordInput/PasswordInput";
 import type { TagsInputProps } from "../components/TagsInput/TagsInput";
 import type { CountdownProps } from "../components/Countdown/Countdown";
+import type { TimerProps } from "../components/Timer/Timer";
+import type { DateInputProps } from "../components/DateInput/DateInput";
+import type { SignaturePadProps } from "../components/SignaturePad/SignaturePad";
+import type { SiteHeaderProps } from "../components/SiteHeader/SiteHeader";
 import type { UptimeBarProps } from "../components/UptimeBar/UptimeBar";
 import type { BottomNavProps } from "../components/BottomNav/BottomNav";
 import type { OverflowListProps } from "../components/OverflowList/OverflowList";
@@ -434,6 +438,10 @@ export type ContractConformance = [
   Expect<Equal<Pick<PasswordInputProps, keyof C.PasswordInputCoreProps>, C.PasswordInputCoreProps>>,
   Expect<Equal<Pick<TagsInputProps, keyof C.TagsInputCoreProps>, C.TagsInputCoreProps>>,
   Expect<Equal<Pick<CountdownProps, keyof C.CountdownCoreProps>, C.CountdownCoreProps>>,
+  Expect<Equal<Pick<TimerProps, keyof C.TimerCoreProps>, C.TimerCoreProps>>,
+  Expect<Equal<Pick<DateInputProps, keyof C.DateInputCoreProps>, C.DateInputCoreProps>>,
+  Expect<Equal<Pick<SignaturePadProps, keyof C.SignaturePadCoreProps>, C.SignaturePadCoreProps>>,
+  Expect<Equal<Pick<SiteHeaderProps, keyof C.SiteHeaderCoreProps>, C.SiteHeaderCoreProps>>,
   Expect<Equal<Pick<UptimeBarProps, keyof C.UptimeBarCoreProps>, C.UptimeBarCoreProps>>,
   Expect<Equal<Pick<BottomNavProps, keyof C.BottomNavCoreProps>, C.BottomNavCoreProps>>,
   Expect<Equal<Pick<OverflowListProps, keyof C.OverflowListCoreProps>, C.OverflowListCoreProps>>,

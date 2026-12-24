@@ -4653,7 +4653,11 @@
     "Inverted": "Invertida",
     "Proof": "Prova",
     "Second": "Segunda",
-    "Third": "Terceira"
+    "Third": "Terceira",
+    "content: text, forms and the header line up here": "content: texto, formulários e o cabeçalho alinham aqui",
+    "for grids": "para grades",
+    "and galleries": "e galerias",
+    "full: edge to edge": "full: de ponta a ponta"
   },
   "src/components/SectionHeader/SectionHeader.stories.tsx": {
     "3 projects · 2 active": "3 projetos · 2 ativos",
@@ -5459,6 +5463,13 @@
     "Disabled": "Desabilitado"
   },
   "src/blocks/PixBlock.tsx": {
+    "Pix · Charge": "Pix · Cobrança",
+    "`Pay \u0001 with Pix": ["Pagar ", " com Pix"],
+    "Marina Costa · order 2412": "Marina Costa · pedido 2412",
+    "`Pix QR code to pay \u0001 to Marina Costa": ["QR Code Pix para pagar ", " a Marina Costa"],
+    "Open your bank app, choose Pix and scan the code.": "Abra o app do banco, escolha Pix e leia o código.",
+    "Pix copy and paste": "Pix copia e cola",
+    "Paste it in your bank app under Pix copy and paste. The code expires in 30 minutes.": "Cole no app do banco, em Pix copia e cola. O código vence em 30 minutos.",
     "Phone": "Celular",
     "Email": "E-mail",
     "Random key": "Chave aleatória",
@@ -5581,5 +5592,46 @@
     "item": "item",
     "items": "itens",
     "See bag": "Ver sacola"
+  },
+  "src/components/DateInput/DateInput.stories.tsx": {
+    "Date of birth": "Data de nascimento",
+    "You must be 18 or older": "É preciso ter 18 anos ou mais",
+    "Issue date": "Data de emissão",
+    "Expiry date": "Data de validade",
+    "After the issue date": "Depois da data de emissão",
+    "Filled": "Preenchida",
+    "With an app error": "Com erro do app",
+    "This card has expired": "Este cartão venceu",
+    "Disabled": "Desativada"
+  },
+  "src/components/SignaturePad/SignaturePad.stories.tsx": {
+    "Signature": "Assinatura",
+    "Sign lease": "Assinar contrato",
+    "Lease signed": "Contrato assinado",
+    "Consent signature": "Assinatura do termo",
+    "Delivery receipt": "Recebimento da entrega",
+    "Customer": "Cliente",
+    "Ask the customer to sign on the screen": "Peça ao cliente para assinar na tela"
+  },
+  "src/components/Timer/Timer.stories.tsx": {
+    "Focus": "Foco",
+    "Workout": "Treino",
+    "Order 42": "Pedido 42",
+    "Order 42 · 2 burgers, 1 fries": "Pedido 42 · 2 hambúrgueres, 1 batata",
+    "Tea": "Chá",
+    "Small": "Pequeno",
+    "Medium": "Médio",
+    "Large": "Grande"
+  },
+  "src/components/SiteHeader/SiteHeader.stories.tsx": {
+    "Rooms": "Quartos",
+    "Experiences": "Experiências",
+    "Spa": "Spa",
+    "Tours": "Passeios",
+    "About": "Sobre",
+    "Contact": "Contato",
+    "Book a stay": "Reservar estadia",
+    "Casa Lume, home": "Casa Lume, início",
+    "Page: ": "Página: "
   }
 }

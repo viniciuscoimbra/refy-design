@@ -1,7 +1,7 @@
 ---
 id: site-ai
 title: Site: Para IAs (MCP, plugin, kit)
-files: src/pages/RefySitePage/SiteAI.tsx, src/pages/A2uiPlayground/A2uiPlayground.tsx
+files: src/pages/RefySitePage/SiteAI.tsx, src/pages/RefySitePage/SiteAiMeta.tsx, src/pages/A2uiPlayground/A2uiPlayground.tsx
 mcpTools: local
 requires: mcp-tools-per-locale, mcp-resources-per-locale
 ---

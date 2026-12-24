@@ -120,7 +120,7 @@
         {
           "name": "imageShape",
           "defaultValue": "\"cover\"",
-          "type": "\"cover\" | \"avatar\" | \"logo\" | undefined",
+          "type": "\"cover\" | \"logo\" | \"avatar\" | undefined",
           "required": false,
           "description": "How `image` shows: \"cover\" fills the top or the side (default), \"avatar\" is a round photo of a person above the title, \"logo\" is a square logo of a company above the title."
         },

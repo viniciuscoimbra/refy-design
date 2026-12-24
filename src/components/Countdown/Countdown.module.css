@@ -89,13 +89,16 @@
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  min-width: 2ch;
+  min-width: 1.3em;
   text-align: center;
   animation: tick var(--duration-fast) var(--ease-out);
 }
 .unit {
   display: grid;
   justify-items: center;
+  /* Largura do rótulo mais longo do idioma, medida em em e não no texto: a caixa não muda quando a
+     fonte do tema chega e troca a de reserva (0,7em por letra cobre a reserva mais larga medida). */
+  min-width: calc(var(--unit-chars, 0) * 0.7em);
   color: var(--ink-2);
   font-size: var(--text-xs);
   line-height: 1.2;

@@ -29,7 +29,19 @@ const firstFamily = [
   // Vizinhos que a tradução dos nomes não pode estragar.
   ["índice", "TableOfContents"], ["sumário", "TableOfContents"], ["nome", "Input"],
   ["planilha", "Table"], ["entrar", "OAuthButton"], ["sesión", "OAuthButton"], ["logar", "OAuthButton"],
+  // Página pública (benchmark de 24/12): "landing" devolvia SortableList, e a IA montava o topo à mão.
+  ["landing page", "Hero"], ["página inicial", "Hero"], ["página de inicio", "Hero"], ["home", "Hero"],
+  ["rodapé", "SiteFooter"], ["pie de página", "SiteFooter"], ["footer", "SiteFooter"],
+  ["cabeçalho do site", "SiteHeader"], ["encabezado del sitio", "SiteHeader"], ["site header", "SiteHeader"],
+  ["contêiner de página", "Section"], ["page container", "Section"],
 ];
+
+test("página pública traz SiteHeader, Hero, Section e SiteFooter juntos no topo", () => {
+  for (const query of ["landing page", "página inicial", "site institucional"]) {
+    const ids = ranked(query, 5);
+    for (const family of ["SiteHeader", "Hero", "Section", "SiteFooter"]) assert.ok(ids.includes(family), `${query}: ${ids.join(" ")}`);
+  }
+});
 
 function cliCatalog(query) {
   const result = spawnSync(process.execPath, [`${root}/tools/refy-agent/cli.mjs`, "catalog", query], { encoding: "utf8" });

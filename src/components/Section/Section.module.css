@@ -22,6 +22,24 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--section-stacked-gap, var(--space-8, 32px));
 }
+/* Largura de página lida do tema: a seção se centra e guarda margem nas laterais. */
+.width-content,
+.width-wide {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--section-padding-inline, var(--space-4, 16px));
+}
+.width-content {
+  max-width: var(--section-width-content, 72rem);
+}
+.width-wide {
+  max-width: var(--section-width-wide, 90rem);
+}
+.width-full {
+  width: 100%;
+  max-width: none;
+}
 .text,
 .aside {
   min-width: 0;

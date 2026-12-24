@@ -89,6 +89,14 @@
 }
 .copy:disabled { cursor: not-allowed; opacity: 0.5; }
 .copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* "Copiado" visível por 2 s ao lado do botão; o leitor de tela ouve o mesmo texto pelo role=status. */
+.copied {
+  flex-shrink: 0;
+  color: var(--ok-ink);
+  font-family: var(--interface-detail-font, var(--font-mono));
+  font-size: var(--text-xs);
+}
+.copy[data-copied] { color: var(--ok-ink); }
 .srOnly {
   position: absolute;
   width: 1px;

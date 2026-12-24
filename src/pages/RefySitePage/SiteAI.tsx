@@ -1,21 +1,23 @@
 import { lazy, Suspense } from "react";
 import type { ReactNode } from "react";
-import { Button, CodeBlock } from "../../index";
+import { CodeBlock } from "../../index";
 import styles from "./RefySitePage.module.css";
 import type { Locale } from "./i18n";
 import { useSiteLocale } from "./i18n";
 import { packageName, packageVersion } from "./packageRelease";
 import { WorkspaceLoading } from "./SiteLoading";
-import { GuidePage, docGroupLabel, registerAiNav, siteNavGroups } from "./SiteDocs";
+import { GuidePage, docGroupLabel, siteNavGroups } from "./SiteDocs";
+import { StoreButtons, aiHref, aiNavLinks, aiPageMeta, aiPagesLabel, storeLinks } from "./SiteAiMeta";
+import type { AiTopic } from "./SiteAiMeta";
+// O que a primeira carga do site lê (rotas, menu, busca, SEO) mora em SiteAiMeta; aqui ficam os corpos.
+export { agenticSeo, aiHref, aiNavLinks, aiPageMeta, aiPagesLabel, aiTopics, StoreButtons, storeLinks } from "./SiteAiMeta";
+export type { AiTopic } from "./SiteAiMeta";
 import { binSince } from "./docsVersion";
-import type { DocPage, GuideLink } from "./SiteDocs";
+import type { DocPage } from "./SiteDocs";
 
 // Para IAs: tudo que um agente de código usa para montar tela com o refy mora aqui (pedido de 09/11:
 // o MCP estava escondido nas Docs). A visão geral é /para-ias; MCP, Plugin e CLI têm página própria.
 
-export type AiTopic = "design-system-agentico" | "mcp" | "plugin" | "cli" | "a2ui";
-export const aiTopics: AiTopic[] = ["design-system-agentico", "mcp", "plugin", "cli", "a2ui"];
-export const aiHref = (topic?: AiTopic) => (topic ? `/para-ias/${topic}` : "/para-ias");
 
 const mcpAdd = `claude mcp add refy -- npx --no-install refy-mcp`;
 const mcpAddPinned = `claude mcp add refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
@@ -28,11 +30,6 @@ const mcpJson = `{
   }
 }`;
 const mcpRemote = "https://refy.design/mcp";
-// Endereços públicos do refy nas lojas oficiais (diretório de conectores do Claude e plugins do ChatGPT).
-export const storeLinks = {
-  claude: "https://claude.ai/directory/refy-design",
-  chatgpt: "https://chatgpt.com/plugins/plugin_asdk_app_6af4e5a94ea481919e41373eec640825",
-} as const;
 const storeLink = (href: string, label: ReactNode) => <a href={href} target="_blank" rel="noreferrer">{label}</a>;
 const mcpArgs = `["-y", "-p", "${packageName}@${packageVersion}", "refy-mcp"]`;
 const codexAdd = `codex mcp add refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
@@ -50,7 +47,6 @@ const vscodeJson = `{
 }`;
 
 interface McpText {
-  description: string;
   sections: Record<"web" | "requisitos" | "claude-code" | "codex" | "kiro" | "outros" | "ferramentas" | "testar" | "terminal" | "limites", string>;
   web: ReactNode; webClaude: ReactNode; webChatgpt: ReactNode; webGemini: ReactNode; webLimit: ReactNode;
   requires: ReactNode; withPackage: ReactNode; pinned: ReactNode; others: ReactNode; envNote: ReactNode;
@@ -60,7 +56,6 @@ interface McpText {
 }
 const mcpText: Record<Locale, McpText> = {
   pt: {
-    description: "O pacote web traz um servidor MCP. Com ele, o agente acha o componente pela necessidade, lê a API, confere o código e gera tema sem sair da conversa.",
     sections: { web: "Claude, ChatGPT e Gemini na web", requisitos: "Requisitos", "claude-code": "Claude Code", codex: "Codex", kiro: "Kiro", outros: "Cursor, Windsurf e VS Code", ferramentas: "Ferramentas", testar: "Testar", terminal: "Sem MCP", limites: "Limites" },
     web: <>No chat do navegador ou do celular, conecte o servidor remoto. Não precisa instalar nada nem fazer login:</>,
     webClaude: <><strong>Claude.</strong> Abra o {storeLink(storeLinks.claude, "refy no diretório do Claude")} e clique em Conectar. Ou adicione um conector personalizado com o endereço acima e sem autenticação; no plano gratuito, cabe um conector personalizado.</>,
@@ -97,7 +92,6 @@ const mcpText: Record<Locale, McpText> = {
     ],
   },
   en: {
-    description: "The web package ships an MCP server. With it, your agent finds the component by need, reads the API, checks the code and generates themes without leaving the chat.",
     sections: { web: "Claude, ChatGPT and Gemini on the web", requisitos: "Requirements", "claude-code": "Claude Code", codex: "Codex", kiro: "Kiro", outros: "Cursor, Windsurf and VS Code", ferramentas: "Tools", testar: "Try it", terminal: "Without MCP", limites: "Limits" },
     web: <>In the browser or phone chat, connect the remote server. Nothing to install and no login:</>,
     webClaude: <><strong>Claude.</strong> Open {storeLink(storeLinks.claude, "refy in the Claude directory")} and click Connect. Or add a custom connector with the address above and no authentication; the free plan fits one custom connector.</>,
@@ -134,7 +128,6 @@ const mcpText: Record<Locale, McpText> = {
     ],
   },
   es: {
-    description: "El paquete web trae un servidor MCP. Con él, tu agente encuentra el componente por necesidad, lee la API, revisa el código y genera temas sin salir de la conversación.",
     sections: { web: "Claude, ChatGPT y Gemini en la web", requisitos: "Requisitos", "claude-code": "Claude Code", codex: "Codex", kiro: "Kiro", outros: "Cursor, Windsurf y VS Code", ferramentas: "Herramientas", testar: "Probar", terminal: "Sin MCP", limites: "Límites" },
     web: <>En el chat del navegador o del celular, conecta el servidor remoto. No hay que instalar nada ni iniciar sesión:</>,
     webClaude: <><strong>Claude.</strong> Abre {storeLink(storeLinks.claude, "refy en el directorio de Claude")} y haz clic en Conectar. O agrega un conector personalizado con la dirección de arriba y sin autenticación; en el plan gratuito cabe un conector personalizado.</>,
@@ -175,7 +168,7 @@ const mcpText: Record<Locale, McpText> = {
 function mcpPage(locale: Locale): DocPage {
   const text = mcpText[locale];
   return {
-    label: "MCP", group: "ai", description: text.description,
+    ...aiPageMeta[locale].mcp, group: "ai",
     sections: Object.entries(text.sections),
     body: (<>
       <section id="web">
@@ -254,14 +247,12 @@ export const mcpSetup = { add: mcpAdd, addPinned: mcpAddPinned, json: mcpJson, c
 export const mcpTools = (locale: Locale) => ({ head: mcpText[locale].head, tools: mcpText[locale].tools, prompt: mcpText[locale].prompt });
 
 interface PluginText {
-  description: string;
   sections: Record<"lojas" | "o-que-traz" | "claude" | "desktop" | "codex" | "requisitos" | "limites", string>;
   stores: ReactNode; storeClaude: string; storeChatgpt: string; intro: ReactNode; skills: Array<[string, string]>; head: [string, string];
   claude: ReactNode; claudeApp: ReactNode; desktop: ReactNode; codex: ReactNode; codexApp: ReactNode; requires: ReactNode; limits: ReactNode;
 }
 const pluginText: Record<Locale, PluginText> = {
   pt: {
-    description: "Liga o servidor MCP remoto do refy e seus atalhos ao Claude, ao ChatGPT e ao Codex, pelas lojas oficiais ou pelo repositório público.",
     sections: { lojas: "Nas lojas oficiais", "o-que-traz": "O que traz", claude: "Claude Code e app do Claude", desktop: "Claude Desktop", codex: "Codex", requisitos: "Requisitos", limites: "Limites" },
     stores: <>O refy está no diretório de conectores do Claude e na lista de plugins do ChatGPT, que também vale para o Codex. Abra a página da loja e adicione: sem conta no refy, sem chave e sem instalar nada.</>,
     storeClaude: "Adicionar ao Claude", storeChatgpt: "Adicionar ao ChatGPT",
@@ -282,7 +273,6 @@ const pluginText: Record<Locale, PluginText> = {
     limits: <>O servidor lê o catálogo e os tokens que vêm no pacote. Não escreve no projeto e não chama modelo de IA. Só <code>refy_theme_extract</code> com <code>url</code> acessa a rede, e só o endereço público que você passou. O servidor remoto também consulta o registro do npm para saber a versão mais nova do pacote.</>,
   },
   en: {
-    description: "Connects the remote refy MCP server and its shortcuts to Claude, ChatGPT and Codex, from the official stores or the public repository.",
     sections: { lojas: "In the official stores", "o-que-traz": "What it adds", claude: "Claude Code and the Claude app", desktop: "Claude Desktop", codex: "Codex", requisitos: "Requirements", limites: "Limits" },
     stores: <>refy is in the Claude connector directory and in the ChatGPT plugin list, which Codex also uses. Open the store page and add it: no refy account, no key and nothing to install.</>,
     storeClaude: "Add to Claude", storeChatgpt: "Add to ChatGPT",
@@ -303,7 +293,6 @@ const pluginText: Record<Locale, PluginText> = {
     limits: <>The server reads the catalog and tokens that ship in the package. It does not write to the project and does not call an AI model. Only <code>refy_theme_extract</code> with <code>url</code> uses the network, and only for the public address you gave it. The remote server also asks the npm registry for the latest package version.</>,
   },
   es: {
-    description: "Conecta el servidor MCP remoto de refy y sus atajos a Claude, ChatGPT y Codex, desde las tiendas oficiales o el repositorio público.",
     sections: { lojas: "En las tiendas oficiales", "o-que-traz": "Qué trae", claude: "Claude Code y la app de Claude", desktop: "Claude Desktop", codex: "Codex", requisitos: "Requisitos", limites: "Límites" },
     stores: <>refy está en el directorio de conectores de Claude y en la lista de plugins de ChatGPT, que también sirve para Codex. Abre la página de la tienda y agrégalo: sin cuenta en refy, sin clave y sin instalar nada.</>,
     storeClaude: "Agregar a Claude", storeChatgpt: "Agregar a ChatGPT",
@@ -326,19 +315,11 @@ const pluginText: Record<Locale, PluginText> = {
 };
 
 /** Os dois botões das lojas oficiais, usados na página Plugin e na visão geral de Para IAs. */
-export function StoreButtons({ claude, chatgpt }: { claude: string; chatgpt: string }) {
-  return (
-    <div className={styles.storeButtons}>
-      <Button href={storeLinks.claude} target="_blank" variant="secondary">{claude}</Button>
-      <Button href={storeLinks.chatgpt} target="_blank" variant="secondary">{chatgpt}</Button>
-    </div>
-  );
-}
 
 function pluginPage(locale: Locale): DocPage {
   const text = pluginText[locale];
   return {
-    label: "Plugin", group: "ai", description: text.description,
+    ...aiPageMeta[locale].plugin, group: "ai",
     sections: Object.entries(text.sections),
     body: (<>
       <section id="lojas">
@@ -388,13 +369,11 @@ export const cliCode: Record<Locale, string> = {
   es: "npm exec --offline -- refy-agent catalog formulario\nnpm exec --offline -- refy-agent component Input\nnpm exec --offline -- refy-agent inspect src/Pantalla.tsx\nnpm exec --offline -- refy-agent check src/Pantalla.tsx src/pantalla.css",
 };
 interface CliText {
-  description: string;
   sections: Record<"comandos" | "exemplo" | "ci" | "limites", string>;
   intro: ReactNode; head: [string, string]; commands: Array<[string, string]>; ci: ReactNode; limits: ReactNode;
 }
 const cliText: Record<Locale, CliText> = {
   pt: {
-    description: "refy-agent vem junto com o pacote web e faz no terminal as mesmas consultas do MCP, para agente sem MCP e para a CI.",
     sections: { comandos: "Comandos", exemplo: "Exemplo", ci: "Na CI", limites: "Limites" },
     intro: <>Com <code>{packageName}</code> instalado, rode na pasta do projeto. <code>catalog</code> e <code>component</code> só precisam do Node; <code>inspect</code> e <code>check</code> usam o TypeScript do projeto.</>,
     head: ["Comando", "O que faz"],
@@ -410,7 +389,6 @@ const cliText: Record<Locale, CliText> = {
     limits: <>Só <code>init</code> escreve no projeto e acessa a rede (pelo <code>npm install</code>; <code>--offline</code> proíbe). Os outros comandos leem o pacote instalado e os arquivos que você passa.</>,
   },
   en: {
-    description: "refy-agent ships with the web package and runs the same lookups as the MCP server in the terminal, for agents without MCP and for CI.",
     sections: { comandos: "Commands", exemplo: "Example", ci: "In CI", limites: "Limits" },
     intro: <>With <code>{packageName}</code> installed, run it from the project folder. <code>catalog</code> and <code>component</code> need only Node; <code>inspect</code> and <code>check</code> use the project's TypeScript.</>,
     head: ["Command", "What it does"],
@@ -426,7 +404,6 @@ const cliText: Record<Locale, CliText> = {
     limits: <>Only <code>init</code> writes to the project and uses the network (through <code>npm install</code>; <code>--offline</code> forbids it). The other commands read the installed package and the files you pass.</>,
   },
   es: {
-    description: "refy-agent viene con el paquete web y hace en la terminal las mismas consultas que el MCP, para agentes sin MCP y para la CI.",
     sections: { comandos: "Comandos", exemplo: "Ejemplo", ci: "En la CI", limites: "Límites" },
     intro: <>Con <code>{packageName}</code> instalado, ejecútalo en la carpeta del proyecto. <code>catalog</code> y <code>component</code> solo necesitan Node; <code>inspect</code> y <code>check</code> usan el TypeScript del proyecto.</>,
     head: ["Comando", "Qué hace"],
@@ -446,7 +423,7 @@ const cliText: Record<Locale, CliText> = {
 function cliPage(locale: Locale): DocPage {
   const text = cliText[locale];
   return {
-    label: "CLI", group: "ai", description: text.description,
+    ...aiPageMeta[locale].cli, group: "ai",
     sections: Object.entries(text.sections),
     body: (<>
       <section id="comandos">
@@ -478,14 +455,11 @@ function cliPage(locale: Locale): DocPage {
 // O web_core e o renderizador chegam só quando a página abre.
 const A2uiPlayground = lazy(() => import("../A2uiPlayground/A2uiPlayground").then((module) => ({ default: module.A2uiPlayground })));
 interface A2uiText {
-  label: string; description: string;
   sections: Record<"playground" | "como-funciona" | "instalar", string>;
   how: ReactNode[]; install: ReactNode;
 }
 const a2uiText: Record<Locale, A2uiText> = {
   pt: {
-    label: "Playground A2UI",
-    description: "Um agente manda mensagens A2UI 1.0 e o app desenha com os componentes e o tema do refy. Toque um cenário gravado, edite as mensagens ou peça uma tela à sua IA.",
     sections: { playground: "Playground", "como-funciona": "Como funciona", instalar: "No seu app" },
     how: [
       <>O agente não manda código. Ele manda mensagens: <code>createSurface</code> cria a tela com as peças do catálogo, <code>updateComponents</code> troca peças pelo id e <code>updateDataModel</code> muda um dado sem redesenhar. Quando a pessoa usa um botão, o app devolve ao agente uma ação com o nome e os dados da tela.</>,
@@ -495,8 +469,6 @@ const a2uiText: Record<Locale, A2uiText> = {
     install: <>O mesmo catálogo está no pacote <code>@refy-design/a2ui</code>, para React na web e React Native. Instalação e código em <a href="/docs/a2ui">A2UI nas Docs</a>.</>,
   },
   en: {
-    label: "A2UI playground",
-    description: "An agent sends A2UI 1.0 messages and the app draws them with refy's components and theme. Play a recorded scenario, edit the messages or ask your AI for a screen.",
     sections: { playground: "Playground", "como-funciona": "How it works", instalar: "In your app" },
     how: [
       <>The agent sends no code. It sends messages: <code>createSurface</code> creates the screen with catalog pieces, <code>updateComponents</code> replaces pieces by id and <code>updateDataModel</code> changes data without redrawing. When the person uses a button, the app sends the agent an action with its name and the screen's data.</>,
@@ -506,8 +478,6 @@ const a2uiText: Record<Locale, A2uiText> = {
     install: <>The same catalog ships in the <code>@refy-design/a2ui</code> package, for React on the web and React Native. Install and code in <a href="/docs/a2ui">A2UI in the Docs</a>.</>,
   },
   es: {
-    label: "Playground A2UI",
-    description: "Un agente manda mensajes A2UI 1.0 y la app los dibuja con los componentes y el tema de refy. Reproduce un escenario grabado, edita los mensajes o pide una pantalla a tu IA.",
     sections: { playground: "Playground", "como-funciona": "Cómo funciona", instalar: "En tu app" },
     how: [
       <>El agente no manda código. Manda mensajes: <code>createSurface</code> crea la pantalla con piezas del catálogo, <code>updateComponents</code> cambia piezas por id y <code>updateDataModel</code> cambia un dato sin redibujar. Cuando la persona usa un botón, la app le devuelve al agente una acción con el nombre y los datos de la pantalla.</>,
@@ -520,7 +490,7 @@ const a2uiText: Record<Locale, A2uiText> = {
 function a2uiPage(locale: Locale): DocPage {
   const text = a2uiText[locale];
   return {
-    label: text.label, group: "ai", description: text.description,
+    ...aiPageMeta[locale].a2ui, group: "ai",
     sections: Object.entries(text.sections),
     body: (<>
       <section id="playground">
@@ -542,15 +512,12 @@ function a2uiPage(locale: Locale): DocPage {
 // nenhuma página sobre o termo que as pessoas buscam). Os fatos vêm das descrições das ferramentas em
 // tools/refy-agent/mcp-server.mjs; se uma ferramenta mudar, este texto muda junto.
 interface AgenticText {
-  label: string; description: string;
   sections: Record<"o-que-e" | "ciclo" | "regras" | "tema" | "a2ui" | "onde-usar", string>;
   what: ReactNode[]; loop: ReactNode[]; rules: ReactNode[]; rulesNote: ReactNode;
   theme: ReactNode; a2ui: ReactNode; where: ReactNode[]; start: ReactNode;
 }
 const agenticText: Record<Locale, AgenticText> = {
   pt: {
-    label: "Design system agêntico",
-    description: "Design system agêntico é o design system para IA: o agente consegue ler, seguir e ter o código conferido. O refy faz isso na web e no mobile com um catálogo, um servidor MCP e um contrato de tema.",
     sections: { "o-que-e": "O que é", ciclo: "O ciclo do agente", regras: "O que o refy_validate recusa", tema: "Tema que o agente não quebra", a2ui: "Tela que o agente manda em tempo real", "onde-usar": "Onde funciona" },
     what: [
       <>Um design system documentado só para pessoas deixa o agente adivinhando: ele escreve a prop de memória, escolhe um hex parecido com a cor da marca e importa do caminho que compilou da última vez. A tela sai diferente a cada pedido.</>,
@@ -583,8 +550,6 @@ const agenticText: Record<Locale, AgenticText> = {
     start: <>Para começar, conecte o MCP e peça uma tela: "Use o refy para montar uma tela de login com e-mail e senha. Confira o código com o refy_validate."</>,
   },
   en: {
-    label: "Agentic design system",
-    description: "An agentic design system is a design system for AI agents: one they can read, follow and have their code checked against. refy does it on web and mobile with a catalog, an MCP server and a theme contract.",
     sections: { "o-que-e": "What it is", ciclo: "The agent's loop", regras: "What refy_validate rejects", tema: "A theme the agent can't break", a2ui: "Screens the agent sends at runtime", "onde-usar": "Where it runs" },
     what: [
       <>A design system documented only for people leaves the agent guessing: it writes props from memory, picks a hex close to the brand color and imports from whatever path compiled last time. The screen comes out different on every request.</>,
@@ -617,8 +582,6 @@ const agenticText: Record<Locale, AgenticText> = {
     start: <>To start, connect the MCP and ask for a screen: "Use refy to build a login screen with email and password. Check the code with refy_validate."</>,
   },
   es: {
-    label: "Design system agéntico",
-    description: "Un design system agéntico es el design system para IA: el agente lo lee, lo sigue y su código se revisa contra él. refy lo hace en la web y en móvil con un catálogo, un servidor MCP y un contrato de tema.",
     sections: { "o-que-e": "Qué es", ciclo: "El ciclo del agente", regras: "Lo que refy_validate rechaza", tema: "Un tema que el agente no rompe", a2ui: "Pantallas que el agente envía en tiempo real", "onde-usar": "Dónde funciona" },
     what: [
       <>Un design system documentado solo para personas deja al agente adivinando: escribe la prop de memoria, elige un hex parecido al color de la marca e importa de la ruta que compiló la última vez. La pantalla sale distinta en cada pedido.</>,
@@ -653,11 +616,6 @@ const agenticText: Record<Locale, AgenticText> = {
 };
 // Título e descrição de busca da página agêntica: levam os termos que as pessoas digitam
 // ("AI design system", "design system para IA"), que não cabem no rótulo curto do menu.
-export const agenticSeo: Record<Locale, { title: string; description: string }> = {
-  pt: { title: "Design system agêntico: o design system para IA · refy", description: "O que é um design system agêntico e como o refy faz: catálogo que o agente de IA lê, servidor MCP e validação do código, na web e no mobile." },
-  en: { title: "Agentic design system: an AI design system for agents · refy", description: "What an agentic design system is and how refy does it: a catalog AI agents read, an MCP server and code validation, on web and mobile." },
-  es: { title: "Design system agéntico: el design system para IA · refy", description: "Qué es un design system agéntico y cómo lo hace refy: catálogo que el agente de IA lee, servidor MCP y validación del código, en web y móvil." },
-};
 // Perguntas em texto puro: a página mostra e scripts/site-seo.mjs vira FAQPage no JSON-LD.
 export const agenticFaq: Record<Locale, { title: string; items: Array<[string, string]> }> = {
   pt: { title: "Perguntas", items: [
@@ -682,7 +640,7 @@ export const agenticFaq: Record<Locale, { title: string; items: Array<[string, s
 function agenticPage(locale: Locale): DocPage {
   const text = agenticText[locale];
   return {
-    label: text.label, group: "ai", description: text.description,
+    ...aiPageMeta[locale]["design-system-agentico"], group: "ai",
     sections: [...Object.entries(text.sections), ["perguntas", agenticFaq[locale].title]],
     body: (<>
       <section id="o-que-e">
@@ -725,18 +683,6 @@ export const localizedAiPages: Record<Locale, Record<AiTopic, DocPage>> = Object
   (["pt", "en", "es"] as const).map((locale) => [locale, { "design-system-agentico": agenticPage(locale), mcp: mcpPage(locale), plugin: pluginPage(locale), cli: cliPage(locale), a2ui: a2uiPage(locale) }]),
 ) as Record<Locale, Record<AiTopic, DocPage>>;
 
-const aiText = {
-  pt: { overview: "Visão geral", pages: "Páginas para IAs" },
-  en: { overview: "Overview", pages: "Pages for AI" },
-  es: { overview: "Visión general", pages: "Páginas para IAs" },
-};
-/** Menu das páginas de Para IAs, o mesmo na visão geral e nas páginas próprias. */
-export const aiNavLinks = (locale: Locale): GuideLink[] => [
-  { href: aiHref(), label: aiText[locale].overview },
-  ...aiTopics.map((topic) => ({ href: aiHref(topic), label: localizedAiPages[locale][topic].label })),
-];
-export const aiPagesLabel = (locale: Locale) => aiText[locale].pages;
-registerAiNav(aiNavLinks);
 
 export function AiGuidePage({ topic, onLink }: { topic: AiTopic; onLink: (href: string) => void }) {
   const { locale } = useSiteLocale();

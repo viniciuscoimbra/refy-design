@@ -57,8 +57,8 @@ import { DocsPage, agentPrompt, docGroupLabel, docTopics, localizedDocPages, sit
 import { HeroWords, LiveTemplate, heroText, playWords } from "./SiteHome";
 import type { DocTopic } from "./SiteDocs";
 import { ProjectPage, projectDescription, projectGroupLabel, projectLabel } from "./SiteProject";
-import { AiGuidePage, StoreButtons, agenticSeo, aiHref, aiNavLinks, aiTopics, localizedAiPages, storeLinks } from "./SiteAI";
-import type { AiTopic } from "./SiteAI";
+import { StoreButtons, agenticSeo, aiHref, aiNavLinks, aiPageMeta, aiTopics, storeLinks } from "./SiteAiMeta";
+import type { AiTopic } from "./SiteAiMeta";
 import { blogHref, blogMeta, blogText, blogTopics } from "./SiteBlogMeta";
 import type { BlogTopic } from "./SiteBlogMeta";
 import {
@@ -203,6 +203,8 @@ const ComponentPlayground = lazy(() => import("../PlaygroundPage/PlaygroundStudi
 const ComponentCatalog = lazy(() => import("./SiteCatalogPages").then((module) => ({ default: module.ComponentCatalog })));
 const CollectionPage = lazy(() => import("./SiteCatalogPages").then((module) => ({ default: module.CollectionPage })));
 const BlogPage = lazy(() => import("./SiteBlog").then((module) => ({ default: module.BlogPage })));
+// Corpos de Para IAs baixam ao abrir a página; menu, busca e títulos vêm de SiteAiMeta.
+const AiGuidePage = lazy(() => import("./SiteAI").then((module) => ({ default: module.AiGuidePage })));
 const AccordionPage = lazy(() => import("./SiteCatalogPages").then((module) => ({ default: module.AccordionPage })));
 
 // The logo is 24px tall wherever the site shows it (header, menu and footer).
@@ -1050,7 +1052,7 @@ function SiteShell({
       });
       return () => { current = false; };
     }
-    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? `${docPages[doc].label} · refy` : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${localizedAiPages[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "")} · refy` : t(pageTitles[page]);
+    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? `${docPages[doc].label} · refy` : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "")} · refy` : t(pageTitles[page]);
   }, [routing, page, component, template, doc, collection, aiTopic, post, locale]);
   useEffect(() => {
     if (initialMode !== undefined) update({ theme: initialMode });
@@ -1082,7 +1084,7 @@ function SiteShell({
     })),
     { id: "contribute", label: projectLabel(locale, "contribuir"), description: projectDescription(locale, "contribuir"), group: projectGroupLabel(locale), icon: Icons.projects, keywords: "contribuir contributing pull request contribuir", onSelect: () => navigate("contribute") },
     { id: "maintainer", label: projectLabel(locale, "quem-mantem"), description: projectDescription(locale, "quem-mantem"), group: projectGroupLabel(locale), icon: Icons.projects, keywords: "quem mantém mantenedores maintainers contribuidores contributors autor vinícius coimbra sobre", onSelect: () => navigate("maintainer") },
-    ...aiTopics.map((topic) => ({ id: `ai-${topic}`, label: localizedAiPages[locale][topic].label, description: localizedAiPages[locale][topic].description, group: t({ pt: "Para IAs", en: "For AI", es: "Para IAs" }), icon: Icons.code, keywords: `${topic} agente agent claude codex`, onSelect: () => navigate("ai", component, template, doc, collection, topic) })),
+    ...aiTopics.map((topic) => ({ id: `ai-${topic}`, label: aiPageMeta[locale][topic].label, description: aiPageMeta[locale][topic].description, group: t({ pt: "Para IAs", en: "For AI", es: "Para IAs" }), icon: Icons.code, keywords: `${topic} agente agent claude codex`, onSelect: () => navigate("ai", component, template, doc, collection, topic) })),
     { id: "blog", label: blogText[locale].title, description: blogText[locale].description, group: projectGroupLabel(locale), icon: Icons.projects, keywords: "blog artigos articles artículos", onSelect: () => navigate("blog") },
     ...blogTopics.map((topic) => ({ id: `blog-${topic}`, label: blogMeta[locale][topic].label, description: blogMeta[locale][topic].description, group: blogText[locale].title, icon: Icons.code, keywords: `blog ${topic} agente agent mcp a2ui`, onSelect: () => navigate("blog", component, template, doc, collection, undefined, topic) })),
     {id:"agent-rules", label:t({ pt: "Regras de composição", en: "Composition rules", es: "Reglas de composición" }), description:t({ pt: "Contexto, componentes e contratos", en: "Context, components and contracts", es: "Contexto, componentes y contratos" }), group:t({ pt: "Para IAs", en: "For AI", es: "Para IAs" }), icon:Icons.code, keywords:"composição agente composition agent", onSelect:() => navigate("ai")},
@@ -1199,7 +1201,7 @@ function SiteShell({
             </Suspense>
           </div>
         )}
-        {shownPage === "ai" && (aiTopic ? <AiGuidePage topic={aiTopic} onLink={go} /> : <AIPage navigate={navigate} go={go} config={config} />)}
+        {shownPage === "ai" && (aiTopic ? <Suspense fallback={<TextPageLoading />}><AiGuidePage key={aiTopic} topic={aiTopic} onLink={go} /></Suspense> : <AIPage navigate={navigate} go={go} config={config} />)}
         {shownPage === "themes" && (
           <div id="site-content">
             <Suspense fallback={<WorkspaceLoading page={false} />}>

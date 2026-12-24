@@ -10,7 +10,8 @@
       "With no search, tabs or segments, use `composition=\"plain\"`."
     ],
     "alternatives": [
-      "The title and actions of one page: PageHeader."
+      "The title and actions of one page: PageHeader.",
+      "The header of a public site, with links that go to a drawer on the phone: SiteHeader."
     ],
     "keyboard": [
       {

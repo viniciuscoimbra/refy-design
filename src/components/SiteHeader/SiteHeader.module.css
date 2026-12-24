@@ -1,0 +1,132 @@
+.header {
+  --site-header-ink: var(--ink-1);
+  container-type: inline-size;
+  background: var(--site-header-background, var(--surface));
+  border-block-end: 1px solid var(--line-soft);
+}
+/* Tom de marca: barra na cor da marca; logo em currentColor e links na cor legível sobre ela. Os
+   ganchos do NavigationMenu são do tema e ficam intactos: a cor vai só nos links da barra ([class] passa
+   a especificidade do NavigationMenu). O Drawer e os menus abertos continuam na superfície. */
+.header[data-tone="brand"] {
+  --site-header-ink: var(--on-primary);
+  background: var(--primary);
+  border-block-end-color: transparent;
+}
+.sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky, 10);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: var(--site-header-max-width, var(--section-width-content, 72rem));
+  min-height: var(--site-header-height, 64px);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+  color: var(--site-header-ink);
+}
+.home {
+  display: inline-flex;
+  align-items: center;
+  /* O logo é o que cede na tela estreita: ação e Menu ficam inteiros. */
+  flex-shrink: 1;
+  min-width: 0;
+  max-height: 40px;
+  color: var(--site-header-ink);
+  text-decoration: none;
+}
+/* Só há o logo do outro fundo: imagem vai sobre uma placa do tom contrário e nunca some. Logo em
+   currentColor (SVG, texto) já segue a tinta da barra e dispensa a placa. */
+.home[data-plate]:has(img) {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-default);
+}
+.home[data-plate="light"]:has(img) {
+  background: var(--site-header-logo-plate-light, var(--legacy-white));
+}
+.home[data-plate="dark"]:has(img) {
+  background: var(--site-header-logo-plate-dark, var(--ink-1));
+}
+.home :where(img, svg) {
+  display: block;
+  max-height: 32px;
+  max-width: 100%;
+  width: auto;
+}
+.home:focus-visible,
+.drawerLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: var(--radius-sm, 4px);
+}
+.header[data-tone="brand"] .links :is(a, button)[class] {
+  color: var(--on-primary);
+}
+.header[data-tone="brand"] .links :is(a, button)[class][aria-current="page"]::after {
+  background: var(--on-primary);
+}
+.links {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.action {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.header[data-tone="brand"] .menuButton {
+  color: var(--on-primary);
+}
+.menuButton {
+  display: none;
+  flex-shrink: 0;
+}
+/* Tela estreita: os links vão para o Drawer, atrás do botão Menu; logo e ação ficam na barra. */
+@container (max-width: 47.99rem) {
+  .bar {
+    gap: var(--space-2);
+  }
+  .links {
+    display: none;
+  }
+  .action {
+    margin-inline-start: auto;
+  }
+  .menuButton {
+    display: inline-flex;
+  }
+}
+.drawerNav {
+  display: grid;
+  gap: var(--space-1);
+}
+.drawerLink {
+  display: block;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-default);
+  color: var(--ink-1);
+  font-size: var(--text-md, var(--text-sm));
+  text-decoration: none;
+}
+.drawerLink:hover {
+  background: var(--surface-2);
+}
+.drawerLink[aria-current="page"] {
+  font-weight: var(--weight-semi);
+  color: var(--primary-ink);
+}
+.drawerGroup {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
+}
+.drawerGroupTitle {
+  padding-inline: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

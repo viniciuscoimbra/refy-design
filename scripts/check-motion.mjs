@@ -38,12 +38,12 @@ const purposeGroups = [
   [
     "feedback",
     "Confirmar estado do controle sem deslocar a página",
-    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker ModifierGroup SeatMap InlineEdit RichTextEditor InstallmentPicker MaskedValue KeyValueEditor AccessibilityPanel",
+    "Button IconButton GoogleButton OAuthButton Fab Input Textarea Select Checkbox RadioGroup Switch Segmented ToggleGroup Range Slider Otp Pagination Chip ButtonGroup SplitButton PropertyActionGroup PhoneInput PostalCodeInput DateInput SignaturePad ChoiceCard FileUpload SettingRow Rating FollowUp NumberInput BulkActionBar PasswordInput TagsInput PaymentCardInput VariantPicker ModifierGroup SeatMap InlineEdit RichTextEditor InstallmentPicker MaskedValue KeyValueEditor AccessibilityPanel",
   ],
   [
     "navigation",
     "Orientar seleção e posição, mantendo conteúdo legível",
-    "Breadcrumb Tabs NavCard SettingsSubnav TableOfContents WizardStepper Calendar Carousel Coverflow PropertyMedia ImageGallery TreeView BottomNav",
+    "SiteHeader Breadcrumb Tabs NavCard SettingsSubnav TableOfContents WizardStepper Calendar Carousel Coverflow PropertyMedia ImageGallery TreeView BottomNav",
   ],
   [
     "context",
@@ -63,7 +63,7 @@ const purposeGroups = [
   [
     "activity",
     "Indicar trabalho em curso ou progresso, não entrada decorativa",
-    "Skeleton Spinner ProgressBar StatusDot VoiceRecorder UsageMeter AudioPlayer MiniPlayer Video Countdown DeliveryTracker",
+    "Skeleton Spinner ProgressBar StatusDot VoiceRecorder UsageMeter AudioPlayer MiniPlayer Video Countdown Timer DeliveryTracker",
   ],
   [
     "data",

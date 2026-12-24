@@ -6,6 +6,29 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.24.0] - 2026-12-24
+
+Celular: o `@refy-design/mobile` vai para 1.14.0 com `Timer`, `DateInput`, `SignaturePad` e o aviso de Copiado do `Input`; o `@refy-design/a2ui` fica em 0.5.0.
+
+### Adicionado
+
+- `Timer` (Moléculas): cronômetro ou contagem regressiva que a pessoa inicia, pausa e zera, com voltas no cronômetro. Conta pelo relógio, então uma aba em segundo plano ou um celular que dormiu mostra o tempo certo quando volta; `startedAt` faz ele correr desde um horário que já começou, como um pedido na cozinha. O leitor de tela ouve o início, a pausa com o tempo que falta, cada minuto cheio, cada volta e o fim, nunca cada segundo. Web e celular.
+- `DateInput` (Átomos): data digitada em campos de dia, mês e ano, na ordem do idioma, que passa sozinha para o próximo campo e aceita a data colada. `value` é "AAAA-MM-DD" lido no horário local; o erro diz se a data não existe ou se está antes ou depois de `min` e `max`, e espera o ano completo. Web e celular.
+- `SignaturePad` (Moléculas): área para assinar com o dedo, a caneta ou o mouse, com linha de base, o nome de quem assina, Desfazer e Limpar, e "Digitar o nome" para quem usa teclado e leitor de tela. O valor é o mesmo na web e no celular, e `signatureToSvg` transforma ele num SVG para guardar ou enviar.
+- Template "Pix" (`pix-01`): o código do `PixBlock` ganha `variant="charge"`, o Pix copia e cola de uma cobrança: o QR Code e o código num `Input` só de leitura com `copyable`.
+- `SiteHeader` (Organismos): cabeçalho de site público, feito com `NavigationMenu` e `Drawer`: logo que leva ao início, links, uma ação que fica na barra em qualquer largura e, na tela estreita, os links numa gaveta atrás do botão Menu. `tone="brand"` pinta a barra na cor da marca. O cabeçalho mede o próprio fundo e mostra o logo feito para ele (`logo` ou `logoInverse`); só com o outro, o logo de imagem vai sobre uma placa do tom contrário, e o logo claro não some mais na barra clara. Só web: no app, a navegação vem do roteador.
+- `Section` ganha `width`: `content` (72rem) para texto e formulário, `wide` (90rem) para grade e galeria, `full` de ponta a ponta, lidos do tema (`--section-width-content`, `--section-width-wide`). Com ela, nenhuma página escreve o próprio contêiner com max-width; o padrão `auto` mantém a largura de hoje.
+
+### Alterado
+
+- O `Input` com `copyable` mostra "Copiado" ao lado do botão por 2 segundos, e o leitor de tela ouve o aviso; copiar de novo dentro dos 2 segundos recomeça a contagem. O `Input` do celular faz o mesmo com `announceForAccessibility`.
+- `Countdown`: as caixas do `variant="boxes"` mantêm a mesma largura quando a fonte do tema chega, então o timer não pula mais ao carregar. As caixas ficaram um pouco mais largas.
+- Site: as páginas Para IAs (MCP, Plugin, CLI, A2UI e Design system agêntico) baixam quando abertas, não junto com a home. O JavaScript da primeira carga da home foi de 256,6 kB para 241,9 kB gzip.
+
+### Corrigido
+
+- Tema Vidro: num navegador sem placa de vídeo (WebGL desenhado por software, como nas máquinas de CI), o tema passa a usar o visual de CSS em vez de redesenhar a página, o que a prendia por segundos. Abrir um template com Vidro nesse caso caiu de 4,2 s para 1,6 s.
+
 ## [1.23.0] - 2026-12-24
 
 Mobile: o `@refy-design/mobile` vai para a 1.13.0 com o `ModifierGroup` (a 1.12.0 está só na tag pública 1.22.0, que não chegou ao npm), e o `@refy-design/a2ui` vai para a 0.5.0 com as 16 peças novas.
