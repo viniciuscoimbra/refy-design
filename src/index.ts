@@ -446,6 +446,8 @@ export { encodeQR, qrPath } from "./lib/qr";
 export type { QRMatrix, QRLevel } from "./lib/qr";
 export { CompareSlider } from "./components/CompareSlider";
 export type { CompareSliderProps, CompareSliderOrientation } from "./components/CompareSlider";
+export { ModifierGroup, useModifierRule, modifierMode, modifiersPrice, groupPrice, validateModifiers, requiredFirst, setModifier } from "./components/ModifierGroup";
+export type { ModifierGroupProps, ModifierGroupData, ModifierGroupMode, ModifierOption, ModifierValue, ModifierIssue } from "./components/ModifierGroup";
 export { VariantPicker } from "./components/VariantPicker";
 export type { VariantPickerProps, VariantOption, VariantPickerSize, VariantPickerType } from "./components/VariantPicker";
 export { InlineEdit } from "./components/InlineEdit";

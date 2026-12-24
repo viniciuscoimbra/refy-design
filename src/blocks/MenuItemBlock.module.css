@@ -1,0 +1,131 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 1040px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-6) 0;
+  color: var(--ink-1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.media {
+  position: sticky;
+  top: var(--space-6);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--radius-lg, var(--radius-default));
+  background: var(--surface-container, var(--surface-2));
+  overflow: hidden;
+}
+.dish {
+  width: 86%;
+  height: auto;
+}
+.plate {
+  fill: var(--surface);
+}
+.bunTop,
+.bunBottom {
+  fill: var(--chart-tertiary);
+}
+.lettuce {
+  fill: var(--good);
+}
+.cheese {
+  fill: var(--chart-senary);
+}
+.patty {
+  fill: var(--ink-2);
+}
+.seed {
+  fill: var(--surface);
+}
+
+.content,
+.loading {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.loading {
+  gap: var(--space-3);
+}
+.header {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  line-height: 1.2;
+}
+.description {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.price {
+  margin: 0;
+  font-size: var(--text-md, var(--text-sm));
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+}
+.groups {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.footer {
+  margin-inline: calc(var(--space-6) * -1);
+}
+.notice {
+  margin: 0;
+  color: var(--good-ink, var(--ink-2));
+  font-size: var(--text-sm);
+}
+.notice:empty {
+  display: none;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: var(--space-4) var(--space-4) 0;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  .media {
+    position: static;
+    aspect-ratio: 16 / 9;
+  }
+  .footer {
+    margin-inline: calc(var(--space-4) * -1);
+  }
+}

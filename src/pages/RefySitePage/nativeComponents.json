@@ -96,6 +96,7 @@
   "MessageScroller",
   "MiniPlayer",
   "Modal",
+  "ModifierGroup",
   "Multiselect",
   "NavCard",
   "NotificationBell",

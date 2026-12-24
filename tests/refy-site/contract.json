@@ -1282,6 +1282,12 @@
       "storyId": "components-molecules-compareslider--padrao"
     },
     {
+      "id": "ModifierGroup",
+      "label": "ModifierGroup",
+      "story": "Padrao",
+      "storyId": "components-molecules-modifiergroup--padrao"
+    },
+    {
       "id": "VariantPicker",
       "label": "VariantPicker",
       "story": "Padrao",

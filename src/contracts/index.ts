@@ -81,6 +81,7 @@ export type { PaymentCardBrand, PaymentCardField, PaymentCardError, PaymentCardL
 export type { QRCodeLevel, QRCodeCoreProps } from "./qr-code";
 export type { CompareSliderOrientation, CompareSliderCoreProps } from "./compare-slider";
 export type { VariantOption, VariantPickerType, VariantPickerSize, VariantPickerCoreProps } from "./variant-picker";
+export type { ModifierOption, ModifierGroupData, ModifierValue, ModifierGroupMode, ModifierGroupCoreProps } from "./modifier-group";
 export type { InlineEditSize, InlineEditCoreProps } from "./inline-edit";
 export type { RichTextFormat, RichTextValue, RichTextEditorCoreProps } from "./rich-text-editor";
 export type { SlashBlock, SlashMenuItem, SlashMenuCoreProps } from "./slash-menu";

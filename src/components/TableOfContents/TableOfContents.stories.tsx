@@ -198,3 +198,27 @@ export const RotuloCustom: Story = {
   name: "Custom label",
   args: { label: "In this guide", defaultActiveId: "connections", scrollSpy: false },
 };
+
+const categories = [
+  { id: "cat-popular", label: "Most ordered" },
+  { id: "cat-burgers", label: "Burgers" },
+  { id: "cat-sides", label: "Sides" },
+  { id: "cat-desserts", label: "Desserts" },
+  { id: "cat-drinks", label: "Drinks" },
+];
+function RowDemo() {
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  return (
+    <div ref={setRoot} style={{ width: "min(360px, 100%)", height: 420, overflowY: "auto", border: "1px solid var(--line-soft)", borderRadius: "var(--radius-md)" }}>
+      <TableOfContents items={categories} label="Categories" orientation="horizontal" sticky root={root} rootMargin="-48px 0px -60% 0px" />
+      {categories.map((item) => (
+        <section key={item.id} id={item.id} style={{ padding: "var(--space-4)", minHeight: 260, scrollMarginBlockStart: 48 }}>
+          <h3 style={{ margin: 0 }}>{item.label}</h3>
+          <p style={{ color: "var(--ink-2)" }}>Dishes of this category.</p>
+        </section>
+      ))}
+    </div>
+  );
+}
+/** `orientation="horizontal"`: one row that scrolls sideways and sticks to the top, as the category bar of a menu on a phone. */
+export const Horizontal: Story = { name: "Horizontal", render: () => <RowDemo /> };

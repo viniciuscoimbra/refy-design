@@ -132,3 +132,49 @@ export function safeRegExp(source: unknown): RegExp | undefined {
     return undefined;
   }
 }
+
+// ── Peças que já existiam no refy ───────────────────────────────────────────────────────────────────
+
+/** Lista de números do JSON; o que não é número finito sai. */
+export const numberList = (value: unknown): number[] => (Array.isArray(value) ? value.filter((n): n is number => typeof n === "number" && Number.isFinite(n)) : []);
+
+/** O formato do Intl do JSON como função de texto (formatY, formatValue), na língua do aparelho. */
+export function numberFormatter(format: unknown): ((value: number) => string) | undefined {
+  const options = safeNumberFormat(format);
+  if (!options) return undefined;
+  const intl = new Intl.NumberFormat(undefined, options);
+  return (value: number) => intl.format(value);
+}
+
+export type TableRow = Record<string, string | number | boolean | null>;
+
+export interface TableColumnData {
+  key: string;
+  header: string;
+  align?: "left" | "right" | "num";
+  sortable?: boolean;
+  filterable?: boolean;
+  format?: unknown;
+}
+
+/** Colunas da Table: a célula mostra `row[key]`, número no formato da coluna; ordena pelo valor cru. */
+export function tableColumns(value: unknown) {
+  return objectList<TableColumnData>(value).map(({ format, ...column }) => {
+    const formatNumber = numberFormatter(format);
+    const cellText = (row: TableRow) => {
+      const cell = row?.[column.key];
+      if (cell === null || cell === undefined) return "";
+      if (typeof cell === "number") return formatNumber ? formatNumber(cell) : String(cell);
+      return String(cell);
+    };
+    return {
+      ...column,
+      cell: cellText,
+      sortValue: (row: TableRow) => {
+        const cell = row?.[column.key];
+        return typeof cell === "number" || typeof cell === "string" ? cell : cell === null || cell === undefined ? null : String(cell);
+      },
+      filterValue: cellText,
+    };
+  });
+}

@@ -1,0 +1,91 @@
+.page {
+  display: grid;
+  max-width: 480px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-6);
+  color: var(--ink-1);
+}
+.receipt {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.header {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-block-end: var(--space-2);
+  border-radius: 50%;
+  background: var(--good-soft);
+  color: var(--good-ink);
+}
+.icon svg {
+  width: 28px;
+  height: 28px;
+}
+.header[data-state="scheduled"] .icon {
+  background: var(--info-soft);
+  color: var(--info-ink);
+}
+.header[data-state="review"] .icon {
+  background: var(--weak-soft);
+  color: var(--weak-ink);
+}
+.title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  letter-spacing: 0.06em;
+}
+.amount {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.when,
+.zone {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.zone {
+  font-size: var(--text-xs);
+}
+.reviewNote {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+.notice {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.notice:empty {
+  display: none;
+}

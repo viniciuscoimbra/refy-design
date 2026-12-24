@@ -1421,6 +1421,8 @@
   --mini-player-shadow: initial;
   --mini-player-track-color: initial;
   --mini-player-z: initial;
+  --modifier-group-image-size: initial;
+  --modifier-group-row-height: initial;
   --multiselect-input-min-width: initial;
   --navigation-active-indicator-width: initial;
   --navigation-hit-height: initial;

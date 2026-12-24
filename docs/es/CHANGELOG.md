@@ -6,6 +6,29 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.23.0] - 2026-12-24
+
+Mobile: `@refy-design/mobile` pasa a la 1.13.0 con `ModifierGroup` (la 1.12.0 está solo en la etiqueta pública 1.22.0, que no llegó a npm), y `@refy-design/a2ui` pasa a la 0.5.0 con las 16 piezas nuevas.
+
+### Añadido
+
+- `ModifierGroup` (Moléculas): adicionales de un producto del menú, como en las apps de delivery. Un grupo por pregunta con la regla bajo el nombre ("Obligatorio · elige 1", "Elige hasta 2 · 2 gratis"); radios, casillas o contadores de cantidad salen de `min`, `max` y el `max` de cada opción. Las opciones agotadas reciben el foco pero no se pueden elegir, una opción elegida puede abrir grupos dentro y `freeCount` deja gratis las unidades más baratas. Funciones puras dan a la pantalla el precio de los extras y los grupos obligatorios que faltan. Misma API en `@refy-design/mobile`. Beta: la prueba con IA aún no se midió.
+- Template "Producto con adicionales" (`menu-item-01`, Tienda): obligatorios primero, total con extras por la cantidad, y Agregar se desplaza al primer grupo con problema y pone el foco allí. Estados cargando y agotado.
+- `TableOfContents`: `orientation="horizontal"` convierte el riel en una franja que se desplaza de lado, queda fija arriba con `sticky` y trae la sección activa a la vista, como la barra de categorías de un menú en el celular. Mismo scrollspy y `aria-current="location"`. Solo en la web, como antes. Vuelve a Beta, porque la API cambió.
+- Template "Pix" (`pix-01`, Cuenta): enviar un Pix como pide el Banco Central de Brasil, con un solo campo para cualquier clave, quien recibe con nombre completo y CPF enmascarado y sin sucursal ni cuenta, revisión que puede programar, contraseña o biometría y los textos de error del Banco Central; saldo insuficiente solo al final.
+- Template "Comprobante Pix" (`pix-receipt-01`, Cuenta): confirmado, programado o en análisis, con quien pagó y quien recibió, monto, descripción, el EndToEndID con botón de copiar y la hora con segundos en hora de Brasilia. Solo el botón Compartir.
+- Template "Menú de la tienda" (`menu-01`, Tienda): portada de la tienda, búsqueda, una sección por categoría y la bolsa en el pie; las categorías son un riel lateral en pantalla ancha y una franja fija en el celular. La categoría agotada desaparece; búsqueda vacía, tienda cerrada y carga tienen su propio estado.
+- A2UI: `@refy-design/a2ui` suma 16 piezas de 12 familias que ya existen en la web y en el móvil: Stat, LineChart, AreaChart, BarChart, DonutChart, Sparkline, Avatar, GeoAreaPicker, Rating, KeyValueList, EntityCard, ProgressBar, Table, DeliveryTracker, ImageGallery e InstallmentPicker, con el mismo JSON en ambos. Lo que el componente recibe como función pasa a ser dato: los gráficos y las columnas de Table reciben `format`, opciones de `Intl.NumberFormat`; el clic en una fila de Table guarda el id de la fila en `selected` y envía `action`; cada acción de EntityCard es `{label, action}`; los slots `chart` de Stat y `map` de GeoAreaPicker reciben el id de otra pieza. Rating, InstallmentPicker y GeoAreaPicker guardan la elección con `{"@path"}`.
+- Docs: `PaymentCardInput` queda fuera del catálogo A2UI porque el número y el CVC de la tarjeta no pueden pasar por el modelo de datos del agente; su ficha (en portugués, inglés y español) y el README del paquete lo dicen e indican en su lugar la acción "Pagar con tarjeta": un `Button` con un evento que la app maneja abriendo su propio campo de tarjeta.
+
+### Cambiado
+
+- Publicación: el sitio solo sube cuando npm ya sirve la misma versión. `promote.mjs publicar` ahora solo envía; `promote.mjs site X` comprueba `npm view @refy-design/web@X` antes del despliegue, y el mismo comando con una versión anterior devuelve el sitio a ella.
+
+### Corregido
+
+- 1.22.0 no llegó a npm: en el CI público, que ejecuta Chromium en Linux sin GPU, el tema Vidrio vuelve a dibujar la vista previa cuando la ventana de la prueba crece y traba la página por segundos, y las pruebas de bento-01 agotaron su espera de 5 s. Las pruebas ahora agrandan la ventana antes de esperar y aguardan a que la página se calme; la corrección en el propio tema Vidrio llega en una versión posterior. Todo lo de la 1.22.0 (web) y del mobile 1.12.0 está en la 1.23.0 y en el mobile 1.13.0.
+
 ## [1.22.0] - 2026-12-23
 
 Mobile: `@refy-design/mobile` acompaña en la 1.12.0 con los cambios de esta versión que valen en el celular (las mismas props de la web donde existen allí), y `@refy-design/a2ui` se queda en 0.4.0.

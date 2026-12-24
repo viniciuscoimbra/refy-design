@@ -1,0 +1,70 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 560px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-6);
+  color: var(--ink-1);
+}
+.header {
+  display: grid;
+  gap: var(--space-1);
+}
+.eyebrow {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  line-height: 1.2;
+}
+.step {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.stepTitle {
+  margin: 0;
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semi);
+}
+.stepTitle:focus {
+  outline: none;
+}
+.lookup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.lookupText {
+  display: grid;
+  flex: 1;
+  gap: var(--space-2);
+}
+.balance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

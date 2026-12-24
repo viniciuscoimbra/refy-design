@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { axeSource } from "./support/axe";
+import { settled } from "./support/settled";
 // Fuso fixo: as datas da UptimeBar e o relógio falso do Countdown não mudam com a máquina.
 test.use({ screenshot: "off", trace: "off", timezoneId: "America/Sao_Paulo", locale: "en-US" });
 const axe = axeSource;
@@ -30,6 +31,7 @@ for (const mode of ["light", "dark"]) {
     await expect(timer).toHaveAccessibleName("Offer ends in 2 hours and 5 minutes");
     const clock = timer.locator('[aria-hidden="true"]').last();
     await expect(clock).toHaveText("02:05:09");
+    await settled(page);
     const width = await clock.evaluate((el) => el.getBoundingClientRect().width);
     await page.clock.runFor(1000);
     await expect(clock).toHaveText("02:05:08");
@@ -92,6 +94,8 @@ test("Countdown: plural pelo Intl.PluralRules em inglês, português e espanhol;
   const pt = timers.nth(1).locator("[data-unit]");
   await expect(pt).toHaveText(["01\ndia", "01\nhora", "01\nminuto", "01\nsegundo"], { useInnerText: true });
   // CLDR: em português 0 também é singular ("00 segundo"); 59 é plural.
+  // A largura de antes só vale com a fonte do tema carregada (ver tests/support/settled.ts).
+  await settled(page);
   const widths = await pt.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
   await page.clock.runFor(1000);
   await expect(pt.last()).toHaveText("00\nsegundo", { useInnerText: true });

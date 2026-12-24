@@ -23,6 +23,7 @@ import type { PaymentCardInputProps } from "../components/PaymentCardInput/Payme
 import type { QRCodeProps } from "../components/QRCode/QRCode";
 import type { CompareSliderProps } from "../components/CompareSlider/CompareSlider";
 import type { VariantPickerProps } from "../components/VariantPicker/VariantPicker";
+import type { ModifierGroupProps } from "../components/ModifierGroup/ModifierGroup";
 import type { InlineEditProps } from "../components/InlineEdit/InlineEdit";
 import type { RichTextEditorProps } from "../components/RichTextEditor/RichTextEditor";
 import type { SlashMenuProps } from "../components/SlashMenu/SlashMenu";
@@ -419,6 +420,7 @@ export type ContractConformance = [
   Expect<Equal<Pick<QRCodeProps, keyof C.QRCodeCoreProps>, C.QRCodeCoreProps>>,
   Expect<Equal<Pick<CompareSliderProps, keyof C.CompareSliderCoreProps>, C.CompareSliderCoreProps>>,
   Expect<Equal<Pick<VariantPickerProps, keyof C.VariantPickerCoreProps>, C.VariantPickerCoreProps>>,
+  Expect<Equal<Pick<ModifierGroupProps, keyof C.ModifierGroupCoreProps>, C.ModifierGroupCoreProps>>,
   Expect<Equal<Pick<InlineEditProps, keyof C.InlineEditCoreProps>, C.InlineEditCoreProps>>,
   Expect<Equal<Pick<RichTextEditorProps, keyof C.RichTextEditorCoreProps>, C.RichTextEditorCoreProps>>,
   Expect<Equal<Pick<SlashMenuProps, keyof C.SlashMenuCoreProps>, C.SlashMenuCoreProps>>,

@@ -320,6 +320,19 @@ uptimeBar: {
     after: "Depois",
     value: (before: string, beforeShare: number, after: string, afterShare: number) => `${before} ${beforeShare}%, ${after} ${afterShare}%`,
   },
+  modifierGroup: {
+    required: "Obrigatório",
+    optional: "Opcional",
+    choose: (min: number, max: number) =>
+      min > 0 && max === min ? `escolha ${min}` : min > 0 && Number.isFinite(max) ? `escolha de ${min} a ${max}` : min > 0 ? `escolha ao menos ${min}` : `Escolha até ${max}`,
+    free: (n: number) => (n === 1 ? "1 grátis" : `${n} grátis`),
+    included: "incluso",
+    soldOut: "esgotado",
+    limitReached: "Limite atingido",
+    option: (label: string, price: string, soldOut: boolean) => [label, price, soldOut ? "esgotado" : ""].filter(Boolean).join(", "),
+    missing: (label: string, min: number) => (min === 1 ? `Escolha uma opção em "${label}".` : `Escolha ${min} opções em "${label}".`),
+    tooMany: (label: string, max: number) => `Escolha até ${max} em "${label}".`,
+  },
   variantPicker: {
     soldOut: "esgotado",
     option: (label: string, soldOut: boolean, hint?: string) => [label, soldOut ? "esgotado" : "", hint ?? ""].filter(Boolean).join(", "),

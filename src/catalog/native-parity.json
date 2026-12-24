@@ -1,9 +1,9 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: existe no mobile sem seção no DIVERGENCIAS.md; com-divergencia: existe e tem seção; so-web: não existe no mobile.",
-  "mobileVersion": "1.12.0",
+  "mobileVersion": "1.13.0",
   "summary": {
     "igual": 13,
-    "com-divergencia": 147,
+    "com-divergencia": 148,
     "so-web": 19
   },
   "families": {
@@ -38,6 +38,7 @@
     "QRCode": "com-divergencia",
     "CompareSlider": "com-divergencia",
     "VariantPicker": "com-divergencia",
+    "ModifierGroup": "com-divergencia",
     "InlineEdit": "com-divergencia",
     "SetupChecklist": "com-divergencia",
     "AccessibilityPanel": "so-web",

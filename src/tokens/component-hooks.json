@@ -294,6 +294,8 @@
   "--mini-player-shadow",
   "--mini-player-track-color",
   "--mini-player-z",
+  "--modifier-group-image-size",
+  "--modifier-group-row-height",
   "--multiselect-input-min-width",
   "--navigation-active-indicator-width",
   "--navigation-hit-height",

@@ -1,9 +1,25 @@
 // As famílias da curadoria desenhadas com o @refy-design/mobile: o mesmo JSON de curated.ts, as
 // mesmas regras de curated-web.tsx (valor ligado com `setX`, depois a `action`).
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentProps, ComponentType, ReactNode } from "react";
 import { Image, View } from "react-native";
 import type { ComponentApi } from "@a2ui/web_core";
 import {
+  AreaChart,
+  Avatar,
+  BarChart,
+  DeliveryTracker,
+  DonutChart,
+  EntityCard,
+  GeoAreaPicker,
+  ImageGallery,
+  InstallmentPicker,
+  KeyValueList,
+  LineChart,
+  ProgressBar,
+  Rating,
+  Sparkline,
+  Stat,
+  Table,
   BulkActionBar,
   Calendar,
   CompareSlider,
@@ -59,6 +75,9 @@ import {
   formatDay,
   gridColumns,
   gridRowId,
+  numberFormatter,
+  numberList,
+  tableColumns,
   moveWeekEvent,
   numberOr,
   objectList,
@@ -71,7 +90,20 @@ import {
   toggleReaction,
   weekEvents,
 } from "./curated-data.js";
-import type { Props, ReactionData } from "./curated-data.js";
+import type { Props, ReactionData, TableRow } from "./curated-data.js";
+
+// Tipos dos itens tirados das próprias props do componente: valem igual na web e no celular.
+type Item<T> = T extends readonly (infer U)[] ? U : never;
+type BarChartItem = Item<ComponentProps<typeof BarChart>["items"]>;
+type DeliveryStage = Item<ComponentProps<typeof DeliveryTracker>["stages"]>;
+type DeliveryMapData = NonNullable<ComponentProps<typeof DeliveryTracker>["map"]>;
+type DonutSegment = Item<NonNullable<ComponentProps<typeof DonutChart>["segments"]>>;
+type GalleryImage = Item<ComponentProps<typeof ImageGallery>["images"]>;
+type GeoNeighborhood = Item<ComponentProps<typeof GeoAreaPicker>["neighborhoods"]>;
+type InstallmentOption = Item<NonNullable<ComponentProps<typeof InstallmentPicker>["options"]>>;
+type KeyValueItem = Item<ComponentProps<typeof KeyValueList>["items"]>;
+type LineSeries = Item<NonNullable<ComponentProps<typeof LineChart>["series"]>>;
+type StatDelta = NonNullable<ComponentProps<typeof Stat>["delta"]>;
 
 type BuildChild = (id: string, basePath?: string) => ReactNode;
 type Render = ComponentType<{ props: Props; buildChild: BuildChild }>;
@@ -94,6 +126,26 @@ const image = (url: unknown, description: unknown) => (
     style={{ width: "100%", height: "100%" }}
   />
 );
+
+/** Props comuns do LineChart e do AreaChart: o formato do Intl vira `formatY`. */
+function lineChartProps(p: Props) {
+  return {
+    title: text(p.title),
+    showTitle: p.showTitle,
+    data: Array.isArray(p.data) ? numberList(p.data) : undefined,
+    series: Array.isArray(p.series) ? objectList<LineSeries>(p.series) : undefined,
+    xLabels: Array.isArray(p.xLabels) ? stringList(p.xLabels) : undefined,
+    pointLabels: Array.isArray(p.pointLabels) ? stringList(p.pointLabels) : undefined,
+    yTitle: p.yTitle,
+    xTitle: p.xTitle,
+    formatY: numberFormatter(p.format),
+    max: p.max,
+    showLegend: p.showLegend,
+    stacked: p.stacked,
+    curve: p.curve,
+    label: text(p.label),
+  };
+}
 
 /** As peças nativas da curadoria, no formato do catálogo nativo (API do A2UI + `render`). */
 export function createCuratedNativeComponents(basic: BasicApis) {
@@ -447,6 +499,140 @@ export function createCuratedNativeComponents(basic: BasicApis) {
         readOnly={p.readOnly === true}
       />
     )),
-    impl(a.PresenceAvatarsApi, (p) => <PresenceAvatars people={objectList<PresencePerson>(p.people)} max={p.max} size={p.size} label={optionalText(p.label)} />),
+    impl(a.PresenceAvatarsApi, (p) => <PresenceAvatars people={objectList<PresencePerson>(p.people)} max={p.max} size={p.size} label={optionalText(p.label)} />),    // Peças que já existiam no refy: os mesmos dados na web e no celular.
+    impl(a.StatApi, (p, buildChild) => (
+      <Stat
+        label={text(p.label)}
+        value={text(p.value)}
+        unit={optionalText(p.unit)}
+        description={optionalText(p.description)}
+        delta={p.delta && typeof p.delta === "object" ? (p.delta as StatDelta) : undefined}
+        chart={typeof p.chart === "string" && p.chart ? buildChild(p.chart) : undefined}
+        size={p.size}
+      />
+    )),
+    impl(a.LineChartApi, (p) => <LineChart {...lineChartProps(p)} area={p.area} />),
+    impl(a.AreaChartApi, (p) => <AreaChart {...lineChartProps(p)} />),
+    impl(a.BarChartApi, (p) => (
+      <BarChart title={text(p.title)} showTitle={p.showTitle} items={objectList<BarChartItem>(p.items)} formatValue={numberFormatter(p.format)} valueTitle={p.valueTitle} label={text(p.label)} />
+    )),
+    impl(a.DonutChartApi, (p) => (
+      <DonutChart
+        value={numberOr(p.value) ?? undefined}
+        segments={Array.isArray(p.segments) ? objectList<DonutSegment>(p.segments) : undefined}
+        centerLabel={p.centerLabel}
+        caption={p.caption}
+        showLegend={p.showLegend}
+        formatValue={numberFormatter(p.format)}
+        size={p.size}
+        label={text(p.label)}
+      />
+    )),
+    impl(a.SparklineApi, (p) => <Sparkline data={numberList(p.data)} tone={p.tone} width={p.width} height={p.height} label={text(p.label)} />),
+    impl(a.AvatarApi, (p) => <Avatar initials={optionalText(p.initials)} src={optionalText(p.src) || undefined} alt={optionalText(p.alt)} size={p.size} shape={p.shape} seed={p.seed} />),
+    impl(a.GeoAreaPickerApi, (p, buildChild) => (
+      <GeoAreaPicker
+        neighborhoods={objectList<GeoNeighborhood>(p.neighborhoods)}
+        baseId={text(p.baseId)}
+        radius={numberOr(p.radius) ?? undefined}
+        minRadius={p.minRadius}
+        maxRadius={p.maxRadius}
+        radiusStep={p.radiusStep}
+        onRadiusChange={(radius) => after(p, () => p.setRadius?.(radius))}
+        includedIds={Array.isArray(p.includedIds) ? stringList(p.includedIds) : undefined}
+        onIncludedIdsChange={(ids) => after(p, () => p.setIncludedIds?.(ids))}
+        map={typeof p.map === "string" && p.map ? buildChild(p.map) : undefined}
+        mapLabel={p.mapLabel}
+        error={optionalText(p.error)}
+      />
+    )),
+    impl(a.RatingApi, (p) => (
+      <Rating
+        label={text(p.label)}
+        value={numberOr(p.value) ?? undefined}
+        onChange={p.readOnly ? undefined : (value) => after(p, () => p.setValue?.(value))}
+        max={p.max}
+        readOnly={p.readOnly}
+        count={p.count}
+        showValue={p.showValue}
+        showLabel={p.showLabel}
+        size={p.size}
+        disabled={p.disabled === true}
+      />
+    )),
+    impl(a.KeyValueListApi, (p) => <KeyValueList items={objectList<KeyValueItem>(p.items)} layout={p.layout} dividers={p.dividers} title={optionalText(p.title)} />),
+    impl(a.EntityCardApi, (p) => (
+      <EntityCard
+        title={text(p.title)}
+        subtitle={optionalText(p.subtitle)}
+        category={optionalText(p.category)}
+        description={optionalText(p.description)}
+        image={optionalText(p.image) || undefined}
+        imageAlt={optionalText(p.imageAlt)}
+        price={optionalText(p.price)}
+        meta={optionalText(p.meta)}
+        badge={p.badge}
+        badgeTone={p.badgeTone}
+        rating={p.rating}
+        actions={Array.isArray(p.actions) ? objectList<{ label: string; action?: () => void }>(p.actions).map((item) => ({ label: item.label, onClick: () => void item.action?.() })) : undefined}
+        layout={p.layout}
+      />
+    )),
+    impl(a.ProgressBarApi, (p) => (
+      <ProgressBar value={numberOr(p.value) ?? undefined} tone={p.tone} size={p.size} indeterminate={p.indeterminate} accessibilityLabel={optionalText(p.label)} />
+    )),
+    impl(a.TableApi, (p) => {
+      const clickable = typeof p.action === "function" || p.selected !== undefined;
+      const rowId = gridRowId(p.rowKey);
+      const rows = objectList<TableRow>(p.rows);
+      return (
+        <Table<TableRow>
+          columns={tableColumns(p.columns)}
+          rows={rows}
+          rowKey={rowId}
+          onRowClick={clickable ? (row) => after(p, () => p.setSelected?.(rowId(row, rows.indexOf(row)))) : undefined}
+          caption={optionalText(p.caption)}
+          empty={optionalText(p.empty)}
+          searchable={p.searchable}
+          searchPlaceholder={p.searchPlaceholder}
+          loading={p.loading === true}
+          error={optionalText(p.error)}
+          pagination={p.pageSize ? { pageSize: p.pageSize } : undefined}
+        />
+      );
+    }),
+    impl(a.DeliveryTrackerApi, (p) => (
+      <DeliveryTracker
+        stages={objectList<DeliveryStage>(p.stages)}
+        current={text(p.current)}
+        status={p.status}
+        eta={p.eta}
+        note={optionalText(p.note)}
+        map={p.map as DeliveryMapData | undefined}
+        onMarkerSelect={typeof p.action === "function" || p.marker !== undefined ? (marker) => after(p, () => p.setMarker?.(marker)) : undefined}
+        label={optionalText(p.label)}
+        locale={p.locale}
+        timeZone={p.timeZone}
+      />
+    )),
+    impl(a.ImageGalleryApi, (p) => (
+      <ImageGallery images={objectList<GalleryImage>(p.images)} label={text(p.label)} columns={p.columns} aspectRatio={p.aspectRatio} viewer={p.viewer} layout={p.layout} />
+    )),
+    impl(a.InstallmentPickerApi, (p) => (
+      <InstallmentPicker
+        label={optionalText(p.label)}
+        options={Array.isArray(p.options) ? objectList<InstallmentOption>(p.options) : undefined}
+        amount={p.amount}
+        monthlyRate={p.monthlyRate}
+        maxInstallments={p.maxInstallments}
+        interestFreeUpTo={p.interestFreeUpTo}
+        minInstallmentAmount={p.minInstallmentAmount}
+        currency={p.currency}
+        value={numberOr(p.value)}
+        onChange={(count) => after(p, () => p.setValue?.(count))}
+        variant={p.variant}
+        disabled={p.disabled === true}
+      />
+    )),
   ];
 }

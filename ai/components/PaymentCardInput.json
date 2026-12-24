@@ -6,7 +6,8 @@
       "Use it on a checkout page for card number, expiry and security code. Read `complete` and the digits in `onChange`, and hand them to your payment provider's tokenization; the component stores nothing, calls nothing and its inputs have no `name`, so a form does not post them.",
       "The brand comes from the first digits and sets the grouping (Amex 4-6-5) and the code length (Amex 4 digits). Luhn and the expiry date are checked on the device; errors appear only after leaving a field.",
       "Add `showName` when your provider asks for the name on the card. Put the amount and the pay button outside, and show the provider's refusal in `error`.",
-      "In stories and tests, use only public test numbers such as 4242 4242 4242 4242."
+      "In stories and tests, use only public test numbers such as 4242 4242 4242 4242.",
+      "It stays out of the A2UI catalog: the card number and CVC never go through the agent's data model. For an agent screen, use a \"Pay with card\" action instead: an A2UI `Button` with an event your app handles by opening this field in its own screen."
     ],
     "alternatives": [
       "A one-time code sent by SMS or e-mail: Otp.",

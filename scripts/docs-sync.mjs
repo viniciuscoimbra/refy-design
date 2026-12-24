@@ -65,7 +65,10 @@ export async function computeFacts(root = process.cwd()) {
   const snippets = readdirSync(docsDir).filter(f => f.endsWith('.json'))
     .reduce((sum, f) => sum + (JSON.parse(readFileSync(join(docsDir, f), 'utf8')).examples?.length ?? 0), 0);
   const versions = readJson(root, 'src/catalog/versions.json');
-  const previous = versions.releases.map(r => r.version).find(v => v !== web.version) ?? null;
+  // O MCP remoto embute a anterior que o npm tem (workers/mcp/build.mjs): versão com tag que não
+  // chegou ao npm (src/catalog/npm-unpublished.json, ex.: 1.22.0) não conta.
+  const unpublished = new Set(readJson(root, 'src/catalog/npm-unpublished.json').web);
+  const previous = versions.releases.map(r => r.version).find(v => v !== web.version && !unpublished.has(v)) ?? null;
   const locales = readText(root, 'src/pages/RefySitePage/i18n.tsx').match(/export const locales[^=]*=\s*\[([^\]]+)\]/)[1]
     .match(/"([a-z]{2})"/g).map(s => s.slice(1, -1));
   const plugins = {};

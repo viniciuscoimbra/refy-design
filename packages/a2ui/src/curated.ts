@@ -1,4 +1,6 @@
-// Peças das famílias da curadoria (lotes 1 a 4 e 6) no catálogo A2UI do refy: só o contrato JSON, sem
+// Peças das famílias da curadoria (lotes 1 a 4 e 6) e de 12 famílias que já existiam na web e no
+// celular (Stat, gráficos, Avatar, GeoAreaPicker, Rating, KeyValueList, EntityCard, ProgressBar, Table,
+// DeliveryTracker, ImageGallery, InstallmentPicker) no catálogo A2UI do refy: só o contrato JSON, sem
 // React e sem DOM. A web (catalog.tsx), o React Native (native.tsx) e o validador do servidor
 // (definition.ts) leem as mesmas APIs, então o agente manda o mesmo JSON para os três.
 //
@@ -7,7 +9,8 @@
 // do web_core liga os valores ao modelo de dados e cria `setX` para os campos, como no TextField.
 //
 // Ficaram de fora as famílias que só funcionam com callback de código ou estado do app: PaymentCardInput
-// (número de cartão não passa pelo modelo de dados do agente), StoryViewer (tela cheia com tempo e
+// (número de cartão não passa pelo modelo de dados do agente; no lugar, um Button com evento que o app
+// trata e abre o campo dele, a ação "Pagar com cartão"), StoryViewer (tela cheia com tempo e
 // mídia), BottomNav (ícone obrigatório por item e navegação do app), CommentThread (responder, editar
 // e apagar pedem identidade e estado do app), VirtualList (renderItem e milhares de linhas) e
 // ImageCropper (o resultado útil é o arquivo recortado, feito por código do app).
@@ -586,6 +589,277 @@ export function createCuratedApis(basic: BasicApis) {
     label: str("Accessible name of the group.").optional(),
   });
 
+  // ── Peças que já existiam no refy (web e celular) e entram no catálogo ──────────────────────────────
+  // Função e nó React do componente viram dado: formatY/formatValue viram um formato do Intl, a célula
+  // da Table vira coluna com chave e formato, o slot vira id de outra peça e o clique vira `action`.
+
+  const Child = unwrap(shape(basic.ButtonApi).child);
+  const child = (text: string) => ref(Child, text);
+  const NumberFormatSchema = z
+    .object({
+      style: z.enum(["decimal", "currency", "percent", "unit"]).optional(),
+      currency: z
+        .string()
+        .regex(/^[A-Z]{3}$/)
+        .optional(),
+      unit: z.string().optional().describe('Unit for style "unit", as Intl names it: "kilometer", "megabyte".'),
+      notation: z.enum(["standard", "compact"]).optional(),
+      minimumFractionDigits: z.number().int().min(0).max(20).optional(),
+      maximumFractionDigits: z.number().int().min(0).max(20).optional(),
+    })
+    .strict()
+    .describe('Number format, as Intl.NumberFormat takes it: {"style": "currency", "currency": "BRL"}. In the device language.');
+  const chartTone = z.enum(["primary", "info", "warn", "critical"]);
+  const numbers = (text: string) => boundList(z.number(), text);
+
+  const StatApi = api("Stat", "A key number with its label, unit, short note and change (revenue, balance, usage).", {
+    label: str("Label above the number."),
+    value: str('The number as it should read, already formatted: "R$ 3.700" or "60 req/min".'),
+    unit: str('Smaller suffix after the value: "credits", "/ 2,500".').optional(),
+    description: str("Secondary line under the value.").optional(),
+    delta: z
+      .object({ value: z.string(), trend: z.enum(["up", "down"]), sentiment: z.enum(["positive", "negative", "neutral"]).optional() })
+      .strict()
+      .optional()
+      .describe('Change with arrow: {"value": "+12%", "trend": "up"}. Use sentiment "negative" when going up is bad (cost).'),
+    chart: child("Id of a small chart under the number, usually a Sparkline.").optional(),
+    size: z.enum(["sm", "md", "lg"]).optional(),
+  });
+
+  const lineChartProps = {
+    title: str("Chart title, also its accessible name."),
+    showTitle: z.boolean().optional(),
+    data: numbers('One series of values. Bind it with {"@path"} to update the chart.').optional(),
+    series: boundList(
+      z.object({ name: z.string(), data: z.array(z.number()), tone: chartTone.optional() }).strict(),
+      "Several named series [{name, data, tone?}]; use instead of data.",
+    ).optional(),
+    xLabels: z.array(z.string()).optional().describe("Labels of the x axis, one per value."),
+    pointLabels: z.array(z.string()).optional().describe("What a screen reader says for each point."),
+    yTitle: z.string().optional(),
+    xTitle: z.string().optional(),
+    format: NumberFormatSchema.optional(),
+    max: z.number().optional(),
+    showLegend: z.boolean().optional(),
+    stacked: z.boolean().optional(),
+    curve: z.enum(["smooth", "linear", "step"]).optional(),
+    label: str("Summary read by screen readers: what the chart shows and its trend."),
+  };
+
+  const LineChartApi = api("LineChart", "Values over time as a line, one or several series.", {
+    ...lineChartProps,
+    area: z.boolean().optional().describe("Fills the area under the line."),
+  });
+
+  const AreaChartApi = api("AreaChart", "Values over time as a filled area; stacked shows the parts of a total.", lineChartProps);
+
+  const BarChartApi = api("BarChart", "Compare values across categories as horizontal bars.", {
+    title: str("Chart title, also its accessible name."),
+    showTitle: z.boolean().optional(),
+    items: boundList(z.object({ label: z.string(), value: z.number(), tone: chartTone.optional() }).strict(), "Bars [{label, value, tone?}]."),
+    format: NumberFormatSchema.optional(),
+    valueTitle: z.string().optional(),
+    label: str("Summary read by screen readers."),
+  });
+
+  const DonutChartApi = api("DonutChart", "Share of a total as a ring: one value from 0 to 100 or several segments.", {
+    value: num("Percentage from 0 to 100, when there is one value.").optional(),
+    segments: boundList(
+      z.object({ value: z.number(), tone: z.enum(["primary", "info", "warn", "critical", "muted"]).optional(), label: z.string().optional() }).strict(),
+      "Segments [{value, tone?, label?}]; use instead of value.",
+    ).optional(),
+    centerLabel: z.string().optional(),
+    caption: z.string().optional(),
+    showLegend: z.boolean().optional(),
+    format: NumberFormatSchema.optional(),
+    size: z.number().positive().optional(),
+    label: str("Summary read by screen readers."),
+  });
+
+  const SparklineApi = api("Sparkline", "Tiny trend line without axes, next to a number.", {
+    data: numbers('The values. Bind it with {"@path"} to update.'),
+    tone: z.enum(["good", "bad"]).optional(),
+    width: z.number().positive().optional(),
+    height: z.number().positive().optional(),
+    label: str('What the trend means, read by screen readers: "Sales up 12% this week".'),
+  });
+
+  const AvatarApi = api("Avatar", "Photo or initials of a person, or the logo of a workspace.", {
+    initials: str("One or two letters, used when there is no photo.").optional(),
+    src: str("Photo URL; it wins over the initials.").optional(),
+    alt: str("Name of the person, read by screen readers.").optional(),
+    size: z.enum(["xs", "sm", "md", "lg", "xl"]).optional(),
+    shape: z.enum(["circle", "square"]).optional().describe("circle for a person, square for a workspace or logo."),
+    seed: z.string().optional().describe("Text that always gives the same background, such as the name."),
+  });
+
+  const GeoAreaPickerApi = api("GeoAreaPicker", "Pick an area around a place: a radius and the neighborhoods inside it.", {
+    neighborhoods: z
+      .array(z.object({ id: z.string(), label: z.string(), distance: z.number().min(0) }).strict())
+      .min(1)
+      .describe("Neighborhoods [{id, label, distance}], distance in km from the base."),
+    baseId: z.string().describe("Id of the base neighborhood, always included."),
+    radius: num('Radius in km. Bind it with {"@path"} so the change goes to the data model.').optional(),
+    minRadius: z.number().positive().optional(),
+    maxRadius: z.number().positive().optional(),
+    radiusStep: z.number().positive().optional(),
+    includedIds: list('Ids of the included neighborhoods. Bind it with {"@path"}.').optional(),
+    map: child("Id of the map picture, usually an Image the app drew. Without it there is no map.").optional(),
+    mapLabel: z.string().optional(),
+    error: str("Error message under the picker.").optional(),
+    action: action("Sent after the radius or the neighborhoods change.").optional(),
+  });
+
+  const RatingApi = api("Rating", "Stars from 0 to max: show a score, or let the person rate.", {
+    label: str('Accessible name: "Restaurant rating", "Your rating".'),
+    value: num('The rating. Read-only accepts 4.5; picking uses whole stars. Bind it with {"@path"} to read the choice.').optional(),
+    max: z.number().int().positive().optional(),
+    readOnly: z.boolean().optional(),
+    count: z.number().int().min(0).optional().describe("Number of reviews, shown alongside."),
+    showValue: z.boolean().optional(),
+    showLabel: z.boolean().optional(),
+    size: z.enum(["sm", "md", "lg"]).optional(),
+    disabled: bool("Turns picking off.").optional(),
+    action: action("Sent after the person picks a rating.").optional(),
+  });
+
+  const KeyValueListApi = api("KeyValueList", "Label and value pairs: order summary, receipt, details of a record.", {
+    items: boundList(
+      z.object({ id: z.string().optional(), label: z.string(), value: z.string(), hint: z.string().optional() }).strict(),
+      "Pairs [{label, value, hint?, id?}].",
+    ),
+    layout: z.enum(["rows", "columns"]).optional(),
+    dividers: z.boolean().optional(),
+    title: str("Heading above the pairs, which also names the list.").optional(),
+  });
+
+  const EntityCardApi = api("EntityCard", "Card of a product, place, person or listing: photo, title, price, rating and actions.", {
+    title: str("Name of the item."),
+    subtitle: str("Line under the title.").optional(),
+    category: str("Small label above the title.").optional(),
+    description: str("Short description.").optional(),
+    image: str("Photo URL.").optional(),
+    imageAlt: str("Alternative text of the photo; empty when decorative.").optional(),
+    price: str('Price as it should read: "R$ 89".').optional(),
+    meta: str('Short line of details: "2 bedrooms · 60 m²".').optional(),
+    badge: z.string().optional(),
+    badgeTone: z.enum(["success", "info", "warn", "danger", "neutral"]).optional(),
+    rating: z.object({ value: z.number().min(0).max(5), count: z.number().int().min(0).optional() }).strict().optional(),
+    actions: z
+      .array(z.object({ label: z.string(), action: ActionRef }).strict())
+      .max(3)
+      .optional()
+      .describe("Up to three actions; the first is the main one. Each sends its own event (a link is an event the app opens)."),
+    layout: z.enum(["vertical", "horizontal"]).optional(),
+  });
+
+  const ProgressBarApi = api("ProgressBar", "Progress from 0 to 100, or loading without a known end.", {
+    value: num("From 0 to 100. Ignored when indeterminate.").optional(),
+    tone: z.enum(["primary", "neutral", "warn", "critical"]).optional(),
+    size: z.enum(["sm", "md"]).optional(),
+    indeterminate: z.boolean().optional(),
+    label: str('What is progressing, read by screen readers: "Upload".').optional(),
+  });
+
+  const tableCell = z.union([z.string(), z.number(), z.boolean(), z.null()]);
+  const TableApi = api("Table", "Read-only data table with search, column filters, sorting and pages.", {
+    caption: str("Accessible name of the table.").optional(),
+    columns: z
+      .array(
+        z
+          .object({
+            key: z.string(),
+            header: z.string(),
+            align: z.enum(["left", "right", "num"]).optional(),
+            sortable: z.boolean().optional(),
+            filterable: z.boolean().optional(),
+            format: NumberFormatSchema.optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .describe("Columns [{key, header, align?, sortable?, filterable?, format?}]; the cell shows row[key], numbers in format."),
+    rows: boundList(z.record(z.string(), tableCell), "Rows as objects keyed by column key."),
+    rowKey: z.string().optional().describe('Field with the row id. Default "id"; without it, the position.'),
+    selected: str('Id of the clicked row. Bind it with {"@path"} to read it.').optional(),
+    action: action("Sent after a row is clicked; the rows become buttons.").optional(),
+    searchable: z.boolean().optional(),
+    searchPlaceholder: z.string().optional(),
+    empty: str("Shown when there are no rows.").optional(),
+    loading: bool("Shows skeleton rows.").optional(),
+    error: str("Error message instead of the rows.").optional(),
+    pageSize: z.number().int().positive().optional().describe("Rows per page; without it, no pages."),
+  });
+
+  const coordinate = z.tuple([z.number(), z.number()]).describe("[longitude, latitude] in degrees.");
+  const DeliveryTrackerApi = api("DeliveryTracker", "Delivery tracking: stages with times, arrival window and an optional map.", {
+    stages: z
+      .array(z.object({ id: z.string(), label: z.string().optional(), time: z.string().optional() }).strict())
+      .min(1)
+      .describe('Stages in order [{id, label?, time?}]; time is ISO 8601. Ids placed, preparing, out-for-delivery, arriving and delivered get a ready label.'),
+    current: str("Id of the stage the delivery is in now."),
+    status: z.enum(["active", "delayed", "cancelled", "delivered"]).optional(),
+    eta: z.object({ from: z.string(), to: z.string() }).strict().optional().describe("Arrival window, ISO 8601."),
+    note: str("Short reason under the headline, such as why it is late.").optional(),
+    map: z
+      .object({
+        destination: coordinate,
+        courier: coordinate.optional(),
+        route: z.array(coordinate).optional(),
+        destinationLabel: z.string().optional(),
+        courierLabel: z.string().optional(),
+      })
+      .strict()
+      .optional()
+      .describe("Map data; the component fetches nothing."),
+    marker: str('Marker the person pressed, "courier" or "destination". Bind it with {"@path"}.').optional(),
+    action: action("Sent after a map marker is pressed.").optional(),
+    label: str("Accessible name of the tracker.").optional(),
+    locale: z.string().optional(),
+    timeZone: z.string().optional().describe('IANA zone of the hours: "America/Sao_Paulo".'),
+  });
+
+  const ImageGalleryApi = api("ImageGallery", "Photos in a grid that open full screen with previous and next.", {
+    images: boundList(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }).strict(), "Photos [{src, alt, caption?}]; alt is required."),
+    label: str("Accessible name of the gallery."),
+    columns: z.union([z.literal(2), z.literal(3), z.literal(4)]).optional(),
+    aspectRatio: z.number().positive().optional(),
+    viewer: z.boolean().optional(),
+    layout: z.enum(["grid", "featured"]).optional(),
+  });
+
+  const InstallmentPickerApi = api("InstallmentPicker", 'Pick how many installments to split a price into: "12x de R$ 41,58 sem juros".', {
+    label: str("Name of the group.").optional(),
+    options: z
+      .array(
+        z
+          .object({
+            count: z.number().int().positive(),
+            amount: z.number().min(0),
+            firstAmount: z.number().min(0).optional(),
+            total: z.number().min(0).optional(),
+            rate: z.number().min(0).optional(),
+            disabled: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .optional()
+      .describe("Ready options from the payment provider [{count, amount, ...}]; when given, amount and the rates are ignored."),
+    amount: z.number().min(0).optional().describe("Amount to split, in currency units (41.58, not cents)."),
+    monthlyRate: z.number().min(0).optional(),
+    maxInstallments: z.number().int().positive().optional(),
+    interestFreeUpTo: z.number().int().positive().optional(),
+    minInstallmentAmount: z.number().min(0).optional(),
+    currency: z
+      .string()
+      .regex(/^[A-Z]{3}$/)
+      .optional(),
+    value: num('Chosen number of installments. Bind it with {"@path"} to read the choice.').optional(),
+    variant: z.enum(["list", "compact"]).optional(),
+    disabled: bool("Turns the whole group off.").optional(),
+    action: action("Sent after the person picks an option.").optional(),
+  });
+
   return {
     NumberInputApi,
     TreeViewApi,
@@ -618,12 +892,29 @@ export function createCuratedApis(basic: BasicApis) {
     LogViewerApi,
     KeyValueEditorApi,
     PresenceAvatarsApi,
+    StatApi,
+    LineChartApi,
+    AreaChartApi,
+    BarChartApi,
+    DonutChartApi,
+    SparklineApi,
+    AvatarApi,
+    GeoAreaPickerApi,
+    RatingApi,
+    KeyValueListApi,
+    EntityCardApi,
+    ProgressBarApi,
+    TableApi,
+    DeliveryTrackerApi,
+    ImageGalleryApi,
+    InstallmentPickerApi,
   };
 }
 
 /** Famílias da curadoria que não entram no catálogo, e por quê. */
 export const REFY_CURATED_LEFT_OUT = {
-  PaymentCardInput: "card number and CVC must not go through the agent's data model",
+  PaymentCardInput:
+    "card number and CVC must not go through the agent's data model; use a Button whose event the app handles to open its own card field (\"Pay with card\")",
   StoryViewer: "full-screen player with timers, media and open/close state owned by the app",
   BottomNav: "every item needs an icon and it is the app's own navigation, not agent content",
   CommentThread: "reply, edit and delete need the signed-in user and app state",

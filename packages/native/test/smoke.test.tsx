@@ -2544,3 +2544,46 @@ test("WizardStepper: uma marca de progresso, compacto com Etapa i de n, próxima
   const review = tree.root.findAll((node) => node.props.accessibilityLabel === "Revisão, indisponível" && node.props.accessibilityState)[0];
   expect(review.props.accessibilityState.disabled).toBe(true);
 });
+
+test("ModifierGroup troca no rádio, trava esgotada, abre o grupo de dentro, conta grátis e as regras são cópia idêntica da web", () => {
+  const { ModifierGroup, modifierRule, modifiersPrice, validateModifiers } = require("../src");
+  const { readFileSync } = require("node:fs");
+  const { join } = require("node:path");
+  expect(readFileSync(join(__dirname, "../src/pure/modifiers.ts"), "utf8")).toBe(readFileSync(join(__dirname, "../../../src/components/ModifierGroup/modifiers.ts"), "utf8"));
+  expect(modifierRule({ min: 1, max: 1 })).toBe("Obrigatório · escolha 1");
+  expect(modifierRule({ max: 2, freeCount: 1 })).toBe("Escolha até 2 · 1 grátis");
+  expect(modifierRule({})).toBe("Opcional");
+  const side = {
+    id: "side",
+    label: "Acompanhamento",
+    min: 1,
+    max: 1,
+    options: [
+      { id: "salada", label: "Salada" },
+      { id: "fritas", label: "Fritas", price: 0, groups: [{ id: "molho", label: "Molho", min: 1, max: 1, options: [{ id: "ketchup", label: "Ketchup" }, { id: "picante", label: "Picante", price: 2 }] }] },
+      { id: "aneis", label: "Anéis de cebola", price: 6, soldOut: true },
+    ],
+  };
+  const changes: object[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><ModifierGroup {...side} onChange={(v: object) => changes.push(v)} /></RefyProvider>); });
+  const radios = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "radio");
+  expect(radios().map((r) => r.props.accessibilityLabel)).toEqual(["Salada", "Fritas", "Anéis de cebola, + R$\u00a06,00, esgotado"]);
+  expect(radios()[2].props.accessibilityState.disabled).toBe(true);
+  act(() => { radios()[2].props.onClick({}); });
+  expect(changes).toEqual([]);
+  act(() => { radios()[1].props.onClick({}); });
+  expect(changes).toEqual([{ fritas: 1 }]);
+  // O grupo de dentro abriu: mais dois rádios; escolher salada apaga o molho junto.
+  expect(radios().map((r) => r.props.accessibilityLabel)).toContain("Picante, + R$\u00a02,00");
+  act(() => { radios().find((r) => r.props.accessibilityLabel === "Picante, + R$\u00a02,00")!.props.onClick({}); });
+  expect(changes.at(-1)).toEqual({ fritas: 1, picante: 1 });
+  act(() => { radios()[0].props.onClick({}); });
+  expect(changes.at(-1)).toEqual({ salada: 1 });
+  expect(validateModifiers([side], { fritas: 1 }).map((i: { groupId: string }) => i.groupId)).toEqual(["molho"]);
+  const sauces = { id: "s", label: "Molhos", max: 4, freeCount: 2, options: [{ id: "a", label: "A", price: 1, max: 2 }, { id: "b", label: "B", price: 2, max: 2 }] };
+  expect(modifiersPrice([sauces], { a: 2, b: 2 })).toBe(4);
+  act(() => { tree.update(<RefyProvider><ModifierGroup {...sauces} /></RefyProvider>); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "adjustable").length + tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button").length).toBeGreaterThan(0);
+  act(() => { tree.unmount(); });
+});

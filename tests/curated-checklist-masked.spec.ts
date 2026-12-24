@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 import { axeSource } from "./support/axe";
+import { settled } from "./support/settled";
 test.use({ screenshot: "off", trace: "off" });
 const axe = axeSource;
 const story = (page: Page, id: string, mode = "light") =>
@@ -165,6 +166,7 @@ for (const mode of ["light", "dark"]) {
     const hiddenText = await root.evaluate((el) => el.textContent ?? "");
     expect(hiddenText).not.toMatch(/[1-9]/);
     expect(hiddenText).not.toContain("12,480");
+    await settled(page);
     const before = await width(root);
     await minTarget(eye);
     await noAxeViolations(page);

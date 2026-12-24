@@ -79,6 +79,18 @@ import bankCSS from "../../blocks/BankBlock.module.css?raw";
 import { DeliveryBlock } from "../../blocks/DeliveryBlock";
 import delivery from "../../blocks/DeliveryBlock.tsx?raw";
 import deliveryCSS from "../../blocks/DeliveryBlock.module.css?raw";
+import { MenuItemBlock } from "../../blocks/MenuItemBlock";
+import menuItem from "../../blocks/MenuItemBlock.tsx?raw";
+import menuItemCSS from "../../blocks/MenuItemBlock.module.css?raw";
+import { MenuBlock } from "../../blocks/MenuBlock";
+import menuBlock from "../../blocks/MenuBlock.tsx?raw";
+import menuBlockCSS from "../../blocks/MenuBlock.module.css?raw";
+import { PixBlock } from "../../blocks/PixBlock";
+import pix from "../../blocks/PixBlock.tsx?raw";
+import pixCSS from "../../blocks/PixBlock.module.css?raw";
+import { PixReceiptBlock } from "../../blocks/PixReceiptBlock";
+import pixReceipt from "../../blocks/PixReceiptBlock.tsx?raw";
+import pixReceiptCSS from "../../blocks/PixReceiptBlock.module.css?raw";
 import { WeekBlock } from "../../blocks/WeekBlock";
 import week from "../../blocks/WeekBlock.tsx?raw";
 import weekCSS from "../../blocks/WeekBlock.module.css?raw";
@@ -185,6 +197,10 @@ function recipe<P extends object>(
     "AccountSetupBlock",
     "BankBlock",
     "DeliveryBlock",
+    "MenuItemBlock",
+    "PixBlock",
+    "MenuBlock",
+    "PixReceiptBlock",
     "WeekBlock",
     "SpreadsheetBlock",
     "DeployBlock",
@@ -612,6 +628,42 @@ export const blockRegistry = [
       tr("Acompanhamento de pedido como nos apps de comida: mapa com entregador e destino, previsão de chegada, etapas com a atual destacada, contato do entregador e resumo do pedido com o total."),
     composition: "DeliveryTracker · D3Chart (geo) · Card · Avatar · Button",
     ...recipe(DeliveryBlock, "DeliveryBlock", {}, { "DeliveryBlock.tsx": delivery, "DeliveryBlock.module.css": deliveryCSS }),
+  },
+  {
+    id: "menu-item-01",
+    title: tr("Item com adicionais"),
+    category: "store",
+    description:
+      tr("Item de cardápio como nos apps de entrega: foto, descrição e preço, grupos de adicionais com os obrigatórios primeiro (ponto da carne, acompanhamento com molho dentro, extras até 3, molhos com 2 grátis), observação para a cozinha, quantidade e botão Adicionar com o total; ao tentar adicionar sem um obrigatório, rola até o grupo e mostra o erro."),
+    composition: "ModifierGroup · NumberInput · Textarea · StickyFooter · Callout · Skeleton · Button",
+    ...recipe(MenuItemBlock, "MenuItemBlock", {}, { "MenuItemBlock.tsx": menuItem, "MenuItemBlock.module.css": menuItemCSS }),
+  },
+  {
+    id: "menu-01",
+    title: tr("Cardápio"),
+    category: "store",
+    description:
+      tr("Cardápio de loja como nos apps de entrega: capa com o estado da loja, busca, uma seção por categoria e a sacola no rodapé. No celular as categorias viram uma faixa que rola de lado e gruda no topo; na tela larga, um trilho ao lado. As duas acompanham a seção na tela. Categoria esgotada some; busca sem resultado, loja fechada e carregamento têm estado próprio."),
+    composition: "TableOfContents · Input · EmptyState · Callout · Badge · Skeleton · StickyFooter · Button",
+    ...recipe(MenuBlock, "MenuBlock", {}, { "MenuBlock.tsx": menuBlock, "MenuBlock.module.css": menuBlockCSS }),
+  },
+  {
+    id: "pix-01",
+    title: tr("Pix"),
+    category: "account",
+    description:
+      tr("Enviar um Pix como o Banco Central pede: um só campo para qualquer chave, quem recebe com nome completo, CPF mascarado e a chave, sem agência nem conta; valor, descrição e saldo; conferência com a opção de agendar; senha ou biometria. Os erros usam os textos do Banco Central, e o saldo insuficiente só aparece no fim."),
+    composition: "Input · PersonCell · NumberInput · MaskedValue · Textarea · KeyValueList · Segmented · Callout · Skeleton · Button",
+    ...recipe(PixBlock, "PixBlock", {}, { "PixBlock.tsx": pix, "PixBlock.module.css": pixCSS }),
+  },
+  {
+    id: "pix-receipt-01",
+    title: tr("Comprovante Pix"),
+    category: "account",
+    description:
+      tr("Comprovante de Pix: confirmado, agendado ou em análise, com quem pagou e quem recebeu (nome, CPF mascarado e instituição), valor, descrição, o identificador EndToEndID com botão de copiar e data e hora com segundos no horário de Brasília. Só o botão Compartilhar, sem anúncios nem links."),
+    composition: "Card · KeyValueList · Button",
+    ...recipe(PixReceiptBlock, "PixReceiptBlock", {}, { "PixReceiptBlock.tsx": pixReceipt, "PixReceiptBlock.module.css": pixReceiptCSS }),
   },
   {
     id: "week-01",

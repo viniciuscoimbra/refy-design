@@ -327,6 +327,13 @@
         "tests/template-product-status.spec.ts:74"
       ]
     },
+    "ModifierGroup": {
+      "state": "experimental",
+      "since": "1.22.0",
+      "gaps": [
+        "Sem teste de IA no modelo forte"
+      ]
+    },
     "InlineEdit": {
       "state": "estavel",
       "since": "1.19.0",
@@ -342,8 +349,8 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/curated-checklist-masked.spec.ts:102",
-        "tests/curated-checklist-masked.spec.ts:50",
+        "tests/curated-checklist-masked.spec.ts:103",
+        "tests/curated-checklist-masked.spec.ts:51",
         "tests/template-document-bank.spec.ts:177"
       ]
     },
@@ -359,9 +366,9 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/curated-checklist-masked.spec.ts:157",
-        "tests/curated-checklist-masked.spec.ts:192",
-        "tests/curated-checklist-masked.spec.ts:224",
+        "tests/curated-checklist-masked.spec.ts:158",
+        "tests/curated-checklist-masked.spec.ts:194",
+        "tests/curated-checklist-masked.spec.ts:226",
         "tests/template-document-bank.spec.ts:254"
       ]
     },
@@ -563,7 +570,7 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/curated-countdown-uptime.spec.ts:26",
+        "tests/curated-countdown-uptime.spec.ts:27",
         "tests/template-product-status.spec.ts:47"
       ]
     },
@@ -571,7 +578,7 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/curated-countdown-uptime.spec.ts:108",
+        "tests/curated-countdown-uptime.spec.ts:112",
         "tests/template-product-status.spec.ts:164"
       ]
     },
@@ -853,7 +860,6 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
         "Sem teste de IA no modelo forte"
       ]
     },

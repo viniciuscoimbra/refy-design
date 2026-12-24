@@ -39,6 +39,8 @@ IntersectionObserver). Default: `null` (viewport). Pass the element with
   root?: Element | null;
   /** Sticks the rail while scrolling (`position: sticky`). */
   sticky?: boolean;
+  /** "vertical" (default): side rail. "horizontal": one row that scrolls sideways, like the category bar of a menu on a phone; the active item is brought into view, and with `sticky` the row sticks to the top. Levels are not indented in a row. */
+  orientation?: "vertical" | "horizontal";
   className?: string;
 }
 
@@ -61,8 +63,11 @@ export function TableOfContents({
   rootMargin = "-80px 0px -60% 0px",
   root = null,
   sticky = false,
+  orientation = "vertical",
   className,
 }: TableOfContentsProps) {
+  const horizontal = orientation === "horizontal";
+  const listRef = useRef<HTMLUListElement>(null);
   const m = useComponentMessages("tableOfContents", enMessages.tableOfContents);
   const label = labelProp ?? m.label;
   const [internal, setInternal] = useState<string | undefined>(
@@ -145,6 +150,20 @@ export function TableOfContents({
     };
   }, [ids, controlled, scrollSpy, rootMargin, root]);
 
+  // In a row, the active item may be off to the side: bring it into view along the row. "nearest" keeps
+  // the page where it is; logical scrolling keeps it right in right-to-left pages.
+  useEffect(() => {
+    if (!horizontal || !active) return;
+    const list = listRef.current;
+    const link = list?.querySelector<HTMLElement>(`[data-toc-id="${CSS.escape(active)}"]`);
+    if (!list || !link) return;
+    const box = list.getBoundingClientRect();
+    const own = link.getBoundingClientRect();
+    if (own.left >= box.left && own.right <= box.right) return;
+    const timing = motionTiming(list, "context");
+    link.scrollIntoView({ block: "nearest", inline: "center", behavior: timing.duration ? "smooth" : "auto" });
+  }, [active, horizontal]);
+
   function handleClick(e: MouseEvent<HTMLAnchorElement>, item: TocItem) {
     const el = document.getElementById(item.id);
     if (!el) return; // deixa o hash nativo agir
@@ -160,19 +179,23 @@ export function TableOfContents({
 
   return (
     <nav
-      className={cn(styles.toc, sticky && styles.sticky, className)}
+      className={cn(styles.toc, horizontal && styles.horizontal, sticky && styles.sticky, className)}
       aria-label={label}
+      data-orientation={orientation}
     >
-      <div className={styles.label} aria-hidden="true">
-        {label}
-      </div>
-      <ul className={styles.list}>
+      {!horizontal && (
+        <div className={styles.label} aria-hidden="true">
+          {label}
+        </div>
+      )}
+      <ul className={styles.list} ref={listRef}>
         {items.map((item) => {
           const isActive = item.id === active;
           return (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
+                data-toc-id={item.id}
                 className={cn(
                   styles.item,
                   item.level === 2 && styles.l2,

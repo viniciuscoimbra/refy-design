@@ -46,6 +46,7 @@ async function load(locale) {
     // O texto das versões baixa sob demanda no navegador; aqui ele entra antes de renderizar.
     await project.loadReleaseNotes();
     await docs.loadMotionDocs();
+    await docs.loadNativeComponents();
     // O corpo dos Fundamentos também baixa sob demanda no navegador.
     await docs.loadFoundations();
     await docs.loadPatterns();

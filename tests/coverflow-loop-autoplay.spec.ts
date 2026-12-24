@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { settled } from "./support/settled";
 test.use({ screenshot: "off", trace: "off" });
 
 const story = (page: Page, id: string, mode = "light") =>
@@ -139,7 +140,12 @@ test("Coverflow autoplay não começa com movimento reduzido e para quando a pre
 });
 
 // Espera as transições de posição terminarem antes de medir geometria.
-const settle = (page: Page) => page.waitForFunction(() => document.getAnimations().length === 0);
+// Sem animação rodando e com a fonte e as fotos carregadas: o passo entre itens medido depois
+// disso não muda no meio do arrasto.
+const settle = async (page: Page) => {
+  await settled(page);
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+};
 const verification = (page: Page, id: string) =>
   page.goto(`/iframe.html?id=verification-coverflow-contracts--${id}&viewMode=story&globals=theme:refy;mode:light`);
 

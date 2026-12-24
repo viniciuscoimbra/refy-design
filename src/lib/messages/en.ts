@@ -833,6 +833,19 @@ export const compareSlider = {
   after: "After",
   value: (before: string, beforeShare: number, after: string, afterShare: number) => `${before} ${beforeShare}%, ${after} ${afterShare}%`,
 };
+export const modifierGroup = {
+  required: "Required",
+  optional: "Optional",
+  choose: (min: number, max: number) =>
+    min > 0 && max === min ? `choose ${min}` : min > 0 && Number.isFinite(max) ? `choose ${min} to ${max}` : min > 0 ? `choose at least ${min}` : `Choose up to ${max}`,
+  free: (n: number) => `${n} free`,
+  included: "included",
+  soldOut: "sold out",
+  limitReached: "Limit reached",
+  option: (label: string, price: string, soldOut: boolean) => [label, price, soldOut ? "sold out" : ""].filter(Boolean).join(", "),
+  missing: (label: string, min: number) => (min === 1 ? `Choose an option in "${label}".` : `Choose ${min} options in "${label}".`),
+  tooMany: (label: string, max: number) => `Choose up to ${max} in "${label}".`,
+};
 export const variantPicker = {
   soldOut: "sold out",
   option: (label: string, soldOut: boolean, hint?: string) => [label, soldOut ? "sold out" : "", hint ?? ""].filter(Boolean).join(", "),

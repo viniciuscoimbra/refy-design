@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.22.0",
-  "sourceSha256": "181f4ce59c65892b3e936947d8357038828db08580f79126c5760e75b1ed85ba",
+  "packageVersion": "1.23.0",
+  "sourceSha256": "c2838aa6486ce8697525487431af4ba092a1371f70c35ce92d2424c0e48c85ef",
   "collections": [
     {
       "id": "core",
@@ -109,7 +109,7 @@
         "compra",
         "comércio"
       ],
-      "count": 15
+      "count": 16
     },
     {
       "id": "finance",
@@ -686,6 +686,8 @@
     "--mini-player-shadow",
     "--mini-player-track-color",
     "--mini-player-z",
+    "--modifier-group-image-size",
+    "--modifier-group-row-height",
     "--motion-context-duration",
     "--motion-context-exit-duration",
     "--motion-context-x",
@@ -2880,7 +2882,8 @@
         "Use it on a checkout page for card number, expiry and security code. Read `complete` and the digits in `onChange`, and hand them to your payment provider's tokenization; the component stores nothing, calls nothing and its inputs have no `name`, so a form does not post them.",
         "The brand comes from the first digits and sets the grouping (Amex 4-6-5) and the code length (Amex 4 digits). Luhn and the expiry date are checked on the device; errors appear only after leaving a field.",
         "Add `showName` when your provider asks for the name on the card. Put the amount and the pay button outside, and show the provider's refusal in `error`.",
-        "In stories and tests, use only public test numbers such as 4242 4242 4242 4242."
+        "In stories and tests, use only public test numbers such as 4242 4242 4242 4242.",
+        "It stays out of the A2UI catalog: the card number and CVC never go through the agent's data model. For an agent screen, use a \"Pay with card\" action instead: an A2UI `Button` with an event your app handles by opening this field in its own screen."
       ],
       "alternatives": [
         "A one-time code sent by SMS or e-mail: Otp.",
@@ -3051,6 +3054,68 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/VariantPicker.json"
+    },
+    {
+      "id": "ModifierGroup",
+      "label": "ModifierGroup",
+      "level": "Moléculas",
+      "area": "forms",
+      "storyId": "components-molecules-modifiergroup--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "experimental",
+      "publicName": "ModifierGroup",
+      "description": "Add-ons of a menu item, as in food delivery apps: one group per question (\"Doneness\", \"Extras\"), with the rule written under the name (\"Required · choose 1\", \"Choose up to 2 · 1 free\"); it draws radios, checkboxes or quantity steppers from min, max and the max of each option, keeps sold-out options focusable but not selectable, opens groups inside a chosen option, makes the cheapest units free, and gives the screen pure functions for the extras price and the missing required groups.",
+      "usage": [],
+      "howToUse": [
+        "Use it on a menu item screen for each question about the item: doneness, side, extras, sauces. Put the required groups first (`requiredFirst` sorts them and keeps the order inside each part).",
+        "The mode comes from the rules: `min` and `max` 1 is a radio; any other limit is checkboxes, and with `max` 1 choosing another option swaps the choice; an option with `max` above 1 turns the group into quantity steppers (NumberInput). The rule is written under the name (\"Required · choose 1\", \"Choose up to 2\").",
+        "`freeCount` makes that many units free, always the cheapest ones, whatever order they were chosen in.",
+        "An option with `groups` opens them under it while it is chosen (\"Sauce for the fries\"); clearing the option clears what was chosen inside. Option ids must be unique in the whole tree, because `value` is one flat map of id to units.",
+        "`soldOut` options keep the focus and are read as sold out, but cannot be chosen.",
+        "The screen checks the rules with `validateModifiers` when the person taps Add, passes the message in `error` (and `groupErrors` for groups inside options), scrolls to the first group with a problem and puts the focus there. `modifiersPrice` gives the extras price for the total."
+      ],
+      "alternatives": [
+        "One choice that is not about a menu item, such as a plan: RadioGroup or ChoiceCard.",
+        "Color or size of a product: VariantPicker.",
+        "A single quantity, such as items in a cart: NumberInput."
+      ],
+      "composition": [
+        "NumberInput"
+      ],
+      "hooks": [
+        "--checkbox-radius",
+        "--control-border-width",
+        "--control-focus-outline",
+        "--critical",
+        "--critical-ink",
+        "--duration-fast",
+        "--ease-out",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--line",
+        "--modifier-group-image-size",
+        "--modifier-group-row-height",
+        "--on-primary",
+        "--primary",
+        "--primary-ink",
+        "--radius-sm",
+        "--selection-on-primary",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--weight-semi"
+      ],
+      "mobile": "com-divergencia",
+      "document": "components/ModifierGroup.json"
     },
     {
       "id": "InlineEdit",
@@ -6633,10 +6698,12 @@
       "howToUse": [
         "Use it next to a long page, such as documentation or terms, to jump between its sections.",
         "List the sections in `items`, in the order of the page, with the `id` of each heading.",
-        "Turn on `scrollSpy` to mark the section being read, and `sticky` to keep the list on screen while scrolling."
+        "Turn on `scrollSpy` to mark the section being read, and `sticky` to keep the list on screen while scrolling.",
+        "On a phone, use `orientation=\"horizontal\"`: the sections become one row that scrolls sideways, sticks to the top with `sticky` and brings the active section into view, as the category bar of a menu. On a wide screen keep the side rail."
       ],
       "alternatives": [
-        "Going to other pages: SettingsSubnav or Sidebar."
+        "Going to other pages: SettingsSubnav or Sidebar.",
+        "Switching views that replace each other in the same place: Tabs."
       ],
       "composition": [],
       "hooks": [
@@ -6661,7 +6728,9 @@
         "--space-6",
         "--space-8",
         "--state-pressed-layer",
+        "--surface",
         "--text-eyebrow",
+        "--text-sm",
         "--text-xs",
         "--toc-item-padding",
         "--toc-item-size",

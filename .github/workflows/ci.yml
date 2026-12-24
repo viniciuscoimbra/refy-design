@@ -2,7 +2,8 @@ name: Validar biblioteca
 # Um commit de PR roda uma vez, pelo pull_request. O push só dispara no main e nas tags de versão
 # (v* dispara release.yml): juntar um PR na branch de trabalho não roda tudo de novo, porque o PR
 # já passou e a preparação de cada versão roda a suíte inteira. Um commit novo cancela a rodada
-# antiga do mesmo PR.
+# antiga do mesmo PR. A tag aprovado/v* com a mesma árvore de um PR que passou inteiro não roda de
+# novo: o job scope diz no log qual run valeu no lugar (scripts/ci-scope.mjs).
 on:
   push:
     branches: [main]
@@ -22,7 +23,12 @@ jobs:
   scope:
     runs-on: ${{ vars.CI_RUNNER == 'mac' && fromJSON('["self-hosted","macOS","refy"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
+    # actions: read para a tag achar o run do PR com a mesma árvore (scripts/ci-scope.mjs).
+    permissions:
+      contents: read
+      actions: read
     outputs:
+      check: ${{ steps.scope.outputs.check }}
       browser: ${{ steps.scope.outputs.browser }}
       consumers: ${{ steps.scope.outputs.consumers }}
     steps:
@@ -33,9 +39,26 @@ jobs:
         with:
           node-version: '22'
       - id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/ci-scope.mjs
+      # O PR guarda a árvore que testou (a do merge de teste). A tag aprovado/v* com a mesma árvore
+      # usa este run no lugar de rodar tudo de novo, se todos os jobs dele passarem.
+      - id: tree
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p "$RUNNER_TEMP/arvore"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/arvore/tree.txt"
+          echo "sha=$(cat "$RUNNER_TEMP/arvore/tree.txt")" >> "$GITHUB_OUTPUT"
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: arvore-${{ steps.tree.outputs.sha }}
+          path: ${{ runner.temp }}/arvore/tree.txt
+          retention-days: 30
   check:
-    if: vars.CI_RUNNER != 'mac'
+    needs: scope
+    if: vars.CI_RUNNER != 'mac' && needs.scope.outputs.check == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -134,7 +157,8 @@ jobs:
   # um job por vez, então os três navegadores rodam num job só, sobre um build só.
   check-mac:
     name: check
-    if: vars.CI_RUNNER == 'mac'
+    needs: scope
+    if: vars.CI_RUNNER == 'mac' && needs.scope.outputs.check == 'true'
     runs-on: [self-hosted, macOS, refy]
     # 30 min estourava no `npm pack --dry-run` (o prepack refaz build e kit) quando a
     # publicação de uma versão ocupava o outro runner do mesmo Mac: 22 min sozinho, 30+ dividido.

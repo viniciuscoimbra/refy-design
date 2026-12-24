@@ -146,6 +146,7 @@ export type Conformance = [
   Expect<Implements<N.QRCodeProps, Core.QRCodeCoreProps>>,
   Expect<Implements<N.CompareSliderProps, Core.CompareSliderCoreProps>>,
   Expect<Implements<N.VariantPickerProps, Core.VariantPickerCoreProps>>,
+  Expect<Implements<N.ModifierGroupProps, Core.ModifierGroupCoreProps>>,
   Expect<Implements<N.InlineEditProps, Core.InlineEditCoreProps>>,
   Expect<Implements<N.SetupChecklistProps, Core.SetupChecklistCoreProps>>,
   Expect<Implements<N.MaskedValueProps, Core.MaskedValueCoreProps>>,

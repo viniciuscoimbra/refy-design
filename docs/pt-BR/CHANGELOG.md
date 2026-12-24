@@ -6,6 +6,29 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.23.0] - 2026-12-24
+
+Mobile: o `@refy-design/mobile` vai para a 1.13.0 com o `ModifierGroup` (a 1.12.0 está só na tag pública 1.22.0, que não chegou ao npm), e o `@refy-design/a2ui` vai para a 0.5.0 com as 16 peças novas.
+
+### Adicionado
+
+- `ModifierGroup` (Moléculas): adicionais de um item do cardápio, como nos apps de delivery. Um grupo por pergunta com a regra sob o nome ("Obrigatório · escolha 1", "Escolha até 2 · 2 grátis"); rádios, caixas de seleção ou contadores de quantidade vêm de `min`, `max` e do `max` de cada opção. Opções esgotadas recebem o foco mas não podem ser escolhidas, uma opção escolhida pode abrir grupos dentro dela e `freeCount` deixa grátis as unidades mais baratas. Funções puras dão à tela o preço dos adicionais e os grupos obrigatórios que faltam. Mesma API no `@refy-design/mobile`. Beta: o teste com IA ainda não foi medido.
+- Template "Item com adicionais" (`menu-item-01`, Loja): obrigatórios primeiro, total com adicionais vezes a quantidade, e Adicionar rola até o primeiro grupo com problema e põe o foco nele. Estados carregando e esgotado.
+- `TableOfContents`: `orientation="horizontal"` transforma o trilho numa faixa que rola de lado, gruda no topo com `sticky` e traz a seção ativa para a vista, como a barra de categorias de um cardápio no celular. Mesmo scrollspy e `aria-current="location"`. Só na web, como antes. Volta a Beta, porque a API mudou.
+- Template "Pix" (`pix-01`, Conta): enviar um Pix como o Banco Central pede, com um só campo para qualquer chave, quem recebe com nome completo e CPF mascarado e sem agência nem conta, conferência que pode agendar, senha ou biometria e os textos de erro do Banco Central; saldo insuficiente só no fim.
+- Template "Comprovante Pix" (`pix-receipt-01`, Conta): confirmado, agendado ou em análise, com quem pagou e quem recebeu, valor, descrição, o EndToEndID com botão de copiar e a hora com segundos no horário de Brasília. Só o botão Compartilhar.
+- Template "Cardápio" (`menu-01`, Loja): capa da loja, busca, uma seção por categoria e a sacola no rodapé; as categorias são um trilho lateral na tela larga e uma faixa fixa no celular. Categoria esgotada some; busca vazia, loja fechada e carregamento têm estado próprio.
+- A2UI: `@refy-design/a2ui` ganha 16 peças de 12 famílias que já existem na web e no celular: Stat, LineChart, AreaChart, BarChart, DonutChart, Sparkline, Avatar, GeoAreaPicker, Rating, KeyValueList, EntityCard, ProgressBar, Table, DeliveryTracker, ImageGallery e InstallmentPicker, com o mesmo JSON nas duas. O que o componente recebe como função vira dado: os gráficos e as colunas da Table recebem `format`, opções do `Intl.NumberFormat`; o clique na linha da Table grava o id da linha em `selected` e manda `action`; cada ação do EntityCard é `{label, action}`; os slots `chart` do Stat e `map` do GeoAreaPicker recebem o id de outra peça. Rating, InstallmentPicker e GeoAreaPicker gravam a escolha pelo `{"@path"}`.
+- Docs: `PaymentCardInput` fica fora do catálogo A2UI porque número e CVC do cartão não podem passar pelo modelo de dados do agente; a ficha (em português, inglês e espanhol) e o README do pacote dizem isso e indicam no lugar a ação "Pagar com cartão": um `Button` com um evento que o app trata abrindo o próprio campo de cartão.
+
+### Alterado
+
+- Publicação: o site só sobe quando o npm já serve a mesma versão. `promote.mjs publicar` agora só envia; `promote.mjs site X` confere `npm view @refy-design/web@X` antes do deploy, e o mesmo comando com uma versão anterior volta o site para ela.
+
+### Corrigido
+
+- 1.22.0 não chegou ao npm: no CI público, que roda o Chromium no Linux sem GPU, o Tema Vidro redesenha a prévia quando a janela do teste cresce e prende a página por segundos, e os testes do bento-01 estouraram a espera de 5 s. Os testes agora crescem a janela antes de esperar e aguardam a página acalmar; o conserto no próprio Tema Vidro vem numa versão seguinte. Tudo da 1.22.0 (web) e do mobile 1.12.0 está na 1.23.0 e no mobile 1.13.0.
+
 ## [1.22.0] - 2026-12-23
 
 Mobile: `@refy-design/mobile` acompanha na 1.12.0 com as mudanças desta versão que valem no celular (as mesmas props da web onde elas existem lá), e `@refy-design/a2ui` fica na 0.4.0.

@@ -29,9 +29,11 @@ const CURATED = [
   "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap",
   "InlineEdit", "SortableList", "EmojiPicker", "OverflowList",
   "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars",
+  "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker",
+  "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker",
 ];
 
-test("catálogo tem id próprio, protocolo 1.0 e as 43 peças", async () => {
+test("catálogo tem id próprio, protocolo 1.0 e as 59 peças", async () => {
   const catalog = await page.evaluate(() => window.a2uiCatalog);
   assert.equal(catalog.id, "https://refy.design/a2ui/v1");
   assert.equal(catalog.protocolVersion, "1.0");
@@ -85,6 +87,23 @@ const cases = [
   ["LogViewer", [v({ id: "root", component: "LogViewer", label: "Log do build", lines: ["npm ci", "ERROR falhou o teste"] })], /Log do build.*falhou o teste/s],
   ["KeyValueEditor", [v({ id: "root", component: "KeyValueEditor", label: "Variáveis", value: [{ key: "API_URL", value: "https://api.exemplo.com", secret: false }] })], /Variáveis.*API_URL/s],
   ["PresenceAvatars", [v({ id: "root", component: "PresenceAvatars", people: [{ id: "ana", name: "Ana Souza" }, { id: "bia", name: "Bia Lima", status: "away" }] })], /Ana Souza|AS/],
+  // Peças que já existiam no refy.
+  ["Stat", [v({ id: "root", component: "Stat", label: "Saldo", value: "R$ 3.700", delta: { value: "+12%", trend: "up" }, chart: "s" }), v({ id: "s", component: "Sparkline", data: [1, 3, 2, 5], label: "Saldo subindo" })], /Saldo.*R\$ 3\.700.*\+12%.*<svg/s],
+  ["LineChart", [v({ id: "root", component: "LineChart", title: "Vendas", data: [120, 180, 150], xLabels: ["jan", "fev", "mar"], format: { style: "currency", currency: "BRL" }, label: "Vendas sobem em fevereiro" })], /Vendas.*<svg/s],
+  ["AreaChart", [v({ id: "root", component: "AreaChart", title: "Acessos", series: [{ name: "Web", data: [3, 5, 4] }, { name: "App", data: [2, 2, 6] }], stacked: true, label: "Acessos por canal" })], /Acessos.*<svg/s],
+  ["BarChart", [v({ id: "root", component: "BarChart", title: "Gastos", items: [{ label: "Mercado", value: 820 }, { label: "Transporte", value: 240 }], format: { style: "currency", currency: "BRL" }, label: "Mercado é o maior gasto" })], /Mercado.*R\$\s?820/s],
+  ["DonutChart", [v({ id: "root", component: "DonutChart", value: 72, centerLabel: "72%", label: "72% da meta" })], /72%/],
+  ["Sparkline", [v({ id: "root", component: "Sparkline", data: [1, 4, 2, 6], label: "Alta na semana" })], /<svg[^>]*>|Alta na semana/],
+  ["Avatar", [v({ id: "root", component: "Avatar", initials: "AS", alt: "Ana Souza" })], /AS/],
+  ["GeoAreaPicker", [v({ id: "root", component: "GeoAreaPicker", baseId: "centro", radius: 2, neighborhoods: [{ id: "centro", label: "Centro", distance: 0 }, { id: "lago", label: "Lago Azul", distance: 1.4 }] })], /Centro.*Lago Azul/s],
+  ["Rating", [v({ id: "root", component: "Rating", label: "Nota do restaurante", value: 4.5, readOnly: true, count: 128 })], /Nota do restaurante.*128|128.*Nota do restaurante/s],
+  ["KeyValueList", [v({ id: "root", component: "KeyValueList", title: "Pedido 4821", items: [{ label: "Frete", value: "R$ 12,90", hint: "chega amanhã" }] })], /Pedido 4821.*Frete.*R\$ 12,90.*chega amanhã/s],
+  ["EntityCard", [v({ id: "root", component: "EntityCard", title: "Mochila Trilha 30L", price: "R$ 289", rating: { value: 4.6, count: 52 }, actions: [{ label: "Comprar", action: { event: { name: "comprar" } } }] })], /Mochila Trilha 30L.*R\$ 289.*Comprar/s],
+  ["ProgressBar", [v({ id: "root", component: "ProgressBar", value: 40, label: "Envio do arquivo" })], /role="progressbar"[^>]*|aria-label="Envio do arquivo"/],
+  ["Table", [v({ id: "root", component: "Table", caption: "Pedidos", columns: [{ key: "cliente", header: "Cliente" }, { key: "total", header: "Total", align: "num", format: { style: "currency", currency: "BRL" } }], rows: [{ id: "1", cliente: "Bruno Alves", total: 129.9 }] })], /Pedidos.*Cliente.*Bruno Alves.*R\$\s?129,90|Pedidos.*Bruno Alves.*129/s],
+  ["DeliveryTracker", [v({ id: "root", component: "DeliveryTracker", stages: [{ id: "placed", time: "2026-12-23T19:02:00-03:00" }, { id: "preparing" }, { id: "delivered" }], current: "preparing", eta: { from: "2026-12-23T19:40:00-03:00", to: "2026-12-23T19:50:00-03:00" }, timeZone: "America/Sao_Paulo", locale: "pt-BR" })], /19:40/],
+  ["ImageGallery", [v({ id: "root", component: "ImageGallery", label: "Fotos do apartamento", images: [{ src: "/sala.webp", alt: "Sala com sofá" }, { src: "/quarto.webp", alt: "Quarto" }] })], /Fotos do apartamento.*Sala com sofá/s],
+  ["InstallmentPicker", [v({ id: "root", component: "InstallmentPicker", amount: 499, maxInstallments: 6, interestFreeUpTo: 6, value: 3 })], /6x/],
 ];
 
 for (const [name, components, pattern] of cases) {
@@ -266,6 +285,39 @@ test("KeyValueEditor e PresenceAvatars seguem o modelo de dados", async () => {
   assert.deepEqual(errors, [], "keyPattern inválido não pode quebrar a tela");
   assert.match(html, /value="PORT"/);
   assert.match(html, /Ana Souza|aria-label="[^"]*1[^"]*"/);
+});
+
+test("Rating grava a nota escolhida e manda a ação", async () => {
+  await render([v({ id: "root", component: "Rating", label: "Sua nota", value: { "@path": "/nota" }, action: { event: { name: "avaliou" } } })], { nota: 0 });
+  await page.locator('[role="radio"]').nth(3).click();
+  await wait();
+  assert.equal(await data("/nota"), 4);
+  assert.equal((await actions()).at(-1)?.name, "avaliou");
+});
+
+test("InstallmentPicker grava o número de parcelas", async () => {
+  await render([v({ id: "root", component: "InstallmentPicker", amount: 300, maxInstallments: 3, interestFreeUpTo: 3, value: { "@path": "/parcelas" } })], { parcelas: 1 });
+  await page.getByRole("radio").nth(2).check();
+  await wait();
+  assert.equal(await data("/parcelas"), 3);
+});
+
+test("Table grava a linha clicada e manda a ação", async () => {
+  await render(
+    [v({ id: "root", component: "Table", caption: "Pedidos", columns: [{ key: "cliente", header: "Cliente" }], rows: [{ id: "a1", cliente: "Bruno Alves" }, { id: "b2", cliente: "Carla Dias" }], selected: { "@path": "/pedido" }, action: { event: { name: "abrir" } } })],
+    { pedido: "" },
+  );
+  await page.locator('tr:has-text("Carla Dias")').click();
+  await wait();
+  assert.equal(await data("/pedido"), "b2");
+  assert.equal((await actions()).at(-1)?.name, "abrir");
+});
+
+test("EntityCard manda o evento de cada ação", async () => {
+  await render([v({ id: "root", component: "EntityCard", title: "Mochila", actions: [{ label: "Comprar", action: { event: { name: "comprar" } } }, { label: "Salvar", action: { event: { name: "salvar" } } }] })]);
+  await page.getByRole("button", { name: "Salvar" }).click();
+  await wait();
+  assert.equal((await actions()).at(-1)?.name, "salvar");
 });
 
 test("Video fica fora do catálogo: erro de resolução e nada desenhado", async () => {

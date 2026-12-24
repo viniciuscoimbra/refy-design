@@ -15,6 +15,8 @@ test("definição carrega sem DOM", async () => {
     "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap",
     "InlineEdit", "SortableList", "EmojiPicker", "OverflowList",
     "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars",
+    "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker",
+    "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker",
   ].sort());
   // As famílias que dependem de código do app ficam de fora, com o motivo escrito.
   assert.deepEqual(Object.keys(definicao.REFY_CURATED_LEFT_OUT).sort(), ["BottomNav", "CommentThread", "ImageCropper", "PaymentCardInput", "StoryViewer", "VirtualList"]);

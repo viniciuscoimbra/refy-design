@@ -257,6 +257,9 @@
     "GuestPicker": [
       "commerce"
     ],
+    "ModifierGroup": [
+      "commerce"
+    ],
     "WeekCalendar": [
       "operations"
     ],

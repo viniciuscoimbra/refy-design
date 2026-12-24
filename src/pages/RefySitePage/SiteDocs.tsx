@@ -9,7 +9,6 @@ import { setPlatform, usePlatform } from "./platform";
 import type { Platform } from "./platform";
 import { projectBody, projectDescription, projectLabel, releaseSections } from "./SiteProject";
 import type { Locale } from "./i18n";
-import nativeComponents from "./nativeComponents.json";
 import { mobilePublished, packageName, packagePublished, packageVersion } from "./packageRelease";
 import { InstallCommand, NotInVersion, SinceBadge, VersionSelect, mobileSince, useWebVersion, webOnNpm } from "./docsVersion";
 import { versionsPolicy } from "./SiteVersions";
@@ -158,8 +157,20 @@ const packageSection = (locale: Locale, heading: string) => {
 const firstScreenNotice = (locale: Locale) =>
   packagePublished ? null : <Callout tone="warn" icon={warnIcon} title={installText[locale].notYetTitle}>{installText[locale].firstScreen}</Callout>;
 const styleImports = 'import "@refy-design/web/tokens.css";\nimport "@refy-design/web/fonts.css";';
-// Gerada de packages/native por scripts/native-components.mjs: não editar à mão.
-const nativeList = nativeComponents.join(", ");
+// A lista do mobile (gerada de packages/native por scripts/native-components.mjs) baixa sob
+// demanda, como o corpo de Movimento: ela pesava ~1 KB gzip na primeira carga da home, que não a
+// mostra. O HTML estático chama loadNativeComponents antes de renderizar.
+let nativeComponents: string[] | null = null;
+let nativeComponentsLoading: Promise<string[]> | null = null;
+export const loadNativeComponents = () =>
+  (nativeComponentsLoading ??= import("./nativeComponents.json").then((module) => (nativeComponents = module.default)));
+function NativeComponentList({ label }: { label: string }) {
+  const [loaded, setLoaded] = useState(nativeComponents);
+  useEffect(() => {
+    if (!loaded) void loadNativeComponents().then(setLoaded);
+  }, [loaded]);
+  return loaded ? <p>{loaded.length} {label}: {loaded.join(", ")}.</p> : <p aria-busy="true">{label}</p>;
+}
 
 const createApp = (folder: string) => `npm create vite@latest ${folder} -- --template react-ts
 cd ${folder}`;
@@ -455,7 +466,7 @@ function versionsPage(locale: Locale): DocPage {
 export const a2uiCatalogId = "https://refy.design/a2ui/v1";
 export const a2uiPieces = ["Text", "Image", "Row", "Column", "List", "Card", "Divider", "Button", "TextField", "CheckBox", "ChoicePicker", "Slider"];
 // Famílias da curadoria no catálogo desde o @refy-design/a2ui 0.3.0 (packages/a2ui/src/curated.ts).
-export const a2uiCuratedPieces = ["NumberInput", "TreeView", "BulkActionBar", "Masonry", "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar", "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap", "InlineEdit", "SortableList", "EmojiPicker", "OverflowList", "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars"];
+export const a2uiCuratedPieces = ["NumberInput", "TreeView", "BulkActionBar", "Masonry", "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar", "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap", "InlineEdit", "SortableList", "EmojiPicker", "OverflowList", "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars", "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker", "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker"];
 export const a2uiInstallWeb = "npm install @refy-design/a2ui @a2ui/react@0.15.0 @refy-design/web react react-dom";
 export const a2uiInstallNative = "npx expo install @refy-design/a2ui @refy-design/mobile react-native-svg";
 export const a2uiWebCode = (comment: string) => `import { ThemeProvider } from "@refy-design/web";
@@ -694,7 +705,7 @@ const pt: Record<BaseTopic, DocPage> = {
       </section>
       <section id="componentes">
         <h2>Componentes</h2>
-        <p>{nativeComponents.length} componentes: {nativeList}.</p>
+        <NativeComponentList label="componentes" />
         <p>A navegação fica com o roteador do app (React Navigation ou Expo Router).</p>
       </section>
       <section id="requisitos">
@@ -786,7 +797,7 @@ const en: Record<BaseTopic, DocPage> = {
       </section>
       <section id="componentes">
         <h2>Components</h2>
-        <p>{nativeComponents.length} components: {nativeList}.</p>
+        <NativeComponentList label="components" />
         <p>Navigation belongs to the app router (React Navigation or Expo Router).</p>
       </section>
       <section id="requisitos">
@@ -878,7 +889,7 @@ const es: Record<BaseTopic, DocPage> = {
       </section>
       <section id="componentes">
         <h2>Componentes</h2>
-        <p>{nativeComponents.length} componentes: {nativeList}.</p>
+        <NativeComponentList label="componentes" />
         <p>La navegación queda a cargo del router de la app (React Navigation o Expo Router).</p>
       </section>
       <section id="requisitos">

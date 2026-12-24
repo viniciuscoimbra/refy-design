@@ -127,6 +127,7 @@ export * from "./components/PaymentCardInput";
 export * from "./components/QRCode";
 export * from "./components/CompareSlider";
 export * from "./components/VariantPicker";
+export * from "./components/ModifierGroup";
 export * from "./components/InlineEdit";
 export * from "./components/SetupChecklist";
 export * from "./components/MaskedValue";

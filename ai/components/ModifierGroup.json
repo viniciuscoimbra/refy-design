@@ -1,0 +1,480 @@
+{
+  "id": "ModifierGroup",
+  "description": "Add-ons of a menu item, as in food delivery apps: one group per question (\"Doneness\", \"Extras\"), with the rule written under the name (\"Required · choose 1\", \"Choose up to 2 · 1 free\"); it draws radios, checkboxes or quantity steppers from min, max and the max of each option, keeps sold-out options focusable but not selectable, opens groups inside a chosen option, makes the cheapest units free, and gives the screen pure functions for the extras price and the missing required groups.",
+  "usage": {
+    "howToUse": [
+      "Use it on a menu item screen for each question about the item: doneness, side, extras, sauces. Put the required groups first (`requiredFirst` sorts them and keeps the order inside each part).",
+      "The mode comes from the rules: `min` and `max` 1 is a radio; any other limit is checkboxes, and with `max` 1 choosing another option swaps the choice; an option with `max` above 1 turns the group into quantity steppers (NumberInput). The rule is written under the name (\"Required · choose 1\", \"Choose up to 2\").",
+      "`freeCount` makes that many units free, always the cheapest ones, whatever order they were chosen in.",
+      "An option with `groups` opens them under it while it is chosen (\"Sauce for the fries\"); clearing the option clears what was chosen inside. Option ids must be unique in the whole tree, because `value` is one flat map of id to units.",
+      "`soldOut` options keep the focus and are read as sold out, but cannot be chosen.",
+      "The screen checks the rules with `validateModifiers` when the person taps Add, passes the message in `error` (and `groupErrors` for groups inside options), scrolls to the first group with a problem and puts the focus there. `modifiersPrice` gives the extras price for the total."
+    ],
+    "alternatives": [
+      "One choice that is not about a menu item, such as a plan: RadioGroup or ChoiceCard.",
+      "Color or size of a product: VariantPicker.",
+      "A single quantity, such as items in a cart: NumberInput."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the group and between the quantity fields."
+      },
+      {
+        "keys": "`↑` / `↓`",
+        "action": "Moves between the options of a radio group, or adds and removes one unit in a quantity field."
+      },
+      {
+        "keys": "`Space`",
+        "action": "Checks or clears the option in focus."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "ModifierGroup",
+  "selected": "Padrao",
+  "import": "import { ModifierGroup } from '@refy-design/web';",
+  "composition": [
+    "NumberInput"
+  ],
+  "api": [
+    {
+      "name": "ModifierGroup",
+      "props": [
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the group, passed to `validateModifiers`. Default: generated."
+        },
+        {
+          "name": "value",
+          "type": "ModifierValue | undefined",
+          "required": false,
+          "description": "Units chosen by option id. Use with `onChange`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "ModifierValue | undefined",
+          "required": false,
+          "description": "Starting choices when `value` is not controlled, e.g. an option that comes checked."
+        },
+        {
+          "name": "onChange",
+          "type": "((value: ModifierValue) => void) | undefined",
+          "required": false,
+          "description": "Called with the whole value after each change."
+        },
+        {
+          "name": "formatOptions",
+          "type": "NumberFormatOptions | undefined",
+          "required": false,
+          "description": "How prices are written, the same `Intl.NumberFormat` options as NumberInput. Default `{ style: \"currency\", currency: \"BRL\" }`."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Error message from the screen, e.g. after \"Add\" with a required group empty."
+        },
+        {
+          "name": "groupErrors",
+          "type": "Record<string, string> | undefined",
+          "required": false,
+          "description": "Error messages of the groups inside options, by group id, as `validateModifiers` reports them."
+        },
+        {
+          "name": "disabled",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Turns off the whole group."
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Most units in the group. With `min` = `max` = 1 and no option `max`, the group is a radio. Default no limit."
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Fewest units the person must choose. 1 or more makes the group required. Default 0."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the group: \"Choose the doneness\", \"Extras\"."
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text under the name. Default: the rule, e.g. \"Required · choose 1\" or \"Choose up to 2\"."
+        },
+        {
+          "name": "options",
+          "type": "ModifierOption[]",
+          "required": true,
+          "description": "The choices, in order."
+        },
+        {
+          "name": "freeCount",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many units are free. The cheapest units are free, whatever order they were chosen in. Default 0."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLFieldSetElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLFieldSetElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLFieldSetElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLFieldSetElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    },
+    {
+      "name": "modifierMode",
+      "props": [
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "ModifierOption[]",
+          "required": true,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "groupPrice",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Label that identifies the control."
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Supporting text."
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "freeCount",
+          "type": "number | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "ModifierOption[]",
+          "required": true,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "setModifier",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Label that identifies the control."
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Supporting text."
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "freeCount",
+          "type": "number | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "ModifierOption[]",
+          "required": true,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "ModifierGroupData",
+      "description": "A group of choices, as data. The ModifierGroup component takes the same fields as props.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Id used by `validateModifiers` to say which group has an error."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name of the group: \"Choose the doneness\", \"Extras\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Text under the name. Default: the rule, e.g. \"Required · choose 1\" or \"Choose up to 2\"."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "description": "Fewest units the person must choose. 1 or more makes the group required. Default 0."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "Most units in the group. With `min` = `max` = 1 and no option `max`, the group is a radio. Default no limit."
+        },
+        {
+          "name": "freeCount",
+          "type": "number",
+          "required": false,
+          "description": "How many units are free. The cheapest units are free, whatever order they were chosen in. Default 0."
+        },
+        {
+          "name": "options",
+          "type": "ModifierOption[]",
+          "required": true,
+          "description": "The choices, in order."
+        }
+      ]
+    },
+    {
+      "name": "ModifierOption",
+      "description": "One choice inside a ModifierGroup, such as \"Bacon\" or \"Medium rare\".",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Key in `value`. It must be unique in the whole tree, nested groups included."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Name shown and read aloud."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Short text under the name, e.g. \"Spicy\"."
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": false,
+          "description": "Extra price for each unit, in the currency of `formatOptions`. Missing or 0 means included."
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "required": false,
+          "description": "Image URL shown at the start of the row."
+        },
+        {
+          "name": "soldOut",
+          "type": "boolean",
+          "required": false,
+          "description": "Out of stock: read as \"sold out\", can be focused but not chosen."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Turns off this option."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "Most units of this option. More than 1 turns the group into quantity steppers. Default 1."
+        },
+        {
+          "name": "groups",
+          "type": "ModifierGroupData[]",
+          "required": false,
+          "description": "Groups that open under this option while it is chosen, such as \"Sauce\" under \"Fries\". When the option is cleared, every choice inside them leaves `value` too. An option with groups counts as 1 unit."
+        }
+      ]
+    },
+    {
+      "name": "ModifierValue",
+      "description": "Units chosen of each option, by option id, for the whole tree. Missing or 0 means not chosen.",
+      "definition": "Record<string, number>"
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Required, choose 1",
+      "description": "Required, choose 1: a radio. The rule is written under the name.",
+      "code": "import { ModifierGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ModifierGroup>,\n    'label' | 'min' | 'max' | 'options'\n  > = {\n    label: 'Doneness',\n    min: 1,\n    max: 1,\n    options: [\n      { id: 'rare', label: 'Rare' },\n      { id: 'medium', label: 'Medium' },\n      { id: 'well', label: 'Well done' },\n    ],\n  };\n  return <ModifierGroup {...args} />;\n}"
+    },
+    {
+      "id": "AteDois",
+      "label": "Up to 2 extras",
+      "description": "Optional, up to 2, with a price per option, one that comes checked and one sold out.",
+      "code": "import { ModifierGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ModifierGroup>,\n    'label' | 'min' | 'max' | 'options' | 'defaultValue'\n  > = {\n    label: 'Extras',\n    min: 0,\n    max: 2,\n    options: [\n      { id: 'cheese', label: 'Extra cheese', price: 3 },\n      { id: 'bacon', label: 'Bacon', price: 4.5 },\n      { id: 'egg', label: 'Fried egg', price: 2.5, soldOut: true },\n      {\n        id: 'onion',\n        label: 'Caramelized onion',\n        price: 3.5,\n        description: 'Slow cooked',\n      },\n    ],\n    defaultValue: { cheese: 1 },\n  };\n  return <ModifierGroup {...args} />;\n}"
+    },
+    {
+      "id": "Quantidade",
+      "label": "Quantity, 2 free",
+      "description": "Quantity per option (up to 3 of each, 6 in all), and the 2 cheapest units are free.",
+      "code": "import { ModifierGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ModifierGroup>,\n    'label' | 'min' | 'max' | 'options' | 'freeCount'\n  > = {\n    label: 'Sauces',\n    min: 0,\n    max: 6,\n    options: [\n      { id: 'ketchup', label: 'Ketchup', price: 1, max: 3 },\n      { id: 'mustard', label: 'Mustard', price: 1, max: 3 },\n      { id: 'garlic', label: 'Garlic mayo', price: 2, max: 3 },\n    ],\n    freeCount: 2,\n  };\n  return <ModifierGroup {...args} />;\n}"
+    },
+    {
+      "id": "Aninhado",
+      "label": "Nested group",
+      "description": "A group inside an option: choosing Fries opens \"Sauce for the fries\", required.",
+      "code": "import { ModifierGroup } from '@refy-design/web';\nimport { modifiersPrice } from '@refy-design/web';\nimport type { ModifierValue } from '@refy-design/web';\nimport { validateModifiers } from '@refy-design/web';\nimport { useState } from 'react';\nconst comboGroups = [\n  {\n    id: 'side',\n    label: 'Side',\n    min: 1,\n    max: 1,\n    options: [\n      { id: 'salad', label: 'Salad', price: 0 },\n      {\n        id: 'fries',\n        label: 'Fries',\n        price: 0,\n        groups: [\n          {\n            id: 'fries-sauce',\n            label: 'Sauce for the fries',\n            min: 1,\n            max: 1,\n            options: [\n              { id: 'fries-ketchup', label: 'Ketchup' },\n              { id: 'fries-mayo', label: 'Mayo' },\n            ],\n          },\n        ],\n      },\n    ],\n  },\n];\nfunction NestedExample() {\n  const [value, setValue] = useState<ModifierValue>({});\n  const [tried, setTried] = useState(false);\n  const issues = validateModifiers(comboGroups, value);\n  const errors = tried\n    ? Object.fromEntries(\n        issues.map((i) => [i.groupId, `Choose an option in \"${i.label}\".`]),\n      )\n    : {};\n  const group = comboGroups[0];\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <ModifierGroup\n        {...group}\n        value={value}\n        onChange={setValue}\n        error={errors[group.id]}\n        groupErrors={errors}\n      />\n      <button type=\"button\" onClick={() => setTried(true)}>\n        Add\n      </button>\n      <p\n        role=\"status\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {`Extras ${modifiersPrice(comboGroups, value).toFixed(2)} · ${issues.length ? 'missing a choice' : 'ready'}`}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <NestedExample />;\n}"
+    },
+    {
+      "id": "ComErro",
+      "label": "Error",
+      "description": "With an error from the screen, after \"Add\" with the required group empty.",
+      "code": "import { ModifierGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ModifierGroup>,\n    'label' | 'min' | 'max' | 'options' | 'error'\n  > = {\n    label: 'Doneness',\n    min: 1,\n    max: 1,\n    options: [\n      { id: 'rare', label: 'Rare' },\n      { id: 'medium', label: 'Medium' },\n      { id: 'well', label: 'Well done' },\n    ],\n    error: 'Choose an option in \"Doneness\".',\n  };\n  return <ModifierGroup {...args} />;\n}"
+    },
+    {
+      "id": "Localizado",
+      "label": "Page locale (pt-BR)",
+      "description": "Inside `LocaleProvider` with \"pt-BR\": rule, \"sold out\" and prices follow the page locale.",
+      "code": "import { ModifierGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ModifierGroup>,\n    'label' | 'min' | 'max' | 'options' | 'defaultValue'\n  > = {\n    label: 'Adicionais',\n    min: 0,\n    max: 2,\n    options: [\n      { id: 'cheese', label: 'Extra cheese', price: 3 },\n      { id: 'bacon', label: 'Bacon', price: 4.5 },\n      { id: 'egg', label: 'Fried egg', price: 2.5, soldOut: true },\n      {\n        id: 'onion',\n        label: 'Caramelized onion',\n        price: 3.5,\n        description: 'Slow cooked',\n      },\n    ],\n    defaultValue: { cheese: 1 },\n  };\n  return <ModifierGroup {...args} />;\n}"
+    },
+    {
+      "id": "Desligado",
+      "label": "Disabled",
+      "description": "Turned off, as while the store is closed.",
+      "code": "import { ModifierGroup } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ModifierGroup>,\n    'label' | 'min' | 'max' | 'options' | 'disabled' | 'defaultValue'\n  > = {\n    label: 'Doneness',\n    min: 1,\n    max: 1,\n    options: [\n      { id: 'rare', label: 'Rare' },\n      { id: 'medium', label: 'Medium' },\n      { id: 'well', label: 'Well done' },\n    ],\n    disabled: true,\n    defaultValue: { medium: 1 },\n  };\n  return <ModifierGroup {...args} />;\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--modifier-group-image-size",
+      "fallback": "40px"
+    },
+    {
+      "name": "--modifier-group-row-height",
+      "fallback": "56px"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "Sem teste de IA no modelo forte"
+    ]
+  }
+}

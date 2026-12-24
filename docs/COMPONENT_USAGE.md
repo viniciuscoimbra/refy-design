@@ -1073,6 +1073,7 @@ How to use:
 - The brand comes from the first digits and sets the grouping (Amex 4-6-5) and the code length (Amex 4 digits). Luhn and the expiry date are checked on the device; errors appear only after leaving a field.
 - Add `showName` when your provider asks for the name on the card. Put the amount and the pay button outside, and show the provider's refusal in `error`.
 - In stories and tests, use only public test numbers such as 4242 4242 4242 4242.
+- It stays out of the A2UI catalog: the card number and CVC never go through the agent's data model. For an agent screen, use a "Pay with card" action instead: an A2UI `Button` with an event your app handles by opening this field in its own screen.
 
 Choose something else:
 
@@ -1549,6 +1550,31 @@ Choose something else:
 | `↑` / `↓` | Adds or removes one guest in the row in focus. |
 | `Escape` | Closes the panel and goes back to the button. |
 
+#### ModifierGroup
+
+[API and examples](../ai/components/ModifierGroup.json)
+
+How to use:
+
+- Use it on a menu item screen for each question about the item: doneness, side, extras, sauces. Put the required groups first (`requiredFirst` sorts them and keeps the order inside each part).
+- The mode comes from the rules: `min` and `max` 1 is a radio; any other limit is checkboxes, and with `max` 1 choosing another option swaps the choice; an option with `max` above 1 turns the group into quantity steppers (NumberInput). The rule is written under the name ("Required · choose 1", "Choose up to 2").
+- `freeCount` makes that many units free, always the cheapest ones, whatever order they were chosen in.
+- An option with `groups` opens them under it while it is chosen ("Sauce for the fries"); clearing the option clears what was chosen inside. Option ids must be unique in the whole tree, because `value` is one flat map of id to units.
+- `soldOut` options keep the focus and are read as sold out, but cannot be chosen.
+- The screen checks the rules with `validateModifiers` when the person taps Add, passes the message in `error` (and `groupErrors` for groups inside options), scrolls to the first group with a problem and puts the focus there. `modifiersPrice` gives the extras price for the total.
+
+Choose something else:
+
+- One choice that is not about a menu item, such as a plan: RadioGroup or ChoiceCard.
+- Color or size of a product: VariantPicker.
+- A single quantity, such as items in a cart: NumberInput.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the group and between the quantity fields. |
+| `↑` / `↓` | Moves between the options of a radio group, or adds and removes one unit in a quantity field. |
+| `Space` | Checks or clears the option in focus. |
+
 #### PropertyPicker
 
 [API and examples](../ai/components/PropertyPicker.json)
@@ -1719,10 +1745,12 @@ How to use:
 - Use it next to a long page, such as documentation or terms, to jump between its sections.
 - List the sections in `items`, in the order of the page, with the `id` of each heading.
 - Turn on `scrollSpy` to mark the section being read, and `sticky` to keep the list on screen while scrolling.
+- On a phone, use `orientation="horizontal"`: the sections become one row that scrolls sideways, sticks to the top with `sticky` and brings the active section into view, as the category bar of a menu. On a wide screen keep the side rail.
 
 Choose something else:
 
 - Going to other pages: SettingsSubnav or Sidebar.
+- Switching views that replace each other in the same place: Tabs.
 
 | Key | What it does |
 |---|---|
