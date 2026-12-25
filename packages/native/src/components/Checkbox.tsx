@@ -13,20 +13,20 @@ import type { Spring } from "../glassControls";
 import { useFrameLoop } from "../glassLoop";
 
 export interface CheckboxProps extends CheckboxCoreProps, Omit<PressableProps, "children" | "style" | "disabled"> {
-  /** Chamado com o novo estado. Na web o equivalente é o `onChange` do input. */
+  /** @deprecated Use onValueChange, que tem o mesmo nome na web. Segue aceito na 1.x. */
   onCheckedChange?: (checked: boolean) => void;
   style?: PressableProps["style"];
 }
 
 /** Caixa de seleção com check desenhado; `boxed` vira linha com borda que acende quando marcada. */
 export const Checkbox = forwardRef<ViewType, CheckboxProps>(function Checkbox(
-  { label: labelProp, children, description, tag, meta, boxed = false, checked, defaultChecked = false, disabled, indeterminate = false, error, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
+  { label: labelProp, children, description, tag, meta, boxed = false, checked, defaultChecked = false, disabled, indeterminate = false, error, onValueChange, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
   ref,
 ) {
   // children vira o rótulo, como na web.
   const label = labelProp ?? children;
   const t = useRefy();
-  const [on, setOn] = useControllable(checked, defaultChecked, onCheckedChange);
+  const [on, setOn] = useControllable(checked, defaultChecked, (next: boolean) => { if (onCheckedChange) onCheckedChange(next); else onValueChange?.(next); });
   const primary = t.pick<string>("--primary");
   const surface = t.pick<string>("--surface", "--surface-container-low");
   const labelSize = t.pick<number>("--text-sm", 13);

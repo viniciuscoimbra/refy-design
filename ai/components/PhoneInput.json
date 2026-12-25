@@ -90,7 +90,7 @@
           "name": "onValueChange",
           "type": "((value: string) => void) | undefined",
           "required": false,
-          "description": "Receives the number as shown in the field. `onChange` keeps receiving the native event."
+          "description": "Receives the typed number; with `country=\"BR\"` it comes masked, such as (31) 99999-8888. `onChange` keeps receiving the native event."
         },
         {
           "name": "disabled",

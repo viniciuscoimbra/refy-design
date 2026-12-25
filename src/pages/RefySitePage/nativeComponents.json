@@ -1,6 +1,7 @@
 [
   "Accordion",
   "ActivityItem",
+  "ActivityTimeline",
   "Agenda",
   "AlertDialog",
   "ApprovalWorkbench",

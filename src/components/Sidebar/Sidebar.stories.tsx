@@ -68,3 +68,13 @@ export const Rail: Story = { args: { defaultMode: "rail" } };
 
 /** Compact (56px): icons only; labels stay in the accessible name and tooltip. */
 export const Compacta: Story = { name: "Compact", args: { defaultMode: "compact" } };
+
+/** Items without `icon`: the label alone when open, and the first letter of the label when collapsed. */
+export const SemIcone: Story = {
+  name: "Without icons",
+  args: {
+    defaultMode: "compact",
+    cta: undefined,
+    groups: [{ section: "Store", items: [{ id: "dashboard", label: "Overview" }, { id: "orders", label: "Orders", badge: 4 }, { id: "products", label: "Products" }] }],
+  },
+};

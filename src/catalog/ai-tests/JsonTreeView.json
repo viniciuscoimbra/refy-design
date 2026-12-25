@@ -1,9 +1,230 @@
 {
   "family": "JsonTreeView",
   "prompts": [
-    "A webhook event detail screen that shows the received JSON and a way to copy the path of a field.",
-    "A debugging panel that shows an API response as a tree with the first two levels open.",
-    "The advanced settings of an integration where the person picks a field from a sample JSON to map."
+    "A webhook log screen: a list of recent deliveries on the left, and the payload of the chosen delivery on the right as a tree that opens and closes, where choosing a field shows its path with a button to copy it.",
+    "An API playground: after the person presses Send, the JSON response appears as a collapsible tree with the first two levels already open.",
+    "A configuration viewer for feature flags that shows the config as a JSON tree and, when a field is chosen, shows its JSON Pointer path and its value in a card beside the tree."
   ],
-  "runs": []
+  "runs": [
+    {
+      "date": "2026-12-25",
+      "version": "1.29.0",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt"
+    },
+    {
+      "date": "2026-12-25",
+      "version": "1.29.0",
+      "model": "Claude Haiku",
+      "role": "light",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Badge tone `critical`, which does not exist"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Payload typed `Record<string, unknown>` passed to `data`, which takes JsonValue"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Payload typed `Record<string, unknown>` passed to `data`, which takes JsonValue"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt"
+    },
+    {
+      "date": "2026-12-25",
+      "version": "1.29.0",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose font size in a list row, outside the theme"
+          ],
+          "screenCode": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "Second round, with the test request fixed: imports from the paths the catalog gives"
+    }
+  ]
 }

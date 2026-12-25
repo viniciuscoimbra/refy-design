@@ -51,6 +51,10 @@ export interface LogViewerCoreProps {
   defaultLevels?: readonly LogLevel[];
   /** Called with the levels shown when a filter button is pressed. */
   onLevelsChange?: (levels: LogLevel[]) => void;
+  /** Which level filter buttons the toolbar shows, such as `["info", "warn", "error"]` to leave debug out. `false` hides them when the screen has its own filter. Default: all four. */
+  levelFilters?: readonly LogLevel[] | false;
+  /** Names of the levels on the filter buttons, such as `{ error: "Critical" }`. Default: the locale names. */
+  levelLabels?: Partial<Record<LogLevel, string>>;
   /** Height of the scrolling area in px. Default 400. */
   height?: number;
   /** Shows the time of each line that has one. Default `true`. */

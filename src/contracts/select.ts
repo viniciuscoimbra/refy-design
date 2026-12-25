@@ -7,4 +7,8 @@ export interface SelectCoreProps {
   hint?: string;
   error?: string;
   block?: boolean;
+  /** Text shown while nothing is chosen, such as "Choose". On the web it is a first empty option; in a single choice, picking it clears the value. With `multiple`, `onValueChange` receives the value of the first chosen option in list order, or an empty string when none is chosen. On mobile it stays out of the list. */
+  placeholder?: string;
+  /** Receives the chosen option value. On the web `onChange` keeps receiving the DOM event. */
+  onValueChange?: (value: string) => void;
 }

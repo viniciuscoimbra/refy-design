@@ -1,6 +1,7 @@
 {
   "Accordion": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -28,13 +29,13 @@
       },
       {
         "name": "onChange",
-        "type": "((open: string[]) => void)",
+        "type": "(open: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"default\"",
+        "type": "\"default\" | \"sm\" | \"md\"",
         "required": false,
         "onlyMobile": false
       },
@@ -58,11 +59,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Accordion defaultValue={[\"a\"]} items={[{ id: \"a\", title: \"Como funciona a revisão?\", content: \"Você envia um arquivo, a outra pessoa comenta e devolve.\" }, { id: \"b\", title: \"Quem pode revisar?\", content: \"Qualquer pessoa do espaço com acesso ao arquivo.\" }, { id: \"c\", title: \"Revisão externa\", content: \"Ainda não.\", disabled: true }]} />",
     "section": "Accordion / Collapsible"
   },
   "ActivityItem": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -120,11 +123,101 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ActivityItem actor={{ name: \"Ana Souza\" }} title=\"aceitou sua revisão\" timestamp=\"há 2 min\" description=\"Relatório anual por Plano de lançamento.\" badge={{ label: \"Revisão\", tone: \"success\" }} metadata=\"Espaço · Design\" />",
     "section": "ActivityItem / PersonCell / NavCard"
   },
+  "ActivityTimeline": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "events",
+        "type": "TimelineEventCore[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "context",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "density",
+        "type": "\"default\" | \"compact\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "emptyMessage",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "emptyTitle",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "groupByDate",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "showHeader",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<ViewStyle>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "timezone",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "Agenda": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "events",
@@ -158,7 +251,7 @@
       },
       {
         "name": "onEventClick",
-        "type": "((event: AgendaEvent) => void)",
+        "type": "(event: AgendaEvent) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -182,11 +275,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Agenda label=\"Programação do evento\" timezone=\"America/Sao_Paulo\" onEventClick={() => {}} events={[\n  { id: \"a\", title: \"Credenciamento e café\", start: \"2026-11-24T08:00:00-03:00\", end: \"2026-11-24T09:00:00-03:00\", location: \"Saguão\", tone: \"neutral\" },\n  { id: \"b\", title: \"Abertura\", start: \"2026-11-24T09:00:00-03:00\", end: \"2026-11-24T10:00:00-03:00\", location: \"Sala 1\" },\n  { id: \"c\", title: \"Oficina: telas com IA\", start: \"2026-11-24T10:30:00-03:00\", end: \"2026-11-24T12:00:00-03:00\", location: \"Lab 2\", tone: \"info\" },\n  { id: \"d\", title: \"Dia da comunidade\", start: \"2026-11-25\", tone: \"good\" },\n]} />",
     "section": "Agenda"
   },
   "AlertDialog": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -250,11 +345,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<AlertDialog open={alert} onOpenChange={setAlert} destructive title=\"Apagar o espaço?\" confirmLabel=\"Apagar\" onConfirm={() => setAlert(false)}>Os 320 arquivos e as fotos somem. Não dá para desfazer.</AlertDialog>",
     "section": "Modal / Toast"
   },
   "ApprovalWorkbench": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "activeId",
@@ -294,11 +391,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ApprovalWorkbench label=\"Documentos da locação\" activeId={workItem} onActiveChange={setWorkItem} items={[\n  { id: \"rg\", label: \"Documento de identidade\", meta: \"Ana Souza\", state: \"complete\" },\n  { id: \"renda\", label: \"Comprovante de renda\", meta: \"3 holerites\", state: \"in-progress\" },\n  { id: \"fiador\", label: \"Fiador\", state: \"not-started\" },\n]}>\n  <Card><Text style={{ color: t.pick<string>(\"--ink-2\") }}>Comprovante de renda: confira se os três holerites são dos últimos três meses.</Text></Card>\n</ApprovalWorkbench>",
     "section": "ApprovalWorkbench"
   },
   "AreaChart": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -326,7 +425,7 @@
       },
       {
         "name": "formatY",
-        "type": "((value: number) => string)",
+        "type": "(value: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -392,11 +491,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<AreaChart title=\"Arquivos catalogados\" label=\"Arquivos catalogados por semana\" data={[4, 9, 7, 14, 18, 16, 25]} xLabels={[\"Sem 1\", \"Sem 4\", \"Sem 7\"]} />",
     "section": "LineChart / AreaChart"
   },
   "AspectRatio": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "ratio",
@@ -406,11 +507,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<AspectRatio ratio={1} style={{ maxWidth: 120, backgroundColor: t.pick<string>(\"--surface-2\"), borderRadius: 8 }} />",
     "section": "Bubble / Marker / AspectRatio / GoogleButton"
   },
   "AudioPlayer": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "src",
@@ -450,19 +553,19 @@
       },
       {
         "name": "onPlayingChange",
-        "type": "((playing: boolean) => void)",
+        "type": "(playing: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onRateChange",
-        "type": "((rate: number) => void)",
+        "type": "(rate: number) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onTimeUpdate",
-        "type": "((seconds: number) => void)",
+        "type": "(seconds: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -480,11 +583,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<AudioPlayer src={demo(\"tons.mp3\")} title=\"Quatro tons\" description=\"Teste de som · 10 s\" artwork={demo(\"capa-playlist.webp\")} duration={10} />",
     "section": "AudioPlayer"
   },
   "Avatar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "alt",
@@ -536,11 +641,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Avatar key={s} size={s} initials=\"AN\" alt={`Ana ${s}`} />",
     "section": "Avatar"
   },
   "AvatarGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -556,13 +663,13 @@
       },
       {
         "name": "onItemClick",
-        "type": "((item: AvatarGroupItem, index: number) => void)",
+        "type": "(item: AvatarGroupItem, index: number) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onOverflowClick",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -574,11 +681,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<AvatarGroup items={[{ name: \"Ana Souza\" }, { name: \"Leo Lima\" }, { name: \"Lia Melo\" }, { name: \"Rui Costa\" }, { name: \"Bia Reis\" }, { name: \"Caio Dias\" }]} onItemClick={() => {}} onOverflowClick={() => {}} />",
     "section": "ButtonGroup / AvatarGroup / SectionHeader"
   },
   "Badge": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -600,11 +709,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Badge key={tone} tone={tone}>{tone}</Badge>",
     "section": "Badge"
   },
   "BarChart": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -626,7 +737,7 @@
       },
       {
         "name": "formatValue",
-        "type": "((value: number) => string)",
+        "type": "(value: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -650,11 +761,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<BarChart title=\"Imóveis por bairro\" label=\"Imóveis disponíveis por bairro\" valueTitle=\"Imóveis\" items={[{ label: \"Santa Tereza\", value: 42 }, { label: \"Floresta\", value: 28 }, { label: \"Horto\", value: 17, tone: \"info\" }, { label: \"Sagrada Família\", value: 9, tone: \"warn\" }]} />",
     "section": "BarChart / DonutChart / Sparkline"
   },
   "BillingCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "methodLabel",
@@ -718,11 +831,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<BillingCard brandIcon=\"VISA\" methodLabel=\"Cartão de crédito\" lastDigits=\"4242\" methodMeta=\"Vence em 09/2028\" status={<Badge tone=\"success\" dot>Ativa</Badge>} nextChargeAmount=\"R$ 2.388\" nextChargeDate=\"em 2 mai. 2027\" actions={<Button size=\"sm\">Trocar cartão</Button>} />",
     "section": "BillingCard / PlanCard / DangerZone"
   },
   "BottomNav": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -762,7 +877,7 @@
       },
       {
         "name": "onSelect",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -780,11 +895,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<BottomNav\n  position=\"static\"\n  defaultValue=\"inicio\"\n  items={[\n    { id: \"inicio\", label: \"Início\", icon: <Plus /> },\n    { id: \"busca\", label: \"Busca\", icon: <Plus /> },\n    { id: \"mensagens\", label: \"Mensagens\", icon: <Plus />, badge: 3 },\n    { id: \"perfil\", label: \"Perfil\", icon: <Plus />, badge: true },\n  ]}\n  action={{ label: \"Nova publicação\", icon: <Plus /> }}\n/>",
     "section": "BottomNav"
   },
   "BrandLogo": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "animated",
@@ -836,11 +953,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<BrandLogo key={size} size={size} />",
     "section": "BrandLogo"
   },
   "Bubble": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "side",
@@ -850,11 +969,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Bubble>Tem a versão final do Relatório anual?</Bubble>",
     "section": "Bubble / Marker / AspectRatio / GoogleButton"
   },
   "BulkActionBar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "actions",
@@ -894,7 +1015,7 @@
       },
       {
         "name": "onSelectAll",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -914,11 +1035,13 @@
     "onlyWeb": [
       "returnFocusRef"
     ],
+    "valuesDiffer": [],
     "example": "<BulkActionBar count={picked} total={24} onSelectAll={() => setPicked(24)} onClear={() => setPicked(0)} onAction={() => setPicked(0)} actions={[{ id: \"arquivar\", label: \"Arquivar\" }, { id: \"mover\", label: \"Mover\" }, { id: \"rotulo\", label: \"Rótulo\" }, { id: \"excluir\", label: \"Excluir\", tone: \"danger\" }]} />",
     "section": "BulkActionBar"
   },
   "Button": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "block",
@@ -1003,13 +1126,16 @@
       "appearance",
       "href",
       "rel",
-      "target"
+      "target",
+      "value"
     ],
+    "valuesDiffer": [],
     "example": "<Button variant=\"secondary\" onPress={() => setHidden(false)}>Mostrar guia</Button>",
     "section": null
   },
   "ButtonGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "activeIndex",
@@ -1031,7 +1157,7 @@
       },
       {
         "name": "onActiveIndexChange",
-        "type": "((index: number) => void)",
+        "type": "(index: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1049,15 +1175,17 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ButtonGroup label=\"Ordenar\"><Button size=\"sm\">Recentes</Button><Button size=\"sm\">Preço</Button><Button size=\"sm\">Artista</Button></ButtonGroup>",
     "section": "ButtonGroup / AvatarGroup / SectionHeader"
   },
   "Calendar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "dayInfo",
-        "type": "((date: Date) => CalendarDayInfo | undefined)",
+        "type": "(date: Date) => CalendarDayInfo | undefined",
         "required": false,
         "onlyMobile": false
       },
@@ -1081,7 +1209,7 @@
       },
       {
         "name": "isDateDisabled",
-        "type": "((date: Date) => boolean)",
+        "type": "(date: Date) => boolean",
         "required": false,
         "onlyMobile": false
       },
@@ -1129,13 +1257,13 @@
       },
       {
         "name": "onChange",
-        "type": "((value: Date | DateRange) => void)",
+        "type": "(value: Date | DateRange) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onMonthChange",
-        "type": "((month: Date) => void)",
+        "type": "(month: Date) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1159,11 +1287,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Calendar defaultValue={new Date(2026, 10, 12)} defaultMonth={new Date(2026, 10, 1)} />",
     "section": "Calendar / DatePicker"
   },
   "Callout": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "action",
@@ -1197,7 +1327,7 @@
       },
       {
         "name": "onDismiss",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1214,15 +1344,98 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [
-      "role",
-      "tabIndex"
+    "onlyWeb": [],
+    "valuesDiffer": [
+      {
+        "name": "tabIndex",
+        "onlyWeb": [
+          "number"
+        ],
+        "onlyMobile": [
+          "-1",
+          "0"
+        ]
+      },
+      {
+        "name": "role",
+        "onlyWeb": [
+          "string"
+        ],
+        "onlyMobile": [
+          "\"alert\"",
+          "\"alertdialog\"",
+          "\"application\"",
+          "\"article\"",
+          "\"banner\"",
+          "\"button\"",
+          "\"cell\"",
+          "\"checkbox\"",
+          "\"columnheader\"",
+          "\"combobox\"",
+          "\"complementary\"",
+          "\"contentinfo\"",
+          "\"definition\"",
+          "\"dialog\"",
+          "\"directory\"",
+          "\"document\"",
+          "\"feed\"",
+          "\"figure\"",
+          "\"form\"",
+          "\"grid\"",
+          "\"group\"",
+          "\"heading\"",
+          "\"img\"",
+          "\"link\"",
+          "\"list\"",
+          "\"listitem\"",
+          "\"log\"",
+          "\"main\"",
+          "\"marquee\"",
+          "\"math\"",
+          "\"menu\"",
+          "\"menubar\"",
+          "\"menuitem\"",
+          "\"meter\"",
+          "\"navigation\"",
+          "\"none\"",
+          "\"note\"",
+          "\"option\"",
+          "\"presentation\"",
+          "\"progressbar\"",
+          "\"radio\"",
+          "\"radiogroup\"",
+          "\"region\"",
+          "\"row\"",
+          "\"rowgroup\"",
+          "\"rowheader\"",
+          "\"scrollbar\"",
+          "\"searchbox\"",
+          "\"separator\"",
+          "\"slider\"",
+          "\"spinbutton\"",
+          "\"status\"",
+          "\"summary\"",
+          "\"switch\"",
+          "\"tab\"",
+          "\"table\"",
+          "\"tablist\"",
+          "\"tabpanel\"",
+          "\"term\"",
+          "\"timer\"",
+          "\"toolbar\"",
+          "\"tooltip\"",
+          "\"tree\"",
+          "\"treegrid\"",
+          "\"treeitem\""
+        ]
+      }
     ],
     "example": "<Callout tone=\"info\" icon={<Plus />} title=\"Preços atualizados toda manhã\" />",
     "section": "Callout"
   },
   "Card": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -1238,7 +1451,7 @@
       },
       {
         "name": "padding",
-        "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+        "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
         "required": false,
         "onlyMobile": false
       },
@@ -1250,11 +1463,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Card><CardHeader title=\"Padrão\" count=\"3\" description=\"Descrição curta\" action={<Button size=\"sm\" variant=\"ghost\">Ver</Button>} /><Text>Conteúdo</Text></Card>",
     "section": "Card"
   },
   "CardHeader": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -1296,11 +1511,13 @@
     "onlyWeb": [
       "titleAs"
     ],
+    "valuesDiffer": [],
     "example": "<CardHeader title=\"Padrão\" count=\"3\" description=\"Descrição curta\" action={<Button size=\"sm\" variant=\"ghost\">Ver</Button>} />",
     "section": "Card"
   },
   "Carousel": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -1328,7 +1545,7 @@
       },
       {
         "name": "onIndexChange",
-        "type": "((index: number) => void)",
+        "type": "(index: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1340,11 +1557,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Carousel label=\"Arquivos em destaque\" items={[\"Relatório anual\", \"Plano de lançamento\", \"Manual da marca\"].map((name, i) => ({ id: String(i), label: name, content: <View style={{ height: 120, borderRadius: 8, backgroundColor: t.pick<string>(\"--surface-2\"), alignItems: \"center\", justifyContent: \"center\" }}><Text style={{ color: t.pick<string>(\"--ink-1\"), fontSize: 16 }}>{name}</Text></View> }))} />",
     "section": "Carousel / Message"
   },
   "ChartLegend": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -1372,13 +1591,13 @@
       },
       {
         "name": "onToggle",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "render",
-        "type": "((item: ChartLegendItem) => ReactNode)",
+        "type": "(item: ChartLegendItem) => ReactNode",
         "required": false,
         "onlyMobile": false
       },
@@ -1390,11 +1609,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "Checkbox": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "boxed",
@@ -1406,7 +1627,7 @@
         "name": "checked",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "children",
@@ -1418,7 +1639,7 @@
         "name": "defaultChecked",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "description",
@@ -1430,7 +1651,7 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "error",
@@ -1458,9 +1679,16 @@
       },
       {
         "name": "onCheckedChange",
-        "type": "((checked: boolean) => void)",
+        "type": "(checked: boolean) => void",
         "required": false,
+        "deprecated": "onValueChange",
         "onlyMobile": true
+      },
+      {
+        "name": "onValueChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "onlyMobile": false
       },
       {
         "name": "style",
@@ -1476,13 +1704,20 @@
       }
     ],
     "onlyWeb": [
-      "onValueChange"
+      "value",
+      "defaultValue",
+      "placeholder",
+      "maxLength",
+      "minLength",
+      "required"
     ],
+    "valuesDiffer": [],
     "example": "<Checkbox label=\"Aceito receber ofertas\" defaultChecked />",
     "section": "Switch / Checkbox / RadioGroup"
   },
   "Chip": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -1504,7 +1739,7 @@
       },
       {
         "name": "onRemove",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1554,11 +1789,13 @@
     "onlyWeb": [
       "value"
     ],
+    "valuesDiffer": [],
     "example": "<Chip selected>Para você</Chip>",
     "section": "Chip"
   },
   "ChoiceCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -1604,11 +1841,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ChoiceCard value=\"mensal\" title=\"Mensal\" description=\"Cancela quando quiser\" meta=\"R$ 9,90\" />",
     "section": "ChoiceCard"
   },
   "ChoiceCardGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -1642,7 +1881,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string | string[]) => void)",
+        "type": "(value: string | string[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1654,11 +1893,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ChoiceCardGroup label=\"Plano\" value={plan} onChange={setPlan} columns={2}>\n  <ChoiceCard value=\"mensal\" title=\"Mensal\" description=\"Cancela quando quiser\" meta=\"R$ 9,90\" />\n  <ChoiceCard value=\"anual\" title=\"Anual\" description=\"Dois meses grátis\" meta=\"R$ 99\" />\n  <ChoiceCard value=\"vitalicio\" title=\"Vitalício\" disabled />\n</ChoiceCardGroup>",
     "section": "ChoiceCard"
   },
   "Citation": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "index",
@@ -1674,11 +1915,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Citation index={1} source={{ title: \"Critério de sucesso 1.4.3: Contraste mínimo\", href: \"https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html\", snippet: \"Texto e imagens de texto têm contraste de pelo menos 4,5:1.\" }} />",
     "section": "Citation"
   },
   "CodeBlock": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "code",
@@ -1706,7 +1949,7 @@
       },
       {
         "name": "copyToClipboard",
-        "type": "((code: string) => void | Promise<void>)",
+        "type": "(code: string) => void | Promise<void>",
         "required": false,
         "onlyMobile": true
       },
@@ -1718,7 +1961,7 @@
       },
       {
         "name": "highlight",
-        "type": "((code: string, language?: string | undefined) => CodeToken[])",
+        "type": "(code: string, language?: string | undefined) => CodeToken[]",
         "required": false,
         "onlyMobile": true
       },
@@ -1736,7 +1979,7 @@
       },
       {
         "name": "onCopy",
-        "type": "((code: string) => void)",
+        "type": "(code: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1766,11 +2009,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<CodeBlock language=\"bash\" label=\"Instalar\" code=\"npm install @refy-design/mobile\" copyToClipboard={() => {}} highlight={(code) => [{ text: \"npm\", type: \"function\" }, { text: code.slice(3) }]} />",
     "section": "CodeBlock"
   },
   "Collapsible": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -1798,7 +2043,7 @@
       },
       {
         "name": "onOpenChange",
-        "type": "((open: boolean) => void)",
+        "type": "(open: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1810,11 +2055,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Collapsible title=\"Seções\">\n  <Text style={{ color: t.pick<string>(\"--ink-2\") }}>So What · Freddie Freeloader · Blue in Green</Text>\n</Collapsible>",
     "section": "Accordion / Collapsible"
   },
   "Combobox": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "options",
@@ -1844,7 +2091,7 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "emptyMessage",
@@ -1890,13 +2137,13 @@
       },
       {
         "name": "onChange",
-        "type": "((option: ComboboxOption | null) => void)",
+        "type": "(option: ComboboxOption | null) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onInputValueChange",
-        "type": "((text: string) => void)",
+        "type": "(text: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -1904,7 +2151,7 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "style",
@@ -1919,12 +2166,20 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "minLength",
+      "required"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [],
     "example": "<Combobox label=\"Corretor\" defaultOpen inputValue=\"an\" options={[{ value: \"ana\", label: \"Ana Souza\", description: \"CRECI 34.512\", avatar: { name: \"Ana Souza\" }, group: \"Equipe\" }, { value: \"jan\", label: \"Janaína Reis\", description: \"CRECI 18.003\", avatar: { name: \"Janaína Reis\" }, group: \"Equipe\" }, { value: \"and\", label: \"Anderson Lima\", meta: \"parceiro\", group: \"Parceiros\", lead: \"AL\" }, { value: \"x\", label: \"Banco Andrade\", group: \"Parceiros\", disabled: true }]} />",
     "section": "Combobox / Multiselect"
   },
   "CommentThread": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "comments",
@@ -1964,31 +2219,31 @@
       },
       {
         "name": "onDelete",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onEdit",
-        "type": "((id: string, body: string) => void)",
+        "type": "(id: string, body: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onReact",
-        "type": "((id: string, emoji: string) => void)",
+        "type": "(id: string, emoji: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onReply",
-        "type": "((body: string, parentId: string | null, mentions: MentionRef[]) => void)",
+        "type": "(body: string, parentId: string | null, mentions: MentionRef[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onResolvedChange",
-        "type": "((resolved: boolean) => void)",
+        "type": "(resolved: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2000,11 +2255,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<CommentThread\n  comments={galleryComments}\n  currentUser={{ id: \"ana\", name: \"Ana Souza\" }}\n  mentionOptions={[{ id: \"bruno\", label: \"Bruno Lima\" }, { id: \"clara\", label: \"Clara Reis\" }]}\n  onReply={(body, parentId) => {\n    const comment = { id: `g${Date.now()}`, author: { id: \"ana\", name: \"Ana Souza\" }, body, createdAt: Date.now() };\n    setGalleryComments((list) => (parentId ? list.map((c) => (c.id === parentId ? { ...c, replies: [...(c.replies ?? []), comment] } : c)) : [...list, { ...comment, reactions: [], replies: [] }]));\n  }}\n  onEdit={(id, body) => setGalleryComments((list) => list.map((c) => ({ ...c, ...(c.id === id ? { body, edited: true } : {}), replies: c.replies?.map((r) => (r.id === id ? { ...r, body, edited: true } : r)) })))}\n  onDelete={(id) => setGalleryComments((list) => list.filter((c) => c.id !== id).map((c) => ({ ...c, replies: c.replies?.filter((r) => r.id !== id) })))}\n  onReact={(id, emoji) => setGalleryComments((list) => list.map((c) => (c.id === id ? { ...c, reactions: [...(c.reactions ?? []).filter((r) => r.emoji !== emoji), { emoji, count: 1, reacted: true }] } : c)))}\n/>",
     "section": "CommentThread"
   },
   "CompareSlider": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "after",
@@ -2050,7 +2307,7 @@
       },
       {
         "name": "onPositionChange",
-        "type": "((position: number) => void)",
+        "type": "(position: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2074,11 +2331,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<CompareSlider\n  aspectRatio={4 / 3}\n  beforeLabel=\"Original\"\n  afterLabel=\"Editada\"\n  before={<Image source={{ uri: demo(\"ape-varanda.webp\") }} blurRadius={6} accessibilityLabel=\"Varanda, foto original\" style={{ width: \"100%\", height: \"100%\" }} />}\n  after={<Image source={{ uri: demo(\"ape-varanda.webp\") }} accessibilityLabel=\"Varanda, foto editada\" style={{ width: \"100%\", height: \"100%\" }} />}\n/>",
     "section": "CompareSlider"
   },
   "ComparisonTable": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "caption",
@@ -2112,11 +2371,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ComparisonTable caption=\"Comparação de planos\" options={[\"Inicial\", \"Time\", \"Empresa\"]} highlight={1} rows={[\n  { feature: \"Preço por mês\", values: [\"Grátis\", \"R$ 12\", \"R$ 29\"] },\n  { feature: \"Projetos\", values: [\"3\", \"Ilimitados\", \"Ilimitados\"] },\n  { feature: \"Tema próprio\", values: [false, true, true] },\n  { feature: \"Login único\", hint: \"SAML e OIDC\", values: [false, false, true] },\n]} />",
     "section": "ComparisonTable"
   },
   "ConnectorCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "name",
@@ -2168,11 +2429,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ConnectorCard name=\"Last.fm\" description=\"Seu histórico de escuta\" status={<Badge tone=\"success\" dot>Sincronizado</Badge>} actions={<Button size=\"sm\" variant=\"secondary\">Desconectar</Button>} />",
     "section": "Item / ConnectorCard"
   },
   "ContextMenu": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -2194,7 +2457,7 @@
       },
       {
         "name": "onSelect",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2206,11 +2469,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ContextMenu label=\"Relatório anual\" entries={[{ id: \"open\", label: \"Abrir\" }, { id: \"fav\", label: \"Favoritar\" }, { type: \"separator\" }, { id: \"del\", label: \"Remover\", danger: true }]}>\n  <View style={{ padding: 16, borderRadius: 8, borderWidth: 1, borderStyle: \"dashed\", borderColor: t.pick<string>(\"--line\") }}>\n    <Text style={{ color: t.pick<string>(\"--ink-2\") }}>Toque e segure aqui</Text>\n  </View>\n</ContextMenu>",
     "section": "Popover / Menu / Tooltip"
   },
   "Countdown": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "to",
@@ -2244,7 +2509,7 @@
       },
       {
         "name": "onComplete",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2268,11 +2533,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Countdown to={Date.now() + 2 * 3600_000 + 5 * 60_000} label=\"A oferta termina em\" />",
     "section": "Countdown"
   },
   "Coverflow": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -2318,13 +2585,13 @@
       },
       {
         "name": "onActivate",
-        "type": "((item: T) => void)",
+        "type": "(item: T) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelectionChange",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2345,57 +2612,17 @@
       "autoplay",
       "loop"
     ],
+    "valuesDiffer": [],
     "example": "<Coverflow label=\"Arquivos em destaque\" items={[\n  { id: \"c1\", label: \"Orçamento\" }, { id: \"c2\", label: \"Cronograma\" }, { id: \"c3\", label: \"Relatório anual\" }, { id: \"c4\", label: \"Briefing\" },\n]} defaultSelectedId=\"c2\" renderItem={(item, s) => (\n  <View style={{ alignItems: \"center\", gap: 10, paddingVertical: 20 }}>\n    <Text style={{ fontSize: 28, color: t.pick<string>(\"--primary\") }}>{String(s.index + 1).padStart(2, \"0\")}</Text>\n    <Text style={{ fontWeight: \"600\", color: t.pick<string>(\"--ink-1\") }}>{item.label}</Text>\n    <Text style={{ color: t.pick<string>(\"--ink-3\") }}>{s.selected ? \"Selecionado\" : \"Selecionar\"}</Text>\n  </View>\n)} />",
     "section": "Coverflow"
   },
   "D3Chart": {
     "byType": true,
+    "discriminant": "type",
     "props": [
-      {
-        "name": "cells",
-        "type": "{ x: string; y: string; value: number; }[]",
-        "required": true,
-        "onlyMobile": false
-      },
-      {
-        "name": "features",
-        "type": "FeatureCollection<Geometry, GeoJsonProperties>",
-        "required": true,
-        "onlyMobile": false
-      },
-      {
-        "name": "groups",
-        "type": "{ id: string; label: string; values: number[]; }[]",
-        "required": true,
-        "onlyMobile": false
-      },
-      {
-        "name": "items",
-        "type": "ChartSlice[]",
-        "required": true,
-        "onlyMobile": false
-      },
       {
         "name": "label",
         "type": "string",
-        "required": true,
-        "onlyMobile": false
-      },
-      {
-        "name": "network",
-        "type": "ChartNetwork",
-        "required": true,
-        "onlyMobile": false
-      },
-      {
-        "name": "root",
-        "type": "ChartNode",
-        "required": true,
-        "onlyMobile": false
-      },
-      {
-        "name": "series",
-        "type": "ChartSeries[]",
         "required": true,
         "onlyMobile": false
       },
@@ -2407,19 +2634,19 @@
       },
       {
         "name": "type",
-        "type": "\"line\" | \"area\"",
-        "required": true,
-        "onlyMobile": false
-      },
-      {
-        "name": "values",
-        "type": "number[]",
+        "type": "\"line\" | \"area\" | \"bar\" | \"scatter\" | \"bubble\" | \"histogram\" | \"boxplot\" | \"candlestick\" | \"heatmap\" | RadialType | \"radar\" | HierarchyType | RelationType | \"geo\"",
         "required": true,
         "onlyMobile": false
       },
       {
         "name": "areaFill",
         "type": "\"solid\" | \"gradient\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "cells",
+        "type": "{ x: string; y: string; value: number; }[]",
         "required": false,
         "onlyMobile": false
       },
@@ -2431,7 +2658,7 @@
       },
       {
         "name": "colorScale",
-        "type": "((value: number) => string)",
+        "type": "(value: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -2472,6 +2699,12 @@
         "onlyMobile": false
       },
       {
+        "name": "features",
+        "type": "FeatureCollection<Geometry, GeoJsonProperties>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "fillOpacity",
         "type": "number",
         "required": false,
@@ -2480,6 +2713,12 @@
       {
         "name": "grid",
         "type": "boolean | \"x\" | \"y\" | \"both\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "groups",
+        "type": "{ id: string; label: string; values: number[]; }[]",
         "required": false,
         "onlyMobile": false
       },
@@ -2496,6 +2735,12 @@
         "onlyMobile": false
       },
       {
+        "name": "items",
+        "type": "ChartSlice[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "iterations",
         "type": "number",
         "required": false,
@@ -2503,7 +2748,7 @@
       },
       {
         "name": "legend",
-        "type": "boolean | { position?: \"top\" | \"right\" | \"bottom\" | undefined; interactive?: boolean | undefined; marker?: \"line\" | \"square\" | \"circle\" | undefined; render?: ((item: ChartLegendItem) => ReactNode) | undefined; }",
+        "type": "boolean | { position?: \"right\" | \"top\" | \"bottom\" | undefined; interactive?: boolean | undefined; marker?: \"line\" | \"square\" | \"circle\" | undefined; render?: ((item: ChartLegendItem) => ReactNode) | undefined; }",
         "required": false,
         "onlyMobile": false
       },
@@ -2515,7 +2760,7 @@
       },
       {
         "name": "margin",
-        "type": "Partial<Pick<ChartLayout, \"top\" | \"right\" | \"bottom\" | \"left\">>",
+        "type": "Partial<Pick<ChartLayout, \"left\" | \"right\" | \"top\" | \"bottom\">>",
         "required": false,
         "onlyMobile": false
       },
@@ -2526,14 +2771,20 @@
         "onlyMobile": false
       },
       {
+        "name": "network",
+        "type": "ChartNetwork",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "onHover",
-        "type": "((datum: ChartDatum | null) => void)",
+        "type": "(datum: ChartDatum | null) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelect",
-        "type": "((datum: ChartDatum) => void)",
+        "type": "(datum: ChartDatum) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2562,8 +2813,20 @@
         "onlyMobile": false
       },
       {
+        "name": "root",
+        "type": "ChartNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "separation",
         "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "series",
+        "type": "ChartSeries[]",
         "required": false,
         "onlyMobile": false
       },
@@ -2604,6 +2867,12 @@
         "onlyMobile": false
       },
       {
+        "name": "values",
+        "type": "number[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "xAxis",
         "type": "ChartAxis",
         "required": false,
@@ -2623,11 +2892,39 @@
       "stream",
       "zoom"
     ],
+    "valuesDiffer": [],
+    "variantsDiffer": [
+      {
+        "when": "type=\"area\"",
+        "onlyWeb": [
+          "areaFill",
+          "colorScale",
+          "dataTable",
+          "dataTableLabel",
+          "orientation"
+        ],
+        "onlyMobile": [],
+        "values": []
+      },
+      {
+        "when": "type=\"line\"",
+        "onlyWeb": [
+          "areaFill",
+          "colorScale",
+          "dataTable",
+          "dataTableLabel",
+          "orientation"
+        ],
+        "onlyMobile": [],
+        "values": []
+      }
+    ],
     "example": "<D3Chart type=\"line\" title=\"Preço histórico\" label=\"Preço do arquivo por coleta, de julho a dezembro de 2023\" showTitle height={200} margin={{ left: 72, right: 20 }} series={[{ id: \"min\", label: \"Preço mínimo\", color: \"var(--primary)\", data: prices }]} curve=\"linear\" dots grid=\"y\" legend={false} yAxis={{ format: money, tickCount: 3 }} xAxis={{ format: (v) => new Date(v).toLocaleDateString(\"pt-BR\", { month: \"short\" }), tickCount: 3 }} />",
     "section": "D3Chart"
   },
   "DangerZone": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -2643,11 +2940,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<DangerZone title=\"Zona de perigo\">\n  <DangerZoneRow title=\"Apagar espaço\" description=\"Remove os 320 arquivos. Não dá para desfazer.\" actionLabel=\"Apagar\" onConfirm={() => {}} />\n  <DangerZoneRow title=\"Excluir conta\" description=\"Suas revisões abertas são canceladas.\" actionLabel=\"Excluir\" onConfirm={() => {}} />\n</DangerZone>",
     "section": "BillingCard / PlanCard / DangerZone"
   },
   "DangerZoneRow": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "actionLabel",
@@ -2681,17 +2980,19 @@
       },
       {
         "name": "onConfirm",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<DangerZoneRow title=\"Apagar espaço\" description=\"Remove os 320 arquivos. Não dá para desfazer.\" actionLabel=\"Apagar\" onConfirm={() => {}} />",
     "section": "BillingCard / PlanCard / DangerZone"
   },
   "DataGrid": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "columns",
@@ -2731,13 +3032,13 @@
       },
       {
         "name": "onCellChange",
-        "type": "((change: DataGridCellChange) => void)",
+        "type": "(change: DataGridCellChange) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onRowsChange",
-        "type": "((rows: Row[], changes: DataGridCellChange[]) => void)",
+        "type": "(rows: Row[], changes: DataGridCellChange[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2755,11 +3056,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<DataGrid\n  label=\"Estoque\"\n  stickyFirstColumn\n  maxHeight={300}\n  getRowId={(row) => row.id}\n  columns={[\n    { key: \"name\", header: \"Produto\", required: true, width: 150 },\n    { key: \"kind\", header: \"Categoria\", type: \"select\", options: [{ value: \"luz\", label: \"Iluminação\" }, { value: \"movel\", label: \"Móveis\" }, { value: \"tecido\", label: \"Tecidos\" }] },\n    { key: \"price\", header: \"Preço\", type: \"number\", format: { style: \"currency\", currency: \"BRL\" }, validate: (v) => (typeof v === \"number\" && v < 0 ? \"O preço não pode ser negativo.\" : undefined) },\n    { key: \"active\", header: \"Ativo\", type: \"checkbox\", width: 80 },\n    { key: \"restock\", header: \"Reposição\", type: \"date\" },\n    { key: \"sku\", header: \"SKU\", readOnly: true, width: 100 },\n  ]}\n  rows={[\n    { id: \"1\", name: \"Luminária de mesa\", kind: \"luz\", price: 189.9, active: true, restock: \"2027-03-20\", sku: \"LMP-01\" },\n    { id: \"2\", name: \"Prateleira de carvalho\", kind: \"movel\", price: 420, active: true, restock: null, sku: \"SHF-02\" },\n    { id: \"3\", name: \"Tapete de lã\", kind: \"tecido\", price: 690, active: false, restock: \"2027-04-02\", sku: \"RUG-03\" },\n  ]}\n/>",
     "section": "DataGrid"
   },
   "DateInput": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -2811,7 +3114,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string | null) => void)",
+        "type": "(value: string | null) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2829,11 +3132,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "DatePicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -2855,7 +3160,7 @@
       },
       {
         "name": "isDateDisabled",
-        "type": "((date: Date) => boolean)",
+        "type": "(date: Date) => boolean",
         "required": false,
         "onlyMobile": false
       },
@@ -2873,7 +3178,7 @@
       },
       {
         "name": "onChange",
-        "type": "((date: Date | null) => void)",
+        "type": "(date: Date | null) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2891,11 +3196,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<DatePicker label=\"Data da revisão\" defaultValue={new Date(2026, 10, 20)} />",
     "section": "Calendar / DatePicker"
   },
   "DeliveryTracker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "current",
@@ -2947,7 +3254,7 @@
       },
       {
         "name": "onMarkerSelect",
-        "type": "((marker: DeliveryMarker) => void)",
+        "type": "(marker: DeliveryMarker) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -2971,11 +3278,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<DeliveryTracker\n  current=\"out-for-delivery\"\n  timeZone=\"America/Sao_Paulo\"\n  stages={[\n    { id: \"placed\", time: \"2027-03-12T19:02:00-03:00\" },\n    { id: \"preparing\", time: \"2027-03-12T19:06:00-03:00\" },\n    { id: \"out-for-delivery\", time: \"2027-03-12T19:24:00-03:00\" },\n    { id: \"arriving\" },\n    { id: \"delivered\" },\n  ]}\n  eta={{ from: \"2027-03-12T19:40:00-03:00\", to: \"2027-03-12T19:50:00-03:00\" }}\n  map={{\n    route: [[-46.6588, -23.5614], [-46.6561, -23.5629], [-46.6532, -23.5611], [-46.6497, -23.5634], [-46.6468, -23.5652]],\n    courier: [-46.6532, -23.5611],\n    destination: [-46.6468, -23.5652],\n    courierLabel: \"Sam\",\n    destinationLabel: \"Rua das Flores, 12\",\n  }}\n/>",
     "section": "DeliveryTracker"
   },
   "DiffView": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "context",
@@ -3033,11 +3342,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<DiffView\n  filename=\"carrinho.ts\"\n  oldText={\"export function total(itens) {\\n  let soma = 0;\\n  for (const item of itens) soma += item.preco * item.qtd;\\n  return soma;\\n}\\n\"}\n  newText={\"export function total(itens, frete = 0) {\\n  let soma = 0;\\n  for (const item of itens) soma += item.preco * item.quantidade;\\n  return soma + frete;\\n}\\n\"}\n/>",
     "section": "DiffView"
   },
   "Divider": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -3059,11 +3370,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Divider spacing=\"sm\" />",
     "section": "Label / Divider / StatusDot"
   },
   "DonutChart": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -3085,7 +3398,7 @@
       },
       {
         "name": "formatValue",
-        "type": "((value: number) => string)",
+        "type": "(value: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -3121,11 +3434,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<DonutChart label=\"Arquivos por estado\" caption=\"arquivos\" centerLabel=\"320\" segments={[{ value: 210, label: \"Boa\" }, { value: 80, label: \"Antiga\", tone: \"info\" }, { value: 30, label: \"Vencida\", tone: \"critical\" }]} size={180} />",
     "section": "BarChart / DonutChart / Sparkline"
   },
   "Drawer": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -3195,11 +3510,21 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [
+      {
+        "name": "width",
+        "onlyWeb": [
+          "string"
+        ],
+        "onlyMobile": []
+      }
+    ],
     "example": "<Drawer open={drawer !== null} onOpenChange={(o) => { if (!o) setDrawer(null); }} side={drawer ?? \"right\"} title=\"Filtros\" footer={<Button variant=\"primary\" block onPress={() => setDrawer(null)}>Aplicar</Button>}>\n  Área, ano e estado da capa.\n</Drawer>",
     "section": "Modal / Toast"
   },
   "EmojiPicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "onSelect",
@@ -3251,11 +3576,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<EmojiPicker skinTones onSelect={(emoji) => setPickedEmoji((v) => v + emoji)} />",
     "section": "EmojiPicker"
   },
   "EmptyRow": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -3265,11 +3592,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "EmptyState": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -3305,11 +3634,13 @@
     "onlyWeb": [
       "titleAs"
     ],
+    "valuesDiffer": [],
     "example": "<EmptyState title=\"Seu espaço começa com um arquivo.\" message=\"Envie o primeiro arquivo ou importe uma pasta.\" action={<Button size=\"sm\">Abrir biblioteca</Button>} />",
     "section": "EmptyState"
   },
   "EntityCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -3397,11 +3728,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<EntityCard title=\"Bule de ferro\" subtitle=\"Cozinha · 1,2 litro\" image={demo(\"loja-bule.webp\")} imageAlt=\"Bule preto sobre mesa de madeira\" price=\"R$ 89\" meta=\"Envio em 2 dias\" badge=\"Novo\" badgeTone=\"info\" rating={{ value: 4.7, count: 212 }} actions={[{ label: \"Comprar\" }, { label: \"Detalhes\" }]} />",
     "section": "EntityCard"
   },
   "EventTimeline": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "events",
@@ -3453,7 +3786,7 @@
       },
       {
         "name": "onRetry",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -3483,11 +3816,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<EventTimeline style={{ marginTop: 16 }} title=\"Atividades\" context=\"Espaço pessoal\" events={[\n  { id: \"e1\", timestamp: \"2026-11-05T18:20:00Z\", title: \"Marina aceitou a revisão\", actor: { name: \"Marina Alves\", initials: \"MA\", seed: \"marina\" }, status: { label: \"Concluída\", tone: \"good\" } },\n  { id: \"e2\", timestamp: \"2026-11-05T14:05:00Z\", title: \"Alerta de preço disparou\", description: \"Relatório anual baixou para R$ 189.\" },\n  { id: \"e3\", timestamp: \"2026-11-04T10:00:00Z\", title: \"Backup do espaço concluído\", badge: { label: \"Automático\", tone: \"neutral\" } },\n]} />",
     "section": "Timeline / EventTimeline"
   },
   "Fab": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "icon",
@@ -3532,12 +3867,16 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "value"
+    ],
+    "valuesDiffer": [],
     "example": "<Fab icon={<Plus />} label=\"Adicionar\" />",
     "section": "Fab"
   },
   "FabMenu": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "actions",
@@ -3565,13 +3904,13 @@
       },
       {
         "name": "onOpenChange",
-        "type": "((open: boolean) => void)",
+        "type": "(open: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelect",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -3595,11 +3934,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<FabMenu actions={[{ id: \"add\", label: \"Adicionar arquivo\", icon: <Plus /> }, { id: \"scan\", label: \"Ler código de barras\" }, { id: \"wish\", label: \"Lista de desejos\" }]} />",
     "section": "Snackbar / SplitButton / FabMenu"
   },
   "FileUpload": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "accept",
@@ -3669,13 +4010,13 @@
       },
       {
         "name": "onFilesChange",
-        "type": "((files: NativeFile[]) => void)",
+        "type": "(files: NativeFile[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "pickFiles",
-        "type": "((options: { accept?: string | undefined; multiple: boolean; }) => Promise<NativeFile[]>)",
+        "type": "(options: { accept?: string | undefined; multiple: boolean; }) => Promise<NativeFile[]>",
         "required": false,
         "onlyMobile": true
       },
@@ -3699,11 +4040,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<FileUpload multiple pickFiles={async () => [{ name: \"nota-fiscal-lote-12.pdf\", size: 182_400, type: \"application/pdf\" }]} defaultFiles={[\n  { name: \"capa-relatorio.jpg\", size: 412_000, type: \"image/jpeg\", uri: \"https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=200\" },\n  { name: \"inventario.csv\", size: 9_800, type: \"text/csv\" },\n]} />",
     "section": "FileUpload / VoiceRecorder"
   },
   "FilterBar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "filters",
@@ -3737,25 +4080,25 @@
       },
       {
         "name": "onApply",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onClear",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onMoreFiltersOpenChange",
-        "type": "((open: boolean) => void)",
+        "type": "(open: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onToggle",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -3773,11 +4116,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<FilterBar\n  label=\"Filtrar estadias\"\n  filters={[\n    { id: \"gratis\", label: \"Cancelamento grátis\", active: stayFilters.includes(\"gratis\") },\n    { id: \"preco\", label: \"Preço\", value: \"até R$ 500\", content: <Text>Faixa de preço por noite</Text> },\n    { id: \"imediata\", label: \"Reserva imediata\", active: stayFilters.includes(\"imediata\") },\n    { id: \"pets\", label: \"Aceita pets\", active: stayFilters.includes(\"pets\") },\n  ]}\n  onToggle={(id) => setStayFilters((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))}\n  activeCount={stayFilters.length + 1}\n  resultCount={312 - stayFilters.length * 41}\n  onClear={() => setStayFilters([])}\n  moreFilters={<Text>Comodidades, tipo de lugar e faixa de preço</Text>}\n/>",
     "section": "FilterBar"
   },
   "FollowUp": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "onSelect",
@@ -3811,11 +4156,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<FollowUp suggestions={[\"Comparar com o mês passado\", \"Só pedidos pagos\", { label: \"Exportar em tabela\", message: \"Exporte estes pedidos em tabela\" }]} onSelect={() => {}} />",
     "section": "FollowUp"
   },
   "Gantt": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -3837,7 +4184,7 @@
       },
       {
         "name": "onItemClick",
-        "type": "((item: GanttItem) => void)",
+        "type": "(item: GanttItem) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -3867,11 +4214,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Gantt\n  label=\"Roadmap do produto\"\n  today=\"2027-03-12\"\n  items={[\n    { id: \"pesquisa\", label: \"Pesquisa\", start: \"2027-01-11\", end: \"2027-01-29\", group: \"Design\", progress: 100, status: \"done\", owner: \"Ana\" },\n    { id: \"visual\", label: \"Visual\", start: \"2027-02-01\", end: \"2027-03-05\", group: \"Design\", progress: 80, status: \"at-risk\", owner: \"Clara\", dependsOn: [\"pesquisa\"] },\n    { id: \"api\", label: \"API de pagamentos\", start: \"2027-02-01\", end: \"2027-03-19\", group: \"Construção\", progress: 55, status: \"on-track\", owner: \"Diego\" },\n    { id: \"beta\", label: \"Lançamento beta\", start: \"2027-03-03\", end: \"2027-03-21\", group: \"Construção\", progress: 60, status: \"late\", dependsOn: [\"api\"] },\n    { id: \"publico\", label: \"Lançamento público\", start: \"2027-04-30\", end: \"2027-04-30\", milestone: true, dependsOn: [\"beta\"] },\n  ]}\n/>",
     "section": "Gantt"
   },
   "GeoAreaPicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "baseId",
@@ -3935,13 +4284,13 @@
       },
       {
         "name": "onIncludedIdsChange",
-        "type": "((ids: string[]) => void)",
+        "type": "(ids: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onRadiusChange",
-        "type": "((radius: number) => void)",
+        "type": "(radius: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -3965,11 +4314,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<GeoAreaPicker baseId=\"st\" defaultIncludedIds={[\"sa\"]} neighborhoods={[\n  { id: \"st\", label: \"Santa Tereza\", distance: 0 }, { id: \"sa\", label: \"Sagrada Família\", distance: 1.2 },\n  { id: \"ho\", label: \"Horto\", distance: 1.8 }, { id: \"fl\", label: \"Floresta\", distance: 2.4 },\n]} />",
     "section": "GeoAreaPicker"
   },
   "GlassFill": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "radius",
@@ -4033,11 +4384,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "GlassNest": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -4047,11 +4400,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "GoogleButton": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "block",
@@ -4124,13 +4479,16 @@
       "appearance",
       "href",
       "rel",
-      "target"
+      "target",
+      "value"
     ],
+    "valuesDiffer": [],
     "example": "<GoogleButton />",
     "section": "Bubble / Marker / AspectRatio / GoogleButton"
   },
   "GuestPicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "categories",
@@ -4170,7 +4528,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: Partial<Record<GuestCategoryId | (string & {}), number>>) => void)",
+        "type": "(value: Partial<Record<GuestCategoryId | (string & {}), number>>) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -4188,11 +4546,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<GuestPicker label=\"Hóspedes\" defaultValue={{ adults: 2, children: 1, pets: 1 }} maxTotal={6} />",
     "section": "GuestPicker"
   },
   "GuidedTour": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -4226,19 +4586,19 @@
       },
       {
         "name": "onComplete",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onOpenChange",
-        "type": "((open: boolean) => void)",
+        "type": "(open: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onStepChange",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -4250,11 +4610,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<GuidedTour open={tour} onOpenChange={setTour} steps={[\n  { id: \"busca\", title: \"Busque no espaço\", description: \"Digite artista, arquivo ou ano. A busca olha as três coisas.\" },\n  { id: \"importar\", title: \"Traga sua coleção\", description: \"Importe a lista do Drive e os arquivos aparecem aqui.\", side: \"top\" },\n]}>\n  <GuidedTourAnchor stepId=\"busca\" block><Input label=\"Buscar\" placeholder=\"Artista, arquivo ou ano\" /></GuidedTourAnchor>\n  <View style={{ height: 12 }} />\n  <GuidedTourAnchor stepId=\"importar\"><Button>Importar do Drive</Button></GuidedTourAnchor>\n</GuidedTour>",
     "section": "GuidedTour"
   },
   "GuidedTourAnchor": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -4282,11 +4644,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<GuidedTourAnchor stepId=\"busca\" block><Input label=\"Buscar\" placeholder=\"Artista, arquivo ou ano\" /></GuidedTourAnchor>",
     "section": "GuidedTour"
   },
   "HelpField": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -4314,13 +4678,13 @@
       },
       {
         "name": "onLearnMore",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "side",
-        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
         "required": false,
         "onlyMobile": false
       },
@@ -4334,11 +4698,13 @@
     "onlyWeb": [
       "htmlFor"
     ],
+    "valuesDiffer": [],
     "example": "<HelpField label=\"Participação na comissão\" helpText=\"Parte do valor da venda que fica com quem indicou o comprador.\" onLearnMore={() => {}}>\n  <Input suffix=\"%\" defaultValue=\"5\" />\n</HelpField>",
     "section": "PhoneInput / PostalCodeInput / HelpField"
   },
   "HelpMenu": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "entries",
@@ -4354,7 +4720,7 @@
       },
       {
         "name": "onSelect",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -4366,11 +4732,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<HelpMenu />",
     "section": "UserMenu / HelpMenu / NotificationBell"
   },
   "IconButton": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "accessibilityLabel",
@@ -4404,13 +4772,29 @@
       }
     ],
     "onlyWeb": [
-      "aria-label"
+      "value"
     ],
+    "valuesDiffer": [],
+    "requiredDiffer": {
+      "web": [
+        [
+          "aria-label",
+          "icon"
+        ]
+      ],
+      "mobile": [
+        [
+          "accessibilityLabel",
+          "icon"
+        ]
+      ]
+    },
     "example": "<IconButton key={v + s} variant={v} size={s} icon={<Plus />} accessibilityLabel={`Adicionar ${v} ${s}`} />",
     "section": "IconButton"
   },
   "ImageCropper": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "src",
@@ -4450,19 +4834,19 @@
       },
       {
         "name": "onCropChange",
-        "type": "((area: CropArea) => void)",
+        "type": "(area: CropArea) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onCropComplete",
-        "type": "((area: CropArea) => void)",
+        "type": "(area: CropArea) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onZoomChange",
-        "type": "((zoom: number) => void)",
+        "type": "(zoom: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -4486,11 +4870,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ImageCropper src={demo(\"pessoa-ana.webp\")} defaultZoom={1.4} preview />",
     "section": "ImageCropper"
   },
   "ImageGallery": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "images",
@@ -4530,11 +4916,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ImageGallery label=\"Fotos do apartamento\" images={[\n  { src: demo(\"ape-varanda.webp\"), alt: \"Fachada com plantas em todas as varandas\", caption: \"Prédio\" },\n  { src: demo(\"ape-silencioso.webp\"), alt: \"Sala com janelas grandes de frente para as árvores\", caption: \"Sala\" },\n  { src: demo(\"ape-studio.webp\"), alt: \"Sala com sofá cinza e uma planta grande\", caption: \"Estar\" },\n  { src: demo(\"ape-cobertura.webp\"), alt: \"Varanda de frente para o mar\", caption: \"Varanda\" },\n]} />",
     "section": "ImageGallery"
   },
   "InlineEdit": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -4586,13 +4974,13 @@
       },
       {
         "name": "onCancel",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onConfirm",
-        "type": "((value: string) => void | Promise<void>)",
+        "type": "(value: string) => void | Promise<void>",
         "required": false,
         "onlyMobile": false
       },
@@ -4616,7 +5004,7 @@
       },
       {
         "name": "validate",
-        "type": "((value: string) => string | undefined)",
+        "type": "(value: string) => string | undefined",
         "required": false,
         "onlyMobile": false
       },
@@ -4628,11 +5016,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<InlineEdit label=\"Título\" size=\"lg\" defaultValue=\"Plano de lançamento\" validate={(v: string) => (v.trim() ? undefined : \"O título não pode ficar vazio.\")} />",
     "section": "InlineEdit"
   },
   "Input": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "block",
@@ -4650,7 +5040,7 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "error",
@@ -4672,7 +5062,13 @@
       },
       {
         "name": "onCopy",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -4696,13 +5092,36 @@
       }
     ],
     "onlyWeb": [
-      "onValueChange"
+      "minLength",
+      "required"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [
+      {
+        "name": "defaultValue",
+        "onlyWeb": [
+          "array",
+          "number"
+        ],
+        "onlyMobile": []
+      },
+      {
+        "name": "value",
+        "onlyWeb": [
+          "array",
+          "number"
+        ],
+        "onlyMobile": []
+      }
     ],
     "example": "<Input label=\"Buscar na biblioteca\" placeholder=\"Álbum ou artista\" />",
     "section": "Input / Textarea / Select"
   },
   "InstallmentPicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "amount",
@@ -4766,7 +5185,7 @@
       },
       {
         "name": "onChange",
-        "type": "((count: number) => void)",
+        "type": "(count: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -4790,11 +5209,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<InstallmentPicker amount={499} monthlyRate={0.0199} interestFreeUpTo={6} maxInstallments={8} defaultValue={6} />",
     "section": "InstallmentPicker"
   },
   "IntentComposer": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "actionSize",
@@ -4852,37 +5273,37 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onEditDetails",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onEditRequest",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onFilterValuesChange",
-        "type": "((values: Record<string, string[]>) => void)",
+        "type": "(values: Record<string, string[]>) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSubmit",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onVoiceStart",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -4966,11 +5387,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<IntentComposer examples={[\"Casa com quintal perto do metrô\", \"Apartamento de 2 quartos até R$ 3 mil\"]}\n  filters={[{ id: \"op\", label: \"Operação\", mode: \"single\", options: [{ value: \"alugar\", label: \"Alugar\" }, { value: \"comprar\", label: \"Comprar\" }] }]}\n  defaultValue=\"Casa com 3 quartos no Santa Tereza, até R$ 3.500, aceito pet\" />",
     "section": "IntentComposer"
   },
   "Item": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -4998,7 +5421,7 @@
       },
       {
         "name": "onClick",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -5016,11 +5439,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Item title=\"Proposta · v2\" description=\"Documento duplo\" onClick={() => {}} />",
     "section": "Item / ConnectorCard"
   },
   "JsonTreeView": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "data",
@@ -5048,13 +5473,13 @@
       },
       {
         "name": "onCopy",
-        "type": "((path: string) => void)",
+        "type": "(path: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelect",
-        "type": "((path: string, value: JsonValue) => void)",
+        "type": "(path: string, value: JsonValue) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -5078,11 +5503,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "KanbanBoard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "columns",
@@ -5104,13 +5531,13 @@
       },
       {
         "name": "columnActions",
-        "type": "((column: KanbanColumnItem) => MenuEntry[])",
+        "type": "(column: KanbanColumnItem) => MenuEntry[]",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "filter",
-        "type": "((card: KanbanCardItem, column: KanbanColumnItem) => boolean)",
+        "type": "(card: KanbanCardItem, column: KanbanColumnItem) => boolean",
         "required": false,
         "onlyMobile": false
       },
@@ -5122,19 +5549,19 @@
       },
       {
         "name": "onAddCard",
-        "type": "((column: KanbanColumnItem) => void)",
+        "type": "(column: KanbanColumnItem) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onCardClick",
-        "type": "((card: KanbanCardItem, column: KanbanColumnItem) => void)",
+        "type": "(card: KanbanCardItem, column: KanbanColumnItem) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onColumnsChange",
-        "type": "((columns: KanbanColumnItem[]) => void)",
+        "type": "(columns: KanbanColumnItem[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -5158,11 +5585,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<KanbanBoard columns={kanban} onColumnsChange={setKanban} wipLimit={3} />",
     "section": "KanbanBoard"
   },
   "KanbanCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "item",
@@ -5190,13 +5619,13 @@
       },
       {
         "name": "onOpen",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "padding",
-        "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+        "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
         "required": false,
         "onlyMobile": false
       },
@@ -5208,11 +5637,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<KanbanCard style={{ marginTop: 12 }} onOpen={() => {}} item={{ id: \"k1\", title: \"Conferir lote de 40 arquivos do cliente\", description: \"Separar os que têm capa desatualizada antes de cadastrar.\", meta: \"Hoje · 3 de 40\", footer: <Badge tone=\"warn\">Em andamento</Badge> }} />",
     "section": "SettingsSubnav / KanbanCard"
   },
   "KeyValueEditor": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -5252,7 +5683,7 @@
       },
       {
         "name": "copyToClipboard",
-        "type": "((text: string) => void | Promise<void>)",
+        "type": "(text: string) => void | Promise<void>",
         "required": false,
         "onlyMobile": true
       },
@@ -5288,7 +5719,7 @@
       },
       {
         "name": "onChange",
-        "type": "((pairs: KeyValuePair[]) => void)",
+        "type": "(pairs: KeyValuePair[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -5318,11 +5749,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<KeyValueEditor\n  label=\"Variáveis de ambiente\"\n  allowExport\n  defaultValue={[\n    { key: \"DATABASE_URL\", value: \"postgres://app:exemplo@db.interno:5432/app\" },\n    { key: \"API_BASE_URL\", value: \"https://api.example.com\", secret: false },\n  ]}\n/>",
     "section": "KeyValueEditor"
   },
   "KeyValueList": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -5350,11 +5783,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<KeyValueList items={[{ label: \"Pedido\", value: \"#48213\" }, { label: \"Entrega\", value: \"Normal\", hint: \"3 a 5 dias úteis\" }, { label: \"Pagamento\", value: \"Cartão final 4821\" }, { label: \"Total\", value: \"R$ 184,90\" }]} />",
     "section": "KeyValueList"
   },
   "Label": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -5370,11 +5805,23 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
+    "requiredDiffer": {
+      "web": [
+        []
+      ],
+      "mobile": [
+        [
+          "children"
+        ]
+      ]
+    },
     "example": "<Label>E-mail da conta</Label>",
     "section": "Label / Divider / StatusDot"
   },
   "LineChart": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -5408,7 +5855,7 @@
       },
       {
         "name": "formatY",
-        "type": "((value: number) => string)",
+        "type": "(value: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -5474,11 +5921,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<LineChart title=\"Visitas por mês\" label=\"Visitas aos imóveis nos últimos seis meses\" yTitle=\"Visitas\" xLabels={[\"Jun\", \"Ago\", \"Out\", \"Nov\"]}\n  series={[{ name: \"Santa Tereza\", data: [12, 18, 15, 24, 29, 33] }, { name: \"Floresta\", data: [8, 9, 14, 12, 16, 21], tone: \"info\" }]} />",
     "section": "LineChart / AreaChart"
   },
   "LinkCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "href",
@@ -5524,11 +5973,16 @@
       }
     ],
     "onlyWeb": [],
+    "inheritedOnlyMobile": [
+      "disabled"
+    ],
+    "valuesDiffer": [],
     "example": "<LinkCard href=\"https://refy.design/docs\" title=\"Primeiros passos com o refy\" description=\"Instale o pacote, envolva o app no provider e troque o visual inteiro com um arquivo de tema.\" image={demo(\"capa-neon.webp\")} />",
     "section": "LinkCard"
   },
   "LogViewer": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -5538,7 +5992,7 @@
       },
       {
         "name": "copyToClipboard",
-        "type": "((text: string) => void | Promise<void>)",
+        "type": "(text: string) => void | Promise<void>",
         "required": false,
         "onlyMobile": true
       },
@@ -5591,6 +6045,18 @@
         "onlyMobile": false
       },
       {
+        "name": "levelFilters",
+        "type": "false | readonly LogLevel[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "levelLabels",
+        "type": "Partial<Record<LogLevel, string>>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "levels",
         "type": "readonly LogLevel[]",
         "required": false,
@@ -5598,7 +6064,7 @@
       },
       {
         "name": "lineHref",
-        "type": "((line: number) => string)",
+        "type": "(line: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -5616,31 +6082,31 @@
       },
       {
         "name": "onCopy",
-        "type": "((text: string, kind: \"link\" | \"line\") => void)",
+        "type": "(text: string, kind: \"link\" | \"line\") => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onFollowChange",
-        "type": "((follow: boolean) => void)",
+        "type": "(follow: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onLevelsChange",
-        "type": "((levels: LogLevel[]) => void)",
+        "type": "(levels: LogLevel[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onLineSelect",
-        "type": "((line: number) => void)",
+        "type": "(line: number) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onWrapChange",
-        "type": "((wrap: boolean) => void)",
+        "type": "(wrap: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -5682,18 +6148,25 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<LogViewer\n  label=\"Log do build\"\n  height={280}\n  groups={[{ id: \"install\", title: \"Instalar dependências\", meta: \"18s\" }, { id: \"build\", title: \"Build\", meta: \"41s\" }]}\n  entries={[\n    { group: \"install\", level: \"info\", text: \"Instalando dependências com npm ci\" },\n    { group: \"install\", level: \"warn\", text: \"warn: o pacote \\\"left-pad\\\" está obsoleto\" },\n    { group: \"build\", level: \"info\", text: \"\\u001b[36mvite\\u001b[0m gerando a versão de produção...\" },\n    { group: \"build\", level: \"error\", text: \"Error: módulo './config' não encontrado\" },\n    { group: \"build\", level: \"info\", text: \"\\u001b[32m✓\\u001b[0m Deploy pronto\" },\n  ]}\n/>",
     "section": "LogViewer"
   },
   "Marker": {
     "byType": false,
+    "discriminant": null,
     "props": [],
     "onlyWeb": [],
+    "inheritedOnlyMobile": [
+      "disabled"
+    ],
+    "valuesDiffer": [],
     "example": "<Marker>R$ 189</Marker>",
     "section": "Bubble / Marker / AspectRatio / GoogleButton"
   },
   "MaskedValue": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -5745,13 +6218,13 @@
       },
       {
         "name": "onCopy",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onVisibleChange",
-        "type": "((visible: boolean) => void)",
+        "type": "(visible: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -5775,11 +6248,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<MaskedValue value={84213.07} currency=\"BRL\" label=\"saldo\" size=\"lg\" />",
     "section": "MaskedValue"
   },
   "MaskedValueGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -5801,7 +6276,7 @@
       },
       {
         "name": "onVisibleChange",
-        "type": "((visible: boolean) => void)",
+        "type": "(visible: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -5819,11 +6294,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<MaskedValueGroup label=\"saldos\">\n  <MaskedValue value={12480.5} currency=\"BRL\" label=\"conta corrente\" />\n  <MaskedValue value={40210} currency=\"BRL\" label=\"poupança\" />\n</MaskedValueGroup>",
     "section": "MaskedValue"
   },
   "Masonry": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -5875,17 +6352,19 @@
       },
       {
         "name": "onLoadMore",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Masonry label=\"Inspiração\" minColumnWidth={140}>\n  {[[\"ape-varanda.webp\", 1.33], [\"loja-caneca.webp\", 1], [\"capa-neon.webp\", 1.5], [\"loja-luminaria.webp\", 1.25], [\"capa-litoral.webp\", 1.33], [\"loja-bule.webp\", 1]].map(([file, ratio]) => (\n    <Image key={String(file)} source={{ uri: demo(String(file)) }} accessibilityLabel={String(file).replace(\".webp\", \"\")} style={{ width: \"100%\", aspectRatio: 1 / Number(ratio), borderRadius: 12 }} />\n  ))}\n</Masonry>",
     "section": "Masonry"
   },
   "Matrix2x2": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "points",
@@ -5913,7 +6392,7 @@
       },
       {
         "name": "onPointClick",
-        "type": "((point: MatrixPoint | null) => void)",
+        "type": "(point: MatrixPoint | null) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -5955,11 +6434,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Matrix2x2 style={{ marginTop: 16 }} height={380} quadrants={{ topLeft: \"Fazer já\", topRight: \"Planejar\", bottomLeft: \"Encaixar\", bottomRight: \"Deixar para depois\" }} points={[\n  { id: \"p1\", label: \"Corrigir busca por artista\", x: 22, y: 82, prioritized: true },\n  { id: \"p2\", label: \"Importar do Drive\", x: 70, y: 74 },\n  { id: \"p3\", label: \"Tema escuro\", x: 30, y: 30 },\n  { id: \"p4\", label: \"Exportar PDF\", x: 78, y: 22 },\n]} defaultSelectedId=\"p2\" />",
     "section": "PropertyCard / Matrix2x2"
   },
   "Mentions": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -6005,13 +6486,13 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string, mentions: MentionRef[]) => void)",
+        "type": "(value: string, mentions: MentionRef[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSearch",
-        "type": "((query: string, trigger: string) => MentionOption[] | Promise<MentionOption[]>)",
+        "type": "(query: string, trigger: string) => MentionOption[] | Promise<MentionOption[]>",
         "required": false,
         "onlyMobile": false
       },
@@ -6052,12 +6533,17 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "minLength",
+      "required"
+    ],
+    "valuesDiffer": [],
     "example": "<Mentions\n  label=\"Comentário\"\n  trigger={[\"@\", \"#\"]}\n  placeholder=\"Digite @ para mencionar ou # para um canal\"\n  defaultValue=\"@Ana Souza, dá uma olhada no texto do estado vazio?\"\n  maxLength={280}\n  onSearch={(query: string, mark: string) => {\n    const pool = mark === \"#\" ? [{ id: \"design\", label: \"design\" }, { id: \"lancamentos\", label: \"lançamentos\" }] : [{ id: \"ana\", label: \"Ana Souza\", description: \"@ana · Design\", avatar: demo(\"pessoa-ana.webp\") }, { id: \"bruno\", label: \"Bruno Lima\", description: \"@bruno · Frontend\", avatar: demo(\"pessoa-bruno.webp\") }, { id: \"joao\", label: \"João Pereira\", description: \"@joao · Backend\" }];\n    const q = query.normalize(\"NFD\").replace(/\\p{Diacritic}/gu, \"\").toLowerCase();\n    return pool.filter((item) => item.label.normalize(\"NFD\").replace(/\\p{Diacritic}/gu, \"\").toLowerCase().includes(q));\n  }}\n/>",
     "section": "Mentions"
   },
   "Menu": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -6109,7 +6595,7 @@
       },
       {
         "name": "onSelect",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -6135,11 +6621,13 @@
     "onlyWeb": [
       "id"
     ],
+    "valuesDiffer": [],
     "example": "<Menu open={menu} onOpenChange={setMenu} ariaLabel=\"Ações do arquivo\" entries={[{ type: \"label\", label: \"Arquivo\" }, { id: \"edit\", label: \"Editar\", icon: <Plus /> }, { id: \"move\", label: \"Mover para\", meta: \"3 pastas\" }, { type: \"separator\" }, { id: \"del\", label: \"Remover do espaço\", danger: true }, { id: \"sell\", label: \"Vender\", disabled: true }]}>\n  <Button size=\"sm\" onPress={() => setMenu(!menu)}>Ações</Button>\n</Menu>",
     "section": "Popover / Menu / Tooltip"
   },
   "Message": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "author",
@@ -6179,11 +6667,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Message key=\"a\" author=\"Ana Souza\" initials=\"AS\" time=\"09:12\">Ainda tem o Plano de lançamento?</Message>",
     "section": "Carousel / Message"
   },
   "MessageScroller": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -6211,11 +6701,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<MessageScroller maxHeight={220}>\n  <Message key=\"a\" author=\"Ana Souza\" initials=\"AS\" time=\"09:12\">Ainda tem o Plano de lançamento?</Message>\n  <Message key=\"b\" author=\"Você\" initials=\"VC\" time=\"09:14\" side=\"end\">Tenho, versão de março.</Message>\n  <Message key=\"c\" author=\"Ana Souza\" initials=\"AS\" time=\"09:15\">Revisa o Relatório anual.</Message>\n</MessageScroller>",
     "section": "Carousel / Message"
   },
   "MiniPlayer": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "track",
@@ -6261,25 +6753,25 @@
       },
       {
         "name": "onExpand",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onNext",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onPlayingChange",
-        "type": "((playing: boolean) => void)",
+        "type": "(playing: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onPrevious",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -6297,11 +6789,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<MiniPlayer\n  position=\"static\"\n  track={{ id: \"tons\", title: \"Quatro tons\", artist: \"Teste de som\", duration: 10 }}\n  defaultPlaying={false}\n  onPlayingChange={() => undefined}\n  currentTime={4}\n  onPrevious={() => undefined}\n  onNext={() => undefined}\n  onExpand={() => undefined}\n/>",
     "section": "MiniPlayer"
   },
   "Modal": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -6353,19 +6847,19 @@
       },
       {
         "name": "onClose",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onOpenChange",
-        "type": "((open: boolean) => void)",
+        "type": "(open: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "role",
-        "type": "\"dialog\" | \"alertdialog\"",
+        "type": "\"alertdialog\" | \"dialog\"",
         "required": false,
         "onlyMobile": false
       },
@@ -6383,11 +6877,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Modal open={modal} onClose={() => setModal(false)} title=\"Acompanhar 19\" width={440} footer={<Button variant=\"primary\" onPress={() => setModal(false)}>Fechar</Button>}>\n  <Text>Proposta</Text>\n</Modal>",
     "section": "Modal / Toast"
   },
   "ModifierGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -6469,7 +6965,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: ModifierValue) => void)",
+        "type": "(value: ModifierValue) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -6481,11 +6977,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "Multiselect": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "options",
@@ -6503,7 +7001,7 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "emptyMessage",
@@ -6543,7 +7041,7 @@
       },
       {
         "name": "onChange",
-        "type": "((values: string[]) => void)",
+        "type": "(values: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -6551,7 +7049,7 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "style",
@@ -6566,12 +7064,20 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "minLength",
+      "required"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [],
     "example": "<Multiselect label=\"Áreas\" defaultValue={[\"design\", \"produto\", \"dados\", \"vendas\", \"suporte\"]} options={[{ value: \"design\", label: \"Design\" }, { value: \"produto\", label: \"Produto\" }, { value: \"dados\", label: \"Dados\" }, { value: \"vendas\", label: \"Vendas\" }, { value: \"suporte\", label: \"Suporte\" }, { value: \"juridico\", label: \"Jurídico\", disabled: true }]} />",
     "section": "Combobox / Multiselect"
   },
   "NavCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -6636,11 +7142,13 @@
       "rel",
       "target"
     ],
+    "valuesDiffer": [],
     "example": "<NavCard title=\"Endereço de entrega\" description=\"Rua das Flores, 120\" leading={<Plus />} onPress={() => {}} />",
     "section": "ActivityItem / PersonCell / NavCard"
   },
   "NotificationBell": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -6656,13 +7164,13 @@
       },
       {
         "name": "onItemClick",
-        "type": "((item: NotificationItem) => void)",
+        "type": "(item: NotificationItem) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onMarkAllRead",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -6680,11 +7188,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<NotificationBell items={notes} onMarkAllRead={() => setNotes((list) => list.map((n) => ({ ...n, unread: false })))} />",
     "section": "UserMenu / HelpMenu / NotificationBell"
   },
   "NumberInput": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -6742,7 +7252,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: number | null) => void)",
+        "type": "(value: number | null) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -6771,12 +7281,23 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "placeholder",
+      "maxLength",
+      "minLength",
+      "required",
+      "children"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [],
     "example": "<NumberInput label=\"Quantidade\" value={qty} onChange={setQty} min={1} max={10} />",
     "section": "NumberInput"
   },
   "OAuthButton": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "provider",
@@ -6855,13 +7376,16 @@
       "appearance",
       "href",
       "rel",
-      "target"
+      "target",
+      "value"
     ],
+    "valuesDiffer": [],
     "example": "<OAuthButton key={provider} provider={provider} block />",
     "section": "OAuthButton"
   },
   "Otp": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "alphanumeric",
@@ -6913,13 +7437,13 @@
       },
       {
         "name": "onChange",
-        "type": "((code: string) => void)",
+        "type": "(code: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onComplete",
-        "type": "((code: string) => void)",
+        "type": "(code: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -6931,11 +7455,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Otp length={6} groupSize={3} defaultValue=\"392\" />",
     "section": "ToggleGroup / Pagination / Otp"
   },
   "OverflowList": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -6969,13 +7495,13 @@
       },
       {
         "name": "onOverflowChange",
-        "type": "((hidden: OverflowListItem[]) => void)",
+        "type": "(hidden: OverflowListItem[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelect",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -6987,23 +7513,25 @@
       },
       {
         "name": "renderItem",
-        "type": "((item: OverflowListItem, index: number) => ReactNode)",
+        "type": "(item: OverflowListItem, index: number) => ReactNode",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "renderOverflow",
-        "type": "((hidden: OverflowListItem[]) => ReactNode)",
+        "type": "(hidden: OverflowListItem[]) => ReactNode",
         "required": false,
         "onlyMobile": false
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<OverflowList\n  label=\"Ações\"\n  maxVisible={2}\n  items={[\n    { id: \"novo\", label: \"Novo\", icon: <Plus /> },\n    { id: \"baixar\", label: \"Baixar\" },\n    { id: \"compartilhar\", label: \"Compartilhar\" },\n    { id: \"arquivar\", label: \"Arquivar\" },\n    { id: \"ajuda\", label: \"Ajuda\" },\n  ]}\n/>",
     "section": "OverflowList"
   },
   "PageHeader": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -7037,11 +7565,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<PageHeader eyebrow=\"Espaço\" title=\"Seus arquivos\" lead=\"Os arquivos do seu espaço.\" actions={<Button size=\"sm\">Adicionar</Button>} />",
     "section": "PageHeader"
   },
   "Pagination": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "onPageChange",
@@ -7069,11 +7599,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Pagination page={page} pageCount={12} onPageChange={setPage} />",
     "section": "ToggleGroup / Pagination / Otp"
   },
   "PasswordInput": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -7119,7 +7651,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -7142,12 +7674,23 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "placeholder",
+      "maxLength",
+      "minLength",
+      "required",
+      "children"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [],
     "example": "<PasswordInput label=\"Senha atual\" />",
     "section": "PasswordInput"
   },
   "PaymentCardInput": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "disabled",
@@ -7187,7 +7730,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: PaymentCardValue) => void)",
+        "type": "(value: PaymentCardValue) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -7199,11 +7742,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<PaymentCardInput showName hint=\"Cartão de teste: 4242 4242 4242 4242, qualquer data futura.\" />",
     "section": "PaymentCardInput"
   },
   "PersonCell": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "name",
@@ -7237,11 +7782,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<PersonCell avatar={<Avatar size=\"md\" initials=\"LL\" />} name=\"Leo Lima\" tag=\"dono\" secondary=\"leo@exemplo.com\" />",
     "section": "ActivityItem / PersonCell / NavCard"
   },
   "PhoneInput": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "countries",
@@ -7259,7 +7806,7 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "error",
@@ -7281,7 +7828,13 @@
       },
       {
         "name": "onCountryChange",
-        "type": "((country: PhoneCountry) => void)",
+        "type": "(country: PhoneCountry) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -7293,14 +7846,36 @@
       }
     ],
     "onlyWeb": [
-      "onChange",
-      "onValueChange"
+      "minLength",
+      "required"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [
+      {
+        "name": "defaultValue",
+        "onlyWeb": [
+          "array",
+          "number"
+        ],
+        "onlyMobile": []
+      },
+      {
+        "name": "value",
+        "onlyWeb": [
+          "array",
+          "number"
+        ],
+        "onlyMobile": []
+      }
     ],
     "example": "<PhoneInput label=\"Celular\" hint=\"Só para avisos de revisão.\" country={country} onCountryChange={(c) => setCountry(c.code)} value={phone} onChangeText={setPhone} />",
     "section": "PhoneInput / PostalCodeInput / HelpField"
   },
   "PlanCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "name",
@@ -7387,12 +7962,19 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "children"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [],
     "example": "<PlanCard highlighted style={{ marginTop: 10 }} name=\"Profissional\" price=\"R$ 19\" period=\"/mês\" priceNote=\"R$ 228 cobrados por ano\" features={[\"Espaço sem limite\", \"Histórico de versões\", \"Revisões ilimitadas\"]} cta={<Button variant=\"primary\" block>Assinar</Button>} />",
     "section": "BillingCard / PlanCard / DangerZone"
   },
   "Popover": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -7444,11 +8026,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Popover open={popover} onOpenChange={setPopover} label=\"Filtros\" content={<View style={{ gap: 8 }}><Checkbox defaultChecked label=\"Só publicado\" /><Checkbox label=\"Com encarte\" /></View>}>\n  <Button size=\"sm\" onPress={() => setPopover(!popover)}>Filtrar</Button>\n</Popover>",
     "section": "Popover / Menu / Tooltip"
   },
   "PostalCodeInput": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "lookup",
@@ -7506,7 +8090,7 @@
       },
       {
         "name": "onBlur",
-        "type": "((e: BlurEvent) => void)",
+        "type": "(e: BlurEvent) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -7528,11 +8112,30 @@
       "onChange",
       "onValueChange"
     ],
+    "valuesDiffer": [],
+    "requiredDiffer": {
+      "web": [
+        [
+          "lookup",
+          "onAddressFound",
+          "value"
+        ]
+      ],
+      "mobile": [
+        [
+          "lookup",
+          "onAddressFound",
+          "onChangeText",
+          "value"
+        ]
+      ]
+    },
     "example": "<PostalCodeInput value={cep} onChangeText={setCep} lookup={async () => ({ postalCode: \"30130000\", street: \"Av. Afonso Pena\", neighborhood: \"Centro\", city: \"Belo Horizonte\", state: \"MG\" })} onAddressFound={() => {}} />",
     "section": "PhoneInput / PostalCodeInput / HelpField"
   },
   "PresenceAvatars": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "people",
@@ -7560,11 +8163,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<PresenceAvatars\n  max={3}\n  people={[\n    { id: \"ana\", name: \"Ana Souza\", avatar: demo(\"pessoa-ana.webp\") },\n    { id: \"bruno\", name: \"Bruno Lima\", avatar: demo(\"pessoa-bruno.webp\") },\n    { id: \"clara\", name: \"Clara Mendes\", avatar: demo(\"pessoa-clara.webp\"), status: \"away\" },\n    { id: \"diego\", name: \"Diego Alves\" },\n    { id: \"elena\", name: \"Elena Rocha\", status: \"away\" },\n  ]}\n/>",
     "section": "PresenceAvatars"
   },
   "PresenceCursors": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "cursors",
@@ -7586,11 +8191,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<PresenceCursors\n  people={[{ id: \"ana\", name: \"Ana Souza\" }, { id: \"bruno\", name: \"Bruno Lima\" }]}\n  cursors={[{ id: \"ana\", x: 0.2, y: 0.3 }, { id: \"bruno\", x: 0.6, y: 0.55 }]}\n>\n  <View style={{ height: 160, borderRadius: 12, borderWidth: 1, borderColor: t.pick<string>(\"--line\") }} />\n</PresenceCursors>",
     "section": "PresenceAvatars"
   },
   "ProgressBar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "indeterminate",
@@ -7630,11 +8237,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ProgressBar key={tone} tone={tone} value={64} accessibilityLabel={`Progresso ${tone}`} />",
     "section": "ProgressBar"
   },
   "PropertyActionGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "actions",
@@ -7662,13 +8271,13 @@
       },
       {
         "name": "onAction",
-        "type": "((action: PropertyAction) => void)",
+        "type": "(action: PropertyAction) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "orientation",
-        "type": "\"horizontal\" | \"vertical\" | \"auto\"",
+        "type": "\"horizontal\" | \"auto\" | \"vertical\"",
         "required": false,
         "onlyMobile": false
       },
@@ -7692,11 +8301,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<PropertyActionGroup style={{ marginTop: 12 }} activeAction={decision} onAction={setDecision} />",
     "section": "PropertyActionGroup / PropertyMedia"
   },
   "PropertyCard": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "media",
@@ -7808,11 +8419,18 @@
       }
     ],
     "onlyWeb": [],
+    "deprecatedWeb": [
+      "address",
+      "price",
+      "priceSuffix"
+    ],
+    "valuesDiffer": [],
     "example": "<PropertyCard title=\"Casa com jardim no Santa Tereza\" subtitle=\"Rua Mármore, Belo Horizonte\" value=\"R$ 3.200\" valueSuffix=\"/mês\" matchScore={86}\n  badges={[{ label: \"Novo\", tone: \"info\" }]} facts={[{ label: \"Quartos\", value: \"3\" }, { label: \"Área\", value: \"140 m²\" }, { label: \"Vagas\", value: \"2\" }]}\n  summary=\"Casa térrea com quintal, perto da praça Duque de Caxias e do comércio do bairro.\"\n  media={[{ src: \"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900\", alt: \"Fachada\" }, { src: \"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900\", alt: \"Quarto\" }]}\n  actions={{ onAction: () => {} }} />",
     "section": "PropertyCard / Matrix2x2"
   },
   "PropertyMedia": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -7858,13 +8476,13 @@
       },
       {
         "name": "onIndexChange",
-        "type": "((index: number) => void)",
+        "type": "(index: number) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onRetry",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -7876,11 +8494,21 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [
+      {
+        "name": "aspectRatio",
+        "onlyWeb": [
+          "string"
+        ],
+        "onlyMobile": []
+      }
+    ],
     "example": "<PropertyMedia items={[\n  { src: \"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900\", alt: \"Fachada de casa com jardim\" },\n  { src: \"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900\", alt: \"Quarto com cama de casal\" },\n  { src: \"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900\", alt: \"Casa com piscina\" },\n]} />",
     "section": "PropertyActionGroup / PropertyMedia"
   },
   "PropertyPicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "properties",
@@ -7920,7 +8548,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: Record<string, PropertyPickerValue>, changed: string) => void)",
+        "type": "(value: Record<string, PropertyPickerValue>, changed: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -7932,11 +8560,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<PropertyPicker\n  defaultValue={{ status: \"doing\", priority: \"high\", owner: \"ana\", tags: [\"bug\"] }}\n  properties={[\n    { id: \"status\", type: \"status\", label: \"Status\", options: [{ value: \"todo\", label: \"A fazer\", tone: \"info\" }, { value: \"doing\", label: \"Em andamento\", tone: \"warn\" }, { value: \"done\", label: \"Concluído\", tone: \"good\" }] },\n    { id: \"priority\", type: \"priority\", label: \"Prioridade\" },\n    { id: \"owner\", type: \"assignee\", label: \"Responsável\", options: [{ value: \"ana\", label: \"Ana Lima\" }, { value: \"rui\", label: \"Rui Costa\" }] },\n    { id: \"due\", type: \"date\", label: \"Prazo\" },\n    { id: \"tags\", type: \"label\", label: \"Etiquetas\", options: [{ value: \"bug\", label: \"Bug\", tone: \"critical\" }, { value: \"doc\", label: \"Documentação\", tone: \"info\" }] },\n  ]}\n/>",
     "section": "PropertyPicker"
   },
   "QRCode": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -7982,11 +8612,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<QRCode value=\"00020126370014br.gov.bcb.pix0115pix@example.com520400005303986540510.005802BR5912Loja Exemplo6009Sao Paulo62130509PEDIDO12363047004\" label=\"QR Code Pix para pagar R$ 10,00 à Loja Exemplo\" size={200} caption=\"Abra o app do banco, escolha Pix e leia o código\" />",
     "section": "QRCode"
   },
   "Questionnaire": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "onSubmit",
@@ -8008,7 +8640,7 @@
       },
       {
         "name": "onChange",
-        "type": "((answers: Record<string, string>) => void)",
+        "type": "(answers: Record<string, string>) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8026,11 +8658,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Questionnaire onSubmit={() => {}} questions={[\n  { id: \"q1\", title: \"Como você guarda os arquivos?\", options: [{ value: \"estante\", label: \"Na estante, em pé\" }, { value: \"caixa\", label: \"Em caixas\" }, { value: \"parede\", label: \"Na parede\" }], required: true },\n  { id: \"q2\", title: \"Quantos arquivos você tem?\", description: \"Um número aproximado já ajuda.\" },\n]} />",
     "section": "Questionnaire"
   },
   "Quote": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -8066,11 +8700,13 @@
     "onlyWeb": [
       "cite"
     ],
+    "valuesDiffer": [],
     "example": "<Quote author=\"Ana Ribeiro\" source=\"Produto, Horizonte\">Trocamos o arquivo do tema numa sexta e o app inteiro acompanhou, com botões, gráficos e e-mails.</Quote>",
     "section": "Quote"
   },
   "RadioGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "options",
@@ -8092,7 +8728,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8107,11 +8743,26 @@
       "name",
       "inputProps"
     ],
+    "valuesDiffer": [],
+    "requiredDiffer": {
+      "web": [
+        [
+          "name",
+          "options"
+        ]
+      ],
+      "mobile": [
+        [
+          "options"
+        ]
+      ]
+    },
     "example": "<RadioGroup label=\"Entrega\" value={ship} onChange={setShip} options={[{ value: \"pac\", label: \"PAC\", hint: \"Até 8 dias úteis\" }, { value: \"sedex\", label: \"Sedex\", hint: \"Até 3 dias úteis\" }, { value: \"retirar\", label: \"Retirar na loja\", disabled: true }]} />",
     "section": "Switch / Checkbox / RadioGroup"
   },
   "Range": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "defaultValue",
@@ -8133,7 +8784,7 @@
       },
       {
         "name": "formatValue",
-        "type": "((value: number) => string)",
+        "type": "(value: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -8163,7 +8814,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: RangeValue) => void)",
+        "type": "(value: RangeValue) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8193,11 +8844,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Range label=\"Preço\" min={0} max={500} step={10} defaultValue={[80, 260]} formatValue={(v) => `R$ ${v}`} histogram={[2, 5, 9, 14, 11, 8, 6, 3, 2, 1]} ticks={[\"0\", \"250\", \"500\"]} />",
     "section": "Slider / Range"
   },
   "Rating": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -8231,7 +8884,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: number) => void)",
+        "type": "(value: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8267,11 +8920,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Rating label=\"Nota do restaurante\" readOnly value={4.5} count={128} />",
     "section": "Rating"
   },
   "Reactions": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "reactions",
@@ -8299,13 +8954,13 @@
       },
       {
         "name": "onAdd",
-        "type": "((emoji: string) => void)",
+        "type": "(emoji: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onToggle",
-        "type": "((emoji: string) => void)",
+        "type": "(emoji: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8329,11 +8984,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Reactions\n  reactions={[\n    { emoji: \"👍\", count: 12 + (thumbs ? 1 : 0), reacted: thumbs, label: \"joinha\", users: [\"Ana\", \"Bruno\", \"Clara\", \"Diego\"] },\n    { emoji: \"🎉\", count: 4, users: [\"Bruno\", \"Clara\", \"Fábio\", \"Gil\"] },\n    { emoji: \"❤️\", count: 2, users: [\"Ana\", \"Eva\"] },\n  ]}\n  onToggle={(emoji) => { if (emoji === \"👍\") setThumbs((v) => !v); }}\n  onAdd={() => setThumbs(true)}\n/>",
     "section": "Reactions"
   },
   "RichTextEditor": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -8379,13 +9036,13 @@
       },
       {
         "name": "onChange",
-        "type": "((value: RichTextValue) => void)",
+        "type": "(value: RichTextValue) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSlashSelect",
-        "type": "((item: SlashMenuItem) => void)",
+        "type": "(item: SlashMenuItem) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8427,11 +9084,16 @@
       }
     ],
     "onlyWeb": [],
+    "inheritedOnlyMobile": [
+      "maxLength"
+    ],
+    "valuesDiffer": [],
     "example": "<RichTextEditor\n  label=\"Descrição\"\n  placeholder=\"Digite @ para mencionar ou / para um bloco\"\n  defaultValue=\"<p>O lançamento passa para <strong>terça</strong>. Leia o <a href=&quot;https://exemplo.com/plano&quot;>plano novo</a>.</p>\"\n  mentionOptions={[{ id: \"ana\", label: \"Ana Souza\" }, { id: \"bruno\", label: \"Bruno Lima\" }]}\n  slashItems={[{ id: \"h\", label: \"Título\", block: \"heading\" }, { id: \"l\", label: \"Lista\", block: \"bulletList\" }, { id: \"q\", label: \"Citação\", block: \"quote\" }]}\n/>",
     "section": "RichTextEditor"
   },
   "SchedulePicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "defaultActiveDate",
@@ -8465,7 +9127,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: VisitAvailability) => void)",
+        "type": "(value: VisitAvailability) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8495,11 +9157,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "ScoreGauge": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "value",
@@ -8509,7 +9173,7 @@
       },
       {
         "name": "formatValue",
-        "type": "((value: number) => ReactNode)",
+        "type": "(value: number) => ReactNode",
         "required": false,
         "onlyMobile": false
       },
@@ -8538,14 +9202,14 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [
-      "aria-label"
-    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ScoreGauge value={86} label=\"estado\" />",
     "section": "UsageMeter / ScoreGauge / Sticky"
   },
   "ScrollArea": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "maxHeight",
@@ -8555,11 +9219,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ScrollArea maxHeight={120}>{Array.from({ length: 12 }, (_, i) => <Text key={i}>Linha {i + 1}</Text>)}</ScrollArea>",
     "section": "ScrollArea"
   },
   "SeatMap": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "rows",
@@ -8605,7 +9271,7 @@
       },
       {
         "name": "formatPrice",
-        "type": "((price: number) => string)",
+        "type": "(price: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -8623,19 +9289,19 @@
       },
       {
         "name": "onActivePassengerChange",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onAssignmentsChange",
-        "type": "((assignments: SeatAssignments) => void)",
+        "type": "(assignments: SeatAssignments) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onChange",
-        "type": "((value: string[]) => void)",
+        "type": "(value: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8659,11 +9325,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<SeatMap\n  passengers={[{ id: \"ana\", name: \"Ana\" }, { id: \"leo\", name: \"Leo\" }]}\n  formatPrice={(n) => `R$ ${n}`}\n  categories={[{ id: \"padrao\", label: \"Padrão\", price: 12 }, { id: \"conforto\", label: \"Conforto\", price: 45, tone: \"primary\" }]}\n  rows={[\"1\", \"2\", \"3\", \"4\"].map((row, r) => ({\n    label: row,\n    seats: [\"A\", \"B\", \"C\", null, \"D\", \"E\", \"F\"].map((letter) => (letter === null ? null : { id: `${row}${letter}`, label: `${row}${letter}`, category: r < 2 ? \"conforto\" : \"padrao\", status: (r + letter.charCodeAt(0)) % 4 === 0 ? (\"occupied\" as const) : (\"available\" as const) })),\n  }))}\n/>",
     "section": "SeatMap"
   },
   "SectionHeader": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -8696,14 +9364,14 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [
-      "id"
-    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<SectionHeader title=\"Sessões ativas\" count=\"3\" sub=\"Aparelhos conectados à sua conta.\" action={<Button size=\"sm\" variant=\"ghost\">Encerrar</Button>} />",
     "section": "ButtonGroup / AvatarGroup / SectionHeader"
   },
   "Segmented": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "options",
@@ -8737,7 +9405,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8755,11 +9423,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Segmented label=\"Visualização\" value={view} onChange={setView} options={[{ value: \"grid\", label: \"Grade\" }, { value: \"flow\", label: \"Cover Flow\" }, { value: \"list\", label: \"Lista\", disabled: true }]} />",
     "section": "Segmented"
   },
   "Select": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "options",
@@ -8777,7 +9447,7 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "error",
@@ -8799,7 +9469,7 @@
       },
       {
         "name": "onValueChange",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8813,15 +9483,42 @@
         "name": "value",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "defaultValue",
+      "required",
+      "children"
+    ],
+    "valuesDiffer": [
+      {
+        "name": "value",
+        "onlyWeb": [
+          "array",
+          "number"
+        ],
+        "onlyMobile": []
+      }
+    ],
+    "requiredDiffer": {
+      "web": [
+        [
+          "children"
+        ]
+      ],
+      "mobile": [
+        [
+          "options"
+        ]
+      ]
+    },
     "example": "<Select label=\"Loja\" placeholder=\"Escolha uma loja\" value={select} onValueChange={setSelect} options={[{ value: \"imusic\", label: \"iMusic\" }, { value: \"amazon\", label: \"Amazon\" }, { value: \"x\", label: \"Fora do ar\", disabled: true }]} />",
     "section": "Input / Textarea / Select"
   },
   "SettingRow": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -8890,11 +9587,13 @@
       "rel",
       "target"
     ],
+    "valuesDiffer": [],
     "example": "<SettingRow title=\"Histórico de versões\" description=\"Avisar quando cair\" switchProps={{ value: toggle, onValueChange: setToggle }} />",
     "section": "SettingRow"
   },
   "SettingRowGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -8910,11 +9609,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<SettingRowGroup>\n  <SettingRow title=\"Histórico de versões\" description=\"Avisar quando cair\" switchProps={{ value: toggle, onValueChange: setToggle }} />\n  <SettingRow title=\"Moeda\" meta=\"BRL\" showChevron onPress={() => {}} />\n  <SettingRow title=\"Desativado\" disabled showChevron onPress={() => {}} />\n</SettingRowGroup>",
     "section": "SettingRow"
   },
   "SettingsSubnav": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "activeHref",
@@ -8948,13 +9649,13 @@
       },
       {
         "name": "onChange",
-        "type": "((href: string, item: SettingsSubnavItem) => void)",
+        "type": "(href: string, item: SettingsSubnavItem) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onNavigate",
-        "type": "((item: SettingsSubnavItem) => void)",
+        "type": "(item: SettingsSubnavItem) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -8968,11 +9669,13 @@
     "onlyWeb": [
       "renderLink"
     ],
+    "valuesDiffer": [],
     "example": "<SettingsSubnav activeHref={subnav} onNavigate={(item) => setSubnav(item.href)} groups={[\n  { title: \"Pessoal\", items: [{ href: \"/conta\", label: \"Conta\", description: \"Perfil, senha e 2FA\" }, { href: \"/notificacoes\", label: \"Notificações\" }] },\n  { title: \"Ambiente\", items: [{ href: \"/time\", label: \"Time\" }, { href: \"/cobranca\", label: \"Cobrança\", description: \"Plano e faturas\" }] },\n]} />",
     "section": "SettingsSubnav / KanbanCard"
   },
   "SetupChecklist": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -9024,19 +9727,19 @@
       },
       {
         "name": "onChange",
-        "type": "((open: string[]) => void)",
+        "type": "(open: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onCollapsedChange",
-        "type": "((collapsed: boolean) => void)",
+        "type": "(collapsed: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onDismiss",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -9054,11 +9757,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<SetupChecklist\n  title=\"Configure sua conta\"\n  description=\"Conclua estes passos para começar a receber.\"\n  value={open}\n  onChange={setOpen}\n  onDismiss={() => setHidden(true)}\n  items={steps.map((step) => ({\n    id: step.id,\n    title: step.title,\n    description: step.description,\n    done: done.includes(step.id),\n    action: {\n      label: step.action,\n      onSelect: () => {\n        setDone((list) => (list.includes(step.id) ? list : [...list, step.id]));\n        const next = steps.find((other) => other.id !== step.id && !done.includes(other.id));\n        setOpen(next ? [next.id] : []);\n      },\n    },\n  }))}\n/>",
     "section": null
   },
   "SignaturePad": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -9092,7 +9797,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: SignatureValue | null) => void)",
+        "type": "(value: SignatureValue | null) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -9116,11 +9821,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "SiteMark": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "site",
@@ -9136,11 +9843,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "Skeleton": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "circle",
@@ -9162,11 +9871,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Skeleton circle width={32} />",
     "section": "Spinner / Skeleton"
   },
   "SlashMenu": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -9206,13 +9917,13 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelect",
-        "type": "((item: SlashMenuItem) => void)",
+        "type": "(item: SlashMenuItem) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -9241,12 +9952,17 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "minLength",
+      "required"
+    ],
+    "valuesDiffer": [],
     "example": "<SlashMenu\n  label=\"Notas\"\n  placeholder=\"Digite / para um bloco\"\n  items={[{ id: \"h\", label: \"Título\", description: \"Título de seção\", block: \"heading\", group: \"Básico\" }, { id: \"l\", label: \"Lista com marcadores\", block: \"bulletList\", group: \"Listas\" }, { id: \"n\", label: \"Lista numerada\", block: \"orderedList\", group: \"Listas\" }, { id: \"d\", label: \"Divisória\", block: \"divider\", group: \"Outros\" }]}\n/>",
     "section": "SlashMenu"
   },
   "Slider": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "defaultValue",
@@ -9262,7 +9978,7 @@
       },
       {
         "name": "formatValue",
-        "type": "((value: number) => string)",
+        "type": "(value: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -9298,7 +10014,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: number) => void)",
+        "type": "(value: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -9328,11 +10044,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Slider label=\"Volume\" defaultValue={35} formatValue={(v) => `${v}%`} ticks={[\"Baixo\", \"Alto\"]} />",
     "section": "Slider / Range"
   },
   "Snackbar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -9348,11 +10066,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Snackbar action={{ label: \"Desfazer\", onClick: () => {} }}>Arquivo movido para Design</Snackbar>",
     "section": "Snackbar / SplitButton / FabMenu"
   },
   "SortableList": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -9374,7 +10094,7 @@
       },
       {
         "name": "onReorder",
-        "type": "((items: SortableItem[], move: SortableMove) => void)",
+        "type": "(items: SortableItem[], move: SortableMove) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -9386,17 +10106,19 @@
       },
       {
         "name": "renderItem",
-        "type": "((item: SortableItem, index: number) => ReactNode)",
+        "type": "(item: SortableItem, index: number) => ReactNode",
         "required": false,
         "onlyMobile": false
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<SortableList\n  label=\"Tarefas\"\n  items={[\n    { id: \"pauta\", label: \"Escrever a pauta\" },\n    { id: \"entrevistas\", label: \"Entrevistar cinco pessoas\", description: \"Até sexta\" },\n    { id: \"telas\", label: \"Esboçar as primeiras telas\" },\n    { id: \"revisao\", label: \"Revisar com o time\" },\n  ]}\n/>",
     "section": "SortableList"
   },
   "Sparkline": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "data",
@@ -9436,11 +10158,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Sparkline label=\"Procura subindo\" data={[3, 5, 4, 7, 8, 12]} />",
     "section": "BarChart / DonutChart / Sparkline"
   },
   "Spinner": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "accessibilityLabel",
@@ -9450,11 +10174,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Spinner />",
     "section": "Spinner / Skeleton"
   },
   "SplitButton": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -9512,19 +10238,19 @@
       },
       {
         "name": "onClick",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onOpenChange",
-        "type": "((open: boolean) => void)",
+        "type": "(open: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelect",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -9554,11 +10280,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<SplitButton label=\"Exportar\" variant=\"primary\" options={[{ id: \"csv\", label: \"CSV\", hint: \".csv\" }, { id: \"pdf\", label: \"PDF\", hint: \".pdf\" }, { id: \"json\", label: \"JSON\", hint: \".json\", disabled: true }]} />",
     "section": "Snackbar / SplitButton / FabMenu"
   },
   "Stat": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -9604,11 +10332,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Stat key={size} size={size} label=\"Menor preço\" value=\"R$ 179\" unit=\"BRL\" delta={{ value: \"−12%\", trend: \"down\", sentiment: \"positive\" }} description=\"Últimos 30 dias\" />",
     "section": "Stat"
   },
   "StatGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -9624,11 +10354,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<StatGroup>{statSizes.map((size) => <Stat key={size} size={size} label=\"Menor preço\" value=\"R$ 179\" unit=\"BRL\" delta={{ value: \"−12%\", trend: \"down\", sentiment: \"positive\" }} description=\"Últimos 30 dias\" />)}</StatGroup>",
     "section": "Stat"
   },
   "StatusDot": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -9650,11 +10382,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<StatusDot key={tone} tone={tone}>{tone}</StatusDot>",
     "section": "Label / Divider / StatusDot"
   },
   "StickyBar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "title",
@@ -9688,11 +10422,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<StickyBar title=\"Relatório anual · Finanças\" status={<Badge tone=\"success\">publicado</Badge>} actions={<Button size=\"sm\" variant=\"primary\">Compartilhar</Button>} />",
     "section": "UsageMeter / ScoreGauge / Sticky"
   },
   "StickyFooter": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "bottomInset",
@@ -9716,11 +10452,13 @@
     "onlyWeb": [
       "position"
     ],
+    "valuesDiffer": [],
     "example": "<StickyFooter start=\"3 arquivos selecionados\"><Button size=\"sm\">Cancelar</Button><Button size=\"sm\" variant=\"primary\">Revisar</Button></StickyFooter>",
     "section": "UsageMeter / ScoreGauge / Sticky"
   },
   "StoryRing": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "users",
@@ -9736,7 +10474,7 @@
       },
       {
         "name": "onSelect",
-        "type": "((userId: string) => void)",
+        "type": "(userId: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -9748,11 +10486,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<StoryRing users={galleryStories} onSelect={setStoryOpen} />",
     "section": "StoryViewer"
   },
   "StoryViewer": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "open",
@@ -9768,19 +10508,19 @@
       },
       {
         "name": "onOpenChange",
-        "type": "((open: boolean) => void)",
+        "type": "(open: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSeen",
-        "type": "((userId: string, itemId: string) => void)",
+        "type": "(userId: string, itemId: string) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "renderVideo",
-        "type": "((item: StoryItem, state: { paused: boolean; onEnd: () => void; onDuration: (seconds: number) => void; }) => ReactNode)",
+        "type": "(item: StoryItem, state: { paused: boolean; onEnd: () => void; onDuration: (seconds: number) => void; }) => ReactNode",
         "required": false,
         "onlyMobile": true
       },
@@ -9792,11 +10532,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<StoryViewer users={galleryStories} open={storyOpen != null} startUserId={storyOpen} onOpenChange={(open) => { if (!open) setStoryOpen(undefined); }} />",
     "section": "StoryViewer"
   },
   "SwipeDeck": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -9848,19 +10590,19 @@
       },
       {
         "name": "onAction",
-        "type": "((action: PropertyAction, item: SwipeDeckItem) => void)",
+        "type": "(action: PropertyAction, item: SwipeDeckItem) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onIndexChange",
-        "type": "((index: number) => void)",
+        "type": "(index: number) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onReset",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -9878,11 +10620,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<SwipeDeck title=\"Imóveis para revisar\" items={[\n  { id: \"s1\", title: \"Casa com jardim no Santa Tereza\", subtitle: \"Rua Mármore, Belo Horizonte\", value: \"R$ 3.200\", valueSuffix: \"/mês\", matchScore: 86, facts: [{ label: \"Quartos\", value: \"3\" }, { label: \"Área\", value: \"140 m²\" }], media: [{ src: \"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900\", alt: \"Fachada\" }] },\n  { id: \"s2\", title: \"Apartamento no Funcionários\", subtitle: \"Rua Antônio de Albuquerque\", value: \"R$ 4.100\", valueSuffix: \"/mês\", matchScore: 72, facts: [{ label: \"Quartos\", value: \"2\" }, { label: \"Área\", value: \"88 m²\" }], media: [{ src: \"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900\", alt: \"Sala\" }] },\n]} />",
     "section": "SwipeDeck"
   },
   "Switch": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "appearance",
@@ -9894,7 +10638,7 @@
         "name": "checked",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "children",
@@ -9906,13 +10650,13 @@
         "name": "defaultChecked",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "icon",
@@ -9928,9 +10672,16 @@
       },
       {
         "name": "onCheckedChange",
-        "type": "((checked: boolean) => void)",
+        "type": "(checked: boolean) => void",
         "required": false,
+        "deprecated": "onValueChange",
         "onlyMobile": true
+      },
+      {
+        "name": "onValueChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "onlyMobile": false
       },
       {
         "name": "style",
@@ -9940,14 +10691,20 @@
       }
     ],
     "onlyWeb": [
-      "aria-label",
-      "onValueChange"
+      "value",
+      "defaultValue",
+      "placeholder",
+      "maxLength",
+      "minLength",
+      "required"
     ],
+    "valuesDiffer": [],
     "example": "<Switch accessibilityLabel=\"Avisos por e-mail\" defaultChecked />",
     "section": "Switch / Checkbox / RadioGroup"
   },
   "Table": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "columns",
@@ -10005,13 +10762,13 @@
       },
       {
         "name": "onRowClick",
-        "type": "((row: Row) => void)",
+        "type": "(row: Row) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelectionChange",
-        "type": "((keys: string[]) => void)",
+        "type": "(keys: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10023,13 +10780,13 @@
       },
       {
         "name": "rowLabel",
-        "type": "((row: Row) => string)",
+        "type": "(row: Row) => string",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "rowTone",
-        "type": "((row: Row) => TableRowTone | undefined)",
+        "type": "(row: Row) => TableRowTone | undefined",
         "required": false,
         "onlyMobile": false
       },
@@ -10041,7 +10798,7 @@
       },
       {
         "name": "searchMatch",
-        "type": "((row: Row, query: string) => boolean)",
+        "type": "(row: Row, query: string) => boolean",
         "required": false,
         "onlyMobile": false
       },
@@ -10071,11 +10828,21 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [
+      {
+        "name": "minTableWidth",
+        "onlyWeb": [
+          "string"
+        ],
+        "onlyMobile": []
+      }
+    ],
     "example": "<Table caption=\"Arquivos do espaço\" rowKey={(r) => r.id} searchable minTableWidth={340} pagination={{ pageSize: 4 }}\n  columns={[\n    { key: \"titulo\", header: \"Arquivo\", cell: (r) => r.titulo, sortable: true },\n    { key: \"genero\", header: \"Área\", cell: (r) => r.genero, filterable: true, width: 110 },\n    { key: \"ano\", header: \"Ano\", cell: (r) => String(r.ano), align: \"num\", sortable: true, sortValue: (r) => r.ano, width: 80 },\n  ]}\n  rows={[\n    { id: \"1\", titulo: \"Orçamento\", genero: \"Engenharia\", ano: 2024 },\n    { id: \"2\", titulo: \"Cronograma\", genero: \"Engenharia\", ano: 2023 },\n    { id: \"3\", titulo: \"Relatório anual\", genero: \"Design\", ano: 2025 },\n    { id: \"4\", titulo: \"Pesquisa 2026\", genero: \"Marketing\", ano: 2026 },\n    { id: \"5\", titulo: \"Briefing\", genero: \"Engenharia\", ano: 2024 },\n    { id: \"6\", titulo: \"Plano de lançamento\", genero: \"Design\", ano: 2022 },\n  ]} />",
     "section": "Table"
   },
   "Tabs": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -10091,7 +10858,7 @@
       },
       {
         "name": "onChange",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10121,11 +10888,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Tabs items={[{ id: \"a\", label: \"Ofertas\", badge: 3, content: <Text>Ofertas</Text> }, { id: \"b\", label: \"Histórico\", status: \"complete\" }, { id: \"c\", label: \"Alertas\", status: \"warning\" }, { id: \"d\", label: \"Off\", disabled: true }]} />",
     "section": "Tabs"
   },
   "TagsInput": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -10177,7 +10946,7 @@
       },
       {
         "name": "onChange",
-        "type": "((tags: string[]) => void)",
+        "type": "(tags: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10195,7 +10964,7 @@
       },
       {
         "name": "validate",
-        "type": "((tag: string) => string | undefined)",
+        "type": "(tag: string) => string | undefined",
         "required": false,
         "onlyMobile": false
       },
@@ -10206,12 +10975,22 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "maxLength",
+      "minLength",
+      "required",
+      "children"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [],
     "example": "<TagsInput label=\"Etiquetas\" placeholder=\"Adicione uma etiqueta\" defaultValue={[\"design\", \"acessibilidade\"]} suggestions={[\"bug\", \"documentação\", \"desempenho\", \"design\"]} max={5} />",
     "section": "TagsInput"
   },
   "Textarea": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "block",
@@ -10223,7 +11002,7 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "error",
@@ -10244,10 +11023,16 @@
         "onlyMobile": false
       },
       {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "rows",
         "type": "number",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "showCount",
@@ -10263,13 +11048,33 @@
       }
     ],
     "onlyWeb": [
-      "onValueChange"
+      "minLength",
+      "required"
+    ],
+    "valuesDiffer": [
+      {
+        "name": "defaultValue",
+        "onlyWeb": [
+          "array",
+          "number"
+        ],
+        "onlyMobile": []
+      },
+      {
+        "name": "value",
+        "onlyWeb": [
+          "array",
+          "number"
+        ],
+        "onlyMobile": []
+      }
     ],
     "example": "<Textarea label=\"Observação\" placeholder=\"Algo sobre a versão\" />",
     "section": "Input / Textarea / Select"
   },
   "TimePicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -10321,13 +11126,13 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string | null) => void)",
+        "type": "(value: string | null) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onTimeZoneChange",
-        "type": "((timeZone: string) => void)",
+        "type": "(timeZone: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10368,12 +11173,23 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "placeholder",
+      "maxLength",
+      "minLength",
+      "required",
+      "children"
+    ],
+    "deprecatedWeb": [
+      "children"
+    ],
+    "valuesDiffer": [],
     "example": "<TimePicker label=\"Início\" defaultValue=\"09:30\" />",
     "section": "TimePicker"
   },
   "Timeline": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -10425,11 +11241,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Timeline items={[\n  { id: \"m1\", timestamp: \"2026-09-02T12:00:00Z\", title: \"Primeiro arquivo organizado\", description: \"Relatório anual, versão de 2025.\", status: \"completed\" },\n  { id: \"m2\", timestamp: \"2026-10-15T12:00:00Z\", title: \"Espaço passou de 300 arquivos\", status: \"current\" },\n  { id: \"m3\", timestamp: \"2026-12-01T12:00:00Z\", title: \"Primeira revisão na reunião\", status: \"upcoming\" },\n]} />",
     "section": "Timeline / EventTimeline"
   },
   "Timer": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -10469,25 +11287,25 @@
       },
       {
         "name": "onFinish",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onLap",
-        "type": "((lap: TimerLap) => void)",
+        "type": "(lap: TimerLap) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onReset",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onRunningChange",
-        "type": "((running: boolean) => void)",
+        "type": "(running: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10511,11 +11329,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "Toast": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "id",
@@ -10555,7 +11375,7 @@
       },
       {
         "name": "onDismiss",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10567,11 +11387,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": null,
     "section": null
   },
   "ToastRegion": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "onDismiss",
@@ -10593,11 +11415,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ToastRegion toasts={showToasts ? toasts : []} onDismiss={(id) => setToasts((list) => list.filter((x) => x.id !== id))} />",
     "section": "Modal / Toast"
   },
   "ToggleGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "options",
@@ -10625,7 +11449,7 @@
       },
       {
         "name": "onChange",
-        "type": "((values: string[]) => void)",
+        "type": "(values: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10637,11 +11461,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<ToggleGroup label=\"Formatos\" defaultValue={[\"lp\"]} options={[{ value: \"lp\", label: \"PDF\", icon: <Plus /> }, { value: \"ep\", label: \"DOC\" }, { value: \"single\", label: \"Planilha\" }, { value: \"box\", label: \"Box\", disabled: true }]} />",
     "section": "ToggleGroup / Pagination / Otp"
   },
   "Tooltip": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -10669,7 +11495,7 @@
       },
       {
         "name": "onOpenChange",
-        "type": "((open: boolean) => void)",
+        "type": "(open: boolean) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10681,7 +11507,7 @@
       },
       {
         "name": "side",
-        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
         "required": false,
         "onlyMobile": false
       }
@@ -10691,11 +11517,13 @@
       "portalled",
       "shortcut"
     ],
+    "valuesDiffer": [],
     "example": "<Tooltip label=\"Copiar link\" description=\"Qualquer pessoa com o link vê o arquivo.\">\n  <Button size=\"sm\" variant=\"ghost\">Compartilhar</Button>\n</Tooltip>",
     "section": "Popover / Menu / Tooltip"
   },
   "Trace": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "steps",
@@ -10723,11 +11551,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<Trace steps={[\n  { id: \"t1\", title: \"Ler o pedido\", status: \"complete\", duration: \"0,4 s\", detail: '{ \"quartos\": 3, \"bairro\": \"Santa Tereza\" }' },\n  { id: \"t2\", title: \"Buscar imóveis\", status: \"running\", detail: '{ \"fonte\": \"espaço\" }' },\n  { id: \"t3\", title: \"Calcular compatibilidade\", status: \"error\", duration: \"1,2 s\", detail: '{ \"erro\": \"sem preço\" }' },\n]} />",
     "section": "Trace"
   },
   "TreeView": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -10761,19 +11591,19 @@
       },
       {
         "name": "loadChildren",
-        "type": "((node: TreeNode) => Promise<TreeNode[]>)",
+        "type": "(node: TreeNode) => Promise<TreeNode[]>",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onExpandedChange",
-        "type": "((ids: string[]) => void)",
+        "type": "(ids: string[]) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelect",
-        "type": "((id: string, node: TreeNode) => void)",
+        "type": "(id: string, node: TreeNode) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -10791,11 +11621,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<TreeView label=\"Arquivos do projeto\" defaultExpanded={[\"src\"]} defaultSelected=\"src/index.ts\" items={[{ id: \"src\", label: \"src\", children: [{ id: \"src/components\", label: \"components\", children: [{ id: \"src/components/Button.tsx\", label: \"Button.tsx\", meta: \"4 KB\" }] }, { id: \"src/index.ts\", label: \"index.ts\", meta: \"2 KB\" }] }, { id: \"package.json\", label: \"package.json\", meta: \"2 KB\" }]} />",
     "section": "TreeView"
   },
   "Truncate": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -10841,7 +11673,7 @@
       },
       {
         "name": "onExpandedChange",
-        "type": "((expanded: boolean) => void)",
+        "type": "(expanded: boolean) => void",
         "required": false,
         "onlyMobile": false
       }
@@ -10849,11 +11681,13 @@
     "onlyWeb": [
       "as"
     ],
+    "valuesDiffer": [],
     "example": "<Truncate lines={2} fade>\n  Apartamento claro de dois quartos numa rua tranquila, a cinco minutos do metrô. A sala abre para uma varanda com sol da tarde, a cozinha foi reformada no ano passado e os dois quartos cabem cama de casal. O prédio tem portaria, bicicletário e uma academia pequena.\n</Truncate>",
     "section": "Truncate"
   },
   "UptimeBar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "days",
@@ -10893,11 +11727,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<UptimeBar\n  label=\"API\"\n  status=\"operational\"\n  days={Array.from({ length: 90 }, (_, i) => {\n    const date = new Date(2026, 11, 19 - (89 - i));\n    const ago = 89 - i;\n    if (ago === 3) return { date, status: \"partial\" as const, uptime: 98.38, note: \"Erros em 4% das requisições por 23 minutos\" };\n    if (ago === 21) return { date, status: \"maintenance\" as const, note: \"Atualização do banco de dados\" };\n    if (ago === 40) return { date, status: \"degraded\" as const, note: \"Respostas lentas em uma região\" };\n    if (ago === 64) return { date, status: \"major\" as const, uptime: 94.5, note: \"API fora do ar por 79 minutos\" };\n    return { date, status: \"operational\" as const };\n  })}\n/>",
     "section": "UptimeBar"
   },
   "UsageMeter": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -10931,7 +11767,7 @@
       },
       {
         "name": "formatValue",
-        "type": "((value: number) => string)",
+        "type": "(value: number) => string",
         "required": false,
         "onlyMobile": false
       },
@@ -10961,11 +11797,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<UsageMeter label=\"Arquivos no espaço\" used={320} limit={500} />",
     "section": "UsageMeter / ScoreGauge / Sticky"
   },
   "UsageMeterGroup": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "children",
@@ -10975,11 +11813,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<UsageMeterGroup>\n  <UsageMeter label=\"Arquivos no espaço\" used={320} limit={500} />\n  <UsageMeter label=\"Histórico de versões\" used={42} limit={50} meta=\"renova dia 1\" />\n  <UsageMeter label=\"Fotos\" used={1050} limit={1000} unit=\"arquivos\" />\n</UsageMeterGroup>",
     "section": "UsageMeter / ScoreGauge / Sticky"
   },
   "UserMenu": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "user",
@@ -11007,7 +11847,7 @@
       },
       {
         "name": "onSelect",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -11027,11 +11867,13 @@
     "onlyWeb": [
       "aria-describedby"
     ],
+    "valuesDiffer": [],
     "example": "<UserMenu compact user={{ name: \"Ana Souza\", initials: \"AS\", seed: \"ana\" }} />",
     "section": "UserMenu / HelpMenu / NotificationBell"
   },
   "VariantPicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "label",
@@ -11065,7 +11907,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: string) => void)",
+        "type": "(value: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -11089,11 +11931,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<VariantPicker\n  label=\"Cor\"\n  type=\"swatch\"\n  defaultValue=\"navy\"\n  options={[\n    { value: \"navy\", label: \"Azul-marinho\", color: \"#1f2a44\" },\n    { value: \"branco\", label: \"Branco\", color: \"#ffffff\" },\n    { value: \"salvia\", label: \"Sálvia\", color: \"#9caf88\" },\n    { value: \"terracota\", label: \"Terracota\", color: \"#c56a4a\", unavailable: true },\n  ]}\n/>",
     "section": "VariantPicker"
   },
   "Video": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "src",
@@ -11121,9 +11965,9 @@
       },
       {
         "name": "onPlay",
-        "type": "((source: VideoSource) => void)",
+        "type": "(source: VideoSource) => void",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "poster",
@@ -11135,11 +11979,13 @@
     "onlyWeb": [
       "captions"
     ],
+    "valuesDiffer": [],
     "example": "<Video src={demo(\"degrade.webm\")} poster={demo(\"degrade-capa.jpg\")} title=\"Cores do tema em movimento\" description=\"Seis segundos, sem som.\" />",
     "section": "Video"
   },
   "VirtualList": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "items",
@@ -11185,7 +12031,7 @@
       },
       {
         "name": "getKey",
-        "type": "((item: T, index: number) => VirtualListKey)",
+        "type": "(item: T, index: number) => VirtualListKey",
         "required": false,
         "onlyMobile": false
       },
@@ -11215,13 +12061,13 @@
       },
       {
         "name": "onEndReached",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSelect",
-        "type": "((item: T, key: VirtualListKey, index: number) => void)",
+        "type": "(item: T, key: VirtualListKey, index: number) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -11251,11 +12097,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<VirtualList\n  label=\"Cidades\"\n  items={Array.from({ length: 1000 }, (_, i) => ({ id: `c${i + 1}`, nome: `Cidade ${i + 1}` }))}\n  getKey={(c) => c.id}\n  itemHeight={48}\n  height={240}\n  selectable\n  defaultSelectedKey=\"c3\"\n  renderItem={(c) => <Text style={{ paddingHorizontal: 16, lineHeight: 48 }}>{c.nome}</Text>}\n/>",
     "section": "VirtualList"
   },
   "VisitSchedulePicker": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "defaultActiveDate",
@@ -11289,7 +12137,7 @@
       },
       {
         "name": "onChange",
-        "type": "((value: VisitAvailability) => void)",
+        "type": "(value: VisitAvailability) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -11319,11 +12167,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<VisitSchedulePicker defaultActiveDate={new Date(2026, 10, 10)} minDate={new Date(2026, 10, 6)} defaultValue={{ \"2026-11-10\": [\"09:00\", \"09:30\", \"10:00\", \"14:00\"], \"2026-11-12\": [] }} unavailable={{ \"2026-11-10\": [\"11:00\", \"11:30\"] }} />",
     "section": "VisitSchedulePicker"
   },
   "VoiceRecorder": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "duration",
@@ -11345,43 +12195,43 @@
       },
       {
         "name": "onCancel",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onFinish",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onPause",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onResume",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onRetry",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onStart",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onUseFallback",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
@@ -11411,11 +12261,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<VoiceRecorder style={{ marginTop: 12 }} state=\"idle\" onStart={() => setVoice(\"listening\")} />",
     "section": "FileUpload / VoiceRecorder"
   },
   "WeekCalendar": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "events",
@@ -11455,19 +12307,19 @@
       },
       {
         "name": "onEventChange",
-        "type": "((event: WeekCalendarEvent, change: WeekCalendarChange) => void)",
+        "type": "(event: WeekCalendarEvent, change: WeekCalendarChange) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onEventSelect",
-        "type": "((event: WeekCalendarEvent) => void)",
+        "type": "(event: WeekCalendarEvent) => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onSlotSelect",
-        "type": "((slot: WeekCalendarSlot) => void)",
+        "type": "(slot: WeekCalendarSlot) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -11491,11 +12343,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<WeekCalendar\n  events={events}\n  weekStart=\"2027-01-11\"\n  now=\"2027-01-13T10:40\"\n  startHour={8}\n  endHour={18}\n  onEventChange={(event, change) =>\n    setEvents((list) => list.map((item) => (item.id === event.id ? { ...item, start: change.start.toISOString(), end: change.end.toISOString() } : item)))\n  }\n/>",
     "section": null
   },
   "WizardStepper": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "current",
@@ -11529,13 +12383,13 @@
       },
       {
         "name": "onBack",
-        "type": "(() => void)",
+        "type": "() => void",
         "required": false,
         "onlyMobile": false
       },
       {
         "name": "onStepChange",
-        "type": "((id: string) => void)",
+        "type": "(id: string) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -11547,11 +12401,13 @@
       }
     ],
     "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<WizardStepper label=\"Cadastro\" current={step} onStepChange={setStep} onBack={() => {}} steps={[{ id: \"conta\", label: \"Conta\" }, { id: \"dados\", label: \"Dados\" }, { id: \"fim\", label: \"Fim\" }]} />",
     "section": "WizardStepper"
   },
   "WorkspaceSwitcher": {
     "byType": false,
+    "discriminant": null,
     "props": [
       {
         "name": "workspaces",
@@ -11573,7 +12429,7 @@
       },
       {
         "name": "onChange",
-        "type": "((workspace: Workspace) => void)",
+        "type": "(workspace: Workspace) => void",
         "required": false,
         "onlyMobile": false
       },
@@ -11593,6 +12449,7 @@
     "onlyWeb": [
       "aria-describedby"
     ],
+    "valuesDiffer": [],
     "example": "<WorkspaceSwitcher workspaces={[\n  { id: \"w1\", name: \"Espaço pessoal\", role: \"Ambiente · Pro\", initials: \"EP\" },\n  { id: \"w2\", name: \"Estúdio BH\", role: \"Ambiente · Time\", initials: \"EB\" },\n  { id: \"w3\", name: \"Time de design\", role: \"Ambiente · Grátis\", initials: \"TD\" },\n  { id: \"w4\", name: \"Equipe de revisão\", role: \"Ambiente · Time\", initials: \"ER\" },\n  { id: \"w5\", name: \"Arquivo da Rádio\", role: \"Ambiente · Pro\", initials: \"AR\" },\n]} />",
     "section": "UserMenu / HelpMenu / NotificationBell"
   }

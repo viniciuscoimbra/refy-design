@@ -3414,6 +3414,7 @@ How to use:
 - Use it for a queue of items reviewed one by one: documents to approve, submissions to check, claims to analyse.
 - Pass the `items`; the list stays on one side and the item in `activeId` opens in the panel. Change it in `onActiveChange`.
 - Your application decides and saves the outcome of each item.
+- Mark each finished item with `state` "approved" or "rejected" so the list shows the decision; "complete" is a done item with no decision. All three count in the progress.
 
 Choose something else:
 
@@ -3481,6 +3482,9 @@ How to use:
 - The bar on top shows the path of the chosen item and copies it: `pathFormat="js"` writes `event.order.customer["tax-id"]`, with brackets where the key is not a plain name; `pathFormat="pointer"` writes the JSON Pointer `/order/customer/tax-id`. `onSelect` gets the path and the whole value, even when the row cuts a long text at `maxStringLength`.
 - On mobile the package does not copy by itself: pass `onCopy` and copy there (for example with expo-clipboard); without it the copy button does not show. On the web `onCopy` is called after the path is in the clipboard.
 - `showPath={false}` hides the bar, for when the app shows the chosen value elsewhere.
+- `data` takes `JsonValue`, exported by the package. A value typed `unknown` or `Record<string, unknown>`, as `response.json()` gives, goes in with `as JsonValue`.
+- The keys at the top of `data` are the first rows: the root object or list is not a row, so `onSelect` never gets an empty path. A single value in `data` is one row named `rootName`.
+- When `data` changes, the chosen item stays chosen if its path still exists, and the open items that still exist stay open; otherwise the choice clears. To start over with each new value, give the tree a `key`.
 
 Choose something else:
 
@@ -3532,6 +3536,7 @@ How to use:
 - Use it for the output of a build, a deploy, a job or a server: pass `lines` as plain text, or `entries` with `level`, `time` and `group`. Thousands of lines are fine; only the ones in view are in the page.
 - Each line shows its number and its level as a word ("ERROR", "WARN") and a color. Without `level`, it is read from the start of the text.
 - To show the detail of a line beside the log, pass `onLineSelect` and `selectedLine`.
+- Choose the level filter buttons with `levelFilters` (`["info", "warn", "error"]` leaves debug out, `false` hides them when the screen has its own filter) and rename them with `levelLabels` (`{ error: "Critical" }`).
 - Set `streaming` while lines arrive. The view follows the end until the person scrolls up; then "Jump to end" appears. Keep it with `follow` and `onFollowChange`.
 - Search marks every match and shows "3 of 12"; `Enter` and `Shift` + `Enter` move between them, opening a folded step when needed. The level buttons hide and show each level, with its count.
 - Pass `groups` to fold lines into steps, as in a CI run. Each line can be copied, or its link (`#L12` by default, or `lineHref`).
@@ -3871,6 +3876,7 @@ How to use:
 - Use it for the main places of an app, always visible on the side: Home, Projects, Reports, Settings.
 - Split items into `groups`, mark the page open with `activeId`, and put the main creation action in `cta` ("New project").
 - Use `workspaces` to switch companies at the top, and `account` for the person at the foot.
+- `icon` on each item is optional: without it the item shows only the label, and the first letter of the label when the sidebar is collapsed to icons.
 
 Choose something else:
 

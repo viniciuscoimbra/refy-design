@@ -440,10 +440,12 @@
       ]
     },
     "JsonTreeView": {
-      "state": "experimental",
+      "state": "estavel",
       "since": "1.29.0",
-      "gaps": [
-        "O teste de IA não passou 9 de 9 no modelo forte"
+      "evidence": [
+        "tests/curated-json-tree-view.spec.ts:18",
+        "tests/curated-json-tree-view.spec.ts:58",
+        "tests/curated-json-tree-view.spec.ts:72"
       ]
     },
     "Masonry": {
@@ -1075,10 +1077,12 @@
       ]
     },
     "FloatingPanel": {
-      "state": "experimental",
+      "state": "estavel",
       "since": "1.29.0",
-      "gaps": [
-        "O teste de IA não passou 9 de 9 no modelo forte"
+      "evidence": [
+        "tests/curated-floating-panel.spec.ts:112",
+        "tests/curated-floating-panel.spec.ts:21",
+        "tests/curated-floating-panel.spec.ts:61"
       ]
     },
     "Command": {

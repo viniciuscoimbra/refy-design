@@ -15,7 +15,7 @@ export interface InputProps extends InputCoreProps, Omit<TextInputProps, "style"
 
 /** Campo de texto. Rótulo mono em caixa alta; foco na cor da marca. */
 export const Input = forwardRef<TextInput, InputProps>(function Input(
-  { label, hint, error, prefix, suffix, block = true, disabled = false, copyable = false, onCopy, style, onFocus, onBlur, onChangeText, accessibilityLabel, ...rest },
+  { label, hint, error, prefix, suffix, block = true, disabled = false, copyable = false, onCopy, style, onFocus, onBlur, onChangeText, onValueChange, accessibilityLabel, ...rest },
   ref,
 ) {
   const t = useRefy();
@@ -48,7 +48,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
           placeholderTextColor={t.pick<string>("--ink-4")}
           onFocus={(event) => { setFocused(true); onFocus?.(event); }}
           onBlur={(event) => { setFocused(false); onBlur?.(event); }}
-          onChangeText={(text) => { setTyped(text); onChangeText?.(text); }}
+          onChangeText={(text) => { setTyped(text); if (onChangeText) onChangeText(text); else onValueChange?.(text); }}
           {...rest}
           style={[{ flex: 1, minWidth: 0, height: "100%", padding: 0, color: t.pick<string>("--ink-1"), fontSize: t.pick<number>("--field-font-size", "--text-sm"), ...t.font("--font-body", "--weight-regular") }, style]}
         />

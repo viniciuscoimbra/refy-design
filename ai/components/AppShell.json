@@ -277,7 +277,8 @@
         {
           "name": "icon",
           "type": "ReactNode",
-          "required": true
+          "required": false,
+          "description": "Icon before the label. Optional: without it, the item shows only the label, and the first letter of the label when the sidebar is collapsed to icons."
         },
         {
           "name": "href",

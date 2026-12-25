@@ -16,12 +16,11 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-// A web recebe <option> como filhos; o RN não tem <select>, então as opções viram dados.
+// A web recebe <option> como filhos; o RN não tem <select>, então aqui as opções vêm como dados.
 export interface SelectProps extends SelectCoreProps, Omit<ViewProps, "children"> {
+  /** As opções, como dados: o RN não tem `<select>`. A web recebe `<option>` como filhos. */
   options: SelectOption[];
   value?: string;
-  onValueChange?: (value: string) => void;
-  placeholder?: string;
   disabled?: boolean;
 }
 

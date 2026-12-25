@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { divergenceNames, parity } from "./native-parity.mjs";
+import { membersOf, parity } from "./native-parity.mjs";
 import {
   readFileSync,
   readdirSync,
@@ -67,15 +67,16 @@ for (const file of [
   "src/tokens/component-hooks.json",
   "src/pages/RefySitePage/nativeComponents.json",
   "src/pages/PlaygroundPage/providers.json",
-  "packages/native/DIVERGENCIAS.md",
+  "src/pages/RefySitePage/nativeDocs.json",
+  "src/index.ts",
   ...docs.map((d) => d.file),
   ...entries.flatMap((entry) => familyCss(entry.id)),
 ])
   hash.update(file + "\0" + read(file) + "\0");
 const mobileStatus = parity(
-  docs.map(({ entry, file }) => ({ id: entry.id, publicName: JSON.parse(read(file)).publicName })),
+  docs.map(({ entry, file }) => { const doc = JSON.parse(read(file)); return { id: entry.id, publicName: doc.publicName, members: membersOf(entry.id) }; }),
   JSON.parse(read("src/pages/RefySitePage/nativeComponents.json")),
-  divergenceNames(read("packages/native/DIVERGENCIAS.md")),
+  JSON.parse(read("src/pages/RefySitePage/nativeDocs.json")),
 );
 const choices = read("docs/CONTROL_CHOICES.md")
   .split("\n")

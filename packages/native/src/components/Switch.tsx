@@ -13,20 +13,20 @@ import type { Spring } from "../glassControls";
 import { useFrameLoop } from "../glassLoop";
 
 export interface SwitchProps extends SwitchCoreProps, Omit<PressableProps, "children" | "style" | "disabled"> {
-  /** Chamado com o novo estado. Na web o equivalente é o `onChange` do input. */
+  /** @deprecated Use onValueChange, que tem o mesmo nome na web. Segue aceito na 1.x. */
   onCheckedChange?: (checked: boolean) => void;
   style?: PressableProps["style"];
 }
 
 /** Liga e desliga com papel de switch; ligado usa a cor primária do tema. */
 export const Switch = forwardRef<ViewType, SwitchProps>(function Switch(
-  { label: labelProp, children, icon, appearance = "plain", checked, defaultChecked = false, disabled, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
+  { label: labelProp, children, icon, appearance = "plain", checked, defaultChecked = false, disabled, onValueChange, onCheckedChange, onPress, style, accessibilityLabel, ...rest },
   ref,
 ) {
   // children vira o rótulo, como na web.
   const label = labelProp ?? children;
   const t = useRefy();
-  const [on, setOn] = useControllable(checked, defaultChecked, onCheckedChange);
+  const [on, setOn] = useControllable(checked, defaultChecked, (next: boolean) => { if (onCheckedChange) onCheckedChange(next); else onValueChange?.(next); });
   const reduced = useReducedMotion(t.pick<number>("--motion-reduced", 0) === 1);
   // Vidro (web: GlassSwitch): trilho de 137 por 60 e botão de vidro de 81 por 51, na altura do tema.
   const glass = useMaterial() === "glass";

@@ -309,7 +309,7 @@ export const RefyNativeTextField = nativeComponent(TextFieldApi, ({ props }) => 
 });
 
 export const RefyNativeCheckBox = nativeComponent(CheckBoxApi, ({ props }) => (
-  <Checkbox label={text(props.label)} checked={Boolean(props.value)} onCheckedChange={(checked) => props.setValue?.(checked)} />
+  <Checkbox label={text(props.label)} checked={Boolean(props.value)} {...((change: (checked: boolean) => void) => ({ onValueChange: change, onCheckedChange: change }))((checked) => props.setValue?.(checked))} />
 ));
 
 export const RefyNativeChoicePicker = nativeComponent(ChoicePickerApi, ({ props }) => {

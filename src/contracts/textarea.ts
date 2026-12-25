@@ -9,4 +9,6 @@ export interface TextareaCoreProps {
   block?: boolean;
   /** Mostra embaixo do campo quantos caracteres foram digitados, e o limite quando há `maxLength` (`42/280`). */
   showCount?: boolean;
+  /** Receives the typed text, on the web and on mobile. On the web `onChange` keeps receiving the DOM event; on mobile `onChangeText` keeps working, and with both only `onChangeText` runs. */
+  onValueChange?: (value: string) => void;
 }

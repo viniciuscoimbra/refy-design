@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it for a queue of items reviewed one by one: documents to approve, submissions to check, claims to analyse.",
       "Pass the `items`; the list stays on one side and the item in `activeId` opens in the panel. Change it in `onActiveChange`.",
-      "Your application decides and saves the outcome of each item."
+      "Your application decides and saves the outcome of each item.",
+      "Mark each finished item with `state` \"approved\" or \"rejected\" so the list shows the decision; \"complete\" is a done item with no decision. All three count in the progress."
     ],
     "alternatives": [
       "A decision on a single item: DecisionActions.",
@@ -154,7 +155,9 @@
       "values": [
         "\"not-started\"",
         "\"in-progress\"",
-        "\"complete\""
+        "\"complete\"",
+        "\"approved\"",
+        "\"rejected\""
       ]
     }
   ],
@@ -176,6 +179,12 @@
       "label": "Loading",
       "description": "",
       "code": "import { ApprovalWorkbench } from '@refy-design/web';\nimport type { ApprovalWorkbenchItem } from '@refy-design/web';\nimport { Card } from '@refy-design/web';\nimport { Skeleton } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst items: ApprovalWorkbenchItem[] = [\n  {\n    id: 'company',\n    label: 'Company details',\n    meta: '3 of 3 reviewed',\n    state: 'complete',\n  },\n  { id: 'address', label: 'Address', meta: '1 of 3 reviewed', state: 'in-progress' },\n  {\n    id: 'registration',\n    label: 'Professional license',\n    meta: '0 of 3 reviewed',\n    state: 'not-started',\n  },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ApprovalWorkbench>,\n    'items' | 'activeId' | 'onActiveChange' | 'children'\n  > = {\n    items,\n    activeId: 'address',\n    onActiveChange: () => undefined,\n    children: (\n      <Card aria-busy=\"true\">\n        <div style={{ display: 'grid', gap: 16 }}>\n          <Skeleton width=\"38%\" height={20} />\n          <Skeleton />\n          <Skeleton />\n          <Skeleton width=\"72%\" />\n        </div>\n      </Card>\n    ),\n  };\n  return <ApprovalWorkbench {...args} />;\n}"
+    },
+    {
+      "id": "ComDecisao",
+      "label": "With decisions",
+      "description": "Each finished item shows its decision: approved or rejected.",
+      "code": "import { ApprovalWorkbench } from '@refy-design/web';\nimport { EmptyState } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof ApprovalWorkbench>,\n    'items' | 'activeId' | 'onActiveChange' | 'children'\n  > = {\n    items: [\n      {\n        id: 'company',\n        label: 'Company details',\n        meta: 'Approved by Ana',\n        state: 'approved',\n      },\n      {\n        id: 'address',\n        label: 'Address',\n        meta: 'Proof of address is blurred',\n        state: 'rejected',\n      },\n      {\n        id: 'registration',\n        label: 'Professional license',\n        meta: '0 of 3 reviewed',\n        state: 'in-progress',\n      },\n    ],\n    activeId: 'registration',\n    onActiveChange: () => undefined,\n    children: (\n      <EmptyState\n        title=\"Professional license\"\n        message=\"Check the number against the public registry.\"\n      />\n    ),\n  };\n  return <ApprovalWorkbench {...args} />;\n}"
     }
   ],
   "tokens": [],

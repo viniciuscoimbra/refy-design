@@ -13,7 +13,9 @@ import styles from "./ComponentDocumentation.module.css";
 // Carregado só na aba Mobile: os dados do pacote nativo e a prévia não pesam na ficha da web.
 type NativeDoc = {
   byType: boolean;
-  props: { name: string; type: string; required: boolean; onlyMobile: boolean }[];
+  discriminant?: string | null;
+  forms?: string[][];
+  props: { name: string; type: string; required: boolean; onlyMobile: boolean; deprecated?: boolean | string }[];
   onlyWeb: string[];
   example: string | null;
   section: string | null;
@@ -94,7 +96,16 @@ export default function MobileBody({ id: family, story, usage, webProps }: Mobil
         <DocumentationGuidance usage={usage} keyboard={false} />
       </>
     );
-  const describe = (name: string) => webProps.find((prop) => prop.name === name)?.description;
+  // A descrição vem da ficha da web, já traduzida, sem as frases que citam uma prop que o celular
+  // recusa (`onChange`, `required` do Select): a ficha mobile não promete o que o pacote não aceita.
+  // `id` e `name` ficam fora da lista: a descrição do onSelect cita o `id` do item, não a prop.
+  const refused = new Set([...doc.onlyWeb, "onChange", "htmlFor"].filter((name) => !doc.props.some((prop) => prop.name === name)));
+  const describe = (name: string) => {
+    const web = webProps.find((prop) => prop.name === name)?.description;
+    if (!web) return undefined;
+    const kept = tr(web).split(/(?<=\.)\s+/).filter((sentence) => ![...sentence.matchAll(/`(\w+)`/g)].some(([, cited]) => refused.has(cited)));
+    return kept.join(" ") || undefined;
+  };
   return (
     <>
       <div id="mobile-preview" className={styles.mobilePreview}>
@@ -135,7 +146,11 @@ export default function MobileBody({ id: family, story, usage, webProps }: Mobil
       </Section>
       <Section id="api-reference" title={tr("Referência da API")}>
         <p>{tr("Propriedades do tipo público em @refy-design/mobile. As de View, Text e Pressable também são aceitas.")}</p>
-        {doc.byType && <Callout tone="info" title={tr("Propriedades por tipo")}>{tr("As propriedades mudam conforme o valor de type. A tabela junta todas as variantes.")}</Callout>}
+        {doc.byType && (doc.discriminant === "type"
+          ? <Callout tone="info" title={tr("Propriedades por tipo")}>{tr("As propriedades mudam conforme o valor de type. A tabela junta todas as variantes.")}</Callout>
+          : <Callout tone="info" title={tr("Mais de uma forma")}>{tr("O componente aceita mais de uma combinação de propriedades, e basta atender a uma. A tabela junta todas e marca como obrigatória só a que todas exigem.")}
+            {doc.forms && <> {tr("Formas aceitas:")} {doc.forms.map((form, index) => <span key={form.join("+")}>{index ? "; " : ""}{form.map((prop, i) => <span key={prop}>{i ? " + " : ""}<code>{prop}</code></span>)}</span>)}.</>}
+          </Callout>)}
         <div className={styles.apiGroup}>
           <div className={styles.tableScroll}>
             <table>
@@ -153,12 +168,12 @@ export default function MobileBody({ id: family, story, usage, webProps }: Mobil
                     <td>
                       <code>{prop.name}</code>
                       {prop.required && <span className={styles.required}>{tr("Obrigatória")}</span>}
-                      {prop.onlyMobile && <span className={styles.required}>{tr("Só mobile")}</span>}
+                      {prop.deprecated ? <span className={styles.required}>{tr("Obsoleta")}</span> : prop.onlyMobile && <span className={styles.required}>{tr("Só mobile")}</span>}
                     </td>
                     <td>
                       <code>{prop.type}</code>
                     </td>
-                    <td>{tr(describe(prop.name) || (prop.required ? "Informe esta propriedade." : "Opcional."))}</td>
+                    <td>{typeof prop.deprecated === "string" ? <>{tr("Nome antigo, aceito até a próxima versão maior. Use")} <code>{prop.deprecated}</code>.</> : describe(prop.name) || tr(prop.required ? "Informe esta propriedade." : "Opcional.")}</td>
                   </tr>
                 ))}
               </tbody>

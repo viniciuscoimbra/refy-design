@@ -23,6 +23,8 @@ export const approvalWorkbench = {
   notStarted: "Not started",
   inProgress: "In review",
   complete: "Done",
+  approved: "Approved",
+  rejected: "Rejected",
   summary: (done: number, total: number) => `${done} of ${total} done`,
   progress: (done: number, total: number) => `Review progress: ${done} of ${total} items done`,
 };

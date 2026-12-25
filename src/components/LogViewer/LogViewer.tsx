@@ -105,6 +105,8 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
     levels: levelsProp,
     defaultLevels = ALL_LEVELS,
     onLevelsChange,
+    levelFilters,
+    levelLabels,
     height = 400,
     showTimestamps = true,
     timeFormat,
@@ -459,15 +461,15 @@ export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogVie
             <IconButton type="button" size="sm" aria-label={m.next} icon={icons.down} disabled={!matches.length} onClick={() => goTo(matchIndex + 1)} />
           </div>
         ) : null}
-        <div role="group" aria-label={m.levels} className={styles.levels}>
-          {ALL_LEVELS.map((level) => (
+        {levelFilters !== false && <div role="group" aria-label={m.levels} className={styles.levels}>
+          {ALL_LEVELS.filter((level) => !levelFilters || levelFilters.includes(level)).map((level) => (
             <button key={level} type="button" className={styles.levelButton} data-level={level} aria-pressed={levels.includes(level)} onClick={() => toggleLevel(level)}>
               <span className={styles.levelDot} aria-hidden="true" />
-              {m.level[level]}
+              {levelLabels?.[level] ?? m.level[level]}
               <span className={styles.levelCount}>{number.format(counts[level])}</span>
             </button>
           ))}
-        </div>
+        </div>}
         <div className={styles.toggles}>
           <button type="button" className={styles.toggle} aria-pressed={wrap} onClick={toggleWrap}>
             {m.wrap}

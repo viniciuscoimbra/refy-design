@@ -1,5 +1,7 @@
-// Contratos dos campos compostos (PhoneInput, PostalCodeInput, HelpField). Eventos de
-// digitação ficam fora: a web entrega o evento do DOM, o nativo entrega o texto.
+// Contratos dos campos compostos (PhoneInput, PostalCodeInput, HelpField). O texto digitado sai
+// por `onValueChange` nos dois; o evento do DOM (web) e o `onChangeText` (nativo) seguem aceitos.
+// O PostalCodeInput fica fora desta mudança: o nativo exige `onChangeText` (campo controlado sem
+// retorno trava) e não tem `onValueChange`.
 import type { ReactNode } from "react";
 
 export interface PhoneCountry {
@@ -17,6 +19,8 @@ export interface PhoneInputCoreProps {
   country?: string;
   countries?: PhoneCountry[];
   onCountryChange?: (country: PhoneCountry) => void;
+  /** Receives the typed number, on the web and on mobile. With `country="BR"` it comes masked, such as (31) 99999-8888; on mobile the field shows the mask only when it is controlled by `value`, and with `onChangeText` too only `onChangeText` runs. */
+  onValueChange?: (value: string) => void;
 }
 
 export interface PostalCodeAddress {

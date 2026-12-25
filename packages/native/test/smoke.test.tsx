@@ -36,6 +36,55 @@ test("Switch, Checkbox e RadioGroup mudam de estado no toque e anunciam o estado
   expect(states().map((s) => s.checked)).toEqual([true, false, false, true]);
 });
 
+test("campos de formulário recebem onValueChange com o mesmo nome da web, e o nome antigo segue aceito", () => {
+  const { Switch, Checkbox, Input, Textarea, PhoneInput, Select } = require("../src");
+  const got: unknown[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => {
+    tree = create(<RefyProvider>
+      <Switch accessibilityLabel="Avisos" onValueChange={(v: boolean) => got.push(["switch", v])} />
+      <Checkbox label="Ofertas" onValueChange={(v: boolean) => got.push(["check", v])} />
+      <Input label="Nome" onValueChange={(v: string) => got.push(["input", v])} />
+      <Textarea label="Nota" onValueChange={(v: string) => got.push(["textarea", v])} />
+      <PhoneInput label="Telefone" onValueChange={(v: string) => got.push(["phone", v])} />
+      <Select label="Plano" options={[{ value: "pro", label: "Pro" }]} value="pro" />
+    </RefyProvider>);
+  });
+  const controls = tree.root.findAll((n) => typeof n.type === "string" && ["switch", "checkbox"].includes(n.props.accessibilityRole));
+  act(() => { controls[0].props.onClick({}); controls[1].props.onClick({}); });
+  const inputs = tree.root.findAllByType(TextInput);
+  act(() => {
+    inputs[0].props.onChangeText("Ana");
+    inputs[1].props.onChangeText("Oi");
+    inputs[2].props.onChangeText("31999998888");
+  });
+  expect(got).toEqual([["switch", true], ["check", true], ["input", "Ana"], ["textarea", "Oi"], ["phone", "(31) 99999-8888"]]);
+  expect(tree.root.findAllByType(Text).some((n) => n.props.children === "Pro")).toBe(true);
+});
+
+// Revisão de 25/12: com os dois nomes, só o antigo roda. Quem estende as props com um onValueChange
+// próprio e repassa tudo ao campo, tratando o valor no onChangeText, continua recebendo o valor tratado.
+test("com o nome novo e o antigo, só o antigo roda, uma vez", () => {
+  const { Switch, Checkbox, Input, Textarea, PhoneInput } = require("../src");
+  const calls: unknown[] = [];
+  const once = (v: unknown) => calls.push(v);
+  let tree!: ReturnType<typeof create>;
+  act(() => {
+    tree = create(<RefyProvider>
+      <Switch accessibilityLabel="Avisos" onValueChange={once} onCheckedChange={once} />
+      <Checkbox label="Ofertas" onValueChange={() => calls.push("novo")} onCheckedChange={(v: boolean) => calls.push(["antigo", v])} />
+      <Input label="Nome" onValueChange={(v: string) => calls.push(["cru", v])} onChangeText={(v: string) => calls.push(["tratado", v.trim()])} />
+      <Textarea label="Nota" onValueChange={once} onChangeText={once} />
+      <PhoneInput label="Telefone" onValueChange={() => calls.push("novo")} onChangeText={(v: string) => calls.push(["antigo", v])} />
+    </RefyProvider>);
+  });
+  const controls = tree.root.findAll((n) => typeof n.type === "string" && ["switch", "checkbox"].includes(n.props.accessibilityRole));
+  act(() => { controls[0].props.onClick({}); controls[1].props.onClick({}); });
+  const inputs = tree.root.findAllByType(TextInput);
+  act(() => { inputs[0].props.onChangeText(" Ana "); inputs[1].props.onChangeText("Oi"); inputs[2].props.onChangeText("31999998888"); });
+  expect(calls).toEqual([true, ["antigo", true], ["tratado", "Ana"], "Oi", ["antigo", "(31) 99999-8888"]]);
+});
+
 test("Divider é separador e o rótulo aparece só na horizontal", () => {
   const { Divider } = require("../src");
   let tree!: ReturnType<typeof create>;

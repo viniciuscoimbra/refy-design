@@ -14,7 +14,11 @@ const stateLabel: Record<ApprovalWorkbenchItemState, string> = {
   "not-started": "Não iniciado",
   "in-progress": "Em análise",
   complete: "Concluído",
+  approved: "Aprovado",
+  rejected: "Recusado",
 };
+/** Aprovado e recusado também estão concluídos: a decisão só muda a marca e o tom. */
+const isDone = (state: ApprovalWorkbenchItemState) => state === "complete" || state === "approved" || state === "rejected";
 
 /**
  * Análise manual em dois planos: a fila de itens e o editor do item ativo. Até 840 pt de
@@ -24,7 +28,7 @@ export function ApprovalWorkbench({ label = "Itens da análise", items, activeId
   const t = useRefy();
   const { width } = useWindowDimensions();
   const narrow = width <= 840;
-  const completed = items.filter((item) => item.state === "complete").length;
+  const completed = items.filter((item) => isDone(item.state)).length;
   const progress = items.length === 0 ? 0 : (completed / items.length) * 100;
   const sm = t.pick<number>("--text-sm", 14);
   const xs = t.pick<number>("--text-xs", 12);
@@ -36,8 +40,9 @@ export function ApprovalWorkbench({ label = "Itens da análise", items, activeId
 
   const list = items.map((item, index) => {
     const active = item.id === activeId;
-    const complete = item.state === "complete";
-    const badge = <Badge tone={complete ? "success" : item.state === "in-progress" ? "info" : "neutral"}>{stateLabel[item.state]}</Badge>;
+    const complete = isDone(item.state);
+    const rejected = item.state === "rejected";
+    const badge = <Badge tone={rejected ? "danger" : complete ? "success" : item.state === "in-progress" ? "info" : "neutral"}>{stateLabel[item.state]}</Badge>;
     return (
       <Pressable
         key={item.id}
@@ -58,8 +63,8 @@ export function ApprovalWorkbench({ label = "Itens da análise", items, activeId
           backgroundColor: active || pressed ? t.pick<string>("--surface-2") : "transparent",
         })}
       >
-        <View style={{ width: 34, height: 34, borderRadius: 999, alignItems: "center", justifyContent: "center", borderWidth: border, borderColor: complete ? t.pick<string>("--good", "--ok") : t.pick<string>("--line"), backgroundColor: complete ? t.pick<string>("--good", "--ok") : t.pick<string>("--surface") }}>
-          <Text style={{ color: complete ? t.pick<string>("--on-good", "--on-primary", "#fff") : ink3, fontSize: sm, ...t.font("--font-body", "--weight-semi") }}>{complete ? "✓" : index + 1}</Text>
+        <View style={{ width: 34, height: 34, borderRadius: 999, alignItems: "center", justifyContent: "center", borderWidth: border, borderColor: rejected ? t.pick<string>("--critical") : complete ? t.pick<string>("--good", "--ok") : t.pick<string>("--line"), backgroundColor: rejected ? t.pick<string>("--critical") : complete ? t.pick<string>("--good", "--ok") : t.pick<string>("--surface") }}>
+          <Text style={{ color: rejected ? t.pick<string>("--on-critical", "--on-primary", "#fff") : complete ? t.pick<string>("--on-good", "--on-primary", "#fff") : ink3, fontSize: sm, ...t.font("--font-body", "--weight-semi") }}>{rejected ? "✕" : complete ? "✓" : index + 1}</Text>
         </View>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <Text numberOfLines={1} style={{ color: ink1, fontSize: sm, ...t.font("--font-body", "--weight-semi") }}>{item.label}</Text>

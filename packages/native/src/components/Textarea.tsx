@@ -15,7 +15,7 @@ export interface TextareaProps extends TextareaCoreProps, Omit<TextInputProps, "
 
 /** Texto longo. Mesma moldura do Input; cresce até `rows` linhas visíveis. */
 export const Textarea = forwardRef<TextInput, TextareaProps>(function Textarea(
-  { label, hint, error, block = true, disabled = false, rows = 3, style, onFocus, onBlur, accessibilityLabel, showCount = false, onChangeText, ...rest },
+  { label, hint, error, block = true, disabled = false, rows = 3, style, onFocus, onBlur, accessibilityLabel, showCount = false, onChangeText, onValueChange, ...rest },
   ref,
 ) {
   const t = useRefy();
@@ -45,7 +45,7 @@ export const Textarea = forwardRef<TextInput, TextareaProps>(function Textarea(
         placeholderTextColor={t.pick<string>("--ink-4")}
         onFocus={(event) => { setFocused(true); onFocus?.(event); }}
         onBlur={(event) => { setFocused(false); onBlur?.(event); }}
-        onChangeText={(text) => { setTyped(text.length); onChangeText?.(text); }}
+        onChangeText={(text) => { setTyped(text.length); if (onChangeText) onChangeText(text); else onValueChange?.(text); }}
         {...rest}
         style={[surfaceStyle(t, { focused, error: Boolean(error), disabled }), { minHeight: rows * lh + 18, paddingVertical: 9, paddingHorizontal: t.pick<number>("--field-padding-inline", 12), color: t.pick<string>("--ink-1"), fontSize, lineHeight: lh, ...t.font("--font-body", "--weight-regular") }, style]}
       />

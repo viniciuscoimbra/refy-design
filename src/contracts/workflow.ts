@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import type { IconButtonSize, IconButtonVariant } from "./icon-button";
 
-export type ApprovalWorkbenchItemState = "not-started" | "in-progress" | "complete";
+/** "approved" and "rejected" are done items with the decision shown; they count in the progress like "complete". */
+export type ApprovalWorkbenchItemState = "not-started" | "in-progress" | "complete" | "approved" | "rejected";
 export interface ApprovalWorkbenchItem {
   id: string;
   label: string;

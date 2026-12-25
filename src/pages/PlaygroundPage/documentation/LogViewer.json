@@ -6,6 +6,7 @@
       "Use it for the output of a build, a deploy, a job or a server: pass `lines` as plain text, or `entries` with `level`, `time` and `group`. Thousands of lines are fine; only the ones in view are in the page.",
       "Each line shows its number and its level as a word (\"ERROR\", \"WARN\") and a color. Without `level`, it is read from the start of the text.",
       "To show the detail of a line beside the log, pass `onLineSelect` and `selectedLine`.",
+      "Choose the level filter buttons with `levelFilters` (`[\"info\", \"warn\", \"error\"]` leaves debug out, `false` hides them when the screen has its own filter) and rename them with `levelLabels` (`{ error: \"Critical\" }`).",
       "Set `streaming` while lines arrive. The view follows the end until the person scrolls up; then \"Jump to end\" appears. Keep it with `follow` and `onFollowChange`.",
       "Search marks every match and shows \"3 of 12\"; `Enter` and `Shift` + `Enter` move between them, opening a folded step when needed. The level buttons hide and show each level, with its count.",
       "Pass `groups` to fold lines into steps, as in a CI run. Each line can be copied, or its link (`#L12` by default, or `lineHref`).",
@@ -125,6 +126,18 @@
           "type": "((levels: LogLevel[]) => void) | undefined",
           "required": false,
           "description": "Called with the levels shown when a filter button is pressed."
+        },
+        {
+          "name": "levelFilters",
+          "type": "false | readonly LogLevel[] | undefined",
+          "required": false,
+          "description": "Which level filter buttons the toolbar shows, such as `[\"info\", \"warn\", \"error\"]` to leave debug out. `false` hides them when the screen has its own filter. Default: all four."
+        },
+        {
+          "name": "levelLabels",
+          "type": "Partial<Record<LogLevel, string>> | undefined",
+          "required": false,
+          "description": "Names of the levels on the filter buttons, such as `{ error: \"Critical\" }`. Default: the locale names."
         },
         {
           "name": "height",
@@ -372,6 +385,12 @@
       "label": "Selectable line",
       "description": "",
       "code": "import type { LogEntry } from '@refy-design/web';\nimport { LogViewer } from '@refy-design/web';\nimport { useState } from 'react';\nconst templates: Pick<LogEntry, 'level' | 'text'>[] = [\n  { level: 'info', text: 'GET /api/orders 200 in 42ms' },\n  { level: 'debug', text: 'cache hit for key orders:list' },\n  { level: 'info', text: 'POST /api/checkout 201 in 118ms' },\n  { level: 'warn', text: 'Slow query on orders (812ms)' },\n  { level: 'info', text: 'GET /api/products 200 in 35ms' },\n  { level: 'error', text: 'Error: connection reset by the payment service' },\n];\nconst start = Date.UTC(2026, 10, 20, 14, 2, 0);\nconst at = (second: number) => new Date(start + second * 1000);\nconst serverLine = (i: number): LogEntry => ({\n  ...templates[i % templates.length],\n  time: at(i),\n});\nfunction SelectDemo() {\n  const lines = Array.from({ length: 40 }, (_, i) => serverLine(i));\n  const [selected, setSelected] = useState<number | undefined>(6);\n  const entry = selected ? lines[selected - 1] : undefined;\n  return (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <LogViewer\n        label=\"Server log\"\n        entries={lines}\n        height={260}\n        selectedLine={selected}\n        onLineSelect={setSelected}\n      />\n      <p style={{ margin: 0 }}>\n        {entry ? `Line ${selected}: ${entry.level} ${entry.text}` : 'Choose a line'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <SelectDemo />;\n}"
+    },
+    {
+      "id": "FiltrosProprios",
+      "label": "Own level filters",
+      "description": "Only three level filters, with \"Critical\" in place of \"Error\".",
+      "code": "import type { LogEntry } from '@refy-design/web';\nimport type { LogGroup } from '@refy-design/web';\nimport { LogViewer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst start = Date.UTC(2026, 10, 20, 14, 2, 0);\nconst at = (second: number) => new Date(start + second * 1000);\nconst buildEntries: LogEntry[] = [\n  { group: 'clone', level: 'info', text: 'Cloning repository, branch main' },\n  { group: 'clone', level: 'debug', text: 'Using cached git objects' },\n  { group: 'clone', level: 'info', text: '\\u001b[32m✓\\u001b[0m Cloned in 1.8s' },\n  { group: 'install', level: 'info', text: 'Installing dependencies with npm ci' },\n  {\n    group: 'install',\n    level: 'debug',\n    text: 'Restored build cache from the previous deploy',\n  },\n  {\n    group: 'install',\n    level: 'warn',\n    text: 'warn: package \"left-pad\" is deprecated, use String.prototype.padStart',\n  },\n  { group: 'install', level: 'info', text: 'added 812 packages in 17s' },\n  { group: 'build', level: 'info', text: 'Running \"npm run build\"' },\n  {\n    group: 'build',\n    level: 'info',\n    text: '\\u001b[36mvite\\u001b[0m building for production...',\n  },\n  { group: 'build', level: 'debug', text: 'Transforming 1,204 modules' },\n  {\n    group: 'build',\n    level: 'warn',\n    text: 'Some chunks are larger than 500 kB after minification',\n  },\n  {\n    group: 'build',\n    level: 'error',\n    text: \"Error: Cannot find module './config' imported from src/app.ts\",\n  },\n  { group: 'build', level: 'info', text: 'Retrying with the fallback configuration' },\n  {\n    group: 'build',\n    level: 'info',\n    text: '\\u001b[32m✓\\u001b[0m 1,204 modules transformed',\n  },\n  {\n    group: 'build',\n    level: 'info',\n    text: 'dist/index.html   \\u001b[2m0.46 kB\\u001b[0m',\n  },\n  {\n    group: 'build',\n    level: 'info',\n    text: 'dist/assets/index.js   \\u001b[1m\\u001b[33m612.30 kB\\u001b[0m',\n  },\n  { group: 'deploy', level: 'info', text: 'Uploading 38 files' },\n  { group: 'deploy', level: 'info', text: 'Assigning the production domain' },\n  { group: 'deploy', level: 'info', text: '\\u001b[32m✓\\u001b[0m Deployment ready' },\n].map((entry, i) => ({ ...entry, time: at(i * 3) }) as LogEntry);\nconst groups: LogGroup[] = [\n  { id: 'clone', title: 'Clone repository', meta: '2s' },\n  { id: 'install', title: 'Install dependencies', meta: '18s' },\n  { id: 'build', title: 'Build', meta: '41s' },\n  { id: 'deploy', title: 'Deploy', meta: '6s' },\n];\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof LogViewer>,\n    'label' | 'entries' | 'groups' | 'height' | 'levelFilters' | 'levelLabels'\n  > = {\n    label: 'Server log',\n    entries: buildEntries,\n    groups,\n    height: 260,\n    levelFilters: ['info', 'warn', 'error'],\n    levelLabels: { error: 'Critical' },\n  };\n  return <LogViewer {...args} />;\n}"
     }
   ],
   "tokens": [

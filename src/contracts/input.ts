@@ -19,4 +19,6 @@ export interface InputCoreProps {
   copyable?: boolean;
   /** Called with the value when the copy button is pressed. On mobile, copy here (for example with expo-clipboard). */
   onCopy?: (value: string) => void;
+  /** Receives the typed text, on the web and on mobile. On the web `onChange` keeps receiving the DOM event; on mobile `onChangeText` keeps working, and with both only `onChangeText` runs. */
+  onValueChange?: (value: string) => void;
 }

@@ -1,9 +1,313 @@
 {
   "family": "FloatingPanel",
   "prompts": [
-    "An editor with a loose properties panel the person can drag and minimize.",
-    "A video call where the person's own camera sits in a small panel that moves around the screen.",
-    "A help panel that opens over the page without blocking the rest and remembers where it was left."
+    "A drawing editor with a properties window that floats over the canvas: the person can drag it by the title, resize it, minimize and close it, and a toolbar button opens it again.",
+    "A document page with a small video call window floating in the bottom corner, which the person can move around while reading and minimize to just its title.",
+    "A dashboard with a Help button that opens a floating help window; the dashboard keeps working while the window is open, and the window remembers where the person dragged it."
   ],
-  "runs": []
+  "runs": [
+    {
+      "date": "2026-12-25",
+      "version": "1.29.0",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Page block painted with a loose background"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt"
+    },
+    {
+      "date": "2026-12-25",
+      "version": "1.29.0",
+      "model": "Claude Haiku",
+      "role": "light",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader",
+            "Sidebar `items`, which does not exist: items go inside `groups`, and the screen breaks on render"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "IconButton variant that does not exist"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "IconButton variant that does not exist",
+            "Avatar `name`, which does not exist",
+            "Number written as text"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Sidebar group with `id`, which does not exist",
+            "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set",
+            "Stat delta `sentiment` as loose text"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Switch `onChange` treated as a boolean: it gets the change event"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "FloatingPanelPosition imported from react"
+          ]
+        }
+      ],
+      "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt"
+    },
+    {
+      "date": "2026-12-25",
+      "version": "1.29.0",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "Second round, with the test request fixed: imports from the paths the catalog gives"
+    },
+    {
+      "date": "2026-12-25",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Drawing area painted with a loose background: refy has no drawing area, and the screen could have put it in a Card"
+          ],
+          "screenCode": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "After the fix this test found: the sidebar item icon is optional"
+    }
+  ]
 }

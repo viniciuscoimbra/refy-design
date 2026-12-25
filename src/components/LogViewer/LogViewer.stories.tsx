@@ -137,3 +137,9 @@ function SelectDemo() {
 }
 
 export const LinhaSelecionavel: Story = { name: "Selectable line", render: () => <SelectDemo /> };
+
+/** Only three level filters, with "Critical" in place of "Error". */
+export const FiltrosProprios: Story = {
+  name: "Own level filters",
+  args: { label: "Server log", levelFilters: ["info", "warn", "error"], levelLabels: { error: "Critical" }, height: 260 },
+};

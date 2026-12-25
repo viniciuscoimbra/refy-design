@@ -1,5 +1,5 @@
 // Contrato de props do Checkbox: o que a web e o nativo implementam igual.
-// A mudança de estado é do ambiente: `onChange` do input na web, `onCheckedChange` no nativo.
+// `onValueChange` é o mesmo nos dois. O `onChange` do input (web) e o `onCheckedChange` (nativo, antigo) seguem aceitos.
 import type { ReactNode } from "react";
 
 /** Props for the accessible Checkbox control. */
@@ -19,6 +19,8 @@ export interface CheckboxCoreProps {
   checked?: boolean;
   defaultChecked?: boolean;
   disabled?: boolean;
+  /** Receives the new state, on the web and on mobile. On mobile the old `onCheckedChange` keeps working, and with both only it runs. */
+  onValueChange?: (checked: boolean) => void;
   /** Parcialmente marcada, como um "Selecionar todos" com só parte dos itens marcados. */
   indeterminate?: boolean;
   /** Erro abaixo do rótulo; marca a caixa como inválida para o leitor de tela. */

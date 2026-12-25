@@ -86,6 +86,8 @@ export function LogViewer({
   levels: levelsProp,
   defaultLevels = ALL_LEVELS,
   onLevelsChange,
+  levelFilters,
+  levelLabels,
   height = 400,
   showTimestamps = true,
   timeFormat,
@@ -489,7 +491,7 @@ export function LogViewer({
           </View>
         ) : null}
         <View accessibilityLabel={text.levels} style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
-          {ALL_LEVELS.map((level) => toggle(text.level[level], levels.includes(level), () => toggleLevel(level), number.format(counts[level])))}
+          {levelFilters === false ? null : ALL_LEVELS.filter((level) => !levelFilters || levelFilters.includes(level)).map((level) => toggle(levelLabels?.[level] ?? text.level[level], levels.includes(level), () => toggleLevel(level), number.format(counts[level])))}
         </View>
         {toggle(text.wrap, wrap, toggleWrap)}
         {toggle(text.follow, follow, () => setFollow(!follow))}

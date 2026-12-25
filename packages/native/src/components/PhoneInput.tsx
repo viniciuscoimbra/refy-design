@@ -35,7 +35,7 @@ export interface PhoneInputProps extends PhoneInputCoreProps, Omit<TextInputProp
 
 /** Telefone com país e código internacional no mesmo campo. No Brasil, formata (31) 99999-9999 enquanto digita. */
 export const PhoneInput = forwardRef<TextInput, PhoneInputProps>(function PhoneInput(
-  { label, hint, error, country = "BR", countries = phoneCountries, onCountryChange, disabled = false, value, onChangeText, onFocus, onBlur, style, accessibilityLabel, maxLength, ...rest },
+  { label, hint, error, country = "BR", countries = phoneCountries, onCountryChange, disabled = false, value, onChangeText, onValueChange, onFocus, onBlur, style, accessibilityLabel, maxLength, ...rest },
   ref,
 ) {
   const t = useRefy();
@@ -82,7 +82,7 @@ export const PhoneInput = forwardRef<TextInput, PhoneInputProps>(function PhoneI
           placeholderTextColor={t.pick<string>("--ink-4")}
           value={br && typeof value === "string" ? formatBrazilianPhone(value) : value}
           maxLength={br ? 15 : maxLength}
-          onChangeText={(text) => onChangeText?.(br ? formatBrazilianPhone(text) : text)}
+          onChangeText={(text) => { const shown = br ? formatBrazilianPhone(text) : text; if (onChangeText) onChangeText(shown); else onValueChange?.(shown); }}
           onFocus={(event) => { setFocused(true); onFocus?.(event); }}
           onBlur={(event) => { setFocused(false); onBlur?.(event); }}
           {...rest}

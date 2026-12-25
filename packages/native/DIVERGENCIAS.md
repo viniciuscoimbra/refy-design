@@ -23,7 +23,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 ## Por componente
 
-**Select.** A web recebe `<option>` como filhos. O nativo recebe `options`, `value`, `onValueChange` e `placeholder`, e abre a lista numa folha modal que sobe de baixo enquanto o véu esmaece (no tema de vidro a folha é vidro). O RN não tem `<select>`.
+**Select.** `label`, `hint`, `error`, `block`, `placeholder` e `onValueChange` são os mesmos nos dois. A web recebe `<option>` como filhos; o nativo recebe `options`, porque o RN não tem `<select>`, e abre a lista numa folha modal que sobe de baixo enquanto o véu esmaece (no tema de vidro a folha é vidro). O `placeholder` da web é uma primeira opção vazia: na escolha única, escolhê-la limpa o valor; com `multiple`, `onValueChange` recebe o valor da primeira opção marcada na ordem da lista, ou texto vazio se nenhuma estiver marcada; no celular ele fica fora da lista, que só tem `options`.
 
 **SettingRow.** `href`, `target`, `rel` e `onClick` saem; entram `onPress` e `switchProps` (o `Switch` do sistema). Navegação no app é do roteador, não de link.
 
@@ -51,9 +51,9 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **ScrollArea.** `maxHeight` aceita número, porcentagem e `"240px"`. Outras unidades CSS são ignoradas.
 
-**Switch.** Desenhado com os tokens do tema (`--switch-*`, `--primary`), não com o `Switch` do sistema, para ficar igual à web em qualquer tema. O estado sai por `onCheckedChange(checked)`; na web é o `onChange` do input. A trilha que escurece no hover aparece enquanto o dedo está apertando.
+**Switch.** Desenhado com os tokens do tema (`--switch-*`, `--primary`), não com o `Switch` do sistema, para ficar igual à web em qualquer tema. O estado sai por `onValueChange(checked)`, como na web. `onCheckedChange` é o nome antigo e segue aceito na 1.x; com os dois, só ele roda. A trilha que escurece no hover aparece enquanto o dedo está apertando.
 
-**Checkbox.** Mesma troca de evento do Switch (`onCheckedChange`). `description` também vira `accessibilityHint`. O check aparece sem a animação de escala da web.
+**Checkbox.** O estado sai por `onValueChange(checked)`, como na web; `onCheckedChange` segue aceito na 1.x e, com os dois, só ele roda. `description` também vira `accessibilityHint`. O check aparece sem a animação de escala da web.
 
 **RadioGroup.** `name` e `inputProps` saem: são do formulário HTML. O grupo tem papel `radiogroup` e cada linha papel `radio` com `checked`.
 
@@ -125,9 +125,9 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **DateInput.** A conta (conferir a data por partes, ordem dos campos, colar e o pulo para o próximo campo) é cópia idêntica da web em `pure/dateParts.ts`. Cada campo é um `TextInput` com teclado numérico (`number-pad`) e nome "rótulo, Dia"; a data colada chega pelo `onChangeText` com mais dígitos do que o campo cabe. A ordem dos campos vem da prop `locale` (padrão `pt-BR`), porque o celular não tem o idioma da página. Mensagens de erro fixas em português, com a data no formato dd/mm/aaaa.
 
-**PhoneInput.** O país abre num Menu (a web usa um `select` invisível sobre a bandeira). Teclado de telefone e preenchimento automático do sistema. `onChangeText` entrega o número já com máscara; a lista de países e a máscara são cópias da web conferidas no teste de paridade.
+**PhoneInput.** O país abre num Menu (a web usa um `select` invisível sobre a bandeira). Teclado de telefone e preenchimento automático do sistema. `onValueChange` e `onChangeText` entregam o número (com os dois, só `onChangeText` roda); com `country="BR"` ele vem com máscara, como na web, e o campo só mostra a máscara quando é controlado por `value` (sem `value`, ele mostra os dígitos digitados). A lista de países e a máscara são cópias da web conferidas no teste de paridade.
 
-**PostalCodeInput.** `onChangeText` entrega o CEP já com máscara 00000-000 (na web, `onChange` recebe o evento do DOM). Botão embaixo do campo em telas de até 480 pt, como a regra de 30rem da web.
+**PostalCodeInput.** `onChangeText` recebe o CEP já com máscara 00000-000 e é obrigatória: o celular ainda não tem `onValueChange`. Na web, `onChange` e `onValueChange` são opcionais. Botão embaixo do campo em telas de até 480 pt, como a regra de 30rem da web.
 
 **HelpField.** Sem hover: o ícone abre a ajuda num Popover no toque. O texto de ajuda vai para o `accessibilityHint` do campo. `htmlFor` fica só na web.
 

@@ -551,7 +551,10 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
           let up = node.parent?.parent;
           while (up && !(ts.isJsxElement(up) && localRefy.has(up.openingElement.tagName.getText(sf)))) up = up.parent;
           const owner = up && localRefy.get(up.openingElement.tagName.getText(sf));
-          if (owner === "Card" || owner === "CardBody")
+          // Prose existe para dar a tipografia do tema a h2-h6 de texto corrido: título ali dentro não é solto.
+          if (owner === "Prose") {
+            // nada a apontar
+          } else if (owner === "Card" || owner === "CardBody")
             add(file, code, node.getStart(sf), "card-title-local",
               `A ${tag} inside Card takes its size from the card text and changes each round. Put the title in CardHeader title, or use the card made for the content (PlanCard for a price, EntityCard for a person or place).`);
           else

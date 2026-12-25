@@ -194,6 +194,12 @@
   display: inline-flex;
   flex-shrink: 0;
 }
+.itemInitial {
+  inline-size: 16px;
+  justify-content: center;
+  font-weight: 600;
+  line-height: 16px;
+}
 .itemIcon :global(svg) {
   width: 16px;
   height: 16px;

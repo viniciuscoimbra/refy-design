@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.29.0",
-  "sourceSha256": "eda5dc813adce1db010d1e3c5e0a768e7571b2067aaf3717ea4e34d62a25e716",
+  "packageVersion": "1.30.0",
+  "sourceSha256": "4655417ee1b442e6980981ec03932eef7759300ebd254e531021fe23f273799a",
   "collections": [
     {
       "id": "core",
@@ -1511,7 +1511,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "igual",
+      "mobile": "com-divergencia",
       "document": "components/Button.json"
     },
     {
@@ -1649,7 +1649,7 @@
         "--button-radius",
         "--control-radius"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ButtonGroup.json"
     },
     {
@@ -1704,7 +1704,7 @@
         "--radius-default",
         "--split-control-size"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SplitButton.json"
     },
     {
@@ -1752,7 +1752,7 @@
         "GoogleButton"
       ],
       "hooks": [],
-      "mobile": "igual",
+      "mobile": "com-divergencia",
       "document": "components/OAuthButton.json"
     },
     {
@@ -1937,7 +1937,7 @@
         "--z-overlay",
         "--z-sticky"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/FabMenu.json"
     },
     {
@@ -2105,7 +2105,7 @@
         "--text-xs",
         "--weight-medium"
       ],
-      "mobile": "igual",
+      "mobile": "com-divergencia",
       "document": "components/Input.json"
     },
     {
@@ -2169,7 +2169,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "igual",
+      "mobile": "com-divergencia",
       "document": "components/Textarea.json"
     },
     {
@@ -2816,7 +2816,7 @@
         "--text-xs",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Segmented.json"
     },
     {
@@ -2886,7 +2886,7 @@
         "--toggle-padding",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ToggleGroup.json"
     },
     {
@@ -2955,7 +2955,7 @@
         "--text-eyebrow",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Range.json"
     },
     {
@@ -3028,7 +3028,7 @@
         "--text-xs",
         "--tracking-uppercase"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Slider.json"
     },
     {
@@ -3096,7 +3096,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Otp.json"
     },
     {
@@ -3473,7 +3473,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/PaymentCardInput.json"
     },
     {
@@ -3533,7 +3533,7 @@
         "--space-3",
         "--text-sm"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/QRCode.json"
     },
     {
@@ -3659,7 +3659,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/CompareSlider.json"
     },
     {
@@ -3728,7 +3728,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/VariantPicker.json"
     },
     {
@@ -3880,7 +3880,7 @@
         "--text-xs",
         "--weight-semibold"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SignaturePad.json"
     },
     {
@@ -3961,7 +3961,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/InlineEdit.json"
     },
     {
@@ -4042,7 +4042,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SetupChecklist.json"
     },
     {
@@ -4200,6 +4200,7 @@
         "Use it for the output of a build, a deploy, a job or a server: pass `lines` as plain text, or `entries` with `level`, `time` and `group`. Thousands of lines are fine; only the ones in view are in the page.",
         "Each line shows its number and its level as a word (\"ERROR\", \"WARN\") and a color. Without `level`, it is read from the start of the text.",
         "To show the detail of a line beside the log, pass `onLineSelect` and `selectedLine`.",
+        "Choose the level filter buttons with `levelFilters` (`[\"info\", \"warn\", \"error\"]` leaves debug out, `false` hides them when the screen has its own filter) and rename them with `levelLabels` (`{ error: \"Critical\" }`).",
         "Set `streaming` while lines arrive. The view follows the end until the person scrolls up; then \"Jump to end\" appears. Keep it with `follow` and `onFollowChange`.",
         "Search marks every match and shows \"3 of 12\"; `Enter` and `Shift` + `Enter` move between them, opening a folded step when needed. The level buttons hide and show each level, with its count.",
         "Pass `groups` to fold lines into steps, as in a CI run. Each line can be copied, or its link (`#L12` by default, or `lineHref`).",
@@ -4354,7 +4355,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/KeyValueEditor.json"
     },
     {
@@ -4428,7 +4429,7 @@
         "--text-xs",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SortableList.json"
     },
     {
@@ -4498,7 +4499,7 @@
         "--weight-semi",
         "--z-sticky"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/BulkActionBar.json"
     },
     {
@@ -4568,7 +4569,7 @@
         "--tree-row-height",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/TreeView.json"
     },
     {
@@ -4580,7 +4581,7 @@
       "collections": [
         "operations"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "JsonTreeView",
       "description": "A JSON value as a tree that opens and closes, as in the inspectors of developer tools: key and value on each row with the color of the type, counts for objects and lists, the TreeView keyboard, and a bar with the path of the chosen item in JavaScript or JSON Pointer and a button to copy it.",
       "usage": [],
@@ -4589,7 +4590,10 @@
         "`defaultExpandDepth` sets how many levels start open (1 by default). Empty objects and lists show `{}` and `[]` and do not open.",
         "The bar on top shows the path of the chosen item and copies it: `pathFormat=\"js\"` writes `event.order.customer[\"tax-id\"]`, with brackets where the key is not a plain name; `pathFormat=\"pointer\"` writes the JSON Pointer `/order/customer/tax-id`. `onSelect` gets the path and the whole value, even when the row cuts a long text at `maxStringLength`.",
         "On mobile the package does not copy by itself: pass `onCopy` and copy there (for example with expo-clipboard); without it the copy button does not show. On the web `onCopy` is called after the path is in the clipboard.",
-        "`showPath={false}` hides the bar, for when the app shows the chosen value elsewhere."
+        "`showPath={false}` hides the bar, for when the app shows the chosen value elsewhere.",
+        "`data` takes `JsonValue`, exported by the package. A value typed `unknown` or `Record<string, unknown>`, as `response.json()` gives, goes in with `as JsonValue`.",
+        "The keys at the top of `data` are the first rows: the root object or list is not a row, so `onSelect` never gets an empty path. A single value in `data` is one row named `rootName`.",
+        "When `data` changes, the chosen item stays chosen if its path still exists, and the open items that still exist stay open; otherwise the choice clears. To start over with each new value, give the tree a `key`."
       ],
       "alternatives": [
         "Folders and files, or any tree that is not JSON: TreeView.",
@@ -4694,7 +4698,7 @@
         "--space-5",
         "--space-6"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Masonry.json"
     },
     {
@@ -4750,7 +4754,7 @@
         "--text-sm",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Truncate.json"
     },
     {
@@ -5236,7 +5240,7 @@
         "--weight-semi",
         "--z-sticky"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/FilterBar.json"
     },
     {
@@ -5310,7 +5314,7 @@
         "--text-xs",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Reactions.json"
     },
     {
@@ -5381,7 +5385,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/EmojiPicker.json"
     },
     {
@@ -5459,7 +5463,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/CommentThread.json"
     },
     {
@@ -5538,7 +5542,7 @@
         "--weight-semi",
         "--z-modal"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/StoryViewer.json"
     },
     {
@@ -5619,7 +5623,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/DiffView.json"
     },
     {
@@ -5688,7 +5692,7 @@
         "--surface-2",
         "--text-sm"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/VirtualList.json"
     },
     {
@@ -5776,7 +5780,7 @@
         "--weight-regular",
         "--weight-semibold"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Gantt.json"
     },
     {
@@ -5862,7 +5866,7 @@
         "--weight-medium",
         "--weight-semibold"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SeatMap.json"
     },
     {
@@ -5937,7 +5941,7 @@
         "--weight-medium",
         "--weight-semibold"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Countdown.json"
     },
     {
@@ -5998,7 +6002,7 @@
         "--text-sm",
         "--weight-bold"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Timer.json"
     },
     {
@@ -6070,7 +6074,7 @@
         "--weak-ink",
         "--weight-semibold"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/UptimeBar.json"
     },
     {
@@ -6311,7 +6315,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/DeliveryTracker.json"
     },
     {
@@ -6406,7 +6410,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/BottomNav.json"
     },
     {
@@ -6477,7 +6481,7 @@
         "--text-sm",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/OverflowList.json"
     },
     {
@@ -6811,7 +6815,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/MiniPlayer.json"
     },
     {
@@ -6889,7 +6893,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/PresenceAvatars.json"
     },
     {
@@ -6959,7 +6963,7 @@
         "--text-2xs",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ImageCropper.json"
     },
     {
@@ -7023,7 +7027,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Rating.json"
     },
     {
@@ -7087,7 +7091,7 @@
         "--tracking-heading",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Quote.json"
     },
     {
@@ -7230,7 +7234,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ComparisonTable.json"
     },
     {
@@ -7312,7 +7316,7 @@
         "--weak",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Agenda.json"
     },
     {
@@ -7393,7 +7397,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/EntityCard.json"
     },
     {
@@ -7463,7 +7467,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ImageGallery.json"
     },
     {
@@ -7602,7 +7606,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/AudioPlayer.json"
     },
     {
@@ -7751,7 +7755,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Citation.json"
     },
     {
@@ -7814,7 +7818,7 @@
         "--surface",
         "--text-sm"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/FollowUp.json"
     },
     {
@@ -7916,7 +7920,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Calendar.json"
     },
     {
@@ -7984,7 +7988,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/VisitSchedulePicker.json"
     },
     {
@@ -8062,7 +8066,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ChoiceCard.json"
     },
     {
@@ -8145,7 +8149,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/FileUpload.json"
     },
     {
@@ -8219,7 +8223,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/GeoAreaPicker.json"
     },
     {
@@ -8373,7 +8377,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Tabs.json"
     },
     {
@@ -8508,7 +8512,7 @@
         "--text-xs",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Pagination.json"
     },
     {
@@ -8593,7 +8597,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SettingsSubnav.json"
     },
     {
@@ -8753,7 +8757,7 @@
         "--weight-semi",
         "--z-dropdown"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/WorkspaceSwitcher.json"
     },
     {
@@ -8814,7 +8818,7 @@
         "--text-sm",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/UserMenu.json"
     },
     {
@@ -8864,7 +8868,7 @@
         "--surface-2",
         "--surface-container-low"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/HelpMenu.json"
     },
     {
@@ -8944,7 +8948,7 @@
         "--weight-semibold",
         "--z-dropdown"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/WizardStepper.json"
     },
     {
@@ -9272,7 +9276,7 @@
         "--weak-ink",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/StatusDot.json"
     },
     {
@@ -9366,7 +9370,7 @@
         "--weak",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Callout.json"
     },
     {
@@ -9478,7 +9482,7 @@
         "--surface-container-high",
         "--surface-container-low"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Skeleton.json"
     },
     {
@@ -9601,7 +9605,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/UsageMeter.json"
     },
     {
@@ -9745,7 +9749,7 @@
         "--text-sm",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Snackbar.json"
     },
     {
@@ -9835,7 +9839,7 @@
         "--weight-semi",
         "--z-popover"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/NotificationBell.json"
     },
     {
@@ -9962,7 +9966,7 @@
         "--text-sm",
         "--z-popover"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Popover.json"
     },
     {
@@ -10090,7 +10094,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/HelpField.json"
     },
     {
@@ -10158,7 +10162,7 @@
         "--tracking-uppercase",
         "--z-popover"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/GuidedTour.json"
     },
     {
@@ -10241,7 +10245,7 @@
         "--weight-semi",
         "--z-modal"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Modal.json"
     },
     {
@@ -10336,7 +10340,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "FloatingPanel",
       "description": "Loose window over the page, as in design tools and video calls: drag by the title, resize by the corner, minimize and close; a non-modal dialog that does not trap focus, with a Move and resize menu (ready spots, larger, smaller, arrow keys) for people who do not drag. Web only.",
       "usage": [],
@@ -10776,7 +10780,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "igual",
+      "mobile": "com-divergencia",
       "document": "components/Stat.json"
     },
     {
@@ -10844,7 +10848,7 @@
         "--weight-bold",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ScoreGauge.json"
     },
     {
@@ -10992,7 +10996,7 @@
         "--weight-bold",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ActivityItem.json"
     },
     {
@@ -11065,7 +11069,7 @@
         "--text-xs",
         "--timeline-line"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Timeline.json"
     },
     {
@@ -11138,7 +11142,7 @@
         "--timeline-line",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/EventTimeline.json"
     },
     {
@@ -11196,7 +11200,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/KanbanCard.json"
     },
     {
@@ -11272,7 +11276,7 @@
         "--weight-semi",
         "--z-popover"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/KanbanBoard.json"
     },
     {
@@ -11291,7 +11295,8 @@
       "howToUse": [
         "Use it for a queue of items reviewed one by one: documents to approve, submissions to check, claims to analyse.",
         "Pass the `items`; the list stays on one side and the item in `activeId` opens in the panel. Change it in `onActiveChange`.",
-        "Your application decides and saves the outcome of each item."
+        "Your application decides and saves the outcome of each item.",
+        "Mark each finished item with `state` \"approved\" or \"rejected\" so the list shows the decision; \"complete\" is a done item with no decision. All three count in the progress."
       ],
       "alternatives": [
         "A decision on a single item: DecisionActions.",
@@ -11318,13 +11323,16 @@
         "ProgressBar"
       ],
       "hooks": [
+        "--critical",
         "--duration-fast",
         "--ease-out",
         "--good",
         "--ink-1",
         "--ink-3",
         "--line",
+        "--on-critical",
         "--on-good",
+        "--on-primary",
         "--primary",
         "--radius-default",
         "--radius-pill",
@@ -11341,7 +11349,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ApprovalWorkbench.json"
     },
     {
@@ -11403,7 +11411,7 @@
         "--weak",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Avatar.json"
     },
     {
@@ -11462,7 +11470,7 @@
         "--primary",
         "--surface"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/AvatarGroup.json"
     },
     {
@@ -11520,7 +11528,7 @@
         "--radius-default",
         "--weight-bold"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/BrandLogo.json"
     },
     {
@@ -11579,7 +11587,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/PersonCell.json"
     },
     {
@@ -11766,7 +11774,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Accordion.json"
     },
     {
@@ -11854,7 +11862,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/CodeBlock.json"
     },
     {
@@ -12226,7 +12234,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/VoiceRecorder.json"
     },
     {
@@ -12318,7 +12326,7 @@
         "--text-xs",
         "--tracking-uppercase"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/IntentComposer.json"
     },
     {
@@ -12453,7 +12461,8 @@
       "howToUse": [
         "Use it for the main places of an app, always visible on the side: Home, Projects, Reports, Settings.",
         "Split items into `groups`, mark the page open with `activeId`, and put the main creation action in `cta` (\"New project\").",
-        "Use `workspaces` to switch companies at the top, and `account` for the person at the foot."
+        "Use `workspaces` to switch companies at the top, and `account` for the person at the foot.",
+        "`icon` on each item is optional: without it the item shows only the label, and the first letter of the label when the sidebar is collapsed to icons."
       ],
       "alternatives": [
         "Areas inside a settings page: SettingsSubnav.",
@@ -12731,7 +12740,7 @@
         "--tracking-uppercase",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SectionHeader.json"
     },
     {
@@ -13101,7 +13110,7 @@
         "--tracking-uppercase",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Divider.json"
     },
     {
@@ -13156,7 +13165,7 @@
         "--weight-semi",
         "--z-sticky"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/StickyBar.json"
     },
     {
@@ -13278,7 +13287,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SettingRow.json"
     },
     {
@@ -13360,7 +13369,7 @@
         "--weight-bold",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/PlanCard.json"
     },
     {
@@ -13429,7 +13438,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/BillingCard.json"
     },
     {
@@ -13564,7 +13573,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/DangerZone.json"
     },
     {
@@ -13611,7 +13620,7 @@
         "Modal"
       ],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/AlertDialog.json"
     },
     {
@@ -13650,7 +13659,7 @@
       },
       "composition": [],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/AspectRatio.json"
     },
     {
@@ -13705,7 +13714,7 @@
         "--surface-2",
         "--surface-border-width"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Bubble.json"
     },
     {
@@ -13759,7 +13768,7 @@
         "--space-3",
         "--text-sm"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Carousel.json"
     },
     {
@@ -13800,7 +13809,7 @@
         "Button"
       ],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Collapsible.json"
     },
     {
@@ -13843,7 +13852,7 @@
         "Menu"
       ],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ContextMenu.json"
     },
     {
@@ -13896,7 +13905,7 @@
         "Popover"
       ],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/DatePicker.json"
     },
     {
@@ -14183,7 +14192,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Message.json"
     },
     {
@@ -14229,7 +14238,7 @@
         "--space-3",
         "--space-4"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/MessageScroller.json"
     },
     {
@@ -14346,7 +14355,7 @@
         "RadioGroup"
       ],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Questionnaire.json"
     },
     {
@@ -14434,7 +14443,7 @@
       },
       "composition": [],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ScrollArea.json"
     },
     {
@@ -14479,7 +14488,7 @@
         "--line",
         "--primary-ink"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Spinner.json"
     },
     {

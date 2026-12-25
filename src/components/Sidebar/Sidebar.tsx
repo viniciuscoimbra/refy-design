@@ -19,7 +19,8 @@ import * as enMessages from "../../lib/messages/en";
 export interface SidebarNavItem {
   id: string;
   label: string;
-  icon: ReactNode;
+  /** Icon before the label. Optional: without it, the item shows only the label, and the first letter of the label when the sidebar is collapsed to icons. */
+  icon?: ReactNode;
   href?: string;
   target?: string;
   badge?: string | number;
@@ -161,7 +162,8 @@ export function Sidebar({
                     onNavigate?.(item);
                   }}
                 >
-                  <span className={styles.itemIcon}>{item.icon}</span>
+                  {item.icon != null ? <span className={styles.itemIcon}>{item.icon}</span>
+                    : !showLabels && <span className={cn(styles.itemIcon, styles.itemInitial)} aria-hidden="true">{item.label.trim().charAt(0).toLocaleUpperCase()}</span>}
                   {showLabels && <span className={styles.itemLabel}>{item.label}</span>}
                   {item.badge != null && (
                     <Badge tone="danger" className={styles.badge}>

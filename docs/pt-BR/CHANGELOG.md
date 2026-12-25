@@ -6,6 +6,30 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.30.0] - 2026-12-25
+
+Celular: `@refy-design/mobile` vai para 1.17.0 com `onValueChange` em `Input`, `Textarea`, `PhoneInput`, `Switch` e `Checkbox`, os estados aprovado e recusado do `ApprovalWorkbench` e os filtros de nível do `LogViewer`; o `onCheckedChange` continua funcionando; `@refy-design/a2ui` continua na 0.5.0.
+
+### Adicionado
+
+- Os itens do `ApprovalWorkbench` aceitam `state` "approved" e "rejected", que mostram a decisão com marca e tom e contam no andamento como "complete", na web e no celular. As duas sessões de IA do teste combinado escreviam a decisão em `meta`.
+- `LogViewer` aceita `levelFilters`, para escolher ou esconder os botões de filtro de nível, e `levelLabels`, para renomeá-los, na web e no celular.
+- `Sidebar`: o `icon` de cada item é opcional. Sem ele o item mostra só o rótulo, e a primeira letra do rótulo quando a barra lateral está recolhida aos ícones. Achado pelo teste de IA do `FloatingPanel`: o refy não tem conjunto de ícones, e duas de três telas com menu lateral falharam pelo ícone que faltava.
+
+### Alterado
+
+- `onValueChange` tem o mesmo nome na web e no celular em `Input`, `Textarea`, `PhoneInput`, `Switch` e `Checkbox`, e faz parte do contrato comum deles. No celular, `onChangeText` continua valendo e `onCheckedChange` segue aceito até a próxima versão maior; com os dois nomes, o celular chama só o antigo.
+- A paridade com o celular passa a ser medida pela API: uma família difere quando um lado aceita uma prop ou um valor que o outro recusa, sem contar o que é da plataforma (`onPress` e `onClick`, `style` e `className`, `href`) nem nomes antigos. Contam todos os componentes da família, o tipo de cada valor, o que cada valor de `type` aceita, as props herdadas que carregam dado (`value`, `defaultValue`, `placeholder`, `maxLength`, `minLength`, `required`, `disabled`) e as props que cada lado exige, com os nomes de cada lado (o `RadioGroup` da web exige `name`). Por essa medida, 113 das 187 famílias têm a mesma API na web e no celular, 52 diferem e 22 são só da web, o mesmo que antes desta versão. Os cinco campos desta versão perdem a diferença de retorno e ainda diferem: `Input`, `Textarea` e `PhoneInput` porque a web também aceita número ou lista em `value`, além de `minLength` e `required`; `Switch` e `Checkbox` pelas props do `<input>` da web. A conta anterior (14 iguais) tratava toda nota da lista de divergências como diferença.
+- Docs: `JsonTreeView` e `FloatingPanel` ganham o teste com IA em português, inglês e espanhol, 9 telas no modelo forte e 9 no leve. A página do `JsonTreeView` diz que a raiz não é linha, o que acontece com o item escolhido quando `data` muda e como passar um valor com tipo `unknown`.
+
+### Obsoleto
+
+- `Switch` e `Checkbox` do celular: `onCheckedChange`. Use `onValueChange`.
+
+### Corrigido
+
+- `refy check` não aponta mais h2 a h6 dentro do `Prose` como título solto: o `Prose` dá a eles a tipografia do tema.
+
 ## [1.29.0] - 2026-12-25
 
 Celular: `@refy-design/mobile` vai para 1.16.0 com o `JsonTreeView` e o leitor de tela lendo o `meta` da linha do `TreeView`; `@refy-design/a2ui` continua na 0.5.0; o `FloatingPanel` é só da web.

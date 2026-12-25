@@ -9,7 +9,9 @@ import * as enMessages from "../../lib/messages/en";
 export type ApprovalWorkbenchItemState =
   | "not-started"
   | "in-progress"
-  | "complete";
+  | "complete"
+  | "approved"
+  | "rejected";
 
 export interface ApprovalWorkbenchItem {
   id: string;
@@ -32,11 +34,15 @@ export interface ApprovalWorkbenchProps
   children: ReactNode;
 }
 
-const stateKey: Record<ApprovalWorkbenchItemState, "notStarted" | "inProgress" | "complete"> = {
+const stateKey: Record<ApprovalWorkbenchItemState, "notStarted" | "inProgress" | "complete" | "approved" | "rejected"> = {
   "not-started": "notStarted",
   "in-progress": "inProgress",
   complete: "complete",
+  approved: "approved",
+  rejected: "rejected",
 };
+/** Approved and rejected are done too: the decision only changes the mark and the tone. */
+const isDone = (state: ApprovalWorkbenchItemState) => state === "complete" || state === "approved" || state === "rejected";
 
 /**
  * ApprovalWorkbench organiza uma análise manual em dois planos: a fila de
@@ -54,7 +60,7 @@ export function ApprovalWorkbench({
 }: ApprovalWorkbenchProps) {
   const m = useComponentMessages("approvalWorkbench", enMessages.approvalWorkbench);
   const label = labelProp ?? m.label;
-  const completed = items.filter((item) => item.state === "complete").length;
+  const completed = items.filter((item) => isDone(item.state)).length;
   const progress = items.length === 0 ? 0 : (completed / items.length) * 100;
 
   return (
@@ -76,7 +82,8 @@ export function ApprovalWorkbench({
         <nav className={styles.items} aria-label={label}>
           {items.map((item, index) => {
             const active = item.id === activeId;
-            const complete = item.state === "complete";
+            const complete = isDone(item.state);
+            const rejected = item.state === "rejected";
             return (
               <button
                 key={item.id}
@@ -85,15 +92,15 @@ export function ApprovalWorkbench({
                 aria-current={active ? "step" : undefined}
                 onClick={() => onActiveChange(item.id)}
               >
-                <span className={cn(styles.mark, complete && styles.markComplete)} aria-hidden="true">
-                  {complete ? "✓" : index + 1}
+                <span className={cn(styles.mark, complete && (rejected ? styles.markRejected : styles.markComplete))} aria-hidden="true">
+                  {rejected ? "✕" : complete ? "✓" : index + 1}
                 </span>
                 <span className={styles.itemBody}>
                   <strong>{item.label}</strong>
                   {item.meta != null && <small>{item.meta}</small>}
                 </span>
                 <Badge
-                  tone={complete ? "success" : item.state === "in-progress" ? "info" : "neutral"}
+                  tone={rejected ? "danger" : complete ? "success" : item.state === "in-progress" ? "info" : "neutral"}
                 >
                   {m[stateKey[item.state]]}
                 </Badge>

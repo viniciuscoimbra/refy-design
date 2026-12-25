@@ -1,23 +1,23 @@
 {
-  "about": "Gerado por scripts/native-parity.mjs. igual: existe no mobile sem seção no DIVERGENCIAS.md; com-divergencia: existe e tem seção; so-web: não existe no mobile.",
-  "mobileVersion": "1.16.0",
+  "about": "Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); com-divergencia: um componente da família falta no mobile, ou uma prop ou um valor só um lado aceita, listado em divergences; so-web: não existe no mobile.",
+  "mobileVersion": "1.17.0",
   "summary": {
-    "igual": 14,
-    "com-divergencia": 151,
+    "igual": 113,
+    "com-divergencia": 52,
     "so-web": 22
   },
   "families": {
-    "Button": "igual",
+    "Button": "com-divergencia",
     "IconButton": "com-divergencia",
-    "ButtonGroup": "com-divergencia",
-    "SplitButton": "com-divergencia",
-    "OAuthButton": "igual",
+    "ButtonGroup": "igual",
+    "SplitButton": "igual",
+    "OAuthButton": "com-divergencia",
     "GoogleButton": "com-divergencia",
     "Fab": "com-divergencia",
-    "FabMenu": "com-divergencia",
+    "FabMenu": "igual",
     "PropertyActionGroup": "com-divergencia",
-    "Input": "igual",
-    "Textarea": "igual",
+    "Input": "com-divergencia",
+    "Textarea": "com-divergencia",
     "DateInput": "com-divergencia",
     "Select": "com-divergencia",
     "Combobox": "com-divergencia",
@@ -25,174 +25,962 @@
     "Checkbox": "com-divergencia",
     "RadioGroup": "com-divergencia",
     "Switch": "com-divergencia",
-    "Segmented": "com-divergencia",
-    "ToggleGroup": "com-divergencia",
-    "Range": "com-divergencia",
-    "Slider": "com-divergencia",
-    "Otp": "com-divergencia",
+    "Segmented": "igual",
+    "ToggleGroup": "igual",
+    "Range": "igual",
+    "Slider": "igual",
+    "Otp": "igual",
     "PhoneInput": "com-divergencia",
     "PostalCodeInput": "com-divergencia",
     "ColorField": "so-web",
     "NumberInput": "com-divergencia",
     "TimePicker": "com-divergencia",
-    "PaymentCardInput": "com-divergencia",
-    "QRCode": "com-divergencia",
+    "PaymentCardInput": "igual",
+    "QRCode": "igual",
     "Figure": "so-web",
-    "CompareSlider": "com-divergencia",
-    "VariantPicker": "com-divergencia",
+    "CompareSlider": "igual",
+    "VariantPicker": "igual",
     "ModifierGroup": "com-divergencia",
-    "SignaturePad": "com-divergencia",
-    "InlineEdit": "com-divergencia",
-    "SetupChecklist": "com-divergencia",
+    "SignaturePad": "igual",
+    "InlineEdit": "igual",
+    "SetupChecklist": "igual",
     "AccessibilityPanel": "so-web",
     "MaskedValue": "com-divergencia",
     "LogViewer": "com-divergencia",
-    "KeyValueEditor": "com-divergencia",
-    "SortableList": "com-divergencia",
-    "BulkActionBar": "com-divergencia",
-    "TreeView": "com-divergencia",
+    "KeyValueEditor": "igual",
+    "SortableList": "igual",
+    "BulkActionBar": "igual",
+    "TreeView": "igual",
     "JsonTreeView": "igual",
-    "Masonry": "com-divergencia",
-    "Truncate": "com-divergencia",
+    "Masonry": "igual",
+    "Truncate": "igual",
     "PasswordInput": "com-divergencia",
     "TagsInput": "com-divergencia",
     "Mentions": "com-divergencia",
     "SlashMenu": "com-divergencia",
     "RichTextEditor": "com-divergencia",
-    "FilterBar": "com-divergencia",
-    "Reactions": "com-divergencia",
-    "EmojiPicker": "com-divergencia",
-    "CommentThread": "com-divergencia",
-    "StoryViewer": "com-divergencia",
-    "DiffView": "com-divergencia",
-    "VirtualList": "com-divergencia",
-    "Gantt": "com-divergencia",
-    "SeatMap": "com-divergencia",
-    "Countdown": "com-divergencia",
-    "Timer": "com-divergencia",
-    "UptimeBar": "com-divergencia",
+    "FilterBar": "igual",
+    "Reactions": "igual",
+    "EmojiPicker": "igual",
+    "CommentThread": "igual",
+    "StoryViewer": "igual",
+    "DiffView": "igual",
+    "VirtualList": "igual",
+    "Gantt": "igual",
+    "SeatMap": "igual",
+    "Countdown": "igual",
+    "Timer": "igual",
+    "UptimeBar": "igual",
     "DataGrid": "com-divergencia",
     "PropertyPicker": "com-divergencia",
-    "DeliveryTracker": "com-divergencia",
-    "BottomNav": "com-divergencia",
-    "OverflowList": "com-divergencia",
+    "DeliveryTracker": "igual",
+    "BottomNav": "igual",
+    "OverflowList": "igual",
     "InstallmentPicker": "com-divergencia",
     "GuestPicker": "com-divergencia",
     "WeekCalendar": "com-divergencia",
-    "MiniPlayer": "com-divergencia",
-    "PresenceAvatars": "com-divergencia",
-    "ImageCropper": "com-divergencia",
-    "Rating": "com-divergencia",
-    "Quote": "com-divergencia",
+    "MiniPlayer": "igual",
+    "PresenceAvatars": "igual",
+    "ImageCropper": "igual",
+    "Rating": "igual",
+    "Quote": "igual",
     "KeyValueList": "igual",
-    "ComparisonTable": "com-divergencia",
-    "Agenda": "com-divergencia",
-    "EntityCard": "com-divergencia",
-    "ImageGallery": "com-divergencia",
+    "ComparisonTable": "igual",
+    "Agenda": "igual",
+    "EntityCard": "igual",
+    "ImageGallery": "igual",
     "Video": "com-divergencia",
-    "AudioPlayer": "com-divergencia",
+    "AudioPlayer": "igual",
     "LinkCard": "com-divergencia",
-    "Citation": "com-divergencia",
-    "FollowUp": "com-divergencia",
-    "Calendar": "com-divergencia",
-    "VisitSchedulePicker": "com-divergencia",
-    "ChoiceCard": "com-divergencia",
-    "FileUpload": "com-divergencia",
-    "GeoAreaPicker": "com-divergencia",
+    "Citation": "igual",
+    "FollowUp": "igual",
+    "Calendar": "igual",
+    "VisitSchedulePicker": "igual",
+    "ChoiceCard": "igual",
+    "FileUpload": "igual",
+    "GeoAreaPicker": "igual",
     "Breadcrumb": "so-web",
-    "Tabs": "com-divergencia",
+    "Tabs": "igual",
     "NavCard": "com-divergencia",
-    "Pagination": "com-divergencia",
-    "SettingsSubnav": "com-divergencia",
+    "Pagination": "igual",
+    "SettingsSubnav": "igual",
     "TableOfContents": "so-web",
-    "WorkspaceSwitcher": "com-divergencia",
-    "UserMenu": "com-divergencia",
-    "HelpMenu": "com-divergencia",
-    "WizardStepper": "com-divergencia",
+    "WorkspaceSwitcher": "igual",
+    "UserMenu": "igual",
+    "HelpMenu": "igual",
+    "WizardStepper": "igual",
     "Menu": "com-divergencia",
     "Badge": "igual",
     "Chip": "com-divergencia",
-    "StatusDot": "com-divergencia",
-    "Callout": "com-divergencia",
+    "StatusDot": "igual",
+    "Callout": "igual",
     "EmptyState": "igual",
-    "Skeleton": "com-divergencia",
+    "Skeleton": "igual",
     "ProgressBar": "igual",
-    "UsageMeter": "com-divergencia",
+    "UsageMeter": "igual",
     "Toast": "com-divergencia",
-    "Snackbar": "com-divergencia",
-    "NotificationBell": "com-divergencia",
+    "Snackbar": "igual",
+    "NotificationBell": "igual",
     "Tooltip": "com-divergencia",
-    "Popover": "com-divergencia",
+    "Popover": "igual",
     "HoverCard": "so-web",
-    "HelpField": "com-divergencia",
-    "GuidedTour": "com-divergencia",
-    "Modal": "com-divergencia",
+    "HelpField": "igual",
+    "GuidedTour": "igual",
+    "Modal": "igual",
     "Drawer": "com-divergencia",
     "FloatingPanel": "so-web",
     "Command": "so-web",
     "Table": "com-divergencia",
     "Charts": "com-divergencia",
-    "Stat": "igual",
-    "ScoreGauge": "com-divergencia",
+    "Stat": "com-divergencia",
+    "ScoreGauge": "igual",
     "Matrix2x2": "com-divergencia",
-    "ActivityItem": "com-divergencia",
-    "Timeline": "com-divergencia",
-    "EventTimeline": "com-divergencia",
-    "KanbanCard": "com-divergencia",
-    "KanbanBoard": "com-divergencia",
-    "ApprovalWorkbench": "com-divergencia",
-    "Avatar": "com-divergencia",
-    "AvatarGroup": "com-divergencia",
-    "BrandLogo": "com-divergencia",
-    "PersonCell": "com-divergencia",
+    "ActivityItem": "igual",
+    "Timeline": "igual",
+    "EventTimeline": "igual",
+    "KanbanCard": "igual",
+    "KanbanBoard": "igual",
+    "ApprovalWorkbench": "igual",
+    "Avatar": "igual",
+    "AvatarGroup": "igual",
+    "BrandLogo": "igual",
+    "PersonCell": "igual",
     "Card": "igual",
-    "Accordion": "com-divergencia",
-    "CodeBlock": "com-divergencia",
+    "Accordion": "igual",
+    "CodeBlock": "igual",
     "PropertyCard": "com-divergencia",
     "Coverflow": "com-divergencia",
     "PropertyMedia": "com-divergencia",
     "SwipeDeck": "com-divergencia",
-    "VoiceRecorder": "com-divergencia",
-    "IntentComposer": "com-divergencia",
+    "VoiceRecorder": "igual",
+    "IntentComposer": "igual",
     "Kbd": "so-web",
     "AppShell": "so-web",
     "Sidebar": "so-web",
     "Topbar": "so-web",
     "PageHeader": "igual",
-    "SectionHeader": "com-divergencia",
+    "SectionHeader": "igual",
     "Hero": "so-web",
     "Section": "so-web",
     "DeviceFrame": "so-web",
     "SiteHeader": "so-web",
     "SiteFooter": "so-web",
-    "Divider": "com-divergencia",
-    "StickyBar": "com-divergencia",
+    "Divider": "igual",
+    "StickyBar": "igual",
     "StickyFooter": "com-divergencia",
-    "SettingRow": "com-divergencia",
-    "PlanCard": "com-divergencia",
-    "BillingCard": "com-divergencia",
+    "SettingRow": "igual",
+    "PlanCard": "igual",
+    "BillingCard": "igual",
     "ConnectorCard": "igual",
-    "DangerZone": "com-divergencia",
-    "AlertDialog": "com-divergencia",
-    "AspectRatio": "com-divergencia",
-    "Bubble": "com-divergencia",
-    "Carousel": "com-divergencia",
-    "Collapsible": "com-divergencia",
-    "ContextMenu": "com-divergencia",
-    "DatePicker": "com-divergencia",
+    "DangerZone": "igual",
+    "AlertDialog": "igual",
+    "AspectRatio": "igual",
+    "Bubble": "igual",
+    "Carousel": "igual",
+    "Collapsible": "igual",
+    "ContextMenu": "igual",
+    "DatePicker": "igual",
     "Direction": "so-web",
     "Item": "igual",
     "Label": "com-divergencia",
     "Marker": "com-divergencia",
     "Menubar": "so-web",
-    "Message": "com-divergencia",
-    "MessageScroller": "com-divergencia",
+    "Message": "igual",
+    "MessageScroller": "igual",
     "NavigationMenu": "so-web",
-    "Questionnaire": "com-divergencia",
+    "Questionnaire": "igual",
     "Resizable": "so-web",
-    "ScrollArea": "com-divergencia",
-    "Spinner": "com-divergencia",
+    "ScrollArea": "igual",
+    "Spinner": "igual",
     "Trace": "com-divergencia",
     "Prose": "so-web"
+  },
+  "divergences": {
+    "Button": {
+      "missing": [],
+      "members": {
+        "Button": {
+          "onlyWeb": [
+            "appearance",
+            "value"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "IconButton": {
+      "missing": [],
+      "members": {
+        "IconButton": {
+          "onlyWeb": [
+            "value"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "OAuthButton": {
+      "missing": [],
+      "members": {
+        "OAuthButton": {
+          "onlyWeb": [
+            "appearance",
+            "value"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "GoogleButton": {
+      "missing": [],
+      "members": {
+        "GoogleButton": {
+          "onlyWeb": [
+            "appearance",
+            "value"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "Fab": {
+      "missing": [],
+      "members": {
+        "Fab": {
+          "onlyWeb": [
+            "value"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "PropertyActionGroup": {
+      "missing": [
+        "DecisionActions"
+      ],
+      "members": {}
+    },
+    "Input": {
+      "missing": [],
+      "members": {
+        "Input": {
+          "onlyWeb": [
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": [
+            {
+              "name": "defaultValue",
+              "onlyWeb": [
+                "array",
+                "number"
+              ],
+              "onlyMobile": []
+            },
+            {
+              "name": "value",
+              "onlyWeb": [
+                "array",
+                "number"
+              ],
+              "onlyMobile": []
+            }
+          ]
+        }
+      }
+    },
+    "Textarea": {
+      "missing": [],
+      "members": {
+        "Textarea": {
+          "onlyWeb": [
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": [
+            {
+              "name": "defaultValue",
+              "onlyWeb": [
+                "array",
+                "number"
+              ],
+              "onlyMobile": []
+            },
+            {
+              "name": "value",
+              "onlyWeb": [
+                "array",
+                "number"
+              ],
+              "onlyMobile": []
+            }
+          ]
+        }
+      }
+    },
+    "DateInput": {
+      "missing": [],
+      "members": {
+        "DateInput": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "Select": {
+      "missing": [],
+      "members": {
+        "Select": {
+          "onlyWeb": [
+            "defaultValue",
+            "required",
+            "children"
+          ],
+          "onlyMobile": [
+            "options"
+          ],
+          "values": [
+            {
+              "name": "value",
+              "onlyWeb": [
+                "array",
+                "number"
+              ],
+              "onlyMobile": []
+            }
+          ],
+          "required": {
+            "web": [
+              "children"
+            ],
+            "mobile": [
+              "options"
+            ]
+          }
+        }
+      }
+    },
+    "Combobox": {
+      "missing": [],
+      "members": {
+        "Combobox": {
+          "onlyWeb": [
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "Multiselect": {
+      "missing": [],
+      "members": {
+        "Multiselect": {
+          "onlyWeb": [
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "Checkbox": {
+      "missing": [],
+      "members": {
+        "Checkbox": {
+          "onlyWeb": [
+            "value",
+            "defaultValue",
+            "placeholder",
+            "maxLength",
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "RadioGroup": {
+      "missing": [],
+      "members": {
+        "RadioGroup": {
+          "onlyWeb": [],
+          "onlyMobile": [],
+          "values": [],
+          "required": {
+            "web": [
+              "name+options"
+            ],
+            "mobile": [
+              "options"
+            ]
+          }
+        }
+      }
+    },
+    "Switch": {
+      "missing": [],
+      "members": {
+        "Switch": {
+          "onlyWeb": [
+            "value",
+            "defaultValue",
+            "placeholder",
+            "maxLength",
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "PhoneInput": {
+      "missing": [],
+      "members": {
+        "PhoneInput": {
+          "onlyWeb": [
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": [
+            {
+              "name": "defaultValue",
+              "onlyWeb": [
+                "array",
+                "number"
+              ],
+              "onlyMobile": []
+            },
+            {
+              "name": "value",
+              "onlyWeb": [
+                "array",
+                "number"
+              ],
+              "onlyMobile": []
+            }
+          ]
+        }
+      }
+    },
+    "PostalCodeInput": {
+      "missing": [],
+      "members": {
+        "PostalCodeInput": {
+          "onlyWeb": [
+            "onValueChange"
+          ],
+          "onlyMobile": [],
+          "values": [],
+          "required": {
+            "web": [
+              "lookup+onAddressFound+value"
+            ],
+            "mobile": [
+              "lookup+onAddressFound+onChangeText+value"
+            ]
+          }
+        }
+      }
+    },
+    "NumberInput": {
+      "missing": [],
+      "members": {
+        "NumberInput": {
+          "onlyWeb": [
+            "placeholder",
+            "maxLength",
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "TimePicker": {
+      "missing": [],
+      "members": {
+        "TimePicker": {
+          "onlyWeb": [
+            "placeholder",
+            "maxLength",
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "ModifierGroup": {
+      "missing": [],
+      "members": {
+        "ModifierGroup": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "MaskedValue": {
+      "missing": [],
+      "members": {
+        "MaskedValue": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "LogViewer": {
+      "missing": [],
+      "members": {
+        "LogViewer": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "PasswordInput": {
+      "missing": [],
+      "members": {
+        "PasswordInput": {
+          "onlyWeb": [
+            "placeholder",
+            "maxLength",
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "TagsInput": {
+      "missing": [],
+      "members": {
+        "TagsInput": {
+          "onlyWeb": [
+            "maxLength",
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "Mentions": {
+      "missing": [],
+      "members": {
+        "Mentions": {
+          "onlyWeb": [
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "SlashMenu": {
+      "missing": [],
+      "members": {
+        "SlashMenu": {
+          "onlyWeb": [
+            "minLength",
+            "required"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "RichTextEditor": {
+      "missing": [],
+      "members": {
+        "RichTextEditor": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "maxLength"
+          ],
+          "values": []
+        }
+      }
+    },
+    "DataGrid": {
+      "missing": [],
+      "members": {
+        "DataGrid": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "PropertyPicker": {
+      "missing": [],
+      "members": {
+        "PropertyPicker": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "InstallmentPicker": {
+      "missing": [],
+      "members": {
+        "InstallmentPicker": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "GuestPicker": {
+      "missing": [],
+      "members": {
+        "GuestPicker": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "WeekCalendar": {
+      "missing": [],
+      "members": {
+        "WeekCalendar": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "locale"
+          ],
+          "values": []
+        }
+      }
+    },
+    "Video": {
+      "missing": [],
+      "members": {
+        "Video": {
+          "onlyWeb": [
+            "captions"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "LinkCard": {
+      "missing": [],
+      "members": {
+        "LinkCard": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "disabled"
+          ],
+          "values": []
+        }
+      }
+    },
+    "NavCard": {
+      "missing": [],
+      "members": {
+        "NavCard": {
+          "onlyWeb": [
+            "direction",
+            "eyebrow"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "Menu": {
+      "missing": [],
+      "members": {
+        "Menu": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "scrim"
+          ],
+          "values": []
+        }
+      }
+    },
+    "Chip": {
+      "missing": [
+        "ChipGroup"
+      ],
+      "members": {
+        "Chip": {
+          "onlyWeb": [
+            "value"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "Toast": {
+      "missing": [],
+      "members": {
+        "Toast": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "fromTop"
+          ],
+          "values": []
+        }
+      }
+    },
+    "Tooltip": {
+      "missing": [],
+      "members": {
+        "Tooltip": {
+          "onlyWeb": [
+            "delayMs",
+            "shortcut"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "Drawer": {
+      "missing": [],
+      "members": {
+        "Drawer": {
+          "onlyWeb": [],
+          "onlyMobile": [],
+          "values": [
+            {
+              "name": "width",
+              "onlyWeb": [
+                "string"
+              ],
+              "onlyMobile": []
+            }
+          ]
+        }
+      }
+    },
+    "Table": {
+      "missing": [],
+      "members": {
+        "Table": {
+          "onlyWeb": [],
+          "onlyMobile": [],
+          "values": [
+            {
+              "name": "minTableWidth",
+              "onlyWeb": [
+                "string"
+              ],
+              "onlyMobile": []
+            }
+          ]
+        }
+      }
+    },
+    "Charts": {
+      "missing": [],
+      "members": {
+        "D3Chart": {
+          "onlyWeb": [
+            "brush",
+            "renderMark",
+            "renderOverlay",
+            "stream",
+            "zoom"
+          ],
+          "onlyMobile": [],
+          "values": [],
+          "variants": [
+            {
+              "when": "type=\"area\"",
+              "onlyWeb": [
+                "areaFill",
+                "colorScale",
+                "dataTable",
+                "dataTableLabel",
+                "orientation"
+              ],
+              "onlyMobile": [],
+              "values": []
+            },
+            {
+              "when": "type=\"line\"",
+              "onlyWeb": [
+                "areaFill",
+                "colorScale",
+                "dataTable",
+                "dataTableLabel",
+                "orientation"
+              ],
+              "onlyMobile": [],
+              "values": []
+            }
+          ]
+        }
+      }
+    },
+    "Stat": {
+      "missing": [],
+      "members": {
+        "StatGroup": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "minTileWidth"
+          ],
+          "values": []
+        }
+      }
+    },
+    "Matrix2x2": {
+      "missing": [],
+      "members": {
+        "Matrix2x2": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "height"
+          ],
+          "values": []
+        }
+      }
+    },
+    "PropertyCard": {
+      "missing": [
+        "ContentCard"
+      ],
+      "members": {}
+    },
+    "Coverflow": {
+      "missing": [],
+      "members": {
+        "Coverflow": {
+          "onlyWeb": [
+            "autoplay",
+            "loop"
+          ],
+          "onlyMobile": [
+            "itemWidth"
+          ],
+          "values": []
+        }
+      }
+    },
+    "PropertyMedia": {
+      "missing": [
+        "MediaGallery"
+      ],
+      "members": {
+        "PropertyMedia": {
+          "onlyWeb": [],
+          "onlyMobile": [],
+          "values": [
+            {
+              "name": "aspectRatio",
+              "onlyWeb": [
+                "string"
+              ],
+              "onlyMobile": []
+            }
+          ]
+        }
+      }
+    },
+    "SwipeDeck": {
+      "missing": [
+        "DecisionDeck"
+      ],
+      "members": {}
+    },
+    "StickyFooter": {
+      "missing": [],
+      "members": {
+        "StickyFooter": {
+          "onlyWeb": [
+            "position"
+          ],
+          "onlyMobile": [],
+          "values": []
+        }
+      }
+    },
+    "Label": {
+      "missing": [],
+      "members": {
+        "Label": {
+          "onlyWeb": [],
+          "onlyMobile": [],
+          "values": [],
+          "required": {
+            "web": [
+              ""
+            ],
+            "mobile": [
+              "children"
+            ]
+          }
+        }
+      }
+    },
+    "Marker": {
+      "missing": [],
+      "members": {
+        "Marker": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "disabled"
+          ],
+          "values": []
+        }
+      }
+    },
+    "Trace": {
+      "missing": [],
+      "members": {
+        "Trace": {
+          "onlyWeb": [],
+          "onlyMobile": [
+            "codeBlockProps"
+          ],
+          "values": []
+        }
+      }
+    }
   }
 }

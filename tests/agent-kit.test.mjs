@@ -297,9 +297,9 @@ test("título dentro de Card vem do CardHeader, e título solto vem do SectionHe
     mkdirSync(join(temp, "node_modules"));
     symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
     writeFileSync(join(temp, "package.json"), '{"private":true}');
-    writeFileSync(join(temp, "page.tsx"), 'import { Card, CardHeader, Section, SectionHeader } from "@refy-design/web";\nexport const Example = () => <Section><h2>Combos</h2><SectionHeader title="Serviços" /><Card><div><h3>Melasma</h3></div></Card><Card><CardHeader title="Acne" /></Card></Section>;');
+    writeFileSync(join(temp, "page.tsx"), 'import { Card, CardHeader, Prose, Section, SectionHeader } from "@refy-design/web";\nexport const Example = () => <Section><h2>Combos</h2><SectionHeader title="Serviços" /><Card><div><h3>Melasma</h3></div></Card><Card><CardHeader title="Acne" /></Card><Prose><section><h2>Termos</h2><h3>Prazo</h3></section></Prose></Section>;');
     const report = await inspectFiles(temp, ["page.tsx"], catalog);
-    assert.deepEqual(report.findings.filter((f) => f.severity === "error").map((f) => `${f.rule}:${f.line}`), ["heading-local:2", "card-title-local:2"], "SectionHeader e CardHeader continuam livres");
+    assert.deepEqual(report.findings.filter((f) => f.severity === "error").map((f) => `${f.rule}:${f.line}`), ["heading-local:2", "card-title-local:2"], "SectionHeader, CardHeader e título dentro de Prose continuam livres");
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }

@@ -6,6 +6,30 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-25
+
+Mobile: `@refy-design/mobile` goes to 1.17.0 with `onValueChange` on `Input`, `Textarea`, `PhoneInput`, `Switch` and `Checkbox`, the approved and rejected states of `ApprovalWorkbench` and the level filters of `LogViewer`; `onCheckedChange` keeps working; `@refy-design/a2ui` stays at 0.5.0.
+
+### Added
+
+- `ApprovalWorkbench` items accept `state` "approved" and "rejected", which show the decision with a mark and a tone and count in the progress like "complete", on web and mobile. Both AI sessions of the combined test wrote the decision in `meta`.
+- `LogViewer` accepts `levelFilters`, to choose or hide the level filter buttons, and `levelLabels`, to rename them, on web and mobile.
+- `Sidebar`: `icon` on each item is optional. Without it the item shows only the label, and the first letter of the label when the sidebar is collapsed to icons. Found by the AI test of `FloatingPanel`: refy has no icon set, and two of three screens with a side menu failed on the missing icon.
+
+### Changed
+
+- `onValueChange` has the same name on web and mobile in `Input`, `Textarea`, `PhoneInput`, `Switch` and `Checkbox`, and is part of their shared contract. On mobile, `onChangeText` keeps working and `onCheckedChange` stays accepted until the next major version; with both names, mobile calls only the old one.
+- Mobile parity is measured by API: a family differs when one side accepts a prop or a value the other refuses, leaving out what belongs to the platform (`onPress` and `onClick`, `style` and `className`, `href`) and old names. Every component of a family counts, and so do the type of each value, what each value of `type` accepts, the inherited props that carry data (`value`, `defaultValue`, `placeholder`, `maxLength`, `minLength`, `required`, `disabled`) and the props each side requires, with each side's own names (the web `RadioGroup` requires `name`). By this measure, 113 of the 187 families have the same API on web and mobile, 52 differ and 22 are web only, the same as before this version. The five fields of this version lose the callback difference and still differ: `Input`, `Textarea` and `PhoneInput` because the web also accepts a number or a list in `value`, plus `minLength` and `required`; `Switch` and `Checkbox` by the props of the web `<input>`. The previous count (14 equal) treated every note in the divergence list as a difference.
+- Docs: `JsonTreeView` and `FloatingPanel` get the AI test in Portuguese, English and Spanish, 9 screens on the strong model and 9 on the light one. The `JsonTreeView` page says the root is not a row, what happens to the chosen item when `data` changes, and how to pass a value typed `unknown`.
+
+### Deprecated
+
+- Mobile `Switch` and `Checkbox`: `onCheckedChange`. Use `onValueChange`.
+
+### Fixed
+
+- `refy check` no longer flags h2 to h6 inside `Prose` as loose headings: `Prose` gives them the theme's type.
+
 ## [1.29.0] - 2026-12-25
 
 Mobile: `@refy-design/mobile` goes to 1.16.0 with `JsonTreeView` and the `TreeView` row meta read aloud; `@refy-design/a2ui` stays at 0.5.0; `FloatingPanel` is web only.

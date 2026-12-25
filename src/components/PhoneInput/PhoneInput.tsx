@@ -38,7 +38,7 @@ export interface PhoneInputProps
   countries?: PhoneCountry[];
   onCountryChange?: (country: PhoneCountry) => void;
   onChange?: InputHTMLAttributes<HTMLInputElement>["onChange"];
-  /** Receives the number as shown in the field. `onChange` keeps receiving the native event. */
+  /** Receives the typed number; with `country="BR"` it comes masked, such as (31) 99999-8888. `onChange` keeps receiving the native event. */
   onValueChange?: (value: string) => void;
 }
 

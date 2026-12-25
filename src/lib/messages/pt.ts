@@ -431,6 +431,8 @@ uptimeBar: {
     notStarted: "Não iniciado",
     inProgress: "Em análise",
     complete: "Concluído",
+    approved: "Aprovado",
+    rejected: "Recusado",
     summary: (done: number, total: number) => `${done} de ${total} concluídos`,
     progress: (done: number, total: number) => `Andamento da análise: ${done} de ${total} itens concluídos`,
   },

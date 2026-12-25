@@ -90,3 +90,18 @@ export const Carregando: Story = { name: "Loading",
     ),
   },
 };
+
+/** Each finished item shows its decision: approved or rejected. */
+export const ComDecisao: Story = {
+  name: "With decisions",
+  args: {
+    items: [
+      { id: "company", label: "Company details", meta: "Approved by Ana", state: "approved" },
+      { id: "address", label: "Address", meta: "Proof of address is blurred", state: "rejected" },
+      { id: "registration", label: "Professional license", meta: "0 of 3 reviewed", state: "in-progress" },
+    ],
+    activeId: "registration",
+    onActiveChange: () => undefined,
+    children: <EmptyState title="Professional license" message="Check the number against the public registry." />,
+  },
+};

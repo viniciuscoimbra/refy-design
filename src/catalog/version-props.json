@@ -679,6 +679,8 @@
     "LogViewer.height": "1.20.0",
     "LogViewer.id": "1.20.0",
     "LogViewer.label": "1.20.0",
+    "LogViewer.levelFilters": "1.30.0",
+    "LogViewer.levelLabels": "1.30.0",
     "LogViewer.levels": "1.20.0",
     "LogViewer.lineHref": "1.20.0",
     "LogViewer.lines": "1.20.0",
