@@ -171,6 +171,10 @@ test("Figure scroll: mídia aninhada mantém a largura de rolagem", async ({ pag
 test("Figure no Prose: wide ocupa a coluna e o texto fica na medida do Prose", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await story(page, "no-artigo");
+  // A medida é em ch, que muda quando a fonte do tema chega. Sem esperar, o parágrafo era medido com a
+  // fonte de reserva e a sonda logo depois com a fonte do tema: 55 px de diferença, 1 em 2 rodadas no Linux.
+  await expect(page.locator("#storybook-root p").first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
   const prose = await box(page, "#storybook-root [data-refy-prose-column]");
   const paragraph = await box(page, "#storybook-root p");
   const text = await box(page, '#storybook-root figure[data-span="text"]');

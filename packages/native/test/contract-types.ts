@@ -140,6 +140,7 @@ export type Conformance = [
   Expect<Implements<N.NumberInputProps, Core.NumberInputCoreProps>>,
   Expect<Implements<N.TimePickerProps, Core.TimePickerCoreProps>>,
   Expect<Implements<N.TreeViewProps, Core.TreeViewCoreProps>>,
+  Expect<Implements<N.JsonTreeViewProps, Core.JsonTreeViewCoreProps>>,
   Expect<Implements<N.BulkActionBarProps, Core.BulkActionBarCoreProps>>,
   Expect<Implements<N.MasonryProps, Core.MasonryCoreProps>>,
   Expect<Implements<N.PaymentCardInputProps, Core.PaymentCardInputCoreProps>>,

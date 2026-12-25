@@ -1394,6 +1394,18 @@
       "label": "Mentions",
       "story": "Padrao",
       "storyId": "components-molecules-mentions--padrao"
+    },
+    {
+      "id": "JsonTreeView",
+      "label": "JsonTreeView",
+      "story": "Padrao",
+      "storyId": "components-organisms-jsontreeview--padrao"
+    },
+    {
+      "id": "FloatingPanel",
+      "label": "FloatingPanel",
+      "story": "Padrao",
+      "storyId": "components-organisms-floatingpanel--padrao"
     }
   ],
   "coverage": {

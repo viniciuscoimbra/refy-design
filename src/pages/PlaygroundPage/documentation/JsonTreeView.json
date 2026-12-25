@@ -1,0 +1,225 @@
+{
+  "id": "JsonTreeView",
+  "description": "A JSON value as a tree that opens and closes, as in the inspectors of developer tools: key and value on each row with the color of the type, counts for objects and lists, the TreeView keyboard, and a bar with the path of the chosen item in JavaScript or JSON Pointer and a button to copy it.",
+  "usage": {
+    "howToUse": [
+      "Use it to inspect a JSON value: a webhook payload, an API response, a configuration. Pass `data` and `label` for screen readers; `rootName` is the start of the path (`event` gives `event.order.items[0]`).",
+      "`defaultExpandDepth` sets how many levels start open (1 by default). Empty objects and lists show `{}` and `[]` and do not open.",
+      "The bar on top shows the path of the chosen item and copies it: `pathFormat=\"js\"` writes `event.order.customer[\"tax-id\"]`, with brackets where the key is not a plain name; `pathFormat=\"pointer\"` writes the JSON Pointer `/order/customer/tax-id`. `onSelect` gets the path and the whole value, even when the row cuts a long text at `maxStringLength`.",
+      "On mobile the package does not copy by itself: pass `onCopy` and copy there (for example with expo-clipboard); without it the copy button does not show. On the web `onCopy` is called after the path is in the clipboard.",
+      "`showPath={false}` hides the bar, for when the app shows the chosen value elsewhere."
+    ],
+    "alternatives": [
+      "Folders and files, or any tree that is not JSON: TreeView.",
+      "A few fields to read, not to explore: KeyValueList.",
+      "Raw JSON to read or copy whole: CodeBlock."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the tree, onto the chosen item, then to the copy button."
+      },
+      {
+        "keys": "`↑` `↓`",
+        "action": "Moves to the item above or below."
+      },
+      {
+        "keys": "`→`",
+        "action": "Opens a closed object or list; in an open one, goes to its first item."
+      },
+      {
+        "keys": "`←`",
+        "action": "Closes an open object or list; otherwise goes to its parent."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Chooses the item and shows its path."
+      }
+    ]
+  },
+  "collections": [
+    "operations"
+  ],
+  "publicName": "JsonTreeView",
+  "selected": "Padrao",
+  "import": "import { JsonTreeView } from '@refy-design/web';",
+  "composition": [
+    "TreeView"
+  ],
+  "api": [
+    {
+      "name": "JsonTreeView",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the tree, e.g. \"Webhook payload\"."
+        },
+        {
+          "name": "data",
+          "type": "JsonValue",
+          "required": true,
+          "description": "The value to show: an object, an array or a single value."
+        },
+        {
+          "name": "rootName",
+          "defaultValue": "\"data\"",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Name the path starts from in `\"js\"`, e.g. `payload` gives `payload.items[0]`. Default `\"data\"`."
+        },
+        {
+          "name": "defaultExpandDepth",
+          "defaultValue": "1",
+          "type": "number | undefined",
+          "required": false,
+          "description": "How many levels start open. 0 starts closed. Default 1."
+        },
+        {
+          "name": "pathFormat",
+          "defaultValue": "\"js\"",
+          "type": "JsonPathFormat | undefined",
+          "required": false,
+          "description": "`\"js\"` writes `data.items[0][\"first-name\"]`; `\"pointer\"` writes the JSON Pointer `/items/0/first-name`. Default `\"js\"`."
+        },
+        {
+          "name": "maxStringLength",
+          "defaultValue": "80",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Text longer than this is cut with an ellipsis in the row; the copied path and `onSelect` get the whole value. Default 80."
+        },
+        {
+          "name": "onSelect",
+          "type": "((path: string, value: JsonValue) => void) | undefined",
+          "required": false,
+          "description": "Called when an item is chosen, with its path (in `pathFormat`) and its value."
+        },
+        {
+          "name": "onCopy",
+          "type": "((path: string) => void) | undefined",
+          "required": false,
+          "description": "Called with the path after the copy button is pressed. On the web the path is already in the clipboard; on mobile the app copies it (e.g. with expo-clipboard), and the button only shows when this is given."
+        },
+        {
+          "name": "showPath",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the bar with the chosen path and the copy button. Default `true`."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "JsonPathFormat",
+      "description": "How the path of the chosen item is written.",
+      "values": [
+        "\"js\"",
+        "\"pointer\""
+      ]
+    },
+    {
+      "name": "JsonValue",
+      "description": "Any value JSON can hold.",
+      "definition": "string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue }"
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { JsonTreeView } from '@refy-design/web';\nimport type { JsonValue } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst payload: JsonValue = {\n  id: 'evt_2041',\n  type: 'order.paid',\n  createdAt: '2026-12-24T15:30:00-03:00',\n  livemode: false,\n  order: {\n    number: 1187,\n    total: 249.9,\n    currency: 'BRL',\n    customer: { name: 'Ana Souza', email: 'ana@example.com', 'tax-id': null },\n    items: [\n      { sku: 'TS-001', name: 'Organic cotton T-shirt', quantity: 2, price: 79.9 },\n      { sku: 'MG-014', name: 'Ceramic mug', quantity: 1, price: 90.1 },\n    ],\n    tags: [],\n    notes:\n      'Leave the package with the doorman if nobody answers. The side gate is open from 8 am to 6 pm on weekdays.',\n  },\n  metadata: {},\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof JsonTreeView>,\n    'label' | 'data' | 'rootName'\n  > = { label: 'Webhook payload', data: payload, rootName: 'event' };\n  return <JsonTreeView {...args} />;\n}"
+    },
+    {
+      "id": "Pointer",
+      "label": "JSON Pointer",
+      "description": "",
+      "code": "import { JsonTreeView } from '@refy-design/web';\nimport type { JsonValue } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst payload: JsonValue = {\n  id: 'evt_2041',\n  type: 'order.paid',\n  createdAt: '2026-12-24T15:30:00-03:00',\n  livemode: false,\n  order: {\n    number: 1187,\n    total: 249.9,\n    currency: 'BRL',\n    customer: { name: 'Ana Souza', email: 'ana@example.com', 'tax-id': null },\n    items: [\n      { sku: 'TS-001', name: 'Organic cotton T-shirt', quantity: 2, price: 79.9 },\n      { sku: 'MG-014', name: 'Ceramic mug', quantity: 1, price: 90.1 },\n    ],\n    tags: [],\n    notes:\n      'Leave the package with the doorman if nobody answers. The side gate is open from 8 am to 6 pm on weekdays.',\n  },\n  metadata: {},\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof JsonTreeView>,\n    'label' | 'data' | 'rootName' | 'pathFormat' | 'defaultExpandDepth'\n  > = {\n    label: 'Webhook payload',\n    data: payload,\n    rootName: 'event',\n    pathFormat: 'pointer',\n    defaultExpandDepth: 2,\n  };\n  return <JsonTreeView {...args} />;\n}"
+    },
+    {
+      "id": "Escolha",
+      "label": "Read the chosen value",
+      "description": "",
+      "code": "import { JsonTreeView } from '@refy-design/web';\nimport type { JsonValue } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst payload: JsonValue = {\n  id: 'evt_2041',\n  type: 'order.paid',\n  createdAt: '2026-12-24T15:30:00-03:00',\n  livemode: false,\n  order: {\n    number: 1187,\n    total: 249.9,\n    currency: 'BRL',\n    customer: { name: 'Ana Souza', email: 'ana@example.com', 'tax-id': null },\n    items: [\n      { sku: 'TS-001', name: 'Organic cotton T-shirt', quantity: 2, price: 79.9 },\n      { sku: 'MG-014', name: 'Ceramic mug', quantity: 1, price: 90.1 },\n    ],\n    tags: [],\n    notes:\n      'Leave the package with the doorman if nobody answers. The side gate is open from 8 am to 6 pm on weekdays.',\n  },\n  metadata: {},\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof JsonTreeView>,\n    'label' | 'data' | 'rootName'\n  > = { label: 'Webhook payload', data: payload, rootName: 'event' };\n  const [picked, setPicked] = useState<{\n    path: string;\n    value: JsonValue;\n  } | null>(null);\n  return (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <JsonTreeView\n        {...args}\n        showPath={false}\n        onSelect={(path, value) => setPicked({ path, value })}\n      />\n      <p style={{ margin: 0, fontSize: 13 }}>\n        {picked\n          ? `${picked.path} = ${JSON.stringify(picked.value)}`\n          : 'Nothing chosen yet.'}\n      </p>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ValorSimples",
+      "label": "Single value",
+      "description": "",
+      "code": "import { JsonTreeView } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof JsonTreeView>,\n    'label' | 'data' | 'rootName'\n  > = { label: 'Response', data: 'Accepted', rootName: 'response' };\n  return <JsonTreeView {...args} />;\n}"
+    }
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A webhook event detail screen that shows the received JSON and a way to copy the path of a field.",
+      "A debugging panel that shows an API response as a tree with the first two levels open.",
+      "The advanced settings of an integration where the person picks a field from a sample JSON to map."
+    ],
+    "runs": []
+  }
+}

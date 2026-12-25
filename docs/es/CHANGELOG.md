@@ -6,6 +6,20 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.29.0] - 2026-12-25
+
+Móvil: `@refy-design/mobile` pasa a 1.16.0 con `JsonTreeView` y el lector de pantalla leyendo el `meta` de la fila de `TreeView`; `@refy-design/a2ui` sigue en 0.5.0; `FloatingPanel` es solo web.
+
+### Añadido
+
+- `JsonTreeView` (Organismos): un valor JSON como árbol que se abre y se cierra, sobre `TreeView` y con su teclado. Cada fila muestra clave y valor con el color del tipo, objetos y listas muestran cuántos elementos tienen, y una barra muestra la ruta del elemento elegido en JavaScript o JSON Pointer, con un botón para copiarla. Misma API en móvil, donde la app copia con `onCopy`.
+- `FloatingPanel` (Organismos): ventana suelta sobre la página que se arrastra por el título, cambia de tamaño por la esquina, se minimiza y se cierra, y queda siempre dentro de la ventana del navegador. Es un diálogo no modal, así que el foco no queda atrapado; el menú Mover y cambiar el tamaño tiene lugares listos, Más grande, Más pequeño y las flechas del teclado, y nada exige arrastrar. Solo web.
+
+### Corregido
+
+- `TreeView` en móvil: el lector de pantalla oye el `meta` de la fila (tamaño, cantidad, valor), como en la web.
+- `Marquee` de `@refy-design/web/motion`: un botón de pausa aparece con el foco del teclado, y un toque en la franja, fuera de enlaces y botones, la detiene y la reanuda. Una franja solo de logos o de texto no tenía dónde enfocar, así que quien usa teclado o toque no podía pausarla.
+
 ## [1.28.0] - 2026-12-25
 
 Móvil: `@refy-design/mobile` sigue en 1.15.0 y `@refy-design/a2ui` en 0.5.0; las dos plantillas son solo web.

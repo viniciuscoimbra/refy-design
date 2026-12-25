@@ -87,6 +87,7 @@
       "since": "1.19.0",
       "evidence": [
         "tests/core.spec.ts:8",
+        "tests/curated-floating-panel.spec.ts:112",
         "tests/template-document-bank.spec.ts:280",
         "tests/template-product-status.spec.ts:202",
         "tests/template-product-status.spec.ts:74"
@@ -436,6 +437,13 @@
       "since": "1.21.0",
       "gaps": [
         "Sem teste de IA no modelo forte"
+      ]
+    },
+    "JsonTreeView": {
+      "state": "experimental",
+      "since": "1.29.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "Masonry": {
@@ -923,7 +931,9 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/core.spec.ts:30"
+        "tests/core.spec.ts:30",
+        "tests/curated-floating-panel.spec.ts:21",
+        "tests/curated-floating-panel.spec.ts:61"
       ]
     },
     "Badge": {
@@ -1062,6 +1072,13 @@
       "evidence": [
         "tests/playground.spec.ts:262",
         "tests/template-roadmap-seat.spec.ts:76"
+      ]
+    },
+    "FloatingPanel": {
+      "state": "experimental",
+      "since": "1.29.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "Command": {

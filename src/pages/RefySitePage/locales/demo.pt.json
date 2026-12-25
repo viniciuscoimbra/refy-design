@@ -14,6 +14,23 @@
     "Accessibility": "Acessibilidade",
     "Reading comfort": "Conforto de leitura"
   },
+  "src/components/FloatingPanel/FloatingPanel.stories.tsx": {
+    "Name": "Nome",
+    "Hero banner": "Banner principal",
+    "Width": "Largura",
+    "Visible on mobile": "Visível no celular",
+    "Properties": "Propriedades",
+    "The page keeps working under the panel: the panel does not trap focus.": "A página continua funcionando embaixo do painel: o painel não prende o foco.",
+    "Default": "Padrão",
+    "Open and close": "Abrir e fechar",
+    "Open properties": "Abrir propriedades",
+    "Open help": "Abrir ajuda",
+    "Remembers where it was left": "Lembra onde foi deixado",
+    "Position:": "Posição:",
+    "Help": "Ajuda",
+    "Drag the bar or use the Move and resize menu. The app keeps the position, so the panel opens in the same place next time.": "Arraste a barra ou use o menu Mover e redimensionar. O app guarda a posição, e o painel abre no mesmo lugar da próxima vez.",
+    "Minimized": "Minimizado"
+  },
   "src/components/GuestPicker/GuestPicker.stories.tsx": {
     "Guests": "Hóspedes",
     "Who's staying": "Quem vai ficar",
@@ -26,6 +43,19 @@
     "Controlled": "Controlado",
     "Page locale (pt-BR)": "Idioma da página (pt-BR)",
     "Disabled": "Desabilitado"
+  },
+  "src/components/JsonTreeView/JsonTreeView.stories.tsx": {
+    "Organic cotton T-shirt": "Camiseta de algodão orgânico",
+    "Ceramic mug": "Caneca de cerâmica",
+    "Leave the package with the doorman if nobody answers. The side gate is open from 8 am to 6 pm on weekdays.": "Deixe o pacote com o porteiro se ninguém atender. O portão lateral fica aberto das 8h às 18h nos dias úteis.",
+    "Webhook payload": "Corpo do webhook",
+    "Default": "Padrão",
+    "JSON Pointer": "JSON Pointer",
+    "Read the chosen value": "Ler o valor escolhido",
+    "Nothing chosen yet.": "Nada escolhido ainda.",
+    "Single value": "Valor simples",
+    "Response": "Resposta",
+    "Accepted": "Aceito"
   },
   "src/components/WeekCalendar/WeekCalendar.stories.tsx": {
     "Team standup": "Reunião diária",

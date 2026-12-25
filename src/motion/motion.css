@@ -59,6 +59,7 @@
 /* Faixa em loop (Marquee): duas cópias lado a lado; a trilha anda metade do próprio tamanho. */
 [data-motion-marquee] {
   --motion-marquee-gap: var(--space-8, 32px);
+  position: relative;
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
@@ -71,6 +72,31 @@
 [data-motion-marquee="right"] [data-motion-marquee-track] { animation-direction: reverse; }
 [data-motion-marquee][data-pause]:hover [data-motion-marquee-track],
 [data-motion-marquee][data-pause]:focus-within [data-motion-marquee-track] { animation-play-state: paused; }
+[data-motion-marquee][data-paused] [data-motion-marquee-track] { animation-play-state: paused; }
+/* Botão Pausar: escondido até o foco do teclado, no meio da faixa, onde a máscara das bordas não apaga. */
+[data-motion-marquee-toggle] {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  padding: var(--space-1, 4px) var(--space-3, 12px);
+  border: 0;
+  border-radius: var(--radius-full, 999px);
+  background: var(--ink-1, #111);
+  color: var(--surface, #fff);
+  font: inherit;
+  font-size: var(--text-sm, 14px);
+  cursor: pointer;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+[data-motion-marquee-toggle]:focus-visible {
+  clip-path: none;
+  opacity: 1;
+  outline: 2px solid var(--primary-ink, currentColor);
+  outline-offset: 2px;
+}
 [data-motion-marquee-group] {
   display: flex;
   flex: none;
@@ -94,6 +120,7 @@
   [data-motion-marquee] { overflow-x: auto; mask-image: none; }
   [data-motion-marquee-track] { animation: none; }
   [data-motion-marquee-group][aria-hidden="true"] { display: none; }
+  [data-motion-marquee-toggle] { display: none; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
 }

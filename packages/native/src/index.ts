@@ -121,6 +121,7 @@ export * from "./components/Rating";
 export * from "./components/NumberInput";
 export * from "./components/TimePicker";
 export * from "./components/TreeView";
+export * from "./components/JsonTreeView";
 export * from "./components/BulkActionBar";
 export * from "./components/Masonry";
 export * from "./components/PaymentCardInput";

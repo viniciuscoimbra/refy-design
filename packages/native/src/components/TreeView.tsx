@@ -54,7 +54,7 @@ export function TreeView({ label, items, expanded: expandedProp, defaultExpanded
       <Pressable
         key={node.id}
         accessibilityRole="button"
-        accessibilityLabel={`${node.label}, nível ${level}, ${i + 1} de ${nodes.length}`}
+        accessibilityLabel={`${node.label}${typeof node.meta === "string" || typeof node.meta === "number" ? `, ${node.meta}` : ""}, nível ${level}, ${i + 1} de ${nodes.length}`}
         accessibilityState={{ expanded: folder ? open : undefined, selected: isSelected, disabled: node.disabled, busy }}
         onPress={() => press(node)}
         style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingLeft: 4 + (level - 1) * 20, paddingRight: 8, borderRadius: t.pick<number>("--radius-sm"), backgroundColor: isSelected ? t.pick<string>("--primary-soft") : pressed ? t.pick<string>("--surface-2") : "transparent", opacity: node.disabled ? t.pick<number>("--control-disabled-opacity", 0.5) : 1 })}

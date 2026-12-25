@@ -442,6 +442,7 @@ export const table = {
   perPageLabel: "Rows per page",
   filterBy: (label: string) => `Filter by ${label}`,
   selectAll: "Select all rows",
+  scrollRegion: "Table, scrolls sideways",
   selectRow: (label: string) => `Select ${label}`,
 };
 export const tableOfContents = {
@@ -641,6 +642,35 @@ export const weekCalendar = {
 export const treeView = {
   loading: "Loading…",
   loadError: "Could not load",
+};
+export const floatingPanel = {
+  arrange: (title: string) => `Move and resize ${title}`,
+  move: "Move with the arrow keys",
+  resize: "Resize with the arrow keys",
+  topLeft: "Top left",
+  topRight: "Top right",
+  bottomLeft: "Bottom left",
+  bottomRight: "Bottom right",
+  center: "Center",
+  larger: "Larger",
+  smaller: "Smaller",
+  minimize: (title: string) => `Minimize ${title}`,
+  restore: (title: string) => `Restore ${title}`,
+  close: (title: string) => `Close ${title}`,
+  moveHint: "Arrow keys move the panel, with Shift farther. Enter finishes, Escape goes back.",
+  resizeHint: "Arrow keys change the size, with Shift faster. Enter finishes, Escape goes back.",
+  done: "Done",
+  cancelled: "Back where it was",
+};
+export const jsonTreeView = {
+  path: "Path",
+  none: "Choose an item to see its path",
+  root: "(root)",
+  copy: "Copy path",
+  copied: "Copied",
+  copiedPath: (path: string) => `Path ${path} copied`,
+  keys: (n: number) => (n === 1 ? "{1 key}" : `{${n} keys}`),
+  items: (n: number) => (n === 1 ? "[1 item]" : `[${n} items]`),
 };
 export const bulkActionBar = {
   label: "Bulk actions",
@@ -956,6 +986,7 @@ export const signaturePad = {
 export const siteHeader = {
   menu: "Menu",
   navigation: "Main navigation",
+  skipToContent: "Skip to content",
 };
 export const uptimeBar = {
   label: "Uptime",

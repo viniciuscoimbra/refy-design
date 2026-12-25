@@ -293,6 +293,9 @@
     "TreeView": [
       "operations"
     ],
+    "JsonTreeView": [
+      "operations"
+    ],
     "BulkActionBar": [
       "operations"
     ],

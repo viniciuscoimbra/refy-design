@@ -1340,6 +1340,11 @@
   --figure-caption-size: initial;
   --figure-radius: initial;
   --figure-scroll-width: initial;
+  --floating-panel-bar-background: initial;
+  --floating-panel-padding: initial;
+  --floating-panel-radius: initial;
+  --floating-panel-shadow: initial;
+  --floating-panel-z: initial;
   --guest-picker-min-width: initial;
   --guest-picker-panel-width: initial;
   --guest-picker-row-height: initial;

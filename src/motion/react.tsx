@@ -7,9 +7,11 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
+  useState,
   type CSSProperties,
   type ElementType,
   type HTMLAttributes,
+  type PointerEvent,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -154,17 +156,37 @@ export interface MarqueeProps extends PolymorphicProps {
   pauseOnHover?: boolean;
   /** Espaço entre itens (qualquer valor CSS). Padrão var(--space-8, 32px). */
   gap?: string;
+  /** Texto do botão que para a faixa. Padrão "Pause". */
+  pauseLabel?: string;
+  /** Texto do mesmo botão com a faixa parada. Padrão "Play". */
+  playLabel?: string;
 }
 
 /**
  * Faixa que corre em loop (logos, depoimentos). A cópia que fecha o loop é aria-hidden e inerte; com
- * movimento reduzido a faixa para e vira rolagem horizontal.
+ * movimento reduzido a faixa para e vira rolagem horizontal. Um botão Pausar aparece no foco do teclado
+ * (uma faixa só de logos não tinha onde focar), e um toque na faixa, fora de link ou botão, para e
+ * solta, para quem usa o celular sem leitor de tela.
  */
-export function Marquee({ as = "div", duration = 30, direction = "left", pauseOnHover = true, gap, children, style, ...rest }: MarqueeProps) {
+export function Marquee({ as = "div", duration = 30, direction = "left", pauseOnHover = true, gap, pauseLabel = "Pause", playLabel = "Play", children, style, onPointerUp, ...rest }: MarqueeProps) {
+  const [paused, setPaused] = useState(false);
   const vars = { "--motion-marquee-duration": `${duration}s`, ...(gap ? { "--motion-marquee-gap": gap } : {}), ...style } as CSSProperties;
   return createElement(
     as,
-    { ...rest, style: vars, "data-motion-marquee": direction, "data-pause": pauseOnHover ? "" : undefined },
+    {
+      ...rest,
+      style: vars,
+      "data-motion-marquee": direction,
+      "data-pause": pauseOnHover ? "" : undefined,
+      "data-paused": paused ? "" : undefined,
+      onPointerUp: (event: PointerEvent<HTMLElement>) => {
+        onPointerUp?.(event);
+        if (event.pointerType === "touch" && !(event.target as Element).closest("a, button, input, select, textarea, [tabindex]")) setPaused((p) => !p);
+      },
+    },
+    <button type="button" data-motion-marquee-toggle="" onClick={() => setPaused((p) => !p)}>
+      {paused ? playLabel : pauseLabel}
+    </button>,
     <div data-motion-marquee-track="">
       <div data-motion-marquee-group="">{children}</div>
       <div data-motion-marquee-group="" aria-hidden="true" inert>

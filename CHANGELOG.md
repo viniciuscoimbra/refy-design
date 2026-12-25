@@ -6,6 +6,20 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-25
+
+Mobile: `@refy-design/mobile` goes to 1.16.0 with `JsonTreeView` and the `TreeView` row meta read aloud; `@refy-design/a2ui` stays at 0.5.0; `FloatingPanel` is web only.
+
+### Added
+
+- `JsonTreeView` (Organisms): a JSON value as a tree that opens and closes, on top of `TreeView` and with its keyboard. Each row shows key and value in the color of the type, objects and lists show their count, and a bar shows the path of the chosen item in JavaScript or JSON Pointer with a button to copy it. Same API on mobile, where the app copies through `onCopy`.
+- `FloatingPanel` (Organisms): a loose window over the page that drags by the title, resizes by the corner, minimizes and closes, and always stays inside the browser window. It is a non-modal dialog, so focus is not trapped; a Move and resize menu offers ready spots, Larger, Smaller and the arrow keys, so nothing needs dragging. Web only.
+
+### Fixed
+
+- Mobile `TreeView`: screen readers hear the row's `meta` (size, count, value), as on the web.
+- `Marquee` from `@refy-design/web/motion`: a Pause button shows on keyboard focus, and a tap on the strip, outside links and buttons, stops and restarts it. A strip of only logos or text had nothing to focus, so keyboard and touch users could not pause it.
+
 ## [1.28.0] - 2026-12-25
 
 Mobile: `@refy-design/mobile` stays at 1.15.0 and `@refy-design/a2ui` at 0.5.0; the two templates are web only.

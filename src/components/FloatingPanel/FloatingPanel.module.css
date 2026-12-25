@@ -1,0 +1,86 @@
+.panel {
+  position: fixed;
+  z-index: var(--floating-panel-z, var(--z-overlay));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--surface-border-width, 1px) solid var(--border);
+  border-radius: var(--floating-panel-radius, var(--radius-lg-token, 12px));
+  background: var(--surface);
+  color: var(--ink-1);
+  box-shadow: var(--floating-panel-shadow, var(--shadow-2));
+}
+.panel:focus-visible,
+.panel[data-mode] {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3) var(--space-1);
+  border-block-end: 1px solid var(--border);
+  background: var(--floating-panel-bar-background, var(--surface-2));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bar:active { cursor: grabbing; }
+.panel[data-minimized] .bar { border-block-end: 0; }
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi, 600);
+  line-height: var(--leading-snug);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--floating-panel-padding, var(--space-4));
+}
+.body[hidden] { display: none; }
+
+/* Canto de redimensionar no fim da linha: à direita no LTR, à esquerda no RTL. */
+.corner {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background:
+    linear-gradient(135deg, transparent 0 55%, var(--ink-4) 55% 62%, transparent 62% 72%, var(--ink-4) 72% 79%, transparent 79%);
+}
+:dir(rtl) .corner {
+  cursor: nesw-resize;
+  transform: scaleX(-1);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel { transition: box-shadow var(--duration-fast) var(--ease-out); }
+}

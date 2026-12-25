@@ -1,10 +1,10 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: existe no mobile sem seção no DIVERGENCIAS.md; com-divergencia: existe e tem seção; so-web: não existe no mobile.",
-  "mobileVersion": "1.15.0",
+  "mobileVersion": "1.16.0",
   "summary": {
-    "igual": 13,
+    "igual": 14,
     "com-divergencia": 151,
-    "so-web": 21
+    "so-web": 22
   },
   "families": {
     "Button": "igual",
@@ -51,6 +51,7 @@
     "SortableList": "com-divergencia",
     "BulkActionBar": "com-divergencia",
     "TreeView": "com-divergencia",
+    "JsonTreeView": "igual",
     "Masonry": "com-divergencia",
     "Truncate": "com-divergencia",
     "PasswordInput": "com-divergencia",
@@ -127,6 +128,7 @@
     "GuidedTour": "com-divergencia",
     "Modal": "com-divergencia",
     "Drawer": "com-divergencia",
+    "FloatingPanel": "so-web",
     "Command": "so-web",
     "Table": "com-divergencia",
     "Charts": "com-divergencia",

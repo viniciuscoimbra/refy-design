@@ -1,0 +1,336 @@
+{
+  "id": "FloatingPanel",
+  "description": "Loose window over the page, as in design tools and video calls: drag by the title, resize by the corner, minimize and close; a non-modal dialog that does not trap focus, with a Move and resize menu (ready spots, larger, smaller, arrow keys) for people who do not drag. Web only.",
+  "usage": {
+    "howToUse": [
+      "Use it for a window that stays on top while the person keeps working on the page: properties of the selected item, a small video call, help. Pass `title` and the content as `children`. It is a non-modal dialog: focus is not trapped, and the rest of the page keeps working.",
+      "The title bar drags the panel and the corner resizes it; it always stays inside the browser window, also when the window shrinks. `placement` says where it first appears (`bottom-end` by default), and `position` and `size` with their `on…Change` keep it where the person left it.",
+      "People who do not drag use the Move and resize menu in the bar: ready spots (corners and center), Larger and Smaller, or Move and Resize with the arrow keys.",
+      "Minimize leaves only the title bar. Close and `Escape` call `onOpenChange(false)`; focus goes back to where it was before the panel opened. Turn them off with `minimizable={false}` and `closable={false}`.",
+      "FloatingPanel is web only: on the native phone app there is no loose window; use Drawer or a bottom sheet."
+    ],
+    "alternatives": [
+      "A task that must be finished or cancelled before going on: Modal.",
+      "A side panel that pushes or covers the page edge: Drawer.",
+      "A few options tied to a button: Popover."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves between the bar buttons and the content."
+      },
+      {
+        "keys": "`Escape`",
+        "action": "Closes the panel (when `closable`); during Move or Resize, goes back to where it was."
+      },
+      {
+        "keys": "`↑` `↓` `←` `→`",
+        "action": "During Move, move the panel 16 px; during Resize, change width and height. With `Shift`, 64 px."
+      },
+      {
+        "keys": "`Enter`",
+        "action": "Finishes Move or Resize."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "FloatingPanel",
+  "selected": "Padrao",
+  "import": "import { FloatingPanel } from '@refy-design/web';",
+  "composition": [
+    "IconButton",
+    "Menu"
+  ],
+  "api": [
+    {
+      "name": "FloatingPanel",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Title in the bar, also the accessible name of the panel."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content shown by the component."
+        },
+        {
+          "name": "open",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Controlled: whether the panel is on screen."
+        },
+        {
+          "name": "defaultOpen",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "First state when it controls itself. Default `true`."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void) | undefined",
+          "required": false,
+          "description": "Called with `false` by Close and Escape."
+        },
+        {
+          "name": "minimized",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Controlled: only the title bar shows."
+        },
+        {
+          "name": "defaultMinimized",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onMinimizedChange",
+          "type": "((minimized: boolean) => void) | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "position",
+          "type": "FloatingPanelPosition | undefined",
+          "required": false,
+          "description": "Controlled position. Kept inside the window when the window shrinks."
+        },
+        {
+          "name": "defaultPosition",
+          "type": "FloatingPanelPosition | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPositionChange",
+          "type": "((position: FloatingPanelPosition) => void) | undefined",
+          "required": false,
+          "description": "Called after dragging, arrow keys or the Move menu."
+        },
+        {
+          "name": "placement",
+          "defaultValue": "\"bottom-end\"",
+          "type": "FloatingPanelPlacement | undefined",
+          "required": false,
+          "description": "Where it first appears without a position, measured from the window edges, start and end following the text direction. Default `\"bottom-end\"`."
+        },
+        {
+          "name": "size",
+          "type": "FloatingPanelSize | undefined",
+          "required": false,
+          "description": "Controlled size."
+        },
+        {
+          "name": "defaultSize",
+          "defaultValue": "{ width: 360, height: 280 }",
+          "type": "FloatingPanelSize | undefined",
+          "required": false,
+          "description": "First size. Default 360 × 280."
+        },
+        {
+          "name": "onSizeChange",
+          "type": "((size: FloatingPanelSize) => void) | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minSize",
+          "defaultValue": "{ width: 240, height: 160 }",
+          "type": "FloatingPanelSize | undefined",
+          "required": false,
+          "description": "Smallest size the corner and the keys allow. Default 240 × 160."
+        },
+        {
+          "name": "resizable",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the corner to resize and the size items of the menu. Default `true`."
+        },
+        {
+          "name": "minimizable",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows Minimize. Default `true`."
+        },
+        {
+          "name": "closable",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows Close and lets Escape close. Default `true`."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "FloatingPanelPlacement",
+      "description": "Where the panel first appears when no position is given.",
+      "values": [
+        "\"top-start\"",
+        "\"top-end\"",
+        "\"bottom-start\"",
+        "\"bottom-end\"",
+        "\"center\""
+      ]
+    },
+    {
+      "name": "FloatingPanelPosition",
+      "description": "Top-left corner of the panel, in pixels from the top-left of the browser window.",
+      "fields": [
+        {
+          "name": "x",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "FloatingPanelSize",
+      "description": "Width and height of the panel, in pixels.",
+      "fields": [
+        {
+          "name": "width",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { FloatingPanel } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { Switch } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type React from 'react';\nimport { useState } from 'react';\nfunction WithOpener({\n  label,\n  children,\n}: {\n  label: string;\n  children: (open: boolean, setOpen: (open: boolean) => void) => React.ReactNode;\n}) {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)} style={{ marginTop: 16 }}>\n        {label}\n      </Button>\n      {children(open, setOpen)}\n    </>\n  );\n}\nconst Properties = () => (\n  <div style={{ display: 'grid', gap: 12 }}>\n    <Input label=\"Name\" defaultValue=\"Hero banner\" />\n    <Input label=\"Width\" defaultValue=\"1200\" suffix=\"px\" />\n    <Switch label=\"Visible on mobile\" defaultChecked />\n  </div>\n);\nexport function Example() {\n  const args: Pick<ComponentProps<typeof FloatingPanel>, 'title' | 'children'> = {\n    title: 'Properties',\n    children: <Properties />,\n  };\n  return (\n    <WithOpener label=\"Open properties\">\n      {(open, setOpen) => (\n        <FloatingPanel {...args} open={open} onOpenChange={setOpen} />\n      )}\n    </WithOpener>\n  );\n}"
+    },
+    {
+      "id": "AbrirEFechar",
+      "label": "Open and close",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { FloatingPanel } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { Switch } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport { useState } from 'react';\nconst Properties = () => (\n  <div style={{ display: 'grid', gap: 12 }}>\n    <Input label=\"Name\" defaultValue=\"Hero banner\" />\n    <Input label=\"Width\" defaultValue=\"1200\" suffix=\"px\" />\n    <Switch label=\"Visible on mobile\" defaultChecked />\n  </div>\n);\nexport function Example() {\n  const args: Pick<ComponentProps<typeof FloatingPanel>, 'title' | 'children'> = {\n    title: 'Properties',\n    children: <Properties />,\n  };\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)} style={{ marginTop: 16 }}>\n        Open properties\n      </Button>\n      <FloatingPanel {...args} open={open} onOpenChange={setOpen} placement=\"top-end\" />\n    </>\n  );\n}"
+    },
+    {
+      "id": "LembraOLugar",
+      "label": "Remembers where it was left",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { FloatingPanel } from '@refy-design/web';\nimport type { FloatingPanelPosition } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { Switch } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type React from 'react';\nimport { useState } from 'react';\nfunction WithOpener({\n  label,\n  children,\n}: {\n  label: string;\n  children: (open: boolean, setOpen: (open: boolean) => void) => React.ReactNode;\n}) {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)} style={{ marginTop: 16 }}>\n        {label}\n      </Button>\n      {children(open, setOpen)}\n    </>\n  );\n}\nconst Properties = () => (\n  <div style={{ display: 'grid', gap: 12 }}>\n    <Input label=\"Name\" defaultValue=\"Hero banner\" />\n    <Input label=\"Width\" defaultValue=\"1200\" suffix=\"px\" />\n    <Switch label=\"Visible on mobile\" defaultChecked />\n  </div>\n);\nexport function Example() {\n  const args: Pick<ComponentProps<typeof FloatingPanel>, 'title' | 'children'> = {\n    title: 'Properties',\n    children: <Properties />,\n  };\n  const [position, setPosition] = useState<FloatingPanelPosition>({ x: 40, y: 80 });\n  return (\n    <WithOpener label=\"Open help\">\n      {(open, setOpen) => (\n        <>\n          <p style={{ margin: '12px 0 0', fontSize: 13 }}>\n            Position: {position.x}, {position.y}\n          </p>\n          <FloatingPanel\n            {...args}\n            title=\"Help\"\n            open={open}\n            onOpenChange={setOpen}\n            position={position}\n            onPositionChange={setPosition}\n            defaultSize={{ width: 300, height: 220 }}\n          >\n            <p style={{ margin: 0 }}>\n              Drag the bar or use the Move and resize menu. The app keeps the position,\n              so the panel opens in the same place next time.\n            </p>\n          </FloatingPanel>\n        </>\n      )}\n    </WithOpener>\n  );\n}"
+    },
+    {
+      "id": "Minimizado",
+      "label": "Minimized",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { FloatingPanel } from '@refy-design/web';\nimport { Input } from '@refy-design/web';\nimport { Switch } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type React from 'react';\nimport { useState } from 'react';\nfunction WithOpener({\n  label,\n  children,\n}: {\n  label: string;\n  children: (open: boolean, setOpen: (open: boolean) => void) => React.ReactNode;\n}) {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button onClick={() => setOpen(true)} style={{ marginTop: 16 }}>\n        {label}\n      </Button>\n      {children(open, setOpen)}\n    </>\n  );\n}\nconst Properties = () => (\n  <div style={{ display: 'grid', gap: 12 }}>\n    <Input label=\"Name\" defaultValue=\"Hero banner\" />\n    <Input label=\"Width\" defaultValue=\"1200\" suffix=\"px\" />\n    <Switch label=\"Visible on mobile\" defaultChecked />\n  </div>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof FloatingPanel>,\n    'title' | 'children' | 'defaultMinimized' | 'placement'\n  > = {\n    title: 'Properties',\n    children: <Properties />,\n    defaultMinimized: true,\n    placement: 'bottom-start',\n  };\n  return (\n    <WithOpener label=\"Open properties\">\n      {(open, setOpen) => (\n        <FloatingPanel {...args} open={open} onOpenChange={setOpen} />\n      )}\n    </WithOpener>\n  );\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--floating-panel-bar-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--floating-panel-padding",
+      "fallback": "var(--space-4)"
+    },
+    {
+      "name": "--floating-panel-radius",
+      "fallback": "var(--radius-lg-token, 12px)"
+    },
+    {
+      "name": "--floating-panel-shadow",
+      "fallback": "var(--shadow-2)"
+    },
+    {
+      "name": "--floating-panel-z",
+      "fallback": "var(--z-overlay)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "An editor with a loose properties panel the person can drag and minimize.",
+      "A video call where the person's own camera sits in a small panel that moves around the screen.",
+      "A help panel that opens over the page without blocking the rest and remembers where it was left."
+    ],
+    "runs": []
+  }
+}

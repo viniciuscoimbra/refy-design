@@ -1,0 +1,9 @@
+{
+  "family": "JsonTreeView",
+  "prompts": [
+    "A webhook event detail screen that shows the received JSON and a way to copy the path of a field.",
+    "A debugging panel that shows an API response as a tree with the first two levels open.",
+    "The advanced settings of an integration where the person picks a field from a sample JSON to map."
+  ],
+  "runs": []
+}

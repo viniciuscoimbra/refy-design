@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.28.0",
-  "sourceSha256": "6e3281e9dfe2333dcf6f85e4811d88ff78f81736ef401833cac2f249121cb446",
+  "packageVersion": "1.29.0",
+  "sourceSha256": "eda5dc813adce1db010d1e3c5e0a768e7571b2067aaf3717ea4e34d62a25e716",
   "collections": [
     {
       "id": "core",
@@ -14,7 +14,7 @@
         "fundação",
         "interface"
       ],
-      "count": 114
+      "count": 115
     },
     {
       "id": "media",
@@ -95,7 +95,7 @@
         "colaboração",
         "equipe"
       ],
-      "count": 19
+      "count": 20
     },
     {
       "id": "commerce",
@@ -549,6 +549,11 @@
     "--figure-caption-size",
     "--figure-radius",
     "--figure-scroll-width",
+    "--floating-panel-bar-background",
+    "--floating-panel-padding",
+    "--floating-panel-radius",
+    "--floating-panel-shadow",
+    "--floating-panel-z",
     "--focus-ring",
     "--font-body",
     "--font-brand",
@@ -4565,6 +4570,75 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/TreeView.json"
+    },
+    {
+      "id": "JsonTreeView",
+      "label": "JsonTreeView",
+      "level": "Organismos",
+      "area": "data",
+      "storyId": "components-organisms-jsontreeview--padrao",
+      "collections": [
+        "operations"
+      ],
+      "maturity": "experimental",
+      "publicName": "JsonTreeView",
+      "description": "A JSON value as a tree that opens and closes, as in the inspectors of developer tools: key and value on each row with the color of the type, counts for objects and lists, the TreeView keyboard, and a bar with the path of the chosen item in JavaScript or JSON Pointer and a button to copy it.",
+      "usage": [],
+      "howToUse": [
+        "Use it to inspect a JSON value: a webhook payload, an API response, a configuration. Pass `data` and `label` for screen readers; `rootName` is the start of the path (`event` gives `event.order.items[0]`).",
+        "`defaultExpandDepth` sets how many levels start open (1 by default). Empty objects and lists show `{}` and `[]` and do not open.",
+        "The bar on top shows the path of the chosen item and copies it: `pathFormat=\"js\"` writes `event.order.customer[\"tax-id\"]`, with brackets where the key is not a plain name; `pathFormat=\"pointer\"` writes the JSON Pointer `/order/customer/tax-id`. `onSelect` gets the path and the whole value, even when the row cuts a long text at `maxStringLength`.",
+        "On mobile the package does not copy by itself: pass `onCopy` and copy there (for example with expo-clipboard); without it the copy button does not show. On the web `onCopy` is called after the path is in the clipboard.",
+        "`showPath={false}` hides the bar, for when the app shows the chosen value elsewhere."
+      ],
+      "alternatives": [
+        "Folders and files, or any tree that is not JSON: TreeView.",
+        "A few fields to read, not to explore: KeyValueList.",
+        "Raw JSON to read or copy whole: CodeBlock."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Um valor JSON como árvore que abre e fecha, como nos inspetores das ferramentas de desenvolvimento: chave e valor em cada linha com a cor do tipo, contagem em objeto e lista, o teclado do TreeView e uma barra com o caminho do item escolhido em JavaScript ou JSON Pointer e um botão para copiá-lo.",
+          "alternatives": [
+            "Pastas e arquivos, ou qualquer árvore que não seja JSON: TreeView.",
+            "Poucos campos para ler, não para explorar: KeyValueList.",
+            "JSON cru para ler ou copiar inteiro: CodeBlock."
+          ]
+        },
+        "es": {
+          "description": "Un valor JSON como árbol que se abre y se cierra, como en los inspectores de las herramientas de desarrollo: clave y valor en cada fila con el color del tipo, cantidad en objetos y listas, el teclado de TreeView y una barra con la ruta del elemento elegido en JavaScript o JSON Pointer y un botón para copiarla.",
+          "alternatives": [
+            "Carpetas y archivos, o cualquier árbol que no sea JSON: TreeView.",
+            "Pocos campos para leer, no para explorar: KeyValueList.",
+            "JSON crudo para leer o copiar entero: CodeBlock."
+          ]
+        }
+      },
+      "composition": [
+        "TreeView"
+      ],
+      "hooks": [
+        "--border",
+        "--button-height-sm",
+        "--control-disabled-opacity",
+        "--control-focus-outline",
+        "--font-mono",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--interface-detail-font",
+        "--ok-ink",
+        "--primary-ink",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--surface",
+        "--surface-2",
+        "--surface-container-high",
+        "--text-xs"
+      ],
+      "mobile": "igual",
+      "document": "components/JsonTreeView.json"
     },
     {
       "id": "Masonry",
@@ -10252,6 +10326,82 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/Drawer.json"
+    },
+    {
+      "id": "FloatingPanel",
+      "label": "FloatingPanel",
+      "level": "Organismos",
+      "area": "feedback",
+      "storyId": "components-organisms-floatingpanel--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "experimental",
+      "publicName": "FloatingPanel",
+      "description": "Loose window over the page, as in design tools and video calls: drag by the title, resize by the corner, minimize and close; a non-modal dialog that does not trap focus, with a Move and resize menu (ready spots, larger, smaller, arrow keys) for people who do not drag. Web only.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a window that stays on top while the person keeps working on the page: properties of the selected item, a small video call, help. Pass `title` and the content as `children`. It is a non-modal dialog: focus is not trapped, and the rest of the page keeps working.",
+        "The title bar drags the panel and the corner resizes it; it always stays inside the browser window, also when the window shrinks. `placement` says where it first appears (`bottom-end` by default), and `position` and `size` with their `on…Change` keep it where the person left it.",
+        "People who do not drag use the Move and resize menu in the bar: ready spots (corners and center), Larger and Smaller, or Move and Resize with the arrow keys.",
+        "Minimize leaves only the title bar. Close and `Escape` call `onOpenChange(false)`; focus goes back to where it was before the panel opened. Turn them off with `minimizable={false}` and `closable={false}`.",
+        "FloatingPanel is web only: on the native phone app there is no loose window; use Drawer or a bottom sheet."
+      ],
+      "alternatives": [
+        "A task that must be finished or cancelled before going on: Modal.",
+        "A side panel that pushes or covers the page edge: Drawer.",
+        "A few options tied to a button: Popover."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Janela solta sobre a página, como em ferramentas de design e chamadas de vídeo: arrasta pelo título, redimensiona pelo canto, minimiza e fecha; um diálogo não modal que não prende o foco, com o menu Mover e redimensionar (lugares prontos, maior, menor, setas) para quem não arrasta. Só web.",
+          "alternatives": [
+            "Uma tarefa que precisa ser terminada ou cancelada antes de seguir: Modal.",
+            "Um painel lateral que empurra ou cobre a borda da página: Drawer.",
+            "Poucas opções ligadas a um botão: Popover."
+          ]
+        },
+        "es": {
+          "description": "Ventana suelta sobre la página, como en herramientas de diseño y videollamadas: se arrastra por el título, cambia de tamaño por la esquina, se minimiza y se cierra; un diálogo no modal que no atrapa el foco, con el menú Mover y cambiar el tamaño (lugares listos, más grande, más pequeño, flechas) para quien no arrastra. Solo web.",
+          "alternatives": [
+            "Una tarea que hay que terminar o cancelar antes de seguir: Modal.",
+            "Un panel lateral que empuja o cubre el borde de la página: Drawer.",
+            "Pocas opciones ligadas a un botón: Popover."
+          ]
+        }
+      },
+      "composition": [
+        "IconButton",
+        "Menu"
+      ],
+      "hooks": [
+        "--border",
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--floating-panel-bar-background",
+        "--floating-panel-padding",
+        "--floating-panel-radius",
+        "--floating-panel-shadow",
+        "--floating-panel-z",
+        "--ink-1",
+        "--ink-4",
+        "--leading-snug",
+        "--primary-ink",
+        "--radius-lg-token",
+        "--shadow-2",
+        "--space-1",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--surface-2",
+        "--surface-border-width",
+        "--text-sm",
+        "--weight-semi",
+        "--z-overlay"
+      ],
+      "mobile": "so-web",
+      "document": "components/FloatingPanel.json"
     },
     {
       "id": "Command",

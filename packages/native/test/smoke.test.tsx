@@ -2648,10 +2648,10 @@ test("DateInput confere a data por partes, aceita colar e não apaga o que se di
   act(() => { tree.unmount(); });
 });
 
-test("a conta do Timer, do DateInput e do SignaturePad é a mesma da web", () => {
+test("a conta do Timer, do DateInput, do SignaturePad e do JsonTreeView é a mesma da web", () => {
   const { readFileSync } = require("node:fs");
   const { join } = require("node:path");
-  for (const [mine, web] of [["timerClock", "Timer/timerClock"], ["dateParts", "DateInput/dateParts"], ["signature", "SignaturePad/signature"]]) {
+  for (const [mine, web] of [["timerClock", "Timer/timerClock"], ["dateParts", "DateInput/dateParts"], ["signature", "SignaturePad/signature"], ["jsonTree", "JsonTreeView/jsonTree"]]) {
     expect(readFileSync(join(__dirname, `../src/pure/${mine}.ts`), "utf8")).toBe(readFileSync(join(__dirname, `../../../src/components/${web}.ts`), "utf8"));
   }
 });
@@ -2707,5 +2707,38 @@ test("Input copiável mostra Copiado por 2 s e avisa o leitor de tela", () => {
   act(() => { jest.advanceTimersByTime(600); });
   expect(visible()).toBe(false);
   act(() => { tree.unmount(); });
+  jest.useRealTimers();
+});
+
+test("JsonTreeView mostra chave e valor, abre o primeiro nível e copia o caminho com onCopy", () => {
+  jest.useFakeTimers();
+  const { JsonTreeView } = require("../src");
+  const { AccessibilityInfo } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  const picked: [string, unknown][] = [];
+  const copied: string[] = [];
+  const data = { order: { number: 1187, "tax-id": null, items: [{ sku: "TS-001" }] }, tags: [], "a.b": "x" };
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><JsonTreeView label="Pedido" data={data} rootName="event" onSelect={(p: string, v: unknown) => picked.push([p, v])} onCopy={(p: string) => copied.push(p)} /></RefyProvider>); });
+  const rows = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && typeof n.props.accessibilityLabel === "string" && n.props.accessibilityLabel.includes("nível"));
+  const row = (start: string) => rows().find((n) => n.props.accessibilityLabel.startsWith(start))!;
+  expect(rows().map((n) => n.props.accessibilityLabel)).toEqual([
+    "order, {3 chaves}, nível 1, 1 de 3",
+    "number, 1187, nível 2, 1 de 3",
+    "tax-id, null, nível 2, 2 de 3",
+    "items, [1 item], nível 2, 3 de 3",
+    "tags, [], nível 1, 2 de 3",
+    "a.b, \"x\", nível 1, 3 de 3",
+  ]);
+  act(() => { row("tax-id").props.onClick({}); });
+  expect(picked[picked.length - 1]).toEqual(["event.order[\"tax-id\"]", null]);
+  act(() => { row("a.b").props.onClick({}); });
+  expect(picked[picked.length - 1]).toEqual(["event[\"a.b\"]", "x"]);
+  const copy = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button" && !String(n.props.accessibilityLabel ?? "").includes("nível"));
+  act(() => { copy().props.onClick({}); });
+  expect(copied).toEqual(["event[\"a.b\"]"]);
+  expect(announce).toHaveBeenLastCalledWith("Caminho event[\"a.b\"] copiado");
+  act(() => { tree.unmount(); });
+  announce.mockRestore();
   jest.useRealTimers();
 });

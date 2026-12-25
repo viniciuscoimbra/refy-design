@@ -1,0 +1,9 @@
+{
+  "family": "FloatingPanel",
+  "prompts": [
+    "An editor with a loose properties panel the person can drag and minimize.",
+    "A video call where the person's own camera sits in a small panel that moves around the screen.",
+    "A help panel that opens over the page without blocking the rest and remembers where it was left."
+  ],
+  "runs": []
+}

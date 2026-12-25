@@ -14,7 +14,7 @@ interface ShowcaseText {
   grid: { label: string; items: string[] };
   flip: { label: string; all: string; kitchen: string; room: string };
   numbers: { label: string; items: [string, number][] };
-  marquee: { label: string; words: string[] };
+  marquee: { label: string; words: string[]; pause: string; play: string };
   schemes: { label: string; play: string; standard: string; expressive: string };
   lightbox: { label: string; open: (name: string) => string; close: string };
   slideshow: { label: string; previous: string; next: string; of: string };
@@ -29,7 +29,7 @@ export const showcaseText: Record<MotionLocale, ShowcaseText> = {
     grid: { label: "Grade em sequência e cartão que inclina", items: ["Caneca", "Manta", "Bule", "Luminária", "Vaso", "Neon"] },
     flip: { label: "Filtro com FLIP", all: "Tudo", kitchen: "Cozinha", room: "Sala" },
     numbers: { label: "Números que contam", items: [["componentes", 170], ["temas", 6], ["idiomas", 3]] },
-    marquee: { label: "Faixa em loop", words: ["Web", "Mobile", "A2UI", "MCP", "Tema por arquivo", "Acessível"] },
+    marquee: { label: "Faixa em loop", words: ["Web", "Mobile", "A2UI", "MCP", "Tema por arquivo", "Acessível"], pause: "Pausar a faixa", play: "Tocar a faixa" },
     schemes: { label: "Standard e expressive", play: "Mover", standard: "standard", expressive: "expressive" },
     lightbox: { label: "Grade que abre em tela cheia", open: (name) => `Abrir ${name}`, close: "Fechar" },
     slideshow: { label: "Slideshow com cortina", previous: "Foto anterior", next: "Próxima foto", of: "de" },
@@ -42,7 +42,7 @@ export const showcaseText: Record<MotionLocale, ShowcaseText> = {
     grid: { label: "Staggered grid and tilting card", items: ["Mug", "Blanket", "Teapot", "Lamp", "Vase", "Neon"] },
     flip: { label: "Filter with FLIP", all: "All", kitchen: "Kitchen", room: "Living room" },
     numbers: { label: "Counting numbers", items: [["components", 170], ["themes", 6], ["languages", 3]] },
-    marquee: { label: "Looping strip", words: ["Web", "Mobile", "A2UI", "MCP", "One theme file", "Accessible"] },
+    marquee: { label: "Looping strip", words: ["Web", "Mobile", "A2UI", "MCP", "One theme file", "Accessible"], pause: "Pause the strip", play: "Play the strip" },
     schemes: { label: "Standard and expressive", play: "Move", standard: "standard", expressive: "expressive" },
     lightbox: { label: "Grid that opens full screen", open: (name) => `Open ${name}`, close: "Close" },
     slideshow: { label: "Slideshow with a curtain", previous: "Previous photo", next: "Next photo", of: "of" },
@@ -55,7 +55,7 @@ export const showcaseText: Record<MotionLocale, ShowcaseText> = {
     grid: { label: "Cuadrícula en secuencia y tarjeta que se inclina", items: ["Taza", "Manta", "Tetera", "Lámpara", "Florero", "Neón"] },
     flip: { label: "Filtro con FLIP", all: "Todo", kitchen: "Cocina", room: "Sala" },
     numbers: { label: "Números que cuentan", items: [["componentes", 170], ["temas", 6], ["idiomas", 3]] },
-    marquee: { label: "Franja en bucle", words: ["Web", "Mobile", "A2UI", "MCP", "Tema en un archivo", "Accesible"] },
+    marquee: { label: "Franja en bucle", words: ["Web", "Mobile", "A2UI", "MCP", "Tema en un archivo", "Accesible"], pause: "Pausar la franja", play: "Reproducir la franja" },
     schemes: { label: "Standard y expressive", play: "Mover", standard: "standard", expressive: "expressive" },
     lightbox: { label: "Cuadrícula que se abre en pantalla completa", open: (name) => `Abrir ${name}`, close: "Cerrar" },
     slideshow: { label: "Slideshow con cortina", previous: "Foto anterior", next: "Foto siguiente", of: "de" },
@@ -440,7 +440,7 @@ export function MotionShowcase({ locale }: { locale: MotionLocale }) {
 
       <Demo id="marquee" label={t.marquee.label} again={t.again}>
         {() => (
-          <Marquee duration={18}>
+          <Marquee duration={18} pauseLabel={t.marquee.pause} playLabel={t.marquee.play}>
             {t.marquee.words.map((word) => (
               <span key={word} className={styles.marqueeWord}>
                 {word}

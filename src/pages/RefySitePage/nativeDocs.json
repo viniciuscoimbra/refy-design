@@ -5019,6 +5019,68 @@
     "example": "<Item title=\"Proposta · v2\" description=\"Documento duplo\" onClick={() => {}} />",
     "section": "Item / ConnectorCard"
   },
+  "JsonTreeView": {
+    "byType": false,
+    "props": [
+      {
+        "name": "data",
+        "type": "JsonValue",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultExpandDepth",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "maxStringLength",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onCopy",
+        "type": "((path: string) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSelect",
+        "type": "((path: string, value: JsonValue) => void)",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "pathFormat",
+        "type": "JsonPathFormat",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "rootName",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "showPath",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "example": null,
+    "section": null
+  },
   "KanbanBoard": {
     "byType": false,
     "props": [

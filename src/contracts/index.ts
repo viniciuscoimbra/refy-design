@@ -111,3 +111,5 @@ export type { PropertyPickerType, PropertyPickerTone, PropertyPickerOption, Prop
 export type { DeliveryStageId, DeliveryStage, DeliveryTrackerStatus, DeliveryEta, DeliveryCoordinate, DeliveryMapData, DeliveryMarker, DeliveryTrackerCoreProps } from "./delivery-tracker";
 export type { WeekCalendarTone, WeekCalendarDate, WeekCalendarEvent, WeekCalendarChange, WeekCalendarSlot, WeekCalendarCoreProps } from "./week-calendar";
 export type { GuestCategoryId, GuestCounts, GuestCategory, GuestPickerCoreProps } from "./guest-picker";
+export type { JsonValue, JsonPathFormat, JsonTreeViewCoreProps } from "./json-tree-view";
+export type { FloatingPanelPosition, FloatingPanelSize, FloatingPanelPlacement, FloatingPanelCoreProps } from "./floating-panel";

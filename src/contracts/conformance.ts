@@ -39,6 +39,8 @@ import type { CountdownProps } from "../components/Countdown/Countdown";
 import type { TimerProps } from "../components/Timer/Timer";
 import type { DateInputProps } from "../components/DateInput/DateInput";
 import type { SignaturePadProps } from "../components/SignaturePad/SignaturePad";
+import type { JsonTreeViewProps } from "../components/JsonTreeView/JsonTreeView";
+import type { FloatingPanelProps } from "../components/FloatingPanel/FloatingPanel";
 import type { SiteHeaderProps } from "../components/SiteHeader/SiteHeader";
 import type { UptimeBarProps } from "../components/UptimeBar/UptimeBar";
 import type { BottomNavProps } from "../components/BottomNav/BottomNav";
@@ -441,6 +443,8 @@ export type ContractConformance = [
   Expect<Equal<Pick<TimerProps, keyof C.TimerCoreProps>, C.TimerCoreProps>>,
   Expect<Equal<Pick<DateInputProps, keyof C.DateInputCoreProps>, C.DateInputCoreProps>>,
   Expect<Equal<Pick<SignaturePadProps, keyof C.SignaturePadCoreProps>, C.SignaturePadCoreProps>>,
+  Expect<Equal<Pick<JsonTreeViewProps, keyof C.JsonTreeViewCoreProps>, C.JsonTreeViewCoreProps>>,
+  Expect<Equal<Pick<FloatingPanelProps, keyof C.FloatingPanelCoreProps>, C.FloatingPanelCoreProps>>,
   Expect<Equal<Pick<SiteHeaderProps, keyof C.SiteHeaderCoreProps>, C.SiteHeaderCoreProps>>,
   Expect<Equal<Pick<UptimeBarProps, keyof C.UptimeBarCoreProps>, C.UptimeBarCoreProps>>,
   Expect<Equal<Pick<BottomNavProps, keyof C.BottomNavCoreProps>, C.BottomNavCoreProps>>,

@@ -3170,6 +3170,31 @@ Choose something else:
 |---|---|
 | `Tab` | With `modal`, moves only inside the panel. Without it, the page behind joins the order. |
 | `Escape` | Closes the panel and returns focus to where it was. |
+#### FloatingPanel
+
+[API and examples](../ai/components/FloatingPanel.json)
+
+How to use:
+
+- Use it for a window that stays on top while the person keeps working on the page: properties of the selected item, a small video call, help. Pass `title` and the content as `children`. It is a non-modal dialog: focus is not trapped, and the rest of the page keeps working.
+- The title bar drags the panel and the corner resizes it; it always stays inside the browser window, also when the window shrinks. `placement` says where it first appears (`bottom-end` by default), and `position` and `size` with their `on…Change` keep it where the person left it.
+- People who do not drag use the Move and resize menu in the bar: ready spots (corners and center), Larger and Smaller, or Move and Resize with the arrow keys.
+- Minimize leaves only the title bar. Close and `Escape` call `onOpenChange(false)`; focus goes back to where it was before the panel opened. Turn them off with `minimizable={false}` and `closable={false}`.
+- FloatingPanel is web only: on the native phone app there is no loose window; use Drawer or a bottom sheet.
+
+Choose something else:
+
+- A task that must be finished or cancelled before going on: Modal.
+- A side panel that pushes or covers the page edge: Drawer.
+- A few options tied to a button: Popover.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves between the bar buttons and the content. |
+| `Escape` | Closes the panel (when `closable`); during Move or Resize, goes back to where it was. |
+| `↑` `↓` `←` `→` | During Move, move the panel 16 px; during Resize, change width and height. With `Shift`, 64 px. |
+| `Enter` | Finishes Move or Resize. |
+
 #### Command
 
 [API and examples](../ai/components/Command.json)
@@ -3444,6 +3469,32 @@ Choose something else:
 | `Enter` / `Space` | Selects the item. |
 | `*` | Opens every folder at the same level. |
 | Letters | Goes to the next item whose name starts with them. |
+
+#### JsonTreeView
+
+[API and examples](../ai/components/JsonTreeView.json)
+
+How to use:
+
+- Use it to inspect a JSON value: a webhook payload, an API response, a configuration. Pass `data` and `label` for screen readers; `rootName` is the start of the path (`event` gives `event.order.items[0]`).
+- `defaultExpandDepth` sets how many levels start open (1 by default). Empty objects and lists show `{}` and `[]` and do not open.
+- The bar on top shows the path of the chosen item and copies it: `pathFormat="js"` writes `event.order.customer["tax-id"]`, with brackets where the key is not a plain name; `pathFormat="pointer"` writes the JSON Pointer `/order/customer/tax-id`. `onSelect` gets the path and the whole value, even when the row cuts a long text at `maxStringLength`.
+- On mobile the package does not copy by itself: pass `onCopy` and copy there (for example with expo-clipboard); without it the copy button does not show. On the web `onCopy` is called after the path is in the clipboard.
+- `showPath={false}` hides the bar, for when the app shows the chosen value elsewhere.
+
+Choose something else:
+
+- Folders and files, or any tree that is not JSON: TreeView.
+- A few fields to read, not to explore: KeyValueList.
+- Raw JSON to read or copy whole: CodeBlock.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the tree, onto the chosen item, then to the copy button. |
+| `↑` `↓` | Moves to the item above or below. |
+| `→` | Opens a closed object or list; in an open one, goes to its first item. |
+| `←` | Closes an open object or list; otherwise goes to its parent. |
+| `Enter` / `Space` | Chooses the item and shows its path. |
 
 #### VirtualList
 

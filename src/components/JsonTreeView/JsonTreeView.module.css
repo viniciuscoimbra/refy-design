@@ -1,0 +1,84 @@
+.root {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  /* A prévia do valor mede pela largura da árvore, não da janela. */
+  container-type: inline-size;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.pathLabel {
+  flex: none;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-1);
+  font-family: var(--interface-detail-font, var(--font-mono));
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.empty { color: var(--ink-3); font-family: inherit; }
+
+.copy {
+  flex: none;
+  min-height: var(--button-height-sm);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+.copy:hover:not(:disabled) { background: var(--surface-container-high); }
+.copy:focus-visible { outline: var(--control-focus-outline, 2px solid var(--primary-ink)); outline-offset: 2px; }
+.copy:disabled { cursor: default; opacity: var(--control-disabled-opacity, 0.5); }
+.copy[data-copied] { color: var(--ok-ink); }
+
+.glyph {
+  display: inline-block;
+  min-width: 2ch;
+  color: var(--ink-3);
+  font-family: var(--interface-detail-font, var(--font-mono));
+  font-size: var(--text-xs);
+  text-align: center;
+}
+.glyph[data-kind="object"],
+.glyph[data-kind="array"] { color: var(--primary-ink); }
+
+.value {
+  display: inline-block;
+  max-width: 55cqi;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.value[data-kind="string"] { color: var(--ok-ink); }
+.value[data-kind="number"] { color: var(--primary-ink); }
+.value[data-kind="boolean"],
+.value[data-kind="null"] { color: var(--ink-2); font-style: italic; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

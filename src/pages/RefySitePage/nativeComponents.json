@@ -78,6 +78,7 @@
   "InstallmentPicker",
   "IntentComposer",
   "Item",
+  "JsonTreeView",
   "KanbanBoard",
   "KanbanCard",
   "KeyValueEditor",
