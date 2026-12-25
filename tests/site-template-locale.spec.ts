@@ -68,6 +68,9 @@ for (const [path, expected] of [
   ["templates/deploy-01", ["Deploy 4f2a9c1", "shop-web · Produção", "Detalhes do deploy", "13 de jan. de 2027, 14:02", "Etapas", "Clonar repositório", "Log do build", "Variáveis de ambiente"]],
   ["templates/issue-01", ["Total do carrinho demora a mudar depois do cupom", "Propriedades da issue", "Em andamento", "Prioridade", "Alta", "Bug, Celular", "Descrição", "Passos", "Atividade", "Consigo ver numa conexão lenta."]],
   ["templates/team-chat-01", ["Canais", "Revisões, críticas e o novo checkout", "Novas mensagens", "não lidas", "Mensagem para #design", "Ficou ótimo. Dá para testar um total maior no celular?", "Enviar"]],
+  // Lote 9. Datas fixas no template, no fuso de São Paulo.
+  ["templates/contract-01", ["Contrato de aluguel", "Assinar contrato", "Resumo", "Aluguel mensal", /R\$\s2\.800,00/, "1 de fevereiro de 2027", "Texto completo", "Li o texto completo e concordo"]],
+  ["templates/focus-01", ["Foco", "0 sessões hoje", "Sessão", "Duração", "Pular para a pausa", "Hoje", "Revisar o texto do onboarding"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

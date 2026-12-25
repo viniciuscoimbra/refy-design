@@ -6,6 +6,15 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.28.0] - 2026-12-25
+
+Móvil: `@refy-design/mobile` sigue en 1.15.0 y `@refy-design/a2ui` en 0.5.0; las dos plantillas son solo web.
+
+### Añadido
+
+- Plantilla `contract-01` (Firmar contrato): resumen del contrato de alquiler, el texto completo en un recuadro con desplazamiento, la confirmación de lectura, el `SignaturePad` dibujado o escrito y un botón Firmar que dice lo que falta; después de firmar, el recibo con fecha y hora.
+- Plantilla `focus-01` (Foco): foco o pausa y la duración en `Segmented`, un `Timer` en cuenta regresiva y la lista del día al lado; el fin del foco cuenta la sesión y cambia a la pausa. En el teléfono, la lista queda debajo del temporizador.
+
 ## [1.27.0] - 2026-12-25
 
 Móvil: `@refy-design/mobile` sigue en 1.15.0 y `@refy-design/a2ui` en 0.5.0.

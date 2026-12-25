@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.27.0",
-  "sourceSha256": "be38c1282f16279b0691dfb09b1184aaf9c8e11f406c730884e36fd83107f68f",
+  "packageVersion": "1.28.0",
+  "sourceSha256": "6e3281e9dfe2333dcf6f85e4811d88ff78f81736ef401833cac2f249121cb446",
   "collections": [
     {
       "id": "core",
@@ -15885,6 +15885,72 @@
       },
       "url": "https://refy.design/templates/pix-receipt-01",
       "document": "templates/pix-receipt-01.json"
+    },
+    {
+      "id": "contract-01",
+      "title": "Sign lease",
+      "description": "Signing a lease: the summary with address, rent and start on top, the full text in a box that scrolls, the confirmation that the person read it and the signature drawn or typed. The Sign button stays enabled and says what is missing; after signing, the receipt shows date and time.",
+      "category": "account",
+      "featured": false,
+      "families": [
+        "KeyValueList",
+        "Checkbox",
+        "SignaturePad",
+        "Callout",
+        "Button"
+      ],
+      "pieces": [
+        "KeyValueList",
+        "Checkbox",
+        "SignaturePad",
+        "Callout",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Assinar contrato",
+          "description": "Assinar um contrato de aluguel: o resumo com endereço, valor e início no topo, o texto inteiro numa caixa que rola, a confirmação de que leu e a assinatura desenhada ou digitada. O botão Assinar fica sempre ativo e diz o que falta; depois de assinar, aparece o recibo com data e hora."
+        },
+        "es": {
+          "title": "Firmar contrato",
+          "description": "Firmar un contrato de alquiler: el resumen con dirección, monto e inicio arriba, el texto completo en un recuadro con desplazamiento, la confirmación de lectura y la firma dibujada o escrita. El botón Firmar queda siempre activo y dice lo que falta; después de firmar, aparece el recibo con fecha y hora."
+        }
+      },
+      "url": "https://refy.design/templates/contract-01",
+      "document": "templates/contract-01.json"
+    },
+    {
+      "id": "focus-01",
+      "title": "Focus",
+      "description": "Focus session: pick focus or break and the length, start the timer and keep the day's list beside it. When a focus ends it counts the session and suggests the break; when the break ends it goes back to focus. On a phone the list goes under the timer.",
+      "category": "productivity",
+      "featured": false,
+      "families": [
+        "Timer",
+        "Segmented",
+        "Badge",
+        "Checkbox",
+        "Button"
+      ],
+      "pieces": [
+        "Timer",
+        "Segmented",
+        "Badge",
+        "Checkbox",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Foco",
+          "description": "Sessão de foco: escolha foco ou pausa e a duração, comece o timer e deixe a lista do dia ao lado. Quando o foco acaba, conta a sessão e sugere a pausa; quando a pausa acaba, volta ao foco. No celular a lista fica embaixo do timer."
+        },
+        "es": {
+          "title": "Foco",
+          "description": "Sesión de foco: elige foco o pausa y la duración, inicia el temporizador y deja la lista del día al lado. Cuando termina el foco, cuenta la sesión y sugiere la pausa; cuando termina la pausa, vuelve al foco. En el teléfono la lista queda debajo del temporizador."
+        }
+      },
+      "url": "https://refy.design/templates/focus-01",
+      "document": "templates/focus-01.json"
     },
     {
       "id": "week-01",

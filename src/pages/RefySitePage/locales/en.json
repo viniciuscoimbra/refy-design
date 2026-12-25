@@ -2467,5 +2467,9 @@
  "Tabela ou gráfico, qual gráfico responde cada pergunta, números alinhados, ordenação, as oito cores de série a 3:1 e o que o leitor de tela recebe.": "Table or chart, which chart answers each question, aligned numbers, sorting, the eight series colors at 3:1 and what screen readers get.",
  "Qual gráfico usar": "Which chart",
  "Tabela": "Table",
- "Cor das séries": "Series colors"
+ "Cor das séries": "Series colors",
+ "Assinar contrato": "Sign lease",
+ "Foco": "Focus",
+ "Assinar um contrato de aluguel: o resumo com endereço, valor e início no topo, o texto inteiro numa caixa que rola, a confirmação de que leu e a assinatura desenhada ou digitada. O botão Assinar fica sempre ativo e diz o que falta; depois de assinar, aparece o recibo com data e hora.": "Signing a lease: the summary with address, rent and start on top, the full text in a box that scrolls, the confirmation that the person read it and the signature drawn or typed. The Sign button stays enabled and says what is missing; after signing, the receipt shows date and time.",
+ "Sessão de foco: escolha foco ou pausa e a duração, comece o timer e deixe a lista do dia ao lado. Quando o foco acaba, conta a sessão e sugere a pausa; quando a pausa acaba, volta ao foco. No celular a lista fica embaixo do timer.": "Focus session: pick focus or break and the length, start the timer and keep the day's list beside it. When a focus ends it counts the session and suggests the break; when the break ends it goes back to focus. On a phone the list goes under the timer."
 }

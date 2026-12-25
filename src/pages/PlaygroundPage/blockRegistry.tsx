@@ -91,6 +91,12 @@ import pixCSS from "../../blocks/PixBlock.module.css?raw";
 import { PixReceiptBlock } from "../../blocks/PixReceiptBlock";
 import pixReceipt from "../../blocks/PixReceiptBlock.tsx?raw";
 import pixReceiptCSS from "../../blocks/PixReceiptBlock.module.css?raw";
+import { ContractBlock } from "../../blocks/ContractBlock";
+import contract from "../../blocks/ContractBlock.tsx?raw";
+import contractCSS from "../../blocks/ContractBlock.module.css?raw";
+import { FocusBlock } from "../../blocks/FocusBlock";
+import focus from "../../blocks/FocusBlock.tsx?raw";
+import focusCSS from "../../blocks/FocusBlock.module.css?raw";
 import { WeekBlock } from "../../blocks/WeekBlock";
 import week from "../../blocks/WeekBlock.tsx?raw";
 import weekCSS from "../../blocks/WeekBlock.module.css?raw";
@@ -201,6 +207,8 @@ function recipe<P extends object>(
     "PixBlock",
     "MenuBlock",
     "PixReceiptBlock",
+    "ContractBlock",
+    "FocusBlock",
     "WeekBlock",
     "SpreadsheetBlock",
     "DeployBlock",
@@ -664,6 +672,24 @@ export const blockRegistry = [
       tr("Comprovante de Pix: confirmado, agendado ou em análise, com quem pagou e quem recebeu (nome, CPF mascarado e instituição), valor, descrição, o identificador EndToEndID com botão de copiar e data e hora com segundos no horário de Brasília. Só o botão Compartilhar, sem anúncios nem links."),
     composition: "Card · KeyValueList · Button",
     ...recipe(PixReceiptBlock, "PixReceiptBlock", {}, { "PixReceiptBlock.tsx": pixReceipt, "PixReceiptBlock.module.css": pixReceiptCSS }),
+  },
+  {
+    id: "contract-01",
+    title: tr("Assinar contrato"),
+    category: "account",
+    description:
+      tr("Assinar um contrato de aluguel: o resumo com endereço, valor e início no topo, o texto inteiro numa caixa que rola, a confirmação de que leu e a assinatura desenhada ou digitada. O botão Assinar fica sempre ativo e diz o que falta; depois de assinar, aparece o recibo com data e hora."),
+    composition: "KeyValueList · Checkbox · SignaturePad · Callout · Button",
+    ...recipe(ContractBlock, "ContractBlock", {}, { "ContractBlock.tsx": contract, "ContractBlock.module.css": contractCSS }),
+  },
+  {
+    id: "focus-01",
+    title: tr("Foco"),
+    category: "productivity",
+    description:
+      tr("Sessão de foco: escolha foco ou pausa e a duração, comece o timer e deixe a lista do dia ao lado. Quando o foco acaba, conta a sessão e sugere a pausa; quando a pausa acaba, volta ao foco. No celular a lista fica embaixo do timer."),
+    composition: "Timer · Segmented · Badge · Checkbox · Button",
+    ...recipe(FocusBlock, "FocusBlock", {}, { "FocusBlock.tsx": focus, "FocusBlock.module.css": focusCSS }),
   },
   {
     id: "week-01",

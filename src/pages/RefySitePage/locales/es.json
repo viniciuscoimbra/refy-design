@@ -2380,5 +2380,9 @@
  "Tabela ou gráfico, qual gráfico responde cada pergunta, números alinhados, ordenação, as oito cores de série a 3:1 e o que o leitor de tela recebe.": "Tabla o gráfico, qué gráfico responde cada pregunta, números alineados, orden, los ocho colores de serie a 3:1 y lo que recibe el lector de pantalla.",
  "Qual gráfico usar": "Qué gráfico usar",
  "Tabela": "Tabla",
- "Cor das séries": "Color de las series"
+ "Cor das séries": "Color de las series",
+ "Assinar contrato": "Firmar contrato",
+ "Foco": "Foco",
+ "Assinar um contrato de aluguel: o resumo com endereço, valor e início no topo, o texto inteiro numa caixa que rola, a confirmação de que leu e a assinatura desenhada ou digitada. O botão Assinar fica sempre ativo e diz o que falta; depois de assinar, aparece o recibo com data e hora.": "Firmar un contrato de alquiler: el resumen con dirección, monto e inicio arriba, el texto completo en un recuadro con desplazamiento, la confirmación de lectura y la firma dibujada o escrita. El botón Firmar queda siempre activo y dice lo que falta; después de firmar, aparece el recibo con fecha y hora.",
+ "Sessão de foco: escolha foco ou pausa e a duração, comece o timer e deixe a lista do dia ao lado. Quando o foco acaba, conta a sessão e sugere a pausa; quando a pausa acaba, volta ao foco. No celular a lista fica embaixo do timer.": "Sesión de foco: elige foco o pausa y la duración, inicia el temporizador y deja la lista del día al lado. Cuando termina el foco, cuenta la sesión y sugiere la pausa; cuando termina la pausa, vuelve al foco. En el teléfono la lista queda debajo del temporizador."
 }

@@ -6,6 +6,15 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.28.0] - 2026-12-25
+
+Celular: `@refy-design/mobile` continua na 1.15.0 e `@refy-design/a2ui` na 0.5.0; os dois templates são só da web.
+
+### Adicionado
+
+- Template `contract-01` (Assinar contrato): resumo do contrato de aluguel, o texto inteiro numa caixa que rola, a confirmação de leitura, o `SignaturePad` desenhado ou digitado e um botão Assinar que diz o que falta; depois de assinar, o recibo com data e hora.
+- Template `focus-01` (Foco): foco ou pausa e a duração em `Segmented`, um `Timer` em contagem regressiva e a lista do dia ao lado; o fim do foco conta a sessão e troca para a pausa. No celular, a lista fica embaixo do timer.
+
 ## [1.27.0] - 2026-12-25
 
 Celular: `@refy-design/mobile` continua na 1.15.0 e `@refy-design/a2ui` na 0.5.0.
