@@ -442,6 +442,7 @@ export const table = {
   perPageLabel: "Rows per page",
   filterBy: (label: string) => `Filter by ${label}`,
   selectAll: "Select all rows",
+  scrollRegion: "Table, scrolls sideways",
   selectRow: (label: string) => `Select ${label}`,
 };
 export const tableOfContents = {
@@ -956,6 +957,7 @@ export const signaturePad = {
 export const siteHeader = {
   menu: "Menu",
   navigation: "Main navigation",
+  skipToContent: "Skip to content",
 };
 export const uptimeBar = {
   label: "Uptime",

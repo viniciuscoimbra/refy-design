@@ -6,6 +6,29 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.27.0] - 2026-12-25
+
+Móvil: `@refy-design/mobile` sigue en 1.15.0 y `@refy-design/a2ui` en 0.5.0.
+
+### Añadido
+
+- `refy check` rechaza una página cuyo `index.html` declara un idioma que no es el inglés cuando ningún archivo monta `LocaleProvider` y hay en pantalla una pieza de refy con texto propio (`locale-missing`): las etiquetas y los nombres para lector de pantalla salían en inglés en una página en portugués.
+- `SiteHeader` incluye el enlace "Saltar al contenido" antes del encabezado, oculto hasta recibir foco, que lleva al elemento de `mainId` o al primer `<main>` (`skipLink={false}` lo desactiva). `refy check` rechaza un enlace de salto escrito a mano en un proyecto que usa `SiteHeader` (`skip-link-duplicate`): el hecho a mano quedaba encima de la marca y reprobaba el área táctil.
+- `CardHeader` y `EmptyState` aceptan `titleAs` (`h2`, `h3`, `h4`).
+
+### Cambiado
+
+- El conteo de `CardHeader` y el punto de `Badge` siguen la esquina de `Badge` (`--badge-radius`, luego `--control-group-radius`): en el tema por defecto el conteo era una píldora junto a etiquetas en rectángulo redondeado.
+- `ai/instructions.md` indica las piezas de la página de detalle de un registro en un panel: `Breadcrumb`, `PageHeader`, `KeyValueList` y `Table` para el historial, con `BarChart` para un valor por mes y `DateInput` para fechas.
+- `CardHeader` y `EmptyState` usan `h2` en el título por defecto (antes, `h3` y `h4` fijos), y el título nunca salta un nivel justo debajo del `h1` de la página. El aspecto no cambia.
+
+### Corregido
+
+- `Table` más ancha que su contenedor (`minTableWidth`) pasa a ser una región enfocable con nombre, y el teclado alcanza las columnas ocultas; antes, axe reportaba `scrollable-region-focusable`. Sin desplazamiento, no añade parada de foco.
+- La marca solo en texto en `SiteHeader` mantiene un área táctil de 24 px.
+- Un título o región que solo recibe foco por script (`tabIndex={-1}`, sin rol), como el `PageHeader` que recibe el foco tras cambiar de ruta, ya no dibuja el contorno de foco; antes, cada página de panel abría con una caja alrededor del título. Los controles y `role="alert"` mantienen el contorno.
+- `Card` dentro de una grilla o flex ya no crece más allá de su columna por contenido ancho: una `Table` con `minTableWidth` dentro de él se desplaza hacia el lado, como fuera. Un panel en un teléfono de 390 px abría con 604 px de ancho.
+
 ## [1.26.0] - 2026-12-25
 
 Móvil: `@refy-design/mobile` sigue en 1.15.0 y `@refy-design/a2ui` en 0.5.0; `Figure` es solo web.

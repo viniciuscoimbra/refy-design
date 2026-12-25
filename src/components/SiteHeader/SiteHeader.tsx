@@ -15,7 +15,12 @@ import styles from "./SiteHeader.module.css";
 export type { SiteHeaderAction, SiteHeaderLink, SiteHeaderTone };
 
 /** Props for the SiteHeader component. */
-export interface SiteHeaderProps extends SiteHeaderCoreProps, Omit<HTMLAttributes<HTMLElement>, "children"> {}
+export interface SiteHeaderProps extends SiteHeaderCoreProps, Omit<HTMLAttributes<HTMLElement>, "children"> {
+  /** Link "Skip to content" before the header, hidden until focused. It moves focus to the element with `mainId`, or to the first `<main>`. Default `true`; turn it off only if the page already has one. */
+  skipLink?: boolean;
+  /** Id of the main content the skip link jumps to. Without it, the first `<main>` on the page. */
+  mainId?: string;
+}
 
 const useIsoLayoutEffect = typeof window === "undefined" ? () => {} : useLayoutEffect;
 
@@ -38,7 +43,7 @@ function backgroundIsDark(node: HTMLElement): boolean {
  * cabeçalho mede o próprio fundo e mostra o logo feito para ele; sem esse, o outro vai sobre uma placa.
  */
 export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(function SiteHeader(
-  { logo, logoInverse, homeLabel, homeHref = "/", links, activeId, onNavigate, action, tone = "surface", sticky = false, className, ...rest },
+  { logo, logoInverse, homeLabel, homeHref = "/", links, activeId, onNavigate, action, tone = "surface", sticky = false, skipLink = true, mainId, className, ...rest },
   ref,
 ) {
   const m = useComponentMessages("siteHeader", enMessages.siteHeader);
@@ -103,8 +108,22 @@ export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(function Site
     </a>
   );
 
+  const skipToMain = (event: MouseEvent<HTMLAnchorElement>) => {
+    const target = (mainId ? document.getElementById(mainId) : null) ?? document.querySelector("main");
+    if (!target) return;
+    event.preventDefault();
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus();
+    target.scrollIntoView({ block: "start" });
+  };
+
   return (
     <>
+      {skipLink && (
+        <a className={styles.skip} href={mainId ? `#${mainId}` : "#main"} onClick={skipToMain}>
+          {m.skipToContent}
+        </a>
+      )}
       <header ref={setRefs} className={cn(styles.header, sticky && styles.sticky, className)} data-tone={tone} data-ink={dark ? "light" : "dark"} {...rest}>
         <div className={styles.bar}>
           <a href={homeHref} className={styles.home} aria-label={homeLabel} data-plate={plate}>

@@ -302,6 +302,7 @@ signaturePad: {
 siteHeader: {
   menu: "Menu",
   navigation: "Navegação principal",
+  skipToContent: "Pular para o conteúdo",
 },
 uptimeBar: {
   label: "Disponibilidade",
@@ -849,6 +850,7 @@ uptimeBar: {
     perPageLabel: "Registros por página",
     filterBy: (label: string) => `Filtrar por ${label}`,
     selectAll: "Selecionar todas as linhas",
+    scrollRegion: "Tabela, rola para o lado",
     selectRow: (label: string) => `Selecionar ${label}`,
   },
   tableOfContents: {

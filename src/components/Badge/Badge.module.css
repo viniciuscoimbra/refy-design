@@ -15,7 +15,9 @@
 .dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  /* O ponto segue o canto do Badge: tema de etiqueta quadrada ganha ponto quadrado; com o canto
+     padrão (maior que metade do ponto), ele continua redondo. */
+  border-radius: var(--badge-radius, var(--control-group-radius, var(--radius-pill)));
   background: currentColor;
   flex-shrink: 0;
 }

@@ -42,6 +42,19 @@
       "name": "SiteHeader",
       "props": [
         {
+          "name": "skipLink",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Link \"Skip to content\" before the header, hidden until focused. It moves focus to the element with `mainId`, or to the first `<main>`. Default `true`; turn it off only if the page already has one."
+        },
+        {
+          "name": "mainId",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the main content the skip link jumps to. Without it, the first `<main>` on the page."
+        },
+        {
           "name": "logo",
           "type": "ReactNode",
           "required": false,

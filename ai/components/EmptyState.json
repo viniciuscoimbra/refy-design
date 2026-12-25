@@ -61,6 +61,13 @@
           "description": "Dashed border around it, signaling absence. Default `true`."
         },
         {
+          "name": "titleAs",
+          "defaultValue": "\"h2\"",
+          "type": "\"h2\" | \"h3\" | \"h4\" | undefined",
+          "required": false,
+          "description": "Heading level of the title. Default `h2`, which never skips a level after the page `h1`."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,

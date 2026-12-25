@@ -1293,7 +1293,9 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "titleAs"
+    ],
     "example": "<CardHeader title=\"Padrão\" count=\"3\" description=\"Descrição curta\" action={<Button size=\"sm\" variant=\"ghost\">Ver</Button>} />",
     "section": "Card"
   },
@@ -3300,7 +3302,9 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "titleAs"
+    ],
     "example": "<EmptyState title=\"Seu espaço começa com um arquivo.\" message=\"Envie o primeiro arquivo ou importe uma pasta.\" action={<Button size=\"sm\">Abrir biblioteca</Button>} />",
     "section": "EmptyState"
   },

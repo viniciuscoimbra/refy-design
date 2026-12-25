@@ -14,6 +14,8 @@ export interface EmptyStateProps extends EmptyStateCoreProps {
   action?: ReactNode;
   /** Dashed border around it, signaling absence. Default `true`. */
   bordered?: boolean;
+  /** Heading level of the title. Default `h2`, which never skips a level after the page `h1`. */
+  titleAs?: "h2" | "h3" | "h4";
   className?: string;
 }
 
@@ -26,11 +28,11 @@ export interface EmptyStateProps extends EmptyStateCoreProps {
  *   <EmptyState icon={<SearchIcon />} title="Nenhuma issue corresponde"
  *     message="Tente remover filtros." action={<Button>Limpar filtros</Button>} />
  */
-export function EmptyState({ icon, title, message, action, bordered = true, className }: EmptyStateProps) {
+export function EmptyState({ icon, title, message, action, bordered = true, titleAs: Title = "h2", className }: EmptyStateProps) {
   return (
     <div className={cn(styles.empty, bordered && styles.bordered, className)}>
       {icon && <div className={styles.icon}>{icon}</div>}
-      <h4 className={styles.title}>{title}</h4>
+      <Title className={styles.title}>{title}</Title>
       {message && <p className={styles.message}>{message}</p>}
       {action && <div className={styles.action}>{action}</div>}
     </div>

@@ -34,6 +34,8 @@ export interface CardHeaderProps extends Omit<
   description?: ReactNode;
   /** Compact hierarchy for secondary headers; md keeps the default. */
   size?: "sm" | "md";
+  /** Heading level of the title. Default `h2`: an `h3` straight under the page `h1` skips a level and fails heading order. Use `h3` inside a section that already has its own `h2`. */
+  titleAs?: "h2" | "h3" | "h4";
 }
 
 /** Superfície-base do app. Caixa branca, borda fria, cantos suaves. */
@@ -72,6 +74,7 @@ export function CardHeader({
   icon,
   description,
   size = "md",
+  titleAs: Title = "h2",
   className,
   ...rest
 }: CardHeaderProps) {
@@ -87,11 +90,11 @@ export function CardHeader({
       )}
       {description != null ? (
         <div className={styles.headingContent}>
-          <h3 className={styles.title}>{title}</h3>
+          <Title className={styles.title}>{title}</Title>
           <p className={styles.description}>{description}</p>
         </div>
       ) : (
-        <h3 className={styles.title}>{title}</h3>
+        <Title className={styles.title}>{title}</Title>
       )}
       {count != null && <span className={styles.count}>{count}</span>}
       {action && <div className={styles.action}>{action}</div>}

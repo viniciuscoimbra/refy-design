@@ -41,6 +41,13 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* Título ou região que só recebe foco por script (tabIndex -1, sem papel) marca o ponto de leitura
+   depois de trocar de rota; não é controle. Com o contorno, toda página de painel abria com uma caixa
+   em volta do título (benchmark de 25/12, 3 de 5 sites). Aviso com role="alert" mantém o contorno. */
+:where([tabindex="-1"]:not(a, button, input, select, textarea, summary, [role]):focus) {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -457,3 +457,43 @@ test("literais estáticos equivalentes não contornam as regras por sintaxe", as
     rmSync(temp, { recursive: true, force: true });
   }
 });
+
+test("link de pular escrito à mão ao lado do SiteHeader é recusado; sem SiteHeader passa", async () => {
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-skip-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    const skip = '<a className="pular" href="#conteudo">Pular para o conteúdo</a>';
+    writeFileSync(join(temp, "Layout.tsx"), `import { SiteHeader } from "@refy-design/web";\nexport const Layout = () => <>${skip}<SiteHeader homeLabel="Início" links={[]} /><main id="conteudo" /></>;`);
+    const comHeader = await inspectFiles(temp, ["Layout.tsx"], catalog);
+    assert.equal(comHeader.findings.filter((f) => f.rule === "skip-link-duplicate").length, 1);
+    assert.equal(comHeader.passed, false);
+    writeFileSync(join(temp, "Layout.tsx"), `import { Button } from "@refy-design/web";\nexport const Layout = () => <>${skip}<Button>Ir</Button><main id="conteudo" /></>;`);
+    const semHeader = await inspectFiles(temp, ["Layout.tsx"], catalog);
+    assert.equal(semHeader.findings.filter((f) => f.rule === "skip-link-duplicate").length, 0);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("página em português com peça de texto e sem LocaleProvider é recusada; com ele, ou em inglês, passa", async () => {
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-locale-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    const page = 'import { Table } from "@refy-design/web";\nexport const P = () => <Table caption="Veículos" columns={[]} rows={[]} rowKey={() => ""} />;';
+    const main = 'import { LocaleProvider } from "@refy-design/web/locales/pt";\nexport const M = () => <LocaleProvider><div /></LocaleProvider>;';
+    writeFileSync(join(temp, "page.tsx"), page);
+    writeFileSync(join(temp, "main.tsx"), main);
+    writeFileSync(join(temp, "index.html"), '<!doctype html><html lang="pt-BR"><body></body></html>');
+    const rule = (r) => r.findings.filter((f) => f.rule === "locale-missing").length;
+    assert.equal(rule(await inspectFiles(temp, ["page.tsx"], catalog)), 1);
+    assert.equal(rule(await inspectFiles(temp, ["page.tsx", "main.tsx"], catalog)), 0);
+    writeFileSync(join(temp, "index.html"), '<!doctype html><html lang="en"><body></body></html>');
+    assert.equal(rule(await inspectFiles(temp, ["page.tsx"], catalog)), 0);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});

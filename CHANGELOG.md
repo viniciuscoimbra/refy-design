@@ -6,6 +6,29 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-25
+
+Mobile: `@refy-design/mobile` stays at 1.15.0 and `@refy-design/a2ui` at 0.5.0.
+
+### Added
+
+- `refy check` refuses a page whose `index.html` declares a language other than English when no file mounts `LocaleProvider` and a refy piece with its own text is on screen (`locale-missing`): the labels and screen reader names came out in English on a Portuguese page.
+- `SiteHeader` renders a "Skip to content" link before the header, hidden until focused, that moves focus to the element with `mainId` or to the first `<main>` (`skipLink={false}` turns it off). `refy check` refuses a hand-made skip link in a project that uses `SiteHeader` (`skip-link-duplicate`): the hand-made one sat over the logo and failed the touch target check.
+- `CardHeader` and `EmptyState` take `titleAs` (`h2`, `h3`, `h4`).
+
+### Changed
+
+- The `CardHeader` count and the `Badge` dot follow the `Badge` corner (`--badge-radius`, then `--control-group-radius`): in the default theme the count was a pill next to rounded-rectangle badges.
+- `ai/instructions.md` says the pieces of a record detail page in a dashboard: `Breadcrumb`, `PageHeader`, `KeyValueList` and `Table` for history, with `BarChart` for a value per month and `DateInput` for dates.
+- `CardHeader` and `EmptyState` title with `h2` by default (before, `h3` and `h4` fixed), so the title never skips a level right under the page `h1`. The look does not change.
+
+### Fixed
+
+- `Table` wider than its container (`minTableWidth`) becomes a focusable region with a name, so the keyboard reaches the hidden columns; before, axe reported `scrollable-region-focusable`. Without overflow it adds no tab stop.
+- `SiteHeader` brand in plain text keeps a 24 px touch target.
+- A title or region focused only by script (`tabIndex={-1}`, no role), such as the `PageHeader` that receives focus after a route change, no longer draws the focus outline; before, every dashboard page opened with a box around its title. Controls and `role="alert"` keep the outline.
+- `Card` inside a grid or flex no longer grows past its column because of wide content: a `Table` with `minTableWidth` inside it scrolls sideways, as it does outside. A dashboard on a 390 px phone opened 604 px wide.
+
 ## [1.26.0] - 2026-12-25
 
 Mobile: `@refy-design/mobile` stays at 1.15.0 and `@refy-design/a2ui` at 0.5.0; `Figure` is web only.

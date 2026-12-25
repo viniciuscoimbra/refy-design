@@ -1,4 +1,8 @@
 .card {
+  /* Card em grade ou flex não cresce além da coluna pelo conteúdo largo: Table com minTableWidth
+     dentro dele rola de lado, como rola fora. Sem isto, um painel no celular abria com 604 px de
+     largura numa tela de 390 (benchmark de 25/12, 3 de 5 sites). */
+  min-width: 0;
   transition: box-shadow var(--duration-fast) var(--ease-out);
   background: var(--card-background, var(--surface));
   border: var(--card-border-width, 1px) var(--control-border-style, solid)
@@ -130,7 +134,9 @@
   font-size: var(--text-2xs);
   color: var(--ink-3);
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  /* Mesmo canto do Badge: no tema padrão o Badge é retângulo arredondado e a contagem era
+     pílula, duas formas para a mesma etiqueta pequena na mesma tela. */
+  border-radius: var(--badge-radius, var(--control-group-radius, var(--radius-pill)));
   background: var(--surface-2);
   white-space: nowrap;
   flex-shrink: 0;

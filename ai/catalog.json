@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.26.0",
-  "sourceSha256": "19628ea00c14319d53ed7c3be3f6193e7e59791a26d8f2f6c779f91a7b65f5cf",
+  "packageVersion": "1.27.0",
+  "sourceSha256": "be38c1282f16279b0691dfb09b1184aaf9c8e11f406c730884e36fd83107f68f",
   "collections": [
     {
       "id": "core",
@@ -11472,6 +11472,7 @@
       },
       "composition": [],
       "hooks": [
+        "--badge-radius",
         "--border",
         "--card-background",
         "--card-border-width",
@@ -11497,6 +11498,7 @@
         "--card-title-weight",
         "--card-title-white-space",
         "--control-border-style",
+        "--control-group-radius",
         "--duration-fast",
         "--ease-out",
         "--elev-1",
@@ -12809,6 +12811,7 @@
         "NavigationMenu"
       ],
       "hooks": [
+        "--elev-2",
         "--ink-1",
         "--ink-3",
         "--legacy-white",
@@ -12817,6 +12820,7 @@
         "--primary",
         "--primary-ink",
         "--radius-default",
+        "--radius-md",
         "--radius-sm",
         "--section-width-content",
         "--site-header-background",

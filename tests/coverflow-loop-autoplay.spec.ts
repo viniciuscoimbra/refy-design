@@ -6,6 +6,18 @@ test.use({ screenshot: "off", trace: "off" });
 const story = (page: Page, id: string, mode = "light") =>
   page.goto(`/iframe.html?id=components-organisms-coverflow--${id}&viewMode=story&globals=theme:refy;mode:${mode}`);
 const ref = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+// O relógio falso só anda quando o teste manda, mas o React arma o timer do próximo item num efeito
+// que roda numa tarefa de MessageChannel, fora do relógio. Se o teste avança o relógio antes dessa
+// tarefa, o timer nasce no fim do avanço e o item seguinte não chega (1 em 40 no webkit, 25/12).
+// Uma ida e volta por MessageChannel deixa a fila do React esvaziar antes de cada avanço.
+const runFor = async (page: Page, ms: number) => {
+  await page.evaluate(() => new Promise<void>((done) => {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = () => done();
+    channel.port2.postMessage(null);
+  }));
+  await page.clock.runFor(ms);
+};
 
 for (const mode of ["light", "dark"]) {
   test(`Coverflow loop: botões, teclado e arrasto cruzam o limite (${mode})`, async ({ page }) => {
@@ -61,20 +73,20 @@ test("Coverflow autoplay avança, pausa por hover, foco, botão e aba oculta, e 
   const status = region.getByRole("status");
   await expect(status).toHaveAttribute("aria-live", "off");
   await page.mouse.move(1, 1);
-  await page.clock.runFor(4100);
+  await runFor(page, 4100);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
   // hover pausa
   await ref(page, "Second reference").hover();
   await expect(region).toHaveAttribute("data-autoplay", "paused");
   await expect(status).toHaveAttribute("aria-live", "polite");
-  await page.clock.runFor(9000);
+  await runFor(page, 9000);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
   await page.mouse.move(1, 1);
   await expect(region).toHaveAttribute("data-autoplay", "running");
   // foco dentro pausa
   await ref(page, "Second reference").focus();
   await page.mouse.move(1, 1);
-  await page.clock.runFor(9000);
+  await runFor(page, 9000);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
   // botão pausa (aria-pressed) mesmo sem foco dentro
   const pause = region.getByRole("button", { name: "Pause automatic advance" });
@@ -82,7 +94,7 @@ test("Coverflow autoplay avança, pausa por hover, foco, botão e aba oculta, e 
   await expect(pause).toHaveAttribute("aria-pressed", "true");
   await page.evaluate(() => (document.activeElement as HTMLElement).blur());
   await page.mouse.move(1, 1);
-  await page.clock.runFor(9000);
+  await runFor(page, 9000);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
   await pause.click();
   await expect(pause).toHaveAttribute("aria-pressed", "false");
@@ -93,17 +105,17 @@ test("Coverflow autoplay avança, pausa por hover, foco, botão e aba oculta, e 
     Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
     document.dispatchEvent(new Event("visibilitychange"));
   });
-  await page.clock.runFor(9000);
+  await runFor(page, 9000);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
   await page.evaluate(() => {
     Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
     document.dispatchEvent(new Event("visibilitychange"));
   });
-  await page.clock.runFor(4100);
+  await runFor(page, 4100);
   await expect(ref(page, "Third reference")).toHaveAttribute("aria-pressed", "true");
-  await page.clock.runFor(4100);
+  await runFor(page, 4100);
   await expect(ref(page, "Fourth reference")).toHaveAttribute("aria-pressed", "true");
-  await page.clock.runFor(12000);
+  await runFor(page, 12000);
   await expect(ref(page, "Fourth reference")).toHaveAttribute("aria-pressed", "true");
   await expect(region).toHaveAttribute("data-autoplay", "paused");
 });
@@ -114,7 +126,7 @@ test("Coverflow loop + autoplay volta ao primeiro depois do último", async ({ p
   await page.mouse.move(1, 1);
   await expect(page.getByRole("region", { name: "References in a continuous cycle" })).toHaveAttribute("data-autoplay", "running");
   for (const name of ["Second reference", "Third reference", "Fourth reference", "First reference"]) {
-    await page.clock.runFor(5100);
+    await runFor(page, 5100);
     await expect(ref(page, name)).toHaveAttribute("aria-pressed", "true");
   }
 });
@@ -126,16 +138,16 @@ test("Coverflow autoplay não começa com movimento reduzido e para quando a pre
   const region = page.getByRole("region", { name: "References in a continuous cycle" });
   await page.mouse.move(1, 1);
   await expect(region.getByRole("button", { name: "Pause automatic advance" })).toHaveCount(0);
-  await page.clock.runFor(11000);
+  await runFor(page, 11000);
   await expect(ref(page, "First reference")).toHaveAttribute("aria-pressed", "true");
   await expect(region.getByRole("status")).toHaveAttribute("aria-live", "polite");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(region).toHaveAttribute("data-autoplay", "running");
-  await page.clock.runFor(5100);
+  await runFor(page, 5100);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(region).not.toHaveAttribute("data-autoplay", /.*/);
-  await page.clock.runFor(11000);
+  await runFor(page, 11000);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -155,9 +167,9 @@ test("Coverflow autoplay avança mesmo com o pai renderizando a cada segundo", a
   const region = page.getByRole("region", { name: "Parent rerenders" });
   await page.mouse.move(1, 1);
   await expect(region).toHaveAttribute("data-autoplay", "running");
-  await page.clock.runFor(2100);
+  await runFor(page, 2100);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
-  await page.clock.runFor(2100);
+  await runFor(page, 2100);
   await expect(ref(page, "Third reference")).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -171,7 +183,7 @@ test("Coverflow: item focado removido não deixa o autoplay pausado; loop com um
   await page.evaluate(() => window.dispatchEvent(new Event("refy:test-coverflow-shrink")));
   await expect(ref(page, "First reference")).toHaveCount(0);
   await expect(region).toHaveAttribute("data-autoplay", "running");
-  await page.clock.runFor(2100);
+  await runFor(page, 2100);
   await expect(ref(page, "Third reference")).toHaveAttribute("aria-pressed", "true");
   await page.evaluate(() => window.dispatchEvent(new Event("refy:test-coverflow-shrink")));
   await expect(region.getByRole("button", { name: "Previous item" })).toBeDisabled();
@@ -191,7 +203,7 @@ test("Coverflow loop com dois itens: arrasto longo fica no item mostrado; caneta
     node.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "pen", pointerId: 7, isPrimary: true })),
   );
   await expect(region).toHaveAttribute("data-autoplay", "paused");
-  await page.clock.runFor(4100);
+  await runFor(page, 4100);
   await expect(ref(page, "First reference")).toHaveAttribute("aria-pressed", "true");
   await region.evaluate((node) =>
     node.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, pointerType: "pen", pointerId: 7, isPrimary: true })),
@@ -238,9 +250,9 @@ test("Coverflow autoplay com intervalo inválido usa o padrão", async ({ page }
   const region = page.getByRole("region", { name: "Invalid interval" });
   await page.mouse.move(1, 1);
   await expect(region).toHaveAttribute("data-autoplay", "running");
-  await page.clock.runFor(1000);
+  await runFor(page, 1000);
   await expect(page.getByText("Changes: 0")).toBeVisible();
-  await page.clock.runFor(4100);
+  await runFor(page, 4100);
   await expect(page.getByText("Changes: 1")).toBeVisible();
 });
 
@@ -293,17 +305,17 @@ test("Coverflow autoplay espera o toque terminar antes de avançar", async ({ pa
   const region = page.getByRole("region", { name: "References that advance on their own" });
   await page.mouse.move(1, 1);
   await expect(region).toHaveAttribute("data-autoplay", "running");
-  await page.clock.runFor(3800);
+  await runFor(page, 3800);
   await ref(page, "First reference").dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, pointerId: 3, button: 0 });
   await expect(region).toHaveAttribute("data-autoplay", "paused");
-  await page.clock.runFor(1000);
+  await runFor(page, 1000);
   await expect(ref(page, "First reference")).toHaveAttribute("aria-pressed", "true");
   // Um segundo dedo que solta não retoma.
   await page.evaluate(() => document.dispatchEvent(new PointerEvent("pointerup", { pointerType: "touch", isPrimary: false, pointerId: 4 })));
   await expect(region).toHaveAttribute("data-autoplay", "paused");
   await page.evaluate(() => document.dispatchEvent(new PointerEvent("pointerup", { pointerType: "touch", isPrimary: true, pointerId: 3 })));
   await expect(region).toHaveAttribute("data-autoplay", "running");
-  await page.clock.runFor(4100);
+  await runFor(page, 4100);
   await expect(ref(page, "Second reference")).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -314,11 +326,11 @@ test("Coverflow autoplay: toque longo em Próximo avança um item só", async ({
   const region = page.getByRole("region", { name: "References that advance on their own" });
   await page.mouse.move(1, 1);
   await expect(region).toHaveAttribute("data-autoplay", "running");
-  await page.clock.runFor(3800);
+  await runFor(page, 3800);
   const next = region.getByRole("button", { name: "Next item", exact: true });
   await next.dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, pointerId: 5, button: 0 });
   await expect(region).toHaveAttribute("data-autoplay", "paused");
-  await page.clock.runFor(500);
+  await runFor(page, 500);
   await expect(ref(page, "First reference")).toHaveAttribute("aria-pressed", "true");
   await page.evaluate(() => document.dispatchEvent(new PointerEvent("pointerup", { pointerType: "touch", isPrimary: true, pointerId: 5 })));
   await next.dispatchEvent("click");
@@ -331,7 +343,7 @@ test("Coverflow autoplay com intervalo acima do limite do timer não dispara na 
   const region = page.getByRole("region", { name: "Huge interval" });
   await page.mouse.move(1, 1);
   await expect(region).toHaveAttribute("data-autoplay", "running");
-  await page.clock.runFor(5000);
+  await runFor(page, 5000);
   await expect(page.getByText("Changes: 0")).toBeVisible();
 });
 

@@ -30,6 +30,10 @@
   outline: 2px solid var(--primary-ink);
   outline-offset: 3px;
 }
+/* Mesmo motivo de global.css: título ou região focada só por script, sem papel, não é controle. */
+:where([data-refy-scope] [tabindex="-1"]:not(a, button, input, select, textarea, summary, [role]):focus) {
+  outline: none;
+}
 :where([data-refy-scope]) :is(option, optgroup) {
   color: var(--ink-1);
   background: var(--field-background, var(--surface));

@@ -382,6 +382,10 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
   const componentClasses = new Map();
   const backgroundRules = [];
   const cssRules = [];
+  const handSkipLinks = [];
+  let siteHeaderUsed = false;
+  let localeProviderUsed = false;
+  let firstTextComponent = null;
   // Rota sem roteador em volta compila e passa no tsc, mas a página abre em branco (benchmark de 25/12:
   // um painel montou Routes e useNavigate sem BrowserRouter, e as três rotas caíram).
   let routerUse = null, routerProvider = false;
@@ -648,12 +652,35 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
     // Página inteira montada peça por peça: a IA barata busca família por família e nunca passa pelo
     // tradutor, que diz o template de partida e a peça de cada região. O aviso não reprova.
     const used = new Set(localRefy.values());
+    if (used.has("SiteHeader")) siteHeaderUsed = true;
+    if (used.has("LocaleProvider")) localeProviderUsed = true;
+    const withText = ["Table", "Pagination", "AppShell", "Modal", "AlertDialog", "DateInput", "Calendar", "BulkActionBar", "SiteHeader", "ToastRegion"].find((name) => used.has(name));
+    if (withText && !firstTextComponent) firstTextComponent = { file, code, name: withText };
+    for (const match of code.matchAll(/<a\b[^>]*href=(?:"#|'#|\{`#)[^>]*>\s*(?:Pular|Ir para o conte|Skip|Saltar)/gi))
+      handSkipLinks.push({ file, code, pos: match.index });
     const frame = ["SiteHeader", "SiteFooter", "Hero", "AppShell", "Sidebar", "Topbar"].filter((name) => used.has(name));
     if (frame.length || used.size >= 8)
       add(file, code, 0, "page-without-translate",
         `This file builds a whole page (${frame.length ? frame.join(", ") : `${used.size} refy families`}). Compare it with the assembly from npx -p @refy-design/web refy translate "<what the page has, in plain words>" (MCP: refy_translate): template to start from, piece per region and what to ask the person.`,
         "warning");
   }
+  // Rodada que decide 2 do benchmark (25/12): o link de pular escrito à mão ficava por cima da
+  // marca no SiteHeader e o Lighthouse reprovava a área de toque. O SiteHeader já traz o dele.
+  // Rodada de conserto 9 do benchmark (25/12): um painel em português montou Table e AppShell sem
+  // LocaleProvider, e "Rows per page", "Close" e "Skip to content" saíram em inglês na página.
+  const pageLang = (() => {
+    try { return /<html[^>]*\blang=["']([a-z]{2})/i.exec(readFileSync(join(root, "index.html"), "utf8"))?.[1]?.toLowerCase(); }
+    catch { return undefined; }
+  })();
+  if (firstTextComponent && !localeProviderUsed && pageLang && pageLang !== "en")
+    add(firstTextComponent.file, firstTextComponent.code, 0, "locale-missing",
+      `index.html declares lang="${pageLang}" but no checked file mounts LocaleProvider, so ${firstTextComponent.name} and the other refy components write their own text (labels, buttons, screen reader names) in English. Wrap the app in LocaleProvider from @refy-design/web/locales/${pageLang === "es" ? "es" : "pt"}.`,
+      "error");
+  if (siteHeaderUsed)
+    for (const { file, code, pos } of handSkipLinks)
+      add(file, code, pos, "skip-link-duplicate",
+        "SiteHeader already renders a \"Skip to content\" link that jumps to <main>. Remove this one; a hand-made skip link tends to sit over the logo and fails the touch target check.",
+        "error");
   for (const rule of cssRules) {
     const component = subjectClasses(rule.selector).map((name) => componentClasses.get(name)).find(Boolean);
     if (component)

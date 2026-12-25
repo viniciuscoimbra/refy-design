@@ -20,7 +20,7 @@ for (const theme of ["refy"])
       await expect(main).toBeVisible();
       await expect(compact).toBeVisible();
       const sizes = await page.evaluate(() => {
-        const headings = [...document.querySelectorAll("h3")];
+        const headings = [...document.querySelectorAll("h2")];
         return headings.map((el) => ({
           actual: getComputedStyle(el).fontSize,
           base: getComputedStyle(el).getPropertyValue("--text-base").trim(),

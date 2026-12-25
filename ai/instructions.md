@@ -75,7 +75,9 @@ Rotas: com React Router, o `BrowserRouter` envolve o app em `src/main.tsx`, e es
 
 Imagem: toda `img` abaixo da primeira tela leva `loading="lazy"`; só a primeira imagem grande leva `loading="eager"` e `fetchPriority="high"`. O `refy check` recusa `img` sem `loading` (`image-loading`). Num teste, a página inicial baixava 33 kB de uma foto do fim da página antes de qualquer rolagem.
 
-Cabeçalho de site é `SiteHeader`: marca (`logo`, `logoInverse`), links (`links`) e ação principal (`action`); no celular os links vão para a gaveta sozinhos. Não use `Topbar` em site: ela é barra de aplicativo e estoura a largura no celular. `SiteHeader` é só web; no app a navegação vem do roteador. Logo de marca: confira o contraste do arquivo com o fundo do cabeçalho; logo claro só vai sobre fundo escuro ou no tom de marca (`tone="brand"`).
+Cabeçalho de site é `SiteHeader`: marca (`logo`, `logoInverse`), links (`links`) e ação principal (`action`); no celular os links vão para a gaveta sozinhos. Não use `Topbar` em site: ela é barra de aplicativo e estoura a largura no celular. `SiteHeader` é só web; no app a navegação vem do roteador. Logo de marca: confira o contraste do arquivo com o fundo do cabeçalho; logo claro só vai sobre fundo escuro ou no tom de marca (`tone="brand"`). O `SiteHeader` já traz o link "Pular para o conteúdo", que leva ao primeiro `<main>` (ou ao `mainId`): não escreva outro, porque o feito à mão costuma ficar por cima da marca, e o `refy check` recusa (`skip-link-duplicate`).
+
+Página de detalhe de um registro num painel: `Breadcrumb` de volta à lista, `PageHeader` com as ações, os dados em `KeyValueList` e o histórico em `Table`. Valor por mês é `BarChart`, uma barra por mês. Data em formulário é `DateInput`. Página em português ou espanhol monta `LocaleProvider` de `@refy-design/web/locales/pt` (ou `/es`) em volta do app; sem ele, as peças escrevem rótulos e nomes para leitor de tela em inglês, e o `refy check` recusa (`locale-missing`). Num teste com o mesmo painel pedido 5 vezes, duas de cinco rodadas fizeram o detalhe com outras peças e uma esqueceu o idioma.
 
 ## Texto de interface
 

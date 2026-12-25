@@ -153,6 +153,13 @@
           "description": "Compact hierarchy for secondary headers; md keeps the default."
         },
         {
+          "name": "titleAs",
+          "defaultValue": "\"h2\"",
+          "type": "\"h2\" | \"h3\" | \"h4\" | undefined",
+          "required": false,
+          "description": "Heading level of the title. Default `h2`: an `h3` straight under the page `h1` skips a level and fails heading order. Use `h3` inside a section that already has its own `h2`."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,

@@ -226,6 +226,21 @@ export function Table<Row>({
     resetPage();
   }
 
+  // Rolagem que o teclado não alcança é barreira (axe scrollable-region-focusable):
+  // o contêiner só entra na ordem de foco quando a tabela é mais larga que ele.
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const measure = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <div className={cn(styles.wrap, className)}>
       {searchable && (
@@ -341,7 +356,14 @@ export function Table<Row>({
           )}
         </div>
       )}
-      <div className={styles.scroller} aria-busy={loading || undefined}>
+      <div
+        ref={scrollerRef}
+        className={styles.scroller}
+        aria-busy={loading || undefined}
+        tabIndex={scrolls ? 0 : undefined}
+        role={scrolls ? "region" : undefined}
+        aria-label={scrolls ? caption ?? m.scrollRegion : undefined}
+      >
       <table className={styles.table} style={{ minWidth: minTableWidth }}>
         {caption && <caption className={styles.srOnly}>{caption}</caption>}
         <thead>
