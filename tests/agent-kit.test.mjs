@@ -76,6 +76,7 @@ test("piloto antes é diagnosticado e composição pública depois passa", async
     "Card",
     "Input",
     "Modal",
+    "PageHeader",
     "Table",
   ]);
   assert.equal(
@@ -270,6 +271,155 @@ test("fonte e tamanho na página ficam com o tema, mesmo com token", async () =>
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
+});
+
+test("título de página vem do Hero ou do PageHeader, nunca de h1 solto", async () => {
+  // Defeito que escapou (benchmark de 24/12): 3 rodadas do mesmo pedido abriram a página de agendamento com SectionHeader, PageHeader e h1 solto, e o título saiu com 21, 30 e 28 px.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-page-title-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "page.tsx"), 'export const Example = () => <main><h1 className="titulo">Agendar</h1></main>;');
+    const report = await inspectFiles(temp, ["page.tsx"], catalog);
+    assert.deepEqual(report.findings.map((finding) => `${finding.rule}:${finding.line}`), ["page-title-local:1"]);
+    assert.equal(report.passed, false);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("título dentro de Card vem do CardHeader, e título solto vem do SectionHeader", async () => {
+  // Defeitos que escaparam (benchmark de 24/12): o mesmo combo saiu com h3 solto no Card (16,38 px), CardHeader (17 px) e PlanCard em três rodadas;
+  // na rodada seguinte, h2 e h3 soltos fora de cartão saíram com o tamanho padrão do navegador (21 e 16,38 px) em 2 de 5 sites.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-card-title-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "page.tsx"), 'import { Card, CardHeader, Section, SectionHeader } from "@refy-design/web";\nexport const Example = () => <Section><h2>Combos</h2><SectionHeader title="Serviços" /><Card><div><h3>Melasma</h3></div></Card><Card><CardHeader title="Acne" /></Card></Section>;');
+    const report = await inspectFiles(temp, ["page.tsx"], catalog);
+    assert.deepEqual(report.findings.filter((f) => f.severity === "error").map((f) => `${f.rule}:${f.line}`), ["heading-local:2", "card-title-local:2"], "SectionHeader e CardHeader continuam livres");
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("fundo de bloco com token próprio é recusado na página", async () => {
+  // Defeito que escapou (benchmark de 24/12): um site pintou o bloco da esteticista de creme e o Stat em cima perdeu contraste (3 nós do axe); os outros não pintaram.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-background-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "page.css"), ".sobre { background: var(--marca-creme); --card-background: var(--surface); }\n.foto { background-image: none; }\n");
+    writeFileSync(join(temp, "page.tsx"), 'export const Example = () => <div style={{backgroundColor:"var(--surface)"}}/>;');
+    const report = await inspectFiles(temp, ["page.css", "page.tsx"], catalog);
+    assert.deepEqual(report.findings.filter((f) => f.severity === "error").map((f) => `${f.rule}:${f.file}:${f.line}`), ["background-local:page.tsx:1", "background-local:page.css:1"], "hook de componente e background-image continuam livres");
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("img sem loading é recusada", async () => {
+  // Defeito que escapou (benchmark de 24/12): a página inicial baixava todas as fotos dos cartões antes de rolar e pesava 424 kB contra 266 kB do shadcn.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-image-loading-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "page.tsx"), 'export const Example = () => <main><img src="a.webp" alt="" loading="eager" fetchPriority="high" /><img src="b.webp" alt="" loading="lazy" />\n<img src="c.webp" alt="" /></main>;');
+    const report = await inspectFiles(temp, ["page.tsx"], catalog);
+    assert.deepEqual(report.findings.filter((f) => f.severity === "error").map((f) => `${f.rule}:${f.line}`), ["image-loading:2"]);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("LocaleProvider de três idiomas com idioma fixo é recusado", async () => {
+  // Defeito que escapou (rodada que decide, 25/12): site só em português levava en, pt e es, 21 kB comprimidos a mais, e o camping perdeu no peso.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-locale-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "fixo.tsx"), 'import { LocaleProvider } from "@refy-design/web";\nexport const A = () => <LocaleProvider locale="pt-BR"><p>x</p></LocaleProvider>;');
+    writeFileSync(join(temp, "troca.tsx"), 'import { LocaleProvider } from "@refy-design/web";\nexport const B = ({ l }: { l: string }) => <LocaleProvider locale={l}><p>x</p></LocaleProvider>;');
+    writeFileSync(join(temp, "um.tsx"), 'import { LocaleProvider } from "@refy-design/web/locales/pt";\nexport const C = () => <LocaleProvider><p>x</p></LocaleProvider>;');
+    const report = await inspectFiles(temp, ["fixo.tsx", "troca.tsx", "um.tsx"], catalog);
+    assert.deepEqual(report.findings.filter((f) => f.severity === "error").map((f) => `${f.file}:${f.rule}:${f.line}`), ["fixo.tsx:locale-provider-single:2"]);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("cor de texto com token sem contraste sobre o fundo é recusada", async () => {
+  // Defeito que escapou (rodada 6 de conserto, 25/12): o nome da marca saiu em var(--dourado), 3,18:1 sobre --bg, e o axe marcou as seis telas.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-contrast-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    mkdirSync(join(temp, "src"));
+    writeFileSync(join(temp, "src/tema.json"), JSON.stringify({ name: "m", tokens: { "--dourado": "#aa7d37" }, modes: { light: { "--bg": "#eeefe8", "--surface": "#ffffff", "--ink-1": "#071c1a", "--primary": "#113f39", "--on-primary": "#ffffff" } } }));
+    writeFileSync(join(temp, "site.css"), ".marca { color: var(--dourado); }\n.texto { color: var(--ink-1); }\n.faixa { background: var(--primary); color: var(--on-primary); }\n");
+    writeFileSync(join(temp, "a.tsx"), 'export const A = () => <><span style={{ color: "var(--dourado)" }}>x</span><span style={{ color: "var(--ink-1)" }}>y</span></>;');
+    // Sem --theme: o check acha o src/tema.json que o `refy-agent theme` escreve.
+    const report = await inspectFiles(temp, ["site.css", "a.tsx"], catalog);
+    assert.deepEqual(report.findings.filter((f) => f.rule === "text-contrast").map((f) => `${f.file}:${f.line}`).sort(), ["a.tsx:1", "site.css:1"]);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("tema escrito à mão sem as tintas do tema é recusado", async () => {
+  // Defeito que escapou (rodada 6 de conserto, 25/12): um painel declarou 11 cores e herdou --ink-2 e --surface do tema padrão, cinza no meio da marca.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-theme-core-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    const full = ["--bg", "--surface", "--ink-1", "--ink-2", "--ink-3", "--line", "--primary", "--on-primary"].map((t) => `"${t}": "#000000"`).join(", ");
+    writeFileSync(join(temp, "meia.ts"), 'export const t = { name: "m", modes: { light: { "--primary": "#1e3a5f", "--bg": "#f5f7fa", "--ink-1": "#17202b" } } };');
+    writeFileSync(join(temp, "inteiro.ts"), `export const t = { name: "m", modes: { light: { ${full} } } };`);
+    const report = await inspectFiles(temp, ["meia.ts", "inteiro.ts"], catalog);
+    assert.deepEqual(report.findings.filter((f) => f.rule === "theme-incomplete").map((f) => f.file), ["meia.ts"]);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("rota sem roteador em volta é recusada; com BrowserRouter em outro arquivo, passa", async () => {
+  // Defeito que escapou (rodada 7 de conserto, 25/12): um painel usou Routes e useNavigate sem BrowserRouter; compilou e as três rotas abriram em branco.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-router-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "App.tsx"), 'import { Routes, Route, useNavigate } from "react-router-dom";\nexport function App() {\n  const go = useNavigate();\n  return <Routes><Route path="/" element={<p onClick={() => go("/")}>x</p>} /></Routes>;\n}');
+    writeFileSync(join(temp, "main.tsx"), 'import { BrowserRouter } from "react-router-dom";\nimport { App } from "./App";\nexport const M = () => <BrowserRouter><App /></BrowserRouter>;');
+    const sem = await inspectFiles(temp, ["App.tsx"], catalog);
+    assert.deepEqual(sem.findings.filter((f) => f.rule === "router-missing").map((f) => `${f.file}:${f.line}`), ["App.tsx:3"]);
+    const com = await inspectFiles(temp, ["App.tsx", "main.tsx"], catalog);
+    assert.equal(com.findings.filter((f) => f.rule === "router-missing").length, 0);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("tema pela linha de comando sai igual a cada chamada e passa no contrato", async () => {
+  // Defeito que escapou (benchmark de 24/12): a IA derivava à mão ~20 cores a partir da cor da marca, e cada rodada saía com outra paleta.
+  const run = () => spawnSync(process.execPath, ["tools/refy-agent/cli.mjs", "theme", "marca", "#113f39"], { encoding: "utf8" });
+  const first = run(), second = run();
+  assert.equal(first.status, 0, first.stderr);
+  assert.equal(first.stdout, second.stdout);
+  const theme = JSON.parse(first.stdout);
+  assert.equal(theme.name, "marca");
+  const named = JSON.parse(spawnSync(process.execPath, ["tools/refy-agent/cli.mjs", "theme", "Júlia Assunção", "113f39"], { encoding: "utf8" }).stdout);
+  assert.equal(named.name, "julia-assuncao", "nome de marca vira id sem a IA tentar de novo");
+  assert.equal(named.modes.light["--primary"], theme.modes.light["--primary"]);
+  assert(theme.modes.light["--bg"] && theme.modes.dark["--bg"]);
+  assert.equal(spawnSync(process.execPath, ["tools/refy-agent/cli.mjs", "theme", "marca"], { encoding: "utf8" }).status, 2);
 });
 
 test("literais estáticos equivalentes não contornam as regras por sintaxe", async () => {

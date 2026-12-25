@@ -2633,6 +2633,31 @@ Choose something else:
 | `→` `↑` / `←` `↓` | Moves the divider 1% (10% with `Shift`); when vertical, `↓` moves it down. |
 | `PageUp` / `PageDown` | Moves the divider 10%. |
 | `Home` / `End` | Shows only the "after" or only the "before" image. |
+#### Figure
+
+[API and examples](../ai/components/Figure.json)
+
+How to use:
+
+- Use it for an image or a chart with its caption in an article: `src`, `alt`, `width` and `height` for an image, or `children` for a chart in HTML, a table or a `CompareSlider`. The caption goes in `caption`, in a real `<figcaption>`.
+- Inside `Prose`, `span="wide"` takes the whole column and `span="bleed"` the whole screen, while the paragraphs stay on the text measure. `span="text"` (the default) stays on the measure. Put the figure as a direct child of `Prose`, and keep the text around it in blocks (`<p>`, headings, lists): loose text next to a wide figure falls out of the text column.
+- `bleed` reaches the edges of the screen, or the inner edges (inside the padding) of the nearest ancestor with `container-type: inline-size`, and assumes the column is centered there. With a classic scrollbar (Windows, some Linux setups) the screen is wider than the document, for `bleed` and for the edge-to-edge scroll: give the main wrapper `container-type: inline-size`, or `<html>` `overflow-x: clip`.
+- For a wide chart, add `narrow="scroll"`: when the figure is 40rem or narrower, the image keeps `--figure-scroll-width` and scrolls sideways. The default, `182cqi` (182% of the column), fits two charts side by side: on a phone one chart is almost whole and the next one shows at the side. For three charts, use about `273cqi`. Give the token in `cqi`: a `%` would be measured against the scroll area, not the column. `narrow="scroll"` gives the content that width, made for an image or a chart that fills its width; for content with a fixed width of its own, set the token to that width. Content with its own padding should use `box-sizing: border-box`, or the token should include that padding. `narrow="fit"` (the default) shrinks the image to the column.
+- On a phone (screen 40rem or narrower) the scroll area goes from edge to edge, measured like `bleed`. In a narrow column on a wide screen it scrolls inside the column.
+- The scroll area is named by the caption. When the caption does not say what the image shows, or there is none, pass `scrollLabel`, which comes first; without both it takes the `alt`, then `aria-label`. Write an `alt` that says what the chart shows, not just its title.
+- On the native phone app, the width of a figure and its scrolling are the app's own layout; Figure is web only.
+
+Choose something else:
+
+- Several photos to browse, with a viewer: ImageGallery.
+- Before and after of the same image: CompareSlider (it can go inside a Figure as `children`).
+
+| Key | What it does |
+|---|---|
+| `Tab` | With `narrow="scroll"`, moves focus to the scroll area, with a visible ring, only while the image is wider than the area. |
+| `→` `←` | Scroll the image sideways while the area has focus. |
+| — | With `narrow="fit"`, or when the image fits, the figure does not receive focus. |
+
 ### Structure and composition
 
 #### OverflowList

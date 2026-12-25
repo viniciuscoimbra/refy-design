@@ -46,10 +46,11 @@ try {
             "component <family-or-documented-api>",
             "translate [--reading reading.json] <url | page.html | \"description of the screen\">  (same as refy_translate: region by region, template, family, composition or gap)",
             "template [id]  (same as refy_template: files of a whole screen; no id lists them)",
+            "theme <name> <primary-hex> [--radius sharp|default|round] [--density compact|default|comfortable]  (same as refy_theme_generate: the whole theme, light and dark, checked for contrast; save the JSON and pass it to ThemeProvider. Leave out --radius and --density unless the request names the corner shape or the density)",
             "init [--from <tgz>] [--entry <file>] [--dry-run] [--offline]",
             "contribute <Nome> [--refy <repo>]  (refy-extensions/<Nome> → refy-contrib/<Nome>, sem PR nem push)",
             "inspect [files-or-dirs...]",
-            "check [--theme <file>] [files-or-dirs...]  (default: include from refy-agent.config.json; theme.json in the project root when --theme is absent)",
+            "check [--theme <file>] [files-or-dirs...]  (default: include from refy-agent.config.json; theme.json, src/tema.json or src/theme.json when --theme is absent)",
           ],
           prerequisite:
             "inspect/check require TypeScript in the consumer; catalog/component require only Node.",
@@ -60,6 +61,21 @@ try {
         2,
       ),
     );
+  } else if (command === "theme") {
+    // Mesmo gerador do refy_theme_generate. A IA que deriva fundo, tinta e linha à mão sai com outra paleta a cada rodada.
+    const option = (flag) => { const at = args.indexOf(flag); return at >= 0 ? args.splice(at, 2)[1] : undefined; };
+    const radius = option("--radius"), density = option("--density");
+    const [rawName, rawPrimary] = args;
+    const name = rawName && rawName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const primary = rawPrimary && (/^[0-9a-f]{3,8}$/i.test(rawPrimary) ? `#${rawPrimary}` : rawPrimary);
+    if (!name || !primary) throw Error('Use: refy-agent theme <nome> <cor-primária>, como refy-agent theme minha-marca "#2163ad".');
+    const fontsPath = fileURLToPath(new URL("../../src/tokens/foundations.tokens.json", import.meta.url));
+    const foundations = JSON.parse(readFileSync(fontsPath, "utf8"));
+    // Import sob demanda: os outros comandos rodam com cli, check, search e typescript, sem o gerador.
+    const { generateTheme } = await import("./theme.mjs");
+    const result = generateTheme({ name, label: rawName, primary, ...(radius && { radius }), ...(density && { density }) }, { catalog, foundations });
+    console.log(JSON.stringify(result.theme, null, 2));
+    if (result.notes?.length) console.error(result.notes.join("\n"));
   } else if (command === "--version") {
     console.log(catalog.packageVersion);
   } else if (command === "collections") {

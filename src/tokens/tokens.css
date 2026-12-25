@@ -1335,6 +1335,11 @@
   --field-font-size: initial;
   --field-label-gap: initial;
   --field-label-weight: initial;
+  --figure-caption-color: initial;
+  --figure-caption-gap: initial;
+  --figure-caption-size: initial;
+  --figure-radius: initial;
+  --figure-scroll-width: initial;
   --guest-picker-min-width: initial;
   --guest-picker-panel-width: initial;
   --guest-picker-row-height: initial;

@@ -41,9 +41,9 @@ test("AI-07: hook com var(--token) passa em media query e pseudo-classe; com lit
 
 test("AI-08: classe que muda aparência de componente do Refy vira aviso com o hook; classe de layout não", () => {
   const dir = project({
-    "theme.json": JSON.stringify({ name: "app", modes: { light: { "--app-line": "#ddd" } } }),
+    "theme.json": JSON.stringify({ name: "app", modes: { light: { "--app-line": "#ddd", "--app-ink": "#222" } } }),
     "Lista.tsx": `import { Card } from '@refy-design/web';\nimport styles from './lista.module.css';\nexport const L = () => <><Card className="anuncio">A</Card><Card className={styles.destaque}>B</Card></>;\n`,
-    "lista.module.css": ".anuncio:hover { border-color: var(--app-line); }\n.anuncio { grid-column: span 2; }\n.destaque { background: var(--app-line); }\n.grade .titulo { color: var(--app-line); }\n",
+    "lista.module.css": ".anuncio:hover { border-color: var(--app-line); }\n.anuncio { grid-column: span 2; }\n.destaque { background: var(--app-line); }\n.grade .titulo { color: var(--app-ink); }\n",
   });
   try {
     const run = check(dir, "Lista.tsx", "lista.module.css");

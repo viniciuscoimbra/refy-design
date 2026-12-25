@@ -33,6 +33,10 @@
 .sm .value { font-size: var(--text-h4); }
 .md .value { font-size: var(--text-h3); }
 .lg .value { font-size: var(--text-h2); }
+/* A unidade fica na escala do tema: 0.55em dava 16,5 px e 11 px, tamanhos que nenhum outro texto usa. */
+.sm .unit { font-size: var(--text-sm); }
+.md .unit { font-size: var(--text-h5); }
+.lg .unit { font-size: var(--text-h4); }
 
 .unit {
   font-size: 0.55em;

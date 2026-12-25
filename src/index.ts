@@ -369,6 +369,8 @@ export * from "./components/MessageScroller";
 export * from "./components/Item";
 
 export * from "./components/Prose";
+export { Figure } from "./components/Figure";
+export type { FigureProps, FigureSpan, FigureNarrow } from "./components/Figure";
 
 export * from "./components/Carousel";
 

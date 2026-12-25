@@ -52,7 +52,7 @@ test("MCP responde initialize, lista ferramentas e recursos e recusa método des
     assert.deepEqual(result.tools.map((t) => t.name), ["refy_search", "refy_component", "refy_collections", "refy_validate", "refy_theme_generate", "refy_translate", "refy_template", "refy_theme_extract", "refy_compare", "refy_theme_validate"]);
     for (const tool of result.tools) assert.equal(tool.inputSchema.type, "object");
     const resources = (await mcp.call("resources/list")).result.resources.map((r) => r.uri);
-    assert.deepEqual(resources, ["refy://instructions", "refy://control-choices", "refy://theme-probe", "refy://catalog"]);
+    assert.deepEqual(resources, ["refy://instructions", "refy://control-choices", "refy://theme-probe", "ui://refy/screen-parts.html", "refy://catalog"]);
     const button = await mcp.call("resources/read", { uri: "refy://component/Button" });
     assert.equal(JSON.parse(button.result.contents[0].text).publicName, "Button");
     assert.equal((await mcp.call("nada/existe")).error.code, -32601);

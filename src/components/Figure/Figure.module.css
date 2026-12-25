@@ -1,0 +1,114 @@
+/* Margem zero com especificidade nula: dentro do Prose, o ritmo do texto (margin-block-start)
+   continua separando a figura do parágrafo. */
+@property --figure-outer {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+:where(.figure) {
+  margin: 0;
+}
+.figure {
+  /* Ocupa a linha mesmo dentro de flex: a contenção da moldura não deixa a imagem dar a largura. */
+  inline-size: 100%;
+  /* Largura de fora da figura: o contêiner de largura mais próximo ou, sem ele, a tela. Registrada,
+     vira px aqui e chega assim à área de rolagem, que mora dentro do contêiner da própria figura. */
+  --figure-outer: 100cqi;
+  min-width: 0;
+  color: var(--ink-2);
+  font-family: var(--font-body);
+}
+/* A largura da figura decide se ela rola, não a da tela: uma figura estreita numa coluna lateral
+   do desktop também rola, mas dentro da coluna. */
+.frame {
+  container: figure / inline-size;
+}
+/* .figure na frente vence `.prose img` e `.prose figure > figcaption`; os ganchos do Prose
+   continuam valendo quando os da Figure não estão definidos. */
+.figure .image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--figure-radius, var(--radius-lg));
+}
+/* Em fit, a mídia passada como children (um canvas, um SVG) também cabe na coluna; o que vai
+   dentro dela (as imagens de um CompareSlider) segue o próprio componente. */
+.figure > .frame > :not(.scroll),
+.figure > .frame > [data-refy-figure-children] > * {
+  max-width: 100%;
+}
+/* Em fit, a mídia em qualquer profundidade do conteúdo (um canvas dentro de uma div, uma imagem
+   num <picture>) também cabe, com a proporção; SVG só perde a altura fixa quando tem viewBox, para
+   não esticar. Sem peso: a classe de um componente posto ali vence. */
+:where(.figure[data-narrow="fit"] [data-refy-figure-children]) :where(img, video, canvas, svg, iframe) {
+  max-inline-size: 100%;
+  /* Num flex do chamador, a mídia encolhe em vez de empurrar a linha para fora da coluna. */
+  min-inline-size: 0;
+}
+:where(.figure[data-narrow="fit"] [data-refy-figure-children]) :where(img, video, canvas, svg[viewBox]) {
+  block-size: auto;
+}
+/* De beirada a beirada: sai da coluna até as beiradas do contêiner de largura mais próximo
+   (container-type: inline-size) ou, sem contêiner, da tela; sem raio. Vale para uma coluna
+   centrada, como a do artigo. */
+.figure[data-span="bleed"] {
+  width: 100cqi;
+  max-width: 100cqi;
+  margin-inline: calc(50% - 50cqi);
+}
+.figure[data-span="bleed"] .image {
+  border-radius: 0;
+}
+.figure > .caption {
+  margin-block-start: var(--figure-caption-gap, var(--prose-caption-gap, var(--space-2)));
+  font-size: var(--figure-caption-size, var(--prose-caption-size, var(--text-sm)));
+  line-height: var(--leading-normal);
+  color: var(--figure-caption-color, var(--prose-caption-color, var(--ink-3)));
+  overflow-wrap: anywhere;
+}
+.figure[data-span="bleed"] > .caption {
+  padding-inline: var(--space-4);
+}
+.scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--figure-radius, var(--radius-lg));
+}
+.scroll:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+/* Figura estreita com narrow="scroll": a imagem fica mais larga que a coluna
+   (--figure-scroll-width, em cqi da coluna) e a área rola na horizontal. */
+@container figure (max-width: 40rem) {
+  .track {
+    width: var(--figure-scroll-width, 182cqi);
+  }
+  .figure .track .image {
+    border-radius: var(--figure-radius, var(--radius-lg));
+  }
+  /* Só no celular a área vai de borda a borda (do contêiner de largura ou da tela), com um quadro
+     quase inteiro e o começo do próximo à vista. No desktop, numa coluna estreita, ela rola sem
+     sair da coluna. */
+  @media (max-width: 40rem) {
+    .scroll {
+      margin-inline: calc(50% - var(--figure-outer) / 2);
+      scroll-padding-inline: var(--space-4);
+      border-radius: 0;
+    }
+    .scroll:focus-visible {
+      outline-offset: -2px;
+    }
+    /* Recuo lateral de --space-4 enquanto a faixa passa da tela; quando ela cabe, o recuo fica
+       na sobra, para a área não rolar só por causa dele. */
+    .track {
+      --figure-track: var(--figure-scroll-width, 182cqi);
+      padding-inline: max(
+        min(var(--space-4), max(0px, (var(--figure-outer) - var(--figure-track)) / 2)),
+        min(var(--space-4), max(0px, (var(--figure-track) - var(--figure-outer)) * 1000))
+      );
+      box-sizing: content-box;
+    }
+  }
+}

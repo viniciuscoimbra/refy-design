@@ -102,7 +102,14 @@
   color: var(--ink-1);
   font-weight: var(--weight-semi);
 }
-.prose img {
+/* Imagem passada como children de uma Figure cabe na coluna com a proporção, mas sem peso: a classe
+   de um componente posto ali (as imagens de um CompareSlider) vence. */
+:where(.prose [data-refy-figure-children]) img {
+  max-width: 100%;
+  height: auto;
+}
+/* Fora disso, a regra editorial vale para as imagens do texto. */
+.prose img:where(:not([data-refy-figure-children] img)) {
   max-width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
@@ -120,4 +127,39 @@
 .full {
   max-width: none;
   margin-inline: 0;
+}
+/* Figure larga (wide ou bleed) como filha direta: a raiz vira grade com a coluna do texto no meio,
+   e só a figura ocupa a largura inteira. Sem figura larga, nada muda. Na grade as margens não
+   se juntam, então só o ritmo (margin-block-start) separa os blocos. */
+.prose:not(.full, [hidden]):has(> [data-refy-figure]:is([data-span="wide"], [data-span="bleed"])) {
+  max-width: none;
+  display: grid;
+  grid-template-columns: [full-start] minmax(0, 1fr) [text-start] minmax(0, var(--prose-measure, 68ch)) [text-end] minmax(0, 1fr) [full-end];
+}
+.prose:not(.full, [hidden]):has(> [data-refy-figure]:is([data-span="wide"], [data-span="bleed"])) > * {
+  grid-column: text;
+  min-width: 0;
+}
+.prose:not(.full, [hidden]):has(> [data-refy-figure]:is([data-span="wide"], [data-span="bleed"])) > :not(h1, h2, h3, h4) {
+  margin-block-end: 0;
+}
+/* Na grade, margem automática encolhe o item: o <hr> continua da largura da coluna do texto. */
+.prose:not(.full, [hidden]):has(> [data-refy-figure]:is([data-span="wide"], [data-span="bleed"])) > hr {
+  margin-inline: 0;
+}
+/* Item da grade não junta margem com o primeiro filho: a seção que abre com título deixa o espaço
+   para a margem do título, como valia antes, quando as duas se juntavam. */
+.prose:not(.full, [hidden]):has(> [data-refy-figure]:is([data-span="wide"], [data-span="bleed"])) > :is(section, article):has(> :is(h2, h3, h4):first-child) {
+  margin-block-start: 0;
+}
+/* A margem final do último filho (uma lista) também não soma ao ritmo do bloco seguinte. */
+.prose:not(.full, [hidden]):has(> [data-refy-figure]:is([data-span="wide"], [data-span="bleed"])) > :is(section, article) > :last-child {
+  margin-block-end: 0;
+}
+/* Seção que abre com outro bloco fica no ritmo do texto: a margem do primeiro filho não soma. */
+.prose:not(.full, [hidden]):has(> [data-refy-figure]:is([data-span="wide"], [data-span="bleed"])) > :is(section, article):not(:has(> :is(h2, h3, h4):first-child)) > :first-child {
+  margin-block-start: 0;
+}
+.prose:not(.full) > [data-refy-figure]:is([data-span="wide"], [data-span="bleed"]) {
+  grid-column: full;
 }

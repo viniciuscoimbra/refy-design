@@ -8,6 +8,8 @@ import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
 // Cada componente exporta o próprio texto de en.ts; o objeto inteiro (all.ts) importa sem extensão.
 import * as en from "../src/lib/messages/en.ts";
+import { pt as ptAll } from "../src/lib/messages/pt.ts";
+import { es as esAll } from "../src/lib/messages/es.ts";
 
 const root = resolve(".");
 const dir = mkdtempSync(join(tmpdir(), "refy-messages-"));
@@ -31,7 +33,18 @@ try {
   // Com LocaleProvider, os três idiomas continuam disponíveis: o custo é de quem escolhe trocar o idioma.
   const provider = await bundle(`import { LocaleProvider } from "@refy-design/web"; export default LocaleProvider;`);
   assert(provider.includes(Object.values(en.breadcrumb).find((v) => typeof v === "string")), "LocaleProvider sem o dicionário completo");
-  console.log("OK: cada componente leva só o próprio texto pronto; LocaleProvider leva os três idiomas.");
+  // Site de um idioma só importa de locales/pt ou locales/es e não leva os outros dois dicionários.
+  for (const [only, others] of [["pt", ["en", "es"]], ["es", ["en", "pt"]]]) {
+    const single = await bundle(`import { LocaleProvider } from "@refy-design/web/locales/${only}"; export default LocaleProvider;`);
+    const dict = { en, pt: ptAll, es: esAll };
+    const own = Object.values(dict[only].kanbanBoard).find((v) => typeof v === "string" && v.length > 6);
+    assert(single.includes(own), `locales/${only} sem o próprio dicionário`);
+    for (const other of others) {
+      const sample = Object.values(dict[other].kanbanBoard).find((v, i) => typeof v === "string" && v.length > 6 && v !== Object.values(dict[only].kanbanBoard)[i]);
+      assert(!single.includes(sample), `locales/${only} levou o dicionário ${other}: "${sample}"`);
+    }
+  }
+  console.log("OK: cada componente leva só o próprio texto pronto; LocaleProvider leva os três idiomas; locales/pt e locales/es levam um.");
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

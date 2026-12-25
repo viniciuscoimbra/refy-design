@@ -17,6 +17,7 @@ import { typeCheck } from "./typecheck.mjs";
 import { comparePng, decodePng, encodePng } from "./compare.mjs";
 import { SITE_PROBE, fetchSite, guardedPage, launchGuarded, observeCss, observeHtml, probeWithBrowser, resolvePublic, themeFromObservations } from "./theme-extract.mjs";
 import { READING_SCHEMA, mergeReadings, readingRequest, translateDescription, translateHtml } from "./translate.mjs";
+import { PARTS_APP_HTML, PARTS_APP_MIME, PARTS_APP_URI, partsMarkdown, partsOf } from "./screen-parts.mjs";
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(join(packageRoot, path), "utf8");
@@ -304,7 +305,10 @@ async function translate({ url, html, description, reading, version }, mode = LO
   } else throw Error("Passe url (endereço público do site), html (o HTML da página, de preferência o renderizado no navegador) ou description (as partes da tela em texto).");
   if (reading && typeof reading === "object") {
     const merged = mergeReadings(result, reading, context.index, { observed });
-    return { ...context.header, ...result, merged, next: merged.doubts.length || merged.suggestions.length ? "Build from merged.assembly (your template plus the rule's fixed choices). Before writing code, show the person each doubt (both options) and each suggestion (a region only your reading saw) and apply only what they confirm." : "Both readings agree: build from merged.assembly with refy_component and refy_template, then refy_validate." };
+    const parts = partsOf(merged.assembly, context.index);
+    const CONFIRM = { pt: "É isso? Falta ou sobra alguma parte?", en: "Is this it? Is any part missing or extra?", es: "¿Es esto? ¿Falta o sobra alguna parte?" };
+    const show = Object.fromEntries(["pt", "en", "es"].map((l) => [l, partsMarkdown(parts, l, CONFIRM[l])]));
+    return { ...context.header, ...result, merged, parts, show, next: SHOW_FIRST + " " + (merged.doubts.length || merged.suggestions.length ? "Build from merged.assembly. Before writing code, list its regions to the person in their words and ask what is missing or extra; then show each doubt (its question and the preview of each option) and each suggestion (a region only your reading saw), and apply only what they confirm. Content they did not give goes in as visible placeholder text, never as a question." : "Both readings agree. Before writing code, list the regions of merged.assembly to the person in their words and ask what is missing or extra; then build with refy_component and refy_template, and run refy_validate.") };
   }
   return { ...context.header, ...result, readingRequest: readingRequest(result.regions, context.index) };
 }
@@ -313,13 +317,44 @@ async function translate({ url, html, description, reading, version }, mode = LO
 // montagem da regra na resposta, 16 sessões do Haiku aceitaram ou ignoraram a montagem e nenhuma
 // mandou a própria leitura, que é a parte que acerta. Para tela inteira a busca pede primeiro a
 // leitura (templates e candidatos) e a montagem só sai com ela.
+// A pessoa precisa VER as partes: dizer "vou montar com estas partes" sem mostrá-las não serve.
+const SHOW_FIRST = "Paste show (in the person's language, as it is: markdown with the parts in order and a preview link each) into your reply before anything else.";
+
 export function screenReading(description, context = contextFor()) {
   const result = translateDescription(description, context.index);
   const quoted = String(description).replace(/"/g, "'");
+  // Pergunta pronta, em texto: o modelo barato copia o comando e a frase que vêm prontos e pula a
+  // instrução em prosa. Nas conversas medidas contra ficha, o que faltava na tela final eram partes
+  // que a pessoa queria e não disse, porque ninguém perguntou.
+  const FRAME_WORDS = {
+    SiteHeader: { pt: "cabeçalho com menu", en: "header with menu", es: "encabezado con menú" },
+    Hero: { pt: "apresentação no topo", en: "opening section at the top", es: "presentación arriba" },
+    SiteFooter: { pt: "rodapé", en: "footer", es: "pie de página" },
+    AppShell: { pt: "menu do app (se esta tela não estiver dentro de um app que já tem menu)", en: "app menu (unless the screen sits inside an app that already has one)", es: "menú de la app (si la pantalla no está dentro de una app que ya tiene menú)" },
+  };
+  const parts = (locale) => [...new Set(result.regions.flatMap((r) => r.basis === "frame" ? (FRAME_WORDS[r.refy[0]]?.[locale] ?? []) : [r.region.replace(/[.\s]+$/, "")]))];
+  const content = result.regions.some((r) => r.basis !== "frame");
+  const ask = !content ? {
+    pt: "Que partes esta tela precisa ter? Diga o que a pessoa vê e faz nela, de cima para baixo.",
+    en: "Which parts does this screen need? Say what people see and do on it, from top to bottom.",
+    es: "¿Qué partes necesita esta pantalla? Di qué ve y qué hace la persona en ella, de arriba abajo.",
+  } : {
+    pt: `Vou montar a tela com estas partes: ${parts("pt").join("; ")}. Falta alguma parte que você quer, ou sobra alguma?`,
+    en: `I will build the screen with these parts: ${parts("en").join("; ")}. Is any part you want missing, or is any extra?`,
+    es: `Voy a armar la pantalla con estas partes: ${parts("es").join("; ")}. ¿Falta alguna parte que quieras, o sobra alguna?`,
+  };
+  const shown = partsOf(result.regions, context.index, { ruleOnly: true });
+  const MISSING = { pt: "Falta alguma parte que você quer, ou sobra alguma?", en: "Is any part you want missing, or is any extra?", es: "¿Falta alguna parte que quieras, o sobra alguna?" };
   return {
     step: "reading-required",
+    firstQuestion: {
+      ask,
+      parts: shown,
+      show: content ? Object.fromEntries(["pt", "en", "es"].map((l) => [l, partsMarkdown(shown, l, MISSING[l])])) : ask,
+      how: "Ask this first, before any other question: paste show in the person's language into your reply exactly as it is (it is markdown, a numbered list of the parts with a preview link each, so the person sees the parts), then stop and wait. Add what they name as regions of your reading.",
+    },
     readingRequest: readingRequest(result.regions, context.index),
-    next: `Whole screen: before choosing families, pick the template (readingRequest.templates) and the family for each region (readingRequest.candidates), then send that reading in one line to get the assembly: refy_translate with description and reading, or CLI npx -p @refy-design/web refy translate --reading '{"screen":"site|app|form|flow","regions":[{"name":"...","purpose":"...","family":"...","template":"..."}]}' "${quoted}". Build from merged.assembly. Ask the person only about the screen: each doubt has a plain question and preview links. Content they did not give (prices, policies, payment terms) goes in as visible placeholder text, never as a question.`,
+    next: `Whole screen: before choosing families, pick the template (readingRequest.templates) and the family for each region (readingRequest.candidates), then send that reading in one line to get the assembly: refy_translate with description and reading, or CLI npx -p @refy-design/web refy translate --reading '{"screen":"site|app|form|flow","regions":[{"name":"...","purpose":"...","family":"...","template":"..."}]}' "${quoted}". Build from merged.assembly. Ask the person only about the screen, and start with the parts: list the regions you will build, in their words, and ask what is missing or extra (people leave out parts they want, like testimonials or a 'my bookings' tab, unless asked). Then each doubt, with its plain question and preview links. Content they did not give (prices, policies, payment terms) goes in as visible placeholder text, never as a question.`,
   };
 }
 
@@ -401,7 +436,7 @@ const TOOLS = [
         code: { type: "string", description: "Source of the screen to check (TSX, JSX, TS, JS or CSS). Required unless files is given." },
         filename: { type: "string", description: "File name for code; its extension sets the language. Defaults to a .tsx file." },
         files: { type: "array", items: { type: "string" }, description: "Paths inside the current project to check instead of code." },
-        theme: { type: "object", description: "The project's theme (a RefyTheme, or an object holding several themes). Tokens it declares are not reported as unverified. With files and no theme, the project's root theme.json is used." },
+        theme: { type: "object", description: "The project's theme (a RefyTheme, or an object holding several themes). Tokens it declares are not reported as unverified. With files and no theme, the first of theme.json, src/tema.json or src/theme.json is used." },
         version: VERSION,
       },
     },
@@ -440,6 +475,8 @@ const TOOLS = [
   {
     name: "refy_translate",
     title: "Translate a site or screen into refy",
+    // MCP Apps: o Claude e o ChatGPT desenham as partes da tela dentro da conversa.
+    _meta: { ui: { resourceUri: PARTS_APP_URI }, "openai/outputTemplate": PARTS_APP_URI },
     description:
       "Reads an existing screen and says, region by region, what refy uses there: a whole template, a ready family, a composition, the closest family to extend (with what is lost) or a gap. Use it before rebuilding a website or migrating a screen, and when a request describes a whole page (\"clinic site with services and booking\") rather than one control. It compares by behavior, not by name: a select with search becomes Combobox, a field labelled phone becomes PhoneInput, a CPF field is flagged as a gap. Takes url (public address; read with the project's Playwright when available, otherwise the served HTML), html (best: the rendered page) or description (plain text in English, Portuguese or Spanish). For url or html it returns regions with evidence, decision and reason, form fields, templates, gaps, a tree and readingRequest; for a description it returns only readingRequest. Answer readingRequest with your own reading and call again with reading: merged.assembly takes your pieces where the rule only matched words and keeps the rule's fixed choices, with doubts and suggestions to confirm with the person. Read-only. For colors and fonts use refy_theme_extract.",
     inputSchema: {
@@ -571,6 +608,7 @@ const RESOURCES = [
   { uri: "refy://instructions", name: "instructions", title: "Contrato de adoção para agentes", mimeType: "text/markdown", text: () => instructions },
   { uri: "refy://control-choices", name: "control-choices", title: "Escolher e compor controles", mimeType: "text/markdown", text: () => choices },
   { uri: "refy://theme-probe", name: "theme-probe", title: "Sonda de estilos para rodar no navegador", mimeType: "text/javascript", text: () => SITE_PROBE },
+  { uri: PARTS_APP_URI, name: "screen-parts", title: "Partes da tela", description: "Draft of the screen, one band per part, drawn inside the conversation.", mimeType: PARTS_APP_MIME, text: () => PARTS_APP_HTML, _meta: { ui: { prefersBorder: true, csp: { resourceDomains: ["https://refy.design"] } } } },
   { uri: "refy://catalog", name: "catalog", title: "Catálogo de famílias", mimeType: "application/json", text: () => JSON.stringify(catalog) },
 ];
 const componentUri = /^refy:\/\/component\/([\w-]+)$/;
@@ -624,12 +662,12 @@ export async function handle(message, mode = LOCAL) {
       }
     }
     case "resources/list":
-      return { resources: RESOURCES.map(({ text, ...r }) => r) };
+      return { resources: RESOURCES.map(({ text, _meta, ...r }) => r) };
     case "resources/templates/list":
       return { resourceTemplates: [{ uriTemplate: "refy://component/{name}", name: "component", title: "Documento de uma família", mimeType: "application/json" }] };
     case "resources/read": {
       const fixed = RESOURCES.find((r) => r.uri === params.uri);
-      if (fixed) return { contents: [{ uri: fixed.uri, mimeType: fixed.mimeType, text: fixed.text() }] };
+      if (fixed) return { contents: [{ uri: fixed.uri, mimeType: fixed.mimeType, text: fixed.text(), ...(fixed._meta ? { _meta: fixed._meta } : {}) }] };
       const match = componentUri.exec(params.uri ?? "");
       if (match) {
         let component;

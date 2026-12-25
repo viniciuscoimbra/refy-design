@@ -140,6 +140,7 @@
   "TimePicker": "Time field that accepts typing and a list of times, shown in 12h or 24h by language, with an optional time zone and the same time where the person is.",
   "PaymentCardInput": "Card number with brand, expiry and security code, as in Stripe: groups digits by brand, checks them on the device and stores or sends nothing.",
   "QRCode": "QR code drawn in SVG from any text, such as a Pix code, a ticket or a sign-in link: dark on light in every theme, with an optional center icon.",
+  "Figure": "Image or chart with a real caption that, inside Prose, can leave the text measure for the whole column or the whole screen; on a phone a wide chart can stay readable and scroll sideways from edge to edge, with the scroll area reachable by keyboard.",
   "CompareSlider": "Before and after on top of each other, split by a divider you drag with the mouse, a finger or the arrow keys, for renovation photos and image edits.",
   "VariantPicker": "Color and size of a product as one-stop radio groups: color swatches or size boxes, the chosen value in the title, and sold-out options crossed out.",
   "DataGrid": "Table edited cell by cell with spreadsheet keys, as in Google Sheets and Airtable: arrows move, Enter or typing edits, Shift and the arrows or a drag select a range, copy and paste go as TSV to and from any spreadsheet, and each column checks its type and its rule.",

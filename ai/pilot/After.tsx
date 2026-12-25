@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Card, Input, Modal, Table } from "@refy-design/web";
+import { Button, Card, Input, Modal, PageHeader, Table } from "@refy-design/web";
 export function After() {
   const [name, setName] = useState(""),
     [query, setQuery] = useState(""),
@@ -10,7 +10,7 @@ export function After() {
     [editError, setEditError] = useState("");
   return (
     <main style={{ display: "grid", gap: "var(--space-5)", minWidth: 0 }}>
-      <h1>Pessoas do projeto</h1>
+      <PageHeader title="Pessoas do projeto" />
       <Card>
         <form
           onSubmit={(event) => {

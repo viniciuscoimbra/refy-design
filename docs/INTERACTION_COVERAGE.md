@@ -2,7 +2,7 @@
 
 Gerado por `node scripts/interaction-coverage.mjs` a partir das marcas `// interação: <Família>` nos specs de `tests/`. Render, tema, contraste e fonte de todas as famílias são cobertos por `tests/catalog.spec.ts`; esta tabela trata só de interação (clique, teclado, toque, foco).
 
-102 de 184 famílias têm teste de interação marcado; 82 não têm.
+103 de 185 famílias têm teste de interação marcado; 82 não têm.
 
 | Família | Teste |
 |---|---|
@@ -23,6 +23,7 @@ Gerado por `node scripts/interaction-coverage.mjs` a partir das marcas `// inter
 | TimePicker | `tests/curated-timepicker-calendar.spec.ts:58` TimePicker: aceita 9, 930, 9:30 e 21h; texto inválido volta ao valor |
 | PaymentCardInput | `tests/curated-payment-qrcode.spec.ts:117` PaymentCardInput: formata pela bandeira, avança sozinho e o Backspace volta<br>`tests/template-checkout.spec.ts:47` checkout-01: cartão de teste habilita Pagar e a confirmação recebe o foco |
 | QRCode | `tests/curated-payment-qrcode.spec.ts:68` QRCode: o código desenhado bate com a matriz de referência e lê de volta, com ícone e UTF-8 (${mode})<br>`tests/template-checkout.spec.ts:75` checkout-01: Pix mostra QR com nome acessível, copiar avisa e Já paguei confirma |
+| Figure | `tests/figure.spec.ts:497` Figure: a área de rolagem recebe o Tab, tem nome da legenda, rola pelas setas e axe (${mode}) |
 | CompareSlider | `tests/curated-compare-variant.spec.ts:38` CompareSlider: divisória é slider com valor falado, setas, Shift, PageUp/PageDown, Home/End e axe (${mode})<br>`tests/template-product-status.spec.ts:109` product-page-01: divisória do dimmer pelo teclado, galeria abre a foto e avaliações com data em pt-BR |
 | VariantPicker | `tests/curated-compare-variant.spec.ts:149` VariantPicker: radiogroup com uma parada de Tab, setas escolhem, esgotada recebe foco sem ser escolhida e axe (${mode})<br>`tests/template-product-status.spec.ts:74` product-page-01: tamanho esgotado recebe foco sem ser escolhido e a sacola leva a variação escolhida |
 | ModifierGroup | `tests/curated-modifier-group.spec.ts:63` ModifierGroup: rádio com a regra em texto, troca pelas setas e axe nos dois modos |

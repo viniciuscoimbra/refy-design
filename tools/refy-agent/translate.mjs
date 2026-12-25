@@ -10,6 +10,7 @@
 //
 // Determinístico e sem modelo: as mesmas entradas devolvem a mesma tradução.
 import { expandQuery, normalize, searchCatalog, searchTemplates } from "./search.mjs";
+import { imageOf } from "./screen-parts.mjs";
 
 // ---- HTML -------------------------------------------------------------------------------------
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
@@ -648,8 +649,8 @@ export function questionFor(region, options, index) {
   return {
     kind: "choose",
     ask: Object.fromEntries(Object.entries(ASK.choose).map(([l, f]) => [l, f(region)])),
-    choices: options.map((option) => ({ option, ...describeOption(option, options.filter((o) => o !== option), index), preview: previewOf(option, index) })),
-    how: "Show each choice as a preview the person can see (render both with the theme when you can, otherwise give the preview link) with one line of what it lets them do, in their language. Never show the family or template name. Map the pick back to its option.",
+    choices: options.map((option) => ({ option, ...describeOption(option, options.filter((o) => o !== option), index), preview: previewOf(option, index), image: imageOf(option, index) })),
+    how: "Show each choice as a preview the person can see (its image, or render both with the theme when you can, otherwise give the preview link) with one line of what it lets them do, in their language. Never show the family or template name. Map the pick back to its option.",
   };
 }
 

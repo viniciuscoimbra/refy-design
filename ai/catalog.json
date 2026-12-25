@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.25.0",
-  "sourceSha256": "716841a1be5f4073e3f0f62f03379dede54c1eb31659037484d637843492082c",
+  "packageVersion": "1.26.0",
+  "sourceSha256": "19628ea00c14319d53ed7c3be3f6193e7e59791a26d8f2f6c779f91a7b65f5cf",
   "collections": [
     {
       "id": "core",
@@ -14,7 +14,7 @@
         "fundação",
         "interface"
       ],
-      "count": 113
+      "count": 114
     },
     {
       "id": "media",
@@ -544,6 +544,11 @@
     "--field-padding-inline",
     "--field-radius",
     "--field-shadow",
+    "--figure-caption-color",
+    "--figure-caption-gap",
+    "--figure-caption-size",
+    "--figure-radius",
+    "--figure-scroll-width",
     "--focus-ring",
     "--font-body",
     "--font-brand",
@@ -1299,6 +1304,8 @@
     "@refy-design/web/motion",
     "@refy-design/web/motion.css",
     "@refy-design/web/D3Chart",
+    "@refy-design/web/locales/pt",
+    "@refy-design/web/locales/es",
     "@refy-design/web/*"
   ],
   "deprecatedProps": {
@@ -1346,7 +1353,7 @@
     },
     {
       "name": "LocaleProvider",
-      "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies.",
+      "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. This one ships en, pt and es, for switching languages on screen; a site in one language imports LocaleProvider from '@refy-design/web/locales/pt' or '/locales/es' and ships one dictionary (about 21 kB gzip less).",
       "import": "import { LocaleProvider } from '@refy-design/web';",
       "document": "providers.json"
     }
@@ -3523,6 +3530,72 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/QRCode.json"
+    },
+    {
+      "id": "Figure",
+      "label": "Figure",
+      "level": "Moléculas",
+      "area": "content",
+      "storyId": "components-molecules-figure--no-artigo",
+      "collections": [
+        "core"
+      ],
+      "maturity": "experimental",
+      "publicName": "Figure",
+      "description": "Image or chart with a real caption that, inside Prose, can leave the text measure for the whole column or the whole screen; on a phone a wide chart can stay readable and scroll sideways from edge to edge, with the scroll area reachable by keyboard.",
+      "usage": [],
+      "howToUse": [
+        "Use it for an image or a chart with its caption in an article: `src`, `alt`, `width` and `height` for an image, or `children` for a chart in HTML, a table or a `CompareSlider`. The caption goes in `caption`, in a real `<figcaption>`.",
+        "Inside `Prose`, `span=\"wide\"` takes the whole column and `span=\"bleed\"` the whole screen, while the paragraphs stay on the text measure. `span=\"text\"` (the default) stays on the measure. Put the figure as a direct child of `Prose`, and keep the text around it in blocks (`<p>`, headings, lists): loose text next to a wide figure falls out of the text column.",
+        "`bleed` reaches the edges of the screen, or the inner edges (inside the padding) of the nearest ancestor with `container-type: inline-size`, and assumes the column is centered there. With a classic scrollbar (Windows, some Linux setups) the screen is wider than the document, for `bleed` and for the edge-to-edge scroll: give the main wrapper `container-type: inline-size`, or `<html>` `overflow-x: clip`.",
+        "For a wide chart, add `narrow=\"scroll\"`: when the figure is 40rem or narrower, the image keeps `--figure-scroll-width` and scrolls sideways. The default, `182cqi` (182% of the column), fits two charts side by side: on a phone one chart is almost whole and the next one shows at the side. For three charts, use about `273cqi`. Give the token in `cqi`: a `%` would be measured against the scroll area, not the column. `narrow=\"scroll\"` gives the content that width, made for an image or a chart that fills its width; for content with a fixed width of its own, set the token to that width. Content with its own padding should use `box-sizing: border-box`, or the token should include that padding. `narrow=\"fit\"` (the default) shrinks the image to the column.",
+        "On a phone (screen 40rem or narrower) the scroll area goes from edge to edge, measured like `bleed`. In a narrow column on a wide screen it scrolls inside the column.",
+        "The scroll area is named by the caption. When the caption does not say what the image shows, or there is none, pass `scrollLabel`, which comes first; without both it takes the `alt`, then `aria-label`. Write an `alt` that says what the chart shows, not just its title.",
+        "On the native phone app, the width of a figure and its scrolling are the app's own layout; Figure is web only."
+      ],
+      "alternatives": [
+        "Several photos to browse, with a viewer: ImageGallery.",
+        "Before and after of the same image: CompareSlider (it can go inside a Figure as `children`)."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Imagem ou gráfico com legenda de verdade que, dentro do Prose, pode sair da medida do texto para a coluna inteira ou a tela inteira; no celular, um gráfico largo continua legível e rola na horizontal de borda a borda, com a área de rolagem ao alcance do teclado.",
+          "alternatives": [
+            "Várias fotos para percorrer, com visualizador: ImageGallery.",
+            "Antes e depois da mesma imagem: CompareSlider (ele pode ir dentro de uma Figure como `children`)."
+          ]
+        },
+        "es": {
+          "description": "Imagen o gráfico con leyenda de verdad que, dentro de Prose, puede salir de la medida del texto hacia toda la columna o toda la pantalla; en el celular, un gráfico ancho sigue legible y se desplaza en horizontal de borde a borde, con el área de desplazamiento al alcance del teclado.",
+          "alternatives": [
+            "Varias fotos para recorrer, con visor: ImageGallery.",
+            "Antes y después de la misma imagen: CompareSlider (puede ir dentro de una Figure como `children`)."
+          ]
+        }
+      },
+      "composition": [],
+      "hooks": [
+        "--control-focus-outline",
+        "--figure-caption-color",
+        "--figure-caption-gap",
+        "--figure-caption-size",
+        "--figure-radius",
+        "--figure-scroll-width",
+        "--font-body",
+        "--ink-2",
+        "--ink-3",
+        "--leading-normal",
+        "--primary-ink",
+        "--prose-caption-color",
+        "--prose-caption-gap",
+        "--prose-caption-size",
+        "--radius-lg",
+        "--space-2",
+        "--space-4",
+        "--text-sm"
+      ],
+      "mobile": "so-web",
+      "document": "components/Figure.json"
     },
     {
       "id": "CompareSlider",
@@ -10545,6 +10618,8 @@
         "--text-h2",
         "--text-h3",
         "--text-h4",
+        "--text-h5",
+        "--text-sm",
         "--text-xs",
         "--tracking-display",
         "--tracking-uppercase",

@@ -93,7 +93,7 @@ const purposeGroups = [
   [
     "stable",
     "Apresentação estável; sem efeito de entrada obrigatório",
-    "Badge Avatar BrandLogo Kbd Divider AspectRatio Bubble Direction Label Marker ScrollArea Prose AvatarGroup PersonCell Card EmptyState CodeBlock PageHeader SectionHeader StickyBar StickyFooter PlanCard BillingCard ConnectorCard DangerZone Item Quote EntityCard LinkCard QRCode Truncate",
+    "Badge Avatar BrandLogo Kbd Divider AspectRatio Bubble Direction Label Marker ScrollArea Prose Figure AvatarGroup PersonCell Card EmptyState CodeBlock PageHeader SectionHeader StickyBar StickyFooter PlanCard BillingCard ConnectorCard DangerZone Item Quote EntityCard LinkCard QRCode Truncate",
   ],
 ];
 const purposes = new Map();

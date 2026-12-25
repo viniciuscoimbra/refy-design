@@ -1,0 +1,250 @@
+{
+  "id": "Figure",
+  "description": "Image or chart with a real caption that, inside Prose, can leave the text measure for the whole column or the whole screen; on a phone a wide chart can stay readable and scroll sideways from edge to edge, with the scroll area reachable by keyboard.",
+  "usage": {
+    "howToUse": [
+      "Use it for an image or a chart with its caption in an article: `src`, `alt`, `width` and `height` for an image, or `children` for a chart in HTML, a table or a `CompareSlider`. The caption goes in `caption`, in a real `<figcaption>`.",
+      "Inside `Prose`, `span=\"wide\"` takes the whole column and `span=\"bleed\"` the whole screen, while the paragraphs stay on the text measure. `span=\"text\"` (the default) stays on the measure. Put the figure as a direct child of `Prose`, and keep the text around it in blocks (`<p>`, headings, lists): loose text next to a wide figure falls out of the text column.",
+      "`bleed` reaches the edges of the screen, or the inner edges (inside the padding) of the nearest ancestor with `container-type: inline-size`, and assumes the column is centered there. With a classic scrollbar (Windows, some Linux setups) the screen is wider than the document, for `bleed` and for the edge-to-edge scroll: give the main wrapper `container-type: inline-size`, or `<html>` `overflow-x: clip`.",
+      "For a wide chart, add `narrow=\"scroll\"`: when the figure is 40rem or narrower, the image keeps `--figure-scroll-width` and scrolls sideways. The default, `182cqi` (182% of the column), fits two charts side by side: on a phone one chart is almost whole and the next one shows at the side. For three charts, use about `273cqi`. Give the token in `cqi`: a `%` would be measured against the scroll area, not the column. `narrow=\"scroll\"` gives the content that width, made for an image or a chart that fills its width; for content with a fixed width of its own, set the token to that width. Content with its own padding should use `box-sizing: border-box`, or the token should include that padding. `narrow=\"fit\"` (the default) shrinks the image to the column.",
+      "On a phone (screen 40rem or narrower) the scroll area goes from edge to edge, measured like `bleed`. In a narrow column on a wide screen it scrolls inside the column.",
+      "The scroll area is named by the caption. When the caption does not say what the image shows, or there is none, pass `scrollLabel`, which comes first; without both it takes the `alt`, then `aria-label`. Write an `alt` that says what the chart shows, not just its title.",
+      "On the native phone app, the width of a figure and its scrolling are the app's own layout; Figure is web only."
+    ],
+    "alternatives": [
+      "Several photos to browse, with a viewer: ImageGallery.",
+      "Before and after of the same image: CompareSlider (it can go inside a Figure as `children`)."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "With `narrow=\"scroll\"`, moves focus to the scroll area, with a visible ring, only while the image is wider than the area."
+      },
+      {
+        "keys": "`→` `←`",
+        "action": "Scroll the image sideways while the area has focus."
+      },
+      {
+        "keys": "—",
+        "action": "With `narrow=\"fit\"`, or when the image fits, the figure does not receive focus."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "Figure",
+  "selected": "NoArtigo",
+  "import": "import { Figure } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "Figure",
+      "props": [
+        {
+          "name": "src",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Image address. Leave it out and pass `children` for a chart in HTML or a `CompareSlider`."
+        },
+        {
+          "name": "alt",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Text alternative of the image. Required with `src`; empty only when the caption already says everything the image shows."
+        },
+        {
+          "name": "width",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Intrinsic width of the image in px, so the page keeps its place before it loads."
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Intrinsic height of the image in px."
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Caption under the image, in a real `<figcaption>`. It also names the scroll area."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content in place of the image: a chart in HTML, a table, a `CompareSlider`."
+        },
+        {
+          "name": "span",
+          "defaultValue": "\"text\"",
+          "type": "FigureSpan | undefined",
+          "required": false,
+          "description": "`text` stays on the text measure; inside `Prose`, `wide` takes the whole column and `bleed` the whole screen, while the text stays on the measure. Default `text`."
+        },
+        {
+          "name": "narrow",
+          "defaultValue": "\"fit\"",
+          "type": "FigureNarrow | undefined",
+          "required": false,
+          "description": "`fit` shrinks the image to the column; `scroll` keeps it wider than the column when the figure is 40rem or narrower (`--figure-scroll-width`, default `182cqi`, 182% of the column) and scrolls it sideways; on a phone the area goes edge to edge. Default `fit`."
+        },
+        {
+          "name": "scrollLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Name of the scroll area, ahead of the caption: use it when the caption does not say what the image shows. Without both, the area takes the `alt`, then `aria-label`."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "FigureNarrow",
+      "description": "What happens when the figure is narrow, as on a phone: the image shrinks, or it stays wider and scrolls sideways.",
+      "values": [
+        "\"fit\"",
+        "\"scroll\""
+      ]
+    },
+    {
+      "name": "FigureSpan",
+      "description": "How wide the figure is: the text measure, the whole column, or the whole screen.",
+      "values": [
+        "\"text\"",
+        "\"wide\"",
+        "\"bleed\""
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Figure } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction chartsImage() {\n  const panels = ['North', 'South']\n    .map((region, panel) => {\n      const x = 20 + panel * 480;\n      const bars = [62, 80, 48, 92, 70, 85, 58]\n        .map(\n          (value, day) =>\n            `<rect x=\"${x + 40 + day * 58}\" y=\"${300 - value * 2.4}\" width=\"40\" height=\"${value * 2.4}\" rx=\"4\" fill=\"#4f6bed\"/>`,\n        )\n        .join('');\n      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n        .map(\n          (day, index) =>\n            `<text x=\"${x + 60 + index * 58}\" y=\"330\" font-size=\"18\" text-anchor=\"middle\" fill=\"#3b3f4a\">${day}</text>`,\n        )\n        .join('');\n      return `<rect x=\"${x}\" y=\"10\" width=\"460\" height=\"380\" rx=\"16\" fill=\"#f4f5f8\"/><text x=\"${x + 24}\" y=\"48\" font-size=\"24\" font-weight=\"700\" fill=\"#1d2027\">${region}</text>${bars}${days}`;\n    })\n    .join('');\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 400\" font-family=\"system-ui, sans-serif\">${panels}</svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\nconst CHARTS = chartsImage();\nconst ALT =\n  'Bar charts of sales per weekday in the North and South regions. Thursday is the best day in both.';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Figure>,\n    'src' | 'alt' | 'width' | 'height' | 'caption'\n  > = {\n    src: CHARTS,\n    alt: ALT,\n    width: 980,\n    height: 400,\n    caption: 'Weekly sales by region.',\n  };\n  return <Figure {...args} />;\n}"
+    },
+    {
+      "id": "NoArtigo",
+      "label": "In an article",
+      "description": "Inside Prose: `wide` takes the whole column and the text stays on the measure. On a phone, `narrow=\"scroll\"` keeps the charts readable and scrolls them sideways.",
+      "code": "import { Figure } from '@refy-design/web';\nimport { Prose } from '@refy-design/web';\nconst paragraph =\n  'Sales grew in every region this quarter. The charts below compare the days of the week side by side, so the labels stay readable instead of shrinking with the text column.';\nfunction chartsImage() {\n  const panels = ['North', 'South']\n    .map((region, panel) => {\n      const x = 20 + panel * 480;\n      const bars = [62, 80, 48, 92, 70, 85, 58]\n        .map(\n          (value, day) =>\n            `<rect x=\"${x + 40 + day * 58}\" y=\"${300 - value * 2.4}\" width=\"40\" height=\"${value * 2.4}\" rx=\"4\" fill=\"#4f6bed\"/>`,\n        )\n        .join('');\n      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n        .map(\n          (day, index) =>\n            `<text x=\"${x + 60 + index * 58}\" y=\"330\" font-size=\"18\" text-anchor=\"middle\" fill=\"#3b3f4a\">${day}</text>`,\n        )\n        .join('');\n      return `<rect x=\"${x}\" y=\"10\" width=\"460\" height=\"380\" rx=\"16\" fill=\"#f4f5f8\"/><text x=\"${x + 24}\" y=\"48\" font-size=\"24\" font-weight=\"700\" fill=\"#1d2027\">${region}</text>${bars}${days}`;\n    })\n    .join('');\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 400\" font-family=\"system-ui, sans-serif\">${panels}</svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\nconst CHARTS = chartsImage();\nconst ALT =\n  'Bar charts of sales per weekday in the North and South regions. Thursday is the best day in both.';\nexport function Example() {\n  return (\n    <div data-refy-prose-column=\"\">\n      <Prose>\n        <h2>Quarterly sales</h2>\n        <p>{paragraph}</p>\n        <Figure\n          src={CHARTS}\n          alt={ALT}\n          width={980}\n          height={400}\n          span=\"text\"\n          caption=\"On the text measure, the labels shrink with the column.\"\n        />\n        <p>{paragraph}</p>\n        <Figure\n          src={CHARTS}\n          alt={ALT}\n          width={980}\n          height={400}\n          span=\"wide\"\n          narrow=\"scroll\"\n          caption=\"Weekly sales by region, on the whole column.\"\n        />\n        <p>{paragraph}</p>\n        <section>\n          <h2>Regional notes</h2>\n          <p>{paragraph}</p>\n        </section>\n        <section>\n          <p>{paragraph}</p>\n          <ul>\n            <li>North grew 12% on Thursdays.</li>\n            <li>South grew 8% on Thursdays.</li>\n          </ul>\n        </section>\n        <p>{paragraph}</p>\n      </Prose>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "DeBordaABorda",
+      "label": "Edge to edge",
+      "description": "`span=\"bleed\"` goes to the edges of the screen, for a centered column.",
+      "code": "import { Figure } from '@refy-design/web';\nimport { Prose } from '@refy-design/web';\nconst paragraph =\n  'Sales grew in every region this quarter. The charts below compare the days of the week side by side, so the labels stay readable instead of shrinking with the text column.';\nfunction chartsImage() {\n  const panels = ['North', 'South']\n    .map((region, panel) => {\n      const x = 20 + panel * 480;\n      const bars = [62, 80, 48, 92, 70, 85, 58]\n        .map(\n          (value, day) =>\n            `<rect x=\"${x + 40 + day * 58}\" y=\"${300 - value * 2.4}\" width=\"40\" height=\"${value * 2.4}\" rx=\"4\" fill=\"#4f6bed\"/>`,\n        )\n        .join('');\n      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n        .map(\n          (day, index) =>\n            `<text x=\"${x + 60 + index * 58}\" y=\"330\" font-size=\"18\" text-anchor=\"middle\" fill=\"#3b3f4a\">${day}</text>`,\n        )\n        .join('');\n      return `<rect x=\"${x}\" y=\"10\" width=\"460\" height=\"380\" rx=\"16\" fill=\"#f4f5f8\"/><text x=\"${x + 24}\" y=\"48\" font-size=\"24\" font-weight=\"700\" fill=\"#1d2027\">${region}</text>${bars}${days}`;\n    })\n    .join('');\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 400\" font-family=\"system-ui, sans-serif\">${panels}</svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\nconst CHARTS = chartsImage();\nconst ALT =\n  'Bar charts of sales per weekday in the North and South regions. Thursday is the best day in both.';\nexport function Example() {\n  return (\n    <div style={{ containerType: 'inline-size' }}>\n      <Prose>\n        <p>{paragraph}</p>\n        <Figure\n          src={CHARTS}\n          alt={ALT}\n          width={980}\n          height={400}\n          span=\"bleed\"\n          caption=\"The same charts from edge to edge.\"\n        />\n        <p>{paragraph}</p>\n      </Prose>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ColunaEstreita",
+      "label": "In a narrow column",
+      "description": "In a narrow column on a wide screen, `narrow=\"scroll\"` scrolls inside the column and does not leave it.",
+      "code": "import { Figure } from '@refy-design/web';\nfunction chartsImage() {\n  const panels = ['North', 'South']\n    .map((region, panel) => {\n      const x = 20 + panel * 480;\n      const bars = [62, 80, 48, 92, 70, 85, 58]\n        .map(\n          (value, day) =>\n            `<rect x=\"${x + 40 + day * 58}\" y=\"${300 - value * 2.4}\" width=\"40\" height=\"${value * 2.4}\" rx=\"4\" fill=\"#4f6bed\"/>`,\n        )\n        .join('');\n      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n        .map(\n          (day, index) =>\n            `<text x=\"${x + 60 + index * 58}\" y=\"330\" font-size=\"18\" text-anchor=\"middle\" fill=\"#3b3f4a\">${day}</text>`,\n        )\n        .join('');\n      return `<rect x=\"${x}\" y=\"10\" width=\"460\" height=\"380\" rx=\"16\" fill=\"#f4f5f8\"/><text x=\"${x + 24}\" y=\"48\" font-size=\"24\" font-weight=\"700\" fill=\"#1d2027\">${region}</text>${bars}${days}`;\n    })\n    .join('');\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 400\" font-family=\"system-ui, sans-serif\">${panels}</svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\nconst CHARTS = chartsImage();\nconst ALT =\n  'Bar charts of sales per weekday in the North and South regions. Thursday is the best day in both.';\nconst paragraph =\n  'Sales grew in every region this quarter. The charts below compare the days of the week side by side, so the labels stay readable instead of shrinking with the text column.';\nexport function Example() {\n  return (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)' }}>\n      <Figure\n        src={CHARTS}\n        alt={ALT}\n        width={980}\n        height={400}\n        narrow=\"scroll\"\n        caption=\"Weekly sales by region, in the side column.\"\n        style={{ flex: '0 1 20rem' }}\n      />\n      <p style={{ flex: '1 1 16rem', margin: 0 }}>{paragraph}</p>\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ComConteudo",
+      "label": "With HTML content",
+      "description": "`children` in place of the image: here a table, which keeps the same caption and width.",
+      "code": "import { Figure } from '@refy-design/web';\nimport { Table } from '@refy-design/web';\nexport function Example() {\n  return (\n    <Figure caption=\"Sales per region, in thousands.\">\n      <Table\n        columns={[\n          { key: 'region', header: 'Region', cell: (row) => row.region },\n          { key: 'sales', header: 'Sales', align: 'num', cell: (row) => row.sales },\n        ]}\n        rowKey={(row) => row.region}\n        rows={[\n          { region: 'North', sales: 495 },\n          { region: 'Center', sales: 612 },\n          { region: 'South', sales: 431 },\n        ]}\n      />\n    </Figure>\n  );\n}"
+    },
+    {
+      "id": "SemLegenda",
+      "label": "Without a caption",
+      "description": "Without a caption, `scrollLabel` names the scroll area.",
+      "code": "import { Figure } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nfunction chartsImage() {\n  const panels = ['North', 'South']\n    .map((region, panel) => {\n      const x = 20 + panel * 480;\n      const bars = [62, 80, 48, 92, 70, 85, 58]\n        .map(\n          (value, day) =>\n            `<rect x=\"${x + 40 + day * 58}\" y=\"${300 - value * 2.4}\" width=\"40\" height=\"${value * 2.4}\" rx=\"4\" fill=\"#4f6bed\"/>`,\n        )\n        .join('');\n      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n        .map(\n          (day, index) =>\n            `<text x=\"${x + 60 + index * 58}\" y=\"330\" font-size=\"18\" text-anchor=\"middle\" fill=\"#3b3f4a\">${day}</text>`,\n        )\n        .join('');\n      return `<rect x=\"${x}\" y=\"10\" width=\"460\" height=\"380\" rx=\"16\" fill=\"#f4f5f8\"/><text x=\"${x + 24}\" y=\"48\" font-size=\"24\" font-weight=\"700\" fill=\"#1d2027\">${region}</text>${bars}${days}`;\n    })\n    .join('');\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 400\" font-family=\"system-ui, sans-serif\">${panels}</svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\nconst CHARTS = chartsImage();\nconst ALT =\n  'Bar charts of sales per weekday in the North and South regions. Thursday is the best day in both.';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Figure>,\n    'src' | 'alt' | 'width' | 'height' | 'narrow' | 'scrollLabel'\n  > = {\n    src: CHARTS,\n    alt: ALT,\n    width: 980,\n    height: 400,\n    narrow: 'scroll',\n    scrollLabel: 'Sales by region, two charts',\n  };\n  return <Figure {...args} />;\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--figure-caption-color",
+      "fallback": "var(--prose-caption-color, var(--ink-3))"
+    },
+    {
+      "name": "--figure-caption-gap",
+      "fallback": "var(--prose-caption-gap, var(--space-2))"
+    },
+    {
+      "name": "--figure-caption-size",
+      "fallback": "var(--prose-caption-size, var(--text-sm))"
+    },
+    {
+      "name": "--figure-radius",
+      "fallback": "var(--radius-lg)"
+    },
+    {
+      "name": "--figure-scroll-width",
+      "fallback": "182cqi"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "An article page with three sales charts side by side that take the whole column, with a caption.",
+      "A blog post with a wide photo from edge to edge of the screen and a caption under it.",
+      "A report with a wide chart that stays readable on a phone, scrolling sideways."
+    ],
+    "runs": []
+  }
+}

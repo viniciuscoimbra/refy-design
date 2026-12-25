@@ -6,6 +6,28 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-25
+
+Mobile: `@refy-design/mobile` stays at 1.15.0 and `@refy-design/a2ui` at 0.5.0; `Figure` is web only.
+
+### Added
+
+- `@refy-design/web/locales/pt` and `@refy-design/web/locales/es`: the same `LocaleProvider`, held to one language. A site in one language ships one dictionary instead of three, about 21 kB gzip less. The `LocaleProvider` of `@refy-design/web` still brings en, pt and es, for switching languages on screen.
+- `refy-agent theme <name> <color>` prints the theme of the same generator as `refy_theme_generate`, so an AI no longer derives background, ink and line colors by hand.
+- `refy-agent check` refuses a loose `h1` (the page title is `Hero` or `PageHeader`), a loose `h2` to `h6` (`SectionHeader`, `CardHeader` or the title prop), a background painted with a token in page CSS, an `img` without `loading`, and a three-language `LocaleProvider` with a fixed `locale`.
+- `refy-agent check` refuses text color from a token below 4.5:1 over `--bg` and `--surface` (`text-contrast`), and finds the theme on its own in `theme.json`, `src/tema.json` or `src/theme.json` when `--theme` is absent.
+- `refy-agent check` refuses a theme whose light mode leaves `--bg`, `--surface`, `--ink-1` to `--ink-3`, `--line`, `--primary` or `--on-primary` to the default theme (`theme-incomplete`).
+- `refy-agent check` refuses React Router routes when none of the checked files mounts a router (`router-missing`): the page builds and opens blank.
+- `refy_translate` shows the parts of the screen to the person before building: `show` is a markdown list, in Portuguese, English and Spanish, with each part in the person's words, its shape (cards side by side, list in rows, form) and a preview link when the piece is decided; in Claude and ChatGPT the tool also draws a draft of the screen inside the conversation, one band per part, through the MCP Apps resource `ui://refy/screen-parts.html`, with the image of each piece. Each choice of a doubt also brings `image`. The site publishes the images of the 184 families and 51 templates at `refy.design/previews/`.
+- `Figure` (Molecules): image or chart with a real `<figcaption>`. Inside `Prose`, `span="wide"` takes the whole column and `span="bleed"` the whole screen while the text stays on the measure; with `narrow="scroll"`, a narrow figure keeps the image wider than the column (`--figure-scroll-width`, 182% by default) and scrolls it sideways from edge to edge, in an area reachable by keyboard and named by the caption. Web only: on phones it is the app's layout. Thanks to @viniciuscoimbra for the request (#22).
+
+### Changed
+
+- Generated themes keep `--ink-4` at 4.5:1 over `--surface-2` in light and dark. Twenty components use it for small text, and the `Sidebar` section title came out at 3.93:1.
+- `Stat`: the unit follows the text scale of the theme in each size, instead of 0.55 of the value.
+- Inside the `ThemeProvider`, a link without a class inherits the color around it and is underlined, instead of the browser blue, when the app does not import `global.css`.
+- `refy_search` and `refy catalog <need>`: the whole-screen answer brings `firstQuestion`, the first question to ask the person in Portuguese, English and Spanish, listing the parts the screen will have and asking what is missing or left over; with a reading, `refy_translate` asks the agent to confirm the parts before the doubts. Before, the agent asked about colors and language and the person only found out at the end that a part they wanted was missing.
+
 ## [1.25.0] - 2026-12-24
 
 Mobile: `@refy-design/mobile` goes to 1.15.0 with `Switch` and `Checkbox` taking the label as children; `@refy-design/a2ui` stays at 0.5.0.

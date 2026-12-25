@@ -318,6 +318,13 @@
         "tests/template-checkout.spec.ts:75"
       ]
     },
+    "Figure": {
+      "state": "experimental",
+      "since": "1.26.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
+      ]
+    },
     "CompareSlider": {
       "state": "estavel",
       "since": "1.19.0",

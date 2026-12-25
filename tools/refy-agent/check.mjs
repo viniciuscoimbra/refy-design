@@ -90,8 +90,47 @@ const tokenReference = (value) => /^var\(\s*--[\w-]+\s*\)$/.test(String(value).t
 // Família e escala de texto são do tema. Na página, até `var(--text-h2)` é escolha da IA: num teste
 // com o mesmo pedido 5 vezes, cada rodada pegou outro token para o mesmo título.
 const typographyProperty = /^(?:font-family|font-size|fontFamily|fontSize)$/;
+// Fundo de bloco pintado na página com token próprio (creme, dourado) sai em uma rodada e não em outra,
+// e o texto dos componentes perde contraste em cima dele (benchmark de 24/12: 3 nós do axe num Stat sobre creme).
+const backgroundProperty = /^(?:background|background-color|backgroundColor)$/;
+const backgroundMessage = (property) => `${property} on a page paints a block the components were not checked against, and it appears in one round and not in the next. Page background is --bg in the theme; a highlighted block is a Card; the brand band is SiteHeader or Hero.`;
 const typographyMessage = (property) =>
   `${property} on a page picks the type for the theme. Leave the text to the component that owns it (Hero, SectionHeader, PageHeader, Card, Stat) or to the plain element, and change family or scale in the theme.`;
+// Cor de texto que a página escolhe com token (dourado da marca, --hero-accent) não passa pela conta de
+// contraste que o tema faz para --ink-*: no benchmark de 25/12 o nome da marca saiu em #aa7d37 sobre
+// #eeefe8 (3,18:1) numa rodada e em --ink-1 nas outras quatro. Com o tema conhecido, a conta é feita aqui.
+const textColorProperty = /^color$/;
+function hexLuminance(hex) {
+  let h = String(hex).trim().replace(/^#/, "");
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  if (!/^[0-9a-f]{6}$/i.test(h)) return undefined;
+  const ch = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+}
+export function themeResolver(theme, catalog) {
+  const light = theme?.modes?.light ?? {}, base = theme?.tokens ?? {}, fallback = catalog.tokenValues ?? {};
+  const raw = (name) => light[name] ?? base[name] ?? fallback[name];
+  return (name) => {
+    let value = raw(name);
+    for (let i = 0; i < 4 && value; i++) {
+      const ref = /^var\(\s*(--[\w-]+)\s*(?:,[^)]*)?\)$/.exec(String(value).trim());
+      if (!ref) break;
+      value = raw(ref[1]);
+    }
+    return value;
+  };
+}
+export function textContrast(token, resolve) {
+  const fg = hexLuminance(resolve(token));
+  if (fg === undefined) return undefined;
+  const ratios = ["--bg", "--surface"].map((bg) => hexLuminance(resolve(bg))).filter((l) => l !== undefined)
+    .map((bg) => (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05));
+  return ratios.length ? Math.min(...ratios) : undefined;
+}
+const textContrastMessage = (property, token, ratio) =>
+  `${property}: var(${token}) gives ${ratio.toFixed(2)}:1 over the page background; text needs 4.5:1. Leave the text color to the component or to --ink-1/--ink-2, and keep the brand accent for the piece that owns it (Hero accent, SiteHeader tone).`;
+const THEME_CORE = ["--bg", "--surface", "--ink-1", "--ink-2", "--ink-3", "--line", "--primary", "--on-primary"];
+const propertyName = (prop) => prop.name && (prop.name.text ?? prop.name.getText()).replace(/^['"]|['"]$/g, "");
 // Blocos do CSS com o seletor de cada um, para saber a que regra pertence uma declaração.
 function cssBlocks(clean) {
   const blocks = [], stack = [];
@@ -104,6 +143,10 @@ function cssBlocks(clean) {
   }
   return blocks;
 }
+const paintsBackground = (blocks, clean, pos) => {
+  const block = blocks.filter((b) => b.open < pos && pos < b.close).sort((a, b) => b.open - a.open)[0];
+  return !!block && /(?:^|[;{\s])background(?:-color)?\s*:/.test(clean.slice(block.open, block.close));
+};
 const selectorAt = (blocks, pos) =>
   blocks.filter((b) => b.open < pos && pos < b.close && !b.prelude.startsWith("@")).sort((a, b) => b.open - a.open)[0]?.prelude ?? "";
 // Classe no último composto de algum seletor da lista: é ela que recebe a declaração.
@@ -140,8 +183,11 @@ export function projectThemeTokens(theme) {
   else for (const value of Object.values(theme ?? {})) collect(value);
   return names;
 }
+// Sem --theme, vale o primeiro que existir: theme.json na raiz ou o src/tema.json que as instruções mandam
+// o `refy-agent theme` escrever. Na rodada de 25/12 nenhuma IA passou --theme, e o check rodava sem o tema.
+const DEFAULT_THEMES = ["theme.json", "src/tema.json", "src/theme.json"];
 export function readProjectTheme(root, input) {
-  const path = input ? resolve(root, input) : resolve(root, "theme.json");
+  const path = input ? resolve(root, input) : resolve(root, DEFAULT_THEMES.find((f) => existsSync(resolve(root, f))) ?? "theme.json");
   if (!input && !existsSync(path)) return null;
   let text;
   try { text = readFileSync(path, "utf8"); }
@@ -169,7 +215,7 @@ function expandDirectory(root, absolute, out) {
 }
 export async function inspectFiles(root, files, catalog, options = {}) {
   root = realpathSync(root);
-  // AI-09: --theme <arquivo>, um tema já lido (MCP) ou theme.json na raiz.
+  // AI-09: --theme <arquivo>, um tema já lido (MCP) ou o primeiro de DEFAULT_THEMES.
   const project = options.theme !== undefined && typeof options.theme === "object"
     ? { file: null, theme: options.theme }
     : readProjectTheme(root, options.theme);
@@ -186,6 +232,13 @@ export async function inspectFiles(root, files, catalog, options = {}) {
   }
 }
 async function inspectWith(ts, root, files, catalog, options, projectTokens, project) {
+  const resolveToken = themeResolver(project?.theme, catalog);
+  const contrastOf = (value) => {
+    const ref = /^var\(\s*(--[\w-]+)\s*(?:,[^)]*)?\)$/.exec(String(value).trim());
+    if (!ref) return undefined;
+    const ratio = textContrast(ref[1], resolveToken);
+    return ratio !== undefined && ratio < 4.5 ? { token: ref[1], ratio } : undefined;
+  };
   const staticText = (node) =>
     node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
       ? node.text
@@ -219,7 +272,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
     throw Error(
       "Provide explicit .tsx/.jsx/.ts/.js/.mjs/.cjs/.css files or directories inside this project, or list them in refy-agent.config.json include.",
     );
-  const rules = ["input-children", "raw-control", "appearance-literal", "typography-local", "color-literal", "internal-import", "absolute-import", "board-source"];
+  const rules = ["input-children", "raw-control", "appearance-literal", "typography-local", "page-title-local", "card-title-local", "heading-local", "background-local", "text-contrast", "theme-incomplete", "router-missing", "image-loading", "locale-provider-single", "color-literal", "internal-import", "absolute-import", "board-source"];
   for (const item of config.exceptions) {
     if (
       !item ||
@@ -327,12 +380,21 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
   // AI-08: classe passada a componente do Refy, por arquivo TSX; o CSS é avaliado depois de ler tudo.
   const byName = new Map(catalog.components.map((c) => [c.publicName, c]));
   const componentClasses = new Map();
+  const backgroundRules = [];
   const cssRules = [];
+  // Rota sem roteador em volta compila e passa no tsc, mas a página abre em branco (benchmark de 25/12:
+  // um painel montou Routes e useNavigate sem BrowserRouter, e as três rotas caíram).
+  let routerUse = null, routerProvider = false;
   for (const input of files) {
     const { absolute, file } = localFile(root, input);
     if (scanned.includes(file) || isExcluded(file)) continue;
     scanned.push(file);
     const code = readFileSync(absolute, "utf8");
+    if (/\b(?:BrowserRouter|HashRouter|MemoryRouter|StaticRouter|RouterProvider|createBrowserRouter|createHashRouter|createMemoryRouter)\b/.test(code)) routerProvider = true;
+    if (!routerUse && /from\s+["']react-router(?:-dom)?["']/.test(code)) {
+      const m = /\b(?:Routes|useRoutes|useNavigate|useLocation|useParams|Outlet)\b/.exec(code.replace(/import[\s\S]*?from\s+["'][^"']+["'];?/g, (x) => x.replace(/[^\n]/g, " ")));
+      if (m) routerUse = { file, code, pos: m.index };
+    }
     if (extname(file) === ".css") {
       validateCssSyntax(code, file);
       const clean = code.replace(/\/\*[\s\S]*?\*\//g, (m) =>
@@ -347,6 +409,14 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
           add(file, code, match.index, "typography-local", typographyMessage(match[1]));
           continue;
         }
+        // Com fundo na mesma regra (texto sobre --primary), o par é outro; o fundo já cai no background-local.
+        if (textColorProperty.test(match[1]) && !paintsBackground(blocks, clean, match.index)) {
+          const low = contrastOf(match[2]);
+          if (low) { add(file, code, match.index, "text-contrast", textContrastMessage(match[1], low.token, low.ratio)); continue; }
+        }
+        // Classe passada a componente do refy cai no class-override, que aponta o hook; o resto é fundo de bloco.
+        if (backgroundProperty.test(match[1]) && tokenReference(match[2]))
+          backgroundRules.push({ file, code, pos: match.index, property: match[1], selector: selectorAt(blocks, match.index) });
         if (colorLiteral.test(match[2])) {
           add(file, code, match.index, "color-literal", `${match[1]} uses a literal color; colors belong to the theme (ThemeProvider/theme file) as tokens.`);
           continue;
@@ -388,6 +458,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
         `Cannot parse ${file}: ${ts.flattenDiagnosticMessageText(sf.parseDiagnostics[0].messageText, " ")}`,
       );
     const localRefy = new Map(); // nome local → nome exportado pelo Refy
+    const fullLocale = new Set(); // nomes locais do LocaleProvider da entrada principal (três idiomas)
     const checkSpecifier = (name, node) => {
       if (absoluteSpecifier(name))
         add(file, code, node.getStart(sf), refyInternals.test(name) ? "internal-import" : "absolute-import",
@@ -417,8 +488,10 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
           node.importClause?.namedBindings &&
           ts.isNamedImports(node.importClause.namedBindings)
         )
-          for (const item of node.importClause.namedBindings.elements)
+          for (const item of node.importClause.namedBindings.elements) {
             components.add((item.propertyName ?? item.name).text);
+            if ((item.propertyName ?? item.name).text === "LocaleProvider") fullLocale.add(item.name.text);
+          }
       }
       if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
         const tag = node.tagName.getText(sf),
@@ -460,6 +533,27 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
             "raw-control",
             `Use ${controls[tag]}; justify intrinsic/external widgets explicitly.`,
           );
+        if (tag === "h1")
+          add(file, code, node.getStart(sf), "page-title-local",
+            "The page title belongs to Hero title on the home page and PageHeader title on every other page, including the confirmation step. A loose h1 gets a different size each round; SectionHeader is a block title (h2), never the page title.");
+        if (fullLocale.has(tag) && props.some((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "locale" && p.initializer && ts.isStringLiteral(p.initializer)))
+          add(file, code, node.getStart(sf), "locale-provider-single",
+            'A LocaleProvider with a fixed locale ships the en, pt and es dictionaries (about 21 kB gzip) for a site that speaks one. Import LocaleProvider from "@refy-design/web/locales/pt" (or "/locales/es") instead; the root LocaleProvider is for switching languages on screen.');
+        if (tag === "img" && !props.some((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "loading"))
+          add(file, code, node.getStart(sf), "image-loading",
+            'An img without loading downloads on page open, even far below the fold. Write loading="lazy" on every image below the first screen, and loading="eager" with fetchPriority="high" only on the first big image.');
+        if (/^h[2-6]$/.test(tag)) {
+          // Título solto dentro de Card herda o tamanho do texto do cartão e sai diferente a cada rodada.
+          let up = node.parent?.parent;
+          while (up && !(ts.isJsxElement(up) && localRefy.has(up.openingElement.tagName.getText(sf)))) up = up.parent;
+          const owner = up && localRefy.get(up.openingElement.tagName.getText(sf));
+          if (owner === "Card" || owner === "CardBody")
+            add(file, code, node.getStart(sf), "card-title-local",
+              `A ${tag} inside Card takes its size from the card text and changes each round. Put the title in CardHeader title, or use the card made for the content (PlanCard for a price, EntityCard for a person or place).`);
+          else
+            add(file, code, node.getStart(sf), "heading-local",
+              `A loose ${tag} gets the browser default size (21 px for h2, 16.38 px for h3 on a 14 px body), so the same title changes size each round. Use SectionHeader for a block or step title, or the title prop of the component that holds it (Modal, Drawer, EmptyState, Callout).`);
+        }
         if (tag === "div" || tag === "span") {
           const role = props.find(
             (p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "role",
@@ -512,6 +606,15 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
               add(file, code, prop.getStart(sf), "typography-local", typographyMessage(key));
               continue;
             }
+            if (textColorProperty.test(key) && text !== undefined &&
+                !style.initializer.expression.properties.some((q) => ts.isPropertyAssignment(q) && backgroundProperty.test(q.name.getText(sf).replace(/^['"]|['"]$/g, "")))) {
+              const low = contrastOf(text);
+              if (low) { add(file, code, prop.getStart(sf), "text-contrast", textContrastMessage(key, low.token, low.ratio)); continue; }
+            }
+            if (backgroundProperty.test(key) && text !== undefined && tokenReference(text)) {
+              add(file, code, prop.getStart(sf), "background-local", backgroundMessage(key));
+              continue;
+            }
             if (text !== undefined)
               warnUnknown(file, code, prop.getStart(sf), text);
             if (
@@ -528,6 +631,16 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
                 { suggestion: literalSuggestion(key, text ?? String(value.text), catalog) },
               );
           }
+      }
+      // Tema escrito à mão com meia dúzia de cores: o resto cai no tema padrão, e a página sai com a
+      // tinta cinza do refy no meio das cores da marca (benchmark de 25/12, 1 de 5 painéis).
+      if (ts.isPropertyAssignment(node) && propertyName(node) === "light" && ts.isObjectLiteralExpression(node.initializer) &&
+        ts.isObjectLiteralExpression(node.parent) && ts.isPropertyAssignment(node.parent.parent) && propertyName(node.parent.parent) === "modes") {
+        const declared = new Set(node.initializer.properties.filter(ts.isPropertyAssignment).map(propertyName));
+        const missing = THEME_CORE.filter((t) => !declared.has(t));
+        if (missing.length)
+          add(file, code, node.getStart(sf), "theme-incomplete",
+            `The light mode declares ${declared.size} tokens and leaves ${missing.join(", ")} to the default theme, so text and surfaces come out in Refy gray next to the brand colors. Generate the whole theme with npm exec --offline -- refy-agent theme <name> <color> > src/tema.json and change only the colors the request names.`);
       }
       ts.forEachChild(node, visit);
     };
@@ -548,6 +661,12 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
         `${rule.selector} changes ${rule.property} of a Refy ${component.publicName}; appearance of Refy components comes from the theme or a component hook.`,
         "warning", { suggestion: hookSuggestion(rule.property, component) });
   }
+  if (routerUse && !routerProvider)
+    add(routerUse.file, routerUse.code, routerUse.pos, "router-missing",
+      "This file uses React Router, but none of the checked files mounts a router (BrowserRouter or RouterProvider). It builds and type-checks, and every route opens blank. Wrap the app in <BrowserRouter> in src/main.tsx, and pass that file to the check too.");
+  for (const rule of backgroundRules)
+    if (!subjectClasses(rule.selector).some((name) => componentClasses.has(name)))
+      add(rule.file, rule.code, rule.pos, "background-local", backgroundMessage(rule.property));
   for (const [token, { file, source, pos, count }] of unknown)
     add(file, source, pos, "unverified-token",
       `${token} is not in the Refy catalog${project ? " nor in the project theme" : ""} (${count} ${count === 1 ? "use" : "uses"}). Verify that this project defines and scopes it; no computed-style validation was performed.`,

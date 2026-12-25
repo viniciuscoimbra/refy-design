@@ -1,6 +1,6 @@
 {
   "name": "@refy-design/web",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "refy: React design system for web and React Native. One theme file restyles every component; MCP server and agent catalog included.",
   "license": "Apache-2.0",
   "type": "module",
@@ -38,6 +38,16 @@
       "node": "./dist/node/components/Charts/D3Chart.js",
       "import": "./dist/components/Charts/D3Chart.js"
     },
+    "./locales/pt": {
+      "types": "./dist/locales/pt.d.ts",
+      "node": "./dist/node/locales/pt.js",
+      "import": "./dist/locales/pt.js"
+    },
+    "./locales/es": {
+      "types": "./dist/locales/es.d.ts",
+      "node": "./dist/node/locales/es.js",
+      "import": "./dist/locales/es.js"
+    },
     "./*": {
       "types": "./dist/components/*/*.d.ts",
       "react-server": "./dist/components/*/*.js",
@@ -74,7 +84,7 @@
     "agent:build": "node scripts/agent-kit.mjs",
     "mcp:worker": "node workers/mcp/build.mjs",
     "mcp:smoke": "node workers/mcp/smoke.mjs",
-    "agent:check": "node scripts/ai-tests.mjs --check && node scripts/maturity-evidence.mjs --check && node scripts/agent-kit.mjs --check && node --test tests/agent-kit.test.mjs tests/agent-discovery.test.mjs tests/collection-registry.test.mjs tests/maturity-registry.test.mjs tests/ai-tests.test.mjs tests/agent-collections.test.mjs tests/agent-init.test.mjs tests/agent-mcp.test.mjs tests/mcp-tool-quality.test.mjs tests/brand-name-refy.test.mjs tests/agent-theme-extract.test.mjs tests/agent-compare.test.mjs tests/agent-plugin.test.mjs tests/agent-mcp-remote.test.mjs tests/agent-phonebook.test.mjs tests/agent-check-guidance.test.mjs tests/agent-theme-precedence.test.mjs tests/agent-check-hooks.test.mjs tests/docs-sync.test.mjs tests/contribute-command.test.mjs tests/theme-contrast.test.mjs tests/avatar-group-names.test.mjs tests/catalog-search-terms.test.mjs tests/agent-translate.test.mjs tests/ci-scope.test.mjs tests/ensure-docker.test.mjs tests/native-parity.test.mjs tests/cdn-check.test.mjs tests/locale-split.test.mjs tests/site-motion-ticker.test.mjs tests/site-foundations.test.mjs && node scripts/native-parity.mjs --check"
+    "agent:check": "node scripts/ai-tests.mjs --check && node scripts/maturity-evidence.mjs --check && node scripts/agent-kit.mjs --check && node --test tests/agent-kit.test.mjs tests/agent-discovery.test.mjs tests/collection-registry.test.mjs tests/maturity-registry.test.mjs tests/ai-tests.test.mjs tests/agent-collections.test.mjs tests/agent-init.test.mjs tests/agent-mcp.test.mjs tests/mcp-tool-quality.test.mjs tests/brand-name-refy.test.mjs tests/agent-theme-extract.test.mjs tests/agent-compare.test.mjs tests/agent-plugin.test.mjs tests/agent-mcp-remote.test.mjs tests/agent-phonebook.test.mjs tests/agent-check-guidance.test.mjs tests/agent-theme-precedence.test.mjs tests/agent-check-hooks.test.mjs tests/docs-sync.test.mjs tests/contribute-command.test.mjs tests/theme-contrast.test.mjs tests/avatar-group-names.test.mjs tests/toggle-children.test.mjs tests/agent-translate.test.mjs tests/catalog-search-terms.test.mjs tests/ci-scope.test.mjs tests/ensure-docker.test.mjs tests/native-parity.test.mjs tests/cdn-check.test.mjs tests/locale-split.test.mjs tests/site-motion-ticker.test.mjs tests/site-foundations.test.mjs && node scripts/native-parity.mjs --check"
   },
   "peerDependencies": {
     "react": ">=18",

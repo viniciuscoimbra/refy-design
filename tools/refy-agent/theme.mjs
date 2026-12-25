@@ -201,6 +201,8 @@ export function generateTheme(input, context) {
     else { lightPrimary = fit(seed, white, 4.5, -1); notes.push(`Primária clara escurecida para ${lightPrimary}: ${primary} não atinge 4,5:1 com texto branco nem escuro.`); }
   }
   const lp = hexToOklch(lightPrimary);
+  // --ink-4 pinta texto pequeno em 20 componentes (rótulo de seção, legenda, contador),
+  // então precisa de 4,5:1 sobre --surface-2, a superfície mais escura onde ele aparece.
   const lightSurface = white;
   const lightBg = tint(0.985, 0.006);
   const light = {
@@ -209,7 +211,7 @@ export function generateTheme(input, context) {
     "--ink-1": fit({ l: 0.22, c: Math.min(chroma, 0.02), h: hue }, lightBg, 7, -1),
     "--ink-2": fit({ l: 0.42, c: Math.min(chroma, 0.025), h: hue }, lightSurface, 4.5, -1),
     "--ink-3": fit({ l: 0.5, c: Math.min(chroma, 0.02), h: hue }, lightSurface, 4.5, -1),
-    "--ink-4": tint(0.6, 0.02), "--line": tint(0.91, 0.012), "--line-soft": tint(0.945, 0.008), "--outline": tint(0.62, 0.02),
+    "--ink-4": fit({ l: 0.56, c: Math.min(chroma, 0.02), h: hue }, tint(0.965, 0.008), 4.5, -1), "--line": tint(0.91, 0.012), "--line-soft": tint(0.945, 0.008), "--outline": tint(0.62, 0.02),
     "--primary": lightPrimary, "--on-primary": onPrimary,
     "--primary-hover": fit({ ...lp, l: lp.l - 0.06 }, onPrimary, 4.5, onPrimary === white ? -1 : 1),
     "--primary-container": oklchToHex({ ...lp, l: lp.l - 0.12 }),
@@ -238,7 +240,7 @@ export function generateTheme(input, context) {
     "--ink-1": fit({ l: 0.95, c: Math.min(chroma, 0.015), h: hue }, darkBg, 7, 1),
     "--ink-2": fit({ l: 0.84, c: Math.min(chroma, 0.02), h: hue }, darkSurface, 4.5, 1),
     "--ink-3": fit({ l: 0.74, c: Math.min(chroma, 0.02), h: hue }, darkSurface, 4.5, 1),
-    "--ink-4": tint(0.64, 0.02), "--line": tint(0.33, 0.016), "--line-soft": tint(0.28, 0.014), "--outline": tint(0.62, 0.02),
+    "--ink-4": fit({ l: 0.66, c: Math.min(chroma, 0.02), h: hue }, tint(0.26, 0.016), 4.5, 1), "--line": tint(0.33, 0.016), "--line-soft": tint(0.28, 0.014), "--outline": tint(0.62, 0.02),
     "--primary": darkPrimary, "--on-primary": darkOn,
     "--primary-hover": fit({ ...dp, l: Math.min(0.92, dp.l + 0.06) }, darkOn, 4.5, 1),
     "--primary-container": lightPrimary,

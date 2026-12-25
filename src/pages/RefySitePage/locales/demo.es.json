@@ -5633,5 +5633,28 @@
     "Book a stay": "Reservar estadía",
     "Casa Lume, home": "Casa Lume, inicio",
     "Page: ": "Página: "
+  },
+  "src/components/Figure/Figure.stories.tsx": {
+    "Default": "Predeterminado",
+    "In an article": "En un artículo",
+    "With HTML content": "Con contenido en HTML",
+    "Without a caption": "Sin leyenda",
+    "Weekly sales by region.": "Ventas de la semana por región.",
+    "Quarterly sales": "Ventas del trimestre",
+    "Sales grew in every region this quarter. The charts below compare the days of the week side by side, so the labels stay readable instead of shrinking with the text column.": "Las ventas crecieron en todas las regiones este trimestre. Los gráficos de abajo comparan los días de la semana lado a lado, para que las etiquetas sigan legibles en lugar de achicarse con la columna del texto.",
+    "On the text measure, the labels shrink with the column.": "En la medida del texto, las etiquetas se achican con la columna.",
+    "Weekly sales by region, on the whole column.": "Ventas de la semana por región, en toda la columna.",
+    "The same charts from edge to edge.": "Los mismos gráficos de borde a borde.",
+    "Sales per region, in thousands.": "Ventas por región, en miles.",
+    "Region": "Región",
+    "Sales": "Ventas",
+    "Bar charts of sales per weekday in the North and South regions. Thursday is the best day in both.": "Gráficos de barras de las ventas por día de la semana en las regiones Norte y Sur. El jueves es el mejor día en las dos.",
+    "Sales by region, two charts": "Ventas por región, dos gráficos",
+    "Edge to edge": "De borde a borde",
+    "In a narrow column": "En una columna estrecha",
+    "Weekly sales by region, in the side column.": "Ventas de la semana por región, en la columna lateral.",
+    "Regional notes": "Notas por región",
+    "North grew 12% on Thursdays.": "El Norte creció 12% los jueves.",
+    "South grew 8% on Thursdays.": "El Sur creció 8% los jueves."
   }
 }

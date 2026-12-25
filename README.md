@@ -97,6 +97,7 @@ The package ships a versioned catalog of components, APIs, examples and instruct
 ```bash
 npm exec --offline -- refy-agent catalog data table
 npm exec --offline -- refy-agent component Input
+npm exec --offline -- refy-agent theme my-brand "#2163ad" > src/theme.json
 npm exec --offline -- refy-agent check src/Screen.tsx src/screen.css
 ```
 
@@ -116,7 +117,7 @@ refy is listed on [Glama](https://glama.ai/mcp/servers/viniciuscoimbra/refy-desi
 
 ## What is in the catalog
 
-- **Components:** 184 families (39 atoms, 96 molecules and 49 organisms), with usage, API, interactive examples and copyable code. The 887 snippets taken from the sources compile against the public API.
+- **Components:** 185 families (39 atoms, 97 molecules and 49 organisms), with usage, API, interactive examples and copyable code. The 893 snippets taken from the sources compile against the public API.
 - **Templates** (`Block` in code): full screens for a purpose, with responsive preview. [Guide](docs/BLOCKS.md).
 - **Charts:** a D3 catalog with 24 types, axes, legends, tooltip, zoom, brush and streaming. [Contracts](docs/CHARTS.md).
 - **Collections:** media, geolocation, conversation, data, collaboration, commerce, finance and content. [Collections](docs/COLLECTIONS.md).

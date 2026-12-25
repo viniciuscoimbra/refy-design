@@ -1294,6 +1294,12 @@
       "storyId": "components-atoms-qrcode--padrao"
     },
     {
+      "id": "Figure",
+      "label": "Figure",
+      "story": "NoArtigo",
+      "storyId": "components-molecules-figure--no-artigo"
+    },
+    {
       "id": "CompareSlider",
       "label": "CompareSlider",
       "story": "Padrao",

@@ -797,7 +797,7 @@ for (const entry of catalog) {
 // de 22/12 achou 6 de 20 IAs procurando a ficha e recebendo "Unknown family".
 const providerSummary = {
   ThemeProvider: "Applies a theme and a color mode to every refy component inside it. Put one around the app; nest another to show a part in a different theme.",
-  LocaleProvider: "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies.",
+  LocaleProvider: "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. This one ships en, pt and es, for switching languages on screen; a site in one language imports LocaleProvider from '@refy-design/web/locales/pt' or '/locales/es' and ships one dictionary (about 21 kB gzip less).",
 };
 const providerDocs = Object.keys(providerSummary).map((name) => {
   const symbol = exports.find((item) => item.name === name);

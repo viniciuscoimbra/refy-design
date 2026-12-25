@@ -16,4 +16,16 @@ for (const dir of ["src/blocks/photos", "src/blocks/media"]) {
     count++;
   }
 }
-console.log(`OK: ${count} arquivos de demonstração em ${target}.`);
+// Prévias de família e de template (scripts/site-previews.mjs), que o tradutor mostra na conversa.
+let previews = 0;
+for (const sub of ["", "templates"]) {
+  const from = join("site/previews", sub);
+  if (!existsSync(from)) continue;
+  mkdirSync(join(out, "previews", sub), { recursive: true });
+  for (const name of readdirSync(from)) {
+    if (!name.endsWith(".webp")) continue;
+    copyFileSync(join(from, name), join(out, "previews", sub, name));
+    previews++;
+  }
+}
+console.log(`OK: ${count} arquivos de demonstração em ${target} e ${previews} prévias em ${join(out, "previews")}.`);

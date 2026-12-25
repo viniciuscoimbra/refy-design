@@ -18,6 +18,14 @@
 :where([data-refy-scope], [data-refy-scope] *, [data-refy-scope] *::before, [data-refy-scope] *::after) {
   box-sizing: border-box;
 }
+/* Link sem classe (resumo de erros, texto corrido) sai com a cor do navegador, #0000ee, quando o app
+   não importa global.css; no benchmark de 25/12, dois de cinco painéis tinham esse azul a mais.
+   Herdar a cor garante o contraste do bloco em volta (Callout de erro, Card); o sublinhado marca o link. */
+:where([data-refy-scope] a:not([class])) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 :where([data-refy-scope] :focus-visible) {
   outline: 2px solid var(--primary-ink);
   outline-offset: 3px;

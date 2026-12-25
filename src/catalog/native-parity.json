@@ -4,7 +4,7 @@
   "summary": {
     "igual": 13,
     "com-divergencia": 151,
-    "so-web": 20
+    "so-web": 21
   },
   "families": {
     "Button": "igual",
@@ -37,6 +37,7 @@
     "TimePicker": "com-divergencia",
     "PaymentCardInput": "com-divergencia",
     "QRCode": "com-divergencia",
+    "Figure": "so-web",
     "CompareSlider": "com-divergencia",
     "VariantPicker": "com-divergencia",
     "ModifierGroup": "com-divergencia",

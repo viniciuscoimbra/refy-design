@@ -769,9 +769,9 @@ const contentAlert = `<AlertDialog
 >
   As 12 páginas e o histórico saem junto. Não dá para desfazer.
 </AlertDialog>`;
-const contentLocale = `import { LocaleProvider } from "@refy-design/web";
+const contentLocale = `import { LocaleProvider } from "@refy-design/web/locales/pt";
 
-<LocaleProvider locale="pt-BR" messages={{ alertDialog: { confirm: "Continuar" } }}>
+<LocaleProvider messages={{ alertDialog: { confirm: "Continuar" } }}>
   <App />
 </LocaleProvider>`;
 
@@ -816,9 +816,9 @@ function contentPage(locale: Locale): ReactNode {
       "Fecha, hora, número y moneda salen de Intl en el idioma de la persona, nunca armados a mano: 21/12/2026 en Brasil, 12/21/2026 en Estados Unidos. Calendar, NumberInput, Countdown, Rating y Reactions ya formatean según el idioma del LocaleProvider. En una tabla, el número va alineado a la derecha y con dígitos del mismo ancho (tabular-nums), para que las cifras se alineen.",
     )[locale],
     prontos: l(
-      "Os componentes trazem os próprios textos (Fechar, Carregando, Anterior, Próximo) em inglês, português e espanhol. O LocaleProvider escolhe o idioma e troca qualquer um deles por messages; para outro idioma, passe o objeto inteiro.",
-      "Components bring their own text (Close, Loading, Previous, Next) in English, Portuguese and Spanish. LocaleProvider picks the language and swaps any of them through messages; for another language, pass the whole object.",
-      "Los componentes traen sus propios textos (Cerrar, Cargando, Anterior, Siguiente) en inglés, portugués y español. LocaleProvider elige el idioma y cambia cualquiera de ellos con messages; para otro idioma, pasa el objeto completo.",
+      "Os componentes trazem os próprios textos (Fechar, Carregando, Anterior, Próximo) em inglês, português e espanhol. O LocaleProvider escolhe o idioma e troca qualquer um deles por messages; para outro idioma, passe o objeto inteiro. Site de um idioma só importa o LocaleProvider de @refy-design/web/locales/pt ou /locales/es e leva um dicionário; o de @refy-design/web traz os três, para quem troca de idioma na tela.",
+      "Components bring their own text (Close, Loading, Previous, Next) in English, Portuguese and Spanish. LocaleProvider picks the language and swaps any of them through messages; for another language, pass the whole object. A site in one language imports LocaleProvider from @refy-design/web/locales/pt or /locales/es and ships one dictionary; the one from @refy-design/web brings all three, for switching languages on screen.",
+      "Los componentes traen sus propios textos (Cerrar, Cargando, Anterior, Siguiente) en inglés, portugués y español. LocaleProvider elige el idioma y cambia cualquiera de ellos con messages; para otro idioma, pasa el objeto completo. Un sitio en un solo idioma importa LocaleProvider de @refy-design/web/locales/pt o /locales/es y lleva un diccionario; el de @refy-design/web trae los tres, para quien cambia de idioma en pantalla.",
     )[locale],
   };
   return (<>

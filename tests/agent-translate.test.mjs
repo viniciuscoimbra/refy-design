@@ -194,6 +194,7 @@ test("busca de tela inteira pede a leitura da IA antes de dar a montagem", async
   const reply = await handle({ method: "tools/call", params: { name: "refy_search", arguments: { query: "landing de academia com planos e depoimentos" } } });
   const t = reply.structuredContent.translation;
   assert.equal(t.step, "reading-required");
+  assert.match(t.firstQuestion.ask.pt, /planos.*depoimentos.*Falta alguma parte/);
   assert.equal(t.regions, undefined);
   assert.ok(t.readingRequest.candidates.length >= 3);
   assert.ok(t.readingRequest.templates.length >= 40);
@@ -258,4 +259,31 @@ test("MCP: refy_translate e refy_template respondem e são só de leitura", asyn
   assert.match(unknown.content[0].text, /pix-01/);
   const empty = await handle({ method: "tools/call", params: { name: "refy_translate", arguments: {} } });
   assert.equal(empty.isError, true);
+});
+
+test("as partes da tela saem para a pessoa ver: lista markdown e app desenhado na conversa", async () => {
+  const site = await handle({ method: "tools/call", params: { name: "refy_translate", arguments: { description: "site de escola de música com hero, cursos, professores, depoimentos, planos e contato" } } });
+  const q = site.structuredContent.firstQuestion;
+  assert.deepEqual(q.parts.map((p) => p.kind), ["menu", "hero", "cards", "people", "quotes", "plans", "form", "footer"]);
+  assert.match(q.show.pt, /^\*\*Partes da tela, de cima para baixo\*\*\n\n1\. \*\*Cabeçalho\*\*: menu · \[ver\]\(https:\/\/refy\.design\/componentes\/site-header\)/);
+  assert.match(q.show.pt, /5\. \*\*Depoimentos\*\*: cartões com a fala de cada pessoa\n/);
+  // Antes da leitura da IA, a peça casada só por palavra não vira prévia (cursos não é cartão de imóvel).
+  assert.equal(q.parts.find((p) => p.name.pt === "Cursos").preview, undefined);
+  assert.match(q.how, /paste show/);
+  const app = await handle({ method: "tools/call", params: { name: "refy_translate", arguments: { description: "app de reservas de aula: escolher dia, lista de aulas com vagas, minhas reservas", reading: { screen: "app", regions: [{ name: "escolher dia", family: "Segmented" }, { name: "lista de aulas com vagas", family: "Table" }, { name: "minhas reservas", family: "Tabs" }] } } } });
+  const r = app.structuredContent;
+  assert.equal(r.parts.filter((p) => p.kind === "menu").length, 1, "AppShell, Sidebar e Topbar são um menu só");
+  assert.match(r.show.pt, /Minhas reservas\*\*: abas · \[ver\]\(https:\/\/refy\.design\/componentes\/tabs\)/);
+  assert.match(r.next, /^Paste show/);
+  assert.equal(r.parts.find((p) => p.piece === "Tabs").image, "https://refy.design/previews/tabs.webp");
+  // Toda imagem que o tradutor aponta existe em site/previews, que o build do site publica.
+  const { existsSync } = await import("node:fs");
+  for (const { image } of r.parts.filter((p) => p.image)) assert.ok(existsSync(image.replace("https://refy.design/previews/", "site/previews/")), image);
+  const { tools } = await handle({ method: "tools/list" });
+  assert.equal(tools.find((t) => t.name === "refy_translate")._meta.ui.resourceUri, "ui://refy/screen-parts.html");
+  const { contents } = await handle({ method: "resources/read", params: { uri: "ui://refy/screen-parts.html" } });
+  assert.equal(contents[0].mimeType, "text/html;profile=mcp-app");
+  assert.match(contents[0].text, /ui\/initialize/);
+  assert.match(contents[0].text, /ui\/notifications\/tool-result/);
+  assert.doesNotMatch(contents[0].text, /https?:\/\/(?!refy\.design)[\w.-]+\.(com|net|io)/, "o app não carrega nada de fora");
 });

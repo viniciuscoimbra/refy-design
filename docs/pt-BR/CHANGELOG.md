@@ -6,6 +6,28 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.26.0] - 2026-12-25
+
+Celular: `@refy-design/mobile` continua na 1.15.0 e `@refy-design/a2ui` na 0.5.0; `Figure` é só da web.
+
+### Adicionado
+
+- `@refy-design/web/locales/pt` e `@refy-design/web/locales/es`: o mesmo `LocaleProvider`, preso a um idioma. Site de um idioma leva um dicionário em vez de três, cerca de 21 kB comprimidos a menos. O `LocaleProvider` de `@refy-design/web` continua trazendo en, pt e es, para quem troca de idioma na tela.
+- `refy-agent theme <nome> <cor>` imprime o tema do mesmo gerador do `refy_theme_generate`, e a IA deixa de derivar fundo, tinta e linha à mão.
+- `refy-agent check` recusa `h1` solto (o título da página é `Hero` ou `PageHeader`), `h2` a `h6` soltos (`SectionHeader`, `CardHeader` ou a prop de título), fundo pintado com token no CSS da página, `img` sem `loading` e `LocaleProvider` de três idiomas com `locale` fixo.
+- `refy-agent check` recusa cor de texto com token abaixo de 4,5:1 sobre `--bg` e `--surface` (`text-contrast`) e, sem `--theme`, acha o tema sozinho em `theme.json`, `src/tema.json` ou `src/theme.json`.
+- `refy-agent check` recusa tema cujo modo claro deixa `--bg`, `--surface`, `--ink-1` a `--ink-3`, `--line`, `--primary` ou `--on-primary` para o tema padrão (`theme-incomplete`).
+- `refy-agent check` recusa rotas do React Router quando nenhum arquivo checado monta um roteador (`router-missing`): a página compila e abre em branco.
+- `refy_translate` mostra as partes da tela à pessoa antes de montar: `show` é uma lista em markdown, em português, inglês e espanhol, com cada parte nas palavras da pessoa, a forma (cartões lado a lado, lista em linhas, formulário) e o link da prévia quando a peça está decidida; no Claude e no ChatGPT a ferramenta também desenha um rascunho da tela dentro da conversa, uma faixa por parte, pelo recurso MCP Apps `ui://refy/screen-parts.html`, com a imagem de cada peça. Cada opção de uma dúvida também traz `image`. O site publica as imagens das 184 famílias e dos 51 templates em `refy.design/previews/`.
+- `Figure` (Moléculas): imagem ou gráfico com `<figcaption>` de verdade. Dentro do `Prose`, `span="wide"` ocupa a coluna inteira e `span="bleed"` a tela inteira, enquanto o texto fica na medida; com `narrow="scroll"`, a figura estreita mantém a imagem mais larga que a coluna (`--figure-scroll-width`, 182% por padrão) e rola na horizontal de borda a borda, numa área que o teclado alcança e que leva o nome da legenda. Só na web: no celular é layout do app. Obrigado a @viniciuscoimbra pelo pedido (#22).
+
+### Alterado
+
+- Os temas gerados mantêm `--ink-4` em 4,5:1 sobre `--surface-2`, no claro e no escuro. Vinte componentes usam essa cor em texto pequeno, e o título de seção da `Sidebar` saía com 3,93:1.
+- `Stat`: a unidade segue a escala de texto do tema em cada tamanho, em vez de 0,55 do valor.
+- Dentro do `ThemeProvider`, link sem classe herda a cor em volta e ganha sublinhado, em vez do azul do navegador, quando o app não importa `global.css`.
+- `refy_search` e `refy catalog <necessidade>`: a resposta de tela inteira traz `firstQuestion`, a primeira pergunta à pessoa em português, inglês e espanhol, com as partes que a tela vai ter e a pergunta do que falta ou sobra; com a leitura, `refy_translate` pede ao agente que confirme as partes antes das dúvidas. Antes, o agente perguntava de cor e idioma e a pessoa só descobria no fim que faltava uma parte que ela queria.
+
 ## [1.25.0] - 2026-12-24
 
 Celular: `@refy-design/mobile` vai para 1.15.0 com `Switch` e `Checkbox` aceitando o rótulo como children; `@refy-design/a2ui` continua na 0.5.0.

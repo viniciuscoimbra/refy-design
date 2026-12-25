@@ -1,0 +1,9 @@
+{
+  "family": "Figure",
+  "prompts": [
+    "An article page with three sales charts side by side that take the whole column, with a caption.",
+    "A blog post with a wide photo from edge to edge of the screen and a caption under it.",
+    "A report with a wide chart that stays readable on a phone, scrolling sideways."
+  ],
+  "runs": []
+}
