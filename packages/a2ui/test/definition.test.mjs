@@ -16,7 +16,8 @@ test("definição carrega sem DOM", async () => {
     "InlineEdit", "SortableList", "EmojiPicker", "OverflowList",
     "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars",
     "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker",
-    "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker",
+    "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker", "ReferenceRange",
+    "Ticket",
   ].sort());
   // As famílias que dependem de código do app ficam de fora, com o motivo escrito.
   assert.deepEqual(Object.keys(definicao.REFY_CURATED_LEFT_OUT).sort(), ["BottomNav", "CommentThread", "ImageCropper", "PaymentCardInput", "StoryViewer", "VirtualList"]);
@@ -103,6 +104,7 @@ test("famílias da curadoria: JSON certo passa, prop errada ou faltando é recus
   recusa({ component: "BulkActionBar", count: 1, actions: [{ id: "x", label: "X" }], clear: { event: { name: "limpar" } } }, "ação sem evento");
   recusa({ component: "Gantt", items: [{ id: "f", label: "F", start: "2026-01-05", end: "2026-02-10", status: "atrasado" }] }, "status fora da lista");
   recusa({ component: "UptimeBar", days: [{ date: "2026-12-20", status: "ok" }] }, "status de uptime fora da lista");
+  recusa({ component: "ReferenceRange", label: "Glicose", value: 126, low: 70, high: 99, status: "alto" }, "status de exame fora da lista");
 });
 
 test("a instrução para a IA leva as peças da curadoria", async () => {

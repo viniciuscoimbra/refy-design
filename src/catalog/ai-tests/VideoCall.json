@@ -1,0 +1,9 @@
+{
+  "family": "VideoCall",
+  "prompts": [
+    "Build a telehealth video call screen with the doctor large, my camera small in the corner, mute and camera buttons and a red leave button.",
+    "Show a video call where the other person has the camera off and the connection is reconnecting.",
+    "Make the waiting room of a video consultation: my camera preview, mic and camera toggles and a message that the clinician has not joined yet."
+  ],
+  "runs": []
+}

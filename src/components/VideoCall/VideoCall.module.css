@@ -1,0 +1,289 @@
+/* VideoCall: palco com os quadros e a barra de controles embaixo. Cor, raio e espaço vêm do tema
+   pelos ganchos --video-call-*; o lado do canto segue a direção da página (inset-inline-end). */
+.root {
+  display: grid;
+  gap: var(--video-call-gap, var(--space-3));
+  min-width: 0;
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  container-type: inline-size;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  aspect-ratio: var(--video-call-aspect-ratio, 16 / 9);
+  overflow: hidden;
+  border-radius: var(--video-call-radius, var(--radius-lg-token, 12px));
+  background: var(--video-call-stage-background, var(--surface-2));
+}
+
+/* Tela estreita (celular em pé): o palco fica mais alto que largo. */
+@container (max-width: 30rem) {
+  .stage {
+    aspect-ratio: var(--video-call-aspect-ratio-narrow, 3 / 4);
+  }
+}
+
+.others {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--video-call-stage-padding, 0);
+}
+.others[data-count="2"],
+.others[data-count="3"],
+.others[data-count="4"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  padding: var(--space-2);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--video-call-tile-background, var(--surface-container-high, var(--surface-2)));
+}
+.others[data-count="2"] .tile,
+.others[data-count="3"] .tile,
+.others[data-count="4"] .tile {
+  border-radius: var(--video-call-tile-radius, var(--radius-md, 8px));
+}
+
+.small {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: var(--space-3);
+  inset-block-end: var(--space-3);
+  width: var(--video-call-self-width, clamp(88px, 26%, 200px));
+  aspect-ratio: 3 / 4;
+  border: var(--surface-border-width, 1px) solid var(--border);
+  border-radius: var(--video-call-tile-radius, var(--radius-md, 8px));
+  box-shadow: var(--video-call-self-shadow, var(--shadow-2));
+}
+
+.media {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.media > * {
+  width: 100%;
+  height: 100%;
+}
+.video {
+  object-fit: cover;
+  background: var(--video-call-tile-background, var(--surface-container-high, var(--surface-2)));
+}
+/* A própria imagem aparece espelhada, como num espelho. */
+.self .media {
+  transform: scaleX(-1);
+}
+
+.off {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: var(--video-call-tile-background, var(--surface-container-high, var(--surface-2)));
+}
+
+.name {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: var(--space-2);
+  inset-block-end: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: calc(100% - var(--space-4));
+  padding: 2px var(--space-2);
+  border-radius: var(--video-call-name-radius, var(--radius-pill, 999px));
+  background: var(--video-call-name-background, color-mix(in srgb, var(--surface) 88%, transparent));
+  color: var(--video-call-name-color, var(--ink-1));
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semi);
+  line-height: 1.4;
+}
+.nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mutedIcon {
+  display: inline-flex;
+  color: var(--video-call-muted-color, var(--critical-ink, var(--critical)));
+}
+.mutedIcon .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.waiting,
+.ended {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+/* Espera: o palco cresce com a mensagem (nada é cortado) e guarda o lado da própria imagem. */
+.root[data-state="waiting"] .stage {
+  aspect-ratio: auto;
+  /* Alto o bastante para a própria imagem (3:4) caber no canto. */
+  min-height: max(var(--video-call-min-height, 240px), calc(var(--video-call-self-width, clamp(88px, 26cqi, 200px)) * 4 / 3 + 2 * var(--space-3)));
+}
+.waiting {
+  padding-inline-end: calc(var(--space-6) + var(--video-call-self-width, clamp(88px, 26%, 200px)));
+}
+/* Na tela estreita a própria imagem desce para baixo da mensagem, em vez de cobri-la. */
+@container (max-width: 30rem) {
+  .waiting {
+    padding-inline-end: var(--space-4);
+  }
+  .root[data-state="waiting"] .stage {
+    min-height: var(--video-call-min-height, 240px);
+  }
+  .root[data-state="waiting"] .small {
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    margin-block-end: var(--space-3);
+  }
+}
+.ended {
+  min-height: var(--video-call-min-height, 240px);
+  border-radius: var(--video-call-radius, var(--radius-lg-token, 12px));
+  background: var(--video-call-stage-background, var(--surface-2));
+}
+.ended:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.waitingText,
+.endedText {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-base);
+}
+
+.notice {
+  position: absolute;
+  z-index: 3;
+  inset-inline: var(--space-3);
+  inset-block-start: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--video-call-notice-radius, var(--radius-md, 8px));
+  background: var(--video-call-notice-background, var(--surface));
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  box-shadow: var(--shadow-2);
+}
+.spinner {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 2px solid color-mix(in srgb, var(--ink-1) 25%, transparent);
+  border-block-start-color: var(--primary);
+  border-radius: 50%;
+  animation: video-call-spin 0.9s linear infinite;
+}
+@keyframes video-call-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    border-color: var(--primary);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--video-call-controls-gap, var(--space-2));
+}
+.control,
+.leave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--video-call-control-size, 44px);
+  height: var(--video-call-control-size, 44px);
+  padding: 0;
+  border: var(--surface-border-width, 1px) solid var(--border);
+  border-radius: var(--video-call-control-radius, var(--radius-pill, 999px));
+  background: var(--video-call-control-background, var(--surface));
+  color: var(--ink-1);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  cursor: pointer;
+}
+.control:hover {
+  background: var(--video-call-control-background-hover, var(--surface-2));
+}
+/* Desligado: ícone cortado e fundo de perigo suave; a cor nunca é o único sinal. */
+.control[aria-pressed="false"] {
+  border-color: var(--video-call-control-off-border, var(--critical));
+  background: var(--video-call-control-off-background, var(--critical-soft, var(--surface-2)));
+  color: var(--video-call-control-off-color, var(--critical-ink, var(--critical)));
+}
+.leave {
+  padding-inline: var(--space-4);
+  border-color: transparent;
+  background: var(--video-call-leave-background, var(--critical));
+  color: var(--video-call-leave-color, var(--on-critical, var(--surface)));
+}
+.leave:hover {
+  background: var(--video-call-leave-background-hover, color-mix(in srgb, var(--critical) 88%, var(--ink-1)));
+}
+.control:focus-visible,
+.leave:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.leave .icon {
+  fill: currentColor;
+  stroke-width: 1;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .control[aria-pressed="false"],
+  .leave {
+    border-color: CanvasText;
+  }
+}

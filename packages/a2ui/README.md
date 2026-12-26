@@ -3,8 +3,8 @@
 Refy components as an [A2UI](https://a2ui.org) 1.0 catalog. An agent sends A2UI messages; your React app (web or React Native) draws them with Refy's components and your Refy theme.
 
 - Catalog id: `https://refy.design/a2ui/v1`
-- 59 components. 12 use the A2UI basic catalog v1 schemas: Text, Image, Row, Column, List, Card, Divider, Button, TextField, CheckBox, ChoicePicker, Slider. 47 are Refy families with their own schemas (see [Refy families](#refy-families)).
-- Web (React 19, `@refy-design/web` 1.20 or newer) and React Native (`@refy-design/mobile` 1.11 or newer): the same messages draw the same 59 components on both.
+- 61 components. 12 use the A2UI basic catalog v1 schemas: Text, Image, Row, Column, List, Card, Divider, Button, TextField, CheckBox, ChoicePicker, Slider. 49 are Refy families with their own schemas (see [Refy families](#refy-families)).
+- Web (React 19, `@refy-design/web` 1.20 or newer) and React Native (`@refy-design/mobile` 1.11 or newer): the same messages draw the same 61 components on both.
 - Playground: [refy.design/en/for-ai/a2ui](https://refy.design/en/for-ai/a2ui) plays recorded scenarios, redraws edited messages and builds an instruction for any AI.
 - Experimental (0.x): the A2UI libraries are pinned at 0.15.0 and the API may change between minor versions.
 
@@ -78,13 +78,13 @@ validator.processMessages(messagesFromAgent); // throws A2uiValidationError on a
 
 ## Refy families
 
-Besides the basic pieces, the catalog has 47 Refy families whose data and actions fit in JSON:
+Besides the basic pieces, the catalog has 49 Refy families whose data and actions fit in JSON:
 
 | Group | Components |
 | --- | --- |
 | Inputs | NumberInput, PasswordInput, TimePicker (`HH:mm`), TagsInput, Mentions, Calendar (`YYYY-MM-DD`, with text per day), VariantPicker, InlineEdit, EmojiPicker, GuestPicker, KeyValueEditor, Rating, InstallmentPicker, GeoAreaPicker |
 | Choice and order | TreeView, FilterBar, SeatMap, SortableList, OverflowList, Reactions, PropertyPicker |
-| Display | Truncate, QRCode, CompareSlider, Countdown, UptimeBar, Gantt, DiffView, LogViewer, PresenceAvatars, Stat, Avatar, KeyValueList, EntityCard, ProgressBar, ImageGallery, DeliveryTracker |
+| Display | Truncate, QRCode, CompareSlider, Countdown, UptimeBar, Gantt, DiffView, LogViewer, PresenceAvatars, Stat, Avatar, KeyValueList, EntityCard, ProgressBar, ImageGallery, DeliveryTracker, Ticket (times in ISO 8601 with offset or `Z`), ReferenceRange |
 | Charts | LineChart, AreaChart, BarChart, DonutChart, Sparkline (numbers formatted by `format`, an `Intl.NumberFormat` options object) |
 | Layout and selection | Masonry (children by id), BulkActionBar |
 | Data and schedule | DataGrid (cell by cell), Table (read-only, search, filters, sort and pages), WeekCalendar (events by time, `YYYY-MM-DDTHH:mm`) |

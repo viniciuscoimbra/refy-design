@@ -261,10 +261,7 @@
     }
   ],
   "maturity": {
-    "state": "experimental",
-    "gaps": [
-      "Sem teste de interação marcado"
-    ]
+    "state": "estavel"
   },
   "aiTests": {
     "prompts": [

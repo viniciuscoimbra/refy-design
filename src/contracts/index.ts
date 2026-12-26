@@ -112,4 +112,7 @@ export type { DeliveryStageId, DeliveryStage, DeliveryTrackerStatus, DeliveryEta
 export type { WeekCalendarTone, WeekCalendarDate, WeekCalendarEvent, WeekCalendarChange, WeekCalendarSlot, WeekCalendarCoreProps } from "./week-calendar";
 export type { GuestCategoryId, GuestCounts, GuestCategory, GuestPickerCoreProps } from "./guest-picker";
 export type { JsonValue, JsonPathFormat, JsonTreeViewCoreProps } from "./json-tree-view";
+export type { VideoCallState, VideoCallParticipantBase, VideoCallCoreProps } from "./video-call";
 export type { FloatingPanelPosition, FloatingPanelSize, FloatingPanelPlacement, FloatingPanelCoreProps } from "./floating-panel";
+export type { TicketPlace, TicketHeader, TicketField, TicketTime, TicketBadge, TicketCodeType, TicketCode, TicketStatus, TicketVariant, TicketAction, TicketCoreProps } from "./ticket";
+export type { ReferenceRangeStatus, ReferenceRangeCoreProps } from "./reference-range";

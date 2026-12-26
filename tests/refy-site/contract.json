@@ -1406,6 +1406,24 @@
       "label": "FloatingPanel",
       "story": "Padrao",
       "storyId": "components-organisms-floatingpanel--padrao"
+    },
+    {
+      "id": "Ticket",
+      "label": "Ticket",
+      "story": "Padrao",
+      "storyId": "components-organisms-ticket--padrao"
+    },
+    {
+      "id": "ReferenceRange",
+      "label": "ReferenceRange",
+      "story": "Padrao",
+      "storyId": "components-molecules-referencerange--padrao"
+    },
+    {
+      "id": "VideoCall",
+      "label": "VideoCall",
+      "story": "Padrao",
+      "storyId": "components-organisms-videocall--padrao"
     }
   ],
   "coverage": {

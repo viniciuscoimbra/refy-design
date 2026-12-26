@@ -71,6 +71,15 @@ for (const [path, expected] of [
   // Lote 9. Datas fixas no template, no fuso de São Paulo.
   ["templates/contract-01", ["Contrato de aluguel", "Assinar contrato", "Resumo", "Aluguel mensal", /R\$\s2\.800,00/, "1 de fevereiro de 2027", "Texto completo", "Li o texto completo e concordo"]],
   ["templates/focus-01", ["Foco", "0 sessões hoje", "Sessão", "Duração", "Pular para a pausa", "Hoje", "Revisar o texto do onboarding"]],
+  // Lote 10. Dia de ida fixo (quarta, 10/02/2027): as tarifas saem do Intl no idioma da página.
+  ["templates/flight-search-01", ["Só ida · 1 adulto", "De Porto Lume a Vale Aurora", "Ida: qua., 10 de fev.", "8 voos", "Melhores", "Mais baratos", "Ordenar por", "Mala despachada inclusa", "1 parada em Campo Sereno", /R\$\s500/, "Menor tarifa por dia"]],
+  ["templates/reviews-01", ["Luminária de mesa Lume", "Avaliações de clientes", "Média de 10 avaliações", "10 avaliações", "Compra verificada", "Mais recentes", "Luz quente, não cansa a vista", "4 pessoas acharam útil"]],
+  // Lote 10. O vídeo é simulado; a prévia começa pedindo câmera e microfone.
+  ["templates/telehealth-01", ["Teleconsulta · Hoje, 15h30", "Dra. Clara Mendes, medicina de família", "Câmera e microfone", "Permitir câmera e microfone", "Demonstração: o que o navegador responde", "Rui Tavares (você)"]],
+  // Lote 10. Cada hora no fuso do seu aeroporto (Porto Claro UTC-3, Vale Norte UTC-4).
+  ["templates/boarding-pass-01", ["Cartão de embarque", "Voo VL 482 · domingo, 14 de março", "No horário", "Embarque", "07:20", "Chegada", "10:30", "Portão", "Assento", "Cadeira de rodas no portão", "Código do cartão de embarque", "Adicionar à carteira", "Compartilhar"]],
+  // Lote 10. Data da coleta fixa, no fuso de São Paulo; o potássio crítico abre escolhido.
+  ["templates/lab-results-01", ["Resultados de exames", "Exame de sangue colhido em 18 de dezembro de 2026", "Glicose em jejum", "Potássio", "Crítico alto", "Ainda não liberado", "Normal: 3,5 a 5,1 mmol/L", "Resultado crítico", "Área sombreada: faixa normal, 3,5 a 5,1 mmol/L", "Comentário da Dra. Helena Ramos", "Saiba mais sobre este exame"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

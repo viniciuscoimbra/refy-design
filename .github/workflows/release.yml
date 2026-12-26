@@ -8,7 +8,13 @@ on:
   workflow_run:
     workflows: ["Validar biblioteca"]
     types: [completed]
+# Um run por commit de cada vez: se dois chegarem ao mesmo commit, o segundo espera e encontra a
+# versão já no npm.
+concurrency:
+  group: release-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
 permissions:
+  actions: read
   contents: write
   id-token: write
 jobs:
@@ -69,8 +75,12 @@ jobs:
           TAG_SHA=$(git ls-remote origin "refs/tags/v$VERSION" "refs/tags/v$VERSION^{}" | tail -1 | cut -f1)
           if [ -z "$TAG_SHA" ]; then
             anotar "v$VERSION" "$HEAD_SHA" || echo "::warning::v$VERSION sem tag; o release cria a tag no commit"
-          elif [ "$TAG_SHA" != "$HEAD_SHA" ] && ! gh release view "v$VERSION" >/dev/null 2>&1; then
-            # Tag anotada empurrada junto com o main: o run de CI da própria tag publica.
+          elif gh run list --workflow ci.yml --branch "v$VERSION" --limit 1 --json databaseId -q '.[0].databaseId' | grep -q .; then
+            # Tag empurrada junto com o main: ela tem o próprio run de CI, e esse run publica. A tag
+            # que este workflow cria (abaixo) sai com o token do Actions e não dispara CI, então um
+            # run de tag existe só quando a tag veio de fora. Antes a regra comparava o commit da
+            # tag com o do main; empurrados juntos, são o mesmo, e os dois runs publicavam (1.30.0:
+            # o segundo deu 409 no npm).
             echo "v$VERSION veio empurrada: o run da tag publica."; echo "PULAR=1" >> "$GITHUB_ENV"; exit 0
           fi
           # Tag já criada por um run anterior que caiu antes do npm: este run termina o trabalho.

@@ -2697,10 +2697,10 @@ test("DateInput confere a data por partes, aceita colar e não apaga o que se di
   act(() => { tree.unmount(); });
 });
 
-test("a conta do Timer, do DateInput, do SignaturePad e do JsonTreeView é a mesma da web", () => {
+test("a conta do Timer, do DateInput, do SignaturePad, do JsonTreeView e do Ticket é a mesma da web", () => {
   const { readFileSync } = require("node:fs");
   const { join } = require("node:path");
-  for (const [mine, web] of [["timerClock", "Timer/timerClock"], ["dateParts", "DateInput/dateParts"], ["signature", "SignaturePad/signature"], ["jsonTree", "JsonTreeView/jsonTree"]]) {
+  for (const [mine, web] of [["timerClock", "Timer/timerClock"], ["dateParts", "DateInput/dateParts"], ["signature", "SignaturePad/signature"], ["jsonTree", "JsonTreeView/jsonTree"], ["ticketData", "Ticket/ticketData"], ["referenceLimits", "ReferenceRange/referenceLimits"]]) {
     expect(readFileSync(join(__dirname, `../src/pure/${mine}.ts`), "utf8")).toBe(readFileSync(join(__dirname, `../../../src/components/${web}.ts`), "utf8"));
   }
 });
@@ -2790,4 +2790,107 @@ test("JsonTreeView mostra chave e valor, abre o primeiro nível e copia o caminh
   act(() => { tree.unmount(); });
   announce.mockRestore();
   jest.useRealTimers();
+});
+
+test("VideoCall mostra quem é quem, troca microfone e câmera pelo app e anuncia a reconexão", () => {
+  const { VideoCall } = require("../src");
+  const { AccessibilityInfo, View } = require("react-native");
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => {});
+  const calls: unknown[] = [];
+  const people = [
+    { id: "dr", name: "Clara Mendes", cameraOff: true, muted: true, video: <View testID="remote-video" /> },
+    { id: "me", name: "Rui Tavares", isSelf: true, video: <View testID="self-video" /> },
+  ];
+  const props = { participants: people, micOn: true, cameraOn: true, onToggleMic: (v: boolean) => calls.push(["mic", v]), onToggleCamera: (v: boolean) => calls.push(["cam", v]), onLeave: () => calls.push("leave") };
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><VideoCall {...props} /></RefyProvider>); });
+  const labelled = (label: string) => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityLabel === label);
+  expect(labelled("Clara Mendes, Câmera desligada, Microfone desligado")).toHaveLength(1);
+  expect(labelled("Rui Tavares (você)")).toHaveLength(1);
+  // Câmera desligada: as iniciais aparecem e o vídeo continua montado (o áudio vem nele).
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.testID === "remote-video")).toHaveLength(1);
+  expect(tree.root.findAll((n) => n.type === Text && n.props.children === "CM").length).toBeGreaterThan(0);
+  const mic = labelled("Microfone")[0];
+  expect(mic.props.accessibilityRole).toBe("togglebutton");
+  expect(mic.props.accessibilityState).toEqual({ checked: true });
+  act(() => { mic.props.onClick?.({}) ?? mic.props.onPress?.({}); });
+  act(() => { labelled("Câmera")[0].props.onClick?.({}) ?? labelled("Câmera")[0].props.onPress?.({}); });
+  act(() => { labelled("Sair da chamada")[0].props.onClick?.({}) ?? labelled("Sair da chamada")[0].props.onPress?.({}); });
+  expect(calls).toEqual([["mic", false], ["cam", false], "leave"]);
+  expect(labelled("Trocar câmera")).toHaveLength(0);
+
+  act(() => { tree.update(<RefyProvider><VideoCall {...props} micOn={false} state="reconnecting" onSwitchCamera={() => {}} /></RefyProvider>); });
+  expect(labelled("Microfone")[0].props.accessibilityState).toEqual({ checked: false });
+  expect(labelled("Rui Tavares (você), Microfone desligado")).toHaveLength(1);
+  expect(labelled("Trocar câmera")).toHaveLength(1);
+  expect(announce).toHaveBeenCalledWith("A conexão caiu. Reconectando…");
+
+  act(() => { tree.update(<RefyProvider><VideoCall {...props} state="ended" /></RefyProvider>); });
+  expect(announce).toHaveBeenCalledWith("Chamada encerrada");
+  expect(labelled("Sair da chamada")).toHaveLength(0);
+  expect(tree.root.findAll((n) => n.type === Text && n.props.children === "Chamada encerrada")).toHaveLength(1);
+
+  act(() => { tree.update(<RefyProvider><VideoCall {...props} state="preview" /></RefyProvider>); });
+  expect(labelled("Sair da chamada")).toHaveLength(0);
+  act(() => { tree.unmount(); });
+});
+
+test("Ticket: hora no fuso de cada lugar, hora mudada com as duas, campo vazio some e selo de necessidade por último", () => {
+  const { Ticket } = require("../src");
+  const pressed: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => {
+    tree = create(
+      <RefyProvider>
+        <Ticket
+          header={{ name: "Vela Airways" }}
+          title="Voo VL 482"
+          from={{ code: "PCL", city: "Porto Claro", timeZone: "America/Sao_Paulo" }}
+          to={{ code: "VNT", city: "Vale Norte", timeZone: "America/Manaus" }}
+          times={[
+            { label: "Embarque", scheduled: "2027-03-14T07:20:00-03:00", current: "2027-03-14T08:05:00-03:00" },
+            { label: "Partida", scheduled: "2027-03-14T08:00:00-03:00", current: "2027-03-14T08:00:00-03:00" },
+            { label: "Chegada", scheduled: "2027-03-14T11:30:00-03:00", place: "to" },
+          ]}
+          fields={[{ label: "Portão", value: "12", emphasis: true }, { label: "Terminal", value: " " }, { label: "Assento", value: 0 }]}
+          badges={[{ label: "Cadeira de rodas", assistance: true }, { label: "Econômica" }]}
+          status="delayed"
+          actions={[{ label: "Adicionar à carteira", onClick: () => pressed.push("wallet") }]}
+        />
+      </RefyProvider>,
+    );
+  });
+  const texts = tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.children === "string").map((n) => n.props.children as string);
+  expect(texts).toEqual(expect.arrayContaining(["Atrasado", "Vela Airways", "07:20", "08:05", "08:00", "10:30", "12", "0"]));
+  expect(texts).not.toContain("Terminal");
+  expect(texts.indexOf("Econômica")).toBeLessThan(texts.indexOf("Cadeira de rodas"));
+  expect(tree.root.findAll((n) => n.props.accessibilityLabel === "era 07:20, agora 08:05").length).toBeGreaterThan(0);
+  expect(tree.root.findAll((n) => n.props.accessibilityLabel === "De Porto Claro (PCL) para Vale Norte (VNT)").length).toBeGreaterThan(0);
+  const wallet = tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button");
+  act(() => { wallet.props.onClick({}); });
+  expect(pressed).toEqual(["wallet"]);
+  act(() => { tree.unmount(); });
+  // Código de imagem sem src e sem texto não abre o canhoto vazio.
+  const Svg = require("react-native-svg").default;
+  act(() => { tree = create(<RefyProvider><Ticket title="Show" code={{ type: "aztec", value: "x" }} /></RefyProvider>); });
+  expect(tree.root.findAllByType(Svg)).toHaveLength(0);
+  act(() => { tree.update(<RefyProvider><Ticket title="Show" code={{ type: "aztec", value: "x", alternateText: "X 1" }} /></RefyProvider>); });
+  expect(tree.root.findAllByType(Svg)).toHaveLength(1);
+  act(() => { tree.unmount(); });
+});
+
+test("ReferenceRange dá o status pelos limites, prende o valor na ponta e fala tudo num elemento só", () => {
+  const { ReferenceRange, referenceStatus } = require("../src");
+  const limits = { low: 70, high: 99, criticalLow: 40, criticalHigh: 400 };
+  expect([40, 41, 70, 99, 100, 400].map((v) => referenceStatus(v, limits))).toEqual(["criticalLow", "low", "normal", "normal", "high", "criticalHigh"]);
+  let tree!: ReturnType<typeof create>;
+  const meter = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "progressbar");
+  act(() => { tree = create(<RefyProvider><ReferenceRange label="Glicose" value={105.5} unit="mg/dL" low={70} high={99} formatOptions={{ maximumFractionDigits: 1 }} /></RefyProvider>); });
+  expect(meter().props.accessibilityLabel).toBe("Glicose");
+  expect(meter().props.accessibilityValue).toEqual({ min: 41, max: 128, now: 105.5, text: "105,5 mg/dL, Alto. Normal: 70 a 99 mg/dL" });
+  expect(tree.root.findAll((n) => n.props.children === "Alto").length).toBeGreaterThan(0);
+  act(() => { tree.update(<RefyProvider><ReferenceRange label="Triglicerídeos" value={920} unit="mg/dL" low={0} high={150} max={400} /></RefyProvider>); });
+  expect(meter().props.accessibilityValue).toEqual({ min: 0, max: 400, now: 400, text: "920 mg/dL, acima do fim da escala, Alto. Normal: 0 a 150 mg/dL" });
+  act(() => { tree.update(<RefyProvider><ReferenceRange label="A1c" value={5.9} unit="%" low={4} high={5.6} status="normal" /></RefyProvider>); });
+  expect(meter().props.accessibilityValue.text).toBe("5,9 %, Normal. Normal: 4 a 5,6 %");
 });

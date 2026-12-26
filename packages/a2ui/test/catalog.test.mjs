@@ -30,10 +30,11 @@ const CURATED = [
   "InlineEdit", "SortableList", "EmojiPicker", "OverflowList",
   "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars",
   "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker",
-  "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker",
+  "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker", "ReferenceRange",
+  "Ticket",
 ];
 
-test("catálogo tem id próprio, protocolo 1.0 e as 59 peças", async () => {
+test("catálogo tem id próprio, protocolo 1.0 e as 61 peças", async () => {
   const catalog = await page.evaluate(() => window.a2uiCatalog);
   assert.equal(catalog.id, "https://refy.design/a2ui/v1");
   assert.equal(catalog.protocolVersion, "1.0");
@@ -100,9 +101,11 @@ const cases = [
   ["KeyValueList", [v({ id: "root", component: "KeyValueList", title: "Pedido 4821", items: [{ label: "Frete", value: "R$ 12,90", hint: "chega amanhã" }] })], /Pedido 4821.*Frete.*R\$ 12,90.*chega amanhã/s],
   ["EntityCard", [v({ id: "root", component: "EntityCard", title: "Mochila Trilha 30L", price: "R$ 289", rating: { value: 4.6, count: 52 }, actions: [{ label: "Comprar", action: { event: { name: "comprar" } } }] })], /Mochila Trilha 30L.*R\$ 289.*Comprar/s],
   ["ProgressBar", [v({ id: "root", component: "ProgressBar", value: 40, label: "Envio do arquivo" })], /role="progressbar"[^>]*|aria-label="Envio do arquivo"/],
+  ["ReferenceRange", [v({ id: "root", component: "ReferenceRange", label: "Glicose", value: 126, unit: "mg/dL", low: 70, high: 99, criticalHigh: 400 })], /role="meter"[^>]*aria-valuetext="126 mg\/dL, High\. Normal: 70 to 99 mg\/dL"|aria-valuetext="126 mg\/dL, High\. Normal: 70 to 99 mg\/dL"[^>]*role="meter"/],
   ["Table", [v({ id: "root", component: "Table", caption: "Pedidos", columns: [{ key: "cliente", header: "Cliente" }, { key: "total", header: "Total", align: "num", format: { style: "currency", currency: "BRL" } }], rows: [{ id: "1", cliente: "Bruno Alves", total: 129.9 }] })], /Pedidos.*Cliente.*Bruno Alves.*R\$\s?129,90|Pedidos.*Bruno Alves.*129/s],
   ["DeliveryTracker", [v({ id: "root", component: "DeliveryTracker", stages: [{ id: "placed", time: "2026-12-23T19:02:00-03:00" }, { id: "preparing" }, { id: "delivered" }], current: "preparing", eta: { from: "2026-12-23T19:40:00-03:00", to: "2026-12-23T19:50:00-03:00" }, timeZone: "America/Sao_Paulo", locale: "pt-BR" })], /19:40/],
   ["ImageGallery", [v({ id: "root", component: "ImageGallery", label: "Fotos do apartamento", images: [{ src: "/sala.webp", alt: "Sala com sofá" }, { src: "/quarto.webp", alt: "Quarto" }] })], /Fotos do apartamento.*Sala com sofá/s],
+  ["Ticket", [v({ id: "root", component: "Ticket", header: { name: "Vela Airways" }, title: "Voo VL 482", from: { code: "PCL", city: "Porto Claro", timeZone: "America/Sao_Paulo" }, to: { code: "VNT", city: "Vale Norte", timeZone: "America/Manaus" }, times: [{ label: "Partida", scheduled: "2027-03-14T08:00:00-03:00", current: "2027-03-14T08:45:00-03:00" }, { label: "Chegada", scheduled: "2027-03-14T11:30:00-03:00", place: "to" }], fields: [{ label: "Portão", value: "12" }, { label: "Terminal", value: "" }], badges: [{ label: "Cadeira de rodas", assistance: true }, { label: "Econômica" }], status: "delayed", locale: "pt-BR", code: { type: "qr", value: "QX7P2M", alternateText: "QX7P2M" }, actions: [{ label: "Adicionar à carteira", action: { event: { name: "carteira" } } }] })], /Vela Airways(?!.*Terminal).*Delayed.*From Porto Claro \(PCL\) to Vale Norte \(VNT\).*was 08:00, now 08:45.*10:30.*Portão.*12.*Econômica.*Cadeira de rodas.*<svg.*QX7P2M.*Adicionar à carteira/s],
   ["InstallmentPicker", [v({ id: "root", component: "InstallmentPicker", amount: 499, maxInstallments: 6, interestFreeUpTo: 6, value: 3 })], /6x/],
 ];
 
@@ -113,6 +116,14 @@ for (const [name, components, pattern] of cases) {
     assert.match(html, pattern);
   });
 }
+
+test("ReferenceRange sem valor no modelo não desenha um status falso", async () => {
+  const { html, errors } = await render([v({ id: "root", component: "ReferenceRange", label: "Glicose", value: { "@path": "/glicose" }, low: 70, high: 99, criticalLow: 40 })], {});
+  assert.deepEqual(errors, []);
+  assert.doesNotMatch(html, /role="meter"|Critical low/);
+  const { html: filled } = await render([v({ id: "root", component: "ReferenceRange", label: "Glicose", value: { "@path": "/glicose" }, low: 70, high: 99, criticalLow: 40 })], { glicose: 35 });
+  assert.match(filled, /aria-valuetext="35, below the start of the scale, Critical low\. Normal: 70 to 99"/);
+});
 
 test("TextField ligado a /nome mostra o valor do modelo", async () => {
   await render([v({ id: "root", component: "TextField", label: "Seu nome", value: { "@path": "/nome" } })], { nome: "Ana" });

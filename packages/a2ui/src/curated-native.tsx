@@ -16,10 +16,12 @@ import {
   KeyValueList,
   LineChart,
   ProgressBar,
+  ReferenceRange,
   Rating,
   Sparkline,
   Stat,
   Table,
+  Ticket,
   BulkActionBar,
   Calendar,
   CompareSlider,
@@ -96,6 +98,11 @@ import type { Props, ReactionData, TableRow } from "./curated-data.js";
 type Item<T> = T extends readonly (infer U)[] ? U : never;
 type BarChartItem = Item<ComponentProps<typeof BarChart>["items"]>;
 type DeliveryStage = Item<ComponentProps<typeof DeliveryTracker>["stages"]>;
+type TicketProps = ComponentProps<typeof Ticket>;
+type TicketField = Item<NonNullable<TicketProps["fields"]>>;
+type TicketTime = Item<NonNullable<TicketProps["times"]>>;
+type TicketBadge = Item<NonNullable<TicketProps["badges"]>>;
+type TicketCode = NonNullable<TicketProps["code"]>;
 type DeliveryMapData = NonNullable<ComponentProps<typeof DeliveryTracker>["map"]>;
 type DonutSegment = Item<NonNullable<ComponentProps<typeof DonutChart>["segments"]>>;
 type GalleryImage = Item<ComponentProps<typeof ImageGallery>["images"]>;
@@ -581,6 +588,12 @@ export function createCuratedNativeComponents(basic: BasicApis) {
     impl(a.ProgressBarApi, (p) => (
       <ProgressBar value={numberOr(p.value) ?? undefined} tone={p.tone} size={p.size} indeterminate={p.indeterminate} accessibilityLabel={optionalText(p.label)} />
     )),
+    impl(a.ReferenceRangeApi, (p) => {
+      // Sem número não há status: valor ou limite vazio não pode virar um "Crítico baixo" falso.
+      const value = numberOr(p.value);
+      if (value === null || numberOr(p.low) === null || numberOr(p.high) === null) return null;
+      return <ReferenceRange label={text(p.label)} value={value} unit={optionalText(p.unit)} low={p.low} high={p.high} criticalLow={p.criticalLow} criticalHigh={p.criticalHigh} min={p.min} max={p.max} status={p.status} formatOptions={p.formatOptions} />;
+    }),
     impl(a.TableApi, (p) => {
       const clickable = typeof p.action === "function" || p.selected !== undefined;
       const rowId = gridRowId(p.rowKey);
@@ -634,5 +647,26 @@ export function createCuratedNativeComponents(basic: BasicApis) {
         disabled={p.disabled === true}
       />
     )),
+    impl(a.TicketApi, (p) => {
+      const logo = optionalText(p.header?.logo);
+      return (
+        <Ticket
+          header={p.header?.name ? { name: text(p.header.name), logo: logo ? <Image source={{ uri: logo }} accessibilityIgnoresInvertColors style={{ width: 24, height: 24 }} resizeMode="contain" /> : undefined } : undefined}
+          from={p.from}
+          to={p.to}
+          title={optionalText(p.title)}
+          fields={objectList<TicketField>(p.fields)}
+          times={objectList<TicketTime>(p.times)}
+          badges={objectList<TicketBadge>(p.badges)}
+          code={p.code as TicketCode | undefined}
+          status={p.status}
+          actions={Array.isArray(p.actions) ? objectList<{ label: string; action?: () => void }>(p.actions).map((item) => ({ label: item.label, onClick: () => void item.action?.() })) : undefined}
+          variant={p.variant}
+          label={optionalText(p.label)}
+          locale={p.locale}
+          timeZone={p.timeZone}
+        />
+      );
+    }),
   ];
 }

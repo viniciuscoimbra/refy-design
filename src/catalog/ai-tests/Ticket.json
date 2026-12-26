@@ -1,0 +1,9 @@
+{
+  "family": "Ticket",
+  "prompts": [
+    "A boarding pass screen for a flight between two cities in different time zones, with gate, seat, the QR code and a button to add it to the wallet.",
+    "The ticket of a concert in a list of the person's tickets, with section, row and seat and an entry code.",
+    "A delayed overnight bus trip: show the original departure time and the new one, the platform and a wheelchair assistance note."
+  ],
+  "runs": []
+}

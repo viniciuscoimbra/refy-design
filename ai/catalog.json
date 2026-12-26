@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.30.0",
-  "sourceSha256": "4655417ee1b442e6980981ec03932eef7759300ebd254e531021fe23f273799a",
+  "packageVersion": "1.31.0",
+  "sourceSha256": "9b4b340906e512f4d38438bc0047fdb4df170d1f33d8d5b2ccf910e5435a57c2",
   "collections": [
     {
       "id": "core",
@@ -31,7 +31,7 @@
         "álbuns",
         "entretenimento"
       ],
-      "count": 12
+      "count": 13
     },
     {
       "id": "geolocation",
@@ -63,7 +63,7 @@
         "assistente",
         "inteligência artificial"
       ],
-      "count": 12
+      "count": 13
     },
     {
       "id": "analytics",
@@ -79,7 +79,7 @@
         "dados",
         "análise"
       ],
-      "count": 5
+      "count": 6
     },
     {
       "id": "operations",
@@ -109,7 +109,7 @@
         "compra",
         "comércio"
       ],
-      "count": 16
+      "count": 17
     },
     {
       "id": "finance",
@@ -812,6 +812,14 @@
     "--radius-xl",
     "--radius-xl-token",
     "--radius-xs",
+    "--reference-range-critical-background",
+    "--reference-range-gap",
+    "--reference-range-marker-ring",
+    "--reference-range-marker-size",
+    "--reference-range-normal-background",
+    "--reference-range-radius",
+    "--reference-range-track-background",
+    "--reference-range-track-height",
     "--scope-overflow-wrap",
     "--secondary",
     "--secondary-container",
@@ -951,6 +959,23 @@
     "--text-md",
     "--text-sm",
     "--text-xs",
+    "--ticket-accent",
+    "--ticket-background",
+    "--ticket-border",
+    "--ticket-border-width",
+    "--ticket-changed",
+    "--ticket-code-background",
+    "--ticket-code-font",
+    "--ticket-code-width",
+    "--ticket-emphasis-size",
+    "--ticket-field-min",
+    "--ticket-gap",
+    "--ticket-logo-size",
+    "--ticket-padding",
+    "--ticket-perforation",
+    "--ticket-place-size",
+    "--ticket-radius",
+    "--ticket-row-padding",
     "--timeline-line",
     "--toast-radius",
     "--toc-item-padding",
@@ -1012,6 +1037,34 @@
     "--type-metric-large-size",
     "--type-navigation-line",
     "--type-navigation-size",
+    "--video-call-aspect-ratio",
+    "--video-call-aspect-ratio-narrow",
+    "--video-call-control-background",
+    "--video-call-control-background-hover",
+    "--video-call-control-off-background",
+    "--video-call-control-off-border",
+    "--video-call-control-off-color",
+    "--video-call-control-radius",
+    "--video-call-control-size",
+    "--video-call-controls-gap",
+    "--video-call-gap",
+    "--video-call-leave-background",
+    "--video-call-leave-background-hover",
+    "--video-call-leave-color",
+    "--video-call-min-height",
+    "--video-call-muted-color",
+    "--video-call-name-background",
+    "--video-call-name-color",
+    "--video-call-name-radius",
+    "--video-call-notice-background",
+    "--video-call-notice-radius",
+    "--video-call-radius",
+    "--video-call-self-shadow",
+    "--video-call-self-width",
+    "--video-call-stage-background",
+    "--video-call-stage-padding",
+    "--video-call-tile-background",
+    "--video-call-tile-radius",
     "--weak",
     "--weak-ink",
     "--weak-soft",
@@ -2239,7 +2292,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "Select",
       "description": "Native selection of one option, with groups, label and help.",
       "usage": [
@@ -2493,7 +2546,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "Checkbox",
       "description": "Independent choice, with label, description and selected or disabled states.",
       "usage": [],
@@ -6319,6 +6372,112 @@
       "document": "components/DeliveryTracker.json"
     },
     {
+      "id": "Ticket",
+      "label": "Ticket",
+      "level": "Organismos",
+      "area": "data",
+      "storyId": "components-organisms-ticket--padrao",
+      "collections": [
+        "commerce"
+      ],
+      "maturity": "experimental",
+      "publicName": "Ticket",
+      "description": "A ticket for a boarding pass, an event or a bus trip, as in wallet apps: issuer, route with each time in the time zone of its place, fields that hide when empty, a changed time shown beside the crossed-out original, status with a word and a color, special-need badges last, and the code to scan with its text below; the row variant is one line for a list of trips.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a boarding pass, an event ticket or a bus ticket: the same API, with `from`/`to`, `status` and `code` all optional. An event ticket leaves out the route and sets `timeZone` on the ticket.",
+        "Times come as ISO 8601 with offset or `Z` (`\"2027-03-14T08:00:00-03:00\"`), or as a `Date`. Each time shows in the zone of its place: `from.timeZone` by default, `to.timeZone` with `place: \"to\"` (the arrival). A string without offset would read in the device zone. A zone `Intl` does not know falls back to the device zone and the ticket still renders.",
+        "When a time changed, pass the plan in `scheduled` and the new time in `current`: the original stays visible and crossed out, the new one shows beside it, and screen readers hear \"was 07:20, now 08:05\". If `current` is the same instant as `scheduled`, no change shows.",
+        "`fields` are `{ label, value, emphasis? }`. Write the value without the word of the label: `\"12\"`, not `\"Gate 12\"`. Empty values (undefined, null or blank text; `0` counts as a value) hide and the next fields move up. A part with nothing left (times, fields, badges, code, actions) leaves the screen whole.",
+        "`status` (`onTime`, `delayed`, `gateChanged`, `boarding`, `cancelled`) shows as a badge with a word and a color, in the page language.",
+        "Badges with `assistance: true` (wheelchair, help to board) show after the others, whatever the order you pass.",
+        "`code.type: \"qr\"` is drawn with the refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name (\"Ticket code\" by default).",
+        "`actions` go under the code; the first one is the main button. \"Add to wallet\" is an action the app handles with its own button: the component draws no third-party wallet art.",
+        "`variant=\"row\"` is one line for a list of trips: issuer, route, first time and status, without fields, code or actions.",
+        "The accessible name is `label`, or the `title`, or the route. `locale` and `timeFormat` change how the times read (`{ day: \"numeric\", month: \"short\", hour: \"2-digit\", minute: \"2-digit\" }` for an event on another day)."
+      ],
+      "alternatives": [
+        "A delivery on its way, with stages and a map: DeliveryTracker.",
+        "Picking the seat before the ticket exists: SeatMap.",
+        "A product, place or listing to choose, not a ticket to show: EntityCard.",
+        "Only a code to scan, with no ticket around it: QRCode."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Cartão de embarque, ingresso de evento ou passagem de ônibus, como nos apps de carteira: emissor, trajeto com cada horário no fuso do seu lugar, campos que somem quando vazios, horário alterado ao lado do original riscado, status com palavra e cor, badges de necessidade especial por último e o código para ler com o texto embaixo; a variante em linha ocupa uma linha numa lista de viagens.",
+          "alternatives": [
+            "Entrega a caminho, com etapas e mapa: DeliveryTracker.",
+            "Escolha do assento antes de o bilhete existir: SeatMap.",
+            "Produto, lugar ou anúncio para escolher, e não bilhete para mostrar: EntityCard.",
+            "Só um código para ler, sem bilhete em volta: QRCode."
+          ]
+        },
+        "es": {
+          "description": "Tarjeta de embarque, entrada de evento o billete de autobús, como en las apps de billetera: emisor, ruta con cada hora en la zona horaria de su lugar, campos que se ocultan cuando están vacíos, la hora cambiada junto a la original tachada, estado con palabra y color, badges de necesidad especial al final y el código para escanear con su texto debajo; la variante en fila es una línea para una lista de viajes.",
+          "alternatives": [
+            "Una entrega en camino, con etapas y mapa: DeliveryTracker.",
+            "Elegir el asiento antes de que exista el billete: SeatMap.",
+            "Un producto, lugar o anuncio para elegir, no un billete para mostrar: EntityCard.",
+            "Solo un código para escanear, sin billete alrededor: QRCode."
+          ]
+        }
+      },
+      "composition": [
+        "Badge",
+        "Button",
+        "QRCode"
+      ],
+      "hooks": [
+        "--border",
+        "--font-heading",
+        "--font-mono",
+        "--font-weight-bold",
+        "--font-weight-medium",
+        "--font-weight-regular",
+        "--font-weight-semibold",
+        "--ink-1",
+        "--ink-2",
+        "--ink-3",
+        "--legacy-warn-ink",
+        "--legacy-white",
+        "--primary-ink",
+        "--radius-lg-token",
+        "--radius-sm",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--space-5",
+        "--surface",
+        "--text-h2",
+        "--text-h3",
+        "--text-h4",
+        "--text-h5",
+        "--text-sm",
+        "--text-xs",
+        "--ticket-accent",
+        "--ticket-background",
+        "--ticket-border",
+        "--ticket-border-width",
+        "--ticket-changed",
+        "--ticket-code-background",
+        "--ticket-code-font",
+        "--ticket-code-width",
+        "--ticket-emphasis-size",
+        "--ticket-field-min",
+        "--ticket-gap",
+        "--ticket-logo-size",
+        "--ticket-padding",
+        "--ticket-perforation",
+        "--ticket-place-size",
+        "--ticket-radius",
+        "--ticket-row-padding",
+        "--weak-ink"
+      ],
+      "mobile": "igual",
+      "document": "components/Ticket.json"
+    },
+    {
       "id": "BottomNav",
       "label": "BottomNav",
       "level": "Organismos",
@@ -9288,7 +9447,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "Callout",
       "description": "Contextual message with a semantic tone, content and optional actions.",
       "usage": [
@@ -9382,7 +9541,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "EmptyState",
       "description": "Empty state that explains the situation and offers a next action when it applies.",
       "usage": [],
@@ -10408,6 +10567,116 @@
       "document": "components/FloatingPanel.json"
     },
     {
+      "id": "VideoCall",
+      "label": "VideoCall",
+      "level": "Organismos",
+      "area": "feedback",
+      "storyId": "components-organisms-videocall--padrao",
+      "collections": [
+        "media",
+        "conversation"
+      ],
+      "maturity": "experimental",
+      "publicName": "VideoCall",
+      "description": "Video call screen, as in telehealth and meeting apps: the other person large and your own image small in the corner, name and muted icon on each tile, initials when the camera is off, controlled mic and camera buttons with their state, a leave button in danger color, the waiting area and a reconnecting notice that is read aloud. It plays a MediaStream or a ready video node; refy does not transmit video. No chat.",
+      "usage": [],
+      "howToUse": [
+        "Use it for the screen of a video call, as in telehealth and meeting apps. Pass `participants` (`id`, `name`, `muted`, `cameraOff`, `isSelf`) and `state`: `preview`, `waiting`, `inCall` (default), `reconnecting` or `ended`.",
+        "refy does not transmit video. On the web each person brings a `MediaStream` in `stream`, which plays in a `<video playsInline autoPlay>` muted for `isSelf`, or a ready node in `video`. On mobile only `video` exists, e.g. the view of your call SDK.",
+        "Mic and camera are controlled by the app: pass `micOn` and `cameraOn`. `onToggleMic` and `onToggleCamera` receive the new value. The buttons keep a fixed name and show their state with `aria-pressed` and a crossed-out icon.",
+        "`onLeave` is required. The Leave button is red and does not show in `preview` and `ended`. Switch camera and Settings show only when `onSwitchCamera` and `onSettings` are given.",
+        "In a one-to-one call the other person is large and your own image is small in the corner, mirrored. In a group everyone shares the grid. Each tile shows the name and, when muted, an icon read as \"Microphone off\". With the camera off it shows the Avatar with the initials and keeps the `<video>` mounted, because the audio comes through it.",
+        "`waiting` shows `waitingMessage` (e.g. an EmptyState) with your own image and the mic and camera buttons. `reconnecting` shows a notice and announces it in a `role=\"status\"` region. `ended` replaces the stage with `endedMessage` (e.g. the summary) and moves focus there if it was on the controls.",
+        "There is no chat. Put messages in a separate panel beside the call."
+      ],
+      "alternatives": [
+        "A recorded video with a play button: Video.",
+        "A small call window that floats over the page while the person keeps working: put VideoCall inside FloatingPanel.",
+        "Who is viewing a document now, without video: PresenceAvatars."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Tela de chamada de vídeo, como em apps de telemedicina e de reunião: a outra pessoa grande e a própria imagem pequena no canto, nome e ícone de mudo em cada quadro, iniciais quando a câmera está desligada, botões controlados de microfone e câmera com o estado, botão de sair na cor de perigo, a sala de espera e um aviso de reconexão lido em voz alta. Toca um MediaStream ou um nó de vídeo pronto; o refy não transmite vídeo. Sem chat.",
+          "alternatives": [
+            "Vídeo gravado com botão de play: Video.",
+            "Janela pequena de chamada que flutua sobre a página enquanto a pessoa continua trabalhando: coloque o VideoCall dentro de um FloatingPanel.",
+            "Quem está vendo um documento agora, sem vídeo: PresenceAvatars."
+          ]
+        },
+        "es": {
+          "description": "Pantalla de videollamada, como en apps de telemedicina y de reuniones: la otra persona en grande y tu propia imagen pequeña en la esquina, nombre e icono de silenciado en cada recuadro, iniciales cuando la cámara está apagada, botones controlados de micrófono y cámara con su estado, un botón de salir en color de peligro, la sala de espera y un aviso de reconexión que se lee en voz alta. Reproduce un MediaStream o un nodo de video listo; refy no transmite video. Sin chat.",
+          "alternatives": [
+            "Un video grabado con botón de reproducir: Video.",
+            "Una ventana pequeña de llamada que flota sobre la página mientras la persona sigue trabajando: pon VideoCall dentro de FloatingPanel.",
+            "Quién está viendo un documento ahora, sin video: PresenceAvatars."
+          ]
+        }
+      },
+      "composition": [
+        "Avatar"
+      ],
+      "hooks": [
+        "--border",
+        "--control-focus-outline",
+        "--critical",
+        "--critical-ink",
+        "--critical-soft",
+        "--font-body",
+        "--ink-1",
+        "--ink-2",
+        "--on-critical",
+        "--primary",
+        "--primary-ink",
+        "--radius-lg-token",
+        "--radius-md",
+        "--radius-pill",
+        "--shadow-2",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--space-6",
+        "--surface",
+        "--surface-2",
+        "--surface-border-width",
+        "--surface-container-high",
+        "--text-base",
+        "--text-sm",
+        "--text-xs",
+        "--video-call-aspect-ratio",
+        "--video-call-aspect-ratio-narrow",
+        "--video-call-control-background",
+        "--video-call-control-background-hover",
+        "--video-call-control-off-background",
+        "--video-call-control-off-border",
+        "--video-call-control-off-color",
+        "--video-call-control-radius",
+        "--video-call-control-size",
+        "--video-call-controls-gap",
+        "--video-call-gap",
+        "--video-call-leave-background",
+        "--video-call-leave-background-hover",
+        "--video-call-leave-color",
+        "--video-call-min-height",
+        "--video-call-muted-color",
+        "--video-call-name-background",
+        "--video-call-name-color",
+        "--video-call-name-radius",
+        "--video-call-notice-background",
+        "--video-call-notice-radius",
+        "--video-call-radius",
+        "--video-call-self-shadow",
+        "--video-call-self-width",
+        "--video-call-stage-background",
+        "--video-call-stage-padding",
+        "--video-call-tile-background",
+        "--video-call-tile-radius",
+        "--weight-semi"
+      ],
+      "mobile": "igual",
+      "document": "components/VideoCall.json"
+    },
+    {
       "id": "Command",
       "label": "Command",
       "level": "Organismos",
@@ -10617,7 +10886,7 @@
       "collections": [
         "analytics"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "LineChart",
       "description": "D3 charts: cartesian, radial, statistical, hierarchical, networks, flows and maps; accessible legends, axes, tooltip and data.",
       "usage": [],
@@ -10782,6 +11051,91 @@
       ],
       "mobile": "com-divergencia",
       "document": "components/Stat.json"
+    },
+    {
+      "id": "ReferenceRange",
+      "label": "ReferenceRange",
+      "level": "Moléculas",
+      "area": "data",
+      "storyId": "components-molecules-referencerange--padrao",
+      "collections": [
+        "analytics"
+      ],
+      "maturity": "experimental",
+      "publicName": "ReferenceRange",
+      "description": "Lab result against its reference range, as in patient portals: a bar with the normal range marked, a dot for the value, a status badge with a word (Critical low, Low, Normal, High, Critical high) and the range written out in the page language; a value past the ends sits at the end with an arrow, and screen readers hear name, value, unit, status and range as one meter.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a lab result or any measurement read against a normal range. Pass `label`, `value`, `unit`, `low` and `high`; the normal range includes both ends.",
+        "Add `criticalLow` and `criticalHigh` when the test has critical values: a result at or beyond them is \"Critical low\" or \"Critical high\". Otherwise it is Low, Normal or High.",
+        "When the lab already flagged the result, pass `status` (`criticalLow`, `low`, `normal`, `high`, `criticalHigh`); it wins over the limits.",
+        "Numbers follow the page language; `formatOptions` takes Intl.NumberFormat options (for example `{ maximumFractionDigits: 1 }`), and `locale` overrides the language. On mobile the default language is pt-BR.",
+        "The bar runs one normal range past each limit by default, not below 0 when the limits are positive. Set `min` and `max` to show critical zones; a value past either end sits at the end with an arrow and the exact number stays in the text.",
+        "The status badge always has a word, and screen readers hear one meter with name, value, unit, status and range. Don't repeat the value next to it.",
+        "`referenceStatus` and `referenceScale` are exported for lists that need the same status without the bar, such as a badge on each row."
+      ],
+      "alternatives": [
+        "A score from 0 to 100 with quality bands: ScoreGauge.",
+        "Usage against a quota: UsageMeter.",
+        "Progress of a task: ProgressBar.",
+        "A number with unit and trend: Stat."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Resultado de exame comparado à faixa de referência, como nos portais de paciente: uma barra com a faixa normal marcada, um ponto para o valor, um badge de status com palavra (Crítico baixo, Baixo, Normal, Alto, Crítico alto) e a faixa escrita no idioma da página; um valor além das pontas fica na ponta com uma seta, e o leitor de tela ouve nome, valor, unidade, status e faixa num medidor só.",
+          "alternatives": [
+            "Nota de 0 a 100 com faixas de qualidade: ScoreGauge.",
+            "Uso comparado a uma cota: UsageMeter.",
+            "Progresso de uma tarefa: ProgressBar.",
+            "Número com unidade e tendência: Stat."
+          ]
+        },
+        "es": {
+          "description": "Resultado de laboratorio frente a su rango de referencia, como en los portales de pacientes: una barra con el rango normal marcado, un punto para el valor, un badge de estado con palabra (Crítico bajo, Bajo, Normal, Alto, Crítico alto) y el rango escrito en el idioma de la página; un valor más allá de los extremos queda en el extremo con una flecha, y el lector de pantalla oye nombre, valor, unidad, estado y rango en un solo medidor.",
+          "alternatives": [
+            "Una puntuación de 0 a 100 con franjas de calidad: ScoreGauge.",
+            "Uso frente a una cuota: UsageMeter.",
+            "Progreso de una tarea: ProgressBar.",
+            "Un número con unidad y tendencia: Stat."
+          ]
+        }
+      },
+      "composition": [
+        "Badge"
+      ],
+      "hooks": [
+        "--critical",
+        "--font-body",
+        "--font-headline",
+        "--font-mono",
+        "--good",
+        "--ink-1",
+        "--ink-3",
+        "--interface-detail-font",
+        "--leading-tight",
+        "--radius-pill",
+        "--reference-range-critical-background",
+        "--reference-range-gap",
+        "--reference-range-marker-ring",
+        "--reference-range-marker-size",
+        "--reference-range-normal-background",
+        "--reference-range-radius",
+        "--reference-range-track-background",
+        "--reference-range-track-height",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-4",
+        "--surface",
+        "--text-h5",
+        "--text-sm",
+        "--text-xs",
+        "--weak",
+        "--weight-bold",
+        "--weight-medium"
+      ],
+      "mobile": "igual",
+      "document": "components/ReferenceRange.json"
     },
     {
       "id": "ScoreGauge",
@@ -11361,7 +11715,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "Avatar",
       "description": "Visual identity of a person or entity, by image or initials.",
       "usage": [],
@@ -16110,6 +16464,185 @@
       },
       "url": "https://refy.design/templates/focus-01",
       "document": "templates/focus-01.json"
+    },
+    {
+      "id": "flight-search-01",
+      "title": "Flight search",
+      "description": "One-way flight search: filter pills for stops, airlines, departure time and bags, Best and Cheapest shortcuts tied to the sort order, a calendar with the lowest fare of each day and a chart of the two weeks around it. Each flight shows times, duration, stops and price; the chosen day changes the fares.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "FilterBar",
+        "Segmented",
+        "Select",
+        "Calendar",
+        "Charts",
+        "EntityCard",
+        "Drawer",
+        "Checkbox",
+        "EmptyState"
+      ],
+      "pieces": [
+        "FilterBar",
+        "Segmented",
+        "Select",
+        "Calendar",
+        "LineChart",
+        "EntityCard",
+        "Drawer",
+        "Checkbox",
+        "EmptyState"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Busca de voos",
+          "description": "Busca de voos só de ida: pílulas de filtro para paradas, companhias, horário e bagagem, atalhos Melhores e Mais baratos ligados à ordem, calendário com a menor tarifa de cada dia e gráfico das duas semanas em volta. Cada voo mostra horários, duração, paradas e preço; o dia escolhido muda as tarifas."
+        },
+        "es": {
+          "title": "Búsqueda de vuelos",
+          "description": "Búsqueda de vuelos solo de ida: píldoras de filtro para escalas, aerolíneas, horario y equipaje, atajos Mejores y Más baratos ligados al orden, calendario con la tarifa más baja de cada día y gráfico de las dos semanas alrededor. Cada vuelo muestra horarios, duración, escalas y precio; el día elegido cambia las tarifas."
+        }
+      },
+      "url": "https://refy.design/templates/flight-search-01",
+      "document": "templates/flight-search-01.json"
+    },
+    {
+      "id": "reviews-01",
+      "title": "Reviews",
+      "description": "Reviews of a product: average and total on top, filters by star and by verified purchase, sorted by most recent or most helpful. The count follows the filters, and the empty state offers to clear them.",
+      "category": "store",
+      "featured": false,
+      "families": [
+        "Rating",
+        "FilterBar",
+        "Select",
+        "Badge",
+        "EmptyState",
+        "Button"
+      ],
+      "pieces": [
+        "Rating",
+        "FilterBar",
+        "Select",
+        "Badge",
+        "EmptyState",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Avaliações",
+          "description": "Avaliações de um produto: média e total no topo, filtro por estrela e por compra verificada, ordem por mais recentes ou mais úteis. A contagem acompanha os filtros, e o estado vazio oferece limpar."
+        },
+        "es": {
+          "title": "Opiniones",
+          "description": "Opiniones de un producto: media y total arriba, filtro por estrellas y por compra verificada, orden por más recientes o más útiles. El conteo sigue los filtros, y el estado vacío ofrece borrarlos."
+        }
+      },
+      "url": "https://refy.design/templates/reviews-01",
+      "document": "templates/reviews-01.json"
+    },
+    {
+      "id": "telehealth-01",
+      "title": "Telehealth",
+      "description": "Video consultation: the preview asks for the camera and microphone, the waiting area shows your own image until the clinician joins, the call has microphone, camera and leave, and the end shows the summary. It also covers blocked access, with the step to allow it in the browser, a missing camera and a dropped connection.",
+      "category": "conversation",
+      "featured": false,
+      "families": [
+        "VideoCall",
+        "EmptyState",
+        "Callout",
+        "KeyValueList",
+        "Segmented",
+        "Button"
+      ],
+      "pieces": [
+        "VideoCall",
+        "EmptyState",
+        "Callout",
+        "KeyValueList",
+        "Segmented",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Teleconsulta",
+          "description": "Teleconsulta por vídeo: a prévia pede acesso à câmera e ao microfone, a sala de espera mostra a própria imagem enquanto o profissional não entra, a chamada tem microfone, câmera e sair, e o fim mostra o resumo. Tem também o acesso bloqueado, com o passo para liberar no navegador, a falta de câmera e a conexão caindo."
+        },
+        "es": {
+          "title": "Teleconsulta",
+          "description": "Teleconsulta por video: la vista previa pide acceso a la cámara y al micrófono, la sala de espera muestra tu propia imagen hasta que entra el profesional, la llamada tiene micrófono, cámara y salir, y el final muestra el resumen. También incluye el acceso bloqueado, con el paso para habilitarlo en el navegador, la falta de cámara y la conexión que se cae."
+        }
+      },
+      "url": "https://refy.design/templates/telehealth-01",
+      "document": "templates/telehealth-01.json"
+    },
+    {
+      "id": "boarding-pass-01",
+      "title": "Boarding pass",
+      "description": "Boarding pass for a flight: the airline and the status in words, the route with each time in the zone of its airport, gate and seat stand out, the wheelchair badge comes last and the code to scan at the gate. Below, Add to wallet, the app's own button, and Share.",
+      "category": "account",
+      "featured": false,
+      "families": [
+        "Ticket",
+        "QRCode",
+        "Badge",
+        "Button"
+      ],
+      "pieces": [
+        "Ticket",
+        "QRCode",
+        "Badge",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Cartão de embarque",
+          "description": "Cartão de embarque de um voo: a companhia e o status em palavra, a rota com as horas no fuso de cada aeroporto, portão e assento em destaque, o selo de cadeira de rodas por último e o código para ler no portão. Embaixo, Adicionar à carteira, botão do próprio app, e Compartilhar."
+        },
+        "es": {
+          "title": "Tarjeta de embarque",
+          "description": "Tarjeta de embarque de un vuelo: la aerolínea y el estado en palabras, la ruta con cada hora en el huso de su aeropuerto, puerta y asiento destacados, el distintivo de silla de ruedas al final y el código para leer en la puerta. Abajo, Agregar a la billetera, botón de la propia app, y Compartir."
+        }
+      },
+      "url": "https://refy.design/templates/boarding-pass-01",
+      "document": "templates/boarding-pass-01.json"
+    },
+    {
+      "id": "lab-results-01",
+      "title": "Lab results",
+      "description": "Lab results as in patient portals: the list of tests with a status badge and, for the chosen test, the reference range, the history with the normal range behind it, the doctor's note and a link to learn more. A test not released yet shows the expected date and no value; a critical result comes with a warning to seek care. Loading and no results have their own state.",
+      "category": "dashboards",
+      "featured": false,
+      "families": [
+        "Item",
+        "Badge",
+        "ReferenceRange",
+        "Charts",
+        "Callout",
+        "EmptyState",
+        "Skeleton"
+      ],
+      "pieces": [
+        "Item",
+        "Badge",
+        "ReferenceRange",
+        "D3Chart",
+        "Callout",
+        "EmptyState",
+        "Skeleton"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Resultado de exame",
+          "description": "Resultado de exame como nos portais de paciente: a lista dos exames com o selo do status e, no exame escolhido, a faixa de referência, o histórico com a faixa normal de fundo, o comentário do médico e um link para saber mais. Exame ainda não liberado mostra a data prevista e nenhum valor; resultado crítico traz um aviso para procurar atendimento. Carregando e sem resultados têm estado próprio."
+        },
+        "es": {
+          "title": "Resultado de examen",
+          "description": "Resultados de exámenes como en los portales de pacientes: la lista de exámenes con la etiqueta de estado y, en el examen elegido, el rango de referencia, el historial con el rango normal de fondo, el comentario del médico y un enlace para saber más. Un examen todavía no liberado muestra la fecha prevista y ningún valor; un resultado crítico trae un aviso para buscar atención. Cargando y sin resultados tienen su propio estado."
+        }
+      },
+      "url": "https://refy.design/templates/lab-results-01",
+      "document": "templates/lab-results-01.json"
     },
     {
       "id": "week-01",

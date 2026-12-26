@@ -1,0 +1,536 @@
+{
+  "id": "Ticket",
+  "description": "A ticket for a boarding pass, an event or a bus trip, as in wallet apps: issuer, route with each time in the time zone of its place, fields that hide when empty, a changed time shown beside the crossed-out original, status with a word and a color, special-need badges last, and the code to scan with its text below; the row variant is one line for a list of trips.",
+  "usage": {
+    "howToUse": [
+      "Use it for a boarding pass, an event ticket or a bus ticket: the same API, with `from`/`to`, `status` and `code` all optional. An event ticket leaves out the route and sets `timeZone` on the ticket.",
+      "Times come as ISO 8601 with offset or `Z` (`\"2027-03-14T08:00:00-03:00\"`), or as a `Date`. Each time shows in the zone of its place: `from.timeZone` by default, `to.timeZone` with `place: \"to\"` (the arrival). A string without offset would read in the device zone. A zone `Intl` does not know falls back to the device zone and the ticket still renders.",
+      "When a time changed, pass the plan in `scheduled` and the new time in `current`: the original stays visible and crossed out, the new one shows beside it, and screen readers hear \"was 07:20, now 08:05\". If `current` is the same instant as `scheduled`, no change shows.",
+      "`fields` are `{ label, value, emphasis? }`. Write the value without the word of the label: `\"12\"`, not `\"Gate 12\"`. Empty values (undefined, null or blank text; `0` counts as a value) hide and the next fields move up. A part with nothing left (times, fields, badges, code, actions) leaves the screen whole.",
+      "`status` (`onTime`, `delayed`, `gateChanged`, `boarding`, `cancelled`) shows as a badge with a word and a color, in the page language.",
+      "Badges with `assistance: true` (wheelchair, help to board) show after the others, whatever the order you pass.",
+      "`code.type: \"qr\"` is drawn with the refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name (\"Ticket code\" by default).",
+      "`actions` go under the code; the first one is the main button. \"Add to wallet\" is an action the app handles with its own button: the component draws no third-party wallet art.",
+      "`variant=\"row\"` is one line for a list of trips: issuer, route, first time and status, without fields, code or actions.",
+      "The accessible name is `label`, or the `title`, or the route. `locale` and `timeFormat` change how the times read (`{ day: \"numeric\", month: \"short\", hour: \"2-digit\", minute: \"2-digit\" }` for an event on another day)."
+    ],
+    "alternatives": [
+      "A delivery on its way, with stages and a map: DeliveryTracker.",
+      "Picking the seat before the ticket exists: SeatMap.",
+      "A product, place or listing to choose, not a ticket to show: EntityCard.",
+      "Only a code to scan, with no ticket around it: QRCode."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves between the ticket actions; the rest of the ticket is read in order."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Presses the focused action."
+      }
+    ]
+  },
+  "collections": [
+    "commerce"
+  ],
+  "publicName": "Ticket",
+  "selected": "Padrao",
+  "import": "import { Ticket } from '@refy-design/web';",
+  "composition": [
+    "Badge",
+    "Button",
+    "QRCode"
+  ],
+  "api": [
+    {
+      "name": "Ticket",
+      "props": [
+        {
+          "name": "header",
+          "type": "TicketHeader | undefined",
+          "required": false,
+          "description": "Who issued the ticket."
+        },
+        {
+          "name": "from",
+          "type": "TicketPlace | undefined",
+          "required": false,
+          "description": "Where it starts. Optional: an event ticket has no route."
+        },
+        {
+          "name": "to",
+          "type": "TicketPlace | undefined",
+          "required": false,
+          "description": "Where it ends."
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Main line, such as the flight number, the event name or the line of the bus."
+        },
+        {
+          "name": "fields",
+          "type": "TicketField[] | undefined",
+          "required": false,
+          "description": "Labels and values. Empty values hide; a row left without fields closes."
+        },
+        {
+          "name": "times",
+          "type": "TicketTime[] | undefined",
+          "required": false,
+          "description": "Times with the original and the current one, in the zone of their place."
+        },
+        {
+          "name": "badges",
+          "type": "TicketBadge[] | undefined",
+          "required": false,
+          "description": "Tags; the ones marked `assistance` go last."
+        },
+        {
+          "name": "code",
+          "type": "TicketCode | undefined",
+          "required": false,
+          "description": "Code to scan."
+        },
+        {
+          "name": "status",
+          "type": "TicketStatus | undefined",
+          "required": false,
+          "description": "State of the trip, with a word and a color. Optional: an event ticket may have none."
+        },
+        {
+          "name": "actions",
+          "type": "TicketAction[] | undefined",
+          "required": false,
+          "description": "Actions at the bottom (add to wallet, share, change seat)."
+        },
+        {
+          "name": "variant",
+          "defaultValue": "\"full\"",
+          "type": "TicketVariant | undefined",
+          "required": false,
+          "description": "Default \"full\"."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the ticket. Default: the title, or the route."
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "BCP 47 tag for the times. Default: the page language."
+        },
+        {
+          "name": "timeZone",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Time zone for times without a place zone, such as an event ticket. Default: the device zone."
+        },
+        {
+          "name": "timeFormat",
+          "type": "DateTimeFormatOptions | undefined",
+          "required": false,
+          "description": "`Intl.DateTimeFormat` options for each time. Default: hour and minute."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "TicketAction",
+      "description": "One action under the ticket. The first one is the main one.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Link instead of a click handler."
+        }
+      ]
+    },
+    {
+      "name": "TicketBadge",
+      "description": "A short tag, such as the fare class or a special need.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tone",
+          "type": "\"success\" | \"info\" | \"warn\" | \"danger\" | \"neutral\"",
+          "required": false
+        },
+        {
+          "name": "assistance",
+          "type": "boolean",
+          "required": false,
+          "description": "Special need (wheelchair, assistance, travelling with a pet). Shown after the other badges, whatever the order given."
+        }
+      ]
+    },
+    {
+      "name": "TicketCode",
+      "description": "The code read at the gate or the door.",
+      "fields": [
+        {
+          "name": "type",
+          "type": "TicketCodeType",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "What the code holds. For \"qr\" it is encoded here; for the other types the image in `src` already holds it."
+        },
+        {
+          "name": "alternateText",
+          "type": "string",
+          "required": false,
+          "description": "Text shown under the code, such as the booking reference, so a person can type it when the scanner fails."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Image of the code for types other than \"qr\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the code. Default \"Ticket code\"."
+        }
+      ]
+    },
+    {
+      "name": "TicketCodeType",
+      "description": "Kind of code to scan. \"qr\" is drawn by the refy QRCode; the others come as an image in `src`.",
+      "values": [
+        "\"qr\"",
+        "\"aztec\"",
+        "\"pdf417\"",
+        "\"code128\""
+      ]
+    },
+    {
+      "name": "TicketField",
+      "description": "One label and value, such as \"Gate\" and \"12\".",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string | number | null",
+          "required": false,
+          "description": "The value without the word of the label: \"12\", not \"Gate 12\". Empty (undefined, null or blank text) hides the field."
+        },
+        {
+          "name": "emphasis",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the value bigger, for what the person looks for first (gate, seat)."
+        }
+      ]
+    },
+    {
+      "name": "TicketHeader",
+      "description": "Top of the ticket: who issued it.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Name of the airline, bus company or venue."
+        },
+        {
+          "name": "logo",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Logo next to the name, such as an `<img alt=\"\">` or an icon. Decorative: the name is the text."
+        }
+      ]
+    },
+    {
+      "name": "TicketPlace",
+      "description": "Where the trip starts or ends.",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "description": "Short code shown big, such as an airport or station code: \"PCL\"."
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "required": false,
+          "description": "City or venue under the code: \"Porto Claro\"."
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "required": false,
+          "description": "IANA time zone of the place, such as \"America/Sao_Paulo\". Times at this place show in this zone."
+        }
+      ]
+    },
+    {
+      "name": "TicketStatus",
+      "description": "State of the trip or the event, always shown with a word and a color.",
+      "values": [
+        "\"onTime\"",
+        "\"delayed\"",
+        "\"gateChanged\"",
+        "\"boarding\"",
+        "\"cancelled\""
+      ]
+    },
+    {
+      "name": "TicketTime",
+      "description": "One time on the ticket, such as boarding, departure or doors open.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "\"Boarding\", \"Departure\", \"Doors\"."
+        },
+        {
+          "name": "scheduled",
+          "type": "Date | string",
+          "required": true,
+          "description": "The time first planned. ISO 8601 with offset or Z (\"2027-03-14T08:00:00-03:00\"), or a Date. A string without offset would read in the device zone."
+        },
+        {
+          "name": "current",
+          "type": "Date | string",
+          "required": false,
+          "description": "The time now, when it changed. Shown beside the original, which stays visible and crossed out. Same instant as `scheduled` means no change."
+        },
+        {
+          "name": "place",
+          "type": "\"from\" | \"to\"",
+          "required": false,
+          "description": "Which place's time zone to use. Default \"from\"; arrival times use \"to\"."
+        }
+      ]
+    },
+    {
+      "name": "TicketVariant",
+      "description": "\"full\" is the whole ticket; \"row\" is one line for a list of trips (no fields, code or actions).",
+      "values": [
+        "\"full\"",
+        "\"row\""
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Ticket } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst logo = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M2 16l20-8-6 12-3-5-5 3z\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Ticket>,\n    | 'header'\n    | 'title'\n    | 'from'\n    | 'to'\n    | 'times'\n    | 'fields'\n    | 'badges'\n    | 'code'\n    | 'status'\n  > = {\n    header: { name: 'Vela Airways', logo },\n    title: 'Flight VL 482',\n    from: { code: 'PCL', city: 'Porto Claro', timeZone: 'America/Sao_Paulo' },\n    to: { code: 'VNT', city: 'Vale Norte', timeZone: 'America/Manaus' },\n    times: [\n      { label: 'Boarding', scheduled: '2027-03-14T07:20:00-03:00' },\n      { label: 'Departure', scheduled: '2027-03-14T08:00:00-03:00' },\n      { label: 'Arrival', scheduled: '2027-03-14T11:30:00-03:00', place: 'to' },\n    ],\n    fields: [\n      { label: 'Passenger', value: 'Lia Moreno' },\n      { label: 'Terminal', value: '2' },\n      { label: 'Gate', value: '12', emphasis: true },\n      { label: 'Seat', value: '14C', emphasis: true },\n      { label: 'Group', value: '3' },\n      { label: 'Booking', value: 'QX7P2M' },\n    ],\n    badges: [\n      { label: 'Wheelchair at the gate', assistance: true },\n      { label: 'Economy' },\n      { label: 'Priority', tone: 'success' },\n    ],\n    code: {\n      type: 'qr',\n      value: 'M1MORENO/LIA QX7P2M PCLVNTVL 0482 073Y014C0003',\n      alternateText: 'QX7P2M',\n      label: 'Boarding pass code',\n    },\n    status: 'onTime',\n  };\n  return <Ticket {...args} />;\n}"
+    },
+    {
+      "id": "Atrasado",
+      "label": "Delayed, new gate",
+      "description": "",
+      "code": "import { Ticket } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst logo = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M2 16l20-8-6 12-3-5-5 3z\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Ticket>,\n    | 'header'\n    | 'title'\n    | 'from'\n    | 'to'\n    | 'times'\n    | 'fields'\n    | 'badges'\n    | 'code'\n    | 'status'\n  > = {\n    header: { name: 'Vela Airways', logo },\n    title: 'Flight VL 482',\n    from: { code: 'PCL', city: 'Porto Claro', timeZone: 'America/Sao_Paulo' },\n    to: { code: 'VNT', city: 'Vale Norte', timeZone: 'America/Manaus' },\n    times: [\n      {\n        label: 'Boarding',\n        scheduled: '2027-03-14T07:20:00-03:00',\n        current: '2027-03-14T08:05:00-03:00',\n      },\n      {\n        label: 'Departure',\n        scheduled: '2027-03-14T08:00:00-03:00',\n        current: '2027-03-14T08:45:00-03:00',\n      },\n      {\n        label: 'Arrival',\n        scheduled: '2027-03-14T11:30:00-03:00',\n        current: '2027-03-14T11:30:00-03:00',\n        place: 'to',\n      },\n    ],\n    fields: [\n      { label: 'Passenger', value: 'Lia Moreno' },\n      { label: 'Terminal', value: '' },\n      { label: 'Gate', value: '15', emphasis: true },\n      { label: 'Seat', value: '14C', emphasis: true },\n      { label: 'Group', value: null },\n      { label: 'Booking', value: 'QX7P2M' },\n    ],\n    badges: [\n      { label: 'Wheelchair at the gate', assistance: true },\n      { label: 'Economy' },\n      { label: 'Priority', tone: 'success' },\n    ],\n    code: {\n      type: 'qr',\n      value: 'M1MORENO/LIA QX7P2M PCLVNTVL 0482 073Y014C0003',\n      alternateText: 'QX7P2M',\n      label: 'Boarding pass code',\n    },\n    status: 'delayed',\n  };\n  return <Ticket {...args} />;\n}"
+    },
+    {
+      "id": "Ingresso",
+      "label": "Event ticket",
+      "description": "",
+      "code": "import { Ticket } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Ticket>,\n    | 'header'\n    | 'title'\n    | 'from'\n    | 'to'\n    | 'times'\n    | 'fields'\n    | 'badges'\n    | 'code'\n    | 'status'\n    | 'timeZone'\n    | 'timeFormat'\n  > = {\n    header: { name: 'Hall Nine' },\n    title: 'Summer Strings Night',\n    from: undefined,\n    to: undefined,\n    times: [\n      { label: 'Doors', scheduled: '2027-01-22T19:00:00-03:00' },\n      { label: 'Show', scheduled: '2027-01-22T20:30:00-03:00' },\n    ],\n    fields: [\n      { label: 'Section', value: 'B' },\n      { label: 'Row', value: '7', emphasis: true },\n      { label: 'Seat', value: '21', emphasis: true },\n      { label: 'Entrance', value: 'North side' },\n    ],\n    badges: [{ label: 'Step-free access', assistance: true }, { label: 'Half price' }],\n    code: {\n      type: 'qr',\n      value: 'HN-2027-0122-B7-21',\n      alternateText: 'HN 0122 B7 21',\n      label: 'Entry code',\n    },\n    status: undefined,\n    timeZone: 'America/Sao_Paulo',\n    timeFormat: { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' },\n  };\n  return <Ticket {...args} />;\n}"
+    },
+    {
+      "id": "Onibus",
+      "label": "Bus ticket",
+      "description": "",
+      "code": "import { Ticket } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Ticket>,\n    | 'header'\n    | 'title'\n    | 'from'\n    | 'to'\n    | 'times'\n    | 'fields'\n    | 'badges'\n    | 'code'\n    | 'status'\n  > = {\n    header: { name: 'Rota Sul Coaches' },\n    title: 'Line 220 · Executive',\n    from: {\n      code: 'CAL',\n      city: 'Campo Alto bus station',\n      timeZone: 'America/Sao_Paulo',\n    },\n    to: { code: 'RMS', city: 'Rio Manso', timeZone: 'America/Sao_Paulo' },\n    times: [\n      { label: 'Departure', scheduled: '2027-02-05T22:40:00-03:00' },\n      { label: 'Arrival', scheduled: '2027-02-06T06:10:00-03:00', place: 'to' },\n    ],\n    fields: [\n      { label: 'Passenger', value: 'Caio Brandt' },\n      { label: 'Platform', value: '8', emphasis: true },\n      { label: 'Seat', value: '23', emphasis: true },\n    ],\n    badges: [],\n    code: {\n      type: 'qr',\n      value: 'RSC-220-0205-23',\n      alternateText: 'RSC 220 0205 23',\n      label: 'Boarding code',\n    },\n    status: 'boarding',\n  };\n  return <Ticket {...args} />;\n}"
+    },
+    {
+      "id": "CodigoDeBarras",
+      "label": "Barcode image",
+      "description": "",
+      "code": "import { Ticket } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nlet x = 10;\nconst widths = [\n  2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 4, 2, 1, 1, 3, 2, 1, 2, 2, 1, 3, 1,\n  2,\n];\nconst bars = widths\n  .map((w, i) => {\n    const bar =\n      i % 2 === 0 ? `<rect x=\"${x}\" y=\"0\" width=\"${w * 2}\" height=\"60\"/>` : '';\n    x += w * 2;\n    return bar;\n  })\n  .join('');\nconst barcode = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ${x + 10} 60\">${bars}</svg>`)}`;\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Ticket>,\n    | 'header'\n    | 'title'\n    | 'from'\n    | 'to'\n    | 'times'\n    | 'fields'\n    | 'badges'\n    | 'code'\n    | 'status'\n  > = {\n    header: { name: 'Rota Sul Coaches' },\n    title: 'Line 220 · Executive',\n    from: {\n      code: 'CAL',\n      city: 'Campo Alto bus station',\n      timeZone: 'America/Sao_Paulo',\n    },\n    to: { code: 'RMS', city: 'Rio Manso', timeZone: 'America/Sao_Paulo' },\n    times: [\n      { label: 'Departure', scheduled: '2027-02-05T22:40:00-03:00' },\n      { label: 'Arrival', scheduled: '2027-02-06T06:10:00-03:00', place: 'to' },\n    ],\n    fields: [\n      { label: 'Passenger', value: 'Caio Brandt' },\n      { label: 'Platform', value: '8', emphasis: true },\n      { label: 'Seat', value: '23', emphasis: true },\n    ],\n    badges: [],\n    code: {\n      type: 'code128',\n      value: 'RSC2200205023',\n      src: barcode,\n      alternateText: 'RSC 220 0205 23',\n      label: 'Boarding barcode',\n    },\n    status: 'boarding',\n  };\n  return <Ticket {...args} />;\n}"
+    },
+    {
+      "id": "Cancelado",
+      "label": "Cancelled",
+      "description": "",
+      "code": "import { Ticket } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst logo = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M2 16l20-8-6 12-3-5-5 3z\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Ticket>,\n    | 'header'\n    | 'title'\n    | 'from'\n    | 'to'\n    | 'times'\n    | 'fields'\n    | 'badges'\n    | 'code'\n    | 'status'\n    | 'actions'\n  > = {\n    header: { name: 'Vela Airways', logo },\n    title: 'Flight VL 482',\n    from: { code: 'PCL', city: 'Porto Claro', timeZone: 'America/Sao_Paulo' },\n    to: { code: 'VNT', city: 'Vale Norte', timeZone: 'America/Manaus' },\n    times: [\n      { label: 'Boarding', scheduled: '2027-03-14T07:20:00-03:00' },\n      { label: 'Departure', scheduled: '2027-03-14T08:00:00-03:00' },\n      { label: 'Arrival', scheduled: '2027-03-14T11:30:00-03:00', place: 'to' },\n    ],\n    fields: [\n      { label: 'Passenger', value: 'Lia Moreno' },\n      { label: 'Terminal', value: '2' },\n      { label: 'Gate', value: '12', emphasis: true },\n      { label: 'Seat', value: '14C', emphasis: true },\n      { label: 'Group', value: '3' },\n      { label: 'Booking', value: 'QX7P2M' },\n    ],\n    badges: [\n      { label: 'Wheelchair at the gate', assistance: true },\n      { label: 'Economy' },\n      { label: 'Priority', tone: 'success' },\n    ],\n    code: undefined,\n    status: 'cancelled',\n    actions: [{ label: 'Rebook' }, { label: 'Ask for a refund' }],\n  };\n  return <Ticket {...args} />;\n}"
+    },
+    {
+      "id": "Linhas",
+      "label": "Row in a list of trips",
+      "description": "",
+      "code": "import { Ticket } from '@refy-design/web';\nimport type { TicketProps } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst delayedArgs = {\n  status: 'delayed',\n  times: [\n    {\n      label: 'Boarding',\n      scheduled: '2027-03-14T07:20:00-03:00',\n      current: '2027-03-14T08:05:00-03:00',\n    },\n    {\n      label: 'Departure',\n      scheduled: '2027-03-14T08:00:00-03:00',\n      current: '2027-03-14T08:45:00-03:00',\n    },\n    {\n      label: 'Arrival',\n      scheduled: '2027-03-14T11:30:00-03:00',\n      current: '2027-03-14T11:30:00-03:00',\n      place: 'to',\n    },\n  ],\n  fields: [\n    { label: 'Passenger', value: 'Lia Moreno' },\n    { label: 'Terminal', value: '' },\n    { label: 'Gate', value: '15', emphasis: true },\n    { label: 'Seat', value: '14C', emphasis: true },\n    { label: 'Group', value: null },\n    { label: 'Booking', value: 'QX7P2M' },\n  ],\n} satisfies Partial<TicketProps>;\nconst busArgs = {\n  header: { name: 'Rota Sul Coaches' },\n  title: 'Line 220 · Executive',\n  from: { code: 'CAL', city: 'Campo Alto bus station', timeZone: 'America/Sao_Paulo' },\n  to: { code: 'RMS', city: 'Rio Manso', timeZone: 'America/Sao_Paulo' },\n  times: [\n    { label: 'Departure', scheduled: '2027-02-05T22:40:00-03:00' },\n    { label: 'Arrival', scheduled: '2027-02-06T06:10:00-03:00', place: 'to' },\n  ],\n  fields: [\n    { label: 'Passenger', value: 'Caio Brandt' },\n    { label: 'Platform', value: '8', emphasis: true },\n    { label: 'Seat', value: '23', emphasis: true },\n  ],\n  badges: [],\n  code: {\n    type: 'qr',\n    value: 'RSC-220-0205-23',\n    alternateText: 'RSC 220 0205 23',\n    label: 'Boarding code',\n  },\n  status: 'boarding',\n} satisfies Partial<TicketProps>;\nconst logo = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M2 16l20-8-6 12-3-5-5 3z\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Ticket>,\n    | 'header'\n    | 'title'\n    | 'from'\n    | 'to'\n    | 'times'\n    | 'fields'\n    | 'badges'\n    | 'code'\n    | 'status'\n  > = {\n    header: { name: 'Vela Airways', logo },\n    title: 'Flight VL 482',\n    from: { code: 'PCL', city: 'Porto Claro', timeZone: 'America/Sao_Paulo' },\n    to: { code: 'VNT', city: 'Vale Norte', timeZone: 'America/Manaus' },\n    times: [\n      { label: 'Boarding', scheduled: '2027-03-14T07:20:00-03:00' },\n      { label: 'Departure', scheduled: '2027-03-14T08:00:00-03:00' },\n      { label: 'Arrival', scheduled: '2027-03-14T11:30:00-03:00', place: 'to' },\n    ],\n    fields: [\n      { label: 'Passenger', value: 'Lia Moreno' },\n      { label: 'Terminal', value: '2' },\n      { label: 'Gate', value: '12', emphasis: true },\n      { label: 'Seat', value: '14C', emphasis: true },\n      { label: 'Group', value: '3' },\n      { label: 'Booking', value: 'QX7P2M' },\n    ],\n    badges: [\n      { label: 'Wheelchair at the gate', assistance: true },\n      { label: 'Economy' },\n      { label: 'Priority', tone: 'success' },\n    ],\n    code: {\n      type: 'qr',\n      value: 'M1MORENO/LIA QX7P2M PCLVNTVL 0482 073Y014C0003',\n      alternateText: 'QX7P2M',\n      label: 'Boarding pass code',\n    },\n    status: 'onTime',\n  };\n  return (\n    <ul style={{ display: 'grid', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>\n      <li>\n        <Ticket {...args} variant=\"row\" />\n      </li>\n      <li>\n        <Ticket {...args} {...delayedArgs} variant=\"row\" />\n      </li>\n      <li>\n        <Ticket {...args} {...busArgs} variant=\"row\" />\n      </li>\n    </ul>\n  );\n}"
+    },
+    {
+      "id": "SemDados",
+      "label": "Empty parts close",
+      "description": "",
+      "code": "import { Ticket } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst logo = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth=\"2\"\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <path d=\"M2 16l20-8-6 12-3-5-5 3z\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Ticket>,\n    | 'header'\n    | 'title'\n    | 'from'\n    | 'to'\n    | 'times'\n    | 'fields'\n    | 'badges'\n    | 'code'\n    | 'status'\n  > = {\n    header: { name: 'Vela Airways', logo },\n    title: undefined,\n    from: { code: 'PCL', city: 'Porto Claro', timeZone: 'America/Sao_Paulo' },\n    to: { code: 'VNT', city: 'Vale Norte', timeZone: 'America/Manaus' },\n    times: [],\n    fields: [\n      { label: 'Gate', value: '' },\n      { label: 'Seat', value: null },\n    ],\n    badges: [],\n    code: undefined,\n    status: undefined,\n  };\n  return <Ticket {...args} />;\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--ticket-accent",
+      "fallback": "var(--primary-ink)"
+    },
+    {
+      "name": "--ticket-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--ticket-border",
+      "fallback": "var(--border)"
+    },
+    {
+      "name": "--ticket-border-width",
+      "fallback": "1px"
+    },
+    {
+      "name": "--ticket-changed",
+      "fallback": "var(--weak-ink, var(--legacy-warn-ink))"
+    },
+    {
+      "name": "--ticket-code-background",
+      "fallback": "var(--legacy-white)"
+    },
+    {
+      "name": "--ticket-code-font",
+      "fallback": "var(--font-heading, inherit)"
+    },
+    {
+      "name": "--ticket-code-width",
+      "fallback": "280px"
+    },
+    {
+      "name": "--ticket-emphasis-size",
+      "fallback": "var(--text-h4)"
+    },
+    {
+      "name": "--ticket-field-min",
+      "fallback": "7rem"
+    },
+    {
+      "name": "--ticket-gap",
+      "fallback": "var(--space-4)"
+    },
+    {
+      "name": "--ticket-logo-size",
+      "fallback": "24px"
+    },
+    {
+      "name": "--ticket-padding",
+      "fallback": "var(--space-5)"
+    },
+    {
+      "name": "--ticket-perforation",
+      "fallback": "var(--border)"
+    },
+    {
+      "name": "--ticket-place-size",
+      "fallback": "var(--text-h2)"
+    },
+    {
+      "name": "--ticket-radius",
+      "fallback": "var(--radius-lg-token, 12px)"
+    },
+    {
+      "name": "--ticket-row-padding",
+      "fallback": "var(--space-3) var(--space-4)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A boarding pass screen for a flight between two cities in different time zones, with gate, seat, the QR code and a button to add it to the wallet.",
+      "The ticket of a concert in a list of the person's tickets, with section, row and seat and an entry code.",
+      "A delayed overnight bus trip: show the original departure time and the new one, the platform and a wheelchair assistance note."
+    ],
+    "runs": []
+  }
+}

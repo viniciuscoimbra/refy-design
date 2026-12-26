@@ -1,8 +1,17 @@
 {
   "$comment": "Gerado por scripts/api-history.mjs a partir das tags de release. Não edite à mão.",
-  "current": "1.30.0",
+  "current": "1.31.0",
   "baseline": "1.0.0",
   "releases": [
+    {
+      "version": "1.31.0",
+      "date": "2026-12-26",
+      "packages": {
+        "web": "1.31.0",
+        "mobile": "1.18.0",
+        "a2ui": "0.6.0"
+      }
+    },
     {
       "version": "1.30.0",
       "date": "2026-12-25",
@@ -459,6 +468,7 @@
       "Quote": "1.11.0",
       "Rating": "1.11.0",
       "Reactions": "1.16.0",
+      "ReferenceRange": "1.31.0",
       "RichTextEditor": "1.19.0",
       "SeatMap": "1.17.0",
       "SetupChecklist": "1.19.0",
@@ -468,6 +478,7 @@
       "SortableList": "1.18.0",
       "StoryViewer": "1.17.0",
       "TagsInput": "1.16.0",
+      "Ticket": "1.31.0",
       "TimePicker": "1.16.0",
       "Timer": "1.24.0",
       "TreeView": "1.15.0",
@@ -475,6 +486,7 @@
       "UptimeBar": "1.17.0",
       "VariantPicker": "1.17.0",
       "Video": "1.11.0",
+      "VideoCall": "1.31.0",
       "VirtualList": "1.18.0",
       "WeekCalendar": "1.20.0"
     },
@@ -598,6 +610,7 @@
       "Quote": "1.11.0",
       "Rating": "1.11.0",
       "Reactions": "1.16.0",
+      "ReferenceRange": "1.31.0",
       "RichTextEditor": "1.19.0",
       "SeatMap": "1.17.0",
       "SetupChecklist": "1.19.0",
@@ -608,6 +621,7 @@
       "StoryRing": "1.17.0",
       "StoryViewer": "1.17.0",
       "TagsInput": "1.16.0",
+      "Ticket": "1.31.0",
       "TimePicker": "1.16.0",
       "Timer": "1.24.0",
       "TreeView": "1.15.0",
@@ -615,6 +629,7 @@
       "UptimeBar": "1.17.0",
       "VariantPicker": "1.17.0",
       "Video": "1.11.0",
+      "VideoCall": "1.31.0",
       "VirtualList": "1.18.0",
       "WeekCalendar": "1.20.0"
     }

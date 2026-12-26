@@ -1,0 +1,97 @@
+.root {
+  --rr-marker: var(--reference-range-marker-size, var(--space-4));
+  --rr-tone: var(--good);
+  display: grid;
+  gap: var(--reference-range-gap, var(--space-2));
+  min-width: 0;
+  color: var(--ink-1);
+  font-family: var(--font-body);
+}
+.tone-low,
+.tone-high { --rr-tone: var(--weak); }
+.tone-criticalLow,
+.tone-criticalHigh { --rr-tone: var(--critical); }
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+}
+.label {
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.result {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+.value {
+  font-family: var(--font-headline);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+}
+.unit {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+.badge { align-self: center; }
+
+/* ===== Barra ===== */
+.track {
+  position: relative;
+  block-size: var(--reference-range-track-height, var(--space-2));
+  margin-block: calc((var(--rr-marker) - var(--reference-range-track-height, var(--space-2))) / 2);
+  margin-inline: calc(var(--rr-marker) / 2);
+  border-radius: var(--reference-range-radius, var(--radius-pill));
+  background: var(--reference-range-track-background, color-mix(in srgb, var(--ink-1) 10%, transparent));
+}
+.zone {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+}
+.zoneNormal {
+  background: var(--reference-range-normal-background, color-mix(in srgb, var(--good) 45%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--good) 70%, transparent);
+}
+.zoneCritical {
+  background: var(--reference-range-critical-background, color-mix(in srgb, var(--critical) 25%, transparent));
+}
+.marker,
+.arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: var(--rr-marker);
+  block-size: var(--rr-marker);
+  margin-block-start: calc(var(--rr-marker) / -2);
+  margin-inline-start: calc(var(--rr-marker) / -2);
+}
+.marker {
+  border-radius: 50%;
+  background: var(--rr-tone);
+  box-shadow: 0 0 0 2px var(--reference-range-marker-ring, var(--surface));
+}
+/* Valor além da ponta: uma seta presa na ponta, apontando para fora da barra. */
+.arrow {
+  fill: var(--rr-tone);
+  overflow: visible;
+}
+.arrow[data-side="below"] { transform: scaleX(-1); }
+.arrow:dir(rtl)[data-side="above"] { transform: scaleX(-1); }
+.arrow:dir(rtl)[data-side="below"] { transform: none; }
+
+.range {
+  font-family: var(--interface-detail-font, var(--font-mono));
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}

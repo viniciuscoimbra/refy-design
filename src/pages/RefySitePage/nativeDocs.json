@@ -8988,6 +8988,88 @@
     "example": "<Reactions\n  reactions={[\n    { emoji: \"👍\", count: 12 + (thumbs ? 1 : 0), reacted: thumbs, label: \"joinha\", users: [\"Ana\", \"Bruno\", \"Clara\", \"Diego\"] },\n    { emoji: \"🎉\", count: 4, users: [\"Bruno\", \"Clara\", \"Fábio\", \"Gil\"] },\n    { emoji: \"❤️\", count: 2, users: [\"Ana\", \"Eva\"] },\n  ]}\n  onToggle={(emoji) => { if (emoji === \"👍\") setThumbs((v) => !v); }}\n  onAdd={() => setThumbs(true)}\n/>",
     "section": "Reactions"
   },
+  "ReferenceRange": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "high",
+        "type": "number",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "low",
+        "type": "number",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "criticalHigh",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "criticalLow",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "formatOptions",
+        "type": "NumberFormatOptions",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "status",
+        "type": "ReferenceRangeStatus",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "RichTextEditor": {
     "byType": false,
     "discriminant": null,
@@ -11072,6 +11154,106 @@
     "example": "<Textarea label=\"Observação\" placeholder=\"Algo sobre a versão\" />",
     "section": "Input / Textarea / Select"
   },
+  "Ticket": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "actions",
+        "type": "TicketAction[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "badges",
+        "type": "TicketBadge[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "code",
+        "type": "TicketCode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "fields",
+        "type": "TicketField[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "from",
+        "type": "TicketPlace",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "header",
+        "type": "TicketHeader",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "status",
+        "type": "TicketStatus",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "timeFormat",
+        "type": "DateTimeFormatOptions",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "times",
+        "type": "TicketTime[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "to",
+        "type": "TicketPlace",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "variant",
+        "type": "TicketVariant",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "TimePicker": {
     "byType": false,
     "discriminant": null,
@@ -11982,6 +12164,88 @@
     "valuesDiffer": [],
     "example": "<Video src={demo(\"degrade.webm\")} poster={demo(\"degrade-capa.jpg\")} title=\"Cores do tema em movimento\" description=\"Seis segundos, sem som.\" />",
     "section": "Video"
+  },
+  "VideoCall": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "cameraOn",
+        "type": "boolean",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "micOn",
+        "type": "boolean",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "onLeave",
+        "type": "() => void",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "onToggleCamera",
+        "type": "(on: boolean) => void",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "onToggleMic",
+        "type": "(on: boolean) => void",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "participants",
+        "type": "VideoCallParticipantBase[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "endedMessage",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSettings",
+        "type": "() => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSwitchCamera",
+        "type": "() => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "state",
+        "type": "VideoCallState",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "waitingMessage",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
   },
   "VirtualList": {
     "byType": false,

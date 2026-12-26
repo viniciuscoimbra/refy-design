@@ -1,6 +1,6 @@
 // Peças das famílias da curadoria (lotes 1 a 4 e 6) e de 12 famílias que já existiam na web e no
 // celular (Stat, gráficos, Avatar, GeoAreaPicker, Rating, KeyValueList, EntityCard, ProgressBar, Table,
-// DeliveryTracker, ImageGallery, InstallmentPicker) no catálogo A2UI do refy: só o contrato JSON, sem
+// DeliveryTracker, ImageGallery, InstallmentPicker) e o Ticket (lote 2 por indústria) no catálogo A2UI do refy: só o contrato JSON, sem
 // React e sem DOM. A web (catalog.tsx), o React Native (native.tsx) e o validador do servidor
 // (definition.ts) leem as mesmas APIs, então o agente manda o mesmo JSON para os três.
 //
@@ -761,6 +761,21 @@ export function createCuratedApis(basic: BasicApis) {
     label: str('What is progressing, read by screen readers: "Upload".').optional(),
   });
 
+  const referenceStatus = z.enum(["criticalLow", "low", "normal", "high", "criticalHigh"]);
+  const ReferenceRangeApi = api("ReferenceRange", "Lab result against its reference range: bar with the normal range, the value, a status badge in words and the range written out.", {
+    label: str('Name of the test: "Fasting glucose".'),
+    value: num("The result."),
+    unit: str('Unit after the numbers: "mg/dL".').optional(),
+    low: z.number().describe("Lowest normal value (inclusive)."),
+    high: z.number().describe("Highest normal value (inclusive)."),
+    criticalLow: z.number().optional().describe('At or below this the status is "criticalLow".'),
+    criticalHigh: z.number().optional().describe('At or above this the status is "criticalHigh".'),
+    min: z.number().optional().describe("Start of the bar. Default: one normal range below low."),
+    max: z.number().optional().describe("End of the bar. Default: one normal range above high."),
+    status: referenceStatus.optional().describe("Forces the status when the lab already flagged it. Default: from the limits."),
+    formatOptions: NumberFormatSchema.optional(),
+  });
+
   const tableCell = z.union([z.string(), z.number(), z.boolean(), z.null()]);
   const TableApi = api("Table", "Read-only data table with search, column filters, sorting and pages.", {
     caption: str("Accessible name of the table.").optional(),
@@ -860,6 +875,52 @@ export function createCuratedApis(basic: BasicApis) {
     action: action("Sent after the person picks an option.").optional(),
   });
 
+  // ── Lote 2 por indústria (viagem) ──────────────────────────────────────────────────────────────────
+
+  const instant = z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/, "Use ISO 8601 with offset or Z: 2027-03-14T08:00:00-03:00.");
+  const ticketPlace = z
+    .object({ code: z.string(), city: z.string().optional(), timeZone: z.string().optional().describe('IANA zone of the place: "America/Sao_Paulo".') })
+    .strict();
+  const TicketApi = api("Ticket", "Boarding pass, event ticket or bus ticket: route with each time in the zone of its place, fields, a changed time beside the original, status and the code to scan.", {
+    header: z.object({ name: z.string(), logo: z.string().optional().describe("Logo URL; decorative.") }).strict().optional(),
+    from: ticketPlace.optional().describe("Where it starts {code, city?, timeZone?}. Leave out for an event."),
+    to: ticketPlace.optional(),
+    title: str('Main line: "Flight VL 482", the event name, the bus line.').optional(),
+    fields: z
+      .array(z.object({ label: z.string(), value: z.union([z.string(), z.number(), z.null()]).optional(), emphasis: z.boolean().optional() }).strict())
+      .optional()
+      .describe('[{label, value?, emphasis?}]. The value without the word of the label: "12", not "Gate 12". Empty values hide.'),
+    times: z
+      .array(z.object({ label: z.string(), scheduled: instant, current: instant.optional(), place: z.enum(["from", "to"]).optional() }).strict())
+      .optional()
+      .describe('[{label, scheduled, current?, place?}]. current is the new time when it changed; place "to" uses the destination zone (arrival).'),
+    badges: z
+      .array(z.object({ label: z.string(), tone: z.enum(["success", "info", "warn", "danger", "neutral"]).optional(), assistance: z.boolean().optional() }).strict())
+      .optional()
+      .describe("Tags; assistance (wheelchair, help to board) go last."),
+    code: z
+      .object({
+        type: z.enum(["qr", "aztec", "pdf417", "code128"]),
+        value: z.string(),
+        alternateText: z.string().optional().describe("Text under the code, such as the booking reference."),
+        src: z.string().optional().describe("Image URL of the code for types other than qr."),
+        label: z.string().optional(),
+      })
+      .strict()
+      .optional(),
+    status: z.enum(["onTime", "delayed", "gateChanged", "boarding", "cancelled"]).optional(),
+    actions: z
+      .array(z.object({ label: z.string(), action: ActionRef }).strict())
+      .optional()
+      .describe("Actions under the ticket; the first is the main one. Each sends its own event (add to wallet is an event the app handles)."),
+    variant: z.enum(["full", "row"]).optional().describe('"row" is one line for a list of trips.'),
+    label: str("Accessible name of the ticket.").optional(),
+    locale: z.string().optional(),
+    timeZone: z.string().optional().describe("Zone for times without a place zone, such as an event."),
+  });
+
   return {
     NumberInputApi,
     TreeViewApi,
@@ -904,10 +965,12 @@ export function createCuratedApis(basic: BasicApis) {
     KeyValueListApi,
     EntityCardApi,
     ProgressBarApi,
+    ReferenceRangeApi,
     TableApi,
     DeliveryTrackerApi,
     ImageGalleryApi,
     InstallmentPickerApi,
+    TicketApi,
   };
 }
 

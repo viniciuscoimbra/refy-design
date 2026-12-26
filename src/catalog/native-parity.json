@@ -1,8 +1,8 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); com-divergencia: um componente da família falta no mobile, ou uma prop ou um valor só um lado aceita, listado em divergences; so-web: não existe no mobile.",
-  "mobileVersion": "1.17.0",
+  "mobileVersion": "1.18.0",
   "summary": {
-    "igual": 113,
+    "igual": 116,
     "com-divergencia": 52,
     "so-web": 22
   },
@@ -74,6 +74,7 @@
     "DataGrid": "com-divergencia",
     "PropertyPicker": "com-divergencia",
     "DeliveryTracker": "igual",
+    "Ticket": "igual",
     "BottomNav": "igual",
     "OverflowList": "igual",
     "InstallmentPicker": "com-divergencia",
@@ -129,10 +130,12 @@
     "Modal": "igual",
     "Drawer": "com-divergencia",
     "FloatingPanel": "so-web",
+    "VideoCall": "igual",
     "Command": "so-web",
     "Table": "com-divergencia",
     "Charts": "com-divergencia",
     "Stat": "com-divergencia",
+    "ReferenceRange": "igual",
     "ScoreGauge": "igual",
     "Matrix2x2": "com-divergencia",
     "ActivityItem": "igual",

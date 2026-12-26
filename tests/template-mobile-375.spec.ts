@@ -92,6 +92,10 @@ const templates = [
   "deploy-01",
   "issue-01",
   "team-chat-01",
+  // Lote 10.
+  "flight-search-01",
+  "reviews-01",
+  "lab-results-01",
 ];
 
 for (const id of templates) {

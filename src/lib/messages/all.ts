@@ -116,6 +116,8 @@ import {
   seatMap,
   treeView,
   jsonTreeView,
+  ticket,
+  referenceRange,
   floatingPanel,
   bulkActionBar,
   masonry,
@@ -131,8 +133,9 @@ import {
   installmentPicker,
   miniPlayer,
   accessibilityPanel,
+  videoCall,
 } from "./en";
 
 export const en = { input,
-  presenceAvatars, imageCropper, logViewer, keyValueEditor, dataGrid, propertyPicker, guestPicker, weekCalendar, richTextEditor, slashMenu, setupChecklist, maskedValue, deliveryTracker, bottomNav, overflowList, virtualList, countdown, timer, dateInput, signaturePad, siteHeader, uptimeBar, mentions, timePicker, paymentCardInput, qrCode, compareSlider, variantPicker, modifierGroup, inlineEdit, sortableList, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, jsonTreeView, floatingPanel, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, emojiPicker, commentThread, storyViewer, diffView, installmentPicker, miniPlayer, accessibilityPanel };
+  presenceAvatars, imageCropper, logViewer, keyValueEditor, dataGrid, propertyPicker, guestPicker, weekCalendar, richTextEditor, slashMenu, setupChecklist, maskedValue, deliveryTracker, bottomNav, overflowList, virtualList, countdown, timer, dateInput, signaturePad, siteHeader, uptimeBar, mentions, timePicker, paymentCardInput, qrCode, compareSlider, variantPicker, modifierGroup, inlineEdit, sortableList, activityTimeline, alertDialog, appShell, approvalWorkbench, avatarGroup, billingCard, breadcrumb, calendar, callout, carousel, charts, codeBlock, colorField, combobox, command, common, contextMenu, coverflow, d3Chart, datePicker, deviceFrame, fabMenu, fileUpload, geoAreaPicker, guidedTour, helpField, helpMenu, intentComposer, kanbanBoard, matrix2x2, menu, menubar, message, messageScroller, modal, multiselect, navigationMenu, notificationBell, oauthButton, otp, pagination, phoneInput, planCard, postalCodeInput, propertyActionGroup, propertyCard, propertyMedia, questionnaire, range, resizable, settingsSubnav, sidebar, spinner, splitButton, stat, swipeDeck, table, tableOfContents, tabs, timeline, topbar, trace, usageMeter, userMenu, visitSchedulePicker, voiceRecorder, wizardStepper, workspaceSwitcher, rating, comparisonTable, agenda, entityCard, imageGallery, video, audioPlayer, linkCard, citation, followUp, numberInput, gantt, seatMap, treeView, jsonTreeView, floatingPanel, bulkActionBar, masonry, truncate, passwordInput, tagsInput, filterBar, reactions, emojiPicker, commentThread, storyViewer, diffView, installmentPicker, miniPlayer, accessibilityPanel, videoCall, ticket, referenceRange };
 export type RefyMessages = typeof en;

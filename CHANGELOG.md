@@ -6,6 +6,21 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.31.0] - 2026-12-26
+
+Mobile: `@refy-design/mobile` goes to 1.18.0 with `Ticket`, `ReferenceRange` and `VideoCall`; `@refy-design/a2ui` goes to 0.6.0 with `Ticket` and `ReferenceRange`, 61 pieces.
+
+### Added
+
+- `Ticket` (Organisms), on web, mobile and A2UI: one ticket for a boarding pass, an event or a bus trip. Each time shows in the time zone of its place, a changed time shows next to the original one struck through, empty fields close, the status has a word besides the color, assistance badges come last and the code is a QR or the issuer's image with its text. Variant `row` for lists. Sources: the boarding pass template of Google Wallet and the semantic tags of Apple Wallet.
+- `ReferenceRange` (Molecules), on web, mobile and A2UI: a lab value on a bar with the normal range marked and written ("Normal: 70 to 99 mg/dL"), and the status in words: Critical low, Low, Normal, High, Critical high. The status comes from the limits or is forced; screen readers hear value, unit, status and range in one meter. Sources: the patient portal of Oracle Health and MyChart.
+- `VideoCall` (Organisms), on web and mobile: the screen of a video call, without sending video. It takes a `MediaStream` on the web, or a ready video node, shows the other person large and your own camera small in the corner, name and muted icon per person, and controlled microphone, camera and leave buttons, in preview, waiting, in call, reconnecting and ended. Source: the patient guide to video calls of healthdirect.
+- Templates Boarding pass, Lab results, Telehealth, Flight search and Reviews. Lab results shows the history with the normal range behind the line and the loading, empty, not released, out of range and critical states; Telehealth covers blocked camera access, no camera and a dropped connection; Flight search ties filters, sort, calendar fares and chart; Reviews filters by star and verified purchase, without bars per star.
+
+### Fixed
+
+- Release: each version is published to npm once. The run of the `main` branch now skips when the tag has its own CI run, and two runs on the same commit wait for each other; in 1.30.0 both published and the second failed with 409.
+
 ## [1.30.0] - 2026-12-25
 
 Mobile: `@refy-design/mobile` goes to 1.17.0 with `onValueChange` on `Input`, `Textarea`, `PhoneInput`, `Switch` and `Checkbox`, the approved and rejected states of `ApprovalWorkbench` and the level filters of `LogViewer`; `onCheckedChange` keeps working; `@refy-design/a2ui` stays at 0.5.0.

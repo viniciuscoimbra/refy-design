@@ -1,0 +1,9 @@
+{
+  "family": "ReferenceRange",
+  "prompts": [
+    "A lab result detail screen that shows fasting glucose against its normal range, with the status in words.",
+    "A patient portal list of blood test results where each row says if the value is low, normal or high.",
+    "A vital signs card that shows heart rate and oxygen saturation against their normal limits, flagging critical values."
+  ],
+  "runs": []
+}

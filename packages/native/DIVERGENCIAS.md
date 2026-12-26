@@ -326,6 +326,12 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 
 **EntityCard.** Ação com `href` abre com `Linking.openURL`. Abaixo de 420 pt o layout horizontal não volta a empilhar sozinho; escolha `layout` pela largura da tela.
 
+**Ticket.** A linha tracejada entre o bilhete e o canhoto é desenhada em SVG (`react-native-svg`), porque a borda tracejada num lado só falha no iOS. Ação abre pelo `onPress` do app; "Adicionar à carteira" continua sendo um botão do app.
+
+**ReferenceRange.** O RN não tem `meter`: o papel é `progressbar`, e o valor, a unidade, o status e a faixa vão juntos em `accessibilityValue.text`. Sem `locale`, os números saem em pt-BR.
+
+**VideoCall.** Não recebe `MediaStream`: cada pessoa vem com `video`, o nó pronto do SDK da chamada. O app cuida de câmera, microfone e permissões; o componente só desenha a tela e chama os botões.
+
 ## Só na web
 
 Estas peças não têm versão nativa, porque dependem de navegador, de página longa ou de mouse e teclado: Direction, Kbd, Prose, Breadcrumb, DeviceFrame, HoverCard, Menubar, NavigationMenu, Resizable, TableOfContents, AppShell, Command, Hero, Section, Sidebar, SiteHeader, SiteFooter, Topbar e FloatingPanel. No app, a navegação vem do roteador do app (abas, pilha, gaveta) e o texto longo vem dos componentes de conteúdo. O AccessibilityPanel também fica só na web: no app, tamanho do texto, contraste, cores invertidas, tons de cinza, menos movimento e leitura em voz alta são ajustes do próprio sistema (iOS e Android), que o React Native já segue em `allowFontScaling`, `useColorScheme` e `AccessibilityInfo`. A Figure também: a largura de uma figura além do texto e a rolagem da imagem no celular são layout da tela do app (um `ScrollView` horizontal com a imagem), não um componente. Por isso o recolhimento do Breadcrumb em largura estreita (níveis do meio no menu "…", nível atual inteiro em até duas linhas) existe só na web; no app, o título da tela e o botão de voltar do roteador fazem esse papel.

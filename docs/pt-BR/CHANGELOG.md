@@ -6,6 +6,21 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.31.0] - 2026-12-26
+
+Celular: `@refy-design/mobile` vai para 1.18.0 com `Ticket`, `ReferenceRange` e `VideoCall`; `@refy-design/a2ui` vai para 0.6.0 com `Ticket` e `ReferenceRange`, 61 peças.
+
+### Adicionado
+
+- `Ticket` (Organismos), na web, no celular e no A2UI: um bilhete só para cartão de embarque, ingresso e passagem de ônibus. Cada hora aparece no fuso do seu lugar, a hora que mudou aparece ao lado da original riscada, campo vazio some, o status tem palavra além da cor, os selos de necessidade especial vêm por último e o código é QR ou a imagem de quem emitiu, com o texto embaixo. Variante `row` para listas. Fontes: o modelo de cartão de embarque do Google Wallet e as semantic tags do Apple Wallet.
+- `ReferenceRange` (Moléculas), na web, no celular e no A2UI: valor de exame sobre uma barra com a faixa normal marcada e escrita ("Normal: 70 a 99 mg/dL"), e o status em palavra: Crítico baixo, Baixo, Normal, Alto, Crítico alto. O status sai dos limites ou é forçado; o leitor de tela ouve valor, unidade, status e faixa num medidor só. Fontes: o portal do paciente da Oracle Health e o MyChart.
+- `VideoCall` (Organismos), na web e no celular: a tela da chamada de vídeo, sem transmitir vídeo. Recebe um `MediaStream` na web, ou o vídeo pronto, mostra a outra pessoa grande e a própria câmera pequena no canto, nome e ícone de mudo por pessoa, e botões controlados de microfone, câmera e sair, na prévia, na espera, na chamada, reconectando e no fim. Fonte: o guia do paciente para consulta por vídeo do healthdirect.
+- Templates Cartão de embarque, Resultado de exame, Teleconsulta, Busca de voos e Avaliações. Resultado de exame mostra o histórico com a faixa normal atrás da linha e os estados carregando, sem resultados, ainda não liberado, fora da faixa e crítico; Teleconsulta cobre acesso à câmera bloqueado, falta de câmera e conexão caindo; Busca de voos liga filtros, ordem, tarifas no calendário e gráfico; Avaliações filtra por estrela e compra verificada, sem barras por estrela.
+
+### Corrigido
+
+- Publicação: cada versão vai para o npm uma vez só. O run do `main` agora pula quando a tag tem run de CI próprio, e dois runs no mesmo commit esperam um pelo outro; na 1.30.0 os dois publicavam e o segundo falhava com 409.
+
 ## [1.30.0] - 2026-12-25
 
 Celular: `@refy-design/mobile` vai para 1.17.0 com `onValueChange` em `Input`, `Textarea`, `PhoneInput`, `Switch` e `Checkbox`, os estados aprovado e recusado do `ApprovalWorkbench` e os filtros de nível do `LogViewer`; o `onCheckedChange` continua funcionando; `@refy-design/a2ui` continua na 0.5.0.

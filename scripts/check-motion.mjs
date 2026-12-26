@@ -58,7 +58,7 @@ const purposeGroups = [
   [
     "decision",
     "Acompanhar gesto e confirmar destino sem espera fixa",
-    "SwipeDeck KanbanBoard KanbanCard Resizable FloatingPanel CompareSlider SortableList ImageCropper WeekCalendar",
+    "SwipeDeck KanbanBoard KanbanCard Resizable FloatingPanel VideoCall CompareSlider SortableList ImageCropper WeekCalendar",
   ],
   [
     "activity",
@@ -68,7 +68,7 @@ const purposeGroups = [
   [
     "data",
     "Manter dados legíveis e evidenciar mudança/seleção local",
-    "Charts ScoreGauge Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry DiffView UptimeBar LogViewer Gantt VirtualList DataGrid PresenceAvatars JsonTreeView",
+    "Charts ScoreGauge ReferenceRange Ticket Stat Matrix2x2 EventTimeline Timeline ActivityItem Table ApprovalWorkbench Trace KeyValueList ComparisonTable Agenda Masonry DiffView UptimeBar LogViewer Gantt VirtualList DataGrid PresenceAvatars JsonTreeView",
   ],
   [
     "conversation",

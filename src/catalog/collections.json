@@ -293,6 +293,9 @@
     "TreeView": [
       "operations"
     ],
+    "ReferenceRange": [
+      "analytics"
+    ],
     "JsonTreeView": [
       "operations"
     ],
@@ -340,6 +343,9 @@
       "commerce",
       "geolocation"
     ],
+    "Ticket": [
+      "commerce"
+    ],
     "Mentions": [
       "conversation"
     ],
@@ -351,6 +357,10 @@
     ],
     "TagsInput": [
       "operations"
+    ],
+    "VideoCall": [
+      "media",
+      "conversation"
     ]
   }
 }

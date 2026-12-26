@@ -674,6 +674,27 @@ export const jsonTreeView = {
   keys: (n: number) => (n === 1 ? "{1 key}" : `{${n} keys}`),
   items: (n: number) => (n === 1 ? "[1 item]" : `[${n} items]`),
 };
+export const ticket = {
+  label: "Ticket",
+  route: (from: string, to: string) => `From ${from} to ${to}`,
+  status: { onTime: "On time", delayed: "Delayed", gateChanged: "Gate changed", boarding: "Boarding", cancelled: "Cancelled" } as Record<string, string>,
+  changed: (was: string, now: string) => `was ${was}, now ${now}`,
+  code: "Ticket code",
+};
+
+export const referenceRange = {
+  status: {
+    criticalLow: "Critical low",
+    low: "Low",
+    normal: "Normal",
+    high: "High",
+    criticalHigh: "Critical high",
+  },
+  range: (low: string, high: string, unit?: string) => `Normal: ${low} to ${high}${unit ? ` ${unit}` : ""}`,
+  below: "below the start of the scale",
+  above: "above the end of the scale",
+  summary: (value: string, status: string, range: string) => `${value}, ${status}. ${range}`,
+};
 export const bulkActionBar = {
   label: "Bulk actions",
   selected: (n: number) => `${n} selected`,
@@ -1212,6 +1233,22 @@ export const keyValueEditor = {
   empty: "Add a key for this value.",
   none: "No variables yet.",
   count: (count: number) => (count === 1 ? "1 variable" : `${count} variables`),
+};
+export const videoCall = {
+  label: "Video call",
+  controls: "Call controls",
+  microphone: "Microphone",
+  camera: "Camera",
+  switchCamera: "Switch camera",
+  settings: "Settings",
+  leave: "Leave",
+  leaveCall: "Leave call",
+  you: (name: string) => `${name} (you)`,
+  micOff: "Microphone off",
+  cameraOff: "Camera off",
+  waiting: "The other person has not joined yet",
+  reconnecting: "Connection lost. Reconnecting…",
+  ended: "Call ended",
 };
 // O dicionário inteiro mora em all.ts: um módulo só para ele, para o bundler não levar o texto de todos os
 // componentes para o pedaço comum quando alguém (LocaleProvider) precisa do objeto completo.

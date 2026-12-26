@@ -2252,6 +2252,31 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | — | The gauge does not receive focus. Screen readers read the score and its label. |
+#### ReferenceRange
+
+[API and examples](../ai/components/ReferenceRange.json)
+
+How to use:
+
+- Use it for a lab result or any measurement read against a normal range. Pass `label`, `value`, `unit`, `low` and `high`; the normal range includes both ends.
+- Add `criticalLow` and `criticalHigh` when the test has critical values: a result at or beyond them is "Critical low" or "Critical high". Otherwise it is Low, Normal or High.
+- When the lab already flagged the result, pass `status` (`criticalLow`, `low`, `normal`, `high`, `criticalHigh`); it wins over the limits.
+- Numbers follow the page language; `formatOptions` takes Intl.NumberFormat options (for example `{ maximumFractionDigits: 1 }`), and `locale` overrides the language. On mobile the default language is pt-BR.
+- The bar runs one normal range past each limit by default, not below 0 when the limits are positive. Set `min` and `max` to show critical zones; a value past either end sits at the end with an arrow and the exact number stays in the text.
+- The status badge always has a word, and screen readers hear one meter with name, value, unit, status and range. Don't repeat the value next to it.
+- `referenceStatus` and `referenceScale` are exported for lists that need the same status without the bar, such as a badge on each row.
+
+Choose something else:
+
+- A score from 0 to 100 with quality bands: ScoreGauge.
+- Usage against a quota: UsageMeter.
+- Progress of a task: ProgressBar.
+- A number with unit and trend: Stat.
+
+| Key | What it does |
+|---|---|
+| — | The meter does not receive focus. Screen readers read the name, value, unit, status and range. |
+
 #### ActivityItem
 
 [API and examples](../ai/components/ActivityItem.json)
@@ -3195,6 +3220,31 @@ Choose something else:
 | `↑` `↓` `←` `→` | During Move, move the panel 16 px; during Resize, change width and height. With `Shift`, 64 px. |
 | `Enter` | Finishes Move or Resize. |
 
+#### VideoCall
+
+[API and examples](../ai/components/VideoCall.json)
+
+How to use:
+
+- Use it for the screen of a video call, as in telehealth and meeting apps. Pass `participants` (`id`, `name`, `muted`, `cameraOff`, `isSelf`) and `state`: `preview`, `waiting`, `inCall` (default), `reconnecting` or `ended`.
+- refy does not transmit video. On the web each person brings a `MediaStream` in `stream`, which plays in a `<video playsInline autoPlay>` muted for `isSelf`, or a ready node in `video`. On mobile only `video` exists, e.g. the view of your call SDK.
+- Mic and camera are controlled by the app: pass `micOn` and `cameraOn`. `onToggleMic` and `onToggleCamera` receive the new value. The buttons keep a fixed name and show their state with `aria-pressed` and a crossed-out icon.
+- `onLeave` is required. The Leave button is red and does not show in `preview` and `ended`. Switch camera and Settings show only when `onSwitchCamera` and `onSettings` are given.
+- In a one-to-one call the other person is large and your own image is small in the corner, mirrored. In a group everyone shares the grid. Each tile shows the name and, when muted, an icon read as "Microphone off". With the camera off it shows the Avatar with the initials and keeps the `<video>` mounted, because the audio comes through it.
+- `waiting` shows `waitingMessage` (e.g. an EmptyState) with your own image and the mic and camera buttons. `reconnecting` shows a notice and announces it in a `role="status"` region. `ended` replaces the stage with `endedMessage` (e.g. the summary) and moves focus there if it was on the controls.
+- There is no chat. Put messages in a separate panel beside the call.
+
+Choose something else:
+
+- A recorded video with a play button: Video.
+- A small call window that floats over the page while the person keeps working: put VideoCall inside FloatingPanel.
+- Who is viewing a document now, without video: PresenceAvatars.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves between the call buttons: microphone, camera, switch camera, settings and leave. |
+| `Enter` / `Space` | Presses the focused button; microphone and camera say if they are on. |
+
 #### Command
 
 [API and examples](../ai/components/Command.json)
@@ -3638,6 +3688,35 @@ Choose something else:
 |---|---|
 | `Tab` | Moves to the map, then to the destination and the courier markers. |
 | `Enter` / `Space` | On a marker, calls `onMarkerSelect` with "destination" or "courier". |
+
+#### Ticket
+
+[API and examples](../ai/components/Ticket.json)
+
+How to use:
+
+- Use it for a boarding pass, an event ticket or a bus ticket: the same API, with `from`/`to`, `status` and `code` all optional. An event ticket leaves out the route and sets `timeZone` on the ticket.
+- Times come as ISO 8601 with offset or `Z` (`"2027-03-14T08:00:00-03:00"`), or as a `Date`. Each time shows in the zone of its place: `from.timeZone` by default, `to.timeZone` with `place: "to"` (the arrival). A string without offset would read in the device zone. A zone `Intl` does not know falls back to the device zone and the ticket still renders.
+- When a time changed, pass the plan in `scheduled` and the new time in `current`: the original stays visible and crossed out, the new one shows beside it, and screen readers hear "was 07:20, now 08:05". If `current` is the same instant as `scheduled`, no change shows.
+- `fields` are `{ label, value, emphasis? }`. Write the value without the word of the label: `"12"`, not `"Gate 12"`. Empty values (undefined, null or blank text; `0` counts as a value) hide and the next fields move up. A part with nothing left (times, fields, badges, code, actions) leaves the screen whole.
+- `status` (`onTime`, `delayed`, `gateChanged`, `boarding`, `cancelled`) shows as a badge with a word and a color, in the page language.
+- Badges with `assistance: true` (wheelchair, help to board) show after the others, whatever the order you pass.
+- `code.type: "qr"` is drawn with the refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name ("Ticket code" by default).
+- `actions` go under the code; the first one is the main button. "Add to wallet" is an action the app handles with its own button: the component draws no third-party wallet art.
+- `variant="row"` is one line for a list of trips: issuer, route, first time and status, without fields, code or actions.
+- The accessible name is `label`, or the `title`, or the route. `locale` and `timeFormat` change how the times read (`{ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }` for an event on another day).
+
+Choose something else:
+
+- A delivery on its way, with stages and a map: DeliveryTracker.
+- Picking the seat before the ticket exists: SeatMap.
+- A product, place or listing to choose, not a ticket to show: EntityCard.
+- Only a code to scan, with no ticket around it: QRCode.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves between the ticket actions; the rest of the ticket is read in order. |
+| `Enter` / `Space` | Presses the focused action. |
 
 #### DiffView
 

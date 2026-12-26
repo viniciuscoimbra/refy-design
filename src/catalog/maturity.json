@@ -88,7 +88,9 @@
       "evidence": [
         "tests/core.spec.ts:8",
         "tests/curated-floating-panel.spec.ts:112",
+        "tests/curated-ticket.spec.ts:85",
         "tests/template-document-bank.spec.ts:280",
+        "tests/template-flights-reviews.spec.ts:119",
         "tests/template-product-status.spec.ts:202",
         "tests/template-product-status.spec.ts:74"
       ]
@@ -181,10 +183,11 @@
       ]
     },
     "Select": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "O teste de interação não roda o axe"
+      "state": "estavel",
+      "since": "1.30.0",
+      "evidence": [
+        "tests/template-flights-reviews.spec.ts:148",
+        "tests/template-flights-reviews.spec.ts:43"
       ]
     },
     "Combobox": {
@@ -204,10 +207,10 @@
       ]
     },
     "Checkbox": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "O teste de interação não roda o axe"
+      "state": "estavel",
+      "since": "1.30.0",
+      "evidence": [
+        "tests/template-flights-reviews.spec.ts:81"
       ]
     },
     "RadioGroup": {
@@ -230,6 +233,8 @@
       "since": "1.19.0",
       "evidence": [
         "tests/template-checkout.spec.ts:75",
+        "tests/template-flights-reviews.spec.ts:43",
+        "tests/template-flights-reviews.spec.ts:81",
         "tests/template-roadmap-seat.spec.ts:44"
       ]
     },
@@ -316,6 +321,7 @@
       "since": "1.19.0",
       "evidence": [
         "tests/curated-payment-qrcode.spec.ts:68",
+        "tests/curated-ticket.spec.ts:22",
         "tests/template-checkout.spec.ts:75"
       ]
     },
@@ -514,6 +520,8 @@
       "since": "1.19.0",
       "evidence": [
         "tests/curated-filterbar-reactions.spec.ts:21",
+        "tests/template-flights-reviews.spec.ts:148",
+        "tests/template-flights-reviews.spec.ts:81",
         "tests/template-roadmap-seat.spec.ts:44",
         "tests/template-stay-search.spec.ts:24"
       ]
@@ -644,6 +652,13 @@
         "tests/template-document-bank.spec.ts:313"
       ]
     },
+    "Ticket": {
+      "state": "experimental",
+      "since": "1.31.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
+      ]
+    },
     "BottomNav": {
       "state": "estavel",
       "since": "1.19.0",
@@ -761,6 +776,7 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
+        "tests/template-flights-reviews.spec.ts:119",
         "tests/template-stay-search.spec.ts:106"
       ]
     },
@@ -942,6 +958,8 @@
       "state": "estavel",
       "since": "1.20.0",
       "evidence": [
+        "tests/curated-reference-range.spec.ts:19",
+        "tests/curated-ticket.spec.ts:22",
         "tests/template-issue-chat.spec.ts:152"
       ]
     },
@@ -961,24 +979,25 @@
       ]
     },
     "Callout": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "Sem teste de interação marcado"
+      "state": "estavel",
+      "since": "1.30.0",
+      "evidence": [
+        "tests/template-lab-results.spec.ts:32"
       ]
     },
     "EmptyState": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "O teste de interação não roda o axe"
+      "state": "estavel",
+      "since": "1.30.0",
+      "evidence": [
+        "tests/template-flights-reviews.spec.ts:148",
+        "tests/template-flights-reviews.spec.ts:81",
+        "tests/template-lab-results.spec.ts:76"
       ]
     },
     "Skeleton": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -1073,6 +1092,7 @@
       "since": "1.19.0",
       "evidence": [
         "tests/playground.spec.ts:262",
+        "tests/template-flights-reviews.spec.ts:119",
         "tests/template-roadmap-seat.spec.ts:76"
       ]
     },
@@ -1083,6 +1103,13 @@
         "tests/curated-floating-panel.spec.ts:112",
         "tests/curated-floating-panel.spec.ts:21",
         "tests/curated-floating-panel.spec.ts:61"
+      ]
+    },
+    "VideoCall": {
+      "state": "experimental",
+      "since": "1.31.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "Command": {
@@ -1101,10 +1128,11 @@
       ]
     },
     "Charts": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "O teste de interação não roda o axe"
+      "state": "estavel",
+      "since": "1.30.0",
+      "evidence": [
+        "tests/template-flights-reviews.spec.ts:119",
+        "tests/template-lab-results.spec.ts:32"
       ]
     },
     "Stat": {
@@ -1112,6 +1140,13 @@
       "since": "1.19.0",
       "gaps": [
         "Sem teste de interação marcado"
+      ]
+    },
+    "ReferenceRange": {
+      "state": "experimental",
+      "since": "1.31.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "ScoreGauge": {
@@ -1179,10 +1214,10 @@
       ]
     },
     "Avatar": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "Sem teste de interação marcado"
+      "state": "estavel",
+      "since": "1.30.0",
+      "evidence": [
+        "tests/curated-video-call.spec.ts:53"
       ]
     },
     "AvatarGroup": {
@@ -1495,7 +1530,6 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     },

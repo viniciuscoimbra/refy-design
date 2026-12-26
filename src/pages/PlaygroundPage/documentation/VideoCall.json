@@ -1,0 +1,371 @@
+{
+  "id": "VideoCall",
+  "description": "Video call screen, as in telehealth and meeting apps: the other person large and your own image small in the corner, name and muted icon on each tile, initials when the camera is off, controlled mic and camera buttons with their state, a leave button in danger color, the waiting area and a reconnecting notice that is read aloud. It plays a MediaStream or a ready video node; refy does not transmit video. No chat.",
+  "usage": {
+    "howToUse": [
+      "Use it for the screen of a video call, as in telehealth and meeting apps. Pass `participants` (`id`, `name`, `muted`, `cameraOff`, `isSelf`) and `state`: `preview`, `waiting`, `inCall` (default), `reconnecting` or `ended`.",
+      "refy does not transmit video. On the web each person brings a `MediaStream` in `stream`, which plays in a `<video playsInline autoPlay>` muted for `isSelf`, or a ready node in `video`. On mobile only `video` exists, e.g. the view of your call SDK.",
+      "Mic and camera are controlled by the app: pass `micOn` and `cameraOn`. `onToggleMic` and `onToggleCamera` receive the new value. The buttons keep a fixed name and show their state with `aria-pressed` and a crossed-out icon.",
+      "`onLeave` is required. The Leave button is red and does not show in `preview` and `ended`. Switch camera and Settings show only when `onSwitchCamera` and `onSettings` are given.",
+      "In a one-to-one call the other person is large and your own image is small in the corner, mirrored. In a group everyone shares the grid. Each tile shows the name and, when muted, an icon read as \"Microphone off\". With the camera off it shows the Avatar with the initials and keeps the `<video>` mounted, because the audio comes through it.",
+      "`waiting` shows `waitingMessage` (e.g. an EmptyState) with your own image and the mic and camera buttons. `reconnecting` shows a notice and announces it in a `role=\"status\"` region. `ended` replaces the stage with `endedMessage` (e.g. the summary) and moves focus there if it was on the controls.",
+      "There is no chat. Put messages in a separate panel beside the call."
+    ],
+    "alternatives": [
+      "A recorded video with a play button: Video.",
+      "A small call window that floats over the page while the person keeps working: put VideoCall inside FloatingPanel.",
+      "Who is viewing a document now, without video: PresenceAvatars."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves between the call buttons: microphone, camera, switch camera, settings and leave."
+      },
+      {
+        "keys": "`Enter` / `Space`",
+        "action": "Presses the focused button; microphone and camera say if they are on."
+      }
+    ]
+  },
+  "collections": [
+    "media",
+    "conversation"
+  ],
+  "publicName": "VideoCall",
+  "selected": "Padrao",
+  "import": "import { VideoCall } from '@refy-design/web';",
+  "composition": [
+    "Avatar"
+  ],
+  "api": [
+    {
+      "name": "VideoCall",
+      "props": [
+        {
+          "name": "participants",
+          "type": "VideoCallParticipant[]",
+          "required": true,
+          "description": "People in the call, the person using the screen included (`isSelf`)."
+        },
+        {
+          "name": "state",
+          "defaultValue": "\"inCall\"",
+          "type": "VideoCallState | undefined",
+          "required": false,
+          "description": "Moment of the call. Default `\"inCall\"`."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the call region. Default \"Video call\" in the page language."
+        },
+        {
+          "name": "micOn",
+          "type": "boolean",
+          "required": true,
+          "description": "The person's microphone is on."
+        },
+        {
+          "name": "cameraOn",
+          "type": "boolean",
+          "required": true,
+          "description": "The person's camera is on."
+        },
+        {
+          "name": "onToggleMic",
+          "type": "(on: boolean) => void",
+          "required": true,
+          "description": "Mic button pressed, with the value it asks for."
+        },
+        {
+          "name": "onToggleCamera",
+          "type": "(on: boolean) => void",
+          "required": true,
+          "description": "Camera button pressed, with the value it asks for."
+        },
+        {
+          "name": "onSwitchCamera",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Shows the switch camera button (front and back on phones)."
+        },
+        {
+          "name": "onSettings",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": "Shows the settings button (choose camera, microphone and speaker)."
+        },
+        {
+          "name": "onLeave",
+          "type": "() => void",
+          "required": true,
+          "description": "Leave button. It does not show in `\"preview\"` and `\"ended\"`."
+        },
+        {
+          "name": "waitingMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content of the waiting area in `\"waiting\"`, e.g. an EmptyState. Default: a line saying the other side has not joined yet."
+        },
+        {
+          "name": "endedMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content in `\"ended\"`, e.g. the call summary. Default: \"Call ended\"."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "VideoCallState",
+      "description": "Moment of the call: before joining, waiting for the other side, in the call, reconnecting or ended.",
+      "values": [
+        "\"preview\"",
+        "\"waiting\"",
+        "\"inCall\"",
+        "\"reconnecting\"",
+        "\"ended\""
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { VideoCallProps } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nimport { useState } from 'react';\nfunction Controlled(args: VideoCallProps) {\n  const [micOn, setMicOn] = useState(args.micOn);\n  const [cameraOn, setCameraOn] = useState(args.cameraOn);\n  const [state, setState] = useState(args.state ?? 'inCall');\n  const [log, setLog] = useState('');\n  return (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <VideoCall\n        {...args}\n        state={state}\n        micOn={micOn}\n        cameraOn={cameraOn}\n        onToggleMic={setMicOn}\n        onToggleCamera={setCameraOn}\n        onSwitchCamera={() => setLog('Switch camera')}\n        onSettings={() => setLog('Settings')}\n        onLeave={() => setState('ended')}\n      />\n      <p style={{ margin: 0, fontSize: 'var(--text-sm)' }} data-testid=\"log\">\n        {log}\n      </p>\n    </div>\n  );\n}\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst doctor: VideoCallParticipant = {\n  id: 'dr',\n  name: 'Dr. Clara Mendes',\n  video: <Fake tone=\"info\" />,\n};\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    'participants' | 'micOn' | 'cameraOn' | 'onToggleMic' | 'onToggleCamera' | 'onLeave'\n  > = {\n    participants: [doctor, me],\n    micOn: true,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n  };\n  return <Controlled {...args} />;\n}"
+    },
+    {
+      "id": "CameraDesligada",
+      "label": "Camera off and muted",
+      "description": "",
+      "code": "import { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst doctor: VideoCallParticipant = {\n  id: 'dr',\n  name: 'Dr. Clara Mendes',\n  video: <Fake tone=\"info\" />,\n};\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    'participants' | 'micOn' | 'cameraOn' | 'onToggleMic' | 'onToggleCamera' | 'onLeave'\n  > = {\n    participants: [{ ...doctor, cameraOff: true, muted: true }, me],\n    micOn: false,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n  };\n  return <VideoCall {...args} />;\n}"
+    },
+    {
+      "id": "Espera",
+      "label": "Waiting area",
+      "description": "",
+      "code": "import { EmptyState } from '@refy-design/web';\nimport { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    | 'participants'\n    | 'micOn'\n    | 'cameraOn'\n    | 'onToggleMic'\n    | 'onToggleCamera'\n    | 'onLeave'\n    | 'state'\n    | 'waitingMessage'\n  > = {\n    participants: [me],\n    micOn: true,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n    state: 'waiting',\n    waitingMessage: (\n      <EmptyState\n        title=\"Your clinician will join soon\"\n        message=\"Stay on this page. You can check your camera and microphone while you wait.\"\n      />\n    ),\n  };\n  return <VideoCall {...args} />;\n}"
+    },
+    {
+      "id": "Previa",
+      "label": "Preview",
+      "description": "",
+      "code": "import { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    | 'participants'\n    | 'micOn'\n    | 'cameraOn'\n    | 'onToggleMic'\n    | 'onToggleCamera'\n    | 'onLeave'\n    | 'state'\n    | 'onSwitchCamera'\n    | 'onSettings'\n  > = {\n    participants: [me],\n    micOn: true,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n    state: 'preview',\n    onSwitchCamera: () => {},\n    onSettings: () => {},\n  };\n  return <VideoCall {...args} />;\n}"
+    },
+    {
+      "id": "Reconectando",
+      "label": "Reconnecting",
+      "description": "",
+      "code": "import { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst doctor: VideoCallParticipant = {\n  id: 'dr',\n  name: 'Dr. Clara Mendes',\n  video: <Fake tone=\"info\" />,\n};\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    | 'participants'\n    | 'micOn'\n    | 'cameraOn'\n    | 'onToggleMic'\n    | 'onToggleCamera'\n    | 'onLeave'\n    | 'state'\n  > = {\n    participants: [doctor, me],\n    micOn: true,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n    state: 'reconnecting',\n  };\n  return <VideoCall {...args} />;\n}"
+    },
+    {
+      "id": "Encerrada",
+      "label": "Ended",
+      "description": "",
+      "code": "import { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst doctor: VideoCallParticipant = {\n  id: 'dr',\n  name: 'Dr. Clara Mendes',\n  video: <Fake tone=\"info\" />,\n};\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    | 'participants'\n    | 'micOn'\n    | 'cameraOn'\n    | 'onToggleMic'\n    | 'onToggleCamera'\n    | 'onLeave'\n    | 'state'\n  > = {\n    participants: [doctor, me],\n    micOn: true,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n    state: 'ended',\n  };\n  return <VideoCall {...args} />;\n}"
+    },
+    {
+      "id": "Grupo",
+      "label": "Group",
+      "description": "",
+      "code": "import { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst doctor: VideoCallParticipant = {\n  id: 'dr',\n  name: 'Dr. Clara Mendes',\n  video: <Fake tone=\"info\" />,\n};\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    'participants' | 'micOn' | 'cameraOn' | 'onToggleMic' | 'onToggleCamera' | 'onLeave'\n  > = {\n    participants: [\n      doctor,\n      {\n        id: 'n',\n        name: 'Nurse Iara Lopes',\n        video: <Fake tone=\"primary\" />,\n        muted: true,\n      },\n      { id: 'f', name: 'Tomás Rui', cameraOff: true },\n      me,\n    ],\n    micOn: true,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n  };\n  return <VideoCall {...args} />;\n}"
+    },
+    {
+      "id": "ComStream",
+      "label": "MediaStream",
+      "description": "",
+      "code": "import { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { VideoCallProps } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nimport { useEffect } from 'react';\nimport { useState } from 'react';\nfunction CanvasStreams({\n  remoteCameraOff,\n  ...args\n}: VideoCallProps & {\n  remoteCameraOff?: boolean;\n}) {\n  const [streams, setStreams] = useState<MediaStream[] | null>(null);\n  useEffect(() => {\n    // A cor do quadro vem do tema ativo.\n    const css = getComputedStyle(\n      document.querySelector('#storybook-root') ?? document.documentElement,\n    );\n    const made = ['--info', '--primary'].map((token) => {\n      const color = css.getPropertyValue(token).trim() || 'gray';\n      const canvas = document.createElement('canvas');\n      canvas.width = 160;\n      canvas.height = 90;\n      const ctx = canvas.getContext('2d');\n      if (ctx) {\n        ctx.fillStyle = color;\n        ctx.fillRect(0, 0, 160, 90);\n      }\n      return canvas.captureStream(5);\n    });\n    setStreams(made);\n    return () => made.forEach((s) => s.getTracks().forEach((t) => t.stop()));\n  }, []);\n  if (!streams) return null;\n  return (\n    <VideoCall\n      {...args}\n      participants={[\n        {\n          id: 'dr',\n          name: 'Dr. Clara Mendes',\n          stream: streams[0],\n          cameraOff: remoteCameraOff,\n        },\n        { id: 'me', name: 'Rui Tavares', isSelf: true, stream: streams[1] },\n      ]}\n    />\n  );\n}\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst doctor: VideoCallParticipant = {\n  id: 'dr',\n  name: 'Dr. Clara Mendes',\n  video: <Fake tone=\"info\" />,\n};\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    'participants' | 'micOn' | 'cameraOn' | 'onToggleMic' | 'onToggleCamera' | 'onLeave'\n  > = {\n    participants: [doctor, me],\n    micOn: true,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n  };\n  return <CanvasStreams {...args} />;\n}"
+    },
+    {
+      "id": "ComStreamCameraDesligada",
+      "label": "MediaStream, camera off",
+      "description": "The remote camera is off: the initials cover the tile and the `<video>` keeps playing the audio.",
+      "code": "import { VideoCall } from '@refy-design/web';\nimport type { VideoCallParticipant } from '@refy-design/web';\nimport type { VideoCallProps } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nimport type { CSSProperties } from 'react';\nimport { useEffect } from 'react';\nimport { useState } from 'react';\nfunction CanvasStreams({\n  remoteCameraOff,\n  ...args\n}: VideoCallProps & {\n  remoteCameraOff?: boolean;\n}) {\n  const [streams, setStreams] = useState<MediaStream[] | null>(null);\n  useEffect(() => {\n    // A cor do quadro vem do tema ativo.\n    const css = getComputedStyle(\n      document.querySelector('#storybook-root') ?? document.documentElement,\n    );\n    const made = ['--info', '--primary'].map((token) => {\n      const color = css.getPropertyValue(token).trim() || 'gray';\n      const canvas = document.createElement('canvas');\n      canvas.width = 160;\n      canvas.height = 90;\n      const ctx = canvas.getContext('2d');\n      if (ctx) {\n        ctx.fillStyle = color;\n        ctx.fillRect(0, 0, 160, 90);\n      }\n      return canvas.captureStream(5);\n    });\n    setStreams(made);\n    return () => made.forEach((s) => s.getTracks().forEach((t) => t.stop()));\n  }, []);\n  if (!streams) return null;\n  return (\n    <VideoCall\n      {...args}\n      participants={[\n        {\n          id: 'dr',\n          name: 'Dr. Clara Mendes',\n          stream: streams[0],\n          cameraOff: remoteCameraOff,\n        },\n        { id: 'me', name: 'Rui Tavares', isSelf: true, stream: streams[1] },\n      ]}\n    />\n  );\n}\nconst fake = (tone: 'primary' | 'info'): CSSProperties => ({\n  width: '100%',\n  height: '100%',\n  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,\n});\nconst Fake = ({ tone }: { tone: 'primary' | 'info' }) => (\n  <div data-fake-video=\"\" style={fake(tone)} />\n);\nconst doctor: VideoCallParticipant = {\n  id: 'dr',\n  name: 'Dr. Clara Mendes',\n  video: <Fake tone=\"info\" />,\n};\nconst me: VideoCallParticipant = {\n  id: 'me',\n  name: 'Rui Tavares',\n  isSelf: true,\n  video: <Fake tone=\"primary\" />,\n};\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof VideoCall>,\n    'participants' | 'micOn' | 'cameraOn' | 'onToggleMic' | 'onToggleCamera' | 'onLeave'\n  > = {\n    participants: [doctor, me],\n    micOn: true,\n    cameraOn: true,\n    onToggleMic: () => {},\n    onToggleCamera: () => {},\n    onLeave: () => {},\n  };\n  return <CanvasStreams {...args} remoteCameraOff />;\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--video-call-aspect-ratio",
+      "fallback": "16 / 9"
+    },
+    {
+      "name": "--video-call-aspect-ratio-narrow",
+      "fallback": "3 / 4"
+    },
+    {
+      "name": "--video-call-control-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--video-call-control-background-hover",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--video-call-control-off-background",
+      "fallback": "var(--critical-soft, var(--surface-2))"
+    },
+    {
+      "name": "--video-call-control-off-border",
+      "fallback": "var(--critical)"
+    },
+    {
+      "name": "--video-call-control-off-color",
+      "fallback": "var(--critical-ink, var(--critical))"
+    },
+    {
+      "name": "--video-call-control-radius",
+      "fallback": "var(--radius-pill, 999px)"
+    },
+    {
+      "name": "--video-call-control-size",
+      "fallback": "44px"
+    },
+    {
+      "name": "--video-call-controls-gap",
+      "fallback": "var(--space-2)"
+    },
+    {
+      "name": "--video-call-gap",
+      "fallback": "var(--space-3)"
+    },
+    {
+      "name": "--video-call-leave-background",
+      "fallback": "var(--critical)"
+    },
+    {
+      "name": "--video-call-leave-background-hover",
+      "fallback": "color-mix(in srgb, var(--critical) 88%, var(--ink-1))"
+    },
+    {
+      "name": "--video-call-leave-color",
+      "fallback": "var(--on-critical, var(--surface))"
+    },
+    {
+      "name": "--video-call-min-height",
+      "fallback": "240px"
+    },
+    {
+      "name": "--video-call-muted-color",
+      "fallback": "var(--critical-ink, var(--critical))"
+    },
+    {
+      "name": "--video-call-name-background",
+      "fallback": "color-mix(in srgb, var(--surface) 88%, transparent)"
+    },
+    {
+      "name": "--video-call-name-color",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--video-call-name-radius",
+      "fallback": "var(--radius-pill, 999px)"
+    },
+    {
+      "name": "--video-call-notice-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--video-call-notice-radius",
+      "fallback": "var(--radius-md, 8px)"
+    },
+    {
+      "name": "--video-call-radius",
+      "fallback": "var(--radius-lg-token, 12px)"
+    },
+    {
+      "name": "--video-call-self-shadow",
+      "fallback": "var(--shadow-2)"
+    },
+    {
+      "name": "--video-call-self-width",
+      "fallback": "clamp(88px, 26%, 200px)"
+    },
+    {
+      "name": "--video-call-stage-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--video-call-stage-padding",
+      "fallback": "0"
+    },
+    {
+      "name": "--video-call-tile-background",
+      "fallback": "var(--surface-container-high, var(--surface-2))"
+    },
+    {
+      "name": "--video-call-tile-radius",
+      "fallback": "var(--radius-md, 8px)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "Build a telehealth video call screen with the doctor large, my camera small in the corner, mute and camera buttons and a red leave button.",
+      "Show a video call where the other person has the camera off and the connection is reconnecting.",
+      "Make the waiting room of a video consultation: my camera preview, mic and camera toggles and a message that the clinician has not joined yet."
+    ],
+    "runs": []
+  }
+}

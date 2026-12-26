@@ -1,0 +1,29 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 480px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-6);
+  color: var(--ink-1);
+}
+.header {
+  display: grid;
+  gap: var(--space-1);
+}
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+}
+.lead {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.notice {
+  min-height: 1lh;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-align: center;
+}

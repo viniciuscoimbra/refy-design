@@ -97,6 +97,21 @@ import contractCSS from "../../blocks/ContractBlock.module.css?raw";
 import { FocusBlock } from "../../blocks/FocusBlock";
 import focus from "../../blocks/FocusBlock.tsx?raw";
 import focusCSS from "../../blocks/FocusBlock.module.css?raw";
+import { FlightSearchBlock } from "../../blocks/FlightSearchBlock";
+import flightSearch from "../../blocks/FlightSearchBlock.tsx?raw";
+import flightSearchCSS from "../../blocks/FlightSearchBlock.module.css?raw";
+import { ReviewsBlock } from "../../blocks/ReviewsBlock";
+import reviews from "../../blocks/ReviewsBlock.tsx?raw";
+import reviewsCSS from "../../blocks/ReviewsBlock.module.css?raw";
+import { TelehealthBlock } from "../../blocks/TelehealthBlock";
+import telehealth from "../../blocks/TelehealthBlock.tsx?raw";
+import telehealthCSS from "../../blocks/TelehealthBlock.module.css?raw";
+import { BoardingPassBlock } from "../../blocks/BoardingPassBlock";
+import boardingPass from "../../blocks/BoardingPassBlock.tsx?raw";
+import boardingPassCSS from "../../blocks/BoardingPassBlock.module.css?raw";
+import { LabResultsBlock } from "../../blocks/LabResultsBlock";
+import labResults from "../../blocks/LabResultsBlock.tsx?raw";
+import labResultsCSS from "../../blocks/LabResultsBlock.module.css?raw";
 import { WeekBlock } from "../../blocks/WeekBlock";
 import week from "../../blocks/WeekBlock.tsx?raw";
 import weekCSS from "../../blocks/WeekBlock.module.css?raw";
@@ -209,6 +224,11 @@ function recipe<P extends object>(
     "PixReceiptBlock",
     "ContractBlock",
     "FocusBlock",
+    "FlightSearchBlock",
+    "ReviewsBlock",
+    "TelehealthBlock",
+    "BoardingPassBlock",
+    "LabResultsBlock",
     "WeekBlock",
     "SpreadsheetBlock",
     "DeployBlock",
@@ -690,6 +710,51 @@ export const blockRegistry = [
       tr("Sessão de foco: escolha foco ou pausa e a duração, comece o timer e deixe a lista do dia ao lado. Quando o foco acaba, conta a sessão e sugere a pausa; quando a pausa acaba, volta ao foco. No celular a lista fica embaixo do timer."),
     composition: "Timer · Segmented · Badge · Checkbox · Button",
     ...recipe(FocusBlock, "FocusBlock", {}, { "FocusBlock.tsx": focus, "FocusBlock.module.css": focusCSS }),
+  },
+  {
+    id: "flight-search-01",
+    title: tr("Busca de voos"),
+    category: "discovery",
+    description:
+      tr("Busca de voos só de ida: pílulas de filtro para paradas, companhias, horário e bagagem, atalhos Melhores e Mais baratos ligados à ordem, calendário com a menor tarifa de cada dia e gráfico das duas semanas em volta. Cada voo mostra horários, duração, paradas e preço; o dia escolhido muda as tarifas."),
+    composition: "FilterBar · Segmented · Select · Calendar · LineChart · EntityCard · Drawer · Checkbox · EmptyState",
+    ...recipe(FlightSearchBlock, "FlightSearchBlock", {}, { "FlightSearchBlock.tsx": flightSearch, "FlightSearchBlock.module.css": flightSearchCSS }),
+  },
+  {
+    id: "reviews-01",
+    title: tr("Avaliações"),
+    category: "store",
+    description:
+      tr("Avaliações de um produto: média e total no topo, filtro por estrela e por compra verificada, ordem por mais recentes ou mais úteis. A contagem acompanha os filtros, e o estado vazio oferece limpar."),
+    composition: "Rating · FilterBar · Select · Badge · EmptyState · Button",
+    ...recipe(ReviewsBlock, "ReviewsBlock", {}, { "ReviewsBlock.tsx": reviews, "ReviewsBlock.module.css": reviewsCSS }),
+  },
+  {
+    id: "telehealth-01",
+    title: tr("Teleconsulta"),
+    category: "conversation",
+    description:
+      tr("Teleconsulta por vídeo: a prévia pede acesso à câmera e ao microfone, a sala de espera mostra a própria imagem enquanto o profissional não entra, a chamada tem microfone, câmera e sair, e o fim mostra o resumo. Tem também o acesso bloqueado, com o passo para liberar no navegador, a falta de câmera e a conexão caindo."),
+    composition: "VideoCall · EmptyState · Callout · KeyValueList · Segmented · Button",
+    ...recipe(TelehealthBlock, "TelehealthBlock", {}, { "TelehealthBlock.tsx": telehealth, "TelehealthBlock.module.css": telehealthCSS }),
+  },
+  {
+    id: "boarding-pass-01",
+    title: tr("Cartão de embarque"),
+    category: "account",
+    description:
+      tr("Cartão de embarque de um voo: a companhia e o status em palavra, a rota com as horas no fuso de cada aeroporto, portão e assento em destaque, o selo de cadeira de rodas por último e o código para ler no portão. Embaixo, Adicionar à carteira, botão do próprio app, e Compartilhar."),
+    composition: "Ticket · QRCode · Badge · Button",
+    ...recipe(BoardingPassBlock, "BoardingPassBlock", {}, { "BoardingPassBlock.tsx": boardingPass, "BoardingPassBlock.module.css": boardingPassCSS }),
+  },
+  {
+    id: "lab-results-01",
+    title: tr("Resultado de exame"),
+    category: "dashboards",
+    description:
+      tr("Resultado de exame como nos portais de paciente: a lista dos exames com o selo do status e, no exame escolhido, a faixa de referência, o histórico com a faixa normal de fundo, o comentário do médico e um link para saber mais. Exame ainda não liberado mostra a data prevista e nenhum valor; resultado crítico traz um aviso para procurar atendimento. Carregando e sem resultados têm estado próprio."),
+    composition: "Item · Badge · ReferenceRange · D3Chart · Callout · EmptyState · Skeleton",
+    ...recipe(LabResultsBlock, "LabResultsBlock", {}, { "LabResultsBlock.tsx": labResults, "LabResultsBlock.module.css": labResultsCSS }),
   },
   {
     id: "week-01",
