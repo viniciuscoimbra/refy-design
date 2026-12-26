@@ -102,54 +102,30 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "An empty orders list with a message and a 'Create first order' button.",
-      "A search with no results: shows the searched term and a button to clear the search.",
-      "An inbox with no new messages, with the text 'All caught up' and a link to see archived ones."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Earlier prompts, one of which led the AI to another family",
-        "prompts": [
-          "An empty orders list with a message and a 'Create first order' button.",
-          "A search with no results: shows the searched term and a button to clear the search.",
-          "Data failed to load, with a 'Try again' button that simulates reloading."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 3,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
-        "note": "Earlier prompts, one of which led the AI to another family",
-        "prompts": [
-          "An empty orders list with a message and a 'Create first order' button.",
-          "A search with no results: shows the searched term and a button to clear the search.",
-          "Data failed to load, with a 'Try again' button that simulates reloading."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 2,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Prompt 3 replaced; the other screens come from the previous run",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

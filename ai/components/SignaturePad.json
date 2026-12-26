@@ -242,11 +242,6 @@
     ]
   },
   "aiTests": {
-    "prompts": [
-      "A lease signing step with the signer's name under the line and a Sign button that only turns on once there is a signature.",
-      "A delivery receipt where the courier asks the customer to sign on the phone and can clear it to sign again.",
-      "A consent form where the person can draw a signature or type their name as the signature."
-    ],
     "runs": []
   }
 }

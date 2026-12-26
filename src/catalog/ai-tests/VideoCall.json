@@ -5,5 +5,344 @@
     "Show a video call where the other person has the camera off and the connection is reconnecting.",
     "Make the waiting room of a video consultation: my camera preview, mic and camera toggles and a message that the clinician has not joined yet."
   ],
-  "runs": []
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "version": "1.31.0",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Video tile drawn as a div with a gradient, as the catalog examples did in 1.31.0: refy check refuses the loose background"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Video tile drawn as a div with a token background, as the catalog examples did in 1.31.0: refy check refuses the loose background"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Video tile drawn as a div with a token background, as the catalog examples did in 1.31.0: refy check refuses the loose background"
+          ]
+        }
+      ],
+      "note": "First test of the family, on the published 1.31.0"
+    },
+    {
+      "date": "2026-12-26",
+      "version": "1.31.0",
+      "model": "Claude Haiku",
+      "role": "light",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Video tile drawn as a div with a token background, as the catalog examples did in 1.31.0: refy check refuses the loose background"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Video tile drawn as a div with a token background, as the catalog examples did in 1.31.0: refy check refuses the loose background"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Video tile drawn as a div with a token background, as the catalog examples did in 1.31.0: refy check refuses the loose background"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "First test of the family, on the published 1.31.0"
+    },
+    {
+      "date": "2026-12-26",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "After the fix this test found: the catalog examples no longer paint a placeholder video tile, and the guide says a participant without video shows the name on the tile background"
+    },
+    {
+      "date": "2026-12-26",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "On the code that ships: a participant without video shows the Avatar with the initials, and the guide says so"
+    },
+    {
+      "date": "2026-12-26",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "Blind round with new requests: from this version the catalog the AI reads shows only the score of each round, not the requests or the errors. Earlier rounds, of this family and of the others, were measured with the requests visible in the catalog",
+      "prompts": [
+        "A group therapy session over video with four people, one of them muted, and a way to leave.",
+        "Before joining a job interview call, let me see myself and turn my microphone and camera on or off, then join.",
+        "The screen after a video consultation ends, with a short summary of the call and a button to book a follow-up."
+      ]
+    }
+  ]
 }

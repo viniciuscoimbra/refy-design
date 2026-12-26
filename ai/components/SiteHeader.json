@@ -286,11 +286,6 @@
     ]
   },
   "aiTests": {
-    "prompts": [
-      "The header of a guesthouse site with four links, a Book a stay button and a menu that works on the phone.",
-      "A landing page header in the brand color with a logo that is a dark image.",
-      "The top of a clinic site where Services opens a list of specialties and the current page is marked."
-    ],
     "runs": []
   }
 }

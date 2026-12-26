@@ -261,11 +261,6 @@
     ]
   },
   "aiTests": {
-    "prompts": [
-      "A 25 minute focus timer with pause and a notice when it ends.",
-      "A workout stopwatch with laps and the list of laps below it.",
-      "The preparation time of an order in a kitchen, counting from when the order came in."
-    ],
     "runs": []
   }
 }

@@ -205,11 +205,6 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A settings page with Profile, Security and Notifications tabs, each with its own content.",
-      "Order detail with Items, Payment and Delivery tabs, and the Delivery tab shows the number 2 for updates.",
-      "Tabs that keep the chosen tab in the screen state and show its name in a title above."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -217,9 +212,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

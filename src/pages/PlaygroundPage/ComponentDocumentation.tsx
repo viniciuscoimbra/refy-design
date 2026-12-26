@@ -95,6 +95,8 @@ interface AiTestRun {
   role: "strong" | "light";
   /** O que a rodada mediu, quando a família tem mais de uma no mesmo dia (antes e depois de um conserto). */
   note?: string;
+  /** Pedidos próprios da rodada, quando ela não usou os três da família (rodada cega com pedidos novos). */
+  prompts?: string[];
   passed: number;
   total: number;
   otherFamily: number;
@@ -493,6 +495,7 @@ export function ComponentDocumentation({
                         {run.model} ({tr(run.role === "strong" ? "forte" : "leve")})
                         <span className={styles.aiTestWhen}>{run.date} · {run.version === "unreleased" ? tr("Próxima versão") : run.version}</span>
                         {run.note && <span className={styles.aiTestWhen}>{tr(run.note)}</span>}
+                        {run.prompts && <span className={styles.aiTestWhen}>{tr("Pedidos desta rodada:")} {run.prompts.map((prompt) => tr(prompt)).join(" · ")}</span>}
                       </td>
                       <td>{run.passed}/{run.total}</td>
                       <td>

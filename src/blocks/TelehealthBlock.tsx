@@ -1,22 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { Button, Callout, Card, EmptyState, KeyValueList, Segmented, VideoCall } from "../index";
 import type { VideoCallParticipant } from "../index";
 import styles from "./TelehealthBlock.module.css";
 
 // Video consultation: check camera and microphone, wait for the clinician, talk, and see the summary.
-// The video here is simulated with the theme colors; in the app, pass the MediaStream of the call SDK
-// in `stream` (web) or its video element in `video`. Never ask for the real camera in a demo.
+// No video here: a tile without `stream` or `video` shows the initials. In the app, pass
+// the MediaStream of the call SDK in `stream` (web) or its video element in `video`. Never ask for the real camera in a demo.
 type Stage = "check" | "waiting" | "call" | "ended";
 type Permission = "ask" | "granted" | "denied" | "noCamera";
 type Outcome = "granted" | "denied" | "noCamera";
-
-const fake = (tone: "primary" | "info"): CSSProperties => ({
-  width: "100%",
-  height: "100%",
-  background: "linear-gradient(135deg, var(--" + tone + "), color-mix(in srgb, var(--" + tone + ") 35%, var(--surface)))",
-});
 
 export function TelehealthBlock() {
   const [stage, setStage] = useState<Stage>("check");
@@ -37,9 +30,8 @@ export function TelehealthBlock() {
     name: "Rui Tavares",
     isSelf: true,
     cameraOff: !hasCamera || permission !== "granted",
-    video: hasCamera ? <div style={fake("primary")} /> : undefined,
   };
-  const clinician: VideoCallParticipant = { id: "dr", name: "Dr. Clara Mendes", video: <div style={fake("info")} /> };
+  const clinician: VideoCallParticipant = { id: "dr", name: "Dr. Clara Mendes" };
 
   const allow = () => {
     setPermission(outcome);

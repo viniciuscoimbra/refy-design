@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.31.0",
-  "sourceSha256": "9b4b340906e512f4d38438bc0047fdb4df170d1f33d8d5b2ccf910e5435a57c2",
+  "packageVersion": "1.32.0",
+  "sourceSha256": "ab5d9cdaf63f9139e89a6aab8fd5e9a4ee198f398ea9ac535de78acb64876c5f",
   "collections": [
     {
       "id": "core",
@@ -6380,7 +6380,7 @@
       "collections": [
         "commerce"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "Ticket",
       "description": "A ticket for a boarding pass, an event or a bus trip, as in wallet apps: issuer, route with each time in the time zone of its place, fields that hide when empty, a changed time shown beside the crossed-out original, status with a word and a color, special-need badges last, and the code to scan with its text below; the row variant is one line for a list of trips.",
       "usage": [],
@@ -6394,6 +6394,7 @@
         "`code.type: \"qr\"` is drawn with the refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name (\"Ticket code\" by default).",
         "`actions` go under the code; the first one is the main button. \"Add to wallet\" is an action the app handles with its own button: the component draws no third-party wallet art.",
         "`variant=\"row\"` is one line for a list of trips: issuer, route, first time and status, without fields, code or actions.",
+        "Without a route, the row shows `title` (the name of the show or event). The row is not a button: to open the full ticket, put a Button or a link beside it.",
         "The accessible name is `label`, or the `title`, or the route. `locale` and `timeFormat` change how the times read (`{ day: \"numeric\", month: \"short\", hour: \"2-digit\", minute: \"2-digit\" }` for an event on another day)."
       ],
       "alternatives": [
@@ -10576,7 +10577,7 @@
         "media",
         "conversation"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "VideoCall",
       "description": "Video call screen, as in telehealth and meeting apps: the other person large and your own image small in the corner, name and muted icon on each tile, initials when the camera is off, controlled mic and camera buttons with their state, a leave button in danger color, the waiting area and a reconnecting notice that is read aloud. It plays a MediaStream or a ready video node; refy does not transmit video. No chat.",
       "usage": [],
@@ -10587,7 +10588,9 @@
         "`onLeave` is required. The Leave button is red and does not show in `preview` and `ended`. Switch camera and Settings show only when `onSwitchCamera` and `onSettings` are given.",
         "In a one-to-one call the other person is large and your own image is small in the corner, mirrored. In a group everyone shares the grid. Each tile shows the name and, when muted, an icon read as \"Microphone off\". With the camera off it shows the Avatar with the initials and keeps the `<video>` mounted, because the audio comes through it.",
         "`waiting` shows `waitingMessage` (e.g. an EmptyState) with your own image and the mic and camera buttons. `reconnecting` shows a notice and announces it in a `role=\"status\"` region. `ended` replaces the stage with `endedMessage` (e.g. the summary) and moves focus there if it was on the controls.",
-        "There is no chat. Put messages in a separate panel beside the call."
+        "There is no chat. Put messages in a separate panel beside the call.",
+        "A participant without `video` or `stream` shows the Avatar with the initials, as with the camera off, which is enough for a draft or a test before the call SDK is in. Do not paint a placeholder `div` with a background: it goes outside the theme.",
+        "`micOn` and `cameraOn` already drive your own tile (`isSelf`): the crossed-out microphone and the Avatar show without `muted` and `cameraOff` on that participant. The reconnecting notice and the button names follow the `LocaleProvider`."
       ],
       "alternatives": [
         "A recorded video with a play button: Video.",
@@ -11061,7 +11064,7 @@
       "collections": [
         "analytics"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "ReferenceRange",
       "description": "Lab result against its reference range, as in patient portals: a bar with the normal range marked, a dot for the value, a status badge with a word (Critical low, Low, Normal, High, Critical high) and the range written out in the page language; a value past the ends sits at the end with an arrow, and screen readers hear name, value, unit, status and range as one meter.",
       "usage": [],
@@ -11072,7 +11075,7 @@
         "Numbers follow the page language; `formatOptions` takes Intl.NumberFormat options (for example `{ maximumFractionDigits: 1 }`), and `locale` overrides the language. On mobile the default language is pt-BR.",
         "The bar runs one normal range past each limit by default, not below 0 when the limits are positive. Set `min` and `max` to show critical zones; a value past either end sits at the end with an arrow and the exact number stays in the text.",
         "The status badge always has a word, and screen readers hear one meter with name, value, unit, status and range. Don't repeat the value next to it.",
-        "`referenceStatus` and `referenceScale` are exported for lists that need the same status without the bar, such as a badge on each row."
+        "`referenceStatus(value, { low, high, criticalLow?, criticalHigh? })` returns `\"normal\"`, `\"low\"`, `\"high\"`, `\"criticalLow\"` or `\"criticalHigh\"`, the same status the bar shows. Use it in a list that needs the status without the bar, such as a Badge on each row; the word for each status is up to the screen. `referenceScale` gives the positions of the bar for a drawing of your own."
       ],
       "alternatives": [
         "A score from 0 to 100 with quality bands: ScoreGauge.",

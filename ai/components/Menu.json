@@ -277,54 +277,30 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A project list where each row has a three-dot button that opens a menu with Edit, Duplicate and Delete. Delete appears in red and apart from the others.",
-      "An editor toolbar with an Export button that opens a menu in two groups: Format (PDF, PNG) and Share (Copy link, Send by email), with the keyboard shortcut next to each item.",
-      "A file card with a More actions button that opens Rename, Move and Download."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Earlier prompts, one of which led the AI to another family",
-        "prompts": [
-          "A project list where each row has a three-dot button that opens a menu with Edit, Duplicate and Delete. Delete appears in red and apart from the others.",
-          "An editor toolbar with an Export button that opens a menu in two groups: Format (PDF, PNG) and Share (Copy link, Send by email), with the keyboard shortcut next to each item.",
-          "A header with the person's avatar that opens a menu with name and email at the top, then Profile, Settings and Sign out. Choosing an item shows which one below the header."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 3,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
-        "note": "Earlier prompts, one of which led the AI to another family",
-        "prompts": [
-          "A project list where each row has a three-dot button that opens a menu with Edit, Duplicate and Delete. Delete appears in red and apart from the others.",
-          "An editor toolbar with an Export button that opens a menu in two groups: Format (PDF, PNG) and Share (Copy link, Send by email), with the keyboard shortcut next to each item.",
-          "A header with the person's avatar that opens a menu with name and email at the top, then Profile, Settings and Sign out. Choosing an item shows which one below the header."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Prompt 3 replaced; the other screens come from the previous run",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

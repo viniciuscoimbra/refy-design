@@ -162,70 +162,38 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A simple orders table with the status Paid, Pending or Canceled in badges of different colors.",
-      "A list of three plans where the middle one has a 'Most chosen' badge next to its name.",
-      "A user card with the 'Admin' and 'New' badges."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Before the fixes found by this test",
-        "prompts": [
-          "A simple orders table with the status Paid, Pending or Canceled in badges of different colors.",
-          "A notifications button with the unread count.",
-          "A user card with the 'Admin' and 'New' badges."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 3,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
-        "note": "Before the fixes found by this test",
-        "prompts": [
-          "A simple orders table with the status Paid, Pending or Canceled in badges of different colors.",
-          "A notifications button with the unread count.",
-          "A user card with the 'Admin' and 'New' badges."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 1,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "After the fixes found by this test",
-        "prompts": [
-          "A simple orders table with the status Paid, Pending or Canceled in badges of different colors.",
-          "A notifications button with the unread count.",
-          "A user card with the 'Admin' and 'New' badges."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 3,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Prompt 2 replaced; the other screens come from the previous run",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

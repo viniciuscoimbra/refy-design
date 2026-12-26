@@ -178,11 +178,6 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "Switch a list's view between List and Grid, and the content changes.",
-      "A Day, Week and Month period filter above a sales number that changes with the period.",
-      "Choosing the Monthly or Yearly plan, with the plan price changing on switch."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -190,9 +185,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

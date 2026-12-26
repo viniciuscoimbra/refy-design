@@ -30,12 +30,13 @@ test("catálogo acompanha documentação, camadas e busca seletiva", () => {
   for (const entry of catalog.components) {
     const doc = JSON.parse(readFileSync("ai/" + entry.document));
     assert.equal(doc.id, entry.id);
-    assert.deepEqual(
-      doc,
-      JSON.parse(
-        readFileSync(`src/pages/PlaygroundPage/documentation/${entry.id}.json`),
-      ),
+    // A ficha da IA é a do site, com o teste com IA reduzido ao placar (rodada cega, teste mais abaixo).
+    const { aiTests: siteAiTests, ...site } = JSON.parse(
+      readFileSync(`src/pages/PlaygroundPage/documentation/${entry.id}.json`),
     );
+    const { aiTests: aiAiTests, ...ai } = doc;
+    assert.deepEqual(ai, site);
+    assert.equal(aiAiTests?.runs.length, siteAiTests?.runs.length);
     assert(entry.level);
     assert(doc.examples.length);
   }
@@ -496,4 +497,17 @@ test("página em português com peça de texto e sem LocaleProvider é recusada;
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
+});
+
+// O defeito de 26/12: a ficha que a IA lê trazia os pedidos e os erros do teste com IA, e a rodada seguinte
+// deixava de ser cega. A ficha do site continua com tudo; a da IA leva só o placar.
+test("ficha da IA traz o placar do teste com IA, sem os pedidos nem os erros", () => {
+  const site = JSON.parse(readFileSync("src/pages/PlaygroundPage/documentation/VideoCall.json", "utf8")).aiTests;
+  const ai = JSON.parse(readFileSync("ai/components/VideoCall.json", "utf8")).aiTests;
+  assert.ok(site.prompts.length > 0);
+  assert.equal(ai.prompts, undefined);
+  assert.equal(ai.runs.length, site.runs.length);
+  for (const run of ai.runs) assert.deepEqual(Object.keys(run).sort(), ["date", "model", "passed", "role", "total", "version"]);
+  const text = JSON.stringify(ai);
+  for (const prompt of site.prompts) assert.ok(!text.includes(prompt));
 });

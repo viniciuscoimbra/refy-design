@@ -162,38 +162,22 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A 'New project' button that opens a dialog with name and description, Cancel and Create.",
-      "A 'See terms' button that opens a dialog with the long terms of use, its own scroll and a Close button in the footer.",
-      "An invite dialog: the person's email and role (Read or Edit), and the Invite button only turns on with the email filled in."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Earlier prompts, one of which led the AI to another family",
-        "prompts": [
-          "A 'New project' button that opens a dialog with name and description, Cancel and Create.",
-          "Clicking a gallery photo opens it large in a dialog, with a title and a close button.",
-          "An invite dialog: the person's email and role (Read or Edit), and the Invite button only turns on with the email filled in."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 3,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Prompt 2 replaced; the other screens come from the previous run",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

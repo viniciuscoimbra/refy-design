@@ -102,15 +102,17 @@ export function VideoCall({
   const tile = (p: VideoCallParticipant, small = false) => {
     const camOff = p.cameraOff || (p.isSelf && !cameraOn);
     const micOff = p.muted || (p.isSelf && !micOn);
+    // Sem vídeo ainda (o SDK não entregou, ou é um rascunho), o quadro mostra as iniciais em vez de ficar vazio.
+    const noMedia = p.video == null && !p.stream;
     const name = p.isSelf ? m.you(p.name) : p.name;
     return (
       <div key={p.id} role="group" aria-label={name} className={cn(styles.tile, small && styles.small, p.isSelf && styles.self)} data-camera-off={camOff || undefined}>
         {/* O vídeo fica montado com a câmera desligada: o áudio da outra pessoa vem nele. */}
         <Media participant={p} />
-        {camOff && (
+        {(camOff || noMedia) && (
           <div className={styles.off}>
             <Avatar initials={videoCallInitials(p.name)} seed={p.name} size={small ? "lg" : "xl"} aria-hidden="true" />
-            <span className={styles.srOnly}>{m.cameraOff}</span>
+            {camOff && <span className={styles.srOnly}>{m.cameraOff}</span>}
           </div>
         )}
         <span className={styles.name} aria-hidden="true">

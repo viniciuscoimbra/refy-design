@@ -237,11 +237,6 @@
     ]
   },
   "aiTests": {
-    "prompts": [
-      "A clinic's weekly schedule with five appointments (patient, start, end, room), one of them all day. Clicking an appointment shows its details alongside.",
-      "A team's event schedule where events arrive with ISO text dates ('2026-12-23T09:00'), colored by type (meeting, deadline, day off), with a type filter above.",
-      "Today's schedule with the list of appointments and a New appointment button that opens a form with title and time and adds the event to the schedule."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -249,9 +244,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
@@ -259,14 +252,7 @@
         "model": "Claude Haiku",
         "role": "light",
         "passed": 8,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Event date (string or Date) written straight into the JSX",
-            "count": 1
-          }
-        ]
+        "total": 9
       }
     ]
   }

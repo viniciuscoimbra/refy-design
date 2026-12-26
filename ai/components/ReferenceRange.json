@@ -9,7 +9,7 @@
       "Numbers follow the page language; `formatOptions` takes Intl.NumberFormat options (for example `{ maximumFractionDigits: 1 }`), and `locale` overrides the language. On mobile the default language is pt-BR.",
       "The bar runs one normal range past each limit by default, not below 0 when the limits are positive. Set `min` and `max` to show critical zones; a value past either end sits at the end with an arrow and the exact number stays in the text.",
       "The status badge always has a word, and screen readers hear one meter with name, value, unit, status and range. Don't repeat the value next to it.",
-      "`referenceStatus` and `referenceScale` are exported for lists that need the same status without the bar, such as a badge on each row."
+      "`referenceStatus(value, { low, high, criticalLow?, criticalHigh? })` returns `\"normal\"`, `\"low\"`, `\"high\"`, `\"criticalLow\"` or `\"criticalHigh\"`, the same status the bar shows. Use it in a list that needs the status without the bar, such as a Badge on each row; the word for each status is up to the screen. `referenceScale` gives the positions of the bar for a drawing of your own."
     ],
     "alternatives": [
       "A score from 0 to 100 with quality bands: ScoreGauge.",
@@ -293,17 +293,34 @@
     }
   ],
   "maturity": {
-    "state": "experimental",
-    "gaps": [
-      "O teste de IA não passou 9 de 9 no modelo forte"
-    ]
+    "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A lab result detail screen that shows fasting glucose against its normal range, with the status in words.",
-      "A patient portal list of blood test results where each row says if the value is low, normal or high.",
-      "A vital signs card that shows heart rate and oxygen saturation against their normal limits, flagging critical values."
-    ],
-    "runs": []
+    "runs": [
+      {
+        "date": "2026-12-26",
+        "version": "1.31.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9
+      },
+      {
+        "date": "2026-12-26",
+        "version": "1.31.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 8,
+        "total": 9
+      },
+      {
+        "date": "2026-12-26",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9
+      }
+    ]
   }
 }

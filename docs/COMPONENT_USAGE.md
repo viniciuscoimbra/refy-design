@@ -2264,7 +2264,7 @@ How to use:
 - Numbers follow the page language; `formatOptions` takes Intl.NumberFormat options (for example `{ maximumFractionDigits: 1 }`), and `locale` overrides the language. On mobile the default language is pt-BR.
 - The bar runs one normal range past each limit by default, not below 0 when the limits are positive. Set `min` and `max` to show critical zones; a value past either end sits at the end with an arrow and the exact number stays in the text.
 - The status badge always has a word, and screen readers hear one meter with name, value, unit, status and range. Don't repeat the value next to it.
-- `referenceStatus` and `referenceScale` are exported for lists that need the same status without the bar, such as a badge on each row.
+- `referenceStatus(value, { low, high, criticalLow?, criticalHigh? })` returns `"normal"`, `"low"`, `"high"`, `"criticalLow"` or `"criticalHigh"`, the same status the bar shows. Use it in a list that needs the status without the bar, such as a Badge on each row; the word for each status is up to the screen. `referenceScale` gives the positions of the bar for a drawing of your own.
 
 Choose something else:
 
@@ -3233,6 +3233,8 @@ How to use:
 - In a one-to-one call the other person is large and your own image is small in the corner, mirrored. In a group everyone shares the grid. Each tile shows the name and, when muted, an icon read as "Microphone off". With the camera off it shows the Avatar with the initials and keeps the `<video>` mounted, because the audio comes through it.
 - `waiting` shows `waitingMessage` (e.g. an EmptyState) with your own image and the mic and camera buttons. `reconnecting` shows a notice and announces it in a `role="status"` region. `ended` replaces the stage with `endedMessage` (e.g. the summary) and moves focus there if it was on the controls.
 - There is no chat. Put messages in a separate panel beside the call.
+- A participant without `video` or `stream` shows the Avatar with the initials, as with the camera off, which is enough for a draft or a test before the call SDK is in. Do not paint a placeholder `div` with a background: it goes outside the theme.
+- `micOn` and `cameraOn` already drive your own tile (`isSelf`): the crossed-out microphone and the Avatar show without `muted` and `cameraOff` on that participant. The reconnecting notice and the button names follow the `LocaleProvider`.
 
 Choose something else:
 
@@ -3704,6 +3706,7 @@ How to use:
 - `code.type: "qr"` is drawn with the refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name ("Ticket code" by default).
 - `actions` go under the code; the first one is the main button. "Add to wallet" is an action the app handles with its own button: the component draws no third-party wallet art.
 - `variant="row"` is one line for a list of trips: issuer, route, first time and status, without fields, code or actions.
+- Without a route, the row shows `title` (the name of the show or event). The row is not a button: to open the full ticket, put a Button or a link beside it.
 - The accessible name is `label`, or the `title`, or the route. `locale` and `timeFormat` change how the times read (`{ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }` for an event on another day).
 
 Choose something else:

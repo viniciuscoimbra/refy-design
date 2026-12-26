@@ -653,10 +653,15 @@
       ]
     },
     "Ticket": {
-      "state": "experimental",
-      "since": "1.31.0",
-      "gaps": [
-        "O teste de IA não passou 9 de 9 no modelo forte"
+      "state": "estavel",
+      "since": "1.32.0",
+      "evidence": [
+        "tests/curated-ticket.spec.ts:106",
+        "tests/curated-ticket.spec.ts:123",
+        "tests/curated-ticket.spec.ts:22",
+        "tests/curated-ticket.spec.ts:42",
+        "tests/curated-ticket.spec.ts:61",
+        "tests/curated-ticket.spec.ts:85"
       ]
     },
     "BottomNav": {
@@ -1106,10 +1111,15 @@
       ]
     },
     "VideoCall": {
-      "state": "experimental",
-      "since": "1.31.0",
-      "gaps": [
-        "O teste de IA não passou 9 de 9 no modelo forte"
+      "state": "estavel",
+      "since": "1.32.0",
+      "evidence": [
+        "tests/curated-video-call.spec.ts:112",
+        "tests/curated-video-call.spec.ts:19",
+        "tests/curated-video-call.spec.ts:53",
+        "tests/curated-video-call.spec.ts:64",
+        "tests/curated-video-call.spec.ts:85",
+        "tests/curated-video-call.spec.ts:95"
       ]
     },
     "Command": {
@@ -1143,10 +1153,15 @@
       ]
     },
     "ReferenceRange": {
-      "state": "experimental",
-      "since": "1.31.0",
-      "gaps": [
-        "O teste de IA não passou 9 de 9 no modelo forte"
+      "state": "estavel",
+      "since": "1.32.0",
+      "evidence": [
+        "tests/curated-reference-range.spec.ts:19",
+        "tests/curated-reference-range.spec.ts:38",
+        "tests/curated-reference-range.spec.ts:57",
+        "tests/curated-reference-range.spec.ts:83",
+        "tests/curated-reference-range.spec.ts:97",
+        "tests/template-lab-results.spec.ts:32"
       ]
     },
     "ScoreGauge": {

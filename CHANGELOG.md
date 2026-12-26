@@ -6,6 +6,19 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-12-26
+
+Mobile: `@refy-design/mobile` goes to 1.18.1: a `VideoCall` participant without `video` shows the Avatar with the initials.
+
+### Changed
+
+- AI catalog: `aiTests` in the file of each family gives only the score of each round. The test requests and errors stay on the component page, so a session that reads the catalog does not see what the test will ask. Until 1.31.0 they were visible, and the pages say so. `Ticket`, `ReferenceRange` and `VideoCall` were measured again with new requests in a blind round: 9 of 9 each on the strong model.
+
+### Fixed
+
+- `VideoCall`: the examples and the Telehealth template no longer draw a placeholder video tile as a `div` with a background, which `refy check` refuses. A participant without `video` or `stream` shows the Avatar with the initials, on web and mobile, instead of an empty tile. Found by the AI test of `VideoCall`: three of nine screens on the strong model copied that tile and failed.
+- Docs: `Ticket`, `ReferenceRange` and `VideoCall` get the AI test in Portuguese, English and Spanish, 9 screens on the strong model and 9 on the light one. The `ReferenceRange` page gives what `referenceStatus` takes and returns; the `Ticket` page says the row shows `title` without a route and is not a button; the `VideoCall` page says `micOn` and `cameraOn` already drive your own tile.
+
 ## [1.31.0] - 2026-12-26
 
 Mobile: `@refy-design/mobile` goes to 1.18.0 with `Ticket`, `ReferenceRange` and `VideoCall`; `@refy-design/a2ui` goes to 0.6.0 with `Ticket` and `ReferenceRange`, 61 pieces.

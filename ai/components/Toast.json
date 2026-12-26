@@ -196,11 +196,6 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A Save button that shows a success notification that goes away on its own.",
-      "Deleting a list item shows the notification 'Item deleted' with an Undo action that brings the item back.",
-      "A form that shows an error notification when sending fails."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -208,9 +203,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
@@ -218,14 +211,7 @@
         "model": "Claude Haiku",
         "role": "light",
         "passed": 8,
-        "total": 9,
-        "otherFamily": 2,
-        "errors": [
-          {
-            "text": "Native input fields instead of Input",
-            "count": 1
-          }
-        ]
+        "total": 9
       }
     ]
   }

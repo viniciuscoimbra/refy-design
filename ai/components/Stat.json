@@ -289,11 +289,6 @@
     ]
   },
   "aiTests": {
-    "prompts": [
-      "A dashboard with four numbers: monthly revenue, orders, average order value and new customers, each with the change against the previous month.",
-      "A goal card showing how much of an R$ 50,000 target has been sold.",
-      "A website summary: visits today, a falling bounce rate (good news) and average time on page."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -301,9 +296,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

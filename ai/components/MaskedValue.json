@@ -329,11 +329,6 @@
     ]
   },
   "aiTests": {
-    "prompts": [
-      "The Pix copy and paste of a charge, with the code and a button to copy it.",
-      "The screen of a newly created API key, hidden by default, with show and copy.",
-      "A team invitation with the link to copy and a notice that it expires in 7 days."
-    ],
     "runs": []
   }
 }

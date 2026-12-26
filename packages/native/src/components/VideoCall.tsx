@@ -120,9 +120,9 @@ export function VideoCall({
             : { flex: 1, minHeight: 80, borderRadius: cells.length > 1 ? tileRadius : 0 },
         ]}
       >
-        {/* O vídeo fica montado com a câmera desligada: o áudio vem nele. */}
+        {/* O vídeo fica montado com a câmera desligada: o áudio vem nele. Sem vídeo ainda, as iniciais ocupam o quadro. */}
         {p.video != null ? <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, transform: p.isSelf ? [{ scaleX: -1 }] : undefined }}>{p.video}</View> : null}
-        {camOff && (
+        {(camOff || p.video == null) && (
           <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, alignItems: "center", justifyContent: "center", backgroundColor: tileBg }}>
             <Avatar initials={videoCallInitials(p.name)} seed={p.name} size={small ? "lg" : "xl"} />
           </View>

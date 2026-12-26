@@ -270,38 +270,22 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A users table with an Active switch on each row that turns the person on and off right away.",
-      "A map with a 'Show traffic' switch in the corner that shows or hides the traffic layer.",
-      "A video player with a captions switch next to the full-screen button."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Earlier prompts, one of which led the AI to another family",
-        "prompts": [
-          "Notification settings with switches for email, phone and weekly summary.",
-          "A maintenance mode switch that shows a notice when on.",
-          "A disabled switch with text explaining that the feature is only in the paid plan."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 9,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "New prompts where the family is the natural answer",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

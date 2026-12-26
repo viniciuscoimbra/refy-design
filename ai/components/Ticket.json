@@ -12,6 +12,7 @@
       "`code.type: \"qr\"` is drawn with the refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name (\"Ticket code\" by default).",
       "`actions` go under the code; the first one is the main button. \"Add to wallet\" is an action the app handles with its own button: the component draws no third-party wallet art.",
       "`variant=\"row\"` is one line for a list of trips: issuer, route, first time and status, without fields, code or actions.",
+      "Without a route, the row shows `title` (the name of the show or event). The row is not a button: to open the full ticket, put a Button or a link beside it.",
       "The accessible name is `label`, or the `title`, or the route. `locale` and `timeFormat` change how the times read (`{ day: \"numeric\", month: \"short\", hour: \"2-digit\", minute: \"2-digit\" }` for an event on another day)."
     ],
     "alternatives": [
@@ -520,17 +521,34 @@
     }
   ],
   "maturity": {
-    "state": "experimental",
-    "gaps": [
-      "O teste de IA não passou 9 de 9 no modelo forte"
-    ]
+    "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A boarding pass screen for a flight between two cities in different time zones, with gate, seat, the QR code and a button to add it to the wallet.",
-      "The ticket of a concert in a list of the person's tickets, with section, row and seat and an entry code.",
-      "A delayed overnight bus trip: show the original departure time and the new one, the platform and a wheelchair assistance note."
-    ],
-    "runs": []
+    "runs": [
+      {
+        "date": "2026-12-26",
+        "version": "1.31.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 8,
+        "total": 9
+      },
+      {
+        "date": "2026-12-26",
+        "version": "1.31.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 7,
+        "total": 9
+      },
+      {
+        "date": "2026-12-26",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9
+      }
+    ]
   }
 }

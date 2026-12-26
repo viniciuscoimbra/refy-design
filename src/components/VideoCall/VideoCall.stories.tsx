@@ -1,19 +1,11 @@
 import { useEffect, useState } from "react";
-import type { CSSProperties } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { EmptyState } from "../EmptyState/EmptyState";
 import { VideoCall, type VideoCallParticipant, type VideoCallProps } from "./VideoCall";
 
-// Vídeo simulado: um quadro com o gradiente do tema. As histórias nunca pedem câmera de verdade.
-const fake = (tone: "primary" | "info"): CSSProperties => ({
-  width: "100%",
-  height: "100%",
-  background: `linear-gradient(135deg, var(--${tone}), color-mix(in srgb, var(--${tone}) 35%, var(--surface)))`,
-});
-const Fake = ({ tone }: { tone: "primary" | "info" }) => <div data-fake-video="" style={fake(tone)} />;
-
-const doctor: VideoCallParticipant = { id: "dr", name: "Dr. Clara Mendes", video: <Fake tone="info" /> };
-const me: VideoCallParticipant = { id: "me", name: "Rui Tavares", isSelf: true, video: <Fake tone="primary" /> };
+// Sem câmera de verdade: o quadro sem `video` nem `stream` mostra as iniciais.
+const doctor: VideoCallParticipant = { id: "dr", name: "Dr. Clara Mendes" };
+const me: VideoCallParticipant = { id: "me", name: "Rui Tavares", isSelf: true };
 
 const meta = {
   id: "components-organisms-videocall",
@@ -61,7 +53,8 @@ export const Padrao: Story = { name: "Default", render: (args) => <Controlled {.
 
 export const CameraDesligada: Story = {
   name: "Camera off and muted",
-  args: { participants: [{ ...doctor, cameraOff: true, muted: true }, me], micOn: false },
+  // O nó vazio faz o papel do vídeo do SDK, que continua montado com a câmera desligada.
+  args: { participants: [{ ...doctor, video: <span data-fake-video="" />, cameraOff: true, muted: true }, me], micOn: false },
 };
 
 export const Espera: Story = {
@@ -87,7 +80,7 @@ export const Grupo: Story = {
   args: {
     participants: [
       doctor,
-      { id: "n", name: "Nurse Iara Lopes", video: <Fake tone="primary" />, muted: true },
+      { id: "n", name: "Nurse Iara Lopes", muted: true },
       { id: "f", name: "Tomás Rui", cameraOff: true },
       me,
     ],

@@ -212,8 +212,15 @@ const output = new Map([
 ]);
 for (const name of ["Before.tsx", "After.tsx", "de-para.md"])
   output.set(`ai/pilot/${name}`, read(`tests/agent-kit/pilot/${name}`));
-for (const { entry, file } of docs)
-  output.set(`ai/components/${entry.id}.json`, read(file));
+// O site mostra os pedidos e os erros do teste com IA; a IA recebe só o placar. Com os pedidos à vista, a
+// rodada seguinte deixa de ser cega: a sessão lê o que vai ser pedido e o que errou antes.
+const blindAiTests = (aiTests) => ({
+  runs: aiTests.runs.map(({ date, version, model, role, passed, total }) => ({ date, version, model, role, passed, total })),
+});
+for (const { entry, file } of docs) {
+  const doc = JSON.parse(read(file));
+  output.set(`ai/components/${entry.id}.json`, doc.aiTests ? JSON.stringify({ ...doc, aiTests: blindAiTests(doc.aiTests) }, null, 2) + "\n" : read(file));
+}
 for (const template of templateSources) {
   const meta = catalog.templates.find((t) => t.id === template.id);
   output.set(`ai/templates/${template.id}.json`, JSON.stringify({ id: template.id, title: meta.title, description: meta.description, families: meta.families, url: meta.url, files: template.files }, null, 2) + "\n");

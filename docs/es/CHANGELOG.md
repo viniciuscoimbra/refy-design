@@ -6,6 +6,19 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.32.0] - 2026-12-26
+
+Móvil: `@refy-design/mobile` pasa a 1.18.1: un participante de `VideoCall` sin `video` muestra el Avatar con las iniciales.
+
+### Cambiado
+
+- Catálogo de IA: `aiTests` en el archivo de cada familia trae solo el marcador de cada ronda. Los pedidos y los errores de la prueba quedan en la página del componente, así que la sesión que lee el catálogo no ve lo que la prueba va a pedir. Hasta la 1.31.0 aparecían, y las páginas lo dicen. `Ticket`, `ReferenceRange` y `VideoCall` se midieron de nuevo con pedidos nuevos en una ronda ciega: 9 de 9 cada una en el modelo fuerte.
+
+### Corregido
+
+- `VideoCall`: los ejemplos y la plantilla Teleconsulta ya no dibujan un cuadro de video de relleno como `div` con fondo, que `refy check` rechaza. Un participante sin `video` ni `stream` muestra el Avatar con las iniciales, en la web y en el móvil, en lugar de un cuadro vacío. Encontrado por la prueba de IA de `VideoCall`: tres de nueve pantallas en el modelo fuerte copiaron ese cuadro y fallaron.
+- Docs: `Ticket`, `ReferenceRange` y `VideoCall` reciben la prueba de IA en portugués, inglés y español, 9 pantallas en el modelo fuerte y 9 en el ligero. La página de `ReferenceRange` dice qué recibe y devuelve `referenceStatus`; la de `Ticket` dice que la fila muestra `title` sin ruta y no es un botón; la de `VideoCall` dice que `micOn` y `cameraOn` ya controlan tu propio cuadro.
+
 ## [1.31.0] - 2026-12-26
 
 Móvil: `@refy-design/mobile` pasa a 1.18.0 con `Ticket`, `ReferenceRange` y `VideoCall`; `@refy-design/a2ui` pasa a 0.6.0 con `Ticket` y `ReferenceRange`, 61 piezas.

@@ -215,64 +215,30 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A webhook log screen: a list of recent deliveries on the left, and the payload of the chosen delivery on the right as a tree that opens and closes, where choosing a field shows its path with a button to copy it.",
-      "An API playground: after the person presses Send, the JSON response appears as a collapsible tree with the first two levels already open.",
-      "A configuration viewer for feature flags that shows the config as a JSON tree and, when a field is chosen, shows its JSON Pointer path and its value in a card beside the tree."
-    ],
     "runs": [
       {
         "date": "2026-12-25",
         "version": "1.29.0",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt",
         "passed": 3,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt",
-            "count": 6
-          }
-        ]
+        "total": 9
       },
       {
         "date": "2026-12-25",
         "version": "1.29.0",
         "model": "Claude Haiku",
         "role": "light",
-        "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt",
         "passed": 6,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Badge tone `critical`, which does not exist",
-            "count": 1
-          },
-          {
-            "text": "Payload typed `Record<string, unknown>` passed to `data`, which takes JsonValue",
-            "count": 2
-          }
-        ]
+        "total": 9
       },
       {
         "date": "2026-12-25",
         "version": "1.29.0",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Second round, with the test request fixed: imports from the paths the catalog gives",
         "passed": 8,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Loose font size in a list row, outside the theme",
-            "count": 1,
-            "screenCode": true
-          }
-        ]
+        "total": 9
       }
     ]
   }

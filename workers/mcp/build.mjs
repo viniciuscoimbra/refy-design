@@ -39,6 +39,7 @@ if (!previous) {
   previous = [].concat(versions).filter((v) => /^\d+\.\d+\.\d+$/.test(v) && newer(pkg.version, v)).sort((a, b) => (newer(a, b) ? -1 : 1))[0];
 }
 const embedded = [pkg.version];
+const same = [];
 if (previous && previous !== "none") {
   const temp = mkdtempSync(join(tmpdir(), "refy-mcp-anterior-"));
   try {
@@ -50,7 +51,14 @@ if (previous && previous !== "none") {
       for (const name of readdirSync(dir)) {
         const path = join(dir, name);
         if (statSync(path).isDirectory()) walkInto(path);
-        else if (keep(name)) files[`/pkg/mcp-versions/${previous}/` + relative(base, path).split(sep).join("/")] = readFileSync(path, "utf8");
+        else if (keep(name)) {
+          const rel = relative(base, path).split(sep).join("/");
+          const text = readFileSync(path, "utf8");
+          // Igual ao da versão atual: entra só o caminho, e o texto é o mesmo no Worker. Sem isso o
+          // arquivo vai duas vezes no bundle, e a janela de 32 KB do gzip não pega a repetição.
+          if (files["/pkg/" + rel] === text) same.push(rel);
+          else files[`/pkg/mcp-versions/${previous}/` + rel] = text;
+        }
       }
     };
     walkInto(join(base, "ai"));
@@ -76,7 +84,10 @@ const nodeShims = {
       args.importer.includes(`${sep}typescript${sep}`) ? { path: args.path, namespace: "empty" } : { errors: [{ text: `${args.path} não existe no Worker (importado por ${relative(root, args.importer)})` }] });
     b.onLoad({ filter: /.*/, namespace: "empty" }, () => ({ contents: "module.exports = {};", loader: "js" }));
     b.onResolve({ filter: /^refy:files$/ }, () => ({ path: "files", namespace: "refy" }));
-    b.onLoad({ filter: /.*/, namespace: "refy" }, () => ({ contents: JSON.stringify(files), loader: "json" }));
+    b.onLoad({ filter: /.*/, namespace: "refy" }, () => ({
+      contents: `const files = ${JSON.stringify(files)};\nfor (const rel of ${JSON.stringify(same)}) files[${JSON.stringify(`/pkg/mcp-versions/${previous}/`)} + rel] = files["/pkg/" + rel];\nexport default files;`,
+      loader: "js",
+    }));
   },
 };
 
@@ -100,6 +111,6 @@ const result = await build({
 });
 const bytes = readFileSync(outfile);
 const gzip = gzipSync(bytes).length;
-console.log(`worker.js: ${(bytes.length / 1e6).toFixed(2)} MB, ${(gzip / 1e6).toFixed(2)} MB comprimido, ${Object.keys(files).length} arquivos do pacote, versões ${embedded.join(" e ")}.`);
+console.log(`worker.js: ${(bytes.length / 1e6).toFixed(2)} MB, ${(gzip / 1e6).toFixed(2)} MB comprimido, ${Object.keys(files).length + same.length} arquivos do pacote (${same.length} iguais entre as versões, guardados uma vez), versões ${embedded.join(" e ")}.`);
 // Plano gratuito da Cloudflare: 3 MB comprimido por Worker.
 if (gzip > 3e6) throw Error("O Worker passou de 3 MB comprimido, o limite do plano gratuito.");

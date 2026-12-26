@@ -190,11 +190,6 @@
     ]
   },
   "aiTests": {
-    "prompts": [
-      "A sign-up with the date of birth of someone who is at least 18.",
-      "The details of a document with issue date and expiry date, the expiry after the issue.",
-      "A report filter with a start date and an end date typed in."
-    ],
     "runs": []
   }
 }

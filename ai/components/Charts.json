@@ -1222,11 +1222,6 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A line chart of sales over the last 7 days.",
-      "A bar chart with the month's 5 best-selling products.",
-      "A pie chart splitting traffic by source: search, social, direct and email."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -1234,9 +1229,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

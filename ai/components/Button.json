@@ -518,11 +518,6 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A document action bar: Save (primary), Cancel (secondary), Delete (destructive), and Save shows loading for 2 seconds when clicked.",
-      "Small, medium and large buttons side by side, an icon-only trash button with an accessible label, and a disabled button with the reason next to it.",
-      "A 'See plans' link styled as a button that opens /planos, and a full-width 'Continue' button at the end of a card."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -530,9 +525,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
@@ -540,18 +533,7 @@
         "model": "Claude Haiku",
         "role": "light",
         "passed": 7,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "IconButton without its required icon prop: the icon went in as children",
-            "count": 1
-          },
-          {
-            "text": "Box drawn with loose border and font size instead of Card and theme tokens",
-            "count": 1
-          }
-        ]
+        "total": 9
       }
     ]
   }

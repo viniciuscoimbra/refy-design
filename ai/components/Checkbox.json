@@ -280,49 +280,30 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A task list with a checkbox on each item and a count of completed ones.",
-      "Terms acceptance: Continue only proceeds with the box checked, and an error message appears on trying without it.",
-      "A 'Select all' box that becomes indeterminate when only some of the four items are checked."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Before the fixes found by this test",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
-        "note": "Before the fixes found by this test",
         "passed": 6,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Page title with a loose font size (20 px), outside the theme",
-            "count": 3
-          }
-        ]
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "After the fixes found by this test",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

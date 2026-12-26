@@ -218,38 +218,22 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A header with the signed-in person's photo and name next to it.",
-      "A team member list with a photo, or initials when there is no photo.",
-      "A comment with the author's small photo, with the name and time next to it."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Earlier prompts, one of which led the AI to another family",
-        "prompts": [
-          "A header with the signed-in person's photo and name next to it.",
-          "A team member list with a photo, or initials when there is no photo.",
-          "An avatar group showing three people and '+4' for the rest."
-        ],
         "passed": 9,
-        "total": 9,
-        "otherFamily": 3,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Prompt 3 replaced; the other screens come from the previous run",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

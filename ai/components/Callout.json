@@ -264,11 +264,6 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A success notice after saving that the person can close.",
-      "A warning that the plan expires in 3 days, with a 'Renew' link.",
-      "A status page with an error notice, an info notice and a warning notice."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -276,9 +271,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 2,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
@@ -286,9 +279,7 @@
         "model": "Claude Haiku",
         "role": "light",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

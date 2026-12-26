@@ -163,11 +163,6 @@
     ]
   },
   "aiTests": {
-    "prompts": [
-      "Header of the Customers page with a description, the customer count and a 'New customer' button.",
-      "A header with the breadcrumb Home > Orders > #1234 and the actions Print and Cancel order.",
-      "Header of the settings page with the Profile, Security and Notifications tabs right below."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
@@ -175,15 +170,7 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 8,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Comparison between two fixed numbers, which TypeScript rejects",
-            "count": 1,
-            "screenCode": true
-          }
-        ]
+        "total": 9
       },
       {
         "date": "2026-12-23",
@@ -191,9 +178,7 @@
         "model": "Claude Haiku",
         "role": "light",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

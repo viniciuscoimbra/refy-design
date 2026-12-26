@@ -234,53 +234,30 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A required state (UF) selector, showing 'Choose' before a choice is made.",
-      "Two chained selectors: country and then city, and the cities change with the country.",
-      "Sort a product list by price or by name with a selector, and the list reorders."
-    ],
     "runs": [
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Before the fixes found by this test",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
-        "note": "Before the fixes found by this test",
         "passed": 5,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Page title with a loose font size (20 px), outside the theme",
-            "count": 3
-          },
-          {
-            "text": "Native button instead of Button",
-            "count": 1
-          }
-        ]
+        "total": 9
       },
       {
         "date": "2026-12-23",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "After the fixes found by this test",
         "passed": 9,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": []
+        "total": 9
       }
     ]
   }

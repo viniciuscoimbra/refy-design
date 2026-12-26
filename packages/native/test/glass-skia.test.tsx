@@ -30,16 +30,25 @@ jest.mock("@shopify/react-native-skia", () => {
   };
 }, { virtual: true });
 
+// Carregados aqui, fora do tempo de cada teste: na primeira rodada, sem cache do Jest, transformar
+// src/ leva uns 3 s, e dentro do primeiro teste isso somava com as esperas e passava dos 5 s.
+const { RefyProvider, Button, Card, Segmented, registerGlassRenderer } = require("../src");
+const { GlassBackdrop, SkiaGlass, corners } = require("../src/glass");
+const vidro = require("../../../src/themes/vidro.json");
+
 beforeAll(() => {
   const rn = require("react-native");
   rn.View.prototype.measureInWindow = function (cb: (x: number, y: number, w: number, h: number) => void) { cb(0, 0, 390, 844); };
   global.requestAnimationFrame = ((fn: (now: number) => void) => setTimeout(() => fn(performance.now()), 0)) as never;
 });
 
+// Os dois testes com GlassBackdrop andam num relógio de mentira: com o relógio de verdade, a cadeia
+// cópia → seis quadros → foto → 200 ms → 500 ms podia passar de 1 s com a máquina carregada, e a
+// espera do teste acabava antes dela.
+afterEach(() => { jest.useRealTimers(); });
+
 test("GlassBackdrop fotografa a tela, liga o Skia no vidro e desliga ao sair", async () => {
-  const { RefyProvider, Button } = require("../src");
-  const { GlassBackdrop } = require("../src/glass");
-  const vidro = require("../../../src/themes/vidro.json");
+  jest.useFakeTimers();
   let tree!: ReturnType<typeof create>;
   await act(async () => {
     tree = create(<RefyProvider theme={vidro}><GlassBackdrop><Text>Fundo</Text><Button>Salvar</Button></GlassBackdrop></RefyProvider>);
@@ -49,9 +58,9 @@ test("GlassBackdrop fotografa a tela, liga o Skia no vidro e desliga ao sair", a
   // Até a cópia da tela cobrir a cena, o vidro segue fosco: o Skia não liga ao montar (rodada 29).
   expect(tree.root.findAll((n) => n.type === ("SkiaShader" as never)).length).toBe(0);
   // Cópia, seis quadros, foto, 200 ms com a cópia e o empurrão nativo de 500 ms depois dela.
-  await act(async () => { scene.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 844 } } }); await new Promise((r) => setTimeout(r, 1000)); });
+  await act(async () => { scene.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 844 } } }); await jest.advanceTimersByTimeAsync(1000); });
   // O act só desenha ao sair: o vidro que o Skia acabou de montar mede no quadro seguinte, e o empurrão nativo da capa (500 ms) termina.
-  await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
+  await act(async () => { await jest.advanceTimersByTimeAsync(600); });
   const shaders = tree.root.findAll((n) => n.type === ("SkiaShader" as never));
   expect(shaders.length).toBe(1);
   const u = shaders[0].props.uniforms;
@@ -66,9 +75,6 @@ test("GlassBackdrop fotografa a tela, liga o Skia no vidro e desliga ao sair", a
 });
 
 test("sem GlassBackdrop o renderizador lê a cor da página no lugar da foto", async () => {
-  const { RefyProvider, Button, registerGlassRenderer } = require("../src");
-  const { SkiaGlass } = require("../src/glass");
-  const vidro = require("../../../src/themes/vidro.json");
   let off!: () => void;
   act(() => { off = registerGlassRenderer(SkiaGlass); });
   let tree!: ReturnType<typeof create>;
@@ -82,15 +88,11 @@ test("sem GlassBackdrop o renderizador lê a cor da página no lugar da foto", a
 });
 
 test("raio de pílula do tema (9999) vira a metade menor da caixa", () => {
-  const { corners } = require("../src/glass");
   expect(corners(9999, 160, 52)).toEqual([26, 26, 26, 26]);
   expect(corners([18, 18, 0, 0], 300, 60)).toEqual([18, 18, 0, 0]);
 });
 
 test("botão primário com Skia fica da cor dele, sem a página por trás", async () => {
-  const { RefyProvider, Button, registerGlassRenderer } = require("../src");
-  const { SkiaGlass } = require("../src/glass");
-  const vidro = require("../../../src/themes/vidro.json");
   let off!: () => void;
   act(() => { off = registerGlassRenderer(SkiaGlass); });
   let tree!: ReturnType<typeof create>;
@@ -105,23 +107,25 @@ test("botão primário com Skia fica da cor dele, sem a página por trás", asyn
 });
 
 test("botão dentro de cartão de vidro não lê a foto da tela", async () => {
-  const { RefyProvider, Button, Card } = require("../src");
-  const { GlassBackdrop } = require("../src/glass");
-  const vidro = require("../../../src/themes/vidro.json");
+  jest.useFakeTimers();
   let tree!: ReturnType<typeof create>;
   await act(async () => { tree = create(<RefyProvider theme={vidro}><GlassBackdrop><Button>Fora</Button><Card><Button>Dentro</Button></Card></GlassBackdrop></RefyProvider>); });
   const scene = tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.onLayout === "function")[0];
   // Até a cópia da tela cobrir a cena, o vidro segue fosco: o Skia não liga ao montar (rodada 29).
   expect(tree.root.findAll((n) => n.type === ("SkiaShader" as never)).length).toBe(0);
   // Cópia, seis quadros, foto, 200 ms com a cópia e o empurrão nativo de 500 ms depois dela.
-  await act(async () => { scene.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 844 } } }); await new Promise((r) => setTimeout(r, 1000)); });
+  await act(async () => { scene.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 844 } } }); await jest.advanceTimersByTimeAsync(1000); });
   for (const host of tree.root.findAll((n) => typeof n.type === "string" && n.props.collapsable === false && typeof n.props.onLayout === "function" && n !== scene)) {
     await act(async () => { host.props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 120, height: 44 } } }); });
   }
   // O cartão entra liso, como o primeiro quadro da web, e vira vidro logo depois.
   const solid = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.collapsable === false && [n.props.style].flat(3).some((s: { backgroundColor?: string } | undefined) => !!s?.backgroundColor && s.backgroundColor !== "transparent")).length;
+  // Os botões pintam 60 ms depois de prontos (painted) e o cartão entra 80 ms depois de medido
+  // (ENTER_MS): aos 60 ms só o cartão segue liso. Com o relógio de verdade, esse meio só aparecia
+  // se o laço de medidas acima levasse mais de 60 ms.
+  await act(async () => { await jest.advanceTimersByTimeAsync(60); });
   expect(solid()).toBe(1);
-  await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
+  await act(async () => { await jest.advanceTimersByTimeAsync(120); });
   expect(solid()).toBe(0);
   const shaders = tree.root.findAll((n) => n.type === ("SkiaShader" as never));
   // Fora (com foto), cartão (com foto), Dentro (a cor do cartão no lugar da foto).
@@ -130,9 +134,6 @@ test("botão dentro de cartão de vidro não lê a foto da tela", async () => {
 });
 
 test("Segmented parado é o destaque liso por baixo dos rótulos; a lente não desenha (glass-lens.tsx)", async () => {
-  const { RefyProvider, Segmented, registerGlassRenderer } = require("../src");
-  const { SkiaGlass } = require("../src/glass");
-  const vidro = require("../../../src/themes/vidro.json");
   let off!: () => void;
   act(() => { off = registerGlassRenderer(SkiaGlass); });
   let tree!: ReturnType<typeof create>;
@@ -165,9 +166,6 @@ test("Segmented andando: a lente dobra o trilho e os rótulos redesenhados, não
       await act(async () => { run.forEach((fn) => fn(clock)); });
     }
   };
-  const { RefyProvider, Segmented, registerGlassRenderer } = require("../src");
-  const { SkiaGlass } = require("../src/glass");
-  const vidro = require("../../../src/themes/vidro.json");
   let off!: () => void;
   act(() => { off = registerGlassRenderer(SkiaGlass); });
   const options = [{ value: "lista", label: "Lista" }, { value: "grade", label: "Grade" }];

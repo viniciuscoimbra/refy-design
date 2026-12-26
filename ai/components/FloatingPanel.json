@@ -323,116 +323,38 @@
     "state": "estavel"
   },
   "aiTests": {
-    "prompts": [
-      "A drawing editor with a properties window that floats over the canvas: the person can drag it by the title, resize it, minimize and close it, and a toolbar button opens it again.",
-      "A document page with a small video call window floating in the bottom corner, which the person can move around while reading and minimize to just its title.",
-      "A dashboard with a Help button that opens a floating help window; the dashboard keeps working while the window is open, and the window remembers where the person dragged it."
-    ],
     "runs": [
       {
         "date": "2026-12-25",
         "version": "1.29.0",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt",
         "passed": 5,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Page block painted with a loose background",
-            "count": 1
-          },
-          {
-            "text": "LocaleProvider from the package root with a fixed locale, instead of the one from @refy-design/web/locales/pt",
-            "count": 3
-          }
-        ]
+        "total": 9
       },
       {
         "date": "2026-12-25",
         "version": "1.29.0",
         "model": "Claude Haiku",
         "role": "light",
-        "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt",
         "passed": 1,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Loose h1 as the page title instead of PageHeader",
-            "count": 3
-          },
-          {
-            "text": "Sidebar `items`, which does not exist: items go inside `groups`, and the screen breaks on render",
-            "count": 1
-          },
-          {
-            "text": "IconButton variant that does not exist",
-            "count": 2
-          },
-          {
-            "text": "Avatar `name`, which does not exist",
-            "count": 1
-          },
-          {
-            "text": "Number written as text",
-            "count": 1
-          },
-          {
-            "text": "Sidebar group with `id`, which does not exist",
-            "count": 1
-          },
-          {
-            "text": "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set",
-            "count": 1
-          },
-          {
-            "text": "Stat delta `sentiment` as loose text",
-            "count": 1
-          },
-          {
-            "text": "Switch `onChange` treated as a boolean: it gets the change event",
-            "count": 1
-          },
-          {
-            "text": "FloatingPanelPosition imported from react",
-            "count": 1
-          }
-        ]
+        "total": 9
       },
       {
         "date": "2026-12-25",
         "version": "1.29.0",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Second round, with the test request fixed: imports from the paths the catalog gives",
         "passed": 7,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set",
-            "count": 2
-          }
-        ]
+        "total": 9
       },
       {
         "date": "2026-12-25",
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "After the fix this test found: the sidebar item icon is optional",
         "passed": 8,
-        "total": 9,
-        "otherFamily": 0,
-        "errors": [
-          {
-            "text": "Drawing area painted with a loose background: refy has no drawing area, and the screen could have put it in a Card",
-            "count": 1,
-            "screenCode": true
-          }
-        ]
+        "total": 9
       }
     ]
   }
