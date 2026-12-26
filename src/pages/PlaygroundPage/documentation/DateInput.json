@@ -39,6 +39,12 @@
       "name": "DateInput",
       "props": [
         {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Language and region of the date, which sets the order of day, month and year, such as \"en-US\". On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is \"pt-BR\" and the texts are in Portuguese."
+        },
+        {
           "name": "label",
           "type": "string",
           "required": true,
@@ -179,7 +185,7 @@
       "id": "Idiomas",
       "label": "Languages",
       "description": "",
-      "code": "import { DateInput } from '@refy-design/web';\nimport { LocaleProvider } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <LocaleProvider locale=\"en-US\">\n        <DateInput label=\"Date of birth\" defaultValue=\"1990-07-04\" />\n      </LocaleProvider>\n      <LocaleProvider locale=\"pt-BR\">\n        <DateInput label=\"Data de nascimento\" defaultValue=\"1990-07-04\" />\n      </LocaleProvider>\n      <LocaleProvider locale=\"es\">\n        <DateInput label=\"Fecha de nacimiento\" defaultValue=\"1990-07-04\" />\n      </LocaleProvider>\n    </div>\n  );\n}"
+      "code": "import { DateInput } from '@refy-design/web';\nimport { LocaleProvider as SpanishProvider } from '@refy-design/web/locales/es';\nimport { LocaleProvider as PortugueseProvider } from '@refy-design/web/locales/pt';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <DateInput label=\"Date of birth\" defaultValue=\"1990-07-04\" />\n      <PortugueseProvider>\n        <DateInput label=\"Data de nascimento\" defaultValue=\"1990-07-04\" />\n      </PortugueseProvider>\n      <SpanishProvider>\n        <DateInput label=\"Fecha de nacimiento\" defaultValue=\"1990-07-04\" />\n      </SpanishProvider>\n    </div>\n  );\n}"
     }
   ],
   "tokens": [],

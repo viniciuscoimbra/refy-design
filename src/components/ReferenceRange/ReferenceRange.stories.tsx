@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ReferenceRange } from "./ReferenceRange";
-import { LocaleProvider } from "../../lib/localeProvider";
+import { LocaleProvider } from "../../locales/pt";
 
 const meta = {
   id: "components-molecules-referencerange",
@@ -63,7 +63,7 @@ export const StatusForcado: Story = {
 export const Decimais: Story = {
   name: "Decimals and language",
   render: () => (
-    <LocaleProvider locale="pt-BR">
+    <LocaleProvider>
       <ReferenceRange label="Potassium" value={5.85} unit="mmol/L" low={3.5} high={5.1} criticalHigh={6.5} formatOptions={{ minimumFractionDigits: 1, maximumFractionDigits: 2 }} />
     </LocaleProvider>
   ),

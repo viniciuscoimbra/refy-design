@@ -21,6 +21,8 @@ export type InstallmentPickerVariant = "list" | "compact";
 
 /** Props for the InstallmentPicker component. */
 export interface InstallmentPickerCoreProps {
+  /** Language and region the component formats dates and amounts with, such as "en-US", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is "pt-BR", the texts are in Portuguese and the number counters keep their own format. */
+  locale?: string;
   /** Name of the group, shown above it and read aloud. Default from the locale messages ("Installments"). */
   label?: string;
   /** Ready options, as your payment provider returns them. When given, `amount` and the rates are ignored. */
@@ -35,7 +37,7 @@ export interface InstallmentPickerCoreProps {
   interestFreeUpTo?: number;
   /** Options whose installment would fall below this amount are left out, e.g. 5 for "minimum installment R$ 5". */
   minInstallmentAmount?: number;
-  /** ISO 4217 currency code used to format the amounts in the page locale. Default "BRL". */
+  /** ISO 4217 currency code used to format the amounts in the `locale`. Default "BRL". */
   currency?: string;
   /** Chosen number of installments, or `null` for none. Use with `onChange`. */
   value?: number | null;

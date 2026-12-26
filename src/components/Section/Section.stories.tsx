@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Card } from "../Card";
+import { SectionHeader } from "../SectionHeader/SectionHeader";
 import { Section } from "./Section";
 
 /** `Section` — bloco de página com texto e prova; `reverse` alterna o lado. */
@@ -35,7 +36,7 @@ export const Playground: Story = {
   args: {
     layout: "split",
     reverse: false,
-    children: <div><h2>Build new components from the ones that exist.</h2><p>Combine atoms into a new molecule.</p></div>,
+    children: <SectionHeader title="Build new components from the ones that exist." sub="Combine atoms into a new molecule." />,
     aside: <Card>Proof</Card>,
   },
 };

@@ -3,7 +3,7 @@ import { forwardRef, useId, useMemo, useState } from "react";
 import type { HTMLAttributes } from "react";
 import type { InstallmentOption, InstallmentPickerCoreProps, InstallmentPickerVariant } from "../../contracts/installment-picker";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import { Select } from "../Select/Select";
 import { computeInstallments } from "./installments";
@@ -43,8 +43,17 @@ function useOptionText(currency: string) {
  * Recebe as opções prontas (`options`) ou calcula pela tabela Price com `computeInstallments`.
  * Grupo de rádios nativos (uma parada de Tab, setas entre as opções); `variant="compact"` vira Select.
  */
-export const InstallmentPicker = forwardRef<HTMLDivElement, InstallmentPickerProps>(function InstallmentPicker(
-  {
+export const InstallmentPicker = forwardRef<HTMLDivElement, InstallmentPickerProps>(function InstallmentPicker(props, ref) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <InstallmentPickerScoped {...props} ref={ref} />
+    </LocaleOverride>
+  );
+});
+
+/** O corpo do InstallmentPicker, já dentro do idioma da prop `locale`. */
+const InstallmentPickerScoped = forwardRef<HTMLDivElement, InstallmentPickerProps>(function InstallmentPickerScoped(
+  { locale: _locale,
     label,
     options: optionsProp,
     amount,

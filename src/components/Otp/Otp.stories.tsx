@@ -64,7 +64,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
         <Otp {...args} value={code} onChange={(c) => { setCode(c); setDone(false); }} onComplete={() => setDone(true)} />
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>
+        <code>
           code: "{code}" {done && "✓ complete"}
         </code>
       </div>

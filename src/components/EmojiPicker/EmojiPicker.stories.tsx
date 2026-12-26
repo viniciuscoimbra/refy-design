@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Card } from "../Card/Card";
 import { Reactions } from "../Reactions";
 import type { Reaction } from "../Reactions";
 import { EmojiPicker } from "./EmojiPicker";
@@ -19,10 +20,10 @@ function PickedDemo(props: { skinTones?: boolean; recentKey?: string; categories
   const [picked, setPicked] = useState<string[]>([]);
   return (
     <div style={{ display: "grid", gap: "var(--space-3)", justifyItems: "start" }}>
-      <div style={{ border: "1px solid var(--line)", borderRadius: "var(--radius-lg)", background: "var(--surface)" }}>
+      <Card padding="none">
         <EmojiPicker {...props} onSelect={(emoji) => setPicked((list) => [...list, emoji])} />
-      </div>
-      <p style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>
+      </Card>
+      <p style={{ margin: 0 }}>
         Picked: <output>{picked.join(" ") || "nothing yet"}</output>
       </p>
     </div>

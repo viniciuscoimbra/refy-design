@@ -11,7 +11,7 @@ export interface LogEntry {
   text: string;
   /** Level of the line. Shown as a word and a color; when missing, it is read from the start of the text ("ERROR", "[warn]"). */
   level?: LogLevel;
-  /** When the line was written. Shown in the page locale when `showTimestamps` is on. */
+  /** When the line was written. Shown in the `locale` when `showTimestamps` is on. */
   time?: Date | number | string;
   /** Id of the group (step) the line belongs to, from `groups`. */
   group?: string;
@@ -31,6 +31,8 @@ export interface LogGroup {
 
 /** Props for the LogViewer component. */
 export interface LogViewerCoreProps {
+  /** Language and region the component formats dates and amounts with, such as "en-US", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is "pt-BR", the texts are in Portuguese and the number counters keep their own format. Line numbers are not formatted. */
+  locale?: string;
   /** Lines as plain text. The level of each one is read from its start. Use `entries` for level, time and group. */
   lines?: readonly string[];
   /** Lines with level, time and group. Takes the place of `lines`. */

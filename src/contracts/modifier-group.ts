@@ -54,6 +54,8 @@ export type ModifierGroupMode = "radio" | "checkbox" | "quantity";
 
 /** Props for the ModifierGroup component. */
 export interface ModifierGroupCoreProps extends Omit<ModifierGroupData, "id"> {
+  /** Language and region the component formats dates and amounts with, such as "en-US", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is "pt-BR", the texts are in Portuguese and the number counters keep their own format. */
+  locale?: string;
   /** Id of the group, passed to `validateModifiers`. Default: generated. */
   id?: string;
   /** Units chosen by option id. Use with `onChange`. */

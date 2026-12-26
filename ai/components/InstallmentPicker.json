@@ -43,6 +43,12 @@
       "name": "InstallmentPicker",
       "props": [
         {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Language and region the component formats dates and amounts with, such as \"en-US\", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is \"pt-BR\", the texts are in Portuguese and the number counters keep their own format."
+        },
+        {
           "name": "label",
           "type": "string | undefined",
           "required": false,
@@ -93,7 +99,7 @@
           "defaultValue": "\"BRL\"",
           "type": "string | undefined",
           "required": false,
-          "description": "ISO 4217 currency code used to format the amounts in the page locale. Default \"BRL\"."
+          "description": "ISO 4217 currency code used to format the amounts in the `locale`. Default \"BRL\"."
         },
         {
           "name": "value",
@@ -316,7 +322,7 @@
       "id": "Controlado",
       "label": "Controlled",
       "description": "Controlled with `value` and `onChange`.",
-      "code": "import { InstallmentPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ControlledExample() {\n  const [count, setCount] = useState<number | null>(10);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <InstallmentPicker\n        label=\"Installments\"\n        amount={1899.9}\n        monthlyRate={0.0249}\n        interestFreeUpTo={10}\n        value={count}\n        onChange={setCount}\n      />\n      <p\n        role=\"status\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {count ? `Chosen: ${count} installments` : 'Nothing chosen'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledExample />;\n}"
+      "code": "import { InstallmentPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ControlledExample() {\n  const [count, setCount] = useState<number | null>(10);\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <InstallmentPicker\n        label=\"Installments\"\n        amount={1899.9}\n        monthlyRate={0.0249}\n        interestFreeUpTo={10}\n        value={count}\n        onChange={setCount}\n      />\n      <p role=\"status\" style={{ margin: 0 }}>\n        {count ? `Chosen: ${count} installments` : 'Nothing chosen'}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledExample />;\n}"
     },
     {
       "id": "Localizado",

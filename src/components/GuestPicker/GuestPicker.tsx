@@ -3,7 +3,7 @@ import { forwardRef, useId, useMemo, useRef, useState } from "react";
 import type { HTMLAttributes } from "react";
 import type { GuestCategory, GuestCategoryId, GuestCounts, GuestPickerCoreProps } from "../../contracts/guest-picker";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride, useTextLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import { Button } from "../Button/Button";
 import field from "../Input/Field.module.css";
@@ -22,11 +22,13 @@ type PluralForms = { zero?: string; one?: string; two?: string; few?: string; ma
 /** "2 adultos", "1 criança": número e palavra no plural certo do idioma (Intl.PluralRules). */
 function usePlural() {
   const locale = useLocale();
+  // A regra de plural acompanha a palavra, que vem das mensagens; o número segue a prop `locale`.
+  const textLocale = useTextLocale();
   return useMemo(() => {
-    const rules = new Intl.PluralRules(locale);
+    const rules = new Intl.PluralRules(textLocale);
     const number = new Intl.NumberFormat(locale);
     return (n: number, forms: PluralForms) => `${number.format(n)} ${(forms as Record<string, string>)[rules.select(n)] ?? forms.other}`;
-  }, [locale]);
+  }, [locale, textLocale]);
 }
 
 /**
@@ -34,8 +36,17 @@ function usePlural() {
  * por categoria, cada uma com nome, descrição curta e o NumberInput do refy. Limites por linha,
  * máximo total e "criança, bebê e pet vão com um adulto"; o plural segue o idioma da página.
  */
-export const GuestPicker = forwardRef<HTMLDivElement, GuestPickerProps>(function GuestPicker(
-  { label, value: valueProp, defaultValue, onChange, categories: categoriesProp, maxTotal, requireAdult = true, disabled = false, className, ...rest },
+export const GuestPicker = forwardRef<HTMLDivElement, GuestPickerProps>(function GuestPicker(props, ref) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <GuestPickerScoped {...props} ref={ref} />
+    </LocaleOverride>
+  );
+});
+
+/** O corpo do GuestPicker, já dentro do idioma da prop `locale`. */
+const GuestPickerScoped = forwardRef<HTMLDivElement, GuestPickerProps>(function GuestPickerScoped(
+  { locale: _locale, label, value: valueProp, defaultValue, onChange, categories: categoriesProp, maxTotal, requireAdult = true, disabled = false, className, ...rest },
   ref,
 ) {
   const m = useComponentMessages("guestPicker", enMessages.guestPicker);

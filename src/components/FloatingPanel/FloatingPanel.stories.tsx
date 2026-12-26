@@ -66,7 +66,7 @@ export const LembraOLugar: Story = {
       <WithOpener label="Open help">
         {(open, setOpen) => (
           <>
-            <p style={{ margin: "12px 0 0", fontSize: 13 }}>Position: {position.x}, {position.y}</p>
+            <p style={{ margin: "var(--space-3) 0 0" }}>Position: {position.x}, {position.y}</p>
             <FloatingPanel {...args} title="Help" open={open} onOpenChange={setOpen} position={position} onPositionChange={setPosition} defaultSize={{ width: 300, height: 220 }}>
               <p style={{ margin: 0 }}>Drag the bar or use the Move and resize menu. The app keeps the position, so the panel opens in the same place next time.</p>
             </FloatingPanel>

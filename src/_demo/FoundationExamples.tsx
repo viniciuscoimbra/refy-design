@@ -25,6 +25,8 @@ import {
   ScrollArea,
   Spinner,
   Trace,
+  CardHeader,
+  SectionHeader,
 } from "../index";
 const stack = { display: "grid", gap: "var(--space-4)", minWidth: 0 } as const;
 export function AlertDialogExample() {
@@ -61,15 +63,8 @@ export function AspectRatioExample() {
   return (
     <AspectRatio
       ratio={16 / 9}
-      style={{
-        display: "grid",
-        placeItems: "center",
-        background: "var(--primary-soft)",
-        borderRadius: "var(--radius-lg)",
-        color: "var(--primary-ink)",
-      }}
     >
-      16:9 ratio
+      <Card style={{ display: "grid", placeItems: "center", height: "100%" }}>16:9 ratio</Card>
     </AspectRatio>
   );
 }
@@ -93,8 +88,7 @@ export function CarouselExample() {
         label,
         content: (
           <Card>
-            <p>Stage {index + 1}</p>
-            <h3>{label}</h3>
+            <CardHeader title={label} description={`Stage ${index + 1}`} />
             <p>
               {
                 [
@@ -134,9 +128,8 @@ export function ContextMenuExample() {
             id === "copy" ? "Material copy created" : "Material archived",
           )
         }
-        style={{ padding: "var(--space-5)", border: "1px dashed var(--outline)", borderRadius: "var(--radius-md)" }}
       >
-        Right-click or use Shift + F10.
+        <Card>Right-click or use Shift + F10.</Card>
       </ContextMenu>
       <p role="status">{value}</p>
     </div>
@@ -309,8 +302,8 @@ export function NavigationMenuExample() {
           },
         ]}
       />
-      <h3>
-        {
+      <SectionHeader
+        title={
           (
             {
               overview: "Project overview",
@@ -320,7 +313,7 @@ export function NavigationMenuExample() {
             } as Record<string, string>
           )[active]
         }
-      </h3>
+      />
     </div>
   );
 }

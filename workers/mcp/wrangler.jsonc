@@ -1,4 +1,4 @@
-// Worker do MCP remoto do refy. Plano gratuito: sem nodejs_compat, sem armazenamento, sem segredo.
+// Worker do MCP remoto do refy. Plano gratuito: sem nodejs_compat, sem banco, sem segredo; templates e exemplos nos estáticos.
 // Montar antes: npm run build && node workers/mcp/build.mjs. Publicar: npx wrangler@4.157.0 deploy -c workers/mcp/wrangler.jsonc
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
@@ -11,5 +11,8 @@
     { "pattern": "refy.design/mcp", "zone_name": "refy.design" },
     { "pattern": "refy.design/mcp/*", "zone_name": "refy.design" }
   ],
+  // Templates e exemplos das famílias, fora dos 3 MB do script (workers/mcp/build.mjs). O Worker
+  // responde primeiro: nada dos estáticos sai por endereço público, só pela ligação ASSETS.
+  "assets": { "directory": "dist/assets", "binding": "ASSETS", "run_worker_first": true },
   "observability": { "enabled": false }
 }

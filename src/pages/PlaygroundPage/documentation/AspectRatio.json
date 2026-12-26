@@ -103,7 +103,7 @@
       "id": "Interativo",
       "label": "Interactive",
       "description": "",
-      "code": "import { AspectRatio } from '@refy-design/web';\nfunction AspectRatioExample() {\n  return (\n    <AspectRatio\n      ratio={16 / 9}\n      style={{\n        display: 'grid',\n        placeItems: 'center',\n        background: 'var(--primary-soft)',\n        borderRadius: 'var(--radius-lg)',\n        color: 'var(--primary-ink)',\n      }}\n    >\n      16:9 ratio\n    </AspectRatio>\n  );\n}\nexport function Example() {\n  return <AspectRatioExample />;\n}"
+      "code": "import { AspectRatio } from '@refy-design/web';\nimport { Card } from '@refy-design/web';\nfunction AspectRatioExample() {\n  return (\n    <AspectRatio ratio={16 / 9}>\n      <Card style={{ display: 'grid', placeItems: 'center', height: '100%' }}>\n        16:9 ratio\n      </Card>\n    </AspectRatio>\n  );\n}\nexport function Example() {\n  return <AspectRatioExample />;\n}"
     }
   ],
   "tokens": [],

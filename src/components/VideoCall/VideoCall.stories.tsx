@@ -44,7 +44,7 @@ function Controlled(args: VideoCallProps) {
         onSettings={() => setLog("Settings")}
         onLeave={() => setState("ended")}
       />
-      <p style={{ margin: 0, fontSize: "var(--text-sm)" }} data-testid="log">{log}</p>
+      <p style={{ margin: 0 }} data-testid="log">{log}</p>
     </div>
   );
 }

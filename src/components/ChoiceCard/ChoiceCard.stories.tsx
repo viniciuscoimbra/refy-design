@@ -48,12 +48,9 @@ const themePreview = (bg: string, fg: string, label: string) => (
       minHeight: 78,
       background: bg,
       color: fg,
-      fontFamily: "var(--font-headline)",
-      fontSize: 14,
-      fontWeight: 600,
     }}
   >
-    {label}
+    <strong>{label}</strong>
   </span>
 );
 
@@ -149,7 +146,7 @@ export const MultiplaControlada: Story = {
             meta="3 mil cliques / 28d"
           />
         </ChoiceCardGroup>
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--ink-3)" }}>
+        <span>
           selected: {values.join(", ") || "none"}
         </span>
       </div>

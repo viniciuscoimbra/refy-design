@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "./Button";
+import { Card, CardHeader } from "../Card/Card";
+import { PageHeader } from "../PageHeader/PageHeader";
 import type { ButtonProgressEffect } from "./Button";
 import { ThemeProvider } from "../../lib/ThemeProvider";
 
@@ -82,13 +84,21 @@ export const EfeitosDeProgresso: Story = {
   render: () => {
     const [runSignal, setRunSignal] = useState(0);
     return (
-      <section style={{ minHeight: "100vh", padding: "42px 36px 72px", color: "var(--ink-1)", background: "var(--bg)" }}>
-        <header style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 24, maxWidth: 1280, margin: "0 auto 30px", paddingBottom: 24, borderBottom: "1px solid var(--line)" }}>
-          <div><h2 style={{ margin: 0, fontFamily: "var(--font-headline)", fontSize: 32 }}>Processing states</h2><p style={{ margin: "6px 0 0", color: "var(--ink-3)", fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase" }}>Spin and shrink aliases use one line; the button and its text stay stable</p></div>
-          <Button variant="secondary" onClick={() => setRunSignal((value) => value + 1)}>Run all</Button>
-        </header>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: 18, maxWidth: 1280, margin: "0 auto" }}>
-          {progressEffects.map((effect, index) => <div key={effect} style={{ display: "grid", minHeight: 170, alignContent: "space-between", gap: 24, padding: 22, border: "1px solid var(--line)", borderRadius: "var(--radius-lg-token)", background: "var(--surface)" }}><span style={{ color: "var(--ink-3)", fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: ".14em", textTransform: "uppercase" }}>{String(index + 1).padStart(2, "0")} · {effect}</span><div style={{ display: "grid", placeItems: "center", minHeight: 72 }}><ProgressButtonDemo effect={effect} runSignal={runSignal} /></div></div>)}
+      <section style={{ minHeight: "100vh", padding: "var(--space-7)", display: "grid", gap: "var(--space-6)", alignContent: "start", maxWidth: 1280, marginInline: "auto" }}>
+        <PageHeader
+          title="Processing states"
+          lead="Spin and shrink aliases use one line; the button and its text stay stable."
+          actions={<Button variant="secondary" onClick={() => setRunSignal((value) => value + 1)}>Run all</Button>}
+        />
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "var(--space-4)" }}>
+          {progressEffects.map((effect, index) => (
+            <Card key={effect} style={{ display: "grid", minHeight: 170, alignContent: "space-between", gap: "var(--space-5)" }}>
+              <CardHeader title={effect} description={String(index + 1).padStart(2, "0")} size="sm" />
+              <div style={{ display: "grid", placeItems: "center", minHeight: 72 }}>
+                <ProgressButtonDemo effect={effect} runSignal={runSignal} />
+              </div>
+            </Card>
+          ))}
         </div>
       </section>
     );

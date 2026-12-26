@@ -91,7 +91,7 @@ export const Selecionavel: Story = {
           selectedId={selected?.id ?? null}
           onPointClick={setSelected}
         />
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>
+        <code>
           selected: {selected ? selected.label : "no selection"}
         </code>
       </div>

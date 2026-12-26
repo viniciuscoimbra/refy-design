@@ -93,7 +93,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <Slider {...args} value={v} onChange={setV} formatValue={(x) => `${x}%`} />
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>
+        <code>
           value: {v}
         </code>
       </div>

@@ -107,7 +107,7 @@ export type { InstallmentOption, InstallmentPickerVariant, InstallmentPickerCore
 export type { MiniPlayerTrack, MiniPlayerPosition, MiniPlayerCoreProps } from "./mini-player";
 export type { PresenceStatus, PresencePerson, PresenceCursor, PresenceAvatarsCoreProps, PresenceCursorsCoreProps } from "./presence-avatars";
 export type { ImageCropperShape, CropArea, ImageCropperCoreProps } from "./image-cropper";
-export type { DataGridColumnType, DataGridCellValue, DataGridOption, DataGridColumn, DataGridCellChange, DataGridCoreProps } from "./data-grid";
+export type { DataGridColumnType, DataGridCellValue, DataGridOption, DataGridColumn, DataGridCellChange, DataGridSort, DataGridCoreProps } from "./data-grid";
 export type { PropertyPickerType, PropertyPickerTone, PropertyPickerOption, PropertyPickerProperty, PropertyPickerValue, PropertyPickerCoreProps } from "./property-picker";
 export type { DeliveryStageId, DeliveryStage, DeliveryTrackerStatus, DeliveryEta, DeliveryCoordinate, DeliveryMapData, DeliveryMarker, DeliveryTrackerCoreProps } from "./delivery-tracker";
 export type { WeekCalendarTone, WeekCalendarDate, WeekCalendarEvent, WeekCalendarChange, WeekCalendarSlot, WeekCalendarCoreProps } from "./week-calendar";

@@ -106,20 +106,21 @@
   },
   {
     "name": "LocaleProvider",
-    "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. This one ships en, pt and es, for switching languages on screen; a site in one language imports LocaleProvider from '@refy-design/web/locales/pt' or '/locales/es' and ships one dictionary (about 21 kB gzip less).",
-    "import": "import { LocaleProvider } from '@refy-design/web';",
+    "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. A site in one language imports it from '@refy-design/web/locales/pt' (or '/locales/es'): one dictionary, and `locale` is optional. Only a screen that switches language imports it from '@refy-design/web', with `locale` required: that one ships en, pt and es (about 21 kB gzip more), and refy check refuses it with a fixed locale.",
+    "import": "import { LocaleProvider } from '@refy-design/web/locales/pt';",
+    "switchingLanguagesImport": "import { LocaleProvider } from '@refy-design/web';",
     "props": [
       {
         "name": "locale",
         "type": "string",
-        "required": true,
-        "description": "Tag BCP 47, como \"en\", \"pt-BR\" ou \"es\". Define os textos prontos e a formatação de datas e números."
+        "required": false,
+        "description": "Tag BCP 47 usada na formatação de datas e números. Padrão: \"pt-BR\"."
       },
       {
         "name": "messages",
         "type": "DeepPartial<RefyMessages>",
         "required": false,
-        "description": "Substitui textos prontos, parcial ou inteiro. Para um idioma sem tradução embutida, passe o objeto completo."
+        "description": "Substitui textos prontos, parcial ou inteiro."
       },
       {
         "name": "children",

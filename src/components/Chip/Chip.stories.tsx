@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Chip, ChipGroup } from "./Chip";
 import { ThemeProvider } from "../../lib/ThemeProvider";
+import { Card, CardHeader } from "../Card/Card";
+import { SectionHeader } from "../SectionHeader/SectionHeader";
 
 function ChipShowcase({ theme }: { theme?: "light" | "dark" }) {
   const [severities, setSeverities] = useState(["critical"]);
@@ -19,157 +21,59 @@ function ChipShowcase({ theme }: { theme?: "light" | "dark" }) {
   ];
 
   return (
-    <section
-      data-theme={theme}
-      style={{ padding: 32, color: "var(--ink-1)", background: "var(--bg)" }}
-    >
-      <span
-        style={{
-          color: "var(--ink-3)",
-          fontFamily: "var(--font-mono)",
-          fontSize: 10,
-          letterSpacing: ".16em",
-          textTransform: "uppercase",
-        }}
-      >
-        Interactive filters{theme ? ` · ${theme}` : ""}
-      </span>
-      <h3
-        style={{
-          margin: "6px 0 4px",
-          fontFamily: "var(--font-headline)",
-          fontSize: 22,
-        }}
-      >
-        Selection and states
-      </h3>
-      <p
-        style={{
-          maxWidth: "56ch",
-          margin: "0 0 22px",
-          color: "var(--ink-3)",
-          fontSize: 12.5,
-          lineHeight: 1.55,
-        }}
-      >
-        Multiple selection, period and active filters.
-      </p>
-
-      <div style={{ display: "grid", gap: 14 }}>
-        <div
-          style={{
-            padding: 22,
-            border: "1px solid var(--line)",
-            borderRadius: "var(--card-radius)",
-            background: "var(--surface)",
-          }}
+    <section style={{ display: "grid", gap: "var(--space-4)", padding: "var(--space-6)" }}>
+      <SectionHeader
+        title={`Selection and states${theme ? ` · ${theme}` : ""}`}
+        sub="Multiple selection, period and active filters."
+      />
+      <Card>
+        <ChipGroup
+          label="Filter · severity"
+          mode="multiple"
+          value={severities}
+          onChange={(next) => setSeverities(next as string[])}
         >
-          <span
-            style={{
-              display: "block",
-              marginBottom: 14,
-              color: "var(--ink-3)",
-              fontFamily: "var(--font-mono)",
-              fontSize: 10,
-              letterSpacing: ".14em",
-              textTransform: "uppercase",
-            }}
-          >
-            Filter · severity
-          </span>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {severity.map((item) => (
-              <Chip
-                key={item.id}
-                tone={item.tone}
-                count={item.count}
-                showCheck
-                selected={severities.includes(item.id)}
-                onClick={() =>
-                  setSeverities((current) =>
-                    current.includes(item.id)
-                      ? current.filter((id) => id !== item.id)
-                      : [...current, item.id],
-                  )
-                }
-              >
-                {item.label}
-              </Chip>
-            ))}
-          </div>
-        </div>
-
-        <div
-          style={{
-            padding: 22,
-            border: "1px solid var(--line)",
-            borderRadius: "var(--card-radius)",
-            background: "var(--surface)",
-          }}
+          {severity.map((item) => (
+            <Chip key={item.id} value={item.id} tone={item.tone} count={item.count} showCheck>
+              {item.label}
+            </Chip>
+          ))}
+        </ChipGroup>
+      </Card>
+      <Card>
+        <ChipGroup
+          label="Period · single selection"
+          mode="single"
+          value={period}
+          onChange={(next) => setPeriod(next as string)}
         >
-          <ChipGroup
-            label="Period · single selection"
-            mode="single"
-            value={period}
-            onChange={(next) => setPeriod(next as string)}
-          >
-            {[
-              ["7", "7 days"],
-              ["30", "30 days"],
-              ["90", "90 days"],
-              ["all", "All"],
-            ].map(([id, label]) => (
-              <Chip key={id} value={id} showCheck>
-                {label}
-              </Chip>
-            ))}
-          </ChipGroup>
+          {[
+            ["7", "7 days"],
+            ["30", "30 days"],
+            ["90", "90 days"],
+            ["all", "All"],
+          ].map(([id, label]) => (
+            <Chip key={id} value={id} showCheck>
+              {label}
+            </Chip>
+          ))}
+        </ChipGroup>
+      </Card>
+      <Card>
+        <CardHeader title="Filter · active + removable" size="sm" />
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-2)" }}>
+          {active.map((label) => (
+            <Chip
+              key={label}
+              selected
+              removable
+              onRemove={() => setActive((items) => items.filter((item) => item !== label))}
+            >
+              {label}
+            </Chip>
+          ))}
         </div>
-
-        <div
-          style={{
-            padding: 22,
-            border: "1px solid var(--line)",
-            borderRadius: "var(--card-radius)",
-            background: "var(--surface)",
-          }}
-        >
-          <span
-            style={{
-              display: "block",
-              marginBottom: 14,
-              color: "var(--ink-3)",
-              fontFamily: "var(--font-mono)",
-              fontSize: 10,
-              letterSpacing: ".14em",
-              textTransform: "uppercase",
-            }}
-          >
-            Filter · active + removable
-          </span>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: 8,
-            }}
-          >
-            {active.map((label) => (
-              <Chip
-                key={label}
-                selected
-                removable
-                onRemove={() =>
-                  setActive((items) => items.filter((item) => item !== label))
-                }
-              >
-                {label}
-              </Chip>
-            ))}
-          </div>
-        </div>
-      </div>
+      </Card>
     </section>
   );
 }
@@ -293,8 +197,12 @@ export const VariacoesDoHandoff: Story = {
         gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))",
       }}
     >
-      <ChipShowcase theme="light" />
-      <ChipShowcase theme="dark" />
+      <ThemeProvider mode="light" isolate>
+        <ChipShowcase theme="light" />
+      </ThemeProvider>
+      <ThemeProvider mode="dark" isolate>
+        <ChipShowcase theme="dark" />
+      </ThemeProvider>
     </div>
   ),
   parameters: { layout: "fullscreen" },

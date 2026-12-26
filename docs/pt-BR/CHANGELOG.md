@@ -6,6 +6,29 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.34.0] - 2026-12-26
+
+Celular: `@refy-design/mobile` vai para 1.20.0: o `DataGrid` ordena pelo cabeçalho da coluna e seleciona linhas.
+
+### Adicionado
+
+- `locale` na web em `DateInput`, `DataGrid`, `GuestPicker`, `InstallmentPicker`, `LogViewer`, `MaskedValue`, `ModifierGroup`, `PropertyPicker` e `WeekCalendar`, a mesma prop que o celular já tinha. Ela define o idioma e a região com que o componente formata datas e valores, também no que ele abre dentro (o calendário do `PropertyPicker`, os contadores do `GuestPicker`, os grupos aninhados do `ModifierGroup`; o editor de data do `DataGrid` é o campo do próprio navegador) e vence o idioma do `LocaleProvider`; sem ela, nada muda. Os textos seguem no idioma das mensagens.
+- `DataGrid` ordena pelo cabeçalho da coluna, seleciona linhas com uma caixa e, na web, deixa mudar a largura das colunas (`sortable`, `selectable`, `resizableColumns`)
+
+### Alterado
+
+- Teste de IA: `Stack` é Estável, com 9 de 9 numa rodada às cegas de nove pedidos escritos para ele e nunca mostrados em lugar nenhum. Todas as telas foram montadas com `Stack`.
+- A paridade com o celular por API passa de 117 para 125 famílias iguais de 191, com 44 que diferem e 22 só da web. Das 44, 26 têm prop, valor, exigência ou componente próprio de um lado, e 18 diferem só em props que um lado herda do elemento HTML ou do React Native, como `required` e `minLength` nos campos da web. O `DataGrid` está entre as 26: `resizableColumns` e `onColumnResize` são só da web. Antes desta versão eram 34 e 18.
+
+### Corrigido
+
+- Catálogo de IA: a ficha do `LocaleProvider` no `refy component` começava pelo import de três idiomas de `@refy-design/web`, com `locale` obrigatório, que o `refy check` recusa com idioma fixo. Agora começa pelo import de um idioma de `@refy-design/web/locales/pt`, onde `locale` é opcional, e guarda o outro em `switchingLanguagesImport`.
+- Exemplos de `AccessibilityPanel`, `DateInput`, `ReferenceRange`, `TimePicker`, `Timer`, `UptimeBar` e `WeekCalendar` que o `refy check` recusava: usavam o `LocaleProvider` de três idiomas com idioma fixo. Agora importam os provedores de um idioma de `@refy-design/web/locales/pt` e `/locales/es`, e o inglês não precisa de nenhum.
+- Exemplos de `AppShell`, `BottomNav`, `Card`, `Chip` e `StickyFooter` que o `refy check` recusava: tamanho de fonte, cor e fundo soltos, e `h1`/`h3` soltos. Agora usam `PageHeader`, `SectionHeader`, `CardHeader`, `Stat`, `Input` e `ThemeProvider`, como uma tela deve usar.
+- Exemplos de `Button`, `Coverflow`, `FilterBar`, `MiniPlayer` e `TableOfContents` que o `refy check` recusava: tamanho de fonte, cor, borda e fundo soltos, e `h2`/`h3` soltos. Agora usam `PageHeader`, `SectionHeader`, `Card`, `CardHeader` e `Badge`.
+- Exemplos de `AccessibilityPanel`, `CompareSlider`, `Drawer`, `EmojiPicker`, `HoverCard`, `Masonry`, `PresenceAvatars`, `SettingsSubnav`, `Table`, `Timeline` e `VoiceRecorder` que o `refy check` recusava: tamanho de fonte, cor e fundo soltos, um `h1` solto, um botão cru e imagens sem `loading`.
+- Os últimos 88 exemplos de ficha que o `refy check` recusava, em 58 famílias de `AspectRatio` a `WorkspaceSwitcher`: tamanho de fonte, cor, borda e fundo soltos, `h2`/`h3` soltos, botões e caixas de seleção crus e imagens sem `loading`. Agora usam `SectionHeader`, `CardHeader`, `Card`, `Badge`, `Button`, `Checkbox`, `Avatar` e `ThemeProvider`. Nenhum dos 932 exemplos falha no `refy check`, e o build da documentação recusa um novo.
+
 ## [1.33.0] - 2026-12-26
 
 Celular: `@refy-design/mobile` vai para 1.19.0 com o `Stack`.

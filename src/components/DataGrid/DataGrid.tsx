@@ -1,20 +1,32 @@
 "use client";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ClipboardEvent as ReactClipboardEvent, FocusEvent as ReactFocusEvent, HTMLAttributes, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
-import type { DataGridCellChange, DataGridCellValue, DataGridColumn, DataGridColumnType, DataGridCoreProps, DataGridOption } from "../../contracts/data-grid";
+import type { DataGridCellChange, DataGridCellValue, DataGridColumn, DataGridColumnType, DataGridCoreProps, DataGridOption, DataGridSort } from "../../contracts/data-grid";
+import { Checkbox } from "../Checkbox";
 import { AnchoredSurface } from "../../lib/AnchoredSurface";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import tableStyles from "../Table/Table.module.css";
-import { coerceGridValue, copyGridValue, displayGridValue, editGridValue, isEmptyGridValue, parseTsv, toTsv } from "./gridValues";
+import { coerceGridValue, copyGridValue, displayGridValue, editGridValue, isEmptyGridValue, parseTsv, reconcileGridOrder, sortGridRows, toTsv } from "./gridValues";
 import styles from "./DataGrid.module.css";
 import { inlineKey } from "../../lib/direction";
 
-export type { DataGridCellChange, DataGridCellValue, DataGridColumn, DataGridColumnType, DataGridOption };
+export type { DataGridCellChange, DataGridCellValue, DataGridColumn, DataGridColumnType, DataGridOption, DataGridSort };
 
 /** Props for the DataGrid component. */
-export interface DataGridProps<Row = Record<string, unknown>> extends DataGridCoreProps<Row>, Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "children"> {}
+export interface DataGridProps<Row = Record<string, unknown>> extends DataGridCoreProps<Row>, Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "children"> {
+  /** Each header gets a handle to change the column width by dragging or with the arrow keys. Web only. */
+  resizableColumns?: boolean;
+  /** Called with the new width in pixels when a column is resized. Web only. */
+  onColumnResize?: (columnKey: string, width: number) => void;
+}
+
+/** Narrowest a resized column gets, in pixels. */
+const MIN_COLUMN_WIDTH = 64;
+const MAX_COLUMN_WIDTH = 1200;
+const SELECT_KEY = "\u0000select";
+const sameSort = (a: DataGridSort | null, b: DataGridSort | null) => (a?.columnKey ?? null) === (b?.columnKey ?? null) && (a?.direction ?? null) === (b?.direction ?? null);
 
 type Cell = { r: number; c: number };
 type Editing = Cell & { draft: string; filter: boolean; highlight: number; error?: string };
@@ -29,7 +41,16 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
  * cada valor pelo tipo da coluna e pulando o que não vale. Reaproveita a casca, o cabeçalho e as
  * células da Table (Table.module.css) e os mesmos ganchos de tema.
  */
-export function DataGrid<Row = Record<string, unknown>>({
+export function DataGrid<Row = Record<string, unknown>>(props: DataGridProps<Row>) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <DataGridScoped {...props} />
+    </LocaleOverride>
+  );
+}
+
+/** O corpo do DataGrid, já dentro do idioma da prop `locale`. */
+function DataGridScoped<Row = Record<string, unknown>>({ locale: _locale,
   label,
   columns,
   rows,
@@ -39,6 +60,15 @@ export function DataGrid<Row = Record<string, unknown>>({
   readOnly = false,
   stickyFirstColumn = false,
   maxHeight,
+  sort,
+  defaultSort = null,
+  onSortChange,
+  selectable = false,
+  selectedKeys,
+  defaultSelectedKeys,
+  onSelectionChange,
+  resizableColumns = false,
+  onColumnResize,
   className,
   style,
   ...rest
@@ -59,6 +89,34 @@ export function DataGrid<Row = Record<string, unknown>>({
 
   const rowCount = data.length;
   const colCount = columns.length;
+  const valueOf = (row: Row, column: DataGridColumn<Row>) => (row as Record<string, unknown>)[column.key] as DataGridCellValue | undefined;
+
+  // Ordem: tirada quando a ordenação muda e guardada por id, para a linha editada não pular de lugar.
+  const ids = data.map((row, index) => getRowId(row, index));
+  const [sortState, setSortState] = useState<DataGridSort | null>(defaultSort);
+  const currentSort = sort !== undefined ? sort : sortState;
+  const orderFor = (next: DataGridSort | null) => {
+    const column = next ? columns.find((item) => item.key === next.columnKey) : undefined;
+    if (!next || !column) return null;
+    return sortGridRows(data.map((row) => valueOf(row, column)), column, locale, next.direction).map((index) => ids[index]);
+  };
+  const [orderIds, setOrderIds] = useState<string[] | null>(() => orderFor(currentSort));
+  const [appliedSort, setAppliedSort] = useState<DataGridSort | null>(currentSort);
+  if (!sameSort(currentSort, appliedSort)) {
+    setAppliedSort(currentSort);
+    setOrderIds(orderFor(currentSort));
+  }
+  const order = orderIds ? reconcileGridOrder(orderIds, ids) : ids.map((_, index) => index);
+  const view = order.map((index) => data[index]);
+
+  // Seleção de linhas, pelos ids de getRowId, como a da Table.
+  const [selectedState, setSelectedState] = useState<string[]>(defaultSelectedKeys ?? []);
+  const checked = new Set(selectedKeys ?? selectedState);
+  const firstCol = selectable ? -1 : 0;
+  const colOffset = selectable ? 1 : 0;
+
+  // Larguras: na primeira vez que uma coluna muda de largura, todas ficam presas na largura medida.
+  const [widths, setWidths] = useState<Record<string, number> | null>(null);
   const [active, setActive] = useState<Cell>({ r: 0, c: 0 });
   const [anchor, setAnchor] = useState<Cell>({ r: 0, c: 0 });
   const [editing, setEditingState] = useState<Editing | null>(null);
@@ -73,15 +131,17 @@ export function DataGrid<Row = Record<string, unknown>>({
   const dragging = useRef(false);
 
   // Sem linhas ou colunas novas, a célula ativa não pode ficar fora da grade.
-  const safeActive = { r: clamp(active.r, 0, Math.max(0, rowCount - 1)), c: clamp(active.c, 0, Math.max(0, colCount - 1)) };
-  const safeAnchor = { r: clamp(anchor.r, 0, Math.max(0, rowCount - 1)), c: clamp(anchor.c, 0, Math.max(0, colCount - 1)) };
+  const safeActive = { r: clamp(active.r, 0, Math.max(0, rowCount - 1)), c: clamp(active.c, firstCol, Math.max(0, colCount - 1)) };
+  const safeAnchor = { r: clamp(anchor.r, 0, Math.max(0, rowCount - 1)), c: clamp(anchor.c, firstCol, Math.max(0, colCount - 1)) };
   const range = {
     top: Math.min(safeActive.r, safeAnchor.r),
     bottom: Math.max(safeActive.r, safeAnchor.r),
-    left: Math.min(safeActive.c, safeAnchor.c),
+    left: Math.max(0, Math.min(safeActive.c, safeAnchor.c)),
     right: Math.max(safeActive.c, safeAnchor.c),
   };
   const inRange = (r: number, c: number) => r >= range.top && r <= range.bottom && c >= range.left && c <= range.right;
+  // Só a coluna das caixas de marcar está na seleção: não há célula de dado para copiar, colar ou limpar.
+  const onlySelectColumn = range.right < 0;
 
   const announce = useCallback((text: string) => {
     // A mesma frase duas vezes seguidas precisa ser dita de novo: troca o texto por um instante.
@@ -89,7 +149,7 @@ export function DataGrid<Row = Record<string, unknown>>({
   }, []);
 
   const isReadOnly = (column: DataGridColumn<Row>) => readOnly || Boolean(column.readOnly);
-  const valueAt = (row: Row, column: DataGridColumn<Row>) => (row as Record<string, unknown>)[column.key] as DataGridCellValue | undefined;
+  const valueAt = valueOf;
 
   const reasonText = (reason: "number" | "date" | "option") => (reason === "number" ? m.invalidNumber : reason === "date" ? m.invalidDate : m.invalidOption);
   const validate = (value: DataGridCellValue | undefined, column: DataGridColumn<Row>, row: Row): string | undefined => {
@@ -99,7 +159,7 @@ export function DataGrid<Row = Record<string, unknown>>({
 
   const errors = useMemo(() => {
     const map = new Map<string, string>();
-    data.forEach((row, r) => {
+    view.forEach((row, r) => {
       columns.forEach((column, c) => {
         if (column.required || column.validate) {
           const message = (column.required && isEmptyGridValue(valueAt(row, column))) ? m.required : column.validate?.(valueAt(row, column) ?? null, row);
@@ -109,7 +169,7 @@ export function DataGrid<Row = Record<string, unknown>>({
     });
     return map;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, columns, m]);
+  }, [data, orderIds, columns, m]);
 
   /** Aplica um lote de mudanças de uma vez: um onRowsChange por edição, colagem ou limpeza. */
   const apply = (entries: { r: number; c: number; value: DataGridCellValue }[]) => {
@@ -117,11 +177,13 @@ export function DataGrid<Row = Record<string, unknown>>({
     const next = data.slice();
     for (const { r, c, value } of entries) {
       const column = columns[c];
-      const row = next[r];
+      const index = order[r];
+      if (!column || index === undefined) continue;
+      const row = next[index];
       const previous = (valueAt(row, column) ?? null) as DataGridCellValue;
       if (previous === value) continue;
-      next[r] = { ...(row as object), [column.key]: value } as Row;
-      changes.push({ rowId: getRowId(data[r], r), columnKey: column.key, value, previous });
+      next[index] = { ...(row as object), [column.key]: value } as Row;
+      changes.push({ rowId: ids[index], columnKey: column.key, value, previous });
     }
     if (!changes.length) return 0;
     setData(next);
@@ -171,8 +233,9 @@ export function DataGrid<Row = Record<string, unknown>>({
   }, []);
 
   const startEdit = (cell: Cell, initial?: string) => {
+    if (cell.c < 0) return toggleRow(cell.r);
     const column = columns[cell.c];
-    if (!column || !data[cell.r]) return;
+    if (!column || !view[cell.r]) return;
     if (isReadOnly(column)) {
       announce(m.readOnly);
       return;
@@ -182,7 +245,7 @@ export function DataGrid<Row = Record<string, unknown>>({
       toggleCheckbox(cell);
       return;
     }
-    const current = valueAt(data[cell.r], column);
+    const current = valueAt(view[cell.r], column);
     const options = column.options ?? [];
     const draft = initial !== undefined && type !== "date" ? initial : editGridValue(current, column, locale);
     const highlight = Math.max(0, options.findIndex((option) => option.value === current));
@@ -197,7 +260,83 @@ export function DataGrid<Row = Record<string, unknown>>({
       announce(m.readOnly);
       return;
     }
-    apply([{ ...cell, value: !valueAt(data[cell.r], column) }]);
+    apply([{ ...cell, value: !valueAt(view[cell.r], column) }]);
+  };
+
+  const setSelection = (keys: string[]) => {
+    if (selectedKeys === undefined) setSelectedState(keys);
+    onSelectionChange?.(keys);
+    announce(m.rowsSelected(keys.length));
+  };
+  const toggleRow = (r: number) => {
+    const id = ids[order[r]];
+    if (id === undefined) return;
+    setSelection(checked.has(id) ? [...checked].filter((key) => key !== id) : [...checked, id]);
+  };
+  const allChecked = rowCount > 0 && ids.every((id) => checked.has(id));
+  const someChecked = ids.some((id) => checked.has(id));
+
+  const toggleSort = (column: DataGridColumn<Row>) => {
+    const next: DataGridSort | null =
+      currentSort?.columnKey !== column.key ? { columnKey: column.key, direction: "ascending" }
+      : currentSort.direction === "ascending" ? { columnKey: column.key, direction: "descending" }
+      : null;
+    if (sort === undefined) setSortState(next);
+    onSortChange?.(next);
+    announce(next ? m.sorted(column.header, next.direction) : m.unsorted);
+  };
+
+  const measureWidths = () => {
+    const table = gridRef.current;
+    if (!table) return {};
+    const measured: Record<string, number> = {};
+    table.querySelectorAll<HTMLElement>("thead th[data-key]").forEach((th) => {
+      measured[th.dataset.key as string] = Math.round(th.getBoundingClientRect().width);
+    });
+    return measured;
+  };
+  const resizeTo = (column: DataGridColumn<Row>, width: number, report: boolean) => {
+    const base = widths ?? measureWidths();
+    const next = clamp(Math.round(width), MIN_COLUMN_WIDTH, MAX_COLUMN_WIDTH);
+    setWidths({ ...base, [column.key]: next });
+    if (report) onColumnResize?.(column.key, next);
+    return next;
+  };
+  const widthOf = (column: DataGridColumn<Row>) => widths?.[column.key] ?? column.width;
+  const onResizeKeyDown = (event: ReactKeyboardEvent<HTMLElement>, column: DataGridColumn<Row>) => {
+    const key = inlineKey(event);
+    const current = widths?.[column.key] ?? measureWidths()[column.key] ?? column.width ?? 120;
+    const step = event.shiftKey ? 48 : 16;
+    if (key === "ArrowRight") resizeTo(column, current + step, true);
+    else if (key === "ArrowLeft") resizeTo(column, current - step, true);
+    else if (key === "Home") resizeTo(column, MIN_COLUMN_WIDTH, true);
+    else return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  const onResizePointerDown = (event: ReactPointerEvent<HTMLElement>, column: DataGridColumn<Row>) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const handle = event.currentTarget;
+    const startX = event.clientX;
+    const start = widths?.[column.key] ?? measureWidths()[column.key] ?? column.width ?? 120;
+    const rtl = getComputedStyle(handle).direction === "rtl";
+    let last = start;
+    handle.setPointerCapture?.(event.pointerId);
+    const move = (e: PointerEvent) => {
+      last = resizeTo(column, start + (e.clientX - startX) * (rtl ? -1 : 1), false);
+    };
+    const up = () => {
+      handle.removeEventListener("pointermove", move);
+      handle.removeEventListener("pointerup", up);
+      handle.removeEventListener("pointercancel", up);
+      onColumnResize?.(column.key, last);
+    };
+    handle.addEventListener("pointermove", move);
+    handle.addEventListener("pointerup", up);
+    handle.addEventListener("pointercancel", up);
+    handle.focus({ preventScroll: true });
   };
 
   const filteredOptions = (column: DataGridColumn<Row>, state: Editing) => {
@@ -220,7 +359,7 @@ export function DataGrid<Row = Record<string, unknown>>({
     const editing = editingRef.current;
     if (!editing) return;
     const column = columns[editing.c];
-    const row = data[editing.r];
+    const row = view[editing.r];
     let text = editing.draft;
     if ((column.type ?? "text") === "select") {
       const list = filteredOptions(column, editing);
@@ -283,6 +422,7 @@ export function DataGrid<Row = Record<string, unknown>>({
   };
 
   const clearRange = () => {
+    if (onlySelectColumn) return;
     const entries: { r: number; c: number; value: DataGridCellValue }[] = [];
     for (let r = range.top; r <= range.bottom; r += 1)
       for (let c = range.left; c <= range.right; c += 1) {
@@ -301,21 +441,21 @@ export function DataGrid<Row = Record<string, unknown>>({
     const matrix: string[][] = [];
     for (let r = range.top; r <= range.bottom; r += 1) {
       const line: string[] = [];
-      for (let c = range.left; c <= range.right; c += 1) line.push(copyGridValue(valueAt(data[r], columns[c]), columns[c]));
+      for (let c = range.left; c <= range.right; c += 1) line.push(copyGridValue(valueAt(view[r], columns[c]), columns[c]));
       matrix.push(line);
     }
     return toTsv(matrix);
   };
-  const selectionSize = (range.bottom - range.top + 1) * (range.right - range.left + 1);
+  const selectionSize = onlySelectColumn ? 0 : (range.bottom - range.top + 1) * (range.right - range.left + 1);
 
   const onCopy = (event: ReactClipboardEvent<HTMLTableElement>) => {
-    if (editing || !rowCount) return;
+    if (editing || !rowCount || onlySelectColumn) return;
     event.preventDefault();
     event.clipboardData.setData("text/plain", selectionText());
     announce(m.copied(selectionSize));
   };
   const onCut = (event: ReactClipboardEvent<HTMLTableElement>) => {
-    if (editing || !rowCount) return;
+    if (editing || !rowCount || onlySelectColumn) return;
     event.preventDefault();
     event.clipboardData.setData("text/plain", selectionText());
     clearRange();
@@ -348,7 +488,7 @@ export function DataGrid<Row = Record<string, unknown>>({
           return;
         }
         const result = coerceGridValue(field, column, locale);
-        if (!result.ok || validate(result.value, column, data[r])) {
+        if (!result.ok || validate(result.value, column, view[r])) {
           skipped += 1;
           return;
         }
@@ -372,10 +512,10 @@ export function DataGrid<Row = Record<string, unknown>>({
     const cell = safeActive;
     const go = (next: Cell) => {
       event.preventDefault();
-      focusCell({ r: clamp(next.r, 0, rowCount - 1), c: clamp(next.c, 0, colCount - 1) }, shiftKey);
+      focusCell({ r: clamp(next.r, 0, rowCount - 1), c: clamp(next.c, firstCol, colCount - 1) }, shiftKey);
       if (shiftKey) {
         const rows = Math.abs(next.r - safeAnchor.r) + 1;
-        const cols = Math.abs(clamp(next.c, 0, colCount - 1) - safeAnchor.c) + 1;
+        const cols = Math.abs(clamp(next.c, 0, colCount - 1) - Math.max(0, safeAnchor.c)) + 1;
         announce(m.selected(Math.min(rows, rowCount), cols));
       }
     };
@@ -387,9 +527,9 @@ export function DataGrid<Row = Record<string, unknown>>({
       case "ArrowRight":
         return go({ r: cell.r, c: mod ? colCount - 1 : cell.c + 1 });
       case "ArrowLeft":
-        return go({ r: cell.r, c: mod ? 0 : cell.c - 1 });
+        return go({ r: cell.r, c: mod ? firstCol : cell.c - 1 });
       case "Home":
-        return go({ r: mod ? 0 : cell.r, c: 0 });
+        return go({ r: mod ? 0 : cell.r, c: firstCol });
       case "End":
         return go({ r: mod ? rowCount - 1 : cell.r, c: colCount - 1 });
       case "PageDown":
@@ -405,6 +545,10 @@ export function DataGrid<Row = Record<string, unknown>>({
         event.preventDefault();
         return clearRange();
       case " ":
+        if (cell.c < 0) {
+          event.preventDefault();
+          return toggleRow(cell.r);
+        }
         if ((columns[cell.c].type ?? "text") === "checkbox") {
           event.preventDefault();
           return toggleCheckbox(cell);
@@ -422,6 +566,7 @@ export function DataGrid<Row = Record<string, unknown>>({
       return;
     }
     if (key.length === 1 && !mod && !event.altKey) {
+      if (cell.c < 0) return;
       const type = columns[cell.c].type ?? "text";
       if (type === "checkbox") return;
       event.preventDefault();
@@ -500,7 +645,7 @@ export function DataGrid<Row = Record<string, unknown>>({
                     onPointerEnter={() => setEditing({ ...state, highlight: index })}
                     onClick={() => {
                       const value = option.value;
-                      const error = validate(value, column, data[state.r]);
+                      const error = validate(value, column, view[state.r]);
                       if (error) {
                         setEditing({ ...state, highlight: index, error });
                         announce(m.error(column.header, error));
@@ -546,11 +691,13 @@ export function DataGrid<Row = Record<string, unknown>>({
           role="grid"
           aria-label={label}
           aria-rowcount={rowCount + 1}
-          aria-colcount={colCount}
+          aria-colcount={colCount + colOffset}
           aria-multiselectable="true"
           aria-readonly={readOnly || undefined}
           className={cn(tableStyles.table, styles.grid)}
           data-sticky-first={stickyFirstColumn || undefined}
+          data-selectable={selectable || undefined}
+          style={widths ? { tableLayout: "fixed", width: Object.values(widths).reduce((sum, width) => sum + width, 0) } : undefined}
           onKeyDown={onGridKeyDown}
           onCopy={onCopy}
           onCut={onCut}
@@ -558,23 +705,95 @@ export function DataGrid<Row = Record<string, unknown>>({
         >
           <thead>
             <tr role="row" aria-rowindex={1}>
-              {columns.map((column, c) => (
+              {selectable ? (
                 <th
-                  key={column.key}
                   role="columnheader"
-                  aria-colindex={c + 1}
+                  aria-colindex={1}
                   scope="col"
-                  className={cn(tableStyles.th, styles.th, (column.type === "number") && tableStyles.right)}
-                  style={column.width ? { width: column.width, minWidth: column.width } : undefined}
+                  data-key={SELECT_KEY}
+                  className={cn(tableStyles.th, styles.th, styles.selectCell)}
+                  style={widths ? { width: widths[SELECT_KEY] } : undefined}
                 >
-                  {column.header}
+                  <Checkbox
+                    aria-label={m.selectAll}
+                    checked={allChecked}
+                    indeterminate={someChecked && !allChecked}
+                    disabled={rowCount === 0}
+                    onChange={(event) => setSelection(event.target.checked ? ids.slice() : [])}
+                  />
                 </th>
-              ))}
+              ) : null}
+              {columns.map((column, c) => {
+                const sorted = currentSort?.columnKey === column.key ? currentSort.direction : undefined;
+                const width = widthOf(column);
+                return (
+                  <th
+                    key={column.key}
+                    role="columnheader"
+                    aria-colindex={c + 1 + colOffset}
+                    aria-sort={sorted}
+                    scope="col"
+                    data-key={column.key}
+                    className={cn(tableStyles.th, styles.th, (column.type === "number") && tableStyles.right, resizableColumns && styles.resizableTh)}
+                    style={width ? { width, minWidth: widths ? undefined : width } : undefined}
+                  >
+                    {column.sortable ? (
+                      <button type="button" className={cn(tableStyles.sortBtn, sorted && tableStyles.sorted)} onClick={() => toggleSort(column)}>
+                        {column.header}
+                        <svg
+                          className={cn(tableStyles.sortIcon, sorted === "descending" && tableStyles.sortDesc)}
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          {sorted ? <path d="m18 15-6-6-6 6" /> : <path d="M8 9l4-4 4 4M8 15l4 4 4-4" />}
+                        </svg>
+                      </button>
+                    ) : (
+                      column.header
+                    )}
+                    {resizableColumns ? (
+                      <span
+                        role="separator"
+                        aria-orientation="vertical"
+                        aria-label={m.resize(column.header)}
+                        aria-valuenow={widths?.[column.key] ?? column.width ?? undefined}
+                        aria-valuemin={MIN_COLUMN_WIDTH}
+                        aria-valuemax={MAX_COLUMN_WIDTH}
+                        tabIndex={0}
+                        className={styles.resizeHandle}
+                        onPointerDown={(event) => onResizePointerDown(event, column)}
+                        onKeyDown={(event) => onResizeKeyDown(event, column)}
+                      />
+                    ) : null}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
-            {data.map((row, r) => (
-              <tr key={getRowId(row, r)} role="row" aria-rowindex={r + 2}>
+            {view.map((row, r) => {
+              const id = ids[order[r]];
+              const rowChecked = checked.has(id);
+              return (
+              <tr key={id} role="row" aria-rowindex={r + 2} aria-selected={selectable ? rowChecked : undefined} data-checked={rowChecked || undefined}>
+                {selectable ? (
+                  <td
+                    role="gridcell"
+                    aria-colindex={1}
+                    tabIndex={safeActive.r === r && safeActive.c === -1 ? 0 : -1}
+                    data-cell={`${r}:-1`}
+                    data-active={(safeActive.r === r && safeActive.c === -1) || undefined}
+                    className={cn(tableStyles.td, styles.cell, styles.selectCell)}
+                    onPointerDown={(event) => onCellPointerDown(event, { r, c: -1 })}
+                  >
+                    <Checkbox aria-label={m.selectRow(r + 1)} tabIndex={-1} checked={rowChecked} onChange={() => toggleRow(r)} />
+                  </td>
+                ) : null}
                 {columns.map((column, c) => {
                   const type = column.type ?? "text";
                   const value = valueAt(row, column);
@@ -588,7 +807,7 @@ export function DataGrid<Row = Record<string, unknown>>({
                     <td
                       key={column.key}
                       role="gridcell"
-                      aria-colindex={c + 1}
+                      aria-colindex={c + 1 + colOffset}
                       aria-selected={inRange(r, c)}
                       aria-readonly={ro || undefined}
                       aria-invalid={error ? true : undefined}
@@ -628,7 +847,8 @@ export function DataGrid<Row = Record<string, unknown>>({
                   );
                 })}
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>

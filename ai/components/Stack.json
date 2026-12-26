@@ -226,12 +226,26 @@
   ],
   "tokens": [],
   "maturity": {
-    "state": "experimental",
-    "gaps": [
-      "O teste de IA não passou 9 de 9 no modelo forte"
-    ]
+    "state": "estavel"
   },
   "aiTests": {
-    "runs": []
+    "runs": [
+      {
+        "date": "2026-12-26",
+        "version": "1.33.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
+        "total": 9
+      },
+      {
+        "date": "2026-12-26",
+        "version": "1.33.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 6,
+        "total": 9
+      }
+    ]
   }
 }

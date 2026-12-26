@@ -13,8 +13,8 @@ const meta = {
   component: CompareSlider,
   tags: ["autodocs"],
   args: {
-    before: <img src={photos.homeBalcony} alt="Balcony, photo before the edit" style={raw} />,
-    after: <img src={photos.homeBalcony} alt="Balcony, photo after the edit" />,
+    before: <img loading="lazy" src={photos.homeBalcony} alt="Balcony, photo before the edit" style={raw} />,
+    after: <img loading="lazy" src={photos.homeBalcony} alt="Balcony, photo after the edit" />,
     aspectRatio: 4 / 3,
   },
   decorators: [(Story) => <div style={{ maxWidth: 560 }}><Story /></div>],
@@ -28,8 +28,8 @@ export const Vertical: Story = {
   name: "Vertical",
   args: {
     orientation: "vertical",
-    before: <img src={photos.coverCoast} alt="Coast, photo before the edit" style={raw} />,
-    after: <img src={photos.coverCoast} alt="Coast, photo after the edit" />,
+    before: <img loading="lazy" src={photos.coverCoast} alt="Coast, photo before the edit" style={raw} />,
+    after: <img loading="lazy" src={photos.coverCoast} alt="Coast, photo after the edit" />,
     aspectRatio: 1,
   },
 };
@@ -39,8 +39,8 @@ function ControlledDemo() {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)" }}>
       <CompareSlider
-        before={<img src={photos.homeStudio} alt="Studio, photo before the edit" style={raw} />}
-        after={<img src={photos.homeStudio} alt="Studio, photo after the edit" />}
+        before={<img loading="lazy" src={photos.homeStudio} alt="Studio, photo before the edit" style={raw} />}
+        after={<img loading="lazy" src={photos.homeStudio} alt="Studio, photo after the edit" />}
         aspectRatio={4 / 3}
         position={position}
         onPositionChange={setPosition}
@@ -63,8 +63,8 @@ export const RotulosProprios: Story = {
     afterLabel: "Edited",
     defaultPosition: 30,
     aspectRatio: 16 / 9,
-    before: <img src={photos.homePenthouse} alt="Penthouse, original photo" style={raw} />,
-    after: <img src={photos.homePenthouse} alt="Penthouse, edited photo" />,
+    before: <img loading="lazy" src={photos.homePenthouse} alt="Penthouse, original photo" style={raw} />,
+    after: <img loading="lazy" src={photos.homePenthouse} alt="Penthouse, edited photo" />,
   },
 };
 
@@ -73,7 +73,7 @@ export const SemRotulos: Story = {
   args: {
     showLabels: false,
     aspectRatio: 1,
-    before: <img src={photos.shopVase} alt="Vase, photo before the edit" style={raw} />,
-    after: <img src={photos.shopVase} alt="Vase, photo after the edit" />,
+    before: <img loading="lazy" src={photos.shopVase} alt="Vase, photo before the edit" style={raw} />,
+    after: <img loading="lazy" src={photos.shopVase} alt="Vase, photo after the edit" />,
   },
 };

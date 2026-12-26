@@ -53,7 +53,7 @@ function Guide({ initialDone = ["email", "business"], type, collapsed, countMode
   if (dismissed) {
     return (
       <div style={{ display: "grid", gap: "var(--space-2)", justifyItems: "start" }}>
-        <p style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>The setup guide is hidden.</p>
+        <p style={{ margin: 0 }}>The setup guide is hidden.</p>
         <Button size="sm" variant="secondary" onClick={() => setDismissed(false)}>Show setup guide</Button>
       </div>
     );

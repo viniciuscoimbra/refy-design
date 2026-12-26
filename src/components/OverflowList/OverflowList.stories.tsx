@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Badge } from "../Badge";
 import { Icons } from "../../_demo/icons";
 import { OverflowList } from "./OverflowList";
 import type { OverflowListItem } from "./OverflowList";
@@ -32,7 +33,7 @@ function ChosenDemo() {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)" }}>
       <OverflowList items={actions} label="Actions" onSelect={setLast} />
-      <p role="status" style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>
+      <p role="status" style={{ margin: 0 }}>
         {last ? `Chosen: ${last}` : "Nothing chosen yet"}
       </p>
     </div>
@@ -59,7 +60,7 @@ export const Trilha: Story = {
     minVisible: 1,
     renderItem: (item, index) => (
       <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--space-1)" }}>
-        <a href={item.href} aria-current={index === trail.length - 1 ? "page" : undefined} style={{ color: index === trail.length - 1 ? "var(--ink-1)" : "var(--primary-ink)", fontSize: "var(--text-sm)", whiteSpace: "nowrap", padding: "var(--space-1)" }}>
+        <a href={item.href} aria-current={index === trail.length - 1 ? "page" : undefined} style={{ color: index === trail.length - 1 ? "var(--ink-1)" : "var(--primary-ink)", whiteSpace: "nowrap", padding: "var(--space-1)" }}>
           {item.label}
         </a>
         {index < trail.length - 1 && <span aria-hidden="true" style={{ color: "var(--ink-3)" }}>/</span>}
@@ -78,9 +79,7 @@ export const Etiquetas: Story = {
     items: tags,
     label: "Tags",
     renderItem: (item) => (
-      <span style={{ display: "inline-flex", alignItems: "center", minHeight: 24, padding: "0 var(--space-2)", borderRadius: "var(--radius-pill)", background: "var(--surface-2)", color: "var(--ink-1)", fontSize: "var(--text-xs)", whiteSpace: "nowrap" }}>
-        {item.label}
-      </span>
+      <Badge>{item.label}</Badge>
     ),
   },
 };
@@ -93,7 +92,7 @@ export const ContadorProprio: Story = {
     items: tags,
     label: "Tags",
     renderOverflow: (hidden) => (
-      <span title={hidden.map((item) => item.label).join(", ")} style={{ color: "var(--ink-2)", fontSize: "var(--text-sm)", whiteSpace: "nowrap", padding: "0 var(--space-2)" }}>
+      <span title={hidden.map((item) => item.label).join(", ")} style={{ color: "var(--ink-2)", whiteSpace: "nowrap", padding: "0 var(--space-2)" }}>
         {`and ${hidden.length} more`}
       </span>
     ),

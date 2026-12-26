@@ -211,6 +211,8 @@
       "state": "estavel",
       "since": "1.30.0",
       "evidence": [
+        "tests/curated-datagrid-sort-select.spec.ts:22",
+        "tests/curated-datagrid-sort-select.spec.ts:69",
         "tests/template-flights-reviews.spec.ts:81"
       ]
     },
@@ -425,9 +427,9 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/curated-inline-sortable.spec.ts:155",
-        "tests/curated-inline-sortable.spec.ts:193",
-        "tests/curated-inline-sortable.spec.ts:225",
+        "tests/curated-inline-sortable.spec.ts:157",
+        "tests/curated-inline-sortable.spec.ts:195",
+        "tests/curated-inline-sortable.spec.ts:227",
         "tests/template-discussion-playlist.spec.ts:221",
         "tests/template-discussion-playlist.spec.ts:260"
       ]
@@ -1496,10 +1498,15 @@
       ]
     },
     "Stack": {
-      "state": "experimental",
+      "state": "estavel",
       "since": "1.33.0",
-      "gaps": [
-        "O teste de IA não passou 9 de 9 no modelo forte"
+      "evidence": [
+        "tests/curated-stack.spec.ts:21",
+        "tests/curated-stack.spec.ts:35",
+        "tests/curated-stack.spec.ts:48",
+        "tests/curated-stack.spec.ts:67",
+        "tests/curated-stack.spec.ts:80",
+        "tests/curated-stack.spec.ts:90"
       ]
     },
     "Bubble": {

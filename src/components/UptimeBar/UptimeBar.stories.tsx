@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { LocaleProvider } from "../../lib/localeProvider";
+import { LocaleProvider as PortugueseProvider } from "../../locales/pt";
+import { LocaleProvider as SpanishProvider } from "../../locales/es";
 import { UptimeBar } from "./UptimeBar";
 import type { UptimeDay } from "./UptimeBar";
 
@@ -84,12 +85,12 @@ export const Idiomas: Story = {
   name: "Languages",
   render: () => (
     <div style={{ display: "grid", gap: "var(--space-6)", maxWidth: 760 }}>
-      <LocaleProvider locale="pt-BR">
+      <PortugueseProvider>
         <UptimeBar label="API" status="operational" days={api} />
-      </LocaleProvider>
-      <LocaleProvider locale="es">
+      </PortugueseProvider>
+      <SpanishProvider>
         <UptimeBar label="API" status="operational" days={api} />
-      </LocaleProvider>
+      </SpanishProvider>
     </div>
   ),
 };

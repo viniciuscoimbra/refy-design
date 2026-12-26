@@ -6,6 +6,8 @@ import { media } from "../../blocks/media";
 import { photos } from "../../blocks/photos";
 import { BottomNav } from "../BottomNav/BottomNav";
 import { MiniPlayer } from "./MiniPlayer";
+import { Card, CardHeader } from "../Card/Card";
+import { PageHeader } from "../PageHeader/PageHeader";
 import type { MiniPlayerTrack } from "./MiniPlayer";
 
 const queue: MiniPlayerTrack[] = [
@@ -17,15 +19,17 @@ const queue: MiniPlayerTrack[] = [
 /** A phone-sized screen: the player sticks to the bottom of the scroll area. */
 function Phone({ children, title = "Library" }: { children: ReactNode; title?: string }) {
   return (
-    <div style={{ width: "min(100%, 390px)", height: 560, overflow: "auto", border: "1px solid var(--line)", borderRadius: "var(--radius-lg)", background: "var(--bg)", display: "flex", flexDirection: "column" }}>
-      <div style={{ flex: 1, padding: "var(--space-5)", display: "grid", gap: "var(--space-3)", alignContent: "start", color: "var(--ink-2)" }}>
-        <h2 style={{ margin: 0, color: "var(--ink-1)", fontSize: "var(--text-lg)" }}>{title}</h2>
+    <Card padding="none" style={{ width: "min(100%, 390px)", height: 560, overflow: "auto", display: "flex", flexDirection: "column" }}>
+      <div style={{ flex: 1, padding: "var(--space-5)", display: "grid", gap: "var(--space-3)", alignContent: "start" }}>
+        <PageHeader title={title} />
         {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} style={{ height: 64, borderRadius: "var(--radius-md)", background: "var(--surface-2)" }} />
+          <Card key={i} padding="sm">
+            <CardHeader title={`Playlist ${i + 1}`} size="sm" />
+          </Card>
         ))}
       </div>
       {children}
-    </div>
+    </Card>
   );
 }
 

@@ -28,7 +28,7 @@ export const Pix: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "var(--space-3)", justifyItems: "center", maxWidth: 320 }}>
       <QRCode value={PIX} label="Pix QR code to pay R$ 10.00 to Loja Exemplo" size={224} caption="Open your bank app, choose Pix and scan the code" />
-      <code style={{ fontSize: "var(--text-xs)", wordBreak: "break-all", color: "var(--ink-2)" }}>{PIX}</code>
+      <code style={{ wordBreak: "break-all" }}>{PIX}</code>
     </div>
   ),
 };

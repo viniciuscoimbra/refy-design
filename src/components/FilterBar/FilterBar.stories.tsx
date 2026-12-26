@@ -4,6 +4,7 @@ import { Checkbox } from "../Checkbox";
 import { Range } from "../Range";
 import { Segmented } from "../Segmented";
 import { FilterBar } from "./FilterBar";
+import { SectionHeader } from "../SectionHeader/SectionHeader";
 import type { FilterBarItem } from "./FilterBar";
 
 const icon = (d: string) => (
@@ -98,15 +99,15 @@ function StaysDemo() {
         moreFilters={
           <div style={{ display: "grid", gap: "var(--space-5)" }}>
             <section style={{ display: "grid", gap: "var(--space-3)" }}>
-              <h3 style={{ margin: 0, fontSize: "var(--text-md)" }}>Price per night</h3>
+              <SectionHeader title="Price per night" />
               <Range label="Price per night" min={0} max={1000} step={10} value={price} onChange={setPrice} formatValue={money} showValue />
             </section>
             <section style={{ display: "grid", gap: "var(--space-3)" }}>
-              <h3 style={{ margin: 0, fontSize: "var(--text-md)" }}>Type of place</h3>
+              <SectionHeader title="Type of place" />
               {typeControl}
             </section>
             <section style={{ display: "grid", gap: "var(--space-2)" }}>
-              <h3 style={{ margin: 0, fontSize: "var(--text-md)" }}>Amenities</h3>
+              <SectionHeader title="Amenities" />
               {["Wi-Fi", "Kitchen", "Washer", "Air conditioning", "Pool"].map((name) => (
                 <Checkbox key={name} label={name} checked={amenities.includes(name)} onChange={() => amenity(name)} />
               ))}
@@ -114,7 +115,7 @@ function StaysDemo() {
           </div>
         }
       />
-      <p style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }} aria-live="polite">{`${results} stays`}</p>
+      <p style={{ margin: 0 }} aria-live="polite">{`${results} stays`}</p>
     </div>
   );
 }

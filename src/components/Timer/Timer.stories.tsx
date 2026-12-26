@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { LocaleProvider } from "../../lib/localeProvider";
+import { LocaleProvider as PortugueseProvider } from "../../locales/pt";
+import { LocaleProvider as SpanishProvider } from "../../locales/es";
 import { Timer } from "./Timer";
 
 const meta = {
@@ -57,15 +58,13 @@ export const Idiomas: Story = {
   name: "Languages",
   render: () => (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <LocaleProvider locale="en">
-        <Timer label="Focus" mode="countdown" duration={25 * 60 * 1000} />
-      </LocaleProvider>
-      <LocaleProvider locale="pt-BR">
+      <Timer label="Focus" mode="countdown" duration={25 * 60 * 1000} />
+      <PortugueseProvider>
         <Timer label="Foco" mode="countdown" duration={25 * 60 * 1000} />
-      </LocaleProvider>
-      <LocaleProvider locale="es">
+      </PortugueseProvider>
+      <SpanishProvider>
         <Timer label="Enfoque" mode="countdown" duration={25 * 60 * 1000} />
-      </LocaleProvider>
+      </SpanishProvider>
     </div>
   ),
 };

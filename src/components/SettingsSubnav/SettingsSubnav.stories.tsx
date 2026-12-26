@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
+import { Card } from "../Card/Card";
 import { SettingsSubnav } from "./SettingsSubnav";
 import type { SettingsSubnavGroup } from "./SettingsSubnav";
 
@@ -102,9 +103,9 @@ export const Flat: Story = {
     activeHref: "#general",
   },
   render: (args) => (
-    <div style={{ width: 200, padding: 16, background: "var(--surface-2)", borderRadius: 8 }}>
+    <Card padding="sm" style={{ width: 200 }}>
       <SettingsSubnav {...args} />
-    </div>
+    </Card>
   ),
 };
 
@@ -119,9 +120,9 @@ export const ComIcones: Story = {
     activeHref: "#account",
   },
   render: (args) => (
-    <div style={{ width: 220, padding: 16, background: "var(--surface-2)", borderRadius: 8 }}>
+    <Card padding="sm" style={{ width: 220 }}>
       <SettingsSubnav {...args} />
-    </div>
+    </Card>
   ),
 };
 
@@ -135,7 +136,7 @@ export const RenderLinkInjetado: Story = {
     const [active, setActive] = useState("#account");
     return (
       <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
-        <div style={{ width: 220, padding: 16, background: "var(--surface-2)", borderRadius: 8 }}>
+        <Card padding="sm" style={{ width: 220 }}>
           <SettingsSubnav
             {...args}
             activeHref={active}
@@ -149,8 +150,8 @@ export const RenderLinkInjetado: Story = {
               />
             )}
           />
-        </div>
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-2)" }}>
+        </Card>
+        <code>
           current route: {active}
         </code>
       </div>

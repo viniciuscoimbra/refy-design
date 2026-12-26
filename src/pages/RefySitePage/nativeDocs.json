@@ -3019,10 +3019,22 @@
         "onlyMobile": false
       },
       {
+        "name": "defaultSelectedKeys",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultSort",
+        "type": "DataGridSort | null",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "maxHeight",
@@ -3043,8 +3055,38 @@
         "onlyMobile": false
       },
       {
+        "name": "onSelectionChange",
+        "type": "(keys: string[]) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onSortChange",
+        "type": "(sort: DataGridSort | null) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "readOnly",
         "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "selectable",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "selectedKeys",
+        "type": "string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "sort",
+        "type": "DataGridSort | null",
         "required": false,
         "onlyMobile": false
       },
@@ -3055,7 +3097,10 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [],
+    "onlyWeb": [
+      "onColumnResize",
+      "resizableColumns"
+    ],
     "valuesDiffer": [],
     "example": "<DataGrid\n  label=\"Estoque\"\n  stickyFirstColumn\n  maxHeight={300}\n  getRowId={(row) => row.id}\n  columns={[\n    { key: \"name\", header: \"Produto\", required: true, width: 150 },\n    { key: \"kind\", header: \"Categoria\", type: \"select\", options: [{ value: \"luz\", label: \"Iluminação\" }, { value: \"movel\", label: \"Móveis\" }, { value: \"tecido\", label: \"Tecidos\" }] },\n    { key: \"price\", header: \"Preço\", type: \"number\", format: { style: \"currency\", currency: \"BRL\" }, validate: (v) => (typeof v === \"number\" && v < 0 ? \"O preço não pode ser negativo.\" : undefined) },\n    { key: \"active\", header: \"Ativo\", type: \"checkbox\", width: 80 },\n    { key: \"restock\", header: \"Reposição\", type: \"date\" },\n    { key: \"sku\", header: \"SKU\", readOnly: true, width: 100 },\n  ]}\n  rows={[\n    { id: \"1\", name: \"Luminária de mesa\", kind: \"luz\", price: 189.9, active: true, restock: \"2027-03-20\", sku: \"LMP-01\" },\n    { id: \"2\", name: \"Prateleira de carvalho\", kind: \"movel\", price: 420, active: true, restock: null, sku: \"SHF-02\" },\n    { id: \"3\", name: \"Tapete de lã\", kind: \"tecido\", price: 690, active: false, restock: \"2027-04-02\", sku: \"RUG-03\" },\n  ]}\n/>",
     "section": "DataGrid"
@@ -3098,7 +3143,7 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "max",
@@ -4518,7 +4563,7 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "maxTotal",
@@ -5163,7 +5208,7 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "maxInstallments",
@@ -6078,7 +6123,7 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "onCopy",
@@ -6208,7 +6253,7 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "mask",
@@ -6949,7 +6994,7 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "max",
@@ -8544,7 +8589,7 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "onChange",
@@ -12609,7 +12654,7 @@
         "name": "locale",
         "type": "string",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "now",

@@ -31,10 +31,20 @@ export interface DataGridColumn<Row = Record<string, unknown>> {
   readOnly?: boolean;
   /** An empty value is an error. */
   required?: boolean;
-  /** Number format of a `number` column, in the page locale, e.g. `{ style: "currency", currency: "USD" }`. */
+  /** Number format of a `number` column, in the `locale`, e.g. `{ style: "currency", currency: "USD" }`. */
   format?: Intl.NumberFormatOptions;
   /** Checks a value before it is saved. Return the error message, or nothing when it is valid. */
   validate?: (value: DataGridCellValue, row: Row) => string | null | undefined;
+  /** The header sorts the rows: ascending, descending, then back to the original order. */
+  sortable?: boolean;
+}
+
+/** Column and direction the rows are sorted by. */
+export interface DataGridSort {
+  /** Key of the sorted column. */
+  columnKey: string;
+  /** Direction, with the names of `aria-sort`. */
+  direction: "ascending" | "descending";
 }
 
 /** One cell that changed, as `onRowsChange` and `onCellChange` report it. */
@@ -51,6 +61,8 @@ export interface DataGridCellChange {
 
 /** Props for the DataGrid component. */
 export interface DataGridCoreProps<Row = Record<string, unknown>> {
+  /** Language and region the component formats dates and amounts with, such as "en-US", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is "pt-BR", the texts are in Portuguese and the number counters keep their own format. On the web, the date editor is the browser's own field, shown in the browser's language. */
+  locale?: string;
   /** Accessible name of the grid, e.g. "Inventory". */
   label: string;
   /** Columns, in order. */
@@ -69,4 +81,21 @@ export interface DataGridCoreProps<Row = Record<string, unknown>> {
   stickyFirstColumn?: boolean;
   /** Height after which the rows scroll under the fixed header, e.g. 320 or "50vh". */
   maxHeight?: number | string;
+  /**
+   * Sort in controlled mode; `null` keeps the original order. The order is taken when the sort
+   * changes: editing a cell of the sorted column does not move its row.
+   */
+  sort?: DataGridSort | null;
+  /** Sort at the start, in uncontrolled mode. */
+  defaultSort?: DataGridSort | null;
+  /** Called with the new sort, or `null` when it goes back to the original order. */
+  onSortChange?: (sort: DataGridSort | null) => void;
+  /** Adds a checkbox at the start of each row and one in the header that checks every row. */
+  selectable?: boolean;
+  /** Ids (`getRowId`) of the checked rows, in controlled mode. */
+  selectedKeys?: string[];
+  /** Rows checked at the start, in uncontrolled mode. */
+  defaultSelectedKeys?: string[];
+  /** Called with the checked ids on every change. */
+  onSelectionChange?: (keys: string[]) => void;
 }

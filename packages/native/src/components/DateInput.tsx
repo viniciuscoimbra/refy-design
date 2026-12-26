@@ -10,8 +10,6 @@ import type { DateDigits, DateField } from "../pure/dateParts";
 
 export type { DateInputProblem };
 export interface DateInputProps extends DateInputCoreProps, Omit<ViewProps, "children"> {
-  /** Ordem dos campos; padrão a do português (dia, mês, ano). */
-  locale?: string;
 }
 
 const names: Record<DateField, string> = { day: "Dia", month: "Mês", year: "Ano" };

@@ -13,8 +13,6 @@ import { Popover } from "./Popover";
 export type { GuestCategory, GuestCategoryId, GuestCounts };
 
 export interface GuestPickerProps extends GuestPickerCoreProps, Omit<ViewProps, "children"> {
-  /** Só no nativo: idioma dos números e do plural (Intl). Os textos são fixos em português. Padrão "pt-BR". */
-  locale?: string;
 }
 
 type Forms = { one: string; other: string };

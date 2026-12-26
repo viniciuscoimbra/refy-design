@@ -52,7 +52,7 @@ const body = (
 
 const footer = (close?: () => void) => (
   <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", alignItems: "center" }}>
-    <span style={{ marginRight: "auto", color: "var(--ink-3)", fontFamily: "var(--font-mono)", fontSize: 11 }}>
+    <span style={{ marginRight: "auto" }}>
       12 items · Esc to cancel
     </span>
     <Button variant="ghost" onClick={close}>Cancel</Button>

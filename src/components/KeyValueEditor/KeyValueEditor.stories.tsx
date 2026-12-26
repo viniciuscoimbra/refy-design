@@ -47,7 +47,7 @@ function ControlledDemo() {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)" }}>
       <KeyValueEditor label="Build variables" value={pairs} onChange={setPairs} maskValues={false} allowExport />
-      <pre style={{ margin: 0, padding: "var(--space-3)", background: "var(--surface-2)", borderRadius: "var(--radius-default)", fontFamily: "var(--font-mono)", fontSize: "var(--text-xs)", color: "var(--ink-1)" }}>
+      <pre style={{ margin: 0 }}>
         {pairs.map((p) => `${p.key}=${p.value}`).join("\n")}
       </pre>
     </div>

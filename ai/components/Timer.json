@@ -250,7 +250,7 @@
       "id": "Idiomas",
       "label": "Languages",
       "description": "",
-      "code": "import { LocaleProvider } from '@refy-design/web';\nimport { Timer } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <LocaleProvider locale=\"en\">\n        <Timer label=\"Focus\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      </LocaleProvider>\n      <LocaleProvider locale=\"pt-BR\">\n        <Timer label=\"Foco\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      </LocaleProvider>\n      <LocaleProvider locale=\"es\">\n        <Timer label=\"Enfoque\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      </LocaleProvider>\n    </div>\n  );\n}"
+      "code": "import { Timer } from '@refy-design/web';\nimport { LocaleProvider as SpanishProvider } from '@refy-design/web/locales/es';\nimport { LocaleProvider as PortugueseProvider } from '@refy-design/web/locales/pt';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-4)' }}>\n      <Timer label=\"Focus\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      <PortugueseProvider>\n        <Timer label=\"Foco\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      </PortugueseProvider>\n      <SpanishProvider>\n        <Timer label=\"Enfoque\" mode=\"countdown\" duration={25 * 60 * 1000} />\n      </SpanishProvider>\n    </div>\n  );\n}"
     }
   ],
   "tokens": [],

@@ -20,3 +20,7 @@ dist-site*/
 !.dev.vars.example
 /release/
 .claude/worktrees/
+
+# Relatório do `--contract`: o npm run check o regrava com o hash de src, scripts e tests, então
+# mudava em quase todo PR, ninguém o lê e o docs-sync reprovava quem esquecia de registrá-lo.
+docs/evidence/refy-site/current/contract-report.json

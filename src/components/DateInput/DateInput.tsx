@@ -3,7 +3,7 @@ import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import type { ClipboardEvent, HTMLAttributes, KeyboardEvent } from "react";
 import type { DateInputCoreProps, DateInputProblem } from "../../contracts/date-input";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import field from "../Input/Field.module.css";
 import { LENGTH, check, clean, fieldOrder, fromIso, fromPaste, ready } from "./dateParts";
@@ -20,8 +20,17 @@ export interface DateInputProps extends DateInputCoreProps, Omit<HTMLAttributes<
  * Pula sozinho para o próximo campo, aceita colar a data inteira e confere data que existe, mínimo
  * e máximo, com o motivo escrito. O erro só aparece com o ano completo ou ao sair do campo.
  */
-export const DateInput = forwardRef<HTMLDivElement, DateInputProps>(function DateInput(
-  { label, value, defaultValue, onChange, min, max, required, disabled, hint, error, className, id, ...rest },
+export const DateInput = forwardRef<HTMLDivElement, DateInputProps>(function DateInput(props, ref) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <DateInputScoped {...props} ref={ref} />
+    </LocaleOverride>
+  );
+});
+
+/** O corpo do DateInput, já dentro do idioma da prop `locale`. */
+const DateInputScoped = forwardRef<HTMLDivElement, DateInputProps>(function DateInputScoped(
+  { locale: _locale, label, value, defaultValue, onChange, min, max, required, disabled, hint, error, className, id, ...rest },
   ref,
 ) {
   const m = useComponentMessages("dateInput", enMessages.dateInput);

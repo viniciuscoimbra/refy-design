@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useId, useState } from "react";
 import { TableOfContents } from "./TableOfContents";
+import { Card } from "../Card/Card";
+import { SectionHeader } from "../SectionHeader/SectionHeader";
 import type { TableOfContentsProps } from "./TableOfContents";
 
 const SECTIONS = [
@@ -95,6 +97,7 @@ function ContentsDemo({
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   const [active, setActive] = useState(`${prefix}-senha`);
   return (
+    <Card padding="none">
     <div
       ref={setScroller}
       data-testid="toc-scroller"
@@ -103,11 +106,8 @@ function ContentsDemo({
         overflowY: "auto",
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
-        gap: 32,
-        border: "1px solid var(--line)",
-        borderRadius: "var(--radius-default)",
+        gap: "var(--space-7)",
         padding: "0 var(--space-6)",
-        background: "var(--surface)",
       }}
     >
       <div>
@@ -117,21 +117,12 @@ function ContentsDemo({
             id={item.id}
             style={{ minHeight: 340, paddingTop: 24 }}
           >
-            <h2
-              style={{
-                fontFamily: "var(--font-heading)",
-                color: "var(--ink-1)",
-              }}
-            >
-              {item.label}
-            </h2>
-            <p style={{ color: "var(--ink-2)", lineHeight: 1.6 }}>
+            <SectionHeader title={item.label} />
+            <p>
               {SECTIONS.find((section) => section.id === items[index].id)
                 ?.body ?? `Content of the ${item.label} section.`}
             </p>
-            <p style={{ color: "var(--ink-3)" }}>
-              Scroll this panel or select an item in the outline.
-            </p>
+            <p>Scroll this panel or select an item in the outline.</p>
           </section>
         ))}
       </div>
@@ -157,13 +148,14 @@ function ContentsDemo({
           onActiveChange={controlled ? setActive : props.onActiveChange}
         />
         {controlled && (
-          <p role="status" style={{ color: "var(--ink-2)" }}>
+          <p role="status">
             Current section:{" "}
             {localItems.find((item) => item.id === active)?.label ?? "None"}
           </p>
         )}
       </div>
     </div>
+    </Card>
   );
 }
 export const Playground: Story = {
@@ -209,15 +201,17 @@ const categories = [
 function RowDemo() {
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
   return (
-    <div ref={setRoot} style={{ width: "min(360px, 100%)", height: 420, overflowY: "auto", border: "1px solid var(--line-soft)", borderRadius: "var(--radius-md)" }}>
+    <Card padding="none" style={{ width: "min(360px, 100%)" }}>
+    <div ref={setRoot} style={{ height: 420, overflowY: "auto" }}>
       <TableOfContents items={categories} label="Categories" orientation="horizontal" sticky root={root} rootMargin="-48px 0px -60% 0px" />
       {categories.map((item) => (
         <section key={item.id} id={item.id} style={{ padding: "var(--space-4)", minHeight: 260, scrollMarginBlockStart: 48 }}>
-          <h3 style={{ margin: 0 }}>{item.label}</h3>
-          <p style={{ color: "var(--ink-2)" }}>Dishes of this category.</p>
+          <SectionHeader title={item.label} />
+          <p>Dishes of this category.</p>
         </section>
       ))}
     </div>
+    </Card>
   );
 }
 /** `orientation="horizontal"`: one row that scrolls sideways and sticks to the top, as the category bar of a menu on a phone. */

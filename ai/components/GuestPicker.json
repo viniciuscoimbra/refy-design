@@ -50,6 +50,12 @@
       "name": "GuestPicker",
       "props": [
         {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Language and region the component formats dates and amounts with, such as \"en-US\", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is \"pt-BR\", the texts are in Portuguese and the number counters keep their own format."
+        },
+        {
           "name": "label",
           "type": "string | undefined",
           "required": false,
@@ -256,7 +262,7 @@
       "id": "Controlado",
       "label": "Controlled",
       "description": "Controlled from zero: adding a child, an infant or a pet adds an adult too.",
-      "code": "import type { GuestCounts } from '@refy-design/web';\nimport { GuestPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ControlledExample() {\n  const [guests, setGuests] = useState<GuestCounts>({\n    adults: 0,\n    children: 0,\n    infants: 0,\n    pets: 0,\n  });\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <GuestPicker\n        label=\"Guests\"\n        categories={[{ id: 'adults', min: 0 }, 'children', 'infants', 'pets']}\n        value={guests}\n        onChange={setGuests}\n      />\n      <p\n        role=\"status\"\n        style={{ margin: 0, color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}\n      >\n        {`Adults ${guests.adults ?? 0} · children ${guests.children ?? 0} · infants ${guests.infants ?? 0} · pets ${guests.pets ?? 0}`}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledExample />;\n}"
+      "code": "import type { GuestCounts } from '@refy-design/web';\nimport { GuestPicker } from '@refy-design/web';\nimport { useState } from 'react';\nfunction ControlledExample() {\n  const [guests, setGuests] = useState<GuestCounts>({\n    adults: 0,\n    children: 0,\n    infants: 0,\n    pets: 0,\n  });\n  return (\n    <div style={{ display: 'grid', gap: 'var(--space-3)' }}>\n      <GuestPicker\n        label=\"Guests\"\n        categories={[{ id: 'adults', min: 0 }, 'children', 'infants', 'pets']}\n        value={guests}\n        onChange={setGuests}\n      />\n      <p role=\"status\" style={{ margin: 0 }}>\n        {`Adults ${guests.adults ?? 0} · children ${guests.children ?? 0} · infants ${guests.infants ?? 0} · pets ${guests.pets ?? 0}`}\n      </p>\n    </div>\n  );\n}\nexport function Example() {\n  return <ControlledExample />;\n}"
     },
     {
       "id": "Localizado",

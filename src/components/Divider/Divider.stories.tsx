@@ -67,7 +67,7 @@ export const Espacamentos: Story = {
     <div style={{ maxWidth: 420 }}>
       {(["none", "sm", "md", "lg"] as const).map((spacing) => (
         <div key={spacing}>
-          <code style={{ fontSize: "var(--text-2xs)" }}>spacing="{spacing}"</code>
+          <code>spacing="{spacing}"</code>
           <Divider spacing={spacing} />
         </div>
       ))}

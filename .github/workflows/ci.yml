@@ -187,6 +187,9 @@ jobs:
         run: node --test tests/issue-loop.test.mjs
       - run: npm run build-storybook
       - run: npm pack --dry-run
+      # O Worker do MCP remoto cresce a cada versão (catálogo e versão anterior vão dentro dele):
+      # monta aqui, com o dist do check, e reprova acima do orçamento em vez de na publicação.
+      - run: node workers/mcp/build.mjs --check
   browser-mac:
     name: browser
     needs: scope

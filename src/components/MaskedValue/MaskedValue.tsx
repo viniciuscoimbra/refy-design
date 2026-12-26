@@ -3,7 +3,7 @@ import { createContext, forwardRef, useCallback, useContext, useMemo, useState }
 import type { HTMLAttributes } from "react";
 import type { MaskedValueCoreProps, MaskedValueGroupCoreProps, MaskedValueSize } from "../../contracts/masked-value";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import { formatMaskedValue } from "./format";
 import styles from "./MaskedValue.module.css";
@@ -50,8 +50,17 @@ function EyeButton({ name, visible, onToggle, size }: { name: string; visible: b
  * ("Mostrar saldo") e `aria-pressed`, como o do PasswordInput. A largura não pula: a máscara e uma
  * sombra do valor com algarismos zerados ocupam a mesma célula, em dígitos tabulares.
  */
-export const MaskedValue = forwardRef<HTMLSpanElement, MaskedValueProps>(function MaskedValue(
-  {
+export const MaskedValue = forwardRef<HTMLSpanElement, MaskedValueProps>(function MaskedValue(props, ref) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <MaskedValueScoped {...props} ref={ref} />
+    </LocaleOverride>
+  );
+});
+
+/** O corpo do MaskedValue, já dentro do idioma da prop `locale`. */
+const MaskedValueScoped = forwardRef<HTMLSpanElement, MaskedValueProps>(function MaskedValueScoped(
+  { locale: _locale,
     value,
     currency,
     formatOptions,

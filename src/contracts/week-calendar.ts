@@ -44,9 +44,11 @@ export interface WeekCalendarSlot {
 
 /** Props for the WeekCalendar component. */
 export interface WeekCalendarCoreProps {
+  /** Language and region the component formats dates and amounts with, such as "en-US", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is "pt-BR", the texts are in Portuguese and the number counters keep their own format. */
+  locale?: string;
   /** Events to show. Update them in `onEventChange`; otherwise a moved event goes back. */
   events: WeekCalendarEvent[];
-  /** First day shown. Default the start of the current week in the page locale. */
+  /** First day shown. On the web, default the start of the current week in the `locale`; on mobile, the Monday of the current week. */
   weekStart?: WeekCalendarDate;
   /** How many days to show from `weekStart`. Default 7. */
   dayCount?: number;

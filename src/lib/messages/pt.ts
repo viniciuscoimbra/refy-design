@@ -127,6 +127,12 @@ dataGrid: {
   copied: (n: number) => `${n} ${n === 1 ? "célula copiada" : "células copiadas"}`,
   pasted: (n: number, skipped: number) => `${n} ${n === 1 ? "célula colada" : "células coladas"}${skipped ? `, ${skipped} ${skipped === 1 ? "ignorada" : "ignoradas"} (somente leitura ou inválidas)` : ""}`,
   cleared: (n: number) => `${n} ${n === 1 ? "célula limpa" : "células limpas"}`,
+  sorted: (column: string, direction: "ascending" | "descending") => `Ordenado por ${column}, ${direction === "ascending" ? "crescente" : "decrescente"}`,
+  unsorted: "Ordem original",
+  selectAll: "Selecionar todas as linhas",
+  selectRow: (row: number) => `Selecionar linha ${row}`,
+  rowsSelected: (n: number) => `${n} ${n === 1 ? "linha selecionada" : "linhas selecionadas"}`,
+  resize: (column: string) => `Redimensionar ${column}`,
 },
 propertyPicker: {
   label: "Propriedades",

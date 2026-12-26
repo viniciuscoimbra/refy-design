@@ -1167,6 +1167,12 @@ export const dataGrid = {
   copied: (n: number) => `${n} ${n === 1 ? "cell" : "cells"} copied`,
   pasted: (n: number, skipped: number) => `${n} ${n === 1 ? "cell" : "cells"} pasted${skipped ? `, ${skipped} skipped (read-only or not valid)` : ""}`,
   cleared: (n: number) => `${n} ${n === 1 ? "cell" : "cells"} cleared`,
+  sorted: (column: string, direction: "ascending" | "descending") => `Sorted by ${column}, ${direction}`,
+  unsorted: "Original order",
+  selectAll: "Select all rows",
+  selectRow: (row: number) => `Select row ${row}`,
+  rowsSelected: (n: number) => `${n} ${n === 1 ? "row" : "rows"} selected`,
+  resize: (column: string) => `Resize ${column}`,
 };
 export const propertyPicker = {
   label: "Properties",

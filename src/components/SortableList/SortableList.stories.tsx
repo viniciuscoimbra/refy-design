@@ -48,7 +48,7 @@ function PlaylistDemo() {
           setLast(`Moved from ${move.from + 1} to ${move.to + 1}.`);
         }}
       />
-      <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--ink-2)" }}>{last}</p>
+      <p style={{ margin: 0 }}>{last}</p>
     </div>
   );
 }

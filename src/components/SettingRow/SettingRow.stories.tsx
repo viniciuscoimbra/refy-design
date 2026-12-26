@@ -232,13 +232,13 @@ export const AtividadeRecente: Story = {
           leading={<Avatar initials="JM" size="sm" />}
           title="Analysis · example.com/projects/aurora"
           meta="João Mendes · 2h ago · Aurora project"
-          actions={<span style={{ fontFamily: "var(--font-mono)", fontSize: 11 }}>−100 cr.</span>}
+          actions={<span>−100 cr.</span>}
         />
         <SettingRow
           leading={<Avatar initials="MC" size="sm" />}
           title="Deep synthesis · example.com/project-b/korean-skincare"
           meta="Marina Costa · 5h ago · Horizon project"
-          actions={<span style={{ fontFamily: "var(--font-mono)", fontSize: 11 }}>−300 cr.</span>}
+          actions={<span>−300 cr.</span>}
         />
       </SettingRowGroup>
     </Card>

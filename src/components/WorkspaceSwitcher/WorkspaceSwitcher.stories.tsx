@@ -60,7 +60,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <WorkspaceSwitcher {...args} value={id} onChange={(w) => setId(w.id)} />
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>{id}</code>
+        <code>{id}</code>
       </div>
     );
   },

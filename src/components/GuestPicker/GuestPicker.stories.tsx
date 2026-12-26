@@ -42,7 +42,7 @@ function ControlledExample() {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)" }}>
       <GuestPicker label="Guests" categories={[{ id: "adults", min: 0 }, "children", "infants", "pets"]} value={guests} onChange={setGuests} />
-      <p role="status" style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>
+      <p role="status" style={{ margin: 0 }}>
         {`Adults ${guests.adults ?? 0} · children ${guests.children ?? 0} · infants ${guests.infants ?? 0} · pets ${guests.pets ?? 0}`}
       </p>
     </div>

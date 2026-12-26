@@ -51,6 +51,8 @@ export type PropertyPickerValue = string | string[] | null;
 
 /** Props for the PropertyPicker component. */
 export interface PropertyPickerCoreProps {
+  /** Language and region the component formats dates and amounts with, such as "en-US", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is "pt-BR", the texts are in Portuguese and the number counters keep their own format. The day numbers of the calendar are not formatted. */
+  locale?: string;
   /** The properties, in order. */
   properties: PropertyPickerProperty[];
   /** Values by property id (controlled). */

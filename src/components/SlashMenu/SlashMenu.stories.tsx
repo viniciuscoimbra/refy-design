@@ -33,7 +33,7 @@ function WithLog(props: Partial<React.ComponentProps<typeof SlashMenu>>) {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)" }}>
       <SlashMenu label="Notes" items={items} {...props} onSelect={(item) => setLast(item.label)} />
-      <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--ink-2)" }} data-last-choice="">
+      <p style={{ margin: 0 }} data-last-choice="">
         Last block: {last ?? "none"}
       </p>
     </div>
@@ -81,7 +81,7 @@ export const Controlado: Story = {
     return (
       <div style={{ display: "grid", gap: "var(--space-3)" }}>
         <SlashMenu {...args} value={text} onChange={setText} />
-        <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--ink-2)" }}>{text.length} characters</p>
+        <p style={{ margin: 0 }}>{text.length} characters</p>
       </div>
     );
   },

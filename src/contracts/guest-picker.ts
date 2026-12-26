@@ -30,6 +30,8 @@ export interface GuestCategory {
 
 /** Props for the GuestPicker component. */
 export interface GuestPickerCoreProps {
+  /** Language and region the component formats dates and amounts with, such as "en-US", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is "pt-BR", the texts are in Portuguese and the number counters keep their own format. */
+  locale?: string;
   /** Name shown above the button and read with the summary. Default from the locale messages ("Guests"). */
   label?: string;
   /** Counts of each kind. Use with `onChange`. */

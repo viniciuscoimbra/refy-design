@@ -14,8 +14,6 @@ export { modifierMode, modifiersPrice, groupPrice, validateModifiers, requiredFi
 export type { ModifierIssue } from "../pure/modifiers";
 
 export interface ModifierGroupProps extends ModifierGroupCoreProps, Omit<ViewProps, "children" | "id"> {
-  /** Só no nativo: idioma dos preços (Intl). Os textos são fixos em português, como na web em pt-BR. Padrão "pt-BR". */
-  locale?: string;
 }
 
 /** "Obrigatório · escolha 1", "Escolha até 2 · 1 grátis": os mesmos textos da web em português. */

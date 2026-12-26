@@ -226,10 +226,7 @@
   ],
   "tokens": [],
   "maturity": {
-    "state": "experimental",
-    "gaps": [
-      "O teste de IA não passou 9 de 9 no modelo forte"
-    ]
+    "state": "estavel"
   },
   "aiTests": {
     "prompts": [
@@ -237,6 +234,60 @@
       "A profile header: avatar and name on the left, an Edit button on the right, and below it a row of skill tags that wraps on a narrow screen.",
       "A notification settings page with three groups of switches, with more space between the groups than between the switches inside a group."
     ],
-    "runs": []
+    "runs": [
+      {
+        "date": "2026-12-26",
+        "version": "1.33.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Blind round: nine new requests, three per session, written before running and never shown in the catalog, the site or the repository. Every screen used Stack",
+        "prompts": [
+          "A checkout summary card: item lines one under the other, each with the name on the left and the price on the right, and a Pay button at the bottom.",
+          "A team members page: a title row with an Invite button pushed to the right, and below it a list of people with avatar, name and role.",
+          "A filter bar above a product list: three filter chips that wrap to a second line on small screens and a Clear all button.",
+          "A login page with email and password fields stacked, a Remember me checkbox, and a Sign in button that fills the width.",
+          "An article page: title, author line with date, then three paragraphs with comfortable space between them, and share buttons in a row at the end.",
+          "A pricing section with three plan cards side by side, each with name, price, a short list of features and a Choose button.",
+          "A support contact page: a short intro, then two groups (phone and email) with more space between the groups than inside each group.",
+          "An empty inbox screen centered on the page: an icon, a short message and a Compose button below it.",
+          "A step of a wizard: a heading, a group of radio options one below the other, and Back and Next buttons at the bottom, Next on the right."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-26",
+        "version": "1.33.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Same nine requests. One session copied the import line of the LocaleProvider card, which showed only the three-language provider. The card now leads with the one-language import",
+        "prompts": [
+          "A checkout summary card: item lines one under the other, each with the name on the left and the price on the right, and a Pay button at the bottom.",
+          "A team members page: a title row with an Invite button pushed to the right, and below it a list of people with avatar, name and role.",
+          "A filter bar above a product list: three filter chips that wrap to a second line on small screens and a Clear all button.",
+          "A login page with email and password fields stacked, a Remember me checkbox, and a Sign in button that fills the width.",
+          "An article page: title, author line with date, then three paragraphs with comfortable space between them, and share buttons in a row at the end.",
+          "A pricing section with three plan cards side by side, each with name, price, a short list of features and a Choose button.",
+          "A support contact page: a short intro, then two groups (phone and email) with more space between the groups than inside each group.",
+          "An empty inbox screen centered on the page: an icon, a short message and a Compose button below it.",
+          "A step of a wizard: a heading, a group of radio options one below the other, and Back and Next buttons at the bottom, Next on the right."
+        ],
+        "passed": 6,
+        "total": 9,
+        "otherFamily": 1,
+        "errors": [
+          {
+            "text": "LocaleProvider imported from @refy-design/web with a fixed locale, which ships three dictionaries",
+            "count": 3
+          },
+          {
+            "text": "style passed to ChipGroup, which has no style prop",
+            "count": 1
+          }
+        ]
+      }
+    ]
   }
 }

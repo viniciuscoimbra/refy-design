@@ -138,7 +138,9 @@ test("InlineEdit: onConfirm com Promise mostra Salvando…, a falha mantém o ca
   await expect(page.getByRole("status")).toHaveText("Saved");
   await expect(page.getByText("Saved value: Weekly sync", { exact: true })).toBeVisible();
   // Falha: o campo continua aberto, com o texto digitado e o erro anunciado.
-  await page.getByRole("checkbox", { name: "Make the next save fail" }).check();
+  // O Checkbox do refy esconde o input nativo atrás da caixa desenhada: o clique vai no rótulo, como o de uma pessoa.
+  await page.getByText("Make the next save fail", { exact: true }).click();
+  await expect(page.getByRole("checkbox", { name: "Make the next save fail" })).toBeChecked();
   await page.getByRole("button", { name: "Edit title: Weekly sync" }).click();
   await field.fill("Weekly sync, part two");
   await page.keyboard.press("Enter");

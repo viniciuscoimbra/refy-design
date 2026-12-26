@@ -3,7 +3,9 @@ import { useState } from "react";
 import { useCommandShortcut } from "../../_demo/shortcuts";
 import { AppShell } from "./AppShell";
 import { BottomNav } from "../BottomNav";
-import { Card } from "../Card";
+import { Card, CardHeader } from "../Card";
+import { PageHeader } from "../PageHeader/PageHeader";
+import { Stat } from "../Stat/Stat";
 import { Button } from "../Button";
 import { Command, type CommandItem } from "../Command";
 import { HelpMenu } from "../HelpMenu";
@@ -160,146 +162,35 @@ export const Completo: Story = { name: "Complete",
             ),
           }}
         >
-          <p
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 10,
-              textTransform: "uppercase",
-              letterSpacing: ".16em",
-              color: "var(--ink-3)",
-              margin: "0 0 8px",
-            }}
-          >
-            Organization · Horizon team
-          </p>
-          <h1
-            style={{
-              fontFamily: "var(--font-headline)",
-              fontSize: 30,
-              fontWeight: 700,
-              letterSpacing: "-.025em",
-              color: "var(--ink-1)",
-              margin: "0 0 20px",
-            }}
-          >
-            {activeLabel}
-          </h1>
+          <PageHeader eyebrow="Organization · Horizon team" title={activeLabel} />
           <div
             style={{
               display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
-              gap: 14,
-              marginBottom: 20,
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+              gap: "var(--space-4)",
+              marginBottom: "var(--space-5)",
             }}
           >
             <Card>
-              <div
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  textTransform: "uppercase",
-                  letterSpacing: ".12em",
-                  color: "var(--ink-3)",
-                }}
-              >
-                Active clients
-              </div>
-              <div
-                style={{
-                  fontFamily: "var(--font-headline)",
-                  fontSize: 26,
-                  fontWeight: 600,
-                  color: "var(--ink-1)",
-                  marginTop: 6,
-                }}
-              >
-                128
-              </div>
+              <Stat label="Active clients" value="128" />
             </Card>
             <Card>
-              <div
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  textTransform: "uppercase",
-                  letterSpacing: ".12em",
-                  color: "var(--ink-3)",
-                }}
-              >
-                Activity · week
-              </div>
-              <div
-                style={{
-                  fontFamily: "var(--font-headline)",
-                  fontSize: 26,
-                  fontWeight: 600,
-                  color: "var(--ink-1)",
-                  marginTop: 6,
-                }}
-              >
-                24
-              </div>
+              <Stat label="Activity · week" value="24" />
             </Card>
             <Card>
-              <div
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  textTransform: "uppercase",
-                  letterSpacing: ".12em",
-                  color: "var(--ink-3)",
-                }}
-              >
-                Active content
-              </div>
-              <div
-                style={{
-                  fontFamily: "var(--font-headline)",
-                  fontSize: 26,
-                  fontWeight: 600,
-                  color: "var(--ink-1)",
-                  marginTop: 6,
-                }}
-              >
-                386
-              </div>
+              <Stat label="Active content" value="386" />
             </Card>
           </div>
           <Card>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 16,
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    fontWeight: 600,
-                    color: "var(--ink-1)",
-                    fontSize: 14,
-                  }}
-                >
-                  New client
-                </div>
-                <div
-                  style={{
-                    fontSize: 12.5,
-                    color: "var(--ink-3)",
-                    marginTop: 2,
-                  }}
-                >
-                  Add content and organize your projects.
-                </div>
-              </div>
-              <Button variant="primary" leadingIcon={Icons.plus}>
-                Add person
-              </Button>
-            </div>
+            <CardHeader
+              title="New client"
+              description="Add content and organize your projects."
+              action={
+                <Button variant="primary" leadingIcon={Icons.plus}>
+                  Add person
+                </Button>
+              }
+            />
           </Card>
         </AppShell>
         <Command
@@ -318,7 +209,7 @@ export const BarraInferiorNoCelular: Story = {
   render: () => {
     const [tab, setTab] = useState("home");
     return (
-      <div style={{ width: "min(100%, 390px)", height: 560, overflow: "auto", border: "1px solid var(--line)", borderRadius: "var(--radius-lg)" }}>
+      <Card padding="none" style={{ width: "min(100%, 390px)", height: 560, overflow: "auto" }}>
         <AppShell
           sidebar={sidebar}
           topbar={{ composition: "plain", crumbs: [{ label: "Home" }] }}
@@ -326,7 +217,7 @@ export const BarraInferiorNoCelular: Story = {
         >
           <Card>Content of the {tab} tab.</Card>
         </AppShell>
-      </div>
+      </Card>
     );
   },
 };

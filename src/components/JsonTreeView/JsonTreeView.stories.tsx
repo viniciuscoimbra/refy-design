@@ -47,7 +47,7 @@ export const Escolha: Story = {
     return (
       <div style={{ display: "grid", gap: 12 }}>
         <JsonTreeView {...args} showPath={false} onSelect={(path, value) => setPicked({ path, value })} />
-        <p style={{ margin: 0, fontSize: 13 }}>{picked ? `${picked.path} = ${JSON.stringify(picked.value)}` : "Nothing chosen yet."}</p>
+        <p style={{ margin: 0 }}>{picked ? `${picked.path} = ${JSON.stringify(picked.value)}` : "Nothing chosen yet."}</p>
       </div>
     );
   },

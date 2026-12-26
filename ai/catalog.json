@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.33.0",
-  "sourceSha256": "dad1236a29da20e750577176518b7fc2150a7013502584082009d608edea13b3",
+  "packageVersion": "1.34.0",
+  "sourceSha256": "0db034bed59d4cdf7dcfa6467f8989b39a494e2f9a6eff64c78a05f53f535d69",
   "collections": [
     {
       "id": "core",
@@ -476,6 +476,7 @@
     "--critical-ink",
     "--critical-soft",
     "--danger",
+    "--data-grid-checked-background",
     "--data-grid-row-height",
     "--data-grid-selection-background",
     "--device-frame-bezel",
@@ -1418,8 +1419,8 @@
     },
     {
       "name": "LocaleProvider",
-      "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. This one ships en, pt and es, for switching languages on screen; a site in one language imports LocaleProvider from '@refy-design/web/locales/pt' or '/locales/es' and ships one dictionary (about 21 kB gzip less).",
-      "import": "import { LocaleProvider } from '@refy-design/web';",
+      "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. A site in one language imports it from '@refy-design/web/locales/pt' (or '/locales/es'): one dictionary, and `locale` is optional. Only a screen that switches language imports it from '@refy-design/web', with `locale` required: that one ships en, pt and es (about 21 kB gzip more), and refy check refuses it with a fixed locale.",
+      "import": "import { LocaleProvider } from '@refy-design/web/locales/pt';",
       "document": "providers.json"
     }
   ],
@@ -2290,7 +2291,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/DateInput.json"
     },
     {
@@ -3871,7 +3872,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/ModifierGroup.json"
     },
     {
@@ -4243,7 +4244,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/MaskedValue.json"
     },
     {
@@ -4341,7 +4342,7 @@
         "--weak-soft",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/LogViewer.json"
     },
     {
@@ -6159,7 +6160,10 @@
         "Keep the rows with `rows` and `onRowsChange`, which receives the new rows and the cells that changed in one call per edit, paste or clear; `onCellChange` reports each cell.",
         "Check values with `required` and `validate`, which returns the message; the editor stays open with the error, and invalid cells already in the data are marked and read with their message.",
         "Mark `readOnly` on columns people only read, such as an id; set `stickyFirstColumn` and `maxHeight` for long or wide grids.",
-        "Copy and paste use TSV, so a range goes to and from any spreadsheet; pasted values are read by the column type, and those that do not fit are skipped and counted."
+        "Copy and paste use TSV, so a range goes to and from any spreadsheet; pasted values are read by the column type, and those that do not fit are skipped and counted.",
+        "Mark `sortable` on columns people sort: the header sorts ascending, descending, then back to the original order; the order is kept by row id, so an edit does not move the row. Control it with `sort` and `onSortChange`.",
+        "Set `selectable` for actions on several rows: a checkbox starts each row and one in the header picks every row; the ids come in `onSelectionChange`.",
+        "Set `resizableColumns` when people need to read long text; the header edge drags or moves with the arrow keys, and `onColumnResize` gives the width to keep. Web only."
       ],
       "alternatives": [
         "Reading and sorting records without editing them: Table.",
@@ -6184,12 +6188,17 @@
           ]
         }
       },
-      "composition": [],
+      "composition": [
+        "Checkbox"
+      ],
       "hooks": [
         "--critical",
         "--critical-ink",
+        "--data-grid-checked-background",
         "--data-grid-row-height",
         "--data-grid-selection-background",
+        "--duration-fast",
+        "--ease-out",
         "--elev-3",
         "--font-body",
         "--ink-1",
@@ -6206,6 +6215,7 @@
         "--space-1",
         "--space-2",
         "--space-3",
+        "--space-4",
         "--surface",
         "--surface-2",
         "--surface-border-width",
@@ -6293,7 +6303,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/PropertyPicker.json"
     },
     {
@@ -6732,7 +6742,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/InstallmentPicker.json"
     },
     {
@@ -6808,7 +6818,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/GuestPicker.json"
     },
     {
@@ -6902,7 +6912,7 @@
         "--week-calendar-today-ink",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/WeekCalendar.json"
     },
     {
@@ -14041,7 +14051,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "Stack",
       "description": "Layout primitive that lines children up, vertically or horizontally, with the space between them from the theme scale.",
       "usage": [],

@@ -189,3 +189,53 @@ export function toTsv(matrix: string[][]) {
     .map((row) => row.map((field) => (/[\t\n"]/.test(field) ? `"${field.replace(/"/g, '""')}"` : field)).join("\t"))
     .join("\n");
 }
+
+/** Direção da ordem de uma coluna, com os nomes do `aria-sort`. */
+export type GridSortDirection = "ascending" | "descending";
+
+/**
+ * Compara dois valores de célula pelo tipo da coluna: número pelo valor, caixa com falso antes de
+ * verdadeiro, opção pelo texto que aparece, data pela data e texto no idioma, com "2" antes de "10".
+ * Vazio fica sempre no fim, nas duas direções.
+ */
+export function compareGridValues(a: DataGridCellValue | undefined, b: DataGridCellValue | undefined, column: GridColumnLike, locale: string, direction: GridSortDirection = "ascending") {
+  const emptyA = isEmptyGridValue(a) && (column.type ?? "text") !== "checkbox";
+  const emptyB = isEmptyGridValue(b) && (column.type ?? "text") !== "checkbox";
+  if (emptyA || emptyB) return emptyA === emptyB ? 0 : emptyA ? 1 : -1;
+  const factor = direction === "ascending" ? 1 : -1;
+  const type = column.type ?? "text";
+  if (type === "number" && typeof a === "number" && typeof b === "number") return (a - b) * factor;
+  if (type === "checkbox") return (Number(Boolean(a)) - Number(Boolean(b))) * factor;
+  const text = (value: DataGridCellValue | undefined) => (type === "select" ? column.options?.find((option) => option.value === value)?.label ?? String(value) : String(value));
+  if (type === "date") return text(a) < text(b) ? -factor : text(a) > text(b) ? factor : 0;
+  return text(a).localeCompare(text(b), locale, { numeric: true, sensitivity: "base" }) * factor;
+}
+
+/** Índices das linhas na ordem da coluna; empate mantém a ordem de chegada. */
+export function sortGridRows(values: (DataGridCellValue | undefined)[], column: GridColumnLike, locale: string, direction: GridSortDirection) {
+  return values
+    .map((value, index) => ({ value, index }))
+    .sort((x, y) => compareGridValues(x.value, y.value, column, locale, direction) || x.index - y.index)
+    .map((item) => item.index);
+}
+
+/**
+ * Ordem de exibição a partir de uma ordem guardada por id: as linhas que já tinham lugar ficam nele,
+ * as novas entram no fim na ordem em que chegaram e as que saíram somem. Assim editar uma célula da
+ * coluna ordenada não faz a linha pular.
+ */
+export function reconcileGridOrder(savedIds: string[], ids: string[]) {
+  const position = new Map(ids.map((id, index) => [id, index]));
+  const order: number[] = [];
+  const placed = new Set<number>();
+  for (const id of savedIds) {
+    const index = position.get(id);
+    if (index === undefined || placed.has(index)) continue;
+    order.push(index);
+    placed.add(index);
+  }
+  ids.forEach((_, index) => {
+    if (!placed.has(index)) order.push(index);
+  });
+  return order;
+}

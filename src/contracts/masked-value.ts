@@ -7,7 +7,9 @@ export type MaskedValueSize = "sm" | "md" | "lg";
 
 /** Props for the MaskedValue component. */
 export interface MaskedValueCoreProps {
-  /** The value. A number is formatted in the page locale (as money with `currency`); a string is shown as is. */
+  /** Language and region the component formats dates and amounts with, such as "en-US", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is "pt-BR", the texts are in Portuguese and the number counters keep their own format. */
+  locale?: string;
+  /** The value. A number is formatted in the `locale` (as money with `currency`); a string is shown as is. */
   value: number | string;
   /** ISO 4217 code, e.g. "BRL". Formats a number as money and keeps the symbol in the mask: "R$ ••••". */
   currency?: string;

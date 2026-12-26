@@ -34,6 +34,8 @@ import {
   Textarea,
   ToastRegion,
   UserMenu,
+  CardHeader,
+  SectionHeader,
 } from '../index';
 import type { DecisionAction, ToastData } from '../index';
 
@@ -593,7 +595,7 @@ export function HelpMenuExample() {
       >
         {panel === 'docs' ? (
           <>
-            <h3>How to use the component</h3>
+            <SectionHeader title="How to use the component" />
             <p>
               Choose a menu option. In your product, point it to the matching documentation.
             </p>
@@ -683,7 +685,7 @@ export function BreadcrumbExample() {
           .map((label, i) => ({ label, onClick: () => setDepth(i) }))}
       />
       <Card>
-        <h3>{names[depth]}</h3>
+        <CardHeader title={names[depth]} />
         {depth < 2 ? (
           <Button onClick={() => setDepth(depth + 1)}>
             Open {names[depth + 1]}

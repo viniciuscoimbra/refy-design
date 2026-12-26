@@ -39,7 +39,7 @@ const rows: Invoice[] = [
 }));
 
 const columns: Column<Invoice>[] = [
-  { key: "number", header: "Number", sortable: true, cell: (row) => <span style={{ fontFamily: "var(--font-mono)", color: "var(--ink-1)" }}>{row.number}</span> },
+  { key: "number", header: "Number", sortable: true, cell: (row) => <code>{row.number}</code> },
   { key: "date", header: "Date", sortable: true, sortValue: (row) => row.isoDate, filterable: true, filterValue: (row) => row.isoDate.slice(0, 4), cell: (row) => row.date },
   { key: "description", header: "Description", filterable: true, cell: (row) => row.description },
   { key: "status", header: "Status", sortable: true, filterable: true, cell: (row) => <Badge tone={row.status === "Paid" ? "success" : row.status === "Pending" ? "warn" : "neutral"}>{row.status}</Badge> },
@@ -90,7 +90,7 @@ export const DataTable: Story = {
           pagination={{ pageSize: 5, pageSizeOptions: [5, 10, 20] }}
           minTableWidth={760}
         />
-        <p aria-live="polite" style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>{selected}</p>
+        <p aria-live="polite" style={{ margin: 0 }}>{selected}</p>
       </div>
     );
   },

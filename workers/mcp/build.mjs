@@ -4,7 +4,8 @@
 // do pacote (ai/, dist/*.d.ts, fundação de tokens) entra como mapa de arquivos em memória.
 // Pede `npm run build` antes, para dist/*.d.ts existir: sem ele, refy_validate não confere aliases.
 import { build } from "esbuild";
-import { readFileSync, readdirSync, statSync, existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, relative, sep, dirname } from "node:path";
@@ -85,11 +86,52 @@ const nodeShims = {
     b.onLoad({ filter: /.*/, namespace: "empty" }, () => ({ contents: "module.exports = {};", loader: "js" }));
     b.onResolve({ filter: /^refy:files$/ }, () => ({ path: "files", namespace: "refy" }));
     b.onLoad({ filter: /.*/, namespace: "refy" }, () => ({
-      contents: `const files = ${JSON.stringify(files)};\nfor (const rel of ${JSON.stringify(same)}) files[${JSON.stringify(`/pkg/mcp-versions/${previous}/`)} + rel] = files["/pkg/" + rel];\nexport default files;`,
+      contents: `const files = ${JSON.stringify(files)};\nfor (const [path, from] of Object.entries(${JSON.stringify(refs)})) files[path] = files[from];\nexport const LAZY = ${JSON.stringify(lazy)};\nexport default files;`,
       loader: "js",
     }));
   },
 };
+
+// Templates e exemplos das famílias saem do script e vão para os arquivos estáticos do Worker
+// (dist/assets), que o plano gratuito serve sem contar nos 3 MB. São o que mais cresce a cada
+// versão, e só refy_template e refy_component os leem, depois de pedir o arquivo (__refyPreload).
+// O resto do documento da família fica no script: a busca e o refy_validate leem todas na partida.
+const assetsDir = join(here, "dist", "assets");
+rmSync(assetsDir, { recursive: true, force: true });
+const lazy = {};
+const asset = (path, text) => {
+  const hash = createHash("sha256").update(text).digest("hex").slice(0, 16);
+  const url = `/a/${hash}.json`;
+  const out = join(assetsDir, "a", `${hash}.json`);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, text);
+  lazy[path] = url;
+};
+const versionPrefix = `/pkg/mcp-versions/${previous}/`;
+for (const rel of same.splice(0)) {
+  // Arquivo igual entre as versões: o par aponta para o mesmo conteúdo, no script ou nos estáticos.
+  files[versionPrefix + rel] = files["/pkg/" + rel];
+}
+for (const [path, text] of Object.entries(files)) {
+  const local = path.startsWith(versionPrefix) ? path.slice(versionPrefix.length) : path.slice("/pkg/".length);
+  if (/^ai\/templates\/.+\.json$/.test(local)) {
+    asset(path, text);
+    delete files[path];
+  } else if (/^ai\/components\/[^/]+\.json$/.test(local)) {
+    const doc = JSON.parse(text);
+    if (!doc.examples) continue;
+    asset(path.replace(/\.json$/, ".examples.json"), JSON.stringify(doc.examples));
+    delete doc.examples;
+    files[path] = JSON.stringify(doc);
+  }
+}
+// Dentro do script, o texto repetido entre versões vira referência a uma só cópia.
+const unique = new Map();
+const refs = {};
+for (const [path, text] of Object.entries(files)) {
+  if (unique.has(text)) { refs[path] = unique.get(text); delete files[path]; }
+  else unique.set(text, path);
+}
 
 const outfile = join(here, "dist", "worker.js");
 mkdirSync(dirname(outfile), { recursive: true });
@@ -111,6 +153,12 @@ const result = await build({
 });
 const bytes = readFileSync(outfile);
 const gzip = gzipSync(bytes).length;
-console.log(`worker.js: ${(bytes.length / 1e6).toFixed(2)} MB, ${(gzip / 1e6).toFixed(2)} MB comprimido, ${Object.keys(files).length + same.length} arquivos do pacote (${same.length} iguais entre as versões, guardados uma vez), versões ${embedded.join(" e ")}.`);
-// Plano gratuito da Cloudflare: 3 MB comprimido por Worker.
-if (gzip > 3e6) throw Error("O Worker passou de 3 MB comprimido, o limite do plano gratuito.");
+const stored = new Set(Object.values(lazy)).size;
+console.log(`worker.js: ${(bytes.length / 1e6).toFixed(2)} MB, ${(gzip / 1e6).toFixed(2)} MB comprimido, ${Object.keys(files).length + Object.keys(refs).length} arquivos do pacote no script (${Object.keys(refs).length} repetidos, guardados uma vez) e ${Object.keys(lazy).length} nos estáticos (${stored} distintos), versões ${embedded.join(" e ")}.`);
+// Plano gratuito da Cloudflare: 3 MB comprimido por Worker. O CI do PR monta o Worker e reprova
+// antes do limite, com folga de umas três versões, para o estouro não aparecer só na publicação
+// (a 1.31.0 parou ali com 3,01 MB).
+const LIMIT = 3e6, BUDGET = 2.85e6, WARN = 2.7e6;
+if (gzip > LIMIT) throw Error("O Worker passou de 3 MB comprimido, o limite do plano gratuito.");
+if (process.argv.includes("--check") && gzip > BUDGET) throw Error(`O Worker tem ${(gzip / 1e6).toFixed(2)} MB comprimido, acima do orçamento de ${BUDGET / 1e6} MB que o CI guarda abaixo dos 3 MB do plano gratuito. Tire peso do Worker antes de juntar.`);
+if (gzip > WARN) console.warn(`::warning::Worker do MCP remoto com ${(gzip / 1e6).toFixed(2)} MB comprimido; o CI reprova acima de ${BUDGET / 1e6} MB e a Cloudflare recusa acima de 3 MB.`);

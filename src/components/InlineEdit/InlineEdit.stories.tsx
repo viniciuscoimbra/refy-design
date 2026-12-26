@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Checkbox } from "../Checkbox";
 import { InlineEdit } from "./InlineEdit";
 
 const meta = {
@@ -58,11 +59,8 @@ function SavingDemo() {
           })
         }
       />
-      <label style={{ display: "flex", gap: "var(--space-2)", alignItems: "center", fontSize: "var(--text-sm)", color: "var(--ink-2)" }}>
-        <input type="checkbox" checked={fail} onChange={(event) => setFail(event.currentTarget.checked)} />
-        Make the next save fail
-      </label>
-      <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--ink-2)" }}>Saved value: {value}</p>
+      <Checkbox label="Make the next save fail" checked={fail} onChange={(event) => setFail(event.currentTarget.checked)} />
+      <p style={{ margin: 0 }}>Saved value: {value}</p>
     </div>
   );
 }

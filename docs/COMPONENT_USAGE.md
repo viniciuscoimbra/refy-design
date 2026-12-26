@@ -3355,6 +3355,9 @@ How to use:
 - Check values with `required` and `validate`, which returns the message; the editor stays open with the error, and invalid cells already in the data are marked and read with their message.
 - Mark `readOnly` on columns people only read, such as an id; set `stickyFirstColumn` and `maxHeight` for long or wide grids.
 - Copy and paste use TSV, so a range goes to and from any spreadsheet; pasted values are read by the column type, and those that do not fit are skipped and counted.
+- Mark `sortable` on columns people sort: the header sorts ascending, descending, then back to the original order; the order is kept by row id, so an edit does not move the row. Control it with `sort` and `onSortChange`.
+- Set `selectable` for actions on several rows: a checkbox starts each row and one in the header picks every row; the ids come in `onSelectionChange`.
+- Set `resizableColumns` when people need to read long text; the header edge drags or moves with the arrow keys, and `onColumnResize` gives the width to keep. Web only.
 
 Choose something else:
 

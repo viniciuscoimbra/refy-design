@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { LocaleProvider } from "../../lib/localeProvider";
+import { LocaleProvider as PortugueseProvider } from "../../locales/pt";
+import { LocaleProvider as SpanishProvider } from "../../locales/es";
 import { TimePicker } from "./TimePicker";
 
 const meta = {
@@ -31,7 +32,7 @@ export const ComFuso: Story = {
           timeZones={["America/Sao_Paulo", { value: "Europe/Lisbon", label: "Lisbon" }, { value: "Asia/Tokyo", label: "Tokyo" }, "America/New_York"]}
           showLocalTime
         />
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-xs)", color: "var(--ink-2)" }}>
+        <code>
           {time ?? "no time"} · {zone}
         </code>
       </div>
@@ -43,15 +44,13 @@ export const Idiomas: Story = {
   name: "12h and 24h",
   render: () => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)", alignItems: "start" }}>
-      <LocaleProvider locale="en">
-        <TimePicker label="English" defaultValue="21:00" />
-      </LocaleProvider>
-      <LocaleProvider locale="pt-BR">
+      <TimePicker label="English" defaultValue="21:00" />
+      <PortugueseProvider>
         <TimePicker label="Portuguese" defaultValue="21:00" />
-      </LocaleProvider>
-      <LocaleProvider locale="es">
+      </PortugueseProvider>
+      <SpanishProvider>
         <TimePicker label="Spanish" defaultValue="21:00" />
-      </LocaleProvider>
+      </SpanishProvider>
     </div>
   ),
 };

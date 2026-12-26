@@ -5,7 +5,7 @@ import { Button } from "../Button";
 import { Modal } from "../Modal";
 import { sampleArtwork } from "../../_demo/content";
 const items: TimelineMilestone[] = [
-  { id: "discovery", timestamp: "2026-08-05T12:00:00-03:00", title: "The start of the journey", description: "We got the team together and set the project's first goals.", media: <><img src={sampleArtwork()} alt="First visual proposal" width={80} height={54} /><img src={sampleArtwork('#cbd4e4')} alt="Second visual proposal" width={80} height={54} /></>, status: "completed" },
+  { id: "discovery", timestamp: "2026-08-05T12:00:00-03:00", title: "The start of the journey", description: "We got the team together and set the project's first goals.", media: <><img loading="lazy" src={sampleArtwork()} alt="First visual proposal" width={80} height={54} /><img loading="lazy" src={sampleArtwork('#cbd4e4')} alt="Second visual proposal" width={80} height={54} /></>, status: "completed" },
   { id: "prototype", timestamp: "2026-09-12T12:00:00-03:00", title: "First version validated", description: "The prototype was tested and the key decisions were shared with the team.", status: "completed" },
   { id: "delivery", timestamp: "2026-10-23T12:00:00-03:00", title: "Preparing the launch", description: "We reviewed the details and organized the materials for the next step.", status: "current" },
   { id: "launch", timestamp: "2026-11-10T12:00:00-03:00", title: "Launch", description: "A new stage to track results and learn from the people who use the product.", status: "upcoming" },

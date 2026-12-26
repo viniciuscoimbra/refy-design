@@ -21,8 +21,6 @@ import { StatusDot } from "./StatusDot";
 export type { PropertyPickerOption, PropertyPickerProperty, PropertyPickerTone, PropertyPickerType, PropertyPickerValue };
 
 export interface PropertyPickerProps extends PropertyPickerCoreProps, Omit<ViewProps, "children"> {
-  /** Só no nativo: idioma da data no botão (o pacote não tem contexto de idioma). Padrão "pt-BR". */
-  locale?: string;
 }
 
 /** Os cinco níveis de prioridade quando a propriedade não traz opções, como na web em português. */

@@ -3,7 +3,7 @@ import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useMemo, us
 import type { CSSProperties, FocusEvent, HTMLAttributes, KeyboardEvent, ReactNode, UIEvent } from "react";
 import type { LogEntry, LogGroup, LogLevel, LogViewerCoreProps } from "../../contracts/log-viewer";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import { Button } from "../Button";
 import { IconButton } from "../IconButton";
@@ -93,8 +93,17 @@ function Pieces({ pieces, current }: { pieces: LogPiece[]; current: number }) {
  * de linha e cores ANSI convertidas em tokens, sem HTML injetado. Anuncia só erros novos (agrupados) e
  * o fim do streaming, nunca cada linha.
  */
-export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogViewer(
-  {
+export const LogViewer = forwardRef<HTMLElement, LogViewerProps>(function LogViewer(props, ref) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <LogViewerScoped {...props} ref={ref} />
+    </LocaleOverride>
+  );
+});
+
+/** O corpo do LogViewer, já dentro do idioma da prop `locale`. */
+const LogViewerScoped = forwardRef<HTMLElement, LogViewerProps>(function LogViewerScoped(
+  { locale: _locale,
     lines,
     entries,
     label,

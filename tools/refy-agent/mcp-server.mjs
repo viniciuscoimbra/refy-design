@@ -21,6 +21,8 @@ import { PARTS_APP_HTML, PARTS_APP_MIME, PARTS_APP_URI, partsMarkdown, partsOf }
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(join(packageRoot, path), "utf8");
+// No Worker, arquivo dos estáticos só pode ser lido depois de buscado; no Node não faz nada.
+const preload = async (path) => { await globalThis.__refyPreload?.(path); };
 const instructions = read("ai/instructions.md");
 const foundations = JSON.parse(read("src/tokens/foundations.tokens.json"));
 
@@ -50,13 +52,27 @@ function loadContext(root) {
     return providers.find((p) => p.name === entry.name) ?? null;
   };
   // Template: os arquivos copiáveis de uma tela inteira; versões antigas do catálogo não têm.
-  const templateFor = (id) => {
+  const templateFor = async (id) => {
     const entry = (catalog.templates ?? []).find((t) => normalize(t.id) === normalize(id));
     if (!entry) return null;
     const path = realpathSync(resolve(aiRoot, entry.document));
     const local = relative(aiRoot, path);
     if (isAbsolute(local) || local.startsWith(".." + sep)) throw Error(`Documento fora do catálogo: ${entry.id}`);
+    await preload(path);
     return { ...entry, ...JSON.parse(readFileSync(path, "utf8")) };
+  };
+  // Documento inteiro da família, com os exemplos. No Worker os exemplos ficam nos arquivos
+  // estáticos, ao lado do documento (Nome.examples.json); no pacote local já vêm no documento.
+  const fullDocumentFor = async (component) => {
+    const document = documentFor(component);
+    if (document.examples || !globalThis.__refyPreload) return document;
+    const path = realpathSync(resolve(aiRoot, component.document)).replace(/\.json$/, ".examples.json");
+    await preload(path);
+    // Mesma ordem do documento do pacote: os exemplos vêm logo depois de types.
+    const examples = JSON.parse(readFileSync(path, "utf8"));
+    const entries = Object.entries(document);
+    const at = entries.findIndex(([key]) => key === "types") + 1 || entries.length;
+    return Object.fromEntries([...entries.slice(0, at), ["examples", examples], ...entries.slice(at)]);
   };
   return {
     catalog,
@@ -64,6 +80,7 @@ function loadContext(root) {
     providerFor,
     choices,
     documentFor,
+    fullDocumentFor,
     index: buildIndex(catalog, documentFor, choices),
     typeAliases: () => (aliases ??= readTypeAliases(join(root, "dist"))),
     exportedNames: () => (runtimeExports ??= readRuntimeExports(join(root, "dist"))),
@@ -395,12 +412,12 @@ const TOOLS = [
       },
       required: ["name"],
     },
-    run: ({ name, version }) => {
+    run: async ({ name, version }) => {
       const context = contextFor(version);
       const provider = context.providerFor(String(name));
       if (provider) return { ...context.header, ...provider, kind: "provider" };
       const { component, member } = findComponent(String(name), context);
-      return { ...context.header, ...context.documentFor(component), maturity: component.maturity, mobile: component.mobile, ...(context.catalog?.pageRules ? { pageRules: context.catalog.pageRules } : {}), ...(member ? { resolution: { family: component.id, apiMember: member } } : {}) };
+      return { ...context.header, ...(await context.fullDocumentFor(component)), maturity: component.maturity, mobile: component.mobile, ...(context.catalog?.pageRules ? { pageRules: context.catalog.pageRules } : {}), ...(member ? { resolution: { family: component.id, apiMember: member } } : {}) };
     },
   },
   {
@@ -503,11 +520,11 @@ const TOOLS = [
         version: VERSION,
       },
     },
-    run: ({ id, version }) => {
+    run: async ({ id, version }) => {
       const context = contextFor(version);
       const list = context.catalog.templates ?? [];
       if (!id) return { ...context.header, templates: list.map(({ id, title, description, category, families, url }) => ({ id, title, description, category, families, url })), next: "Call refy_template with the id of the screen that fits." };
-      const template = context.templateFor(String(id));
+      const template = await context.templateFor(String(id));
       if (!template) {
         const close = searchTemplatesFor(context, String(id));
         throw Error(`Template desconhecido: ${id}.${close.length ? ` Parecidos: ${close.join(", ")}.` : ` Ids: ${list.map((t) => t.id).join(", ")}.`}`);
@@ -673,7 +690,7 @@ export async function handle(message, mode = LOCAL) {
         let component;
         try { ({ component } = findComponent(match[1])); }
         catch (error) { throw Object.assign(error, { code: -32002 }); }
-        return { contents: [{ uri: params.uri, mimeType: "application/json", text: JSON.stringify(current.documentFor(component)) }] };
+        return { contents: [{ uri: params.uri, mimeType: "application/json", text: JSON.stringify(await current.fullDocumentFor(component)) }] };
       }
       throw Object.assign(Error(`Recurso desconhecido: ${params.uri}`), { code: -32002 });
     }

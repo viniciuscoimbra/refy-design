@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Skeleton } from "./Skeleton";
+import { Card, CardHeader } from "../Card";
 
 /**
  * `Skeleton` — placeholder com shimmer enquanto o conteúdo carrega.
@@ -37,14 +38,10 @@ export const Playground: Story = {
 export const CardLoading: Story = {
   name: "Loading card",
   render: () => (
-    <div
+    <Card
       aria-busy="true"
       style={{
         width: 320,
-        padding: 16,
-        background: "var(--surface)",
-        border: "1px solid var(--line)",
-        borderRadius: "var(--radius-md)",
         display: "flex",
         flexDirection: "column",
         gap: 10,
@@ -60,7 +57,7 @@ export const CardLoading: Story = {
       <Skeleton />
       <Skeleton width="85%" />
       <Skeleton width="70%" />
-    </div>
+    </Card>
   ),
 };
 
@@ -79,10 +76,10 @@ export const CatalogoDeComponentes: Story = {
         ["Content card", <div style={{ display: "grid", gap: 12 }}><Skeleton height={160} /><Skeleton width="72%" height={20} /><Skeleton width="42%" /><div style={{ display: "flex", gap: 8 }}><Skeleton width={84} height={28} /><Skeleton width={84} height={28} /></div></div>],
         ["Calendar", <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>{Array.from({ length: 12 }, (_, index) => <Skeleton key={index} height={36} />)}</div>],
       ].map(([label, preview]) => (
-        <section key={label as string} style={{ minWidth: 0, padding: 16, border: "1px solid var(--line)", borderRadius: "var(--radius-lg)", background: "var(--surface)" }}>
-          <p style={{ margin: "0 0 14px", color: "var(--ink-2)", fontSize: 12, fontWeight: 700 }}>{label}</p>
+        <Card key={label as string} style={{ minWidth: 0 }}>
+          <CardHeader title={label} />
           {preview}
-        </section>
+        </Card>
       ))}
     </div>
   ),

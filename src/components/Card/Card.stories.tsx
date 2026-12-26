@@ -3,6 +3,7 @@ import { Card, CardHeader } from "./Card";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
 import { ThemeProvider } from "../../lib/ThemeProvider";
+import { SectionHeader } from "../SectionHeader/SectionHeader";
 
 const meta = {
   id: "components-molecules-card",
@@ -49,9 +50,7 @@ export const ComHeader: Story = { name: "With header",
           </Button>
         }
       />
-      <p style={{ margin: 0, fontSize: 13, color: "var(--ink-2)" }}>
-        Credit usage in the current cycle.
-      </p>
+      <p style={{ margin: 0 }}>Credit usage in the current cycle.</p>
     </Card>
   ),
 };
@@ -67,53 +66,16 @@ export const NiveisDeElevacao: Story = {
       }}
     >
       {(["light", "dark"] as const).map((theme) => (
-        <section
-          key={theme}
-          data-theme={theme}
-          style={{
-            padding: 32,
-            color: "var(--ink-1)",
-            background: "var(--bg)",
-          }}
-        >
-          <div style={{ marginBottom: 22 }}>
-            <span
-              style={{
-                color: "var(--ink-3)",
-                fontFamily: "var(--font-mono)",
-                fontSize: 10,
-                letterSpacing: ".16em",
-                textTransform: "uppercase",
-              }}
-            >
-              Components · Data · {theme}
-            </span>
-            <h3
-              style={{
-                margin: "6px 0 4px",
-                fontFamily: "var(--font-headline)",
-                fontSize: 22,
-              }}
-            >
-              Cards · 5 elevation levels
-            </h3>
-            <p
-              style={{
-                maxWidth: "56ch",
-                margin: 0,
-                color: "var(--ink-3)",
-                fontSize: 12.5,
-                lineHeight: 1.55,
-              }}
-            >
-              e0 for dense lists, e2 for highlights and e4 for overlays.
-            </p>
-          </div>
+        <ThemeProvider key={theme} mode={theme} isolate style={{ display: "grid", gap: "var(--space-5)", alignContent: "start", padding: "var(--space-7)" }}>
+          <SectionHeader
+            title={`Cards · 5 elevation levels · ${theme}`}
+            sub="e0 for dense lists, e2 for highlights and e4 for overlays."
+          />
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-              gap: 16,
+              gap: "var(--space-4)",
             }}
           >
             {(["Flat", "Resting", "Hover", "Lifted", "Overlay"] as const).map(
@@ -123,23 +85,12 @@ export const NiveisDeElevacao: Story = {
                   elevation={elevation as 0 | 1 | 2 | 3 | 4}
                   style={{ minHeight: 112 }}
                 >
-                  <span
-                    style={{
-                      color: "var(--ink-3)",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 10,
-                      letterSpacing: ".14em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    e{elevation}
-                  </span>
-                  <div style={{ marginTop: 8, fontWeight: 600 }}>{label}</div>
+                  <CardHeader title={label} description={`e${elevation}`} size="sm" />
                 </Card>
               ),
             )}
           </div>
-        </section>
+        </ThemeProvider>
       ))}
     </div>
   ),
@@ -150,34 +101,8 @@ export const Invertido: Story = {
   name: "Inverted (tone=inverted)",
   render: () => (
     <Card tone="inverted" style={{ maxWidth: 480 }}>
-      <p
-        style={{
-          margin: "0 0 10px",
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--text-eyebrow)",
-          textTransform: "uppercase",
-          letterSpacing: "var(--tracking-eyebrow)",
-          color: "var(--brand-primary)",
-        }}
-      >
-        Current plan
-      </p>
-      <h3
-        style={{
-          margin: "0 0 6px",
-          fontFamily: "var(--font-headline)",
-          fontSize: 28,
-          fontWeight: 600,
-          letterSpacing: "-0.025em",
-          color: "var(--ink-1)",
-        }}
-      >
-        Growth
-      </h3>
-      <p style={{ margin: "0 0 18px", fontSize: 13.5, color: "var(--ink-2)" }}>
-        Renews on August 12 · billed yearly
-      </p>
-      <div style={{ display: "flex", gap: 8 }}>
+      <CardHeader title="Growth" description="Current plan · renews on August 12 · billed yearly" />
+      <div style={{ display: "flex", gap: "var(--space-2)" }}>
         <Badge tone="success">Active</Badge>
         <Button variant="secondary" size="sm">
           Manage plan

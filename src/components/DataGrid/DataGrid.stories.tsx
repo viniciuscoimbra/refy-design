@@ -74,7 +74,7 @@ function Inventory({ initial = products, ...props }: { initial?: Product[]; stic
         }}
         {...props}
       />
-      <p style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>
+      <p style={{ margin: 0 }}>
         {last.length ? `Last change: ${last.length} ${last.length === 1 ? "cell" : "cells"}` : "No changes yet"}
       </p>
     </div>
@@ -145,7 +145,7 @@ function TaskList() {
         ]}
         onCellChange={(change) => setLog(`${change.columnKey} changed in ${change.rowId}`)}
       />
-      <p style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>{log}</p>
+      <p style={{ margin: 0 }}>{log}</p>
     </div>
   );
 }
@@ -154,4 +154,61 @@ function TaskList() {
 export const Simples: Story = {
   name: "Simple list",
   render: () => <TaskList />,
+};
+
+const sortableColumns: DataGridColumn<Product>[] = columns.map((column) => (column.key === "sku" ? column : { ...column, sortable: true }));
+
+/** Selected rows and the sort come back in `onSelectionChange` and `onSortChange`; the line below the grid shows them. */
+function SortAndSelect() {
+  const [rows, setRows] = useState(products);
+  const [selected, setSelected] = useState<string[]>(["p2"]);
+  const [sortText, setSortText] = useState("Price, ascending");
+  return (
+    <div style={{ display: "grid", gap: "var(--space-3)" }}>
+      <DataGrid
+        label="Inventory"
+        columns={sortableColumns}
+        rows={rows}
+        getRowId={(row) => row.id}
+        onRowsChange={(next) => setRows(next)}
+        defaultSort={{ columnKey: "price", direction: "ascending" }}
+        onSortChange={(sort) => setSortText(sort ? `${columns.find((column) => column.key === sort.columnKey)?.header}, ${sort.direction}` : "Original order")}
+        selectable
+        selectedKeys={selected}
+        onSelectionChange={setSelected}
+      />
+      <p style={{ margin: 0 }}>
+        {`Sorted by ${sortText}. ${selected.length} ${selected.length === 1 ? "row" : "rows"} selected`}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * The header of a `sortable` column sorts ascending, descending, then back to the original order. The
+ * order is taken when you sort: editing a price keeps the row in place. `selectable` adds a checkbox
+ * to each row, toggled by click or by Space on its cell, and one in the header for every row.
+ */
+export const OrdenarSelecionar: Story = {
+  name: "Sort and select rows",
+  render: () => <SortAndSelect />,
+};
+
+/** With `resizableColumns`, drag the edge of a header, or focus it and use the arrow keys (Shift for bigger steps, Home for the narrowest). */
+export const ColunasRedimensionaveis: Story = {
+  name: "Resizable columns",
+  render: () => (
+    <DataGrid
+      label="Tasks"
+      rows={tasks}
+      getRowId={(row) => row.id}
+      resizableColumns
+      columns={[
+        { key: "task", header: "Task", width: 240 },
+        { key: "owner", header: "Owner", width: 120 },
+        { key: "hours", header: "Hours", type: "number", width: 100 },
+        { key: "done", header: "Done", type: "checkbox", width: 90 },
+      ]}
+    />
+  ),
 };

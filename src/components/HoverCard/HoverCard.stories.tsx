@@ -1,5 +1,6 @@
 import { HoverCardExample } from "../../_demo/MoleculeExamples";
 import type { Meta, StoryObj } from "@storybook/react";
+import { CardHeader } from "../Card/Card";
 import { Avatar } from "../Avatar";
 import { Badge } from "../Badge";
 import { HoverCard } from "./HoverCard";
@@ -43,16 +44,8 @@ type Story = StoryObj<typeof HoverCard>;
 function DomainProfile() {
   return (
     <div>
-      <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-        <Avatar initials="RD" />
-        <div>
-          <div style={{ fontWeight: 600, fontSize: "var(--text-sm)" }}>aurora.example.com</div>
-          <div style={{ fontSize: "var(--text-2xs)", color: "var(--ink-3)" }}>
-            Project · tracked for 12 days
-          </div>
-        </div>
-      </div>
-      <div style={{ marginTop: 12, color: "var(--ink-2)", lineHeight: "var(--leading-normal)" }}>
+      <CardHeader icon={<Avatar initials="RD" />} title="aurora.example.com" description="Project · tracked for 12 days" size="sm" />
+      <div style={{ marginTop: "var(--space-3)" }}>
         12 tasks · 142 keywords in the top 10 · 23k backlinks
       </div>
       <div style={{ display: "flex", gap: 6, marginTop: 12 }}>
@@ -68,7 +61,7 @@ export const Playground: Story = {
   args: { content: null, children: null },
   render: (args) => (
     <HoverCard {...args} content={<DomainProfile />}>
-      <a href="#example" style={{ color: "var(--primary-ink, var(--primary))", fontWeight: 600, fontSize: 14 }}>
+      <a href="#example">
         aurora.example.com
       </a>
     </HoverCard>
@@ -81,7 +74,7 @@ export const SemDelay: Story = {
   args: { content: null, children: null, openDelay: 0 },
   render: (args) => (
     <HoverCard {...args} content={<DomainProfile />}>
-      <a href="#example" style={{ color: "var(--primary-ink, var(--primary))", fontWeight: 600, fontSize: 14 }}>
+      <a href="#example">
         aurora.example.com
       </a>
     </HoverCard>

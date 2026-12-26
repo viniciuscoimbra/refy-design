@@ -51,7 +51,7 @@ export const ComentarioPR: Story = {
           defaultValue="@Ana Souza and @Bruno Lima, the empty state still shows the old copy. Can you take a look before we merge?"
           onChange={(_, refs) => setMentions(refs)}
         />
-        <p style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>
+        <p style={{ margin: 0 }}>
           Notified: {mentions.length ? mentions.map((m) => m.label).join(", ") : "nobody"}
         </p>
         <div>

@@ -43,11 +43,11 @@ function WithOutput(props: Partial<React.ComponentProps<typeof RichTextEditor>>)
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
       <RichTextEditor label="Description" {...props} onChange={setValue} />
-      <section aria-label="Output" style={{ display: "grid", gap: "var(--space-2)", fontSize: "var(--text-xs)", color: "var(--ink-2)" }}>
+      <section aria-label="Output" style={{ display: "grid", gap: "var(--space-2)" }}>
         <strong>HTML</strong>
-        <pre data-output="html" style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "var(--font-mono)" }}>{value?.html ?? "—"}</pre>
+        <pre data-output="html" style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{value?.html ?? "—"}</pre>
         <strong>Markdown</strong>
-        <pre data-output="markdown" style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "var(--font-mono)" }}>{value?.markdown ?? "—"}</pre>
+        <pre data-output="markdown" style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{value?.markdown ?? "—"}</pre>
       </section>
     </div>
   );

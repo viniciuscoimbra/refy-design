@@ -79,7 +79,7 @@ export const Padrao: Story = { name: "Default",
             </>
           }
         />
-        <p style={{ padding: 24, fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>
+        <p style={{ padding: "var(--space-6)" }}>
           Click search or press ⌘K · bell, help and avatar open too.
         </p>
         <Command open={commandOpen} onOpenChange={setCommandOpen} items={commands} />

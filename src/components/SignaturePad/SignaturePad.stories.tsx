@@ -63,7 +63,7 @@ function ExportDemo() {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)", maxWidth: 560 }}>
       <SignaturePad label="Signature" value={value} onChange={setValue} />
-      <pre style={{ whiteSpace: "pre-wrap", fontSize: "var(--text-2xs)", color: "var(--ink-3)" }}>{signatureToSvg(value).slice(0, 200)}…</pre>
+      <pre style={{ whiteSpace: "pre-wrap" }}>{signatureToSvg(value).slice(0, 200)}…</pre>
     </div>
   );
 }

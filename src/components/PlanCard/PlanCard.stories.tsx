@@ -1,5 +1,6 @@
 import { PlanCardExample } from "../../_demo/MoleculeExamples";
 import type { Meta, StoryObj } from "@storybook/react";
+import { photos } from "../../blocks/photos";
 import { PlanCard } from "./PlanCard";
 import { Button } from "../Button";
 import { ThemeProvider } from "../../lib/ThemeProvider";
@@ -189,7 +190,7 @@ export const ComCapa: Story = { name: "With cover",
     <div style={{ maxWidth: 280, paddingTop: "var(--space-3)" }}>
       <PlanCard
         highlighted
-        media={<div style={{ aspectRatio: "1 / 1", background: "linear-gradient(135deg, var(--primary-soft, var(--surface-2)), var(--surface-2))" }} />}
+        media={<img src={photos.homeStudio} alt="" loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "1 / 1", objectFit: "cover" }} />}
         name="Pro"
         price="$ 29"
         period="/month"

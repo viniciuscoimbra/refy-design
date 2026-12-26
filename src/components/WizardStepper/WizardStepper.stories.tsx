@@ -53,7 +53,7 @@ export const Horizontal: Story = {
           onStepChange={setCurrent}
           onBack={() => setCurrent(steps[Math.max(index - 1, 0)].id)}
         />
-        <p aria-live="polite" style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>
+        <p aria-live="polite" style={{ margin: 0 }}>
           Open step: {steps.find((step) => step.id === current)?.label}.
         </p>
       </div>

@@ -13,8 +13,6 @@ export { computeInstallments, quoteInstallment } from "../pure/installments";
 export type { InstallmentQuote, InstallmentPlanInput } from "../pure/installments";
 
 export interface InstallmentPickerProps extends InstallmentPickerCoreProps, Omit<ViewProps, "children"> {
-  /** Só no nativo: idioma dos valores (Intl.NumberFormat). Os textos são fixos em português. Padrão "pt-BR". */
-  locale?: string;
 }
 
 /** Textos de uma opção em português: "12x de R$ 41,58", "sem juros", "Total R$ 499,00". O mesmo texto da web em pt-BR. */

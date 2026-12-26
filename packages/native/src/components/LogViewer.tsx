@@ -16,8 +16,6 @@ export interface LogViewerProps extends LogViewerCoreProps, Omit<ViewProps, "chi
    * O pacote não traz essa dependência; sem ela, copiar linha e link não aparece.
    */
   copyToClipboard?: (text: string) => void | Promise<void>;
-  /** Só no nativo: idioma da hora (Intl.DateTimeFormat) e dos números. Padrão "pt-BR". */
-  locale?: string;
 }
 
 // Os mesmos textos da web em português (src/lib/messages/pt.ts, logViewer).

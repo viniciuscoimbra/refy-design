@@ -13,9 +13,9 @@ import {
   symlinkSync,
   rmSync,
 } from "node:fs";
-import { resolve, join, relative } from "node:path";
+import { resolve, join, relative, basename } from "node:path";
 import { tmpdir } from "node:os";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import ts from "typescript";
 import { themeValues } from "./tokens.mjs";
 import { format } from "prettier";
@@ -71,6 +71,7 @@ const program = ts.createProgram(
   [
     ...files,
     resolve("src/index.ts"),
+    resolve("src/locales/pt.tsx"),
     resolve("src/pages/PlaygroundPage/catalog.ts"),
   ],
   {
@@ -228,6 +229,11 @@ async function exampleSource(sf, meta, story) {
           declarations.set(local, demoAssetDeclaration(sf.fileName, module, local));
           return;
         }
+        // Provedor de um idioma: o exemplo mostra o caminho público dele, que é o que o refy check aceita
+        // com idioma fixo. O de "@refy-design/web" leva três dicionários e o check o recusa assim.
+        const singleLocale = /(^|\/)locales\/(pt|es)$/.exec(module);
+        if (singleLocale)
+          return addImport(`@refy-design/web/locales/${singleLocale[2]}`, imported, local);
         const target = aliased(symbol);
         if (preferred.has(target))
           return addImport(
@@ -475,6 +481,14 @@ function propsFor(symbol) {
     ts.forEachChild(node, findDefaults);
   }
   findDefaults(declaration);
+  // Componente com prop `locale` se embrulha num LocaleOverride e passa as props ao corpo
+  // `<Nome>Scoped`, no mesmo arquivo: os padrões moram na desestruturação desse corpo.
+  const scoped = `${target.name}Scoped`;
+  for (const statement of declaration.getSourceFile().statements)
+    if (ts.isFunctionDeclaration(statement) && statement.name?.text === scoped) findDefaults(statement);
+    else if (ts.isVariableStatement(statement))
+      for (const variable of statement.declarationList.declarations)
+        if (variable.name.getText() === scoped) findDefaults(variable);
   const rows = chosen.map((prop) => ({
     name: prop.name,
     ...deprecation(prop),
@@ -529,7 +543,7 @@ function propsFor(symbol) {
 // 20 IAs da medição de 22/12 adivinharam o formato. Cada tipo vai definido na ficha, com os campos
 // ou os valores aceitos, até dois níveis abaixo da prop.
 const memberTypes = new WeakMap();
-const ownFile = (decl) => /\/src\/(components|contracts|lib)\//.test(decl.getSourceFile().fileName);
+const ownFile = (decl) => /\/src\/(components|contracts|lib|locales)\//.test(decl.getSourceFile().fileName);
 const clean = (text) => text.replace(/\s+/g, " ").trim();
 const docOf = (symbol) => clean(ts.displayPartsToString(symbol.getDocumentationComment(checker)));
 const typeText = (type, node) =>
@@ -797,10 +811,18 @@ for (const entry of catalog) {
 // de 22/12 achou 6 de 20 IAs procurando a ficha e recebendo "Unknown family".
 const providerSummary = {
   ThemeProvider: "Applies a theme and a color mode to every refy component inside it. Put one around the app; nest another to show a part in a different theme.",
-  LocaleProvider: "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. This one ships en, pt and es, for switching languages on screen; a site in one language imports LocaleProvider from '@refy-design/web/locales/pt' or '/locales/es' and ships one dictionary (about 21 kB gzip less).",
+  LocaleProvider: "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. A site in one language imports it from '@refy-design/web/locales/pt' (or '/locales/es'): one dictionary, and `locale` is optional. Only a screen that switches language imports it from '@refy-design/web', with `locale` required: that one ships en, pt and es (about 21 kB gzip more), and refy check refuses it with a fixed locale.",
+};
+// O LocaleProvider de um idioma é o que a tela comum usa, e o refy check recusa o de três idiomas com
+// locale fixo. A ficha mostrava só o de três: no teste às cegas do Stack (26/12), uma sessão copiou o
+// import da ficha com locale="pt-BR" e as três telas reprovaram.
+const providerModules = {
+  LocaleProvider: { file: "src/locales/pt.tsx", from: "@refy-design/web/locales/pt" },
 };
 const providerDocs = Object.keys(providerSummary).map((name) => {
-  const symbol = exports.find((item) => item.name === name);
+  const module = providerModules[name];
+  const moduleExports = module ? checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(resolve(module.file)))) : exports;
+  const symbol = moduleExports.find((item) => item.name === name);
   assert(symbol, `Export público ausente: ${name}`);
   const target = aliased(symbol);
   const declaration = target.valueDeclaration ?? target.declarations[0];
@@ -823,7 +845,8 @@ const providerDocs = Object.keys(providerSummary).map((name) => {
   return {
     name,
     description: providerSummary[name],
-    import: `import { ${name} } from '@refy-design/web';`,
+    import: `import { ${name} } from '${module?.from ?? "@refy-design/web"}';`,
+    ...(module ? { switchingLanguagesImport: `import { ${name} } from '@refy-design/web';` } : {}),
     props,
     types: [...types.values()].filter(Boolean).sort((a, b) => a.name.localeCompare(b.name)),
   };
@@ -841,9 +864,10 @@ if (process.argv.includes("--compile")) {
   const temp = mkdtempSync(join(tmpdir(), "refy-doc-examples-"));
   try {
     symlinkSync(resolve("node_modules"), join(temp, "node_modules"), "dir");
+    mkdirSync(join(temp, "examples"));
     for (const doc of generated)
       for (const example of doc.examples)
-        writeFileSync(join(temp, `${doc.id}.${example.id}.tsx`), example.code);
+        writeFileSync(join(temp, "examples", `${doc.id}.${example.id}.tsx`), example.code);
     writeFileSync(
       join(temp, "tsconfig.json"),
       JSON.stringify({
@@ -859,9 +883,12 @@ if (process.argv.includes("--compile")) {
           noEmit: true,
           esModuleInterop: true,
           resolveJsonModule: true,
-          paths: { "@refy-design/web": [resolve("dist/index.d.ts")] },
+          paths: {
+            "@refy-design/web": [resolve("dist/index.d.ts")],
+            "@refy-design/web/locales/*": [resolve("dist/locales/*.d.ts")],
+          },
         },
-        include: ["*.tsx"],
+        include: ["examples/*.tsx"],
       }),
     );
     execFileSync(
@@ -876,7 +903,38 @@ if (process.argv.includes("--compile")) {
     console.log(
       `OK: ${total} exemplos compilam contra a API pública, sem imports internos ou Storybook.`,
     );
+    checkExamples(temp);
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
+}
+
+// A IA copia os exemplos da ficha. Exemplo que o refy check recusa ensina o erro que o check vai cobrar
+// da pessoa: em 26/12, 15 exemplos com LocaleProvider de três idiomas e locale fixo, achados só porque
+// uma sessão do teste às cegas copiou um deles. A lista de dívida é fechada e só diminui: erro novo
+// reprova, e item da lista que deixou de falhar também, até sair dela.
+function checkExamples(temp) {
+  const debtPath = "src/catalog/example-check-debt.json";
+  const debt = JSON.parse(readFileSync(debtPath, "utf8"));
+  const result = spawnSync(process.execPath, [resolve("tools/refy-agent/cli.mjs"), "check", "examples"], { cwd: temp, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const report = JSON.parse(result.stdout);
+  const found = {};
+  for (const finding of report.findings ?? [])
+    if (finding.severity === "error") {
+      const id = basename(finding.file).replace(/\.tsx$/, "");
+      (found[id] ??= new Set()).add(finding.rule);
+    }
+  const problems = [];
+  for (const [id, rules] of Object.entries(found))
+    for (const rule of rules)
+      if (!(debt[id] ?? []).includes(rule)) problems.push(`${id}: o refy check recusa (${rule}). Conserte a story; a lista de dívida não cresce.`);
+  for (const [id, rules] of Object.entries(debt))
+    for (const rule of rules)
+      if (!found[id]?.has(rule)) problems.push(`${id}: ${rule} não falha mais. Tire da lista em ${debtPath}.`);
+  if (problems.length) {
+    console.error(problems.join("\n"));
+    throw new Error(`Exemplos das fichas e refy check: ${problems.length} divergência(s).`);
+  }
+  const open = Object.values(debt).reduce((sum, rules) => sum + rules.length, 0);
+  console.log(`OK: refy check nos exemplos; ${Object.keys(debt).length} exemplos com ${open} regras ainda na lista de dívida.`);
 }

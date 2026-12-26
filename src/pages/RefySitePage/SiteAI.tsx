@@ -14,6 +14,7 @@ export { agenticSeo, aiHref, aiNavLinks, aiPageMeta, aiPagesLabel, aiTopics, Sto
 export type { AiTopic } from "./SiteAiMeta";
 import { binSince } from "./docsVersion";
 import type { DocPage } from "./SiteDocs";
+import serverdexBadge from "./assets/badges/serverdex.svg?inline";
 
 // Para IAs: tudo que um agente de código usa para montar tela com o refy mora aqui (pedido de 09/11:
 // o MCP estava escondido nas Docs). A visão geral é /para-ias; MCP, Plugin e CLI têm página própria.
@@ -30,6 +31,7 @@ const mcpJson = `{
   }
 }`;
 const mcpRemote = "https://refy.design/mcp";
+const serverdexListing = "https://serverdex.io/server/design-refy-refy?utm_source=badge";
 const storeLink = (href: string, label: ReactNode) => <a href={href} target="_blank" rel="noreferrer">{label}</a>;
 const mcpArgs = `["-y", "-p", "${packageName}@${packageVersion}", "refy-mcp"]`;
 const codexAdd = `codex mcp add refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
@@ -48,7 +50,7 @@ const vscodeJson = `{
 
 interface McpText {
   sections: Record<"web" | "requisitos" | "claude-code" | "codex" | "kiro" | "outros" | "ferramentas" | "testar" | "terminal" | "limites", string>;
-  web: ReactNode; webClaude: ReactNode; webChatgpt: ReactNode; webGemini: ReactNode; webLimit: ReactNode;
+  web: ReactNode; webClaude: ReactNode; webChatgpt: ReactNode; webGemini: ReactNode; webLimit: ReactNode; listed: ReactNode;
   requires: ReactNode; withPackage: ReactNode; pinned: ReactNode; others: ReactNode; envNote: ReactNode;
   codex: ReactNode; codexFile: ReactNode; kiro: ReactNode; vscode: ReactNode;
   head: [string, string]; tools: Array<[string, string]>; resources: ReactNode;
@@ -62,6 +64,7 @@ const mcpText: Record<Locale, McpText> = {
     webChatgpt: <><strong>ChatGPT.</strong> Abra o {storeLink(storeLinks.chatgpt, "refy nos plugins do ChatGPT")} e adicione. Sem a loja, ative o modo de desenvolvedor nas configurações (planos Plus, Pro, Business, Enterprise e Edu, no site), crie um app com o endereço acima e autenticação nenhuma. Na conversa, ligue o refy pelo botão +.</>,
     webGemini: <><strong>Gemini.</strong> Em gemini.google.com, Configurações, Apps conectados, adicione um app personalizado com o endereço acima. Por enquanto o Google libera isso só para conta pessoal nos Estados Unidos, em inglês.</>,
     webLimit: <>O servidor remoto não lê arquivos da sua máquina: <code>refy_validate</code> recebe o código na conversa e não confere tipos, e <code>refy_compare</code> só existe no servidor local.</>,
+    listed: <>O servidor também está no Serverdex, um índice de servidores MCP:</>,
     requires: <>Node e <code>{packageName}</code> {packageVersion} ou mais. A validação usa o TypeScript do projeto, 5 ou 7 (<code>npm install --save-dev typescript</code>).</>,
     withPackage: <>Com o pacote instalado no projeto, na pasta dele:</>,
     pinned: <>Sem o pacote no projeto, o npx baixa a versão indicada. Use a mesma versão do projeto, para o catálogo e a validação baterem:</>,
@@ -100,6 +103,7 @@ const mcpText: Record<Locale, McpText> = {
     webChatgpt: <><strong>ChatGPT.</strong> Open {storeLink(storeLinks.chatgpt, "refy in ChatGPT plugins")} and add it. Without the store, turn on developer mode in settings (Plus, Pro, Business, Enterprise and Edu plans, on the website), create an app with the address above and no authentication. In the chat, turn refy on from the + button.</>,
     webGemini: <><strong>Gemini.</strong> On gemini.google.com, Settings, Connected apps, add a custom app with the address above. For now Google offers it only to personal accounts in the United States, in English.</>,
     webLimit: <>The remote server does not read files on your machine: <code>refy_validate</code> takes the code from the chat and does not check types, and <code>refy_compare</code> exists only in the local server.</>,
+    listed: <>The server is also listed on Serverdex, an index of MCP servers:</>,
     requires: <>Node and <code>{packageName}</code> {packageVersion} or later. Validation uses the project's TypeScript, 5 or 7 (<code>npm install --save-dev typescript</code>).</>,
     withPackage: <>With the package installed in the project, from its folder:</>,
     pinned: <>Without the package in the project, npx downloads the given version. Use the project's version, so the catalog and the validation match it:</>,
@@ -138,6 +142,7 @@ const mcpText: Record<Locale, McpText> = {
     webChatgpt: <><strong>ChatGPT.</strong> Abre {storeLink(storeLinks.chatgpt, "refy en los plugins de ChatGPT")} y agrégalo. Sin la tienda, activa el modo de desarrollador en la configuración (planes Plus, Pro, Business, Enterprise y Edu, en el sitio web), crea una app con la dirección de arriba y sin autenticación. En la conversación, activa refy con el botón +.</>,
     webGemini: <><strong>Gemini.</strong> En gemini.google.com, Configuración, Apps conectadas, agrega una app personalizada con la dirección de arriba. Por ahora Google la ofrece solo a cuentas personales en Estados Unidos, en inglés.</>,
     webLimit: <>El servidor remoto no lee archivos de tu máquina: <code>refy_validate</code> recibe el código desde la conversación y no revisa tipos, y <code>refy_compare</code> existe solo en el servidor local.</>,
+    listed: <>El servidor también está en Serverdex, un índice de servidores MCP:</>,
     requires: <>Node y <code>{packageName}</code> {packageVersion} o superior. La validación usa el TypeScript del proyecto, 5 o 7 (<code>npm install --save-dev typescript</code>).</>,
     withPackage: <>Con el paquete instalado en el proyecto, desde su carpeta:</>,
     pinned: <>Sin el paquete en el proyecto, npx descarga la versión indicada. Usa la misma versión del proyecto, para que el catálogo y la validación coincidan:</>,
@@ -185,6 +190,9 @@ function mcpPage(locale: Locale): DocPage {
         <p>{text.webChatgpt}</p>
         <p>{text.webGemini}</p>
         <p>{text.webLimit}</p>
+        <p>{text.listed}</p>
+        {/* Link seguido de propósito: é o que o Serverdex confere para manter a página do refy reivindicada. */}
+        <p><a href={serverdexListing}><img src={serverdexBadge} alt="Serverdex" width={123} height={40} loading="lazy" /></a></p>
       </section>
       <section id="requisitos">
         <h2>{text.sections.requisitos}</h2>

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Fab } from "./Fab";
+import { Card } from "../Card/Card";
 import { Icons } from "../../_demo/icons";
 
 const meta = {
@@ -37,8 +38,8 @@ export const NoCanto: Story = {
   name: "In the corner",
   render: () => (
     // A moldura com transform faz o papel da tela: sem ela o botão iria para o canto da página.
-    <div style={{ position: "relative", height: 160, transform: "translateZ(0)", border: "1px solid var(--line)", borderRadius: "var(--radius-md)" }}>
+    <Card padding="none" style={{ position: "relative", height: 160, transform: "translateZ(0)" }}>
       <Fab icon={Icons.plus} label="New file" extended placement="bottom-end" />
-    </div>
+    </Card>
   ),
 };

@@ -134,6 +134,12 @@ test('registro de impacto: superfície tocada precisa de decisão com motivo', (
   // Revisão de Codex: decisão fechada não cobre arquivo que passou a tocar a superfície depois.
   const later = [...changed, 'tools/refy-agent/remote.mjs'];
   assert.match(recordProblems({ ...closed, changed: later }, later, map, surfaces, 'r.json').join('\n'), /decisão de docs-mcp é anterior a tools\/refy-agent\/remote.mjs/);
+
+  // Base que andou: outro PR juntou docs/MCP.md e um arquivo de tools, e o registro ainda os cita.
+  // Lista a mais e superfície "atualizada" pela base não reprovam; arquivo novo sem registro, sim.
+  const absorbedRecord = { changed: [...changed, 'docs/MCP.md', 'tools/refy-agent/cli.mjs'], surfaces: { ...closed.surfaces, 'docs-mcp': { status: 'atualizada', motivo: 'tabela de ferramentas', por: por['docs-mcp'] } } };
+  assert.deepEqual(recordProblems(absorbedRecord, changed, map, surfaces, 'r.json'), []);
+  assert.match(recordProblems(absorbedRecord, later, map, surfaces, 'r.json').join('\n'), /"tools\/refy-agent\/remote.mjs" mudou e não está em changed/);
 });
 
 test('checkout raso: sem ancestral comum não roda git diff vazio', () => {

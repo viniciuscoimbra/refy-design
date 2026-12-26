@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Meta } from "@storybook/react";
 import { Coverflow } from "./Coverflow";
 import { Button } from "../Button";
+import { Badge } from "../Badge";
 import { AspectRatio } from "../AspectRatio";
 import { Modal } from "../Modal";
 import { ThemeProvider } from "../../lib/ThemeProvider";
@@ -22,11 +23,8 @@ const renderItem = (
       paddingBlock: "var(--space-6)",
     }}
   >
-    <span
-      aria-hidden="true"
-      style={{ fontSize: "var(--text-h2)", color: "var(--primary)" }}
-    >
-      {String(state.index + 1).padStart(2, "0")}
+    <span aria-hidden="true">
+      <Badge tone="info">{String(state.index + 1).padStart(2, "0")}</Badge>
     </span>
     <strong>{item.label}</strong>
     <span>{state.selected ? "Selected" : "Select"}</span>
@@ -142,11 +140,12 @@ export const Capas = { name: "Covers",
         onActivate={item => setActive(item.label)}
         renderItem={(item, state) => <span style={{ display: "grid", width: "100%", gap: "var(--space-3)" }}>
           <AspectRatio ratio={1}>
-            <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true" style={{ background: "var(--surface-2)" }}>
+            <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+              <rect width="200" height="200" fill="var(--surface-2)" />
               <circle cx={62 + state.index * 19} cy="92" r={48 + state.index * 5} fill="var(--primary-soft)" />
               <path d={`M20 ${130 - state.index * 12} L180 ${60 + state.index * 18}`} stroke="var(--primary)" strokeWidth="3" />
               <circle cx="100" cy="100" r={22 + state.index * 8} fill="none" stroke="var(--ink-2)" strokeWidth="1" />
-              <text x="20" y="178" fill="var(--ink-1)" style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-h2)" }}>{String(state.index + 1).padStart(2, "0")}</text>
+              <text x="20" y="178" fill="var(--ink-1)">{String(state.index + 1).padStart(2, "0")}</text>
             </svg>
           </AspectRatio>
           <strong>{item.label}</strong>

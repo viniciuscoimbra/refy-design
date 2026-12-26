@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Card } from "../Card/Card";
 import { Modal } from "./Modal";
 import { Button } from "../Button";
 
@@ -93,7 +94,7 @@ export const TelaCheia: Story = { name: "Full screen",
       <>
         <Button onClick={() => setOpen(true)}>Open photo</Button>
         <Modal open={open} onClose={() => setOpen(false)} ariaLabel="Photo" fullScreen>
-          <div style={{ height: "100%", minHeight: 320, background: "var(--surface-2)" }} />
+          <Card style={{ height: "100%", minHeight: 320 }}>Screen content</Card>
         </Modal>
       </>
     );

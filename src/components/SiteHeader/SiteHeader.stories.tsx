@@ -70,10 +70,10 @@ export const LogoDeImagem: Story = {
   name: "Image logo",
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <SiteHeader {...args} tone="surface" logo={<img src={darkInk} alt="" height={28} />} />
-      <SiteHeader {...args} tone="brand" logo={<img src={darkInk} alt="" height={28} />} logoInverse={<img src={lightInk} alt="" height={28} />} />
-      <SiteHeader {...args} tone="brand" logo={<img src={darkInk} alt="" height={28} />} />
-      <SiteHeader {...args} tone="surface" logo={undefined} logoInverse={<img src={lightInk} alt="" height={28} />} />
+      <SiteHeader {...args} tone="surface" logo={<img src={darkInk} alt="" height={28} loading="eager" />} />
+      <SiteHeader {...args} tone="brand" logo={<img src={darkInk} alt="" height={28} loading="eager" />} logoInverse={<img src={lightInk} alt="" height={28} loading="eager" />} />
+      <SiteHeader {...args} tone="brand" logo={<img src={darkInk} alt="" height={28} loading="eager" />} />
+      <SiteHeader {...args} tone="surface" logo={undefined} logoInverse={<img src={lightInk} alt="" height={28} loading="eager" />} />
     </div>
   ),
 };

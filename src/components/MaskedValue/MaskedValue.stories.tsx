@@ -48,7 +48,7 @@ function GroupDemo() {
       <dl style={{ display: "grid", gridTemplateColumns: "auto auto", gap: "var(--space-2) var(--space-6)", margin: 0 }}>
         {rows.map((row) => (
           <div key={row.name} style={{ display: "contents" }}>
-            <dt style={{ color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>{row.name}</dt>
+            <dt>{row.name}</dt>
             <dd style={{ margin: 0, textAlign: "end" }}>
               <MaskedValue value={row.value} currency="USD" label={row.name} />
             </dd>

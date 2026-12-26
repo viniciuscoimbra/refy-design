@@ -11,8 +11,6 @@ export type { MaskedValueSize };
 export { formatMaskedValue };
 
 export interface MaskedValueProps extends MaskedValueCoreProps, Omit<ViewProps, "children"> {
-  /** Só no nativo: idioma da formatação (Intl.NumberFormat). Os textos são fixos em português. Padrão "pt-BR". */
-  locale?: string;
 }
 export interface MaskedValueGroupProps extends MaskedValueGroupCoreProps, Omit<ViewProps, "children"> {}
 

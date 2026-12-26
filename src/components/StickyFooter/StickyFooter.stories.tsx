@@ -2,6 +2,8 @@ import { StickyFooterExample } from "../../_demo/MoleculeExamples";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "../Button";
 import { StickyFooter } from "./StickyFooter";
+import { Card } from "../Card/Card";
+import { Input } from "../Input";
 
 /**
  * `StickyFooter` — barra de ações de formulário fixa ao fundo.
@@ -36,24 +38,9 @@ export default meta;
 type Story = StoryObj<typeof StickyFooter>;
 
 const longForm = (
-  <div style={{ padding: "24px 32px", display: "grid", gap: 16 }}>
+  <div style={{ padding: "var(--space-6) var(--space-7)", display: "grid", gap: "var(--space-4)" }}>
     {Array.from({ length: 12 }, (_, i) => (
-      <div
-        key={i}
-        style={{
-          height: 72,
-          borderRadius: 8,
-          border: "1px solid var(--line-soft)",
-          background: "var(--surface)",
-          display: "grid",
-          placeItems: "center",
-          color: "var(--ink-4)",
-          fontFamily: "var(--font-mono)",
-          fontSize: 11,
-        }}
-      >
-        field {i + 1}
-      </div>
+      <Input key={i} label={`Field ${i + 1}`} />
     ))}
   </div>
 );
@@ -61,20 +48,13 @@ const longForm = (
 /** Sticky (default): sticks to the bottom of the scroll container, no spacer. */
 export const Playground: Story = {
   render: (args) => (
-    <div
-      style={{
-        height: 380,
-        overflow: "auto",
-        background: "var(--surface-2)",
-        border: "1px solid var(--line)",
-      }}
-    >
+    <Card padding="none" style={{ height: 380, overflow: "auto" }}>
       {longForm}
       <StickyFooter {...args}>
         <Button variant="ghost">Cancel</Button>
         <Button>Save changes</Button>
       </StickyFooter>
-    </div>
+    </Card>
   ),
 };
 
@@ -82,7 +62,7 @@ export const Playground: Story = {
 export const ComInfo: Story = {
   name: "With info (start)",
   render: (args) => (
-    <div style={{ height: 320, overflow: "auto", background: "var(--surface-2)" }}>
+    <div style={{ height: 320, overflow: "auto" }}>
       {longForm}
       <StickyFooter {...args} start={<span>Unsaved changes</span>}>
         <Button variant="ghost">Discard</Button>
@@ -96,7 +76,7 @@ export const ComInfo: Story = {
 export const ComErro: Story = {
   name: "With error",
   render: (args) => (
-    <div style={{ height: 320, overflow: "auto", background: "var(--surface-2)" }}>
+    <div style={{ height: 320, overflow: "auto" }}>
       {longForm}
       <StickyFooter
         {...args}
@@ -113,7 +93,7 @@ export const ComErro: Story = {
 export const Fixed: Story = {
   args: { position: "fixed" },
   render: (args) => (
-    <div style={{ background: "var(--surface-2)" }}>
+    <div>
       {longForm}
       <StickyFooter {...args} start={<span>Footer fixed to the viewport</span>}>
         <Button variant="ghost">Cancel</Button>

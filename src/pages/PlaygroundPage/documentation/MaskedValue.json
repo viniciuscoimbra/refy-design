@@ -39,10 +39,16 @@
       "name": "MaskedValue",
       "props": [
         {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Language and region the component formats dates and amounts with, such as \"en-US\", also in what it opens inside. On the web the default is the `LocaleProvider` locale and the texts keep coming from its messages; on mobile the default is \"pt-BR\", the texts are in Portuguese and the number counters keep their own format."
+        },
+        {
           "name": "value",
           "type": "string | number",
           "required": true,
-          "description": "The value. A number is formatted in the page locale (as money with `currency`); a string is shown as is."
+          "description": "The value. A number is formatted in the `locale` (as money with `currency`); a string is shown as is."
         },
         {
           "name": "currency",
@@ -300,7 +306,7 @@
       "id": "Grupo",
       "label": "Group",
       "description": "",
-      "code": "import { MaskedValue } from '@refy-design/web';\nimport { MaskedValueGroup } from '@refy-design/web';\nfunction GroupDemo() {\n  const rows = [\n    { name: 'Checking', value: 12480.5 },\n    { name: 'Savings', value: 40210 },\n    { name: 'Credit card bill', value: -1320.75 },\n  ];\n  return (\n    <MaskedValueGroup label=\"balances\">\n      <dl\n        style={{\n          display: 'grid',\n          gridTemplateColumns: 'auto auto',\n          gap: 'var(--space-2) var(--space-6)',\n          margin: 0,\n        }}\n      >\n        {rows.map((row) => (\n          <div key={row.name} style={{ display: 'contents' }}>\n            <dt style={{ color: 'var(--ink-2)', fontSize: 'var(--text-sm)' }}>\n              {row.name}\n            </dt>\n            <dd style={{ margin: 0, textAlign: 'end' }}>\n              <MaskedValue value={row.value} currency=\"USD\" label={row.name} />\n            </dd>\n          </div>\n        ))}\n      </dl>\n    </MaskedValueGroup>\n  );\n}\nexport function Example() {\n  return <GroupDemo />;\n}"
+      "code": "import { MaskedValue } from '@refy-design/web';\nimport { MaskedValueGroup } from '@refy-design/web';\nfunction GroupDemo() {\n  const rows = [\n    { name: 'Checking', value: 12480.5 },\n    { name: 'Savings', value: 40210 },\n    { name: 'Credit card bill', value: -1320.75 },\n  ];\n  return (\n    <MaskedValueGroup label=\"balances\">\n      <dl\n        style={{\n          display: 'grid',\n          gridTemplateColumns: 'auto auto',\n          gap: 'var(--space-2) var(--space-6)',\n          margin: 0,\n        }}\n      >\n        {rows.map((row) => (\n          <div key={row.name} style={{ display: 'contents' }}>\n            <dt>{row.name}</dt>\n            <dd style={{ margin: 0, textAlign: 'end' }}>\n              <MaskedValue value={row.value} currency=\"USD\" label={row.name} />\n            </dd>\n          </div>\n        ))}\n      </dl>\n    </MaskedValueGroup>\n  );\n}\nexport function Example() {\n  return <GroupDemo />;\n}"
     },
     {
       "id": "Controlado",

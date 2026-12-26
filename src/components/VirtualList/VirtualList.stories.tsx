@@ -25,10 +25,9 @@ const row: CSSProperties = {
   gap: 2,
   height: "100%",
   padding: "0 var(--space-4)",
-  borderBottom: "1px solid var(--line)",
   boxSizing: "border-box",
 };
-const muted: CSSProperties = { color: "var(--ink-3)", fontSize: "var(--text-xs)" };
+const muted: CSSProperties = {};
 const renderRow = (item: Row) => (
   <div style={row}>
     <span style={{ color: "var(--ink-1)" }}>{item.title}</span>
@@ -78,7 +77,7 @@ export const AlturaVariavel: Story = {
       estimateHeight={72}
       height={420}
       renderItem={(m) => (
-        <div style={{ padding: "var(--space-3) var(--space-4)", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ padding: "var(--space-3) var(--space-4)" }}>
           <div style={{ color: "var(--ink-1)", fontWeight: "var(--weight-medium, 500)" as CSSProperties["fontWeight"] }}>{m.author}</div>
           <p style={{ margin: "var(--space-1) 0 0" }}>{m.text}</p>
         </div>

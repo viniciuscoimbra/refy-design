@@ -69,7 +69,7 @@ function RecorderDemo({ initialState, variant = "panel", withPause = true }: { i
         onUseFallback={() => transition(state === "error" ? "fallback" : "idle", state === "error" ? "Dictation fallback shown." : "Continue with the phone keyboard.")}
       />
       {transcript && <Textarea label="Sample text for review" value={transcript} onChange={event => setTranscript(event.target.value)} />}
-      <p role="status" style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>{message}</p>
+      <p role="status" style={{ margin: 0 }}>{message}</p>
     </div>
   );
 }

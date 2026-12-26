@@ -10,7 +10,7 @@ import type {
   PropertyPickerValue,
 } from "../../contracts/property-picker";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import { Avatar } from "../Avatar";
 import { Button } from "../Button";
@@ -104,8 +104,17 @@ function OptionIcon({ type, option }: { type: PropertyPickerType; option?: Prope
  * etiquetas escolhem várias e a lista fica aberta. Escolher ou Esc devolvem o foco ao botão. Com o
  * foco dentro do grupo, o atalho da propriedade abre o menu dela; o atalho aparece no menu.
  */
-export const PropertyPicker = forwardRef<HTMLDivElement, PropertyPickerProps>(function PropertyPicker(
-  { properties, value, defaultValue, onChange, layout = "horizontal", label, disabled = false, className, onKeyDown, ...rest },
+export const PropertyPicker = forwardRef<HTMLDivElement, PropertyPickerProps>(function PropertyPicker(props, ref) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <PropertyPickerScoped {...props} ref={ref} />
+    </LocaleOverride>
+  );
+});
+
+/** O corpo do PropertyPicker, já dentro do idioma da prop `locale`. */
+const PropertyPickerScoped = forwardRef<HTMLDivElement, PropertyPickerProps>(function PropertyPickerScoped(
+  { locale: _locale, properties, value, defaultValue, onChange, layout = "horizontal", label, disabled = false, className, onKeyDown, ...rest },
   ref,
 ) {
   const m = useComponentMessages("propertyPicker", enMessages.propertyPicker);

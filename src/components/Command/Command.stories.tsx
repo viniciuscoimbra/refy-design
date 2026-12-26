@@ -132,13 +132,7 @@ export const ComAtalho: Story = {
         }}
       >
         <Button onClick={() => setOpen(true)}>Open palette</Button>
-        <code
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 12,
-            color: "var(--ink-3)",
-          }}
-        >
+        <code>
           ou pressione ⌘K / Ctrl+K
         </code>
         <Command {...args} open={open} onOpenChange={setOpen} />

@@ -74,7 +74,7 @@ function NotifyDemo() {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)", maxWidth: 360 }}>
       <VariantPicker label="Size" options={sizes} value={size} onChange={setSize} allowUnavailable />
-      <p role="status" style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>
+      <p role="status" style={{ margin: 0 }}>
         {soldOut ? "Sold out in this size. We can email you when it is back." : "In stock, ships tomorrow."}
       </p>
     </div>

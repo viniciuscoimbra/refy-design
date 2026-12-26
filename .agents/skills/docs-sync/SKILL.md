@@ -24,6 +24,7 @@ aberto não junta nem promove.
 No repositório de trabalho (onde ficam o mapa e os registros). No clone público só o `--check` roda, e confere os fatos.
 
 1. Depois de mexer no código: `node scripts/docs-sync.mjs record`. O registro lista o que mudou e as superfícies impactadas, todas `pendente`.
+   Se outro PR juntar na base a mesma mudança depois do `record`, o arquivo some do diff e o `--check` não cobra: lista a mais e superfície `atualizada` pela base passam; arquivo novo fora do registro continua reprovando.
 2. `node scripts/docs-sync.mjs plan --out <pasta>` grava um pedido por superfície impactada: contrato da superfície, arquivos, fatos calculados e diff do código que a toca.
 3. Um agente por superfície, em paralelo quando der. Cada um recebe só o seu pedido, lê os arquivos da superfície, atualiza o texto em pt, en e es quando houver, e grava no registro `status` (`atualizada` ou `revisada sem mudança`) e `motivo` (uma frase).
 4. Para cada item `Added` ou `Changed` da versão ainda sem tag `aprovado/v*` (ou de `[Unreleased]`), grave no registro um campo `site` com `{ "item": "<trecho do item no CHANGELOG>", "surface": "site-docs", "pt": "...", "en": "...", "es": "..." }`: os trechos pt, en e es precisam existir nos arquivos da superfície. Item que o site não mostra entra como `{ "item": "...", "sem site": "<motivo>" }`.

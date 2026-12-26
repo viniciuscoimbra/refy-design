@@ -112,7 +112,7 @@ export const Controlled: Story = {
           value={selected}
           onChange={(option) => setSelected(option?.value ?? null)}
         />
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>
+        <code>
           selected: {selected ?? "—"}
         </code>
       </div>

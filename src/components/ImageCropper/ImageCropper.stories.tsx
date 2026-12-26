@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Avatar } from "../Avatar";
 import { photos } from "../../blocks/photos";
 import { Button } from "../Button";
 import { ImageCropper } from "./ImageCropper";
@@ -13,14 +14,14 @@ function ProfilePhoto() {
   return (
     <div style={{ display: "grid", gap: "var(--space-4)", justifyItems: "start" }}>
       <ImageCropper src={photos.personAna} defaultZoom={1.4} preview onCropComplete={setArea} label="Profile photo" />
-      <p style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>
+      <p style={{ margin: 0 }}>
         {area ? `x ${area.x}, y ${area.y}, ${area.width} × ${area.height} px` : "Loading the photo"}
       </p>
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
         <Button onClick={async () => area && setResult(await cropImageToDataURL(photos.personAna, area, { width: 160, shape: "circle" }))} disabled={!area}>
           Save photo
         </Button>
-        {result && <img src={result} alt="Saved photo" width={56} height={56} style={{ borderRadius: "50%" }} />}
+        {result && <Avatar src={result} alt="Saved photo" size="lg" />}
       </div>
     </div>
   );

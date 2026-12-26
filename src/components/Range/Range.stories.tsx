@@ -93,7 +93,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <Range {...args} value={range} onChange={setRange} />
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>
+        <code>
           [{range[0]}, {range[1]}]
         </code>
       </div>

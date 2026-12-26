@@ -181,6 +181,7 @@
   "--coverflow-item-padding",
   "--coverflow-item-width",
   "--coverflow-perspective",
+  "--data-grid-checked-background",
   "--data-grid-row-height",
   "--data-grid-selection-background",
   "--device-frame-bezel",

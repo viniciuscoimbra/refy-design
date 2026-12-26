@@ -96,7 +96,7 @@ export const ComDrawerDoApp: Story = {
       <>
         <HelpField {...args} onLearnMore={() => setOpen(true)} />
         <Drawer open={open} onOpenChange={setOpen} side="right" title="Capacity allocation">
-          <p style={{ margin: 0, lineHeight: 1.6 }}>
+          <p style={{ margin: 0 }}>
             Long in-app help: how the settings assign tasks between person and team, with examples and rules.
           </p>
         </Drawer>

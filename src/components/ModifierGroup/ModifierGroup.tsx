@@ -3,7 +3,7 @@ import { forwardRef, useId, useMemo, useState } from "react";
 import type { FieldsetHTMLAttributes } from "react";
 import type { ModifierGroupCoreProps, ModifierGroupData, ModifierGroupMode, ModifierOption, ModifierValue } from "../../contracts/modifier-group";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import { NumberInput } from "../NumberInput/NumberInput";
 import { groupLimits, groupUnits, modifierMode, optionBounds, setModifier, swaps } from "./modifiers";
@@ -35,8 +35,17 @@ export function useModifierRule() {
  * ser escolhida; os grupos de uma opção abrem embaixo dela enquanto está escolhida. O preço segue
  * `formatOptions`, e as unidades mais baratas saem grátis quando há `freeCount`.
  */
-export const ModifierGroup = forwardRef<HTMLFieldSetElement, ModifierGroupProps>(function ModifierGroupField(
-  { id: idProp, label, description, min, max, freeCount, options, value: valueProp, defaultValue, onChange, formatOptions, error, groupErrors, disabled = false, className, ...rest },
+export const ModifierGroup = forwardRef<HTMLFieldSetElement, ModifierGroupProps>(function ModifierGroup(props, ref) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <ModifierGroupScoped {...props} ref={ref} />
+    </LocaleOverride>
+  );
+});
+
+/** O corpo do ModifierGroup, já dentro do idioma da prop `locale`. */
+const ModifierGroupScoped = forwardRef<HTMLFieldSetElement, ModifierGroupProps>(function ModifierGroupScoped(
+  { locale: _locale, id: idProp, label, description, min, max, freeCount, options, value: valueProp, defaultValue, onChange, formatOptions, error, groupErrors, disabled = false, className, ...rest },
   ref,
 ) {
   const m = useComponentMessages("modifierGroup", enMessages.modifierGroup);

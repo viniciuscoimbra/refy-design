@@ -74,7 +74,7 @@ function Issue({ layout, initial }: { layout?: "horizontal" | "vertical"; initia
           setChanged(id);
         }}
       />
-      <p style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>{changed ? `Last change: ${changed}` : "Press S, P, A, D or L with focus on a property"}</p>
+      <p style={{ margin: 0 }}>{changed ? `Last change: ${changed}` : "Press S, P, A, D or L with focus on a property"}</p>
     </div>
   );
 }

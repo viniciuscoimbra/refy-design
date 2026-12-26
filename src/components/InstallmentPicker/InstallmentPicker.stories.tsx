@@ -53,7 +53,7 @@ function ControlledExample() {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)" }}>
       <InstallmentPicker label="Installments" amount={1899.9} monthlyRate={0.0249} interestFreeUpTo={10} value={count} onChange={setCount} />
-      <p role="status" style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>
+      <p role="status" style={{ margin: 0 }}>
         {count ? `Chosen: ${count} installments` : "Nothing chosen"}
       </p>
     </div>

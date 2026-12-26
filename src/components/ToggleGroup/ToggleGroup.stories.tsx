@@ -53,7 +53,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
         <ToggleGroup {...args} value={values} onChange={setValues} />
-        <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>
+        <code>
           [{values.join(", ") || "empty"}]
         </code>
       </div>

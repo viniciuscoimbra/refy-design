@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Button } from "../Button";
 import { LocaleProvider } from "../../lib/localeProvider";
 import type { ModifierValue } from "./ModifierGroup";
 import { ModifierGroup } from "./ModifierGroup";
@@ -88,8 +89,8 @@ function NestedExample() {
   return (
     <div style={{ display: "grid", gap: "var(--space-3)" }}>
       <ModifierGroup {...group} value={value} onChange={setValue} error={errors[group.id]} groupErrors={errors} />
-      <button type="button" onClick={() => setTried(true)}>Add</button>
-      <p role="status" style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>
+      <Button onClick={() => setTried(true)} style={{ justifySelf: "start" }}>Add</Button>
+      <p role="status" style={{ margin: 0 }}>
         {`Extras ${modifiersPrice(comboGroups, value).toFixed(2)} · ${issues.length ? "missing a choice" : "ready"}`}
       </p>
     </div>

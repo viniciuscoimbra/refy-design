@@ -84,7 +84,7 @@ export const ValorAnimado: Story = {
           <Button size="sm" variant="secondary" onClick={() => setValue((v) => Math.min(100, v + 25))}>
             +25
           </Button>
-          <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-2)" }}>
+          <code>
             value = {value}
           </code>
         </div>

@@ -207,3 +207,61 @@
     scroll-behavior: auto;
   }
 }
+
+/* Coluna das caixas de marcar: estreita, a caixa no centro. */
+.grid .selectCell {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  padding: 0;
+  text-align: center;
+  cursor: default;
+}
+.grid tr[data-checked] .cell:not([data-selected]) {
+  background: var(--data-grid-checked-background, color-mix(in srgb, var(--primary) 6%, var(--surface)));
+}
+
+/* Alça de largura na borda do fim do cabeçalho. */
+.resizableTh {
+  padding-inline-end: var(--space-4);
+}
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: 10px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 1;
+}
+.resizeHandle::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  inset-inline-end: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--line-strong);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+.th:hover .resizeHandle::after,
+.resizeHandle:focus-visible::after,
+.resizeHandle:active::after {
+  opacity: 1;
+}
+.resizeHandle:focus-visible {
+  outline: none;
+}
+.resizeHandle:focus-visible::after {
+  background: var(--primary-ink);
+  top: 0;
+  bottom: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .resizeHandle::after {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Card } from "../Card/Card";
 import { photos } from "../../blocks/photos";
 import { Masonry } from "./Masonry";
 
@@ -24,8 +25,8 @@ const page = (from: number, count: number): Pin[] =>
 function PinCard({ pin }: { pin: Pin }) {
   return (
     <a href={`#${pin.id}`} style={{ display: "grid", gap: "var(--space-1)", color: "var(--ink-1)", textDecoration: "none" }}>
-      <img src={pin.src} alt="" loading="lazy" style={{ width: "100%", aspectRatio: pin.ratio, objectFit: "cover", borderRadius: "var(--radius-lg, 12px)", display: "block" }} />
-      <span style={{ fontSize: "var(--text-sm)", fontWeight: 500 }}>{pin.title}</span>
+      <img src={pin.src} alt="" loading="lazy" style={{ width: "100%", aspectRatio: pin.ratio, objectFit: "cover", borderRadius: "var(--radius-lg)", display: "block" }} />
+      <strong>{pin.title}</strong>
     </a>
   );
 }
@@ -79,7 +80,7 @@ export const Cartoes: Story = {
   render: () => (
     <Masonry label="Notes" minColumnWidth={200} maxColumns={4} gap="sm">
       {["Buy film for the trip", "Ideas for the kitchen: open shelves, warm light, a long table for friends on Sunday.", "Call Ana", "Books: The Overstory; Piranesi; A Psalm for the Wild-Built; Tomorrow, and Tomorrow, and Tomorrow.", "Fix the bike", "Plan for the garden in spring: tomatoes, basil, rosemary and a small lemon tree by the wall."].map((text, i) => (
-        <div key={i} style={{ padding: "var(--space-3)", border: "1px solid var(--line)", borderRadius: "var(--radius-default)", background: "var(--surface)" }}>{text}</div>
+        <Card key={i} padding="sm">{text}</Card>
       ))}
     </Masonry>
   ),

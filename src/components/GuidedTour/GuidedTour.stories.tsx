@@ -114,7 +114,7 @@ function TourDemo({ startStep = "operation", initiallyOpen = true }: { startStep
           </GuidedTourAnchor>
         </div>
       </GuidedTour>
-      <p role="status" style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>{message}</p>
+      <p role="status" style={{ margin: 0 }}>{message}</p>
     </div>
   );
 }

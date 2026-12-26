@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Button } from "../Button";
+import { Card } from "../Card/Card";
+import { SectionHeader } from "../SectionHeader/SectionHeader";
 import { photos } from "../../blocks/photos";
 import { PresenceAvatars } from "./PresenceAvatars";
 import { PresenceCursors } from "./PresenceCursors";
@@ -35,21 +38,18 @@ function LiveDocument() {
   const people = team.slice(0, 4);
   return (
     <div style={{ display: "grid", gap: "var(--space-3)", width: "min(100%, 560px)" }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--space-3)" }}>
-        <h2 style={{ margin: 0, fontSize: "var(--text-md)", color: "var(--ink-1)" }}>Launch plan</h2>
-        <PresenceAvatars people={people} max={3} />
-      </div>
+      <SectionHeader title="Launch plan" action={<PresenceAvatars people={people} max={3} />} />
       <PresenceCursors people={people} cursors={cursors}>
-        <div style={{ minHeight: 280, padding: "var(--space-5)", border: "1px solid var(--line)", borderRadius: "var(--radius-lg)", background: "var(--surface)", display: "grid", gap: "var(--space-3)", alignContent: "start", color: "var(--ink-2)" }}>
+        <Card style={{ minHeight: 280, display: "grid", gap: "var(--space-3)", alignContent: "start" }}>
           <p style={{ margin: 0 }}>Goals for the first quarter and the owners of each step.</p>
-          {Array.from({ length: 4 }, (_, i) => (
-            <div key={i} style={{ height: 18, width: `${90 - i * 12}%`, borderRadius: "var(--radius-sm)", background: "var(--surface-2)" }} />
+          {["Research: Ana", "Design review: Bruno", "Pilot with two customers: Clara", "Launch notes: Diego"].map((line) => (
+            <p key={line} style={{ margin: 0 }}>{line}</p>
           ))}
-          <button type="button" onClick={() => setClicks((value) => value + 1)} style={{ justifySelf: "start", minHeight: 32, padding: "0 var(--space-3)", borderRadius: "var(--radius-md)", border: "1px solid var(--line)", background: "var(--surface-2)", color: "var(--ink-1)", font: "inherit" }}>
+          <Button variant="secondary" size="sm" onClick={() => setClicks((value) => value + 1)} style={{ justifySelf: "start" }}>
             Add comment
-          </button>
-          {clicks > 0 && <p style={{ margin: 0, color: "var(--ink-2)" }}>Comment added</p>}
-        </div>
+          </Button>
+          {clicks > 0 && <p style={{ margin: 0 }}>Comment added</p>}
+        </Card>
       </PresenceCursors>
     </div>
   );

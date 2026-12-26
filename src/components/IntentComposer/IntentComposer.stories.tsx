@@ -110,7 +110,7 @@ function ComposerDemo({ initialState }: { initialState: IntentComposerState }) {
           onFinish: () => { setState("idle"); setMessage("Voice done; text ready to correct."); },
         }}
       />
-      <p role="status" style={{ margin: 0, color: "var(--ink-3)", fontSize: "var(--text-xs)" }}>{message}</p>
+      <p role="status" style={{ margin: 0 }}>{message}</p>
     </div>
   );
 }

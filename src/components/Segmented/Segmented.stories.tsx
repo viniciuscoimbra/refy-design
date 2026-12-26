@@ -59,13 +59,7 @@ export const Controlled: Story = {
         }}
       >
         <Segmented {...args} value={view} onChange={setView} />
-        <code
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 12,
-            color: "var(--ink-3)",
-          }}
-        >
+        <code>
           {view}
         </code>
       </div>

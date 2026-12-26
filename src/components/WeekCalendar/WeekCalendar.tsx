@@ -10,7 +10,7 @@ import type {
   WeekCalendarTone,
 } from "../../contracts/week-calendar";
 import { cn } from "../../lib/cn";
-import { useComponentMessages, useLocale } from "../../lib/locale";
+import { useComponentMessages, useLocale, LocaleOverride } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
 import {
   addDays,
@@ -56,8 +56,17 @@ function useClock(enabled: boolean) {
  * teclado, as setas movem, Shift + setas estendem, Enter confirma e Esc cancela, com o novo horário
  * anunciado numa região live. Em tela estreita a grade rola de lado com o cabeçalho e as horas fixos.
  */
-export const WeekCalendar = forwardRef<HTMLDivElement, WeekCalendarProps>(function WeekCalendar(
-  {
+export const WeekCalendar = forwardRef<HTMLDivElement, WeekCalendarProps>(function WeekCalendar(props, ref) {
+  return (
+    <LocaleOverride locale={props.locale}>
+      <WeekCalendarScoped {...props} ref={ref} />
+    </LocaleOverride>
+  );
+});
+
+/** O corpo do WeekCalendar, já dentro do idioma da prop `locale`. */
+const WeekCalendarScoped = forwardRef<HTMLDivElement, WeekCalendarProps>(function WeekCalendarScoped(
+  { locale: _locale,
     events,
     weekStart: weekStartProp,
     dayCount = 7,

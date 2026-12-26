@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { LocaleProvider } from "../../lib/localeProvider";
+import { PageHeader } from "../PageHeader/PageHeader";
+import { LocaleProvider as PortugueseProvider } from "../../locales/pt";
+import { LocaleProvider as SpanishProvider } from "../../locales/es";
 import { Button } from "../Button";
 import { Drawer } from "../Drawer";
 import { AccessibilityPanel } from "./AccessibilityPanel";
@@ -17,13 +19,13 @@ type Story = StoryObj<typeof AccessibilityPanel>;
 
 const article = (
   <main style={{ display: "grid", gap: "var(--space-3)", maxWidth: 640 }}>
-    <h1 style={{ margin: 0, fontSize: "var(--text-h3)" }}>Opening hours</h1>
+    <PageHeader title="Opening hours" />
     <p style={{ margin: 0, textAlign: "justify" }}>
       The library opens from Monday to Friday, 8 am to 8 pm, and on Saturdays until noon. Books can be returned at any
       branch, and the drop box by the main door takes returns after hours.
     </p>
     <p style={{ margin: 0, color: "var(--ink-3)" }}>Last updated in March.</p>
-    <a href="#hours" style={{ color: "var(--primary-ink, var(--primary))" }}>
+    <a href="#hours" style={{ color: "var(--primary-ink)" }}>
       See the holiday calendar
     </a>
   </main>
@@ -76,8 +78,8 @@ export const Idiomas: Story = {
   name: "Languages",
   render: () => (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--space-6)" }}>
-      <LocaleProvider locale="pt-BR"><AccessibilityPanel storageKey={null} /></LocaleProvider>
-      <LocaleProvider locale="es"><AccessibilityPanel storageKey={null} /></LocaleProvider>
+      <PortugueseProvider><AccessibilityPanel storageKey={null} /></PortugueseProvider>
+      <SpanishProvider><AccessibilityPanel storageKey={null} /></SpanishProvider>
     </div>
   ),
 };

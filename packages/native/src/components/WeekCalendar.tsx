@@ -18,8 +18,6 @@ import { Button } from "./Button";
 export type { WeekCalendarChange, WeekCalendarDate, WeekCalendarEvent, WeekCalendarSlot, WeekCalendarTone };
 
 export interface WeekCalendarProps extends WeekCalendarCoreProps, Omit<ViewProps, "children"> {
-  /** Só no nativo: idioma das datas e horas (Intl). Os textos são fixos em português. Padrão "pt-BR". */
-  locale?: string;
 }
 
 const TONES: Record<WeekCalendarTone, [string, string]> = {

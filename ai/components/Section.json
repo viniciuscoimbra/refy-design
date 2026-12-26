@@ -150,13 +150,13 @@
       "id": "Playground",
       "label": "Playground",
       "description": "",
-      "code": "import { Card } from '@refy-design/web';\nimport { Section } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Section>,\n    'layout' | 'reverse' | 'children' | 'aside'\n  > = {\n    layout: 'split',\n    reverse: false,\n    children: (\n      <div>\n        <h2>Build new components from the ones that exist.</h2>\n        <p>Combine atoms into a new molecule.</p>\n      </div>\n    ),\n    aside: <Card>Proof</Card>,\n  };\n  return <Section {...args} />;\n}"
+      "code": "import { Card } from '@refy-design/web';\nimport { Section } from '@refy-design/web';\nimport { SectionHeader } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Section>,\n    'layout' | 'reverse' | 'children' | 'aside'\n  > = {\n    layout: 'split',\n    reverse: false,\n    children: (\n      <SectionHeader\n        title=\"Build new components from the ones that exist.\"\n        sub=\"Combine atoms into a new molecule.\"\n      />\n    ),\n    aside: <Card>Proof</Card>,\n  };\n  return <Section {...args} />;\n}"
     },
     {
       "id": "Invertida",
       "label": "Inverted",
       "description": "",
-      "code": "import { Card } from '@refy-design/web';\nimport { Section } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Section>,\n    'layout' | 'reverse' | 'children' | 'aside'\n  > = {\n    layout: 'split',\n    reverse: true,\n    children: (\n      <div>\n        <h2>Build new components from the ones that exist.</h2>\n        <p>Combine atoms into a new molecule.</p>\n      </div>\n    ),\n    aside: <Card>Proof</Card>,\n  };\n  return <Section {...args} />;\n}"
+      "code": "import { Card } from '@refy-design/web';\nimport { Section } from '@refy-design/web';\nimport { SectionHeader } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Section>,\n    'layout' | 'reverse' | 'children' | 'aside'\n  > = {\n    layout: 'split',\n    reverse: true,\n    children: (\n      <SectionHeader\n        title=\"Build new components from the ones that exist.\"\n        sub=\"Combine atoms into a new molecule.\"\n      />\n    ),\n    aside: <Card>Proof</Card>,\n  };\n  return <Section {...args} />;\n}"
     },
     {
       "id": "Colunas",

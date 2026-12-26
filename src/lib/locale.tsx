@@ -8,7 +8,7 @@ export type { RefyMessages };
 
 // Sem provider não há dicionário no contexto: cada componente cai no próprio texto em inglês, que
 // ele importa sozinho. Assim uma tela sem LocaleProvider não leva os textos dos outros componentes.
-interface LocaleScope { locale: string; messages?: RefyMessages }
+interface LocaleScope { locale: string; messages?: RefyMessages; textLocale?: string }
 const Context = createContext<LocaleScope>({ locale: "en" });
 
 /**
@@ -23,6 +23,26 @@ export function LocaleScopeProvider({ locale, messages, children }: { locale: st
 
 /** Tag de idioma em vigor, para `Intl` e `toLocaleString`. */
 export function useLocale() { return useContext(Context).locale; }
+
+/**
+ * Uso interno: a prop `locale` de um componente vale para ele e para tudo o que ele monta dentro
+ * (o Calendar do PropertyPicker, o NumberInput do GuestPicker, os grupos aninhados do ModifierGroup).
+ * Os textos continuam no idioma das mensagens, e é esse idioma que `useTextLocale` devolve.
+ */
+export function LocaleOverride({ locale, children }: { locale?: string; children: ReactNode }) {
+  const outer = useContext(Context);
+  const value = useMemo(
+    () => (locale ? { locale, messages: outer.messages, textLocale: outer.textLocale ?? outer.locale } : outer),
+    [locale, outer],
+  );
+  return <Context.Provider value={value}>{children}</Context.Provider>;
+}
+
+/** Uso interno: idioma das mensagens, para regra de plural que acompanha a palavra. */
+export function useTextLocale() {
+  const { locale, textLocale } = useContext(Context);
+  return textLocale ?? locale;
+}
 
 /** Textos prontos de um componente no idioma em vigor. */
 export function useMessages<K extends keyof RefyMessages>(component: K): RefyMessages[K] {

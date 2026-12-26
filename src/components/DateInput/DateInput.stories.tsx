@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { LocaleProvider } from "../../lib/localeProvider";
+import { LocaleProvider as PortugueseProvider } from "../../locales/pt";
+import { LocaleProvider as SpanishProvider } from "../../locales/es";
 import { DateInput } from "./DateInput";
 
 const meta = {
@@ -65,15 +66,13 @@ export const Idiomas: Story = {
   name: "Languages",
   render: () => (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <LocaleProvider locale="en-US">
-        <DateInput label="Date of birth" defaultValue="1990-07-04" />
-      </LocaleProvider>
-      <LocaleProvider locale="pt-BR">
+      <DateInput label="Date of birth" defaultValue="1990-07-04" />
+      <PortugueseProvider>
         <DateInput label="Data de nascimento" defaultValue="1990-07-04" />
-      </LocaleProvider>
-      <LocaleProvider locale="es">
+      </PortugueseProvider>
+      <SpanishProvider>
         <DateInput label="Fecha de nacimiento" defaultValue="1990-07-04" />
-      </LocaleProvider>
+      </SpanishProvider>
     </div>
   ),
 };

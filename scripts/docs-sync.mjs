@@ -424,7 +424,10 @@ export function recordProblems(record, changed, map, surfaces, path) {
   const problems = [];
   const listed = new Set(record.changed ?? []);
   for (const file of changed) if (!listed.has(file)) problems.push(`${path}: "${file}" mudou e não está em changed (rode record de novo)`);
-  for (const file of listed) if (!changed.includes(file)) problems.push(`${path}: "${file}" está em changed e não mudou`);
+  // Arquivo do registro que não difere mais da base foi absorvido por ela: outro PR juntou a mesma
+  // mudança depois que o registro foi gravado (branch empilhada, conjunto de versão). Cobrar isso
+  // reprovava o PR sem nada a documentar; a cobertura do que ainda muda continua exigida acima.
+  const absorbed = [...listed].filter(file => !changed.includes(file));
   const impacted = expectedRecord(changed, map, surfaces);
   for (const [id, files] of impacted) {
     const entry = record.surfaces?.[id];
@@ -435,7 +438,7 @@ export function recordProblems(record, changed, map, surfaces, path) {
     if (!entry.motivo || entry.motivo.trim().length < 10) problems.push(`${path}: ${id} sem motivo`);
     const surface = surfaces.find(s => s.id === id);
     const touched = changed.filter(matcher(surface.files));
-    if (entry.status === 'atualizada' && !touched.length) problems.push(`${path}: ${id} diz "atualizada", mas nenhum arquivo dela mudou`);
+    if (entry.status === 'atualizada' && !touched.length && !absorbed.some(matcher(surface.files))) problems.push(`${path}: ${id} diz "atualizada", mas nenhum arquivo dela mudou`);
     if (entry.status === 'revisada sem mudança' && touched.length) problems.push(`${path}: ${id} diz "revisada sem mudança", mas ${touched.join(', ')} mudou`);
   }
   return problems;

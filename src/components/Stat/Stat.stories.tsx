@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Stat, StatGroup } from "./Stat";
+import { ThemeProvider } from "../../lib/ThemeProvider";
 import { Sparkline } from "../Charts";
 import { Card, CardHeader } from "../Card";
 
@@ -97,10 +98,10 @@ export const GrupoEmGrid: Story = {
 export const SuperficieInvertida: Story = {
   name: "Inverted surface (hero)",
   render: () => (
-    <div
-      data-theme="dark"
+    <ThemeProvider
+      mode="dark"
+      isolate
       style={{
-        background: "var(--surface-container-low)",
         borderRadius: "var(--radius-xl)",
         padding: "var(--space-6)",
         maxWidth: 640,
@@ -111,6 +112,6 @@ export const SuperficieInvertida: Story = {
         <Stat size="lg" label="Used this cycle" value="800" unit="/ 2.500" description="8 standard analyses · 0 syntheses" />
         <Stat size="lg" label="Extra packs" value="2.000" unit="restantes" description="2,000 cr pack · bought May 2" />
       </StatGroup>
-    </div>
+    </ThemeProvider>
   ),
 };

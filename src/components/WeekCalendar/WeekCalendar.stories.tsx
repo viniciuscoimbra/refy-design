@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useLocale } from "../../lib/locale";
-import { LocaleProvider } from "../../lib/localeProvider";
+import { LocaleProvider } from "../../locales/pt";
 import type { WeekCalendarEvent } from "./WeekCalendar";
 import { WeekCalendar } from "./WeekCalendar";
 
@@ -50,7 +50,7 @@ function EditableWeek(props: Partial<ComponentProps<typeof WeekCalendar>>) {
         onEventSelect={(event) => setLast(`Opened: ${event.title}`)}
         onSlotSelect={(slot) => setLast(`New event at ${new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(slot.start)}`)}
       />
-      <p data-testid="week-calendar-log" style={{ margin: 0, color: "var(--ink-2)", fontSize: "var(--text-sm)" }}>{last}</p>
+      <p data-testid="week-calendar-log" style={{ margin: 0 }}>{last}</p>
     </div>
   );
 }
@@ -78,7 +78,7 @@ export const Celular: Story = {
 export const Localizado: Story = {
   name: "Page locale (pt-BR)",
   render: () => (
-    <LocaleProvider locale="pt-BR">
+    <LocaleProvider>
       <EditableWeek label={undefined} />
     </LocaleProvider>
   ),

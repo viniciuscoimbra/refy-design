@@ -47,18 +47,7 @@ type Story = StoryObj<typeof Popover>;
 function StageFilter() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6, maxWidth: 280 }}>
-      <span
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: "var(--text-eyebrow)",
-          textTransform: "uppercase",
-          letterSpacing: "var(--tracking-uppercase)",
-          color: "var(--ink-3)",
-          marginBottom: 6,
-        }}
-      >
-        Filter by stage
-      </span>
+      <strong>Filter by stage</strong>
       <Checkbox label="Diagnosis" defaultChecked />
       <Checkbox label="Tasks" />
       <Checkbox label="In progress" />
