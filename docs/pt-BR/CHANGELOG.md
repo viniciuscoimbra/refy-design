@@ -6,6 +6,23 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.33.0] - 2026-12-26
+
+Celular: `@refy-design/mobile` vai para 1.19.0 com o `Stack`.
+
+### Adicionado
+
+- `Stack`, na web e no celular: põe os filhos numa linha, vertical ou horizontal, com o espaço entre eles tirado da escala do tema (`gap` de `xs` a `xl`, com os mesmos degraus `sm`, `md` e `lg` do Masonry), mais `align`, `justify` e `wrap`. Na web, `as` troca a tag, e com `ul` a lista fica sem marcador nem recuo. Fica fora do A2UI, onde `Row` e `Column` já fazem isso. Beta, ainda não medido.
+
+### Alterado
+
+- Catálogo de IA: `refy component` e `refy_component` devolvem `pageRules` com cada família, a lista curta de regras de toda tela (PageHeader como título da página, sem títulos soltos, cor e tipo do tema, LocaleProvider, sem controles crus), tirada da seção "Regras de toda tela" do `ai/instructions.md`. A sessão que lia só o arquivo da família não as via: em duas rodadas cegas do teste de IA, uma sessão do `Toast` em três abriu a página com `h1` solto. Acrescenta 811 bytes a cada resposta.
+- `Toast` continua Estável. Duas rodadas às cegas do teste de IA deram 6 de 9: uma sessão em três escreveu um `h1` solto como título da página em todas as telas. Uma rodada de confirmação com 9 telas novas, depois que as `pageRules` entraram na resposta do `refy component`, não teve erro. Sessões repetidas somam à primeira e não a substituem.
+
+### Corrigido
+
+- Docs: as páginas de `IconButton`, `Toast`, `ImageGallery` e `AlertDialog` respondem o que uma rodada cega do teste de IA perguntou. Formato que liga e desliga vai no `ToggleGroup`; a ação do aviso o fecha e chama `onDismiss`; o visor da galeria tem o próprio botão de fechar; e o `AlertDialog` mostra como avisar antes de sair com alterações não salvas.
+
 ## [1.32.0] - 2026-12-26
 
 Celular: `@refy-design/mobile` vai para 1.18.1: participante do `VideoCall` sem `video` mostra o Avatar com as iniciais.

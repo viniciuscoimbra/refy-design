@@ -886,6 +886,12 @@
       "storyId": "components-atoms-aspectratio--interativo"
     },
     {
+      "id": "Stack",
+      "label": "Stack",
+      "story": "Padrao",
+      "storyId": "components-atoms-stack--padrao"
+    },
+    {
       "id": "Bubble",
       "label": "Bubble",
       "story": "Interativo",

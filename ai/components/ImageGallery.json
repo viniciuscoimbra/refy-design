@@ -6,7 +6,8 @@
       "Every photo needs `alt`: in a gallery the photo is the content.",
       "`columns` sets the grid at full width; under 560px it drops to two columns.",
       "`layout=\"featured\"` keeps three columns of square photos at any width, the first one two by two, with captions on the photos. Six photos close the grid with no gap.",
-      "The viewer is a dialog: focus stays inside, `Esc` closes it and focus goes back to the photo."
+      "The viewer is a dialog: focus stays inside, `Esc` closes it and focus goes back to the photo.",
+      "The viewer has its own close button in the corner; the screen does not add one."
     ],
     "alternatives": [
       "One photo at a time in the spotlight: Carousel.",

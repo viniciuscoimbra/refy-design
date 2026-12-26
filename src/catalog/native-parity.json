@@ -1,8 +1,8 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); com-divergencia: um componente da família falta no mobile, ou uma prop ou um valor só um lado aceita, listado em divergences; so-web: não existe no mobile.",
-  "mobileVersion": "1.18.1",
+  "mobileVersion": "1.19.0",
   "summary": {
-    "igual": 116,
+    "igual": 117,
     "com-divergencia": 52,
     "so-web": 22
   },
@@ -178,6 +178,7 @@
     "DangerZone": "igual",
     "AlertDialog": "igual",
     "AspectRatio": "igual",
+    "Stack": "igual",
     "Bubble": "igual",
     "Carousel": "igual",
     "Collapsible": "igual",

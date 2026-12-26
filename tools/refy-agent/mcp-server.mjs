@@ -400,7 +400,7 @@ const TOOLS = [
       const provider = context.providerFor(String(name));
       if (provider) return { ...context.header, ...provider, kind: "provider" };
       const { component, member } = findComponent(String(name), context);
-      return { ...context.header, ...context.documentFor(component), maturity: component.maturity, mobile: component.mobile, ...(member ? { resolution: { family: component.id, apiMember: member } } : {}) };
+      return { ...context.header, ...context.documentFor(component), maturity: component.maturity, mobile: component.mobile, ...(context.catalog?.pageRules ? { pageRules: context.catalog.pageRules } : {}), ...(member ? { resolution: { family: component.id, apiMember: member } } : {}) };
     },
   },
   {

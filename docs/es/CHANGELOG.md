@@ -6,6 +6,23 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.33.0] - 2026-12-26
+
+Móvil: `@refy-design/mobile` pasa a 1.19.0 con `Stack`.
+
+### Añadido
+
+- `Stack`, en web y en móvil: pone a sus hijos en una línea, vertical u horizontal, con el espacio entre ellos tomado de la escala del tema (`gap` de `xs` a `xl`, con los mismos pasos `sm`, `md` y `lg` del Masonry), más `align`, `justify` y `wrap`. En la web, `as` cambia la etiqueta, y con `ul` la lista queda sin viñeta ni sangría. Queda fuera de A2UI, donde `Row` y `Column` ya hacen esto. Beta, aún sin medir.
+
+### Cambiado
+
+- Catálogo de IA: `refy component` y `refy_component` devuelven `pageRules` con cada familia, la lista corta de reglas de toda pantalla (PageHeader como título de la página, sin títulos sueltos, color y tipo del tema, LocaleProvider, sin controles crudos), tomada de la sección "Regras de toda tela" de `ai/instructions.md`. La sesión que leía solo el archivo de la familia no las veía: en dos rondas ciegas de la prueba de IA, una sesión de `Toast` de cada tres abrió la página con un `h1` suelto. Agrega 811 bytes a cada respuesta.
+- `Toast` sigue Estable. Dos rondas a ciegas de la prueba de IA dieron 6 de 9: una sesión de cada tres escribió un `h1` suelto como título de la página en todas sus pantallas. Una ronda de confirmación con 9 pantallas nuevas, después de que las `pageRules` entraran en la respuesta de `refy component`, no tuvo errores. Las sesiones repetidas suman a la primera y no la reemplazan.
+
+### Corregido
+
+- Docs: las páginas de `IconButton`, `Toast`, `ImageGallery` y `AlertDialog` responden lo que preguntó una ronda ciega de la prueba de IA. Un formato que se enciende y se apaga va en `ToggleGroup`; la acción del aviso lo cierra y llama a `onDismiss`; el visor de la galería tiene su propio botón de cerrar; y `AlertDialog` muestra cómo avisar antes de salir con cambios sin guardar.
+
 ## [1.32.0] - 2026-12-26
 
 Móvil: `@refy-design/mobile` pasa a 1.18.1: un participante de `VideoCall` sin `video` muestra el Avatar con las iniciales.

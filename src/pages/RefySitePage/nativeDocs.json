@@ -10366,6 +10366,54 @@
     "example": "<SplitButton label=\"Exportar\" variant=\"primary\" options={[{ id: \"csv\", label: \"CSV\", hint: \".csv\" }, { id: \"pdf\", label: \"PDF\", hint: \".pdf\" }, { id: \"json\", label: \"JSON\", hint: \".json\", disabled: true }]} />",
     "section": "Snackbar / SplitButton / FabMenu"
   },
+  "Stack": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "align",
+        "type": "StackAlign",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "direction",
+        "type": "StackDirection",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "gap",
+        "type": "StackGap",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "justify",
+        "type": "StackJustify",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [
+      "as"
+    ],
+    "valuesDiffer": [],
+    "example": "<Stack direction=\"horizontal\" gap=\"sm\" justify=\"end\">\n  <Button variant=\"ghost\">Cancelar</Button>\n  <Button>Salvar</Button>\n</Stack>",
+    "section": "Stack"
+  },
   "Stat": {
     "byType": false,
     "discriminant": null,

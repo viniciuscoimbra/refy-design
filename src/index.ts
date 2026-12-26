@@ -347,6 +347,7 @@ export { fontSets } from './lib/fontSets';
 export type { FontSet } from './lib/fontSets';
 
 export * from "./components/AspectRatio";
+export * from "./components/Stack";
 
 export * from "./components/Direction";
 

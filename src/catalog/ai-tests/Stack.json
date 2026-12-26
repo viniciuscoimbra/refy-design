@@ -1,0 +1,9 @@
+{
+  "family": "Stack",
+  "prompts": [
+    "A sign-up form with name, email and password, and Cancel and Create account buttons side by side at the bottom right.",
+    "A profile header: avatar and name on the left, an Edit button on the right, and below it a row of skill tags that wraps on a narrow screen.",
+    "A notification settings page with three groups of switches, with more space between the groups than between the switches inside a group."
+  ],
+  "runs": []
+}

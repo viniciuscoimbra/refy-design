@@ -57,6 +57,7 @@ export type Conformance = [
   Expect<Implements<N.CheckboxProps, Core.CheckboxCoreProps>>,
   Expect<Implements<N.RadioGroupProps, Core.RadioGroupCoreProps>>,
   Expect<Implements<N.AspectRatioProps, Core.AspectRatioCoreProps>>,
+  Expect<Implements<N.StackProps, Core.StackCoreProps>>,
   Expect<Implements<N.BubbleProps, Core.BubbleCoreProps>>,
   Expect<Implements<N.ToggleGroupProps, Core.ToggleGroupCoreProps>>,
   Expect<Implements<N.PaginationProps, Core.PaginationCoreProps>>,

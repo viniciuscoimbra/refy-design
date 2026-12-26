@@ -32,6 +32,7 @@ export type { SwitchCoreProps } from "./switch";
 export type { CheckboxCoreProps } from "./checkbox";
 export type { RadioOption, RadioGroupCoreProps } from "./radio-group";
 export type { AspectRatioCoreProps } from "./aspect-ratio";
+export type { StackDirection, StackGap, StackAlign, StackJustify, StackCoreProps } from "./stack";
 export type { BubbleCoreProps } from "./bubble";
 export type { ToggleOption, ToggleGroupCoreProps } from "./toggle-group";
 export type { PaginationCoreProps } from "./pagination";

@@ -6,6 +6,23 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-26
+
+Mobile: `@refy-design/mobile` goes to 1.19.0 with `Stack`.
+
+### Added
+
+- `Stack`, on web and mobile: lines its children up, vertically or horizontally, with the space between them from the theme scale (`gap` from `xs` to `xl`, the same `sm`, `md` and `lg` steps as Masonry), plus `align`, `justify` and `wrap`. On the web, `as` changes the tag, and with `ul` the list has no bullet or indent. It stays out of A2UI, where `Row` and `Column` already do this. Beta, not yet measured.
+
+### Changed
+
+- AI catalog: `refy component` and `refy_component` return `pageRules` with every family, the short list of rules for every screen (PageHeader as the page title, no loose headings, color and type from the theme, LocaleProvider, no raw controls), taken from the section "Regras de toda tela" of `ai/instructions.md`. A session that read only the family file did not see them: in two blind rounds of the AI test, one `Toast` session out of three opened the page with a loose `h1`. It adds 811 bytes to each answer.
+- `Toast` stays Stable. Two blind rounds of the AI test gave 6 of 9: one session out of three wrote a loose `h1` as the page title on all its screens. A confirmation round of 9 new screens, after `pageRules` came into the answer of `refy component`, had no errors. Repeated sessions add to the first one and do not replace it.
+
+### Fixed
+
+- Docs: the `IconButton`, `Toast`, `ImageGallery` and `AlertDialog` pages answer what a blind round of the AI test asked. An on/off format goes in `ToggleGroup`; the action of a toast closes it and calls `onDismiss`; the gallery viewer has its own close button; and `AlertDialog` shows how to warn before leaving with unsaved changes.
+
 ## [1.32.0] - 2026-12-26
 
 Mobile: `@refy-design/mobile` goes to 1.18.1: a `VideoCall` participant without `video` shows the Avatar with the initials.

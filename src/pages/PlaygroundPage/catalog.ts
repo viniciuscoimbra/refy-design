@@ -191,6 +191,7 @@ export const componentCatalog: Array<{ id: string; label: string; level: string;
 
   { id:"AlertDialog", label:"AlertDialog", level:"Organismos", area:"feedback", story:"Interativo", storyId:"components-organisms-alertdialog--interativo", load:() => import("../../components/AlertDialog/AlertDialog.stories") },
   { id:"AspectRatio", label:"AspectRatio", level:"Átomos", area:"structure", story:"Interativo", storyId:"components-atoms-aspectratio--interativo", load:() => import("../../components/AspectRatio/AspectRatio.stories") },
+  { id: "Stack", label: "Stack", level: "Átomos", area: "structure", story: "Padrao", storyId: "components-atoms-stack--padrao", load: () => import("../../components/Stack/Stack.stories") },
   { id:"Bubble", label:"Bubble", level:"Átomos", area:"content", story:"Interativo", storyId:"components-atoms-bubble--interativo", load:() => import("../../components/Bubble/Bubble.stories") },
   { id:"Carousel", label:"Carousel", level:"Moléculas", area:"content", story:"Interativo", storyId:"components-molecules-carousel--interativo", load:() => import("../../components/Carousel/Carousel.stories") },
   { id:"Collapsible", label:"Collapsible", level:"Moléculas", area:"content", story:"Interativo", storyId:"components-molecules-collapsible--interativo", load:() => import("../../components/Collapsible/Collapsible.stories") },

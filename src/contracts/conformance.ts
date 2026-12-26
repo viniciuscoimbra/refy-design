@@ -131,6 +131,7 @@ import type { CheckboxProps } from "../components/Checkbox/Checkbox";
 import type { RadioGroupProps, RadioOption as WebRadioOption } from "../components/RadioGroup/RadioGroup";
 
 import type { AspectRatioProps } from "../components/AspectRatio/AspectRatio";
+import type { StackProps } from "../components/Stack/Stack";
 import type { BubbleProps } from "../components/Bubble/Bubble";
 import type { ToggleGroupProps, ToggleOption as WebToggleOption } from "../components/ToggleGroup/ToggleGroup";
 import type { PaginationProps } from "../components/Pagination/Pagination";
@@ -276,6 +277,7 @@ export type ContractConformance = [
   Expect<Equal<WebStatusDotTone, C.StatusDotTone>>,
   Expect<Equal<WebRadioOption, C.RadioOption>>,
   Expect<Equal<Pick<AspectRatioProps, keyof C.AspectRatioCoreProps>, C.AspectRatioCoreProps>>,
+  Expect<Equal<Pick<StackProps, keyof C.StackCoreProps>, C.StackCoreProps>>,
   Expect<Equal<Pick<BubbleProps, keyof C.BubbleCoreProps>, C.BubbleCoreProps>>,
   Expect<Equal<Pick<ToggleGroupProps, keyof C.ToggleGroupCoreProps>, C.ToggleGroupCoreProps>>,
   Expect<Equal<Pick<PaginationProps, keyof C.PaginationCoreProps>, C.PaginationCoreProps>>,

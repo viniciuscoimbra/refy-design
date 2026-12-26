@@ -1,9 +1,17 @@
 import { test, expect } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 import { readFileSync, readdirSync } from 'node:fs';
 import { componentAreas, componentCatalog } from '../src/pages/PlaygroundPage/catalog';
 import { axeSource } from "./support/axe";
 const axe = axeSource;
 const url = '/iframe.html?id=verification-component-matrix--matriz&viewMode=story';
+// Cada exemplo carrega o próprio pedaço e aparece em lotes: com 191 famílias e 2 CPUs o catálogo
+// inteiro leva uns 5 s, o limite de uma única espera. Esperar família por família faz a espera
+// crescer junto com o catálogo, e a falha diz qual exemplo não abriu.
+async function demosReady(scope: Locator, entries: { id: string }[]) {
+  for (const entry of entries) await expect(scope.locator(`[data-component="${entry.id}"] [data-demo-ready]`).first(), entry.id).toBeAttached();
+  await expect(scope.locator('[data-demo-ready]')).toHaveCount(entries.length);
+}
 
 test('inventário cobre exatamente as famílias e links reais do catálogo', async ({ request }) => {
   const directories = readdirSync('src/components').filter(name => readdirSync(`src/components/${name}`).some(file => file.endsWith('.stories.tsx')));
@@ -34,13 +42,13 @@ for (const [level, levelLabel] of [['Átomos', 'Atoms'], ['Moléculas', 'Molecul
   const scope = page.getByTestId('playground');
   const entries = componentCatalog.filter(entry => entry.level === level);
   await scope.getByRole('radio', { name: `${levelLabel} (${entries.length})`, exact: true }).click();
-  await expect(scope.locator('[data-demo-ready]')).toHaveCount(entries.length);
+  await demosReady(scope, entries);
   await expect(scope).not.toContainText('Não foi possível abrir');
   await page.addScriptTag({ content: axe });
   for (const skin of ['refy-site', 'cobalto', 'gradient', 'terracota']) {
     await page.goto(`${url}&globals=theme:${skin};mode:${mode}`);
     await scope.getByRole('radio', { name: `${levelLabel} (${entries.length})`, exact: true }).click();
-    await expect(scope.locator('[data-demo-ready]')).toHaveCount(entries.length);
+    await demosReady(scope, entries);
     await page.addScriptTag({ content: axe });
     for (const entry of entries) {
       const stage = scope.locator(`[data-component="${entry.id}"]`);
@@ -52,7 +60,7 @@ for (const [level, levelLabel] of [['Átomos', 'Atoms'], ['Moléculas', 'Molecul
   for (const [font, family] of [['humanist', 'Source Sans 3'], ['plex', 'IBM Plex Sans'], ['studio', 'DM Sans']]) {
     await page.goto(`${url}&globals=theme:${mode};skin:gradient;fonts:${font}`);
     await scope.getByRole('radio', { name: `${levelLabel} (${entries.length})`, exact: true }).click();
-    await expect(scope.locator('[data-demo-ready]')).toHaveCount(entries.length);
+    await demosReady(scope, entries);
     for (const width of [375, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), { message: `${level}/${font}/${width} overflow` }).toBe(true);
@@ -63,15 +71,13 @@ for (const [level, levelLabel] of [['Átomos', 'Atoms'], ['Moléculas', 'Molecul
 });
 
 test('geometria alcança avatar, campos, paginação, calendário, cards e timeline nos dois modos', async ({ page }) => {
-  await page.goto(url);
   const scope = page.getByTestId('playground');
-  await scope.getByRole('radio', { name: `All (${componentCatalog.length})`, exact: true }).click();
-  await expect(scope.locator('[data-demo-ready]')).toHaveCount(componentCatalog.length);
   const selectors = ['[data-component="Avatar"] [class*="avatar"]', '[data-component="Input"] input', '[data-component="Pagination"] button', '[data-component="Calendar"] [role="gridcell"] span', '[data-component="EventTimeline"] [class*="marker"]', '[data-component="WorkspaceSwitcher"] button', '[data-component="Card"] [class*="card"]'];
   for (const mode of ['light', 'dark']) {
     await page.goto(`${url}&globals=theme:refy-site;mode:${mode}`);
     await scope.getByRole('radio', { name: `All (${componentCatalog.length})`, exact: true }).click();
-    await expect(scope.locator('[data-demo-ready]')).toHaveCount(componentCatalog.length);
+    // Só as famílias medidas aqui: a geometria não depende das outras.
+    for (const selector of selectors) await expect(scope.locator(selector.split(' ')[0] + ' [data-demo-ready]').first()).toBeAttached();
     // Nenhum tema de fábrica zera o raio: o teste zera os tokens e confere que cada peça obedece.
     await page.addStyleTag({ content: '[data-refy-scope] { --radius-xs: 0px; --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px; --radius-xl: 0px; --radius-default: 0px; --radius-pill: 0px; --radius-full-token: 0px; --radius-lg-token: 0px; --radius-xl-token: 0px; }' });
     for (const selector of selectors) await expect(scope.locator(selector).first()).toHaveCSS('border-top-left-radius', '0px');
@@ -101,7 +107,7 @@ test('todas as famílias juntas mantêm rótulos e referências acessíveis sem 
   await page.goto(url);
   const scope = page.getByTestId('playground');
   await scope.getByRole('radio', { name: `All (${componentCatalog.length})`, exact: true }).click();
-  await expect(scope.locator('[data-demo-ready]')).toHaveCount(componentCatalog.length);
+  await demosReady(scope, componentCatalog);
   await page.addScriptTag({ content: axe });
   const failures = await scope.evaluate(async el => (await (window as any).axe.run(el, { runOnly: ['label', 'duplicate-id-aria'] })).violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => ({ target: n.target, html: n.html, failure: n.failureSummary })) })));
   expect(failures).toEqual([]);
@@ -117,7 +123,7 @@ for (const [skin, mode] of ['refy-site', 'cobalto', 'gradient', 'terracota', 'vi
   await page.goto(`${url}&globals=theme:${skin};mode:${mode}`);
   const scope = page.getByTestId('playground');
   await scope.getByRole('radio', { name: `All (${componentCatalog.length})`, exact: true }).click();
-  await expect(scope.locator('[data-demo-ready]')).toHaveCount(componentCatalog.length);
+  await demosReady(scope, componentCatalog);
   await page.addScriptTag({ content: axe });
   const failures = await scope.evaluate(async (el, tags) => (await (window as any).axe.run(el, { runOnly: { type: 'tag', values: tags } })).violations.flatMap((v: any) => v.nodes.map((n: any) => `${v.id} · ${document.querySelector(n.target[0])?.closest('[data-component]')?.getAttribute('data-component') ?? '?'} · ${n.html.slice(0, 120)}`)), WCAG_TAGS);
   expect(failures).toEqual([]);
@@ -127,7 +133,7 @@ test('atalhos de um exemplo não abrem os diálogos dos outros exemplos da galer
   await page.goto(url);
   const scope = page.getByTestId('playground');
   await scope.getByRole('radio', { name: `Organisms (${componentCatalog.filter(item => item.level === 'Organismos').length})`, exact: true }).click();
-  await expect(scope.locator('[data-demo-ready]')).toHaveCount(componentCatalog.filter(item => item.level === 'Organismos').length);
+  await demosReady(scope, componentCatalog.filter(item => item.level === 'Organismos'));
   for (const id of ['Command', 'Topbar', 'AppShell']) {
     await scope.locator(`[data-component="${id}"]`).getByRole('button', { name: id === 'Command' ? 'Open palette' : /Search/ }).first().press('Control+k');
     await expect(scope.getByRole('dialog')).toHaveCount(1);

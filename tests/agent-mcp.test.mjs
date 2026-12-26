@@ -61,6 +61,15 @@ test("MCP responde initialize, lista ferramentas e recursos e recusa método des
     assert.match(missing.content[0].text, /Parecidas: .*Button/);
     const member = await mcp.tool("refy_component", { name: "CardHeader" });
     assert.equal(member.structuredContent.resolution.family, "Card");
+    // As regras de toda tela vêm com cada família, iguais na linha de comando e no MCP, tiradas do guia
+    // (26/12: a sessão que lia só a ficha do Toast abria a página com h1 solto).
+    const toast = await mcp.tool("refy_component", { name: "Toast" });
+    const section = readFileSync("ai/instructions.md", "utf8").split(/^## Regras de toda tela\n/m)[1].split(/^## /m)[0];
+    const fromGuide = section.split("\n").filter((line) => line.startsWith("- ")).map((line) => line.slice(2).trim());
+    assert.deepEqual(toast.structuredContent.pageRules, fromGuide);
+    assert.ok(fromGuide.some((rule) => rule.includes("PageHeader") && rule.includes("page-title-local")));
+    const cli = spawnSync(process.execPath, ["tools/refy-agent/cli.mjs", "component", "Toast"], { encoding: "utf8" });
+    assert.deepEqual(JSON.parse(cli.stdout).pageRules, fromGuide);
   } finally {
     mcp.close();
   }

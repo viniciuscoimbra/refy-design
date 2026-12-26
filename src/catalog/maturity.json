@@ -74,7 +74,6 @@
     "TagsInput",
     "TimePicker",
     "Timeline",
-    "Toast",
     "Truncate",
     "UptimeBar",
     "VariantPicker",
@@ -88,6 +87,7 @@
       "evidence": [
         "tests/core.spec.ts:8",
         "tests/curated-floating-panel.spec.ts:112",
+        "tests/curated-stack.spec.ts:48",
         "tests/curated-ticket.spec.ts:85",
         "tests/template-document-bank.spec.ts:280",
         "tests/template-flights-reviews.spec.ts:119",
@@ -163,6 +163,7 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
+        "tests/curated-stack.spec.ts:21",
         "tests/curated-timer-date-signature.spec.ts:159",
         "tests/template-product-status.spec.ts:202"
       ]
@@ -964,6 +965,7 @@
       "since": "1.20.0",
       "evidence": [
         "tests/curated-reference-range.spec.ts:19",
+        "tests/curated-stack.spec.ts:67",
         "tests/curated-ticket.spec.ts:22",
         "tests/template-issue-chat.spec.ts:152"
       ]
@@ -1024,7 +1026,7 @@
     },
     "Toast": {
       "state": "estavel",
-      "since": "1.19.0",
+      "since": "1.32.0",
       "evidence": [
         "tests/template-product-status.spec.ts:74"
       ]
@@ -1491,6 +1493,13 @@
       "gaps": [
         "Sem teste de interação marcado",
         "Sem teste de IA no modelo forte"
+      ]
+    },
+    "Stack": {
+      "state": "experimental",
+      "since": "1.33.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
     "Bubble": {

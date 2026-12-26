@@ -5,6 +5,7 @@
   "AppShell": "Application structure combining side navigation, top bar and content area.",
   "ApprovalWorkbench": "Reusable review area, with information, progress and decision actions.",
   "AspectRatio": "Container that keeps the aspect ratio of images, videos and other media.",
+  "Stack": "Layout primitive that lines children up, vertically or horizontally, with the space between them from the theme scale.",
   "Avatar": "Visual identity of a person or entity, by image or initials.",
   "AvatarGroup": "Stack of avatars with a visible limit, overlap and a count of extra participants.",
   "Badge": "Compact label to convey category, quantity or state.",

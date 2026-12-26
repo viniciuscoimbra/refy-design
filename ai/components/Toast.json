@@ -6,6 +6,7 @@
       "Use it for the result of an action that does not need a decision: \"Invoice sent\", \"Copied\".",
       "Put ToastRegion once in the app and keep the list of toasts in your state; remove them in `onDismiss`.",
       "Add an action when it helps, such as \"Undo\". The toast stays while the pointer or the focus is on it.",
+      "Clicking the action runs `action.onClick` and closes the toast, which calls `onDismiss`: remove it from your list there, not in `action.onClick`.",
       "`position` takes a corner or the middle of an edge: `bottom-center` and `top-center`."
     ],
     "alternatives": [
@@ -211,6 +212,30 @@
         "model": "Claude Haiku",
         "role": "light",
         "passed": 8,
+        "total": 9
+      },
+      {
+        "date": "2026-12-26",
+        "version": "1.32.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 6,
+        "total": 9
+      },
+      {
+        "date": "2026-12-26",
+        "version": "1.32.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 6,
+        "total": 9
+      },
+      {
+        "date": "2026-12-26",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "passed": 9,
         "total": 9
       }
     ]

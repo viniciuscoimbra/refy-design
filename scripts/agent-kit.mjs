@@ -43,6 +43,13 @@ const entries = declaration.initializer.elements.map((node) =>
       .filter(([, value]) => value !== undefined),
   ),
 );
+function pageRules(markdown) {
+  const section = markdown.split(/^## Regras de toda tela\n/m)[1]?.split(/^## /m)[0];
+  if (!section) throw Error("ai/instructions.md sem a seção ## Regras de toda tela");
+  const rules = section.split("\n").filter((line) => line.startsWith("- ")).map((line) => line.slice(2).trim());
+  if (!rules.length) throw Error("ai/instructions.md: a seção ## Regras de toda tela não tem itens");
+  return rules;
+}
 const registry = parseCollectionRegistry(read("src/catalog/collections.json"), entries.map(entry => entry.id));
 const maturity = parseMaturityRegistry(read("src/catalog/maturity.json"), entries.map(entry => entry.id));
 const pkg = JSON.parse(read("package.json"));
@@ -127,6 +134,10 @@ const catalog = {
     ),
   ),
   instructions: "instructions.md",
+  // Regras de toda tela, de uma fonte só (a seção de ai/instructions.md): o refy component e o refy_component
+  // as devolvem com cada família. A sessão que lê só a ficha da família não via o guia geral e abria a página
+  // com h1 solto (teste com IA às cegas do Toast, 26/12).
+  pageRules: pageRules(read("ai/instructions.md")),
   choices: "control-choices.md",
   // ThemeProvider e LocaleProvider: props e tipos em providers.json; `refy component <Nome>` responde por eles.
   providers: JSON.parse(read("src/pages/PlaygroundPage/providers.json")).map(({ name, description, import: importLine }) => ({

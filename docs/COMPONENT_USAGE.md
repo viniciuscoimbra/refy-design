@@ -52,6 +52,7 @@ Choose something else:
 
 - The icon alone does not say the action: Button with text, with `leadingIcon` if you want the icon.
 - Main floating action on mobile: Fab.
+- A format that turns on and off, such as bold or italic in an editor toolbar: ToggleGroup, with `icon` and a short `label`. IconButton has no on state to show.
 
 | Key | What it does |
 |---|---|
@@ -699,6 +700,25 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | — | The box does not receive focus. |
+#### Stack
+
+[API and examples](../ai/components/Stack.json)
+
+How to use:
+
+- Use it to line things up with the theme spacing between them: form fields one below the other, buttons side by side, tags that wrap.
+- Pick `gap` from the scale (`xs` to `xl`) instead of a pixel value. Nest one Stack in another for more space between groups than between items.
+- `direction="horizontal"` puts the children in a row; `justify="end"` takes them to the end of the line, which is the left in right-to-left languages.
+
+Choose something else:
+
+- Columns of different heights: Masonry.
+- A line between the children: Divider inside the Stack.
+- A whole page with sidebar and header: AppShell.
+
+| Key | What it does |
+|---|---|
+| — | The Stack does not receive focus. Focus follows the order of the children. |
 #### Direction
 
 [API and examples](../ai/components/Direction.json)
@@ -1277,6 +1297,7 @@ How to use:
 - `columns` sets the grid at full width; under 560px it drops to two columns.
 - `layout="featured"` keeps three columns of square photos at any width, the first one two by two, with captions on the photos. Six photos close the grid with no gap.
 - The viewer is a dialog: focus stays inside, `Esc` closes it and focus goes back to the photo.
+- The viewer has its own close button in the corner; the screen does not add one.
 
 Choose something else:
 
@@ -2011,6 +2032,7 @@ How to use:
 - Use it for the result of an action that does not need a decision: "Invoice sent", "Copied".
 - Put ToastRegion once in the app and keep the list of toasts in your state; remove them in `onDismiss`.
 - Add an action when it helps, such as "Undo". The toast stays while the pointer or the focus is on it.
+- Clicking the action runs `action.onClick` and closes the toast, which calls `onDismiss`: remove it from your list there, not in `action.onClick`.
 - `position` takes a corner or the middle of an edge: `bottom-center` and `top-center`.
 
 Choose something else:
@@ -3278,6 +3300,7 @@ How to use:
 - Write the `title` as a question with the object ("Delete project Refy?") and say what is lost in the text.
 - Name the button with the action (`confirmLabel` "Delete"), never "OK". Use `destructive` for deletion.
 - While your server runs the action, set `pending`; show the error in the dialog if it fails.
+- To warn before leaving a page with unsaved changes, open it from your router's navigation guard, with a title such as "Discard changes?" and `confirmLabel` "Discard". refy does not stop the browser's own close or reload; for that, the app listens to `beforeunload`.
 
 Choose something else:
 

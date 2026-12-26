@@ -187,7 +187,7 @@ try {
       throw Error(`Ambiguous API member ${args[0]}; use family id: ${candidates.map(c => c.id).join(", ")}`);
     const component = candidates[0];
     // NATP-02: o agente sabe se a família existe no @refy-design/mobile sem abrir outra fonte.
-    const document = { ...documentFor(component), maturity: component.maturity, mobile: component.mobile };
+    const document = { ...documentFor(component), maturity: component.maturity, mobile: component.mobile, ...(catalog.pageRules ? { pageRules: catalog.pageRules } : {}) };
     console.log(JSON.stringify(primary ? document : {
       ...document,
       resolution: {

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.32.0",
-  "sourceSha256": "ab5d9cdaf63f9139e89a6aab8fd5e9a4ee198f398ea9ac535de78acb64876c5f",
+  "packageVersion": "1.33.0",
+  "sourceSha256": "dad1236a29da20e750577176518b7fc2150a7013502584082009d608edea13b3",
   "collections": [
     {
       "id": "core",
@@ -14,7 +14,7 @@
         "fundação",
         "interface"
       ],
-      "count": 115
+      "count": 116
     },
     {
       "id": "media",
@@ -1401,6 +1401,13 @@
     }
   },
   "instructions": "instructions.md",
+  "pageRules": [
+    "Toda rota abre com um título de página: `PageHeader` (ou `Hero` na inicial). `h1` solto o `refy check` recusa (`page-title-local`).",
+    "Título de bloco é `SectionHeader`; título de cartão é o `title` do `CardHeader`; título de janela, gaveta, aviso ou vazio é a prop `title` do componente. `h2` a `h6` soltos o `refy check` recusa (`heading-local`).",
+    "Cor, fundo, fonte, tamanho de texto, raio e sombra vêm do tema: nada disso escrito na página, nem com token (`background-local`, `typography-local`, `appearance-literal`).",
+    "Página em português ou espanhol monta `LocaleProvider` de `@refy-design/web/locales/pt` (ou `/es`) em volta do app; sem ele, as peças escrevem rótulos e nomes para leitor de tela em inglês.",
+    "Nada de `button`, `input`, `select` ou `textarea` crus (`raw-control`)."
+  ],
   "choices": "control-choices.md",
   "providers": [
     {
@@ -1588,21 +1595,24 @@
       ],
       "alternatives": [
         "The icon alone does not say the action: Button with text, with `leadingIcon` if you want the icon.",
-        "Main floating action on mobile: Fab."
+        "Main floating action on mobile: Fab.",
+        "A format that turns on and off, such as bold or italic in an editor toolbar: ToggleGroup, with `icon` and a short `label`. IconButton has no on state to show."
       ],
       "locales": {
         "pt": {
           "description": "Ação compacta representada por um ícone, com nome acessível obrigatório.",
           "alternatives": [
             "O ícone sozinho não diz a ação: Button com texto, com `leadingIcon` se quiser o ícone.",
-            "Ação principal flutuante no celular: Fab."
+            "Ação principal flutuante no celular: Fab.",
+            "Um formato que liga e desliga, como negrito ou itálico na barra de um editor: ToggleGroup, com `icon` e um `label` curto. O IconButton não tem estado ligado para mostrar."
           ]
         },
         "es": {
           "description": "Acción compacta representada por un ícono, con nombre accesible obligatorio.",
           "alternatives": [
             "El icono solo no dice la acción: Button con texto, con `leadingIcon` si quieres el icono.",
-            "Acción principal flotante en el móvil: Fab."
+            "Acción principal flotante en el móvil: Fab.",
+            "Un formato que se enciende y se apaga, como negrita o cursiva en la barra de un editor: ToggleGroup, con `icon` y un `label` corto. IconButton no tiene estado encendido para mostrar."
           ]
         }
       },
@@ -7577,7 +7587,8 @@
         "Every photo needs `alt`: in a gallery the photo is the content.",
         "`columns` sets the grid at full width; under 560px it drops to two columns.",
         "`layout=\"featured\"` keeps three columns of square photos at any width, the first one two by two, with captions on the photos. Six photos close the grid with no gap.",
-        "The viewer is a dialog: focus stays inside, `Esc` closes it and focus goes back to the photo."
+        "The viewer is a dialog: focus stays inside, `Esc` closes it and focus goes back to the photo.",
+        "The viewer has its own close button in the corner; the screen does not add one."
       ],
       "alternatives": [
         "One photo at a time in the spotlight: Carousel.",
@@ -9790,6 +9801,7 @@
         "Use it for the result of an action that does not need a decision: \"Invoice sent\", \"Copied\".",
         "Put ToastRegion once in the app and keep the list of toasts in your state; remove them in `onDismiss`.",
         "Add an action when it helps, such as \"Undo\". The toast stays while the pointer or the focus is on it.",
+        "Clicking the action runs `action.onClick` and closes the toast, which calls `onDismiss`: remove it from your list there, not in `action.onClick`.",
         "`position` takes a corner or the middle of an edge: `bottom-center` and `top-center`."
       ],
       "alternatives": [
@@ -13950,7 +13962,8 @@
         "Use it to confirm an action that deletes, charges or cannot be undone.",
         "Write the `title` as a question with the object (\"Delete project Refy?\") and say what is lost in the text.",
         "Name the button with the action (`confirmLabel` \"Delete\"), never \"OK\". Use `destructive` for deletion.",
-        "While your server runs the action, set `pending`; show the error in the dialog if it fails."
+        "While your server runs the action, set `pending`; show the error in the dialog if it fails.",
+        "To warn before leaving a page with unsaved changes, open it from your router's navigation guard, with a title such as \"Discard changes?\" and `confirmLabel` \"Discard\". refy does not stop the browser's own close or reload; for that, the app listens to `beforeunload`."
       ],
       "alternatives": [
         "A task with a form: Modal.",
@@ -14018,6 +14031,58 @@
       "hooks": [],
       "mobile": "igual",
       "document": "components/AspectRatio.json"
+    },
+    {
+      "id": "Stack",
+      "label": "Stack",
+      "level": "Átomos",
+      "area": "structure",
+      "storyId": "components-atoms-stack--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "experimental",
+      "publicName": "Stack",
+      "description": "Layout primitive that lines children up, vertically or horizontally, with the space between them from the theme scale.",
+      "usage": [],
+      "howToUse": [
+        "Use it to line things up with the theme spacing between them: form fields one below the other, buttons side by side, tags that wrap.",
+        "Pick `gap` from the scale (`xs` to `xl`) instead of a pixel value. Nest one Stack in another for more space between groups than between items.",
+        "`direction=\"horizontal\"` puts the children in a row; `justify=\"end\"` takes them to the end of the line, which is the left in right-to-left languages."
+      ],
+      "alternatives": [
+        "Columns of different heights: Masonry.",
+        "A line between the children: Divider inside the Stack.",
+        "A whole page with sidebar and header: AppShell."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Primitiva de layout que põe os filhos numa linha, vertical ou horizontal, com o espaço entre eles tirado da escala do tema.",
+          "alternatives": [
+            "Colunas de alturas diferentes: Masonry.",
+            "Uma linha entre os filhos: Divider dentro do Stack.",
+            "Uma página inteira com barra lateral e cabeçalho: AppShell."
+          ]
+        },
+        "es": {
+          "description": "Primitiva de layout que pone a los hijos en una línea, vertical u horizontal, con el espacio entre ellos tomado de la escala del tema.",
+          "alternatives": [
+            "Columnas de alturas distintas: Masonry.",
+            "Una línea entre los hijos: Divider dentro del Stack.",
+            "Una página entera con barra lateral y encabezado: AppShell."
+          ]
+        }
+      },
+      "composition": [],
+      "hooks": [
+        "--space-1",
+        "--space-2",
+        "--space-4",
+        "--space-6",
+        "--space-8"
+      ],
+      "mobile": "igual",
+      "document": "components/Stack.json"
     },
     {
       "id": "Bubble",

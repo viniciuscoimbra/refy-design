@@ -10,7 +10,8 @@
     ],
     "alternatives": [
       "The icon alone does not say the action: Button with text, with `leadingIcon` if you want the icon.",
-      "Main floating action on mobile: Fab."
+      "Main floating action on mobile: Fab.",
+      "A format that turns on and off, such as bold or italic in an editor toolbar: ToggleGroup, with `icon` and a short `label`. IconButton has no on state to show."
     ],
     "keyboard": [
       {

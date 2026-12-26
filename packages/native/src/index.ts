@@ -47,6 +47,7 @@ export * from "./components/Switch";
 export { FieldLabel as Label } from "./components/Field";
 export { useControllable } from "./hooks";
 export * from "./components/AspectRatio";
+export * from "./components/Stack";
 export * from "./components/Bubble";
 export * from "./components/GoogleButton";
 export * from "./components/Marker";

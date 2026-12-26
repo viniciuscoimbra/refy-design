@@ -6,6 +6,7 @@
       "Use it for the result of an action that does not need a decision: \"Invoice sent\", \"Copied\".",
       "Put ToastRegion once in the app and keep the list of toasts in your state; remove them in `onDismiss`.",
       "Add an action when it helps, such as \"Undo\". The toast stays while the pointer or the focus is on it.",
+      "Clicking the action runs `action.onClick` and closes the toast, which calls `onDismiss`: remove it from your list there, not in `action.onClick`.",
       "`position` takes a corner or the middle of an edge: `bottom-center` and `top-center`."
     ],
     "alternatives": [
@@ -226,6 +227,76 @@
             "count": 1
           }
         ]
+      },
+      {
+        "date": "2026-12-26",
+        "version": "1.32.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Blind sample of families already Stable. The first session wrote a loose h1 on its three screens; the second and third sessions repeat the same requests and add to the first one, they do not replace it",
+        "prompts": [
+          "After saving a form, show a short message at the corner saying it was saved.",
+          "When an item is deleted from a list, show a message with an Undo action that restores it.",
+          "When an upload fails, show an error message that stays until the person closes it."
+        ],
+        "passed": 6,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Loose h1 as the page title instead of PageHeader",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-12-26",
+        "version": "1.32.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Confirmation round with nine new requests, three per session, with the passing rule written before running and no repeats. One session again wrote a loose h1 on its three screens: Toast stays in observation, without the Stable badge",
+        "prompts": [
+          "After copying an invite link, tell the person briefly that the link was copied.",
+          "When the internet connection drops, show a message that says the app is offline and another when it comes back.",
+          "After archiving an email, show a message with an Undo action at the bottom center of the screen.",
+          "When a file finishes exporting, show a success message with an action to open the file.",
+          "When the payment card is declined, show an error message that stays until the person closes it.",
+          "After adding a product to the cart, show a short message with an action to see the cart.",
+          "When a teammate's comment arrives in a shared document, show a small message with their name at the top right.",
+          "After changing the password, show a success message that disappears after a few seconds.",
+          "When three photos fail to upload at the same time, show one message per failed photo, stacked."
+        ],
+        "passed": 6,
+        "total": 9,
+        "otherFamily": 1,
+        "errors": [
+          {
+            "text": "Loose h1 as the page title instead of PageHeader",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-12-26",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Second confirmation round, after the page rules came into the answer of refy component: nine new requests, three per session, rule written before running, no repeats. Every screen opened with PageHeader",
+        "prompts": [
+          "When a background sync finishes, tell the person how many items were updated.",
+          "After sending a message fails, show an error message with a Retry action.",
+          "After a teammate is invited, show a short success message with their email.",
+          "When the person switches to dark mode, confirm the change with a brief message that goes away.",
+          "After removing a filter from a search, show a message with an action to bring the filter back.",
+          "When a scheduled report is created, show a message that says when it will first run.",
+          "After a draft is saved automatically, show a quiet message at the bottom of the screen.",
+          "When two people edit the same record, warn the person with a message that stays until closed.",
+          "After a coupon is applied at checkout, show a success message with the discount amount."
+        ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
       }
     ]
   }

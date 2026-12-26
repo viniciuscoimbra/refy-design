@@ -6,7 +6,8 @@
       "Use it to confirm an action that deletes, charges or cannot be undone.",
       "Write the `title` as a question with the object (\"Delete project Refy?\") and say what is lost in the text.",
       "Name the button with the action (`confirmLabel` \"Delete\"), never \"OK\". Use `destructive` for deletion.",
-      "While your server runs the action, set `pending`; show the error in the dialog if it fails."
+      "While your server runs the action, set `pending`; show the error in the dialog if it fails.",
+      "To warn before leaving a page with unsaved changes, open it from your router's navigation guard, with a title such as \"Discard changes?\" and `confirmLabel` \"Discard\". refy does not stop the browser's own close or reload; for that, the app listens to `beforeunload`."
     ],
     "alternatives": [
       "A task with a form: Modal.",

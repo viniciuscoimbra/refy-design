@@ -9,7 +9,7 @@ import {
   ToastRegion, WizardStepper, useRefy, Avatar, Chip, Fab, IconButton, useIconStyle,
   ActivityItem, NavCard, PersonCell, ScoreGauge, StickyBar, StickyFooter, UsageMeter, UsageMeterGroup,
   Accordion, AvatarGroup, ButtonGroup, Callout, Collapsible, SectionHeader,
-  AspectRatio, Bubble, GoogleButton, Marker, Otp, Pagination, Range, Slider, ToggleGroup,
+  AspectRatio, Stack, Bubble, GoogleButton, Marker, Otp, Pagination, Range, Slider, ToggleGroup,
   Checkbox, Divider, Label, RadioGroup, Skeleton, Spinner, StatusDot, Switch,
   ContextMenu, FabMenu, Menu, Popover, Snackbar, SplitButton, Tooltip,
   Calendar, DatePicker, HelpField, PhoneInput, PostalCodeInput, TimePicker,
@@ -343,6 +343,15 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
           <Text style={{ color: t.pick<string>("--ink-2") }}>Preço caiu para <Marker>R$ 189</Marker> hoje.</Text>
           <AspectRatio ratio={1} style={{ maxWidth: 120, backgroundColor: t.pick<string>("--surface-2"), borderRadius: 8 }} />
           <GoogleButton />
+        </Section>
+        <Section title="Stack">
+          <Stack direction="horizontal" gap="sm" justify="end">
+            <Button variant="ghost">Cancelar</Button>
+            <Button>Salvar</Button>
+          </Stack>
+          <Stack direction="horizontal" gap="xs" wrap>
+            {["Design", "Pesquisa", "Acessibilidade", "Movimento", "Tokens", "Celular"].map((tag) => <Badge key={tag}>{tag}</Badge>)}
+          </Stack>
         </Section>
         <Section title="Accordion / Collapsible">
           <Accordion defaultValue={["a"]} items={[{ id: "a", title: "Como funciona a revisão?", content: "Você envia um arquivo, a outra pessoa comenta e devolve." }, { id: "b", title: "Quem pode revisar?", content: "Qualquer pessoa do espaço com acesso ao arquivo." }, { id: "c", title: "Revisão externa", content: "Ainda não.", disabled: true }]} />

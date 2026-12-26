@@ -1,0 +1,242 @@
+{
+  "id": "Stack",
+  "description": "Layout primitive that lines children up, vertically or horizontally, with the space between them from the theme scale.",
+  "usage": {
+    "howToUse": [
+      "Use it to line things up with the theme spacing between them: form fields one below the other, buttons side by side, tags that wrap.",
+      "Pick `gap` from the scale (`xs` to `xl`) instead of a pixel value. Nest one Stack in another for more space between groups than between items.",
+      "`direction=\"horizontal\"` puts the children in a row; `justify=\"end\"` takes them to the end of the line, which is the left in right-to-left languages."
+    ],
+    "alternatives": [
+      "Columns of different heights: Masonry.",
+      "A line between the children: Divider inside the Stack.",
+      "A whole page with sidebar and header: AppShell."
+    ],
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "The Stack does not receive focus. Focus follows the order of the children."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "Stack",
+  "selected": "Padrao",
+  "import": "import { Stack } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "Stack",
+      "props": [
+        {
+          "name": "as",
+          "defaultValue": "\"div\"",
+          "type": "StackElement | undefined",
+          "required": false,
+          "description": "Element to render. Default \"div\". Web only."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children laid out in a line, in this order for reading and focus."
+        },
+        {
+          "name": "direction",
+          "defaultValue": "\"vertical\"",
+          "type": "StackDirection | undefined",
+          "required": false,
+          "description": "Main axis. Default \"vertical\"."
+        },
+        {
+          "name": "gap",
+          "defaultValue": "\"md\"",
+          "type": "StackGap | undefined",
+          "required": false,
+          "description": "Space between children, from the theme spacing scale. Default \"md\"."
+        },
+        {
+          "name": "align",
+          "defaultValue": "\"stretch\"",
+          "type": "StackAlign | undefined",
+          "required": false,
+          "description": "Cross axis alignment. Default \"stretch\"."
+        },
+        {
+          "name": "justify",
+          "defaultValue": "\"start\"",
+          "type": "StackJustify | undefined",
+          "required": false,
+          "description": "Main axis distribution. Default \"start\"."
+        },
+        {
+          "name": "wrap",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Children move to a new line when they do not fit. Default false."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "StackAlign",
+      "values": [
+        "\"stretch\"",
+        "\"start\"",
+        "\"center\"",
+        "\"end\"",
+        "\"baseline\""
+      ]
+    },
+    {
+      "name": "StackDirection",
+      "values": [
+        "\"vertical\"",
+        "\"horizontal\""
+      ]
+    },
+    {
+      "name": "StackElement",
+      "description": "Element the Stack renders. Use \"ul\" or \"ol\" when the children are `li`. Web only.",
+      "values": [
+        "\"div\"",
+        "\"section\"",
+        "\"nav\"",
+        "\"ul\"",
+        "\"ol\""
+      ]
+    },
+    {
+      "name": "StackGap",
+      "description": "Steps of the theme spacing scale: none 0, xs --space-1, sm --space-2, md --space-4, lg --space-6, xl --space-8.",
+      "values": [
+        "\"none\"",
+        "\"xs\"",
+        "\"sm\"",
+        "\"md\"",
+        "\"lg\"",
+        "\"xl\""
+      ]
+    },
+    {
+      "name": "StackJustify",
+      "values": [
+        "\"start\"",
+        "\"center\"",
+        "\"end\"",
+        "\"space-between\""
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Input } from '@refy-design/web';\nimport { Stack } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Stack>, 'gap' | 'children'> = {\n    gap: 'md',\n    children: (\n      <>\n        <Input label=\"Name\" defaultValue=\"Lia Moreno\" />\n        <Input label=\"Email\" type=\"email\" defaultValue=\"lia@example.com\" />\n        <Input label=\"Company\" />\n      </>\n    ),\n  };\n  return <Stack {...args} />;\n}"
+    },
+    {
+      "id": "Horizontal",
+      "label": "Horizontal",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { Stack } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Stack>,\n    'direction' | 'gap' | 'justify' | 'children'\n  > = {\n    direction: 'horizontal',\n    gap: 'sm',\n    justify: 'end',\n    children: (\n      <>\n        <Button variant=\"ghost\">Cancel</Button>\n        <Button variant=\"primary\">Save</Button>\n      </>\n    ),\n  };\n  return <Stack {...args} />;\n}"
+    },
+    {
+      "id": "QuebraDeLinha",
+      "label": "Wrap",
+      "description": "",
+      "code": "import { Badge } from '@refy-design/web';\nimport { Stack } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Stack>,\n    'direction' | 'gap' | 'wrap' | 'children'\n  > = {\n    direction: 'horizontal',\n    gap: 'xs',\n    wrap: true,\n    children: (\n      <>\n        {[\n          'Design',\n          'Research',\n          'Accessibility',\n          'Motion',\n          'Tokens',\n          'Mobile',\n          'Documentation',\n          'Testing',\n        ].map((tag) => (\n          <Badge key={tag} tone=\"neutral\">\n            {tag}\n          </Badge>\n        ))}\n      </>\n    ),\n  };\n  return <Stack {...args} />;\n}"
+    },
+    {
+      "id": "Distribuicao",
+      "label": "Space between",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { Stack } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Stack>,\n    'direction' | 'justify' | 'align' | 'children'\n  > = {\n    direction: 'horizontal',\n    justify: 'space-between',\n    align: 'center',\n    children: (\n      <>\n        <strong>Team members</strong>\n        <Button variant=\"secondary\" size=\"sm\">\n          Invite\n        </Button>\n      </>\n    ),\n  };\n  return <Stack {...args} />;\n}"
+    },
+    {
+      "id": "Aninhado",
+      "label": "Nested",
+      "description": "",
+      "code": "import { Button } from '@refy-design/web';\nimport { Stack } from '@refy-design/web';\nimport type { StackProps } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst actionsArgs = {\n  direction: 'horizontal',\n  gap: 'sm',\n  justify: 'end',\n  children: (\n    <>\n      <Button variant=\"ghost\">Cancel</Button>\n      <Button variant=\"primary\">Save</Button>\n    </>\n  ),\n} satisfies Partial<StackProps>;\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Stack>, 'gap' | 'children'> = {\n    gap: 'lg',\n    children: (\n      <>\n        <Stack gap=\"xs\">\n          <strong>Billing address</strong>\n          <span>120 Flower Street</span>\n          <span>Porto Claro</span>\n        </Stack>\n        <Stack {...actionsArgs} />\n      </>\n    ),\n  };\n  return <Stack {...args} />;\n}"
+    },
+    {
+      "id": "Lista",
+      "label": "As a list",
+      "description": "",
+      "code": "import { Stack } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Stack>,\n    'as' | 'gap' | 'aria-label' | 'children'\n  > = {\n    as: 'ul',\n    gap: 'sm',\n    'aria-label': 'Recent files',\n    children: (\n      <>\n        <li>Annual report.pdf</li>\n        <li>Budget 2027.xlsx</li>\n        <li>Roadmap.key</li>\n      </>\n    ),\n  };\n  return <Stack {...args} />;\n}"
+    }
+  ],
+  "tokens": [],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A sign-up form with name, email and password, and Cancel and Create account buttons side by side at the bottom right.",
+      "A profile header: avatar and name on the left, an Edit button on the right, and below it a row of skill tags that wraps on a narrow screen.",
+      "A notification settings page with three groups of switches, with more space between the groups than between the switches inside a group."
+    ],
+    "runs": []
+  }
+}

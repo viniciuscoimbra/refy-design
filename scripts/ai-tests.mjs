@@ -29,7 +29,7 @@ export function aiTestProblems(records, familyIds) {
       const label = `${family} ${run.model} ${run.date}`;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(run.date ?? "")) problems.push(`${label}: data fora de AAAA-MM-DD`);
       if (!/^(\d+\.\d+\.\d+|unreleased)$/.test(run.version ?? "")) problems.push(`${label}: versão inválida`);
-      if (run.prompts !== undefined && (!Array.isArray(run.prompts) || run.prompts.length !== 3)) problems.push(`${label}: prompts da rodada precisa de três pedidos`);
+      if (run.prompts !== undefined && (!Array.isArray(run.prompts) || ![3, SCREENS_PER_MODEL].includes(run.prompts.length))) problems.push(`${label}: prompts da rodada precisa de três pedidos, ou nove (um por tela, rodada a rodada)`);
       if (run.note !== undefined && (typeof run.note !== "string" || !run.note.trim())) problems.push(`${label}: note precisa ser texto`);
       if (!["strong", "light"].includes(run.role)) problems.push(`${label}: role precisa ser strong ou light`);
       if (run.screens?.length !== SCREENS_PER_MODEL) problems.push(`${label}: ${run.screens?.length ?? 0} telas, o teste tem ${SCREENS_PER_MODEL}`);
