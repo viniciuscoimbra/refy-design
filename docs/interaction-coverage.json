@@ -14,7 +14,6 @@
     "ToggleGroup",
     "Otp",
     "PostalCodeInput",
-    "ChoiceCard",
     "FileUpload",
     "GeoAreaPicker",
     "NavCard",
@@ -77,7 +76,6 @@
     "Questionnaire",
     "Resizable",
     "ScrollArea",
-    "Spinner",
     "Trace",
     "Prose"
   ]

@@ -1,0 +1,110 @@
+.screen {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink-1);
+}
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ground {
+  fill: var(--surface-2);
+}
+.park {
+  fill: color-mix(in srgb, var(--good) 18%, var(--surface-2));
+}
+.water {
+  fill: color-mix(in srgb, var(--primary) 14%, var(--surface-2));
+}
+.street {
+  stroke: var(--surface);
+  stroke-width: 10;
+}
+.avenue {
+  stroke: var(--surface);
+  stroke-width: 18;
+}
+.route {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pickup,
+.destination {
+  stroke: var(--surface);
+  stroke-width: 4;
+}
+.pickup {
+  fill: var(--ink-1);
+}
+.destination {
+  fill: var(--primary);
+}
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.back {
+  justify-self: start;
+  margin-block-end: var(--space-2);
+}
+.places {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.place {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.place:hover {
+  background: var(--surface-2);
+}
+.place:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.place span,
+.muted {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.searching {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+}
+.driver {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.driver > div {
+  display: grid;
+  gap: 2px;
+}

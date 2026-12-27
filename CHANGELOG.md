@@ -6,6 +6,20 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.38.0] - 2026-12-27
+
+Mobile: `@refy-design/mobile` goes to 1.24.0: `Drawer` takes `detents` with the web API, and with `modal={false}` it stays in the app tree, outside the React Native `Modal`, so the screen behind keeps getting touches.
+
+### Added
+
+- `Drawer` from the bottom stops at heights: `detents` (`"peek"`, `"medium"`, `"large"` or a fraction of the screen), `detent` and `onDetentChange` to control it, `peekHeight` and `dismissible`. With more than one height, a handle button says the current height and switches to the next. Dragging stops at the nearest height; below the smallest the sheet closes, or stays at the smallest with `dismissible={false}`. Below the top height a drag on the content makes the sheet taller; at the top height it scrolls the list. The `"peek"` height never hides the handle, title and footer. Same API on web and mobile, based on the Uber help and the Apple Human Interface Guidelines for sheets.
+- A2UI: the curated catalog gets `Drawer`, with `detents` and the current `detent` as data bound to the model, and `@refy-design/a2ui` goes to 0.7.0.
+- Templates: Ride request (`ride-01`), with the ride options in a `Drawer` with heights over a full-screen map, the pickup confirmation, the search with cancel, the notice when there is no driver and the driver on the way; and Search with filters (`product-search-01`), with pills, the panel with every filter, the count of products left, sorting and the product grid. No counts per filter option: there is no source for them.
+
+### Changed
+
+- Mobile: `Drawer` with `modal={false}` renders in the app tree instead of inside the React Native `Modal`, so the screen behind keeps receiving touches; the Android back button still closes it. Until 1.23 it opened inside the `Modal` even without `modal`.
+
 ## [1.37.0] - 2026-12-27
 
 Mobile: `@refy-design/mobile` goes to 1.23.0: `ColorField`, zoom, brush and live data on `D3Chart`, `Money`, `LevelMeter` and `MediaRail`, `block` on `Segmented`, `tone` on `Avatar` and the `floating` variant on `IconButton`.

@@ -31,10 +31,10 @@ const CURATED = [
   "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars",
   "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker",
   "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker", "ReferenceRange",
-  "Ticket",
+  "Ticket", "Drawer",
 ];
 
-test("catálogo tem id próprio, protocolo 1.0 e as 61 peças", async () => {
+test("catálogo tem id próprio, protocolo 1.0 e as 62 peças", async () => {
   const catalog = await page.evaluate(() => window.a2uiCatalog);
   assert.equal(catalog.id, "https://refy.design/a2ui/v1");
   assert.equal(catalog.protocolVersion, "1.0");
@@ -106,6 +106,7 @@ const cases = [
   ["DeliveryTracker", [v({ id: "root", component: "DeliveryTracker", stages: [{ id: "placed", time: "2026-12-23T19:02:00-03:00" }, { id: "preparing" }, { id: "delivered" }], current: "preparing", eta: { from: "2026-12-23T19:40:00-03:00", to: "2026-12-23T19:50:00-03:00" }, timeZone: "America/Sao_Paulo", locale: "pt-BR" })], /19:40/],
   ["ImageGallery", [v({ id: "root", component: "ImageGallery", label: "Fotos do apartamento", images: [{ src: "/sala.webp", alt: "Sala com sofá" }, { src: "/quarto.webp", alt: "Quarto" }] })], /Fotos do apartamento.*Sala com sofá/s],
   ["Ticket", [v({ id: "root", component: "Ticket", header: { name: "Vela Airways" }, title: "Voo VL 482", from: { code: "PCL", city: "Porto Claro", timeZone: "America/Sao_Paulo" }, to: { code: "VNT", city: "Vale Norte", timeZone: "America/Manaus" }, times: [{ label: "Partida", scheduled: "2027-03-14T08:00:00-03:00", current: "2027-03-14T08:45:00-03:00" }, { label: "Chegada", scheduled: "2027-03-14T11:30:00-03:00", place: "to" }], fields: [{ label: "Portão", value: "12" }, { label: "Terminal", value: "" }], badges: [{ label: "Cadeira de rodas", assistance: true }, { label: "Econômica" }], status: "delayed", locale: "pt-BR", code: { type: "qr", value: "QX7P2M", alternateText: "QX7P2M" }, actions: [{ label: "Adicionar à carteira", action: { event: { name: "carteira" } } }] })], /Vela Airways(?!.*Terminal).*Delayed.*From Porto Claro \(PCL\) to Vale Norte \(VNT\).*was 08:00, now 08:45.*10:30.*Portão.*12.*Econômica.*Cadeira de rodas.*<svg.*QX7P2M.*Adicionar à carteira/s],
+  ["Drawer", [v({ id: "root", component: "Drawer", open: true, title: "Escolha a corrida", modal: false, detents: ["peek", "medium", "large"], detent: "medium", children: ["opcao"] }), v({ id: "opcao", component: "Text", text: "Econômico · 4 min" })], /Escolha a corrida.*Econômico · 4 min/s],
   ["InstallmentPicker", [v({ id: "root", component: "InstallmentPicker", amount: 499, maxInstallments: 6, interestFreeUpTo: 6, value: 3 })], /6x/],
 ];
 

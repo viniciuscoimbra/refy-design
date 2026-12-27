@@ -6,7 +6,11 @@
       "Use it for details or editing that people do while keeping the page in sight: the record of a table row, filters, a cart.",
       "Choose `side`: `right` for details, `left` for navigation, `bottom` on mobile, `full` for a screen of its own.",
       "By default the page behind is blocked. Set `modal={false}` when people need to keep using it.",
-      "Put the actions in `footer`, which stays fixed while the content scrolls."
+      "Put the actions in `footer`, which stays fixed while the content scrolls.",
+      "From the bottom, `detents` makes the panel stop at heights, smallest first: `peek` shows a summary, `medium` half the screen, `large` almost all of it. Use it for options over a map, such as the rides of a ride app: the person pulls the panel up to see all of them.",
+      "With heights, the handle is a button that says the current height and switches to the next. Dragging stops at the nearest height; below the smallest the panel closes, or stays at the smallest with `dismissible={false}`.",
+      "Below the top height, a drag on the content makes the panel taller; at the top height it scrolls the list. Keep the main action in `footer`, which shows at every height.",
+      "Based on the Uber help, which tells people to swipe up to see all vehicle options, and on the Apple Human Interface Guidelines for sheets."
     ],
     "alternatives": [
       "A short task that interrupts everything: Modal.",
@@ -20,6 +24,10 @@
       {
         "keys": "`Escape`",
         "action": "Closes the panel and returns focus to where it was."
+      },
+      {
+        "keys": "`Enter` / `Space` on the handle",
+        "action": "Switches to the next height."
       }
     ]
   },
@@ -93,6 +101,38 @@
           "description": "Hides the header × button."
         },
         {
+          "name": "detents",
+          "type": "DrawerDetent[] | undefined",
+          "required": false,
+          "description": "Only with `side=\"bottom\"`: the heights the sheet stops at, smallest first, such as\n`[\"peek\", \"medium\", \"large\"]`. With more than one, a handle on top switches height, and dragging\nsnaps to the nearest one. Without it the sheet fits its content, as before."
+        },
+        {
+          "name": "detent",
+          "type": "DrawerDetent | undefined",
+          "required": false,
+          "description": "Current height, one of `detents`. Without it the sheet starts at the first one and keeps its own state."
+        },
+        {
+          "name": "onDetentChange",
+          "type": "((detent: DrawerDetent) => void) | undefined",
+          "required": false,
+          "description": "Receives the height the person chose by dragging or with the handle."
+        },
+        {
+          "name": "peekHeight",
+          "defaultValue": "120",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Height of `\"peek\"`, in px. Default 120, and never less than the handle, title and footer together."
+        },
+        {
+          "name": "dismissible",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Dragging below the smallest height closes the sheet (default `true`); with `false` it stays at the\nsmallest height. Esc, the scrim and the close button still close it."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -102,6 +142,11 @@
     }
   ],
   "types": [
+    {
+      "name": "DrawerDetent",
+      "description": "A height the bottom sheet stops at: `\"peek\"` (`peekHeight` px, enough for a summary), `\"medium\"` (half the screen), `\"large\"` (almost the whole screen) or a fraction of the screen height, such as `0.4`.",
+      "definition": "\"peek\" | \"medium\" | \"large\" | number"
+    },
     {
       "name": "DrawerSide",
       "values": [
@@ -136,6 +181,18 @@
       "label": "Bottom panel open",
       "description": "Bottom sheet open to inspect the handle, scrolling and fixed footer in the active theme.",
       "code": "import { Button } from '@refy-design/web';\nimport { Drawer } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst footer = (close?: () => void) => (\n  <div\n    style={{\n      display: 'flex',\n      gap: 8,\n      justifyContent: 'flex-end',\n      alignItems: 'center',\n    }}\n  >\n    <span style={{ marginRight: 'auto' }}>12 items · Esc to cancel</span>\n    <Button variant=\"ghost\" onClick={close}>\n      Cancel\n    </Button>\n    <Button variant=\"primary\" onClick={close}>\n      Apply\n    </Button>\n  </div>\n);\nconst body = (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n    <p style={{ margin: 0 }}>\n      Domain analysis details: 84 pages crawled, 12 critical issues and 31 warnings.\n    </p>\n    <p style={{ margin: 0 }}>\n      The drawer body scrolls on its own when the content is taller than the available\n      space.\n    </p>\n    {Array.from({ length: 18 }, (_, i) => (\n      <p key={i} style={{ margin: 0, color: 'var(--ink-3)' }}>\n        Content item {i + 1} — filler text to show the inner scroll.\n      </p>\n    ))}\n  </div>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Drawer>,\n    'open' | 'onOpenChange' | 'side' | 'title' | 'footer' | 'children'\n  > = {\n    open: true,\n    onOpenChange: () => {},\n    side: 'bottom',\n    title: 'Move 12 clients',\n    footer: footer(),\n    children: body,\n  };\n  return <Drawer {...args} />;\n}"
+    },
+    {
+      "id": "Alturas",
+      "label": "Heights",
+      "description": "Sheet with three heights over a screen that keeps working (`modal={false}`): the handle switches height, dragging snaps to the nearest, and dragging below the smallest closes it.",
+      "code": "import { Button } from '@refy-design/web';\nimport { Card } from '@refy-design/web';\nimport { Drawer } from '@refy-design/web';\nimport { useState } from 'react';\nconst rides = [\n  'Economy · 4 min · $12',\n  'Comfort · 6 min · $17',\n  'XL · 9 min · $24',\n  'Bike · 2 min · $4',\n  'Moto · 3 min · $6',\n  'Shared · 7 min · $9',\n];\nfunction DetentsDemo({ dismissible = true }: { dismissible?: boolean }) {\n  const [open, setOpen] = useState(true);\n  const [detent, setDetent] = useState<'peek' | 'medium' | 'large' | number>('medium');\n  const [taps, setTaps] = useState(0);\n  return (\n    <div style={{ minHeight: '100dvh', padding: 24 }}>\n      <p style={{ margin: '0 0 12px' }} data-testid=\"detent-now\">\n        Height: {String(detent)}\n      </p>\n      <Button onClick={() => setTaps((n) => n + 1)}>Behind the sheet ({taps})</Button>{' '}\n      {!open && <Button onClick={() => setOpen(true)}>Open options</Button>}\n      <Drawer\n        open={open}\n        onOpenChange={setOpen}\n        side=\"bottom\"\n        modal={false}\n        hideClose\n        title=\"Choose a ride\"\n        detents={['peek', 'medium', 'large']}\n        detent={detent}\n        onDetentChange={setDetent}\n        dismissible={dismissible}\n        footer={\n          <Button\n            variant=\"primary\"\n            style={{ width: '100%' }}\n            onClick={() => setOpen(false)}\n          >\n            Choose Economy\n          </Button>\n        }\n      >\n        <ul\n          style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}\n        >\n          {[...rides, ...rides].map((ride, i) => (\n            <li key={i}>\n              <Card padding=\"sm\">{ride}</Card>\n            </li>\n          ))}\n        </ul>\n      </Drawer>\n    </div>\n  );\n}\nexport function Example() {\n  return <DetentsDemo />;\n}"
+    },
+    {
+      "id": "AlturasSemFechar",
+      "label": "Heights, not dismissible",
+      "description": "The same sheet with `dismissible={false}`: dragging below the smallest height keeps it at the smallest.",
+      "code": "import { Button } from '@refy-design/web';\nimport { Card } from '@refy-design/web';\nimport { Drawer } from '@refy-design/web';\nimport { useState } from 'react';\nconst rides = [\n  'Economy · 4 min · $12',\n  'Comfort · 6 min · $17',\n  'XL · 9 min · $24',\n  'Bike · 2 min · $4',\n  'Moto · 3 min · $6',\n  'Shared · 7 min · $9',\n];\nfunction DetentsDemo({ dismissible = true }: { dismissible?: boolean }) {\n  const [open, setOpen] = useState(true);\n  const [detent, setDetent] = useState<'peek' | 'medium' | 'large' | number>('medium');\n  const [taps, setTaps] = useState(0);\n  return (\n    <div style={{ minHeight: '100dvh', padding: 24 }}>\n      <p style={{ margin: '0 0 12px' }} data-testid=\"detent-now\">\n        Height: {String(detent)}\n      </p>\n      <Button onClick={() => setTaps((n) => n + 1)}>Behind the sheet ({taps})</Button>{' '}\n      {!open && <Button onClick={() => setOpen(true)}>Open options</Button>}\n      <Drawer\n        open={open}\n        onOpenChange={setOpen}\n        side=\"bottom\"\n        modal={false}\n        hideClose\n        title=\"Choose a ride\"\n        detents={['peek', 'medium', 'large']}\n        detent={detent}\n        onDetentChange={setDetent}\n        dismissible={dismissible}\n        footer={\n          <Button\n            variant=\"primary\"\n            style={{ width: '100%' }}\n            onClick={() => setOpen(false)}\n          >\n            Choose Economy\n          </Button>\n        }\n      >\n        <ul\n          style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}\n        >\n          {[...rides, ...rides].map((ride, i) => (\n            <li key={i}>\n              <Card padding=\"sm\">{ride}</Card>\n            </li>\n          ))}\n        </ul>\n      </Drawer>\n    </div>\n  );\n}\nexport function Example() {\n  return <DetentsDemo dismissible={false} />;\n}"
     }
   ],
   "tokens": [

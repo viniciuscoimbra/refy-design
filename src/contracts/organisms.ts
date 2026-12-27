@@ -31,6 +31,11 @@ export interface AlertDialogCoreProps {
 }
 
 export type DrawerSide = "left" | "right" | "bottom" | "full";
+/**
+ * A height the bottom sheet stops at: `"peek"` (`peekHeight` px, enough for a summary), `"medium"`
+ * (half the screen), `"large"` (almost the whole screen) or a fraction of the screen height, such as `0.4`.
+ */
+export type DrawerDetent = "peek" | "medium" | "large" | number;
 
 /** Props for the Drawer component. */
 export interface DrawerCoreProps {
@@ -42,6 +47,23 @@ export interface DrawerCoreProps {
   footer?: ReactNode;
   children: ReactNode;
   hideClose?: boolean;
+  /**
+   * Only with `side="bottom"`: the heights the sheet stops at, smallest first, such as
+   * `["peek", "medium", "large"]`. With more than one, a handle on top switches height, and dragging
+   * snaps to the nearest one. Without it the sheet fits its content, as before.
+   */
+  detents?: DrawerDetent[];
+  /** Current height, one of `detents`. Without it the sheet starts at the first one and keeps its own state. */
+  detent?: DrawerDetent;
+  /** Receives the height the person chose by dragging or with the handle. */
+  onDetentChange?: (detent: DrawerDetent) => void;
+  /** Height of `"peek"`, in px. Default 120, and never less than the handle, title and footer together. */
+  peekHeight?: number;
+  /**
+   * Dragging below the smallest height closes the sheet (default `true`); with `false` it stays at the
+   * smallest height. Esc, the scrim and the close button still close it.
+   */
+  dismissible?: boolean;
 }
 
 export interface TimelineMilestone {

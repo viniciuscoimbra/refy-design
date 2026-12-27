@@ -921,6 +921,23 @@ export function createCuratedApis(basic: BasicApis) {
     timeZone: z.string().optional().describe("Zone for times without a place zone, such as an event."),
   });
 
+  // ── Lote 3 por indústria ─────────────────────────────────────────────────────
+
+  const DrawerApi = api("Drawer", "Panel over the screen: from the bottom (default), the side or full screen. From the bottom it can stop at heights, such as the ride options over a map that the person pulls up to see all of them.", {
+    open: bool('Shows the panel. Bind it with {"@path"} so closing it writes false to the model.'),
+    title: str("Title in the panel header.").optional(),
+    children: ref(ChildList, "The content, by id."),
+    side: z.enum(["bottom", "left", "right", "full"]).optional(),
+    modal: z.boolean().optional().describe("false keeps the screen behind usable, such as the map behind the ride options."),
+    detents: z
+      .array(z.enum(["peek", "medium", "large"]))
+      .optional()
+      .describe('Heights of the bottom panel, smallest first: "peek" shows a summary, "medium" half the screen, "large" almost all of it. With more than one, a handle switches height.'),
+    detent: str('Current height, one of detents. Bind it with {"@path"} to read the height the person chose.').optional(),
+    dismissible: z.boolean().optional().describe("false: dragging below the smallest height keeps the panel open."),
+    close: action("Sent when the person closes the panel.").optional(),
+  });
+
   return {
     NumberInputApi,
     TreeViewApi,
@@ -971,6 +988,7 @@ export function createCuratedApis(basic: BasicApis) {
     ImageGalleryApi,
     InstallmentPickerApi,
     TicketApi,
+    DrawerApi,
   };
 }
 

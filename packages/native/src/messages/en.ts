@@ -88,6 +88,14 @@ export const common = {
   close: "Close",
   panel: "Panel",
 };
+export const drawer = {
+  height: "Sheet height",
+  peek: "small",
+  medium: "medium",
+  large: "large",
+  /** Altura em fração da tela; {percent} vira o número. */
+  percent: "{percent}% of the screen",
+};
 export const contextMenu = {
   label: "Context menu",
 };

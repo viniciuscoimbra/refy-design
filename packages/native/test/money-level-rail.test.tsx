@@ -1,11 +1,12 @@
 // Money, LevelMeter e MediaRail no celular: texto do valor, nível falado e cartões tocáveis.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import type React from "react";
 import { act, create } from "react-test-renderer";
 import { Linking, Text, View } from "react-native";
 import { RefyProvider, Money, LevelMeter, MediaRail } from "../src";
 
-const render = (node: JSX.Element) => { let tree!: ReturnType<typeof create>; act(() => { tree = create(<RefyProvider>{node}</RefyProvider>); }); return tree; };
+const render = (node: React.ReactElement) => { let tree!: ReturnType<typeof create>; act(() => { tree = create(<RefyProvider>{node}</RefyProvider>); }); return tree; };
 const textOf = (tree: ReturnType<typeof create>) => tree.root.findAllByType(Text).map((n) => ([] as unknown[]).concat(n.props.children).join(""));
 
 test("pure/currencyOf.ts é cópia idêntica da web", () => {
@@ -33,7 +34,7 @@ test("MediaRail: lista com nome, cartão com href é link que abre pelo Linking 
   const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
   const items = [{ title: "Teapot", media: null, href: "https://example.com/teapot" }, { title: "Mug", media: null }];
   const tree = render(<MediaRail label="Recently viewed" items={items} />);
-  const cards = (t: ReturnType<typeof create>) => t.root.findAll((n) => typeof n.type !== "string" && typeof n.props.onPress === "function" && /link|button/.test(n.props.accessibilityRole ?? "")).filter((n, i, all) => !all.some((o) => o !== n && o.findAll((x) => x === n).length));
+  const cards = (t: ReturnType<typeof create>) => t.root.findAll((n) => typeof n.type !== "string" && typeof n.props.onPress === "function" && /link|button/.test(n.props.accessibilityRole ?? "")).filter((n, _i, all) => !all.some((o) => o !== n && o.findAll((x) => x === n).length));
   expect(tree.root.findAll((n) => n.type === View && n.props.accessibilityRole === "list")[0].props.accessibilityLabel).toBe("Recently viewed");
   const links = cards(tree);
   expect(links).toHaveLength(1);

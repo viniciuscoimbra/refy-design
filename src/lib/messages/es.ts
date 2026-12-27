@@ -512,6 +512,13 @@ uptimeBar: {
     close: "Cerrar",
     panel: "Panel",
   },
+  drawer: {
+    height: "Altura del panel",
+    peek: "pequeña",
+    medium: "media",
+    large: "grande",
+    percent: "{percent}% de la pantalla",
+  },
   contextMenu: {
     label: "Menú contextual",
   },

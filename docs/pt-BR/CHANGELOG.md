@@ -6,6 +6,20 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.38.0] - 2026-12-27
+
+Celular: `@refy-design/mobile` vai para 1.24.0: o `Drawer` aceita `detents` com a API da web e, com `modal={false}`, fica na árvore do app, fora do `Modal` do React Native, e a tela de trás continua recebendo toques.
+
+### Adicionado
+
+- O `Drawer` de baixo para em alturas: `detents` (`"peek"`, `"medium"`, `"large"` ou uma fração da tela), `detent` e `onDetentChange` para controlar, `peekHeight` e `dismissible`. Com mais de uma altura, uma alça em botão diz a altura atual e troca para a próxima. Arrastar para na altura mais perto; abaixo da menor o painel fecha, ou fica na menor com `dismissible={false}`. Abaixo da altura máxima, arrastar o conteúdo aumenta o painel; na máxima, rola a lista. A altura `"peek"` nunca esconde a alça, o título e o rodapé. Mesma API na web e no celular, com base na ajuda da Uber e no Human Interface Guidelines da Apple para sheets.
+- A2UI: o catálogo curado ganha o `Drawer`, com `detents` e o `detent` atual como dado ligado ao modelo, e o `@refy-design/a2ui` vai para 0.7.0.
+- Templates: Pedir corrida (`ride-01`), com as opções de corrida num `Drawer` com alturas sobre o mapa em tela cheia, a confirmação do embarque, a busca com cancelar, o aviso quando não há motorista e o motorista a caminho; e Busca com filtros (`product-search-01`), com pílulas, o painel com todos os filtros, a contagem de produtos que sobram, a ordem e a grade de produtos. Sem contagem por opção de filtro: não há fonte para ela.
+
+### Alterado
+
+- Celular: o `Drawer` com `modal={false}` fica na árvore do app em vez de abrir dentro do `Modal` do React Native, e a tela de trás continua recebendo toques; o botão voltar do Android ainda fecha. Até a 1.23 ele abria dentro do `Modal` mesmo sem `modal`.
+
 ## [1.37.0] - 2026-12-27
 
 Celular: `@refy-design/mobile` vai para 1.23.0: `ColorField`, zoom, seleção de trecho e dados ao vivo no `D3Chart`, `Money`, `LevelMeter` e `MediaRail`, `block` no `Segmented`, `tone` no `Avatar` e a variante `floating` no `IconButton`.

@@ -96,6 +96,9 @@ const templates = [
   "flight-search-01",
   "reviews-01",
   "lab-results-01",
+  // Lote 3 por indústria.
+  "ride-01",
+  "product-search-01",
 ];
 
 for (const id of templates) {

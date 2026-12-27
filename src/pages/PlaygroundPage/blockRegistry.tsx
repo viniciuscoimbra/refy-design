@@ -127,6 +127,12 @@ import issueCSS from "../../blocks/IssueBlock.module.css?raw";
 import { TeamChatBlock } from "../../blocks/TeamChatBlock";
 import teamChat from "../../blocks/TeamChatBlock.tsx?raw";
 import teamChatCSS from "../../blocks/TeamChatBlock.module.css?raw";
+import { RideRequestBlock } from "../../blocks/RideRequestBlock";
+import rideRequest from "../../blocks/RideRequestBlock.tsx?raw";
+import rideRequestCSS from "../../blocks/RideRequestBlock.module.css?raw";
+import { ProductSearchBlock } from "../../blocks/ProductSearchBlock";
+import productSearch from "../../blocks/ProductSearchBlock.tsx?raw";
+import productSearchCSS from "../../blocks/ProductSearchBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -234,6 +240,7 @@ function recipe<P extends object>(
     "DeployBlock",
     "IssueBlock",
     "TeamChatBlock",
+    "RideRequestBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -800,6 +807,24 @@ export const blockRegistry = [
       tr("Chat de equipe com canais: lista com não lidas, canal aberto com quem está online, divisória de novas mensagens e campo com negrito, links e @menções. No celular, a lista de canais é a tela anterior, com botão de voltar."),
     composition: "Message · MessageScroller · RichTextEditor · PresenceAvatars · Divider · Badge",
     ...recipe(TeamChatBlock, "TeamChatBlock", {}, { "TeamChatBlock.tsx": teamChat, "TeamChatBlock.module.css": teamChatCSS }),
+  },
+  {
+    id: "ride-01",
+    title: tr("Pedir corrida"),
+    category: "discovery",
+    description:
+      tr("Pedir corrida sobre o mapa em tela cheia: o destino com a lista de lugares, as opções num painel que para em três alturas (resumo, lista e tudo) com a mais rápida marcada, a confirmação do embarque, a busca com cancelar, o aviso quando não há motorista e o motorista a caminho com carro e placa. O mapa atrás continua respondendo."),
+    composition: "Drawer · ChoiceCard · Badge · Input · KeyValueList · Avatar · Skeleton · Spinner · Callout · Button",
+    ...recipe(RideRequestBlock, "RideRequestBlock", {}, { "RideRequestBlock.tsx": rideRequest, "RideRequestBlock.module.css": rideRequestCSS }),
+  },
+  {
+    id: "product-search-01",
+    title: tr("Busca com filtros"),
+    category: "store",
+    description:
+      tr("Resultado de busca de uma loja: pílulas para estoque, frete grátis, promoção, marca e preço, o painel com todos os filtros e o botão que diz quantos produtos sobram, a ordem por preço ou avaliação e a grade de produtos com selo de promoção e de esgotado. Sem contagem por opção de filtro."),
+    composition: "FilterBar · Checkbox · Range · Select · EntityCard · EmptyState · Button",
+    ...recipe(ProductSearchBlock, "ProductSearchBlock", {}, { "ProductSearchBlock.tsx": productSearch, "ProductSearchBlock.module.css": productSearchCSS }),
   },
   {
     id: "inspiration-01",

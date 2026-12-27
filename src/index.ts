@@ -161,7 +161,7 @@ export { HoverCard } from "./components/HoverCard";
 export type { HoverCardProps, HoverCardSide } from "./components/HoverCard";
 
 export { Drawer } from "./components/Drawer";
-export type { DrawerProps, DrawerSide } from "./components/Drawer";
+export type { DrawerDetent, DrawerProps, DrawerSide } from "./components/Drawer";
 
 export { Toast, ToastRegion } from "./components/Toast";
 export type { ToastProps, ToastRegionProps, ToastData, ToastTone } from "./components/Toast";

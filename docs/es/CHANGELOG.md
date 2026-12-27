@@ -6,6 +6,20 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.38.0] - 2026-12-27
+
+Móvil: `@refy-design/mobile` pasa a 1.24.0: el `Drawer` acepta `detents` con la API de la web y, con `modal={false}`, queda en el árbol de la app, fuera del `Modal` de React Native, y la pantalla de atrás sigue recibiendo toques.
+
+### Añadido
+
+- El `Drawer` de abajo se detiene en alturas: `detents` (`"peek"`, `"medium"`, `"large"` o una fracción de la pantalla), `detent` y `onDetentChange` para controlarlo, `peekHeight` y `dismissible`. Con más de una altura, un asa en botón dice la altura actual y cambia a la siguiente. Arrastrar se detiene en la altura más cercana; por debajo de la menor el panel se cierra, o queda en la menor con `dismissible={false}`. Por debajo de la altura máxima, arrastrar el contenido agranda el panel; en la máxima, desplaza la lista. La altura `"peek"` nunca oculta el asa, el título y el pie. Misma API en la web y en el móvil, con base en la ayuda de Uber y en las Human Interface Guidelines de Apple para sheets.
+- A2UI: el catálogo curado gana el `Drawer`, con `detents` y el `detent` actual como dato ligado al modelo, y `@refy-design/a2ui` pasa a 0.7.0.
+- Templates: Pedir viaje (`ride-01`), con las opciones de viaje en un `Drawer` con alturas sobre el mapa a pantalla completa, la confirmación de la recogida, la búsqueda con cancelar, el aviso cuando no hay conductor y el conductor en camino; y Búsqueda con filtros (`product-search-01`), con píldoras, el panel con todos los filtros, el conteo de productos que quedan, el orden y la cuadrícula de productos. Sin conteo por opción de filtro: no hay fuente para él.
+
+### Cambiado
+
+- Móvil: el `Drawer` con `modal={false}` queda en el árbol de la app en vez de abrirse dentro del `Modal` de React Native, y la pantalla de atrás sigue recibiendo toques; el botón atrás de Android todavía lo cierra. Hasta la 1.23 se abría dentro del `Modal` incluso sin `modal`.
+
 ## [1.37.0] - 2026-12-27
 
 Móvil: `@refy-design/mobile` pasa a 1.23.0: `ColorField`, zoom, selección de tramo y datos en vivo en `D3Chart`, `Money`, `LevelMeter` y `MediaRail`, `block` en `Segmented`, `tone` en `Avatar` y la variante `floating` en `IconButton`.

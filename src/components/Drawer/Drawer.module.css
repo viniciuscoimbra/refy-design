@@ -164,3 +164,49 @@
 @keyframes drawer-right-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
 @keyframes drawer-bottom-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
 @keyframes drawer-full-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(var(--space-3)); } }
+
+/* Folha com alturas (detents): a altura vem de --drawer-sheet-height, que o componente põe por parada
+   ou pelo dedo durante o arrasto. Muda a altura, não o deslocamento, para o rodapé ficar sempre à vista.
+   A altura troca de uma vez; o movimento é um translate que o componente anima (FLIP). Ao encolher, o
+   painel parte de mais alto, e o ::after cobre o vão embaixo com a mesma superfície. */
+.bottom[data-detent] {
+  height: var(--drawer-sheet-height);
+  max-height: 100dvh;
+}
+.bottom[data-detent]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 100dvh;
+  background: inherit;
+  pointer-events: none;
+}
+.bottom[data-detent][data-dragging] {
+  user-select: none;
+}
+/* Abaixo da altura máxima o gesto no corpo aumenta a folha; na máxima ele rola a lista. */
+.bottom[data-detent] .head { touch-action: none; }
+.bottom[data-detent]:not([data-detent-max]) .body { touch-action: none; }
+.bottom[data-detent][data-detent-max] .body { touch-action: pan-y; }
+.handle {
+  display: flex;
+  justify-content: center;
+  flex: none;
+  width: 100%;
+  min-height: 24px;
+  padding: 0 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.handle:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--primary));
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+.body:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--primary));
+  outline-offset: -2px;
+}

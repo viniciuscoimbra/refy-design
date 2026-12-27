@@ -3266,6 +3266,10 @@ How to use:
 - Choose `side`: `right` for details, `left` for navigation, `bottom` on mobile, `full` for a screen of its own.
 - By default the page behind is blocked. Set `modal={false}` when people need to keep using it.
 - Put the actions in `footer`, which stays fixed while the content scrolls.
+- From the bottom, `detents` makes the panel stop at heights, smallest first: `peek` shows a summary, `medium` half the screen, `large` almost all of it. Use it for options over a map, such as the rides of a ride app: the person pulls the panel up to see all of them.
+- With heights, the handle is a button that says the current height and switches to the next. Dragging stops at the nearest height; below the smallest the panel closes, or stays at the smallest with `dismissible={false}`.
+- Below the top height, a drag on the content makes the panel taller; at the top height it scrolls the list. Keep the main action in `footer`, which shows at every height.
+- Based on the Uber help, which tells people to swipe up to see all vehicle options, and on the Apple Human Interface Guidelines for sheets.
 
 Choose something else:
 
@@ -3276,6 +3280,7 @@ Choose something else:
 |---|---|
 | `Tab` | With `modal`, moves only inside the panel. Without it, the page behind joins the order. |
 | `Escape` | Closes the panel and returns focus to where it was. |
+| `Enter` / `Space` on the handle | Switches to the next height. |
 #### FloatingPanel
 
 [API and examples](../ai/components/FloatingPanel.json)

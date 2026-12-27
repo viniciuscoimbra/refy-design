@@ -7,14 +7,14 @@ const flat = (style: unknown) => Object.assign({}, ...([style].flat(Infinity) as
 test("Avatar tone: fundo suave e texto da mesma família; auto é estável pela semente; com color o tom sai", () => {
   let tree!: ReturnType<typeof create>;
   act(() => { tree = create(<RefyProvider><Avatar initials="AL" tone="good" /><Avatar initials="AL" tone="auto" seed="Ana Lima" /><Avatar initials="AL" tone="auto" seed="Ana Lima" /><Avatar initials="AL" tone="good" color="#123456" /></RefyProvider>); });
-  const views = tree.root.findAll((n) => n.type === "View" && n.props.importantForAccessibility === "yes");
-  const texts = tree.root.findAll((n) => n.type === "Text");
+  const views = tree.root.findAll((n) => String(n.type) === "View" && n.props.importantForAccessibility === "yes");
+  const texts = tree.root.findAll((n) => String(n.type) === "Text");
   const [good, autoA, autoB, custom] = views.map((v) => flat(v.props.style));
   expect(good.backgroundColor).toBeTruthy();
   expect(flat(texts[0].props.style).color).not.toBe(good.backgroundColor);
   expect(autoA.backgroundColor).toBe(autoB.backgroundColor);
   expect(custom.backgroundColor).toBe("#123456");
-  expect(tree.root.findAll((n) => n.type === "Svg" || n.type === "RNSVGSvgView")).toHaveLength(0);
+  expect(tree.root.findAll((n) => ["Svg", "RNSVGSvgView"].includes(String(n.type)))).toHaveLength(0);
 });
 
 test("IconButton floating: pílula, fundo translúcido e borda", () => {

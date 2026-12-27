@@ -39,8 +39,11 @@ console.log(`    → ${search.structuredContent.results.map((r) => r.id).join(",
 const button = await tool("refy_component", { name: "Button" });
 assert.equal(button.structuredContent.publicName, "Button");
 // NATP-02: a ficha diz se há mobile; família só web não sugere import do pacote nativo.
-// Button tem diferença declarada no celular desde a 1.30.0 (native-parity.json); ButtonGroup é igual.
-assert.equal(button.structuredContent.mobile, "com-divergencia");
+// O estado vem de native-parity.json: Button só difere por limite da plataforma desde a 1.37.0;
+// Select ainda tem diferença própria (muda na 2.0); ButtonGroup é igual.
+assert.equal(button.structuredContent.mobile, "limite-da-plataforma");
+const divergent = await tool("refy_component", { name: "Select" });
+assert.equal(divergent.structuredContent.mobile, "com-divergencia");
 const same = await tool("refy_component", { name: "ButtonGroup" });
 assert.equal(same.structuredContent.mobile, "igual");
 const webOnly = await tool("refy_component", { name: "Breadcrumb" });

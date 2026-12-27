@@ -3936,6 +3936,24 @@
         "onlyMobile": false
       },
       {
+        "name": "detent",
+        "type": "DrawerDetent",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "detents",
+        "type": "DrawerDetent[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
@@ -3956,6 +3974,18 @@
       {
         "name": "modal",
         "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onDetentChange",
+        "type": "(detent: DrawerDetent) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "peekHeight",
+        "type": "number",
         "required": false,
         "onlyMobile": false
       },

@@ -5,6 +5,7 @@ import { Image, View } from "react-native";
 import type { ComponentApi } from "@a2ui/web_core";
 import {
   AreaChart,
+  Drawer,
   Avatar,
   BarChart,
   DeliveryTracker,
@@ -56,6 +57,7 @@ import {
 } from "@refy-design/mobile";
 import type {
   DataGridColumn,
+  DrawerDetent,
   GuestCategory,
   GuestCategoryId,
   GuestCounts,
@@ -666,6 +668,25 @@ export function createCuratedNativeComponents(basic: BasicApis) {
           locale={p.locale}
           timeZone={p.timeZone}
         />
+      );
+    }),
+    impl(a.DrawerApi, (p, buildChild) => {
+      const detents = stringList(p.detents).filter((d): d is "peek" | "medium" | "large" => d === "peek" || d === "medium" || d === "large");
+      const current = optionalText(p.detent);
+      return (
+        <Drawer
+          open={p.open === true}
+          onOpenChange={(open) => { if (!open) after(p, () => p.setOpen?.(false), "close"); }}
+          title={optionalText(p.title)}
+          side={p.side}
+          modal={p.modal}
+          detents={detents.length ? detents : undefined}
+          detent={current && (detents as string[]).includes(current) ? (current as DrawerDetent) : undefined}
+          onDetentChange={(d) => p.setDetent?.(String(d))}
+          dismissible={p.dismissible}
+        >
+          <View style={{ gap: 12 }}>{children(p.children, buildChild)}</View>
+        </Drawer>
       );
     }),
   ];
