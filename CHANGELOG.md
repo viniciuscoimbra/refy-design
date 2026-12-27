@@ -6,6 +6,27 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.39.0] - 2026-12-27
+
+A2UI: `@refy-design/a2ui` goes to 0.8.0, with 77 pieces.
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.24.0.
+
+### Added
+
+- A2UI: the curated catalog gets the fifteen families that ready-made screens use most, on the web and on mobile: `Badge`, `Callout`, `EmptyState`, `PageHeader`, `Segmented`, `Tabs`, `Accordion`, `ActivityItem`, `Video`, `Carousel`, `ScoreGauge`, `AvatarGroup`, `Switch`, `Item` and `Questionnaire`. `@refy-design/a2ui` goes to 0.8.0, with 77 pieces.
+- A2UI: `Tabs`, `Accordion` and `Carousel` take one child per tab, section or slide in `children`, by position, and write what is open to the bound `value` (`Carousel`: `index`). `Video` takes `url`, the name in the A2UI basic `Video`. `Questionnaire` writes the answers to `value` and then sends `submit`.
+- Templates for real estate: Property listing (`listing-01`), with the photos, the facts that decide, the monthly cost broken into rent, building fee, property tax and insurance with the total, and the visit booked in a side panel with day and time, the total and the button staying at the bottom on a phone; and Mortgage simulator (`mortgage-01`), with price, down payment, term and yearly rate, payments that go down over time or stay the same, the first and last payment, the total interest, the balance by year and a notice when the first payment goes over 30% of income.
+
+### Changed
+
+- A2UI: `@refy-design/a2ui` asks for `@refy-design/web` 1.38 and `@refy-design/mobile` 1.24 or newer, the first versions with everything its new pieces use.
+- A2UI: the example of a piece outside the catalog is now `AudioPlayer`, in the README, the Docs and the blog, because `Video` joined the catalog.
+
+### Fixed
+
+- The A2UI page of the Docs counts the pieces of the catalog again: it missed `Ticket`, `ReferenceRange` and `Drawer`.
+
 ## [1.38.0] - 2026-12-27
 
 Mobile: `@refy-design/mobile` goes to 1.24.0: `Drawer` takes `detents` with the web API, and with `modal={false}` it stays in the app tree, outside the React Native `Modal`, so the screen behind keeps getting touches.

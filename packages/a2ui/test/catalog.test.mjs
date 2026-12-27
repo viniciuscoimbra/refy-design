@@ -32,9 +32,11 @@ const CURATED = [
   "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker",
   "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker", "ReferenceRange",
   "Ticket", "Drawer",
+  "Badge", "Callout", "EmptyState", "PageHeader", "Segmented", "Tabs", "Accordion", "ActivityItem",
+  "Video", "ScoreGauge", "AvatarGroup", "Switch", "Item", "Carousel", "Questionnaire",
 ];
 
-test("catálogo tem id próprio, protocolo 1.0 e as 62 peças", async () => {
+test("catálogo tem id próprio, protocolo 1.0 e as 77 peças", async () => {
   const catalog = await page.evaluate(() => window.a2uiCatalog);
   assert.equal(catalog.id, "https://refy.design/a2ui/v1");
   assert.equal(catalog.protocolVersion, "1.0");
@@ -108,6 +110,22 @@ const cases = [
   ["Ticket", [v({ id: "root", component: "Ticket", header: { name: "Vela Airways" }, title: "Voo VL 482", from: { code: "PCL", city: "Porto Claro", timeZone: "America/Sao_Paulo" }, to: { code: "VNT", city: "Vale Norte", timeZone: "America/Manaus" }, times: [{ label: "Partida", scheduled: "2027-03-14T08:00:00-03:00", current: "2027-03-14T08:45:00-03:00" }, { label: "Chegada", scheduled: "2027-03-14T11:30:00-03:00", place: "to" }], fields: [{ label: "Portão", value: "12" }, { label: "Terminal", value: "" }], badges: [{ label: "Cadeira de rodas", assistance: true }, { label: "Econômica" }], status: "delayed", locale: "pt-BR", code: { type: "qr", value: "QX7P2M", alternateText: "QX7P2M" }, actions: [{ label: "Adicionar à carteira", action: { event: { name: "carteira" } } }] })], /Vela Airways(?!.*Terminal).*Delayed.*From Porto Claro \(PCL\) to Vale Norte \(VNT\).*was 08:00, now 08:45.*10:30.*Portão.*12.*Econômica.*Cadeira de rodas.*<svg.*QX7P2M.*Adicionar à carteira/s],
   ["Drawer", [v({ id: "root", component: "Drawer", open: true, title: "Escolha a corrida", modal: false, detents: ["peek", "medium", "large"], detent: "medium", children: ["opcao"] }), v({ id: "opcao", component: "Text", text: "Econômico · 4 min" })], /Escolha a corrida.*Econômico · 4 min/s],
   ["InstallmentPicker", [v({ id: "root", component: "InstallmentPicker", amount: 499, maxInstallments: 6, interestFreeUpTo: 6, value: 3 })], /6x/],
+  // A2UI 2ª leva: as famílias que os templates mais usam.
+  ["Badge", [v({ id: "root", component: "Badge", text: "Pago", tone: "success", dot: true })], /Pago/],
+  ["Callout", [v({ id: "root", component: "Callout", tone: "warn", title: "Sinal pendente", text: "Pague até sexta.", action: "b", dismissible: true }), v({ id: "b", component: "Button", child: "t", action: { event: { name: "pagar" } } }), v({ id: "t", component: "Text", text: "Pagar sinal" })], /Sinal pendente.*Pague até sexta\..*<button[^>]*>.*Pagar sinal/s],
+  ["EmptyState", [v({ id: "root", component: "EmptyState", title: "Nenhuma visita ainda", message: "Agende a primeira.", titleAs: "h3", action: "b" }), v({ id: "b", component: "Button", child: "t", action: { event: { name: "agendar" } } }), v({ id: "t", component: "Text", text: "Agendar" })], /<h3[^>]*>Nenhuma visita ainda<\/h3>.*Agende a primeira\..*Agendar/s],
+  ["PageHeader", [v({ id: "root", component: "PageHeader", eyebrow: "Imóveis", title: "Suas visitas", lead: "Três esta semana.", actions: ["b"] }), v({ id: "b", component: "Button", child: "t", action: { event: { name: "nova" } } }), v({ id: "t", component: "Text", text: "Nova visita" })], /Imóveis.*<h1[^>]*>Suas visitas<\/h1>.*Três esta semana\..*Nova visita/s],
+  ["Segmented", [v({ id: "root", component: "Segmented", label: "Período", options: [{ value: "d", label: "Dia" }, { value: "s", label: "Semana" }], value: "s" })], /role="radiogroup"[^>]*aria-label="Período".*Dia.*aria-checked="true"[^>]*>.*Semana/s],
+  ["Tabs", [v({ id: "root", component: "Tabs", children: ["a", "b"], items: [{ id: "f", label: "Fotos" }, { id: "m", label: "Mapa", badge: 2 }] }), v({ id: "a", component: "Text", text: "galeria" }), v({ id: "b", component: "Text", text: "mapa aqui" })], /role="tablist".*Fotos.*Mapa.*galeria/s],
+  ["Accordion", [v({ id: "root", component: "Accordion", children: ["a"], items: [{ id: "q1", title: "Aceita pet?" }], value: ["q1"] }), v({ id: "a", component: "Text", text: "Sim, até 10 kg." })], /Aceita pet\?.*Sim, até 10 kg\./s],
+  ["ActivityItem", [v({ id: "root", component: "ActivityItem", title: "Proposta enviada", actor: { name: "Ana Souza" }, timestamp: "há 2 h", description: "R$ 480 mil", details: "Ref. 2231", badge: { label: "Aprovada", tone: "success" } })], /Ana Souza.*Proposta enviada.*há 2 h.*R\$ 480 mil.*Aprovada|Proposta enviada.*Ana Souza/s],
+  ["Video", [v({ id: "root", component: "Video", url: "https://example.com/tour.mp4", title: "Tour pelo apartamento", description: "2 min" })], /Tour pelo apartamento.*2 min/s],
+  ["ScoreGauge", [v({ id: "root", component: "ScoreGauge", value: 82, label: "Saúde da conta" })], /82.*Saúde da conta|Saúde da conta.*82/s],
+  ["AvatarGroup", [v({ id: "root", component: "AvatarGroup", max: 2, items: [{ name: "Ana Souza" }, { name: "Bruno Alves" }, { name: "Carla Dias" }] })], /Ana Souza.*Bruno Alves.*\+1/s],
+  ["Switch", [v({ id: "root", component: "Switch", label: "Avisos por e-mail", value: true })], /role="switch"[^>]*checked|checked[^>]*role="switch"|Avisos por e-mail/s],
+  ["Item", [v({ id: "root", component: "Item", title: "Apartamento 302", description: "2 quartos", actions: ["b"] }), v({ id: "b", component: "Button", child: "t", action: { event: { name: "ver" } } }), v({ id: "t", component: "Text", text: "Ver" })], /Apartamento 302.*2 quartos.*<button[^>]*>.*Ver/s],
+  ["Carousel", [v({ id: "root", component: "Carousel", label: "Destaques", children: ["a", "b"], items: [{ id: "s1", label: "Sala" }, { id: "s2", label: "Cozinha" }] }), v({ id: "a", component: "Text", text: "foto da sala" }), v({ id: "b", component: "Text", text: "foto da cozinha" })], /Destaques.*foto da sala/s],
+  ["Questionnaire", [v({ id: "root", component: "Questionnaire", value: { "@path": "/r" }, questions: [{ id: "q1", title: "Quantos quartos?", options: [{ value: "1", label: "Um" }, { value: "2", label: "Dois" }] }], submit: { event: { name: "enviar" } } })], /Quantos quartos\?.*Um.*Dois/s],
 ];
 
 for (const [name, components, pattern] of cases) {
@@ -332,12 +350,141 @@ test("EntityCard manda o evento de cada ação", async () => {
   assert.equal((await actions()).at(-1)?.name, "salvar");
 });
 
-test("Video fica fora do catálogo: erro de resolução e nada desenhado", async () => {
-  const { html, errors } = await render([v({ id: "root", component: "Video", url: "/v.mp4" })]);
-  assert.ok(errors.length > 0, "o processador devia recusar Video");
-  assert.match(errors[0], /A2uiValidationError: Unknown component type 'Video' not found in catalog 'https:\/\/refy\.design\/a2ui\/v1'/);
-  assert.doesNotMatch(html, /<video/);
-  assert.doesNotMatch(html, /v\.mp4/);
+test("Segmented grava a opção escolhida e manda a ação", async () => {
+  await render([v({ id: "root", component: "Segmented", label: "Período", options: [{ value: "d", label: "Dia" }, { value: "s", label: "Semana" }], value: { "@path": "/periodo" }, action: { event: { name: "periodo", context: { p: { "@path": "/periodo" } } } } })], { periodo: "d" });
+  await page.getByRole("radio", { name: "Semana" }).click();
+  await wait();
+  assert.equal(await data("/periodo"), "s");
+  assert.deepEqual((await actions()).at(-1), { name: "periodo", context: { p: "s" } });
+});
+
+test("Tabs mostra só a peça da aba aberta e grava a troca", async () => {
+  const { html } = await render(
+    [v({ id: "root", component: "Tabs", value: { "@path": "/aba" }, children: ["a", "b"], items: [{ id: "f", label: "Fotos" }, { id: "m", label: "Mapa" }], action: { event: { name: "aba" } } }), v({ id: "a", component: "Text", text: "galeria" }), v({ id: "b", component: "Text", text: "mapa aqui" })],
+    { aba: "f" },
+  );
+  assert.match(html, /galeria/);
+  assert.doesNotMatch(html, /mapa aqui/);
+  await page.getByRole("tab", { name: "Mapa" }).click();
+  await wait();
+  assert.equal(await data("/aba"), "m");
+  assert.equal((await actions()).at(-1)?.name, "aba");
+  assert.match(await page.content(), /mapa aqui/);
+});
+
+test("Accordion grava as seções abertas", async () => {
+  await render(
+    [v({ id: "root", component: "Accordion", type: "multiple", value: { "@path": "/abertas" }, children: ["a", "b"], items: [{ id: "q1", title: "Aceita pet?" }, { id: "q2", title: "Tem vaga?" }] }), v({ id: "a", component: "Text", text: "Sim" }), v({ id: "b", component: "Text", text: "Uma vaga" })],
+    { abertas: [] },
+  );
+  await page.getByRole("button", { name: "Tem vaga?" }).click();
+  await wait();
+  assert.deepEqual(await data("/abertas"), ["q2"]);
+});
+
+test("Callout fechado some e manda dismiss", async () => {
+  await render([v({ id: "root", component: "Callout", title: "Aviso", text: "Texto", dismissible: true, dismissLabel: "Fechar aviso", dismiss: { event: { name: "fechou" } } })]);
+  await page.getByRole("button", { name: "Fechar aviso" }).click();
+  // onDismiss chega depois da saída animada; espera a ação em vez de um tempo fixo.
+  await page.waitForFunction(() => window.a2uiSent.some((sent) => sent?.name === "fechou" || JSON.stringify(sent).includes("fechou")), null, { timeout: 5000 });
+  assert.equal((await actions()).at(-1)?.name, "fechou");
+  assert.doesNotMatch(await page.content(), /Fechar aviso/);
+});
+
+test("Switch grava o novo estado e manda a ação", async () => {
+  await render([v({ id: "root", component: "Switch", label: "Avisos", value: { "@path": "/avisos" }, action: { event: { name: "avisos" } } })], { avisos: false });
+  await page.getByRole("switch", { name: "Avisos" }).click();
+  await wait();
+  assert.equal(await data("/avisos"), true);
+  assert.equal((await actions()).at(-1)?.name, "avisos");
+});
+
+test("Item com ação vira botão e manda o evento", async () => {
+  await render([v({ id: "root", component: "Item", title: "Apartamento 302", action: { event: { name: "abrir" } } })]);
+  await page.getByRole("button", { name: /Apartamento 302/ }).click();
+  await wait();
+  assert.equal((await actions()).at(-1)?.name, "abrir");
+});
+
+test("Carousel grava o slide mostrado", async () => {
+  await render(
+    [v({ id: "root", component: "Carousel", label: "Destaques", index: { "@path": "/slide" }, children: ["a", "b"], items: [{ id: "s1", label: "Sala" }, { id: "s2", label: "Cozinha" }] }), v({ id: "a", component: "Text", text: "foto da sala" }), v({ id: "b", component: "Text", text: "foto da cozinha" })],
+    { slide: 0 },
+  );
+  await page.getByRole("button", { name: /next|próximo|Next/i }).first().click();
+  await wait();
+  assert.equal(await data("/slide"), 1);
+});
+
+test("Questionnaire grava as respostas e manda submit", async () => {
+  await render(
+    [v({ id: "root", component: "Questionnaire", value: { "@path": "/respostas" }, questions: [{ id: "q1", title: "Quantos quartos?", options: [{ value: "1", label: "Um" }, { value: "2", label: "Dois" }] }], submit: { event: { name: "enviar", context: { r: { "@path": "/respostas" } } } } })],
+    { respostas: {} },
+  );
+  await page.getByText("Dois").click();
+  await page.locator('button[type="submit"]').click();
+  await wait();
+  assert.deepEqual(await data("/respostas"), { q1: "2" });
+  assert.deepEqual((await actions()).at(-1), { name: "enviar", context: { r: { q1: "2" } } });
+});
+
+test("Item que o agente manda de novo sem action deixa de mandar o evento antigo", async () => {
+  await render([v({ id: "root", component: "Item", title: "Reservar", action: { event: { name: "reservar" } } })]);
+  // Mesmo título: só a ação some, o caso que o React não redesenhava.
+  await page.evaluate(() => window.a2uiComponents([{ id: "root", component: "Item", title: "Reservar" }]));
+  assert.equal(await page.getByRole("button", { name: /Reservar/ }).count(), 0);
+  await page.getByText("Reservar").click();
+  await wait();
+  assert.deepEqual(await actions(), []);
+});
+
+test("Switch e Segmented com valor literal ainda trocam na tela", async () => {
+  await render([
+    v({ id: "root", component: "Column", children: ["sw", "sg"] }),
+    v({ id: "sw", component: "Switch", label: "Avisos" }),
+    v({ id: "sg", component: "Segmented", label: "Período", options: [{ value: "d", label: "Dia" }, { value: "s", label: "Semana" }], value: "d" }),
+  ]);
+  await page.getByRole("switch", { name: "Avisos" }).click();
+  await page.getByRole("radio", { name: "Semana" }).click();
+  await wait();
+  assert.equal(await page.getByRole("switch", { name: "Avisos" }).isChecked(), true);
+  assert.equal(await page.getByRole("radio", { name: "Semana" }).getAttribute("aria-checked"), "true");
+});
+
+test("Questionnaire sem caminho em value é recusado; ActivityItem com metadata também", async () => {
+  const { errors } = await render([v({ id: "root", component: "Questionnaire", questions: [{ id: "q", title: "Nome?" }], submit: { event: { name: "enviar" } } })]);
+  assert.ok(errors.length > 0);
+  const { errors: reserved } = await render([v({ id: "root", component: "ActivityItem", title: "x", metadata: "y" })]);
+  assert.ok(reserved.length > 0);
+});
+
+test("Video só desenha endereço http(s) absoluto; ScoreGauge espera o número", async () => {
+  const { html } = await render([
+    v({ id: "root", component: "Column", children: ["a", "b", "g"] }),
+    v({ id: "a", component: "Video", url: "/tour.mp4", title: "Relativo" }),
+    v({ id: "b", component: "Video", url: "javascript:alert(1)", title: "Esquema" }),
+    v({ id: "g", component: "ScoreGauge", value: { "@path": "/nota" }, label: "Saúde" }),
+  ], {});
+  assert.doesNotMatch(html, /Relativo|Esquema|role="meter"|Saúde/);
+});
+
+test("Video recusa endereço sem host ou com espaço; Questionnaire recusa path sem @", async () => {
+  const { html } = await render([
+    v({ id: "root", component: "Column", children: ["a", "b"] }),
+    v({ id: "a", component: "Video", url: "https://", title: "SemHost" }),
+    v({ id: "b", component: "Video", url: "https://a b/x.mp4", title: "ComEspaco" }),
+  ]);
+  assert.doesNotMatch(html, /SemHost|ComEspaco/);
+  const { errors } = await render([v({ id: "root", component: "Questionnaire", value: { path: "/r" }, questions: [{ id: "q", title: "Nome?" }], submit: { event: { name: "enviar" } } })]);
+  assert.ok(errors.length > 0);
+});
+
+test("AudioPlayer fica fora do catálogo: erro de resolução e nada desenhado", async () => {
+  const { html, errors } = await render([v({ id: "root", component: "AudioPlayer", url: "/a.mp3" })]);
+  assert.ok(errors.length > 0, "o processador devia recusar AudioPlayer");
+  assert.match(errors[0], /A2uiValidationError: Unknown component type 'AudioPlayer' not found in catalog 'https:\/\/refy\.design\/a2ui\/v1'/);
+  assert.doesNotMatch(html, /<audio/);
+  assert.doesNotMatch(html, /a\.mp3/);
 });
 
 test("nenhum erro de página", () => {

@@ -6,6 +6,27 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.39.0] - 2026-12-27
+
+A2UI: o `@refy-design/a2ui` vai para 0.8.0, com 77 peças.
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.24.0.
+
+### Adicionado
+
+- A2UI: o catálogo curado ganha as quinze famílias que as telas prontas mais usam, na web e no celular: `Badge`, `Callout`, `EmptyState`, `PageHeader`, `Segmented`, `Tabs`, `Accordion`, `ActivityItem`, `Video`, `Carousel`, `ScoreGauge`, `AvatarGroup`, `Switch`, `Item` e `Questionnaire`. O `@refy-design/a2ui` vai para 0.8.0, com 77 peças.
+- A2UI: `Tabs`, `Accordion` e `Carousel` recebem um filho por aba, seção ou slide em `children`, pela posição, e gravam o que está aberto no `value` ligado (`Carousel`: `index`). O `Video` recebe `url`, o nome do `Video` básico do A2UI. O `Questionnaire` grava as respostas em `value` e depois manda `submit`.
+- Templates de imóveis: Anúncio do imóvel (`listing-01`), com as fotos, o que decide, o custo do mês aberto em aluguel, condomínio, IPTU e seguro com o total, e a visita marcada num painel lateral com dia e horário, com o total e o botão no rodapé no celular; e Simular financiamento (`mortgage-01`), com preço, entrada, prazo e juros ao ano, parcelas que caem com o tempo ou iguais, a primeira e a última parcela, o total de juros, o saldo ano a ano e um aviso quando a primeira parcela passa de 30% da renda.
+
+### Alterado
+
+- A2UI: o `@refy-design/a2ui` pede `@refy-design/web` 1.38 e `@refy-design/mobile` 1.24 ou mais novos, as primeiras versões com tudo o que as peças novas usam.
+- A2UI: o exemplo de peça fora do catálogo passa a ser `AudioPlayer`, no README, na Docs e no blog, porque o `Video` entrou no catálogo.
+
+### Corrigido
+
+- A página de A2UI da Docs volta a contar as peças do catálogo: faltavam `Ticket`, `ReferenceRange` e `Drawer`.
+
 ## [1.38.0] - 2026-12-27
 
 Celular: `@refy-design/mobile` vai para 1.24.0: o `Drawer` aceita `detents` com a API da web e, com `modal={false}`, fica na árvore do app, fora do `Modal` do React Native, e a tela de trás continua recebendo toques.

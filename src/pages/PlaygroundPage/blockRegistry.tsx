@@ -133,6 +133,12 @@ import rideRequestCSS from "../../blocks/RideRequestBlock.module.css?raw";
 import { ProductSearchBlock } from "../../blocks/ProductSearchBlock";
 import productSearch from "../../blocks/ProductSearchBlock.tsx?raw";
 import productSearchCSS from "../../blocks/ProductSearchBlock.module.css?raw";
+import { ListingBlock } from "../../blocks/ListingBlock";
+import listing from "../../blocks/ListingBlock.tsx?raw";
+import listingCSS from "../../blocks/ListingBlock.module.css?raw";
+import { MortgageBlock } from "../../blocks/MortgageBlock";
+import mortgage from "../../blocks/MortgageBlock.tsx?raw";
+import mortgageCSS from "../../blocks/MortgageBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -241,6 +247,8 @@ function recipe<P extends object>(
     "IssueBlock",
     "TeamChatBlock",
     "RideRequestBlock",
+    "ListingBlock",
+    "MortgageBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -816,6 +824,24 @@ export const blockRegistry = [
       tr("Pedir corrida sobre o mapa em tela cheia: o destino com a lista de lugares, as opções num painel que para em três alturas (resumo, lista e tudo) com a mais rápida marcada, a confirmação do embarque, a busca com cancelar, o aviso quando não há motorista e o motorista a caminho com carro e placa. O mapa atrás continua respondendo."),
     composition: "Drawer · ChoiceCard · Badge · Input · KeyValueList · Avatar · Skeleton · Spinner · Callout · Button",
     ...recipe(RideRequestBlock, "RideRequestBlock", {}, { "RideRequestBlock.tsx": rideRequest, "RideRequestBlock.module.css": rideRequestCSS }),
+  },
+  {
+    id: "listing-01",
+    title: tr("Anúncio do imóvel"),
+    category: "discovery",
+    description:
+      tr("Anúncio de aluguel: fotos, o que decide (área, quartos, vaga, pets), o custo do mês aberto em aluguel, condomínio, IPTU e seguro com o total, a descrição e o prédio, e a visita marcada num painel lateral com dia e horário. Na tela larga o custo fica num cartão ao lado; no celular, o total e o botão da visita ficam no rodapé."),
+    composition: "MediaGallery · PageHeader · KeyValueList · Badge · Card · StickyFooter · Drawer · Segmented · ChoiceCard · Callout · Button",
+    ...recipe(ListingBlock, "ListingBlock", {}, { "ListingBlock.tsx": listing, "ListingBlock.module.css": listingCSS }),
+  },
+  {
+    id: "mortgage-01",
+    title: tr("Simular financiamento"),
+    category: "discovery",
+    description:
+      tr("Simulação de financiamento imobiliário: preço do imóvel, entrada, prazo e juros ao ano, com parcelas que caem com o tempo ou iguais todo mês. Mostra a primeira e a última parcela, o valor financiado, o total de juros, o saldo devedor ano a ano e um aviso quando a primeira parcela passa de 30% da renda."),
+    composition: "NumberInput · Slider · Segmented · Stat · LineChart · Callout · Card · PageHeader",
+    ...recipe(MortgageBlock, "MortgageBlock", {}, { "MortgageBlock.tsx": mortgage, "MortgageBlock.module.css": mortgageCSS }),
   },
   {
     id: "product-search-01",

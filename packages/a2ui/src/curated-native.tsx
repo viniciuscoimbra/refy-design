@@ -1,12 +1,27 @@
 // As famílias da curadoria desenhadas com o @refy-design/mobile: o mesmo JSON de curated.ts, as
 // mesmas regras de curated-web.tsx (valor ligado com `setX`, depois a `action`).
 import type { ComponentProps, ComponentType, ReactNode } from "react";
-import { Image, View } from "react-native";
+import { Image, Linking, View } from "react-native";
 import type { ComponentApi } from "@a2ui/web_core";
 import {
+  Accordion,
+  ActivityItem,
+  AvatarGroup,
+  Carousel,
+  Item as RefyItem,
+  Questionnaire,
+  ScoreGauge,
+  Switch,
+  Video,
   AreaChart,
   Drawer,
   Avatar,
+  Badge,
+  Callout,
+  EmptyState,
+  PageHeader,
+  Segmented,
+  Tabs,
   BarChart,
   DeliveryTracker,
   DonutChart,
@@ -71,9 +86,11 @@ import type {
 } from "@refy-design/mobile";
 
 import { createCuratedApis } from "./curated.js";
+import { currentProps, useEcho, videoUrl } from "./curated-hooks.js";
 import type { BasicApis } from "./curated.js";
 import {
   after,
+  answerMap,
   calendarDays,
   formatDateTime,
   formatDay,
@@ -115,7 +132,12 @@ type LineSeries = Item<NonNullable<ComponentProps<typeof LineChart>["series"]>>;
 type StatDelta = NonNullable<ComponentProps<typeof Stat>["delta"]>;
 
 type BuildChild = (id: string, basePath?: string) => ReactNode;
-type Render = ComponentType<{ props: Props; buildChild: BuildChild }>;
+type Render = ComponentType<{ props: Props; buildChild: BuildChild; properties?: unknown }>;
+
+/** Peça filha pelo id, como o `chart` do Stat: o agente manda o id de um Button, por exemplo. */
+const slot = (id: unknown, buildChild: BuildChild) => (typeof id === "string" && id ? buildChild(id) : undefined);
+type TabData = { id: string; label: string; badge?: string | number; status?: "complete" | "warning"; disabled?: boolean };
+type AccordionData = { id: string; title: string; disabled?: boolean };
 
 function weighted(props: Props, node: ReactNode) {
   return typeof props.weight === "number" ? <View style={{ flexGrow: props.weight, flexBasis: 0, minWidth: 0 }}>{node}</View> : node;
@@ -160,7 +182,10 @@ function lineChartProps(p: Props) {
 export function createCuratedNativeComponents(basic: BasicApis) {
   const a = createCuratedApis(basic);
   const impl = (api: ComponentApi, draw: (props: Props, buildChild: BuildChild) => ReactNode) => {
-    const render: Render = ({ props, buildChild }) => <>{weighted(props, draw(props, buildChild))}</>;
+    const render: Render = ({ props, buildChild, properties }) => {
+      const own = currentProps(props, properties);
+      return <>{weighted(own, draw(own, buildChild))}</>;
+    };
     return { name: api.name, schema: api.schema, allowedParents: api.allowedParents, allowedChildren: api.allowedChildren, render };
   };
 
@@ -689,5 +714,173 @@ export function createCuratedNativeComponents(basic: BasicApis) {
         </Drawer>
       );
     }),
+    impl(a.BadgeApi, (p) => (
+      <Badge tone={p.tone} dot={p.dot === true}>
+        {text(p.text)}
+      </Badge>
+    )),
+    impl(a.CalloutApi, (p, buildChild) => (
+      <Callout
+        tone={p.tone}
+        title={optionalText(p.title)}
+        action={slot(p.action, buildChild)}
+        dismissible={p.dismissible === true}
+        onDismiss={p.dismiss ? () => void p.dismiss() : undefined}
+        dismissLabel={optionalText(p.dismissLabel)}
+      >
+        {optionalText(p.text)}
+      </Callout>
+    )),
+    impl(a.EmptyStateApi, (p, buildChild) => (
+      <EmptyState title={text(p.title)} message={optionalText(p.message)} action={slot(p.action, buildChild)} bordered={p.bordered} />
+    )),
+    impl(a.PageHeaderApi, (p, buildChild) => {
+      const actions = children(p.actions, buildChild);
+      return (
+        <PageHeader
+          title={text(p.title)}
+          eyebrow={optionalText(p.eyebrow)}
+          lead={optionalText(p.lead)}
+          actions={actions.length ? <>{actions}</> : undefined}
+        />
+      );
+    }),
+    impl(a.SegmentedApi, (p) => {
+      const options = objectList<{ value: string; label: string; disabled?: boolean }>(p.options);
+      const given = optionalText(p.value);
+      const [chosen, setValue] = useEcho(given);
+      // Escolha local que saiu da lista volta ao valor do agente.
+      const value = options.some((option) => option.value === chosen) ? chosen : given;
+      return (
+        <Segmented
+          label={optionalText(p.label)}
+          options={options}
+          value={value}
+          onChange={(next) => after(p, () => { setValue(next); p.setValue?.(next); })}
+          disabled={p.disabled === true}
+          block={p.block}
+        />
+      );
+    }),
+    impl(a.TabsApi, (p, buildChild) => {
+      const items = objectList<TabData>(p.items);
+      const given = optionalText(p.value);
+      const [chosen, setValue] = useEcho(given);
+      const value = items.some((item) => item.id === chosen) ? chosen : given;
+      const panels = children(p.children, buildChild);
+      return (
+        <Tabs
+          items={items.map((item, index) => ({ ...item, content: panels[index] ?? null }))}
+          value={value}
+          onChange={(id) => after(p, () => { setValue(id); p.setValue?.(id); })}
+          variant={p.variant}
+        />
+      );
+    }),
+    impl(a.AccordionApi, (p, buildChild) => {
+      const given = Array.isArray(p.value) ? stringList(p.value) : undefined;
+      // Em "single" só uma seção fica aberta, mesmo que o agente mande várias.
+      const [echo, setOpen] = useEcho(given);
+      const open = echo && p.type !== "multiple" ? echo.slice(0, 1) : echo;
+      const panels = children(p.children, buildChild);
+      return (
+        <Accordion
+          items={objectList<AccordionData>(p.items).map((item, index) => ({ ...item, content: panels[index] ?? null }))}
+          type={p.type}
+          value={open}
+          onChange={(next) => after(p, () => { setOpen(next); p.setValue?.(next); })}
+          variant={p.variant}
+          size={p.size}
+        />
+      );
+    }),
+    impl(a.ActivityItemApi, (p, buildChild) => (
+      <ActivityItem
+        title={text(p.title)}
+        actor={p.actor as ComponentProps<typeof ActivityItem>["actor"]}
+        timestamp={optionalText(p.timestamp)}
+        description={optionalText(p.description)}
+        badge={p.badge as ComponentProps<typeof ActivityItem>["badge"]}
+        status={optionalText(p.status)}
+        metadata={optionalText(p.details)}
+        action={slot(p.action, buildChild)}
+        density={p.density}
+      />
+    )),
+    impl(a.VideoApi, (p) => {
+      // Só endereço absoluto http(s) com host: relativo não abre no celular e outro esquema abriria outro app.
+      const url = videoUrl(p.url);
+      if (!url) return null;
+      return (
+        <Video
+          src={url}
+          title={text(p.title)}
+          poster={optionalText(p.poster)}
+          aspectRatio={p.aspectRatio}
+          description={optionalText(p.description)}
+          onPlay={() => {
+            // O Linking rejeita quando nenhum app abre o endereço; isso não pode derrubar a tela.
+            Linking.openURL(url).catch(() => undefined);
+          }}
+        />
+      );
+    }),
+    impl(a.ScoreGaugeApi, (p) =>
+      // Sem número ainda (caminho vazio), não desenha uma nota zero na faixa crítica.
+      typeof p.value === "number" && Number.isFinite(p.value) ? (
+        <ScoreGauge value={p.value} label={optionalText(p.label)} size={p.size} okAt={p.okAt} warnAt={p.warnAt} />
+      ) : null,
+    ),
+    impl(a.AvatarGroupApi, (p) => <AvatarGroup items={objectList<{ name: string; src?: string; initials?: string }>(p.items)} max={p.max} size={p.size} />),
+    impl(a.SwitchApi, (p) => {
+      const [checked, setChecked] = useEcho(p.value === true);
+      return (
+        <Switch
+          label={text(p.label)}
+          checked={checked}
+          onValueChange={(next) => after(p, () => { setChecked(next); p.setValue?.(next); })}
+          disabled={p.disabled === true}
+          appearance={p.appearance}
+        />
+      );
+    }),
+    impl(a.ItemApi, (p, buildChild) => {
+      const actions = children(p.actions, buildChild);
+      return (
+        <RefyItem
+          title={text(p.title)}
+          description={optionalText(p.description)}
+          media={slot(p.media, buildChild)}
+          actions={actions.length ? actions : undefined}
+          selected={p.selected === true}
+          variant={p.variant}
+          onClick={typeof p.action === "function" ? () => void p.action() : undefined}
+        />
+      );
+    }),
+    impl(a.CarouselApi, (p, buildChild) => {
+      const slides = children(p.children, buildChild);
+      const items = objectList<{ id: string; label: string }>(p.items);
+      const given = typeof p.index === "number" && Number.isFinite(p.index) ? Math.min(Math.max(Math.round(p.index), 0), Math.max(items.length - 1, 0)) : 0;
+      const [index, setIndex] = useEcho(given);
+      return (
+        <Carousel
+          items={items.map((item, position) => ({ ...item, content: slides[position] ?? null }))}
+          label={optionalText(p.label)}
+          index={index}
+          onIndexChange={(next) => after(p, () => { setIndex(next); p.setIndex?.(next); })}
+        />
+      );
+    }),
+    impl(a.QuestionnaireApi, (p) => (
+      <Questionnaire
+        // Perguntas novas no mesmo id recomeçam do início, sem herdar a etapa nem o envio.
+        key={objectList<{ id: string }>(p.questions).map((question) => question.id).join("\u0000")}
+        questions={objectList<ComponentProps<typeof Questionnaire>["questions"][number]>(p.questions)}
+        value={answerMap(p.value)}
+        onChange={(answers) => p.setValue?.(answers)}
+        onSubmit={(answers) => after(p, () => p.setValue?.(answers), "submit")}
+      />
+    )),
   ];
 }

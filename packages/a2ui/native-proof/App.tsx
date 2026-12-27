@@ -103,11 +103,11 @@ async function run(): Promise<Line[]> {
 
   try {
     processor.processMessages([
-      v({ updateComponents: { surfaceId: "visita", components: [{ id: "root", component: "Video", url: "/v.mp4" }] } }),
+      v({ updateComponents: { surfaceId: "visita", components: [{ id: "root", component: "AudioPlayer", url: "/a.mp3" }] } }),
     ] as never);
-    check(false, "Video devia ser recusado");
+    check(false, "AudioPlayer devia ser recusado");
   } catch (error) {
-    check(/Video/.test(String(error)), `Video recusado: ${String(error)}`);
+    check(/AudioPlayer/.test(String(error)), `AudioPlayer recusado: ${String(error)}`);
   }
 
   const failed = lines.filter((line) => !line.ok).length;

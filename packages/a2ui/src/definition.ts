@@ -19,7 +19,7 @@ import { REFY_CATALOG_ID, REFY_VALIDATION } from "./ids.js";
 import { createCuratedApis } from "./curated.js";
 
 /**
- * O catálogo do refy sem React e sem DOM: id, as 43 peças e a validação.
+ * O catálogo do refy sem React e sem DOM: id, as peças e a validação.
  * Serve para o servidor do app conferir a resposta do agente antes de ela chegar ao navegador,
  * com as mesmas regras do renderizador. Importar `@refy-design/a2ui` no servidor puxa o
  * renderizador (Lit) e quebra com `HTMLElement is not defined`.
@@ -56,7 +56,7 @@ type ActionHandler = ConstructorParameters<typeof MessageProcessor>[1];
 
 /**
  * Processador que só valida e guarda estado, com as regras do renderizador do refy. Peça fora
- * do catálogo (ex.: `Video`) ou tema vindo do agente é recusado com `A2uiValidationError`.
+ * do catálogo (ex.: `AudioPlayer`) ou tema vindo do agente é recusado com `A2uiValidationError`.
  */
 export function createRefyValidator(onAction?: ActionHandler, options: MessageProcessorOptions = {}) {
   return new MessageProcessor([refyCatalogDefinition], onAction, { validationConfig: REFY_VALIDATION, ...options });

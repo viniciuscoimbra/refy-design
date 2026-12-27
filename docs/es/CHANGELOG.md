@@ -6,6 +6,27 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.39.0] - 2026-12-27
+
+A2UI: `@refy-design/a2ui` pasa a 0.8.0, con 77 piezas.
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.24.0.
+
+### Añadido
+
+- A2UI: el catálogo curado gana las quince familias que más usan las pantallas listas, en la web y en el móvil: `Badge`, `Callout`, `EmptyState`, `PageHeader`, `Segmented`, `Tabs`, `Accordion`, `ActivityItem`, `Video`, `Carousel`, `ScoreGauge`, `AvatarGroup`, `Switch`, `Item` y `Questionnaire`. `@refy-design/a2ui` pasa a 0.8.0, con 77 piezas.
+- A2UI: `Tabs`, `Accordion` y `Carousel` reciben un hijo por pestaña, sección o diapositiva en `children`, por posición, y escriben lo abierto en el `value` ligado (`Carousel`: `index`). `Video` recibe `url`, el nombre del `Video` básico de A2UI. `Questionnaire` escribe las respuestas en `value` y después envía `submit`.
+- Plantillas de inmuebles: Anuncio de inmueble (`listing-01`), con las fotos, lo que decide, el costo del mes desglosado en alquiler, expensas, impuesto y seguro con el total, y la visita reservada en un panel lateral con día y hora, con el total y el botón abajo en el móvil; y Simular hipoteca (`mortgage-01`), con precio, entrada, plazo e interés anual, cuotas que bajan con el tiempo o iguales, la primera y la última cuota, el total de intereses, el saldo año a año y un aviso cuando la primera cuota supera el 30% de los ingresos.
+
+### Cambiado
+
+- A2UI: `@refy-design/a2ui` pide `@refy-design/web` 1.38 y `@refy-design/mobile` 1.24 o más nuevos, las primeras versiones con todo lo que usan sus piezas nuevas.
+- A2UI: el ejemplo de pieza fuera del catálogo pasa a ser `AudioPlayer`, en el README, la Docs y el blog, porque `Video` entró en el catálogo.
+
+### Corregido
+
+- La página de A2UI de la Docs vuelve a contar las piezas del catálogo: faltaban `Ticket`, `ReferenceRange` y `Drawer`.
+
 ## [1.38.0] - 2026-12-27
 
 Móvil: `@refy-design/mobile` pasa a 1.24.0: el `Drawer` acepta `detents` con la API de la web y, con `modal={false}`, queda en el árbol de la app, fuera del `Modal` de React Native, y la pantalla de atrás sigue recibiendo toques.

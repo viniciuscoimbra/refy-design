@@ -17,6 +17,7 @@ declare global {
       dataModel?: Record<string, unknown>,
     ) => Promise<{ html: string; errors: string[] }>;
     a2uiUpdate: (path: string, value: unknown) => Promise<string>;
+    a2uiComponents: (components: Record<string, unknown>[]) => Promise<string>;
     a2uiData: (path: string) => unknown;
     a2uiSent: { name: string; context: Record<string, unknown> }[];
   }
@@ -63,6 +64,13 @@ window.a2uiRender = async (components, dataModel = {}) => {
 // O agente muda o modelo depois do primeiro desenho (updateDataModel); devolve o HTML novo.
 window.a2uiUpdate = async (path, value) => {
   current?.processMessages([{ version: "1.0", updateDataModel: { surfaceId: "s", path, value } }] as never);
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  return document.body.innerHTML;
+};
+
+// O agente troca peças já desenhadas (updateComponents com o mesmo id); devolve o HTML novo.
+window.a2uiComponents = async (components) => {
+  current?.processMessages([{ version: "1.0", updateComponents: { surfaceId: "s", components } }] as never);
   await new Promise((resolve) => setTimeout(resolve, 50));
   return document.body.innerHTML;
 };

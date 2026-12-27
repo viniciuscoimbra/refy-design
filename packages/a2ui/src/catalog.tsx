@@ -263,7 +263,7 @@ export const refyCatalog = new Catalog(REFY_CATALOG_ID, "1.0", REFY_COMPONENTS, 
 type ActionHandler = ConstructorParameters<typeof MessageProcessor>[1];
 
 /**
- * Processador com o catálogo do refy. Peça fora do catálogo (ex.: `Video`) é recusada com
+ * Processador com o catálogo do refy. Peça fora do catálogo (ex.: `AudioPlayer`) é recusada com
  * `A2uiValidationError` e nada entra na superfície.
  */
 export function createRefyProcessor(onAction?: ActionHandler, options: MessageProcessorOptions = {}) {

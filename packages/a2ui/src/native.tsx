@@ -40,7 +40,8 @@ type BuildChild = (id: string, basePath?: string) => ReactNode;
 
 /** Uma peça do catálogo nativo: a API do A2UI e o componente que a desenha. */
 export interface NativeCatalogComponent extends ComponentApi {
-  render: ComponentType<{ props: Props; buildChild: BuildChild }>;
+  /** `properties` é a mensagem atual da peça: o render descarta o que o binder guardou de mensagens antigas. */
+  render: ComponentType<{ props: Props; buildChild: BuildChild; properties?: unknown }>;
 }
 
 function nativeComponent(api: ComponentApi, render: NativeCatalogComponent["render"]): NativeCatalogComponent {
@@ -114,7 +115,7 @@ function NativeNode({ id, basePath }: { id: string; basePath?: string }) {
   const Render = impl.render;
   return (
     <SurfaceContext.Provider value={inner}>
-      <Render props={props} buildChild={buildChild} />
+      <Render props={props} buildChild={buildChild} properties={model.properties} />
     </SurfaceContext.Provider>
   );
 }
@@ -411,7 +412,7 @@ export const refyNativeCatalog = new Catalog<NativeCatalogComponent>(REFY_CATALO
 type ActionHandler = ConstructorParameters<typeof MessageProcessor>[1];
 
 /**
- * Processador com o catálogo nativo. Peça fora do catálogo (ex.: `Video`) é recusada com
+ * Processador com o catálogo nativo. Peça fora do catálogo (ex.: `AudioPlayer`) é recusada com
  * `A2uiValidationError` e nada entra na superfície, como na web.
  */
 export function createRefyNativeProcessor(onAction?: ActionHandler, options: MessageProcessorOptions = {}) {

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.38.0",
-  "sourceSha256": "455366ebb0001e3a05115c09fd21811382e255083a9d200dc28f1ebdd457e58f",
+  "packageVersion": "1.39.0",
+  "sourceSha256": "e963edd36f65343581339babddb13f9303be2a246f53a228e5f97224e79a8ba9",
   "collections": [
     {
       "id": "core",
@@ -17196,6 +17196,90 @@
       },
       "url": "https://refy.design/templates/ride-01",
       "document": "templates/ride-01.json"
+    },
+    {
+      "id": "listing-01",
+      "title": "Property listing",
+      "description": "Rental listing: photos, what decides (size, bedrooms, parking, pets), the monthly cost broken into rent, building fee, property tax and insurance with the total, the description and the building, and the visit booked in a side panel with day and time. On a wide screen the cost sits in a card beside the content; on a phone, the total and the visit button stay at the bottom.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "PropertyMedia",
+        "PageHeader",
+        "KeyValueList",
+        "Badge",
+        "Card",
+        "StickyFooter",
+        "Drawer",
+        "Segmented",
+        "ChoiceCard",
+        "Callout",
+        "Button"
+      ],
+      "pieces": [
+        "MediaGallery",
+        "PageHeader",
+        "KeyValueList",
+        "Badge",
+        "Card",
+        "StickyFooter",
+        "Drawer",
+        "Segmented",
+        "ChoiceCard",
+        "Callout",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Anúncio do imóvel",
+          "description": "Anúncio de aluguel: fotos, o que decide (área, quartos, vaga, pets), o custo do mês aberto em aluguel, condomínio, IPTU e seguro com o total, a descrição e o prédio, e a visita marcada num painel lateral com dia e horário. Na tela larga o custo fica num cartão ao lado; no celular, o total e o botão da visita ficam no rodapé."
+        },
+        "es": {
+          "title": "Anuncio de inmueble",
+          "description": "Anuncio de alquiler: fotos, lo que decide (superficie, dormitorios, plaza de garaje, mascotas), el costo del mes desglosado en alquiler, expensas, impuesto y seguro con el total, la descripción y el edificio, y la visita reservada en un panel lateral con día y hora. En pantalla ancha el costo queda en una tarjeta al lado; en el móvil, el total y el botón de la visita quedan abajo."
+        }
+      },
+      "url": "https://refy.design/templates/listing-01",
+      "document": "templates/listing-01.json"
+    },
+    {
+      "id": "mortgage-01",
+      "title": "Mortgage simulator",
+      "description": "Home loan simulation: home price, down payment, term and yearly interest, with payments that go down over time or stay the same every month. Shows the first and last payment, the loan amount, the total interest, the balance owed year by year and a notice when the first payment goes over 30% of income.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "NumberInput",
+        "Slider",
+        "Segmented",
+        "Stat",
+        "Charts",
+        "Callout",
+        "Card",
+        "PageHeader"
+      ],
+      "pieces": [
+        "NumberInput",
+        "Slider",
+        "Segmented",
+        "Stat",
+        "LineChart",
+        "Callout",
+        "Card",
+        "PageHeader"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Simular financiamento",
+          "description": "Simulação de financiamento imobiliário: preço do imóvel, entrada, prazo e juros ao ano, com parcelas que caem com o tempo ou iguais todo mês. Mostra a primeira e a última parcela, o valor financiado, o total de juros, o saldo devedor ano a ano e um aviso quando a primeira parcela passa de 30% da renda."
+        },
+        "es": {
+          "title": "Simular hipoteca",
+          "description": "Simulación de préstamo hipotecario: precio de la vivienda, entrada, plazo e interés anual, con cuotas que bajan con el tiempo o iguales todos los meses. Muestra la primera y la última cuota, el monto financiado, el total de intereses, el saldo pendiente año a año y un aviso cuando la primera cuota supera el 30% de los ingresos."
+        }
+      },
+      "url": "https://refy.design/templates/mortgage-01",
+      "document": "templates/mortgage-01.json"
     },
     {
       "id": "product-search-01",

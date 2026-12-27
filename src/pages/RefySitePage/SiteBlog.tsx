@@ -442,7 +442,7 @@ const a2uiArticle: Record<Locale, BlogPost> = {
       ["servidor", "Conferir as mensagens no servidor", <>
         <p><code>@refy-design/a2ui/definition</code> tem o catálogo sem React e sem DOM. Use no servidor do app para conferir as mensagens do agente antes de elas chegarem à tela, com as mesmas regras do renderizador:</p>
         {code("server.ts", a2uiServerCode("lança A2uiValidationError em mensagem inválida"), "ts")}
-        <p>Peça fora do catálogo, como <code>Video</code>, é recusada com <code>A2uiValidationError</code>, e nada é desenhado. Peças que um <code>updateComponents</code> tira da árvore ficam guardadas, porque o A2UI 1.0 não tem mensagem para apagar peça.</p>
+        <p>Peça fora do catálogo, como <code>AudioPlayer</code>, é recusada com <code>A2uiValidationError</code>, e nada é desenhado. Peças que um <code>updateComponents</code> tira da árvore ficam guardadas, porque o A2UI 1.0 não tem mensagem para apagar peça.</p>
       </>],
       ["testar", "Testar sem escrever código", <>
         <p>O <a href="/para-ias/a2ui">Playground A2UI</a> mostra o catálogo em uso. A aba Cenários toca conversas gravadas (buscar apartamentos, fazer um pedido, agendar visita), com as mensagens entre o agente e o app ao lado. A aba Editor redesenha a tela a cada mensagem que você muda. A aba Com a sua IA copia uma instrução com o catálogo do refy e as regras do A2UI 1.0: você cola no Claude, no ChatGPT ou no Gemini, escreve o pedido e cola a resposta de volta. A tela aparece, ou o erro diz o que a IA errou.</p>
@@ -489,7 +489,7 @@ const a2uiArticle: Record<Locale, BlogPost> = {
       ["servidor", "Check the messages on the server", <>
         <p><code>@refy-design/a2ui/definition</code> holds the catalog without React or the DOM. Use it on your app's server to check the agent's messages before they reach the screen, with the same rules as the renderer:</p>
         {code("server.ts", a2uiServerCode("throws A2uiValidationError on a bad message"), "ts")}
-        <p>A piece outside the catalog, such as <code>Video</code>, is rejected with <code>A2uiValidationError</code>, and nothing is drawn. Pieces that an <code>updateComponents</code> removes from the tree are kept, because A2UI 1.0 has no message to delete a piece.</p>
+        <p>A piece outside the catalog, such as <code>AudioPlayer</code>, is rejected with <code>A2uiValidationError</code>, and nothing is drawn. Pieces that an <code>updateComponents</code> removes from the tree are kept, because A2UI 1.0 has no message to delete a piece.</p>
       </>],
       ["testar", "Try it without writing code", <>
         <p>The <a href="/para-ias/a2ui">A2UI Playground</a> shows the catalog at work. The Scenarios tab plays recorded conversations (find apartments, place an order, book a visit), with the messages between agent and app on the side. The Editor tab redraws the screen on every message you change. The With your AI tab copies an instruction with the refy catalog and the A2UI 1.0 rules: paste it into Claude, ChatGPT or Gemini, write your request and paste the answer back. The screen shows up, or the error says what the AI got wrong.</p>
@@ -536,7 +536,7 @@ const a2uiArticle: Record<Locale, BlogPost> = {
       ["servidor", "Revisar los mensajes en el servidor", <>
         <p><code>@refy-design/a2ui/definition</code> tiene el catálogo sin React y sin DOM. Úsalo en el servidor de la app para revisar los mensajes del agente antes de que lleguen a la pantalla, con las mismas reglas del renderizador:</p>
         {code("server.ts", a2uiServerCode("lanza A2uiValidationError con un mensaje inválido"), "ts")}
-        <p>Una pieza fuera del catálogo, como <code>Video</code>, se rechaza con <code>A2uiValidationError</code>, y no se dibuja nada. Las piezas que un <code>updateComponents</code> saca del árbol se guardan, porque A2UI 1.0 no tiene mensaje para borrar una pieza.</p>
+        <p>Una pieza fuera del catálogo, como <code>AudioPlayer</code>, se rechaza con <code>A2uiValidationError</code>, y no se dibuja nada. Las piezas que un <code>updateComponents</code> saca del árbol se guardan, porque A2UI 1.0 no tiene mensaje para borrar una pieza.</p>
       </>],
       ["testar", "Probar sin escribir código", <>
         <p>El <a href="/para-ias/a2ui">Playground A2UI</a> muestra el catálogo en uso. La pestaña Escenarios reproduce conversaciones grabadas (buscar departamentos, hacer un pedido, agendar una visita), con los mensajes entre el agente y la app al lado. La pestaña Editor redibuja la pantalla con cada mensaje que cambias. La pestaña Con tu IA copia una instrucción con el catálogo de refy y las reglas de A2UI 1.0: la pegas en Claude, ChatGPT o Gemini, escribes el pedido y pegas la respuesta de vuelta. La pantalla aparece, o el error dice en qué se equivocó la IA.</p>

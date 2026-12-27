@@ -178,3 +178,13 @@ export function tableColumns(value: unknown) {
     };
   });
 }
+
+/** Respostas do Questionnaire: só texto, por id próprio; número ou lixo no modelo não chega ao `.trim()`. */
+export function answerMap(value: unknown): Record<string, string> {
+  // Mapa vazio (não undefined) mantém o formulário controlado quando o agente limpa o caminho; sem
+  // protótipo, uma pergunta com id "constructor" não acha uma função herdada.
+  const out: Record<string, string> = Object.create(null);
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [key, answer] of Object.entries(value as Record<string, unknown>)) if (typeof answer === "string") out[key] = answer;
+  return out;
+}

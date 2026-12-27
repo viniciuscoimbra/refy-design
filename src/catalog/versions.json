@@ -1,8 +1,17 @@
 {
   "$comment": "Gerado por scripts/api-history.mjs a partir das tags de release. Não edite à mão.",
-  "current": "1.38.0",
+  "current": "1.39.0",
   "baseline": "1.0.0",
   "releases": [
+    {
+      "version": "1.39.0",
+      "date": "2026-12-27",
+      "packages": {
+        "web": "1.39.0",
+        "mobile": "1.24.0",
+        "a2ui": "0.8.0"
+      }
+    },
     {
       "version": "1.38.0",
       "date": "2026-12-27",

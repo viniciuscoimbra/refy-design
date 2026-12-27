@@ -1,0 +1,49 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+  color: var(--ink-1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.form {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.result {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+/* Two by two at every width: the group's own auto-fit left one card alone on the last row. */
+.result > .stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.note {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+/* One card per row on a narrow phone, so a large amount stays inside its card. */
+@media (max-width: 420px) {
+  .result > .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .page {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

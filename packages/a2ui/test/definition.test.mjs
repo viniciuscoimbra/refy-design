@@ -18,6 +18,8 @@ test("definição carrega sem DOM", async () => {
     "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker",
     "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker", "ReferenceRange",
     "Ticket", "Drawer",
+    "Badge", "Callout", "EmptyState", "PageHeader", "Segmented", "Tabs", "Accordion", "ActivityItem",
+    "Video", "ScoreGauge", "AvatarGroup", "Switch", "Item", "Carousel", "Questionnaire",
   ].sort());
   // As famílias que dependem de código do app ficam de fora, com o motivo escrito.
   assert.deepEqual(Object.keys(definicao.REFY_CURATED_LEFT_OUT).sort(), ["BottomNav", "CommentThread", "ImageCropper", "PaymentCardInput", "StoryViewer", "VirtualList"]);
@@ -29,11 +31,11 @@ const superficie = (components, extra = {}) => ({
   createSurface: { surfaceId: "s", catalogId: "https://refy.design/a2ui/v1", components, ...extra },
 });
 
-test("validador aceita peça do catálogo e recusa Video e tema do agente", async () => {
+test("validador aceita peça do catálogo e recusa AudioPlayer e tema do agente", async () => {
   const { createRefyValidator } = await import("../src/definition.ts");
   const texto = [{ id: "root", component: "Text", text: "oi" }];
   assert.doesNotThrow(() => createRefyValidator().processMessages([superficie(texto)]));
-  assert.throws(() => createRefyValidator().processMessages([superficie([{ id: "root", component: "Video", url: "/v.mp4" }])]));
+  assert.throws(() => createRefyValidator().processMessages([superficie([{ id: "root", component: "AudioPlayer", url: "/a.mp3" }])]));
   assert.throws(() => createRefyValidator().processMessages([superficie(texto, { theme: { primaryColor: "#00ff00" } })]));
 });
 

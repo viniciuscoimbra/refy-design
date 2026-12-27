@@ -80,6 +80,9 @@ for (const [path, expected] of [
   ["templates/boarding-pass-01", ["Cartão de embarque", "Voo VL 482 · domingo, 14 de março", "No horário", "Embarque", "07:20", "Chegada", "10:30", "Portão", "Assento", "Cadeira de rodas no portão", "Código do cartão de embarque", "Adicionar à carteira", "Compartilhar"]],
   // Lote 10. Data da coleta fixa, no fuso de São Paulo; o potássio crítico abre escolhido.
   ["templates/lab-results-01", ["Resultados de exames", "Exame de sangue colhido em 18 de dezembro de 2026", "Glicose em jejum", "Potássio", "Crítico alto", "Ainda não liberado", "Normal: 3,5 a 5,1 mmol/L", "Resultado crítico", "Área sombreada: faixa normal, 3,5 a 5,1 mmol/L", "Comentário da Dra. Helena Ramos", "Saiba mais sobre este exame"]],
+  // Imóveis por indústria. Os dias da visita são fixos (11 a 15 de janeiro de 2027).
+  ["templates/listing-01", ["Apartamento para alugar · Pinheiros", "Dois quartos com vista para as árvores", "Rua das Tílias, 214, São Paulo", "Total por mês", /R\$\s4\.000/, "Condomínio", "IPTU", "Seguro incêndio", "Agendar visita", "O apartamento", "No prédio", "Fotos do apartamento"]],
+  ["templates/mortgage-01", ["Financiamento imobiliário", "Simule seu financiamento", "Preço do imóvel", "Entrada", "Prazo", "Juros ao ano", "Decrescentes", "Fixas", "Primeira parcela", /R\$\s5\.410/, "27% da sua renda", "Em 360 parcelas", "Saldo devedor por ano"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

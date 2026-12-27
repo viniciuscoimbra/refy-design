@@ -1158,7 +1158,7 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "O teste de interação não roda o axe"
       ]
     },
     "ReferenceRange": {
@@ -1443,7 +1443,7 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
+        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     },

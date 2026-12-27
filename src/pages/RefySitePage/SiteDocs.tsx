@@ -466,7 +466,7 @@ function versionsPage(locale: Locale): DocPage {
 export const a2uiCatalogId = "https://refy.design/a2ui/v1";
 export const a2uiPieces = ["Text", "Image", "Row", "Column", "List", "Card", "Divider", "Button", "TextField", "CheckBox", "ChoicePicker", "Slider"];
 // Famílias da curadoria no catálogo desde o @refy-design/a2ui 0.3.0 (packages/a2ui/src/curated.ts).
-export const a2uiCuratedPieces = ["NumberInput", "TreeView", "BulkActionBar", "Masonry", "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar", "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap", "InlineEdit", "SortableList", "EmojiPicker", "OverflowList", "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars", "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker", "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker"];
+export const a2uiCuratedPieces = ["NumberInput", "TreeView", "BulkActionBar", "Masonry", "Truncate", "PasswordInput", "TimePicker", "TagsInput", "QRCode", "Reactions", "Mentions", "Calendar", "FilterBar", "CompareSlider", "VariantPicker", "Countdown", "UptimeBar", "Gantt", "DiffView", "SeatMap", "InlineEdit", "SortableList", "EmojiPicker", "OverflowList", "WeekCalendar", "GuestPicker", "DataGrid", "PropertyPicker", "LogViewer", "KeyValueEditor", "PresenceAvatars", "Stat", "LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Avatar", "GeoAreaPicker", "Rating", "KeyValueList", "EntityCard", "ProgressBar", "Table", "DeliveryTracker", "ImageGallery", "InstallmentPicker", "Ticket", "ReferenceRange", "Drawer", "Badge", "Callout", "EmptyState", "PageHeader", "Segmented", "Tabs", "Accordion", "ActivityItem", "Video", "ScoreGauge", "AvatarGroup", "Switch", "Item", "Carousel", "Questionnaire"];
 export const a2uiInstallWeb = "npm install @refy-design/a2ui @a2ui/react@0.15.0 @refy-design/web react react-dom";
 export const a2uiInstallNative = "npx expo install @refy-design/a2ui @refy-design/mobile react-native-svg";
 export const a2uiWebCode = (comment: string) => `import { ThemeProvider } from "@refy-design/web";
@@ -550,10 +550,10 @@ const a2uiText: Record<Locale, A2uiText> = {
     server: <><code>@refy-design/a2ui/definition</code> tem o catálogo sem React e sem DOM. Use no servidor do app para conferir as mensagens do agente antes de elas chegarem à tela, com as mesmas regras do renderizador. Mensagem inválida lança <code>A2uiValidationError</code>.</>,
     serverComment: "lança A2uiValidationError em mensagem inválida",
     rules: [
-      <>Peça fora do catálogo (por exemplo <code>Video</code>) é recusada com <code>A2uiValidationError</code>, e nada é desenhado.</>,
+      <>Peça fora do catálogo (por exemplo <code>AudioPlayer</code>) é recusada com <code>A2uiValidationError</code>, e nada é desenhado.</>,
       <>Peças que um <code>updateComponents</code> tira da árvore ficam guardadas: o A2UI 1.0 não tem mensagem para apagar peça.</>,
     ],
-    requires: <>Web: <code>react</code> e <code>react-dom</code> 19 ou mais, <code>@refy-design/web</code> 1.20 ou mais e <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 ou mais e <code>@refy-design/mobile</code> 1.11 ou mais.</>,
+    requires: <>Web: <code>react</code> e <code>react-dom</code> 19 ou mais, <code>@refy-design/web</code> 1.38 ou mais e <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 ou mais e <code>@refy-design/mobile</code> 1.24 ou mais.</>,
   },
   en: {
     description: "The agent sends A2UI messages and the app draws the screen with refy's components and theme, on the web and in React Native.",
@@ -573,10 +573,10 @@ const a2uiText: Record<Locale, A2uiText> = {
     server: <><code>@refy-design/a2ui/definition</code> has the catalog without React or the DOM. Use it on your app's server to check the agent's messages before they reach the screen, with the same rules as the renderer. An invalid message throws <code>A2uiValidationError</code>.</>,
     serverComment: "throws A2uiValidationError on an invalid message",
     rules: [
-      <>A piece outside the catalog (for example <code>Video</code>) is rejected with <code>A2uiValidationError</code>, and nothing is drawn.</>,
+      <>A piece outside the catalog (for example <code>AudioPlayer</code>) is rejected with <code>A2uiValidationError</code>, and nothing is drawn.</>,
       <>Pieces that an <code>updateComponents</code> removes from the tree are kept: A2UI 1.0 has no message to delete a piece.</>,
     ],
-    requires: <>Web: <code>react</code> and <code>react-dom</code> 19 or later, <code>@refy-design/web</code> 1.20 or later and <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 or later and <code>@refy-design/mobile</code> 1.11 or later.</>,
+    requires: <>Web: <code>react</code> and <code>react-dom</code> 19 or later, <code>@refy-design/web</code> 1.38 or later and <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 or later and <code>@refy-design/mobile</code> 1.24 or later.</>,
   },
   es: {
     description: "El agente envía mensajes A2UI y la app dibuja la pantalla con los componentes y el tema de refy, en la web y en React Native.",
@@ -596,10 +596,10 @@ const a2uiText: Record<Locale, A2uiText> = {
     server: <><code>@refy-design/a2ui/definition</code> tiene el catálogo sin React y sin DOM. Úsalo en el servidor de la app para revisar los mensajes del agente antes de que lleguen a la pantalla, con las mismas reglas del renderizador. Un mensaje inválido lanza <code>A2uiValidationError</code>.</>,
     serverComment: "lanza A2uiValidationError con un mensaje inválido",
     rules: [
-      <>Una pieza fuera del catálogo (por ejemplo <code>Video</code>) se rechaza con <code>A2uiValidationError</code>, y no se dibuja nada.</>,
+      <>Una pieza fuera del catálogo (por ejemplo <code>AudioPlayer</code>) se rechaza con <code>A2uiValidationError</code>, y no se dibuja nada.</>,
       <>Las piezas que un <code>updateComponents</code> saca del árbol se guardan: A2UI 1.0 no tiene mensaje para borrar una pieza.</>,
     ],
-    requires: <>Web: <code>react</code> y <code>react-dom</code> 19 o superior, <code>@refy-design/web</code> 1.20 o superior y <code>@a2ui/react</code> 0.15.0. Móvil: <code>react-native</code> 0.79 o superior y <code>@refy-design/mobile</code> 1.11 o superior.</>,
+    requires: <>Web: <code>react</code> y <code>react-dom</code> 19 o superior, <code>@refy-design/web</code> 1.38 o superior y <code>@a2ui/react</code> 0.15.0. Móvil: <code>react-native</code> 0.79 o superior y <code>@refy-design/mobile</code> 1.24 o superior.</>,
   },
 };
 

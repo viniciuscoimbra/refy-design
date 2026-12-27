@@ -938,6 +938,186 @@ export function createCuratedApis(basic: BasicApis) {
     close: action("Sent when the person closes the panel.").optional(),
   });
 
+  // ── A2UI 2ª leva: as famílias que os templates mais usam ────────────────────────────────────────
+
+  /** Lista em que `key` não repete: aba, seção ou pergunta com o mesmo id dividia a seleção. */
+  const unique = <T extends z.ZodTypeAny>(list: z.ZodArray<T>, key: string) =>
+    list.refine((items) => new Set(items.map((item: Record<string, unknown>) => item[key])).size === items.length, { message: `Each ${key} must be unique.` });
+
+  const badgeTone = z.enum(["success", "info", "warn", "danger", "neutral"]);
+
+  const BadgeApi = api("Badge", "Short status or category label (Paid, New, 3 left). Not a button: put actions in a Button.", {
+    text: str("The label, a word or two."),
+    tone: badgeTone.optional().describe("success, info, warn, danger or neutral (default)."),
+    dot: bool("Adds a colored dot before the text, for a live status.").optional(),
+  });
+
+  const CalloutApi = api("Callout", "Notice inside the content: information, success, warning or error, with an optional action.", {
+    tone: z.enum(["info", "note", "success", "warn", "danger", "upsell"]).optional().describe("info (default), note, success, warn, danger or upsell."),
+    title: str("Title in bold.").optional(),
+    text: str("The message.").optional(),
+    action: child("Id of a Button shown under the message.").optional(),
+    dismissible: bool("Shows the close (X) button; the notice hides itself.").optional(),
+    dismiss: action("Sent when the person closes the notice.").optional(),
+    dismissLabel: str("Accessible name of the close button.").optional(),
+  });
+
+  const EmptyStateApi = api("EmptyState", "What to show when a list or search has nothing yet: title, message and the next step.", {
+    title: str("What is empty, in a short sentence."),
+    message: str("Why it is empty or what to do.").optional(),
+    action: child("Id of a Button with the next step.").optional(),
+    bordered: z.boolean().optional().describe("Dashed frame around it (default true)."),
+    titleAs: z.enum(["h2", "h3", "h4"]).optional().describe("Heading level of the title, to fit the page outline."),
+  });
+
+  const PageHeaderApi = api("PageHeader", "Top of a screen: the screen's single main title, with eyebrow, lead and actions. Use it once per surface.", {
+    title: str("The main title of the screen."),
+    eyebrow: str("Small line above the title: section or context.").optional(),
+    lead: str("One or two sentences under the title.").optional(),
+    actions: ref(ChildList, "Ids of the Buttons shown next to the title.").optional(),
+  });
+
+  const SegmentedApi = api("Segmented", "Pick one of two to five options in a pill (view, period, mode). For more options, use ChoicePicker.", {
+    label: str("Accessible name of the group.").optional(),
+    options: unique(z.array(z.object({ value: z.string(), label: z.string(), disabled: z.boolean().optional() }).strict()).min(2), "value").describe(
+      "Options [{value, label, disabled?}], each value once.",
+    ),
+    value: str('Value of the selected option. Bind it with {"@path"} so the choice goes to the data model.').optional(),
+    disabled: bool("Turns the whole group off.").optional(),
+    block: z.boolean().optional().describe("Fills the width of the container."),
+    action: action("Sent right after the choice; read the value from the bound path in the context.").optional(),
+  });
+
+  const TabsApi = api("Tabs", "Sections of the same screen behind tabs; each tab shows one child.", {
+    children: ref(ChildList, "One piece per tab, in the same order as items; the open tab shows its piece.").optional(),
+    items: unique(
+      z
+        .array(
+          z
+            .object({
+              id: z.string(),
+              label: z.string(),
+              badge: z.union([z.string(), z.number()]).optional(),
+              status: z.enum(["complete", "warning"]).optional(),
+              disabled: z.boolean().optional(),
+            })
+            .strict(),
+        )
+        .min(1),
+      "id",
+    ).describe("Tabs [{id, label, badge?, status?, disabled?}], each id once; the piece of each tab comes from children, by position."),
+    value: str('Id of the open tab. Bind it with {"@path"} to read or change it.').optional(),
+    variant: z.enum(["underline", "pill"]).optional(),
+    action: action("Sent right after the tab changes.").optional(),
+  });
+
+  const AccordionApi = api("Accordion", "Sections that open and close (FAQ, details, filters); each section shows one child.", {
+    children: ref(ChildList, "One piece per section, in the same order as items."),
+    items: unique(z.array(z.object({ id: z.string(), title: z.string(), disabled: z.boolean().optional() }).strict()).min(1), "id").describe(
+      "Sections [{id, title, disabled?}], each id once; the piece inside each section comes from children, by position.",
+    ),
+    type: z.enum(["single", "multiple"]).optional().describe("single (default) keeps one section open at a time."),
+    value: list('Ids of the open sections; with type single, only the first counts. Bind it with {"@path"} to read or change them.').optional(),
+    variant: z.enum(["default", "plain", "joined"]).optional(),
+    size: z.enum(["sm", "md", "default"]).optional(),
+    action: action("Sent right after a section opens or closes.").optional(),
+  });
+
+  const ActivityItemApi = api("ActivityItem", "One event in a feed or history: who did what, when, with status and details.", {
+    title: str("What happened."),
+    actor: z
+      .object({ name: z.string(), initials: z.string().optional(), seed: z.string().optional(), src: z.string().optional() })
+      .strict()
+      .optional()
+      .describe("Who did it: {name, initials?, src?}; src is a photo URL."),
+    timestamp: str('When, already written for the reader: "2 h ago", "Mar 14, 10:20".').optional(),
+    description: str("Details under the title.").optional(),
+    badge: z.object({ label: z.string(), tone: badgeTone.optional() }).strict().optional().describe('Status label: {"label": "Approved", "tone": "success"}.'),
+    status: str("Short status text after the timestamp.").optional(),
+    // `metadata` é nome reservado do A2UI: o processador recusa a peça com ele.
+    details: str("Small extra line: ids, amounts, places.").optional(),
+    action: child("Id of a Button for this event.").optional(),
+    density: z.enum(["default", "compact"]).optional(),
+  });
+
+  // A2UI 2ª leva, segunda parte: mídia, medida, gente e formulário guiado.
+
+  const VideoApi = api("Video", "Video cover with a play button, for a video file (mp4, webm) or a YouTube or Vimeo link.", {
+    url: str("Absolute http(s) address of a video file or a YouTube/Vimeo link, as in the A2UI basic Video. Anything else draws nothing."),
+    title: str("Video title; also the name of the play button for screen readers."),
+    poster: str("Image shown before playing. YouTube links use the video's own thumbnail when missing.").optional(),
+    aspectRatio: z.number().positive().optional().describe("Width over height. Default 16/9."),
+    description: str("Line under the video.").optional(),
+  });
+
+  const ScoreGaugeApi = api("ScoreGauge", "Score from 0 to 100 on a ring, colored by band (good, warning, critical): health, credit, audit, quality.", {
+    value: num("The score, 0 to 100."),
+    label: str("What the score measures.").optional(),
+    size: z.enum(["sm", "md", "lg"]).optional(),
+    okAt: z.number().optional().describe("From here the band is good. Default 70."),
+    warnAt: z.number().optional().describe("From here the band is warning; below it, critical. Default 40."),
+  });
+
+  const AvatarGroupApi = api("AvatarGroup", "Overlapping avatars of the people in something (a document, a deal, a trip), with +N past the limit.", {
+    items: z
+      .array(z.object({ name: z.string(), src: z.string().optional(), initials: z.string().optional() }).strict())
+      .describe("People [{name, src?, initials?}]; src is a photo URL, the name becomes the initials and the accessible name."),
+    max: z.number().int().nonnegative().optional().describe("Avatars shown before +N; 0 shows only +N. Default 4."),
+    size: z.enum(["xs", "sm", "md", "lg", "xl"]).optional(),
+  });
+
+  const SwitchApi = api("Switch", "On/off switch for a setting that takes effect at once (notifications, dark mode, auto-renew).", {
+    label: str("What the switch turns on."),
+    value: bool('On or off. Bind it with {"@path"} so the change goes to the data model.').optional(),
+    disabled: bool("Turns the switch off.").optional(),
+    appearance: z.enum(["plain", "control"]).optional().describe("control draws the switch inside a bordered row."),
+    action: action("Sent right after the change; read the value from the bound path in the context.").optional(),
+  });
+
+  const ItemApi = api("Item", "One row of a list or settings page: title, description, a picture or icon on the side and buttons at the end.", {
+    title: str("Main text of the row."),
+    description: str("Line under the title.").optional(),
+    media: child("Id of the piece on the left, usually an Image or an Avatar.").optional(),
+    actions: ref(ChildList, "Ids of the Buttons at the end of the row.").optional(),
+    selected: bool("Marks the row as the chosen one.").optional(),
+    variant: z.enum(["default", "plain"]).optional().describe("plain drops the surface, to sit inside another card."),
+    action: action("Makes the whole row pressable and sends this event.").optional(),
+  });
+
+  const CarouselApi = api("Carousel", "Slides seen one at a time, with arrows and a counter: onboarding, featured items, photos with text.", {
+    children: ref(ChildList, "One piece per slide, in the same order as items."),
+    items: unique(z.array(z.object({ id: z.string(), label: z.string() }).strict()).min(1), "id")
+      .describe("Slides [{id, label}], each id once; label names the slide for screen readers, and the piece comes from children, by position."),
+    label: str("Name of the carousel for screen readers.").optional(),
+    index: num('Index of the slide shown, a whole number from 0. Bind it with {"@path"} to read or change it.').optional(),
+    action: action("Sent right after the slide changes.").optional(),
+  });
+
+  const QuestionnaireApi = api("Questionnaire", "A few questions one after another, each with options or free text, and a submit button at the end.", {
+    questions: unique(
+      z
+        .array(
+          z
+            .object({
+              id: z.string(),
+              title: z.string(),
+              description: z.string().optional().describe("Help under a free-text question."),
+              options: unique(z.array(z.object({ value: z.string().regex(/\S/), label: z.string() }).strict()).min(1), "value").optional(),
+              required: z.boolean().optional(),
+            })
+            .strict(),
+        )
+        .min(1),
+      "id",
+    ).describe("Questions [{id, title, description?, options?, required?}], each id once; without options the answer is free text."),
+    // Sem caminho o binder não grava: a pessoa respondia, via o envio confirmado e o agente não recebia nada.
+    value: boundObject(z.record(z.string(), z.string()), 'Required {"@path"} where the answers go, as an object by question id. Put the same path in the submit context to receive them.').refine(
+      (value) => Boolean(value && typeof value === "object" && "@path" in value),
+      { message: 'Questionnaire value must be a {"@path"} binding.' },
+    ),
+    submit: action("Sent when the person submits, after the answers are written to the bound path."),
+  });
+
   return {
     NumberInputApi,
     TreeViewApi,
@@ -989,6 +1169,21 @@ export function createCuratedApis(basic: BasicApis) {
     InstallmentPickerApi,
     TicketApi,
     DrawerApi,
+    BadgeApi,
+    CalloutApi,
+    EmptyStateApi,
+    PageHeaderApi,
+    SegmentedApi,
+    TabsApi,
+    AccordionApi,
+    ActivityItemApi,
+    VideoApi,
+    ScoreGaugeApi,
+    AvatarGroupApi,
+    SwitchApi,
+    ItemApi,
+    CarouselApi,
+    QuestionnaireApi,
   };
 }
 
