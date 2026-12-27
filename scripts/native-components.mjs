@@ -8,6 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { minimalSets } from "./native-parity.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const nativeRoot = join(root, "packages/native");
@@ -259,7 +260,7 @@ for (const name of list) {
   const valuesDiffer = compareValues(declared, webDoc?.values ?? {}, native.values);
   // O que cada lado exige para compilar, variante a variante: Label sem children, o CEP sem nenhum dos
   // dois retornos, o Select sem options. Prop que só um lado aceita já aparece em onlyWeb/onlyMobile.
-  const requires = (doc) => doc.requires.map((set) => set.filter((prop) => !(prop in equivalent))).map((set) => set.join("+")).sort();
+  const requires = (doc) => minimalSets(doc.requires.map((set) => set.filter((prop) => !(prop in equivalent)))).map((set) => set.join("+")).sort();
   const requiredDiffer = webDoc && requires(webDoc).join() !== requires(native).join() ? { web: webDoc.requires, mobile: native.requires } : null;
   // Por valor do discriminante, nos valores que os dois lados aceitam.
   const variantsDiffer = webDoc?.discriminant && webDoc.discriminant === native.discriminant

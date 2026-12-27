@@ -95,6 +95,6 @@
 .group {
   display: grid;
   /* 180px = mínimo de leitura confortável do tile (layout, não marca) */
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--stat-tile-min, 180px), 1fr));
   gap: var(--space-5);
 }

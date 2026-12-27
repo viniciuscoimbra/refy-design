@@ -349,6 +349,94 @@ test("PostalCodeInput põe a máscara, busca e avisa a cidade", async () => {
   expect(tree.root.find((n) => typeof n.type === "string" && n.props.role === "status").props.children).toBe("Endereço encontrado em Belo Horizonte, MG.");
 });
 
+test("Select com defaultValue guarda a escolha sem value, como na web", () => {
+  const { Select } = require("../src");
+  const chosen: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  const options = [{ value: "a", label: "Avulso" }, { value: "p", label: "Pro" }];
+  act(() => { tree = create(<RefyProvider><Select label="Plano" options={options} defaultValue="a" onValueChange={(v: string) => chosen.push(v)} /></RefyProvider>); });
+  const combo = () => tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "combobox");
+  expect(combo().props.accessibilityValue.text).toBe("Avulso");
+  act(() => { combo().props.onClick({}); });
+  act(() => { tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "menuitem")[1].props.onClick({}); });
+  expect(chosen).toEqual(["p"]);
+  expect(combo().props.accessibilityValue.text).toBe("Pro");
+  act(() => { tree.unmount(); });
+});
+
+test("Label compila e desenha sem filhos, como o <label> da web", () => {
+  const { Label } = require("../src");
+  let tree!: ReturnType<typeof create>;
+  expect(() => act(() => { tree = create(<RefyProvider><Label nativeID="vazio" /></RefyProvider>); })).not.toThrow();
+  act(() => { tree.unmount(); });
+});
+
+test("ChipGroup: single escolhe um como rádio, multiple alterna, como na web", () => {
+  const { Chip, ChipGroup } = require("../src");
+  const got: unknown[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><ChipGroup label="Quartos" defaultValue="1" onChange={(v: unknown) => got.push(v)}><Chip value="1">1+</Chip><Chip>2+</Chip></ChipGroup></RefyProvider>); });
+  const chips = () => tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "radio");
+  expect(tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "radiogroup").props.accessibilityLabel).toBe("Quartos");
+  expect(chips().map((c) => c.props.accessibilityState.checked)).toEqual([true, false]);
+  act(() => { chips()[1].props.onClick({}); });
+  expect(got).toEqual(["2+"]);
+  expect(chips().map((c) => c.props.accessibilityState.checked)).toEqual([false, true]);
+  act(() => { tree.update(<RefyProvider><ChipGroup label="Extras" mode="multiple" value={["a"]} onChange={(v: unknown) => got.push(v)}><Chip value="a">A</Chip><Chip value="b">B</Chip></ChipGroup></RefyProvider>); });
+  const toggles = tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "togglebutton");
+  act(() => { toggles[1].props.onClick({}); });
+  expect(got[1]).toEqual(["a", "b"]);
+  act(() => { tree.unmount(); });
+});
+
+test("NavCard com eyebrow e direction back põe a seta à esquerda", () => {
+  const { NavCard } = require("../src");
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><NavCard title="Planos" eyebrow="Anterior" direction="back" /></RefyProvider>); });
+  const texts = tree.root.findAllByType(Text).map((n) => n.props.children);
+  expect(texts).toEqual(["Anterior", "Planos"]);
+  const Svg = require("react-native-svg").default;
+  const card = tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityRole === "button");
+  const kids = card.findAll((n) => n.type === Svg || n.type === Text);
+  expect(kids[0].type).toBe(Svg);
+  act(() => { tree.unmount(); });
+});
+
+test("StickyFooter fixed fica sobre o pé do pai; campos aceitam placeholder e maxLength da web", () => {
+  const { StickyFooter, PasswordInput, NumberInput, TagsInput, TimePicker } = require("../src");
+  let tree!: ReturnType<typeof create>;
+  const flat = (style: unknown) => require("react-native").StyleSheet.flatten(style);
+  act(() => { tree = create(<RefyProvider><StickyFooter position="fixed" testID="pe"><Text>Salvar</Text></StickyFooter></RefyProvider>); });
+  expect(flat(tree.root.find((n) => typeof n.type === "string" && n.props.testID === "pe").props.style)).toMatchObject({ position: "absolute", bottom: 0 });
+  act(() => { tree.update(<RefyProvider><StickyFooter testID="pe"><Text>Salvar</Text></StickyFooter></RefyProvider>); });
+  expect(flat(tree.root.find((n) => typeof n.type === "string" && n.props.testID === "pe").props.style).position).toBeUndefined();
+  act(() => { tree.update(<RefyProvider><PasswordInput label="Senha" placeholder="Sua senha" maxLength={32} /><NumberInput label="Qtd" placeholder="0" maxLength={4} /><TagsInput label="Tags" maxLength={20} /><TimePicker label="Hora" placeholder="09:00" maxLength={5} /></RefyProvider>); });
+  const inputs = tree.root.findAllByType(TextInput).map((n) => [n.props.placeholder, n.props.maxLength]);
+  expect(inputs).toEqual(expect.arrayContaining([["Sua senha", 32], ["0", 4], ["09:00", 5]]));
+  expect(inputs.some(([, max]) => max === 20)).toBe(true);
+  act(() => { tree.unmount(); });
+});
+
+test("Button appearance field segue a precedência da web: repouso do campo, fundo da variante no aperto, sucesso vence", () => {
+  const { Button, GoogleButton } = require("../src");
+  let tree!: ReturnType<typeof create>;
+  const flat = (style: unknown) => require("react-native").StyleSheet.flatten(style);
+  const box = (id: string) => flat(tree.root.find((n) => typeof n.type === "string" && n.props.testID === id).props.style);
+  const label = (text: string) => flat(tree.root.findAll((n) => n.type === Text && n.props.children === text)[0].props.style);
+  act(() => { tree = create(<RefyProvider><Button testID="campo" variant="primary" appearance="field">Buscar</Button><Button testID="normal" variant="primary">Normal</Button><Button testID="apertado" variant="primary" appearance="field" interactionState="pressed">Apertado</Button><Button testID="apertado-normal" variant="primary" interactionState="pressed">Apertado normal</Button><Button testID="ok" variant="primary" appearance="field" status="success">Ok</Button><Button testID="link" variant="link" appearance="field">Ver tudo</Button><Button testID="link-normal" variant="link">Ver mais</Button><GoogleButton testID="google" appearance="field" /></RefyProvider>); });
+  expect(box("campo").justifyContent).toBe("flex-start");
+  expect(box("normal").justifyContent).toBe("center");
+  expect(box("campo").backgroundColor).not.toBe(box("normal").backgroundColor);
+  expect(label("Buscar").color).not.toBe(label("Normal").color);
+  expect(Number(label("Buscar").fontWeight)).toBeLessThan(Number(label("Normal").fontWeight));
+  expect(box("apertado").backgroundColor).toBe(box("apertado-normal").backgroundColor);
+  expect(label("Apertado").color).not.toBe(label("Apertado normal").color);
+  expect(box("ok").backgroundColor).not.toBe(box("campo").backgroundColor);
+  expect(label("Ver tudo").color).toBe(label("Ver mais").color);
+  expect(box("google").justifyContent).toBe("flex-start");
+  act(() => { tree.unmount(); });
+});
+
 test("HelpField passa a ajuda para o campo e o ícone tem nome", () => {
   const { HelpField, Input } = require("../src");
   const { TextInput } = require("react-native");
@@ -824,6 +912,39 @@ test("Coverflow seleciona, ativa e calcula o destino do arrasto", () => {
   expect(hosts(tree, (p) => p.accessibilityLabel === "Próximo conteúdo")[0].props.accessibilityState.disabled).toBe(true);
   act(() => { tree.update(<RefyProvider><Coverflow items={[]} renderItem={() => null} /></RefyProvider>); });
   expect(tree.root.findAllByType(Text).some((n) => n.props.children === "Nenhum conteúdo disponível.")).toBe(true);
+});
+
+test("Coverflow com loop dá a volta e com autoplay avança, pausa e para no fim sem loop", () => {
+  const { Coverflow, coverflowPosition, coverflowLoopTarget } = require("../src");
+  expect([coverflowLoopTarget(0, -300, 272, 2), coverflowLoopTarget(1, 300, 272, 2), coverflowLoopTarget(0, 900, 272, 5), coverflowLoopTarget(0, 100, 272, 5)]).toEqual([1, 0, -2, 0]);
+  expect([coverflowPosition(3, 0, 4, true), coverflowPosition(1, 3, 4, true), coverflowPosition(2, 0, 4, true, 1), coverflowPosition(2, 0, 4, true, -1), coverflowPosition(3, 0, 4, false)]).toEqual([-1, 2, -2, 2, 3]);
+  const items = [{ id: "a", label: "A" }, { id: "b", label: "B" }, { id: "c", label: "C" }];
+  const log: string[] = [];
+  jest.useFakeTimers();
+  let tree!: ReturnType<typeof create>;
+  const host = (label: string) => hosts(tree, (p) => p.accessibilityLabel === label)[0];
+  act(() => { tree = create(<RefyProvider><Coverflow loop items={items} defaultSelectedId="c" renderItem={(i: { label: string }) => i.label} onSelectionChange={(id: string) => log.push(id)} /></RefyProvider>); });
+  expect(host("Próximo conteúdo").props.accessibilityState.disabled).toBe(false);
+  act(() => { host("Próximo conteúdo").props.onClick({}); });
+  act(() => { host("Conteúdo anterior").props.onClick({}); });
+  expect(log).toEqual(["a", "c"]);
+  expect(hosts(tree, (p) => p.accessibilityLabel === "Pausar avanço automático")).toHaveLength(0);
+  log.length = 0;
+  act(() => { tree.update(<RefyProvider><Coverflow key="auto" autoplay={{ interval: 10 }} items={items} renderItem={(i: { label: string }) => i.label} onSelectionChange={(id: string) => log.push(id)} /></RefyProvider>); });
+  act(() => { jest.advanceTimersByTime(1999); });
+  expect(log).toEqual([]);
+  act(() => { jest.advanceTimersByTime(1); });
+  expect(log).toEqual(["b"]);
+  act(() => { host("Pausar avanço automático").props.onClick({}); });
+  expect(host("Pausar avanço automático").props.accessibilityState).toMatchObject({ checked: true });
+  act(() => { jest.advanceTimersByTime(5000); });
+  expect(log).toEqual(["b"]);
+  act(() => { host("Pausar avanço automático").props.onClick({}); });
+  act(() => { jest.advanceTimersByTime(2000); });
+  act(() => { jest.advanceTimersByTime(10000); });
+  expect(log).toEqual(["b", "c"]);
+  act(() => { tree.unmount(); });
+  jest.useRealTimers();
 });
 
 test("groupVisitTimes junta horários de 30 em 30 minutos", () => {
@@ -1566,6 +1687,43 @@ test("BottomNav lê aviso no rótulo, marca a aba atual, troca no toque, põe a 
   expect(tabs()[0].props.accessibilityState.selected).toBe(false);
   act(() => { tree.root.find((n) => typeof n.type === "string" && n.props.accessibilityLabel === "Nova publicação").props.onClick({}); });
   expect(created).toEqual([1]);
+  act(() => { tree.unmount(); });
+});
+
+test("DataGrid com resizableColumns muda a largura pela alça, com os limites e o passo da web", () => {
+  const { DataGrid } = require("../src");
+  const log: [string, number][] = [];
+  let tree!: ReturnType<typeof create>;
+  const flat = (style: unknown) => require("react-native").StyleSheet.flatten(style);
+  const columns = [{ key: "name", header: "Nome", width: 140 }, { key: "price", header: "Preço", type: "number", sortable: true }];
+  act(() => { tree = create(<RefyProvider><DataGrid label="Estoque" getRowId={(r: { id: string }) => r.id} resizableColumns onColumnResize={(key: string, width: number) => log.push([key, width])} columns={columns} rows={[{ id: "1", name: "Mesa", price: 10 }]} /></RefyProvider>); });
+  const handle = (header: string) => hosts(tree, (p) => p.accessibilityLabel === `Redimensionar ${header}`)[0];
+  expect(handle("Nome").props.accessibilityRole).toBe("adjustable");
+  expect(handle("Nome").props.accessibilityValue).toMatchObject({ min: 64, max: 1200, now: 140 });
+  act(() => { handle("Nome").props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  act(() => { handle("Preço").props.onAccessibilityAction({ nativeEvent: { actionName: "decrement" } }); });
+  expect(log).toEqual([["name", 156], ["price", 104]]);
+  expect(handle("Nome").props.accessibilityValue.now).toBe(156);
+  expect(tree.root.findAll((n) => typeof n.type === "string" && flat(n.props.style)?.width === 156).length).toBeGreaterThan(1);
+  for (let i = 0; i < 5; i++) act(() => { handle("Preço").props.onAccessibilityAction({ nativeEvent: { actionName: "decrement" } }); });
+  expect(log.at(-1)).toEqual(["price", 64]);
+  act(() => { tree.update(<RefyProvider><DataGrid label="Estoque" getRowId={(r: { id: string }) => r.id} columns={columns} rows={[]} /></RefyProvider>); });
+  expect(hosts(tree, (p) => String(p.accessibilityLabel).startsWith("Redimensionar"))).toHaveLength(0);
+  act(() => { tree.unmount(); });
+});
+
+test("DataGrid com primeira coluna fixa não deixa a alça passar da grade", () => {
+  const { DataGrid } = require("../src");
+  const log: number[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><DataGrid label="Estoque" testID="grade" stickyFirstColumn resizableColumns getRowId={(r: { id: string }) => r.id} onColumnResize={(_: string, w: number) => log.push(w)} columns={[{ key: "constructor", header: "Nome", width: 140 }, { key: "b", header: "B" }]} rows={[{ id: "1", constructor: "Mesa", b: "x" }]} /></RefyProvider>); });
+  const grid = tree.root.find((n) => typeof n.type === "string" && n.props.testID === "grade");
+  act(() => { grid.props.onLayout({ nativeEvent: { layout: { width: 320, height: 200, x: 0, y: 0 } } }); });
+  const handle = () => hosts(tree, (p) => p.accessibilityLabel === "Redimensionar Nome")[0];
+  act(() => { handle().props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  expect(log).toEqual([156]);
+  for (let i = 0; i < 20; i++) act(() => { handle().props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  expect(log.at(-1)).toBe(256);
   act(() => { tree.unmount(); });
 });
 

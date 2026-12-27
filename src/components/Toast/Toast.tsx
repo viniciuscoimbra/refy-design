@@ -74,6 +74,7 @@ export function Toast({
   action,
   duration = 5000,
   onDismiss,
+  fromTop = false,
 }: ToastProps) {
   const common = useComponentMessages("common", enMessages.common);
   const nodeRef = useRef<HTMLDivElement>(null);
@@ -155,6 +156,7 @@ export function Toast({
       {...glassHost}
       className={styles.toast}
       data-motion-state={closing ? "closing" : "open"}
+      data-from-top={fromTop || undefined}
       inert={inertAttribute(closing)}
       role="status"
       onMouseEnter={() => setPaused(true)}

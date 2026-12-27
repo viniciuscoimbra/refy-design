@@ -21,7 +21,19 @@ export interface ButtonProps extends ButtonCoreProps, Omit<PressableProps, "chil
 type State = "rest" | "pressed";
 // Cadeias de Button.module.css. No toque não há hover: "pressed" soma :hover e :active,
 // que é o que o desktop mostra durante o clique.
-function colors(t: RefyContext, variant: ButtonVariant, state: State) {
+function colors(t: RefyContext, variant: ButtonVariant, state: State, field = false) {
+  const base = variantColors(t, variant, state);
+  if (!field) return base;
+  // .btn.field (Button.module.css): no repouso vence a variante, menos o link, que vem depois no CSS
+  // com o mesmo peso. No aperto, borda e texto do hover do campo vencem tudo; o fundo fica o da
+  // variante (o campo não define fundo no hover).
+  const p = (...c: (string | number)[]) => t.pick<string>(...c);
+  if (state === "pressed") return { bg: base.bg, fg: p("--ink-2"), border: p("--button-field-border-hover", "--line-strong", "--line") };
+  if (variant === "link") return base;
+  return { bg: p("--button-field-background", "--surface-2"), fg: p("--button-field-foreground", "--ink-3"), border: p("--button-field-border", "--line") };
+}
+
+function variantColors(t: RefyContext, variant: ButtonVariant, state: State) {
   const p = (...c: (string | number)[]) => t.pick<string>(...c);
   const pressed = state === "pressed";
   switch (variant) {
@@ -85,7 +97,7 @@ function Progress({ effect, color, reduced }: { effect: ButtonProgressEffect; co
 
 /** Botão base do Refy. Mesmo contrato do web; `onPress` no lugar de `onClick`. */
 export const Button = forwardRef<ViewType, ButtonProps>(function Button(
-  { variant = "secondary", interactionState, size = "md", leadingIcon, trailingIcon, loading = false, status = "idle", progressEffect = "spinner", loadingLabel, block = false, disabled, children, style, labelStyle, accessibilityLabel, ...rest },
+  { variant = "secondary", appearance = "default", interactionState, size = "md", leadingIcon, trailingIcon, loading = false, status = "idle", progressEffect = "spinner", loadingLabel, block = false, disabled, children, style, labelStyle, accessibilityLabel, ...rest },
   ref,
 ) {
   const t = useRefy();
@@ -100,7 +112,8 @@ export const Button = forwardRef<ViewType, ButtonProps>(function Button(
   const inactive = Boolean(disabled) || isLoading;
   const label = isLoading ? (loadingLabel ?? children) : children;
   // Vidro (web: Button.tsx): todos menos o ghost; primário e perigo tingem com a própria cor.
-  const glass = useMaterial() === "glass" && variant !== "ghost" && variant !== "link";
+  const field = appearance === "field";
+  const glass = useMaterial() === "glass" && variant !== "ghost" && variant !== "link" && !field;
   const radius = t.pick<number>("--button-radius", "--radius-default");
   // Onde o dedo pousou: a luz e o clarão do vidro nascem ali (LIGHT e GLOW do motor da web).
   const [touch, setTouch] = useState<{ x: number; y: number } | null>(null);
@@ -144,14 +157,14 @@ export const Button = forwardRef<ViewType, ButtonProps>(function Button(
       onLayout={onLayout}
       style={(state) => {
         const pressed = !inactive && (state.pressed || interactionState === "pressed");
-        const c = colors(t, variant, pressed ? "pressed" : "rest");
+        const c = colors(t, variant, pressed ? "pressed" : "rest", field);
         const fb = current === "success" ? { bg: t.pick<string>("--good"), fg: t.pick<string>("--on-good") } : current === "error" ? { bg: t.pick<string>("--critical"), fg: t.pick<string>("--on-critical") } : null;
         const shadow = variant === "ghost" || variant === "link" ? undefined : t.pick<string>(...(variant === "primary" ? ["--button-primary-shadow", "--legacy-button-shadow"] : ["--control-shadow"]), "none");
         return [
           {
             ...(variant === "link" ? { height: undefined, minHeight: 0, paddingHorizontal: 0 } : { height, paddingHorizontal }), borderRadius: radius, borderWidth: glass ? 0 : t.pick<number>("--button-border-width", 1),
             borderColor: c.border, ...(glass && !fb ? {} : fill(fb?.bg ?? c.bg)), overflow: glass ? ("visible" as const) : ("hidden" as const),
-            flexDirection: "row" as const, alignItems: "center" as const, justifyContent: "center" as const, gap: t.pick<number>("--space-2"),
+            flexDirection: "row" as const, alignItems: "center" as const, justifyContent: field ? ("flex-start" as const) : ("center" as const), gap: t.pick<number>("--space-2"),
             alignSelf: block ? ("stretch" as const) : ("flex-start" as const),
             opacity: disabled ? t.pick<number>("--control-disabled-opacity", 0.55) : 1,
             boxShadow: !glass && shadow && shadow !== "none" ? shadow : undefined,
@@ -164,9 +177,9 @@ export const Button = forwardRef<ViewType, ButtonProps>(function Button(
     >
       {(state) => {
         const pressed = !inactive && (state.pressed || interactionState === "pressed");
-        const c = colors(t, variant, pressed ? "pressed" : "rest");
+        const c = colors(t, variant, pressed ? "pressed" : "rest", field);
         const fg = current === "success" ? t.pick<string>("--on-good") : current === "error" ? t.pick<string>("--on-critical") : c.fg;
-        const text = { color: fg, fontSize, ...t.font("--font-body", t.pick<number>("--control-font-weight", "--weight-semi")) };
+        const text = { color: fg, fontSize, ...t.font("--font-body", field ? t.pick<number>("--button-field-weight", "--weight-regular") : t.pick<number>("--control-font-weight", "--weight-semi")) };
         // Mesmo tamanho que o CSS da web impõe ao svg do ícone; a cor acompanha o rótulo.
         const iconSize = t.pick<number>("--control-icon-size-sm", 14);
         const content = (

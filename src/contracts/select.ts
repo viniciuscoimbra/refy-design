@@ -12,3 +12,10 @@ export interface SelectCoreProps {
   /** Receives the chosen option value. On the web `onChange` keeps receiving the DOM event. */
   onValueChange?: (value: string) => void;
 }
+
+/** One choice of the Select given as data. */
+export interface SelectOption {
+  value: string;
+  label: string;
+  disabled?: boolean;
+}

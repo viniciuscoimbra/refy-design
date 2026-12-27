@@ -79,19 +79,6 @@
       "name": "DataGrid",
       "props": [
         {
-          "name": "resizableColumns",
-          "defaultValue": "false",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": "Each header gets a handle to change the column width by dragging or with the arrow keys. Web only."
-        },
-        {
-          "name": "onColumnResize",
-          "type": "((columnKey: string, width: number) => void) | undefined",
-          "required": false,
-          "description": "Called with the new width in pixels when a column is resized. Web only."
-        },
-        {
           "name": "locale",
           "type": "string | undefined",
           "required": false,
@@ -102,6 +89,19 @@
           "type": "string",
           "required": true,
           "description": "Accessible name of the grid, e.g. \"Inventory\"."
+        },
+        {
+          "name": "resizableColumns",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Each header gets a handle to change the column width: drag it, or use the arrow keys on the web and the adjust gestures of the screen reader on mobile. Width between 64 and 1200."
+        },
+        {
+          "name": "onColumnResize",
+          "type": "((columnKey: string, width: number) => void) | undefined",
+          "required": false,
+          "description": "Called with the new width when a column is resized, at the end of a drag and on each keyboard or screen reader step."
         },
         {
           "name": "columns",

@@ -16,10 +16,6 @@ export type { DataGridCellChange, DataGridCellValue, DataGridColumn, DataGridCol
 
 /** Props for the DataGrid component. */
 export interface DataGridProps<Row = Record<string, unknown>> extends DataGridCoreProps<Row>, Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "children"> {
-  /** Each header gets a handle to change the column width by dragging or with the arrow keys. Web only. */
-  resizableColumns?: boolean;
-  /** Called with the new width in pixels when a column is resized. Web only. */
-  onColumnResize?: (columnKey: string, width: number) => void;
 }
 
 /** Narrowest a resized column gets, in pixels. */

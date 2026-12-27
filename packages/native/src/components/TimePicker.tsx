@@ -23,7 +23,12 @@ import {
 
 export type { TimePickerSize, TimeZoneOption };
 export { parseTime, formatTime, convertTime, offsetLabel, timeZoneOffset } from "../pure/time";
-export interface TimePickerProps extends TimePickerCoreProps, Omit<ViewProps, "children"> {}
+export interface TimePickerProps extends TimePickerCoreProps, Omit<ViewProps, "children"> {
+  /** Text shown while the field is empty, as on the web. */
+  placeholder?: string;
+  /** Most characters the field accepts, as on the web. */
+  maxLength?: number;
+}
 
 const ROW = 44;
 
@@ -49,6 +54,8 @@ export function TimePicker({
   error,
   disabled = false,
   size = "md",
+  placeholder,
+  maxLength,
   style,
   ...rest
 }: TimePickerProps) {
@@ -136,6 +143,9 @@ export function TimePicker({
                 accessibilityHint={localText || undefined}
                 accessibilityState={{ disabled, expanded: open }}
                 editable={!disabled}
+                placeholder={placeholder}
+                placeholderTextColor={t.pick<string>("--ink-4")}
+                maxLength={maxLength}
                 autoCorrect={false}
                 autoCapitalize="none"
                 keyboardType="numbers-and-punctuation"

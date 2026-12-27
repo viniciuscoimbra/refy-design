@@ -79,6 +79,13 @@
           "type": "number | null | undefined",
           "required": false,
           "description": "ms until auto-dismiss. `null` = stays until closed. Default 5000."
+        },
+        {
+          "name": "fromTop",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Enters and leaves from above, for a toast shown at the top of the screen. The region at the top passes it. Default false."
         }
       ]
     },

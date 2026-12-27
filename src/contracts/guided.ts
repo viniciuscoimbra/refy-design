@@ -73,4 +73,19 @@ export interface CoverflowCoreProps<T extends CoverflowItem = CoverflowItem> {
   label?: string;
   disabled?: boolean;
   emptyContent?: ReactNode;
+  /** Width of each card, in px. Default 256 (16rem on the web). Never wider than the space available. */
+  itemWidth?: number;
+  /**
+   * Circular navigation: next on the last item goes to the first, previous on the first goes to the
+   * last. Applies to buttons, keys and drag.
+   * @default false
+   */
+  loop?: boolean;
+  /**
+   * Advances on its own every `interval` ms (default 5000, minimum 2000). Pauses while pressed, when
+   * `disabled` and while the page or app is in the background; never runs with reduced motion. Without
+   * `loop` it stops on the last item. A visible button pauses and resumes it.
+   * @default false
+   */
+  autoplay?: boolean | { interval?: number };
 }

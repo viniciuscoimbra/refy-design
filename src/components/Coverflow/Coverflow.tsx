@@ -30,6 +30,8 @@ export interface CoverflowProps<T extends CoverflowItem = CoverflowItem> {
   label?: string;
   disabled?: boolean;
   emptyContent?: ReactNode;
+  /** Width of each card, in px. Default 256 (16rem). Never wider than the space available. */
+  itemWidth?: number;
   className?: string;
   /**
    * Circular navigation: next on the last item goes to the first, previous on the first goes to the
@@ -64,6 +66,7 @@ export function Coverflow<T extends CoverflowItem>({
   label: labelProp,
   disabled = false,
   emptyContent: emptyContentProp,
+  itemWidth,
   className,
   loop = false,
   autoplay = false,
@@ -288,6 +291,7 @@ export function Coverflow<T extends CoverflowItem>({
     <section
       ref={root}
       className={cn(styles.root, className)}
+      style={itemWidth != null ? ({ "--coverflow-card-width": `${itemWidth}px` } as CSSProperties) : undefined}
       role="region"
       aria-roledescription="carrossel"
       aria-label={label}

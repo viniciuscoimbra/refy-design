@@ -34,8 +34,6 @@ export type ButtonProgressEffect =
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, ButtonCoreProps {
   /** Visual hierarchy. Primary uses the text set by the on-primary token. `link` is text only in the action color, with no background, border or control height, for a "See all" at the end of a header; with `href` it is a real `<a>`. */
   variant?: ButtonVariant;
-  /** Web: `field` makes the button read as a field (search, picker), with field background and text. */
-  appearance?: "default" | "field";
   /** With `href`, the button is a link (`<a>`) with the same look. Disabled or loading, it goes back to being a button. */
   href?: string;
   /** Link target when there is an `href`. */

@@ -1,14 +1,24 @@
-import { forwardRef } from "react";
+import { createContext, forwardRef, useContext, useState } from "react";
+import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
-import type { PressableProps, View as ViewType } from "react-native";
+import type { PressableProps, StyleProp, View as ViewType, ViewStyle } from "react-native";
 import Svg, { Path, Polyline } from "react-native-svg";
-import type { ChipCoreProps, ChipSelectionMode, ChipTone } from "@refy-design/web/contracts";
+import type { ChipCoreProps, ChipGroupCoreProps, ChipGroupMode, ChipSelectionMode, ChipTone } from "@refy-design/web/contracts";
+import { FieldLabel } from "./Field";
 import { useRefy } from "../theme";
 import type { RefyContext } from "../theme";
 import { hitSlopFor, renderText } from "../primitives";
 import { IconSlot } from "../icon";
 
-export type { ChipSelectionMode, ChipTone };
+export type { ChipGroupMode, ChipSelectionMode, ChipTone };
+
+interface ChipGroupContextValue {
+  mode: ChipGroupMode;
+  isSelected: (value: string) => boolean;
+  select: (value: string) => void;
+}
+const ChipGroupContext = createContext<ChipGroupContextValue | null>(null);
+const asList = (value: string | string[] | undefined) => (value === undefined ? [] : Array.isArray(value) ? value : [value]);
 export interface ChipProps extends ChipCoreProps, Omit<PressableProps, "children" | "style"> {
   style?: PressableProps["style"];
 }
@@ -38,10 +48,16 @@ function colors(t: RefyContext, tone: ChipTone, selected: boolean, selection: bo
 
 /** Chip de filtro: alterna seleção; opcionalmente removível. */
 export const Chip = forwardRef<ViewType, ChipProps>(function Chip(
-  { variant = "filter", selected = false, count, tone = "neutral", selectionMode = "toggle", showCheck = false, removable = false, onRemove, onPress, leadingIcon, disabled, children, style, accessibilityState, ...rest },
+  { variant = "filter", selected: selectedProp = false, count, tone = "neutral", selectionMode: selectionModeProp = "toggle", showCheck = false, removable = false, onRemove, onPress, leadingIcon, disabled, children, value: valueProp, style, accessibilityState, ...rest },
   ref,
 ) {
   const t = useRefy();
+  // Dentro de um ChipGroup quem decide a seleção e o papel é o grupo, como na web.
+  const group = useContext(ChipGroupContext);
+  const value = valueProp ?? (typeof children === "string" ? children : undefined);
+  const inGroup = group !== null && value !== undefined;
+  const selected = inGroup ? group.isSelected(value) : selectedProp;
+  const selectionMode = inGroup ? (group.mode === "single" ? "radio" : "toggle") : selectionModeProp;
   const selection = variant === "selection";
   const height = selection ? t.pick<number>("--selection-chip-height", 26) : t.pick<number>("--chip-height", 30);
   const fontSize = selection ? t.pick<number>("--text-xs", 12) : t.pick<number>("--text-sm", 13);
@@ -54,7 +70,7 @@ export const Chip = forwardRef<ViewType, ChipProps>(function Chip(
       accessibilityLabel={typeof children === "string" ? (typeof count === "number" ? `${children}, ${count}` : children) : undefined}
       disabled={disabled}
       hitSlop={hitSlopFor(height)}
-      onPress={(event) => { onPress?.(event); if (removable) onRemove?.(); }}
+      onPress={(event) => { onPress?.(event); if (inGroup && !event.isDefaultPrevented?.()) group.select(value); if (removable) onRemove?.(); }}
       {...rest}
       style={(state) => {
         const c = colors(t, tone, selected, selection, !disabled && state.pressed);
@@ -98,3 +114,33 @@ export const Chip = forwardRef<ViewType, ChipProps>(function Chip(
     </Pressable>
   );
 });
+
+export interface ChipGroupProps extends ChipGroupCoreProps {
+  style?: StyleProp<ViewStyle>;
+}
+
+/** Fileira de Chips com um rótulo: `single` é um grupo de rádio, `multiple` um grupo de alternâncias. */
+export function ChipGroup({ label, mode = "single", value, defaultValue, onChange, hideLabel = false, children, style }: ChipGroupProps) {
+  const t = useRefy();
+  const [internal, setInternal] = useState(() => asList(defaultValue));
+  const selected = value !== undefined ? asList(value) : internal;
+  const commit = (next: string[]) => {
+    if (value === undefined) setInternal(next);
+    onChange?.(mode === "single" ? (next[0] ?? "") : next);
+  };
+  const select = (chip: string) => {
+    if (mode === "single") { if (selected[0] !== chip) commit([chip]); }
+    else commit(selected.includes(chip) ? selected.filter((item) => item !== chip) : [...selected, chip]);
+  };
+  const name = typeof label === "string" ? label : undefined;
+  return (
+    <View style={[{ gap: t.pick<number>("--field-label-gap", 6) }, style]}>
+      {!hideLabel && <FieldLabel>{label as ReactNode}</FieldLabel>}
+      <View accessibilityRole={mode === "single" ? "radiogroup" : undefined} accessibilityLabel={name} style={{ flexDirection: "row", flexWrap: "wrap", gap: t.pick<number>("--space-2", 8) }}>
+        <ChipGroupContext.Provider value={{ mode, isSelected: (chip) => selected.includes(chip), select }}>
+          {children}
+        </ChipGroupContext.Provider>
+      </View>
+    </View>
+  );
+}

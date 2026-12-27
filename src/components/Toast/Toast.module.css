@@ -162,8 +162,12 @@
 }
 
 .toast[data-motion-state="closing"] { animation: toast-out var(--motion-context-exit-duration) var(--motion-ease-exit) both; pointer-events: none; }
-.top_right .toast { animation-name: toast-top-in; }
-.top_right .toast[data-motion-state="closing"] { animation-name: toast-top-out; }
+.top_right .toast,
+.top_center .toast,
+.toast[data-from-top] { animation-name: toast-top-in; }
+.top_right .toast[data-motion-state="closing"],
+.top_center .toast[data-motion-state="closing"],
+.toast[data-from-top][data-motion-state="closing"] { animation-name: toast-top-out; }
 @keyframes toast-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(8px); } }
 @keyframes toast-top-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes toast-top-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); } }

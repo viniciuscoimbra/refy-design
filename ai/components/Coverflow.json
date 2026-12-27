@@ -102,6 +102,12 @@
           "description": ""
         },
         {
+          "name": "itemWidth",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Width of each card, in px. Default 256 (16rem). Never wider than the space available."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,

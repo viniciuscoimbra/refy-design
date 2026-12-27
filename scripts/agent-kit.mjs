@@ -178,7 +178,7 @@ const catalog = {
       hooks: [...new Set(familyCss(entry.id).flatMap((file) => [...read(file).matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1])))]
         .filter((name) => tokenNames.has(name))
         .sort(),
-      // NATP-02: igual, com-divergencia (seção no DIVERGENCIAS.md) ou so-web.
+      // NATP-02: igual, limite-da-plataforma, com-divergencia (seção no DIVERGENCIAS.md) ou so-web.
       mobile: mobileStatus[entry.id],
       document: `components/${entry.id}.json`,
     };

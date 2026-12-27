@@ -7,7 +7,10 @@ import { useRefy } from "../theme";
 import { baseText, hitSlopFor } from "../primitives";
 import { FieldShell, surfaceStyle } from "./Field";
 
-export interface TagsInputProps extends TagsInputCoreProps, Omit<ViewProps, "children"> {}
+export interface TagsInputProps extends TagsInputCoreProps, Omit<ViewProps, "children"> {
+  /** Most characters the field accepts, as on the web. */
+  maxLength?: number;
+}
 
 const SPLIT = /[,\n]/;
 
@@ -16,7 +19,7 @@ const SPLIT = /[,\n]/;
  * deleting in the empty field marks the last tag and, again, removes it. Each tag has "Remover x";
  * screen readers hear "x adicionada" and "x removida".
  */
-export function TagsInput({ label, hideLabel = false, value: valueProp, defaultValue = [], onChange, placeholder, max, allowDuplicates = false, validate, suggestions, hint, error, disabled = false, style, ...rest }: TagsInputProps) {
+export function TagsInput({ label, hideLabel = false, value: valueProp, defaultValue = [], onChange, placeholder, max, allowDuplicates = false, validate, suggestions, hint, error, disabled = false, maxLength, style, ...rest }: TagsInputProps) {
   const t = useRefy();
   const labelId = useId();
   const [inner, setInner] = useState<string[]>(defaultValue);
@@ -102,6 +105,7 @@ export function TagsInput({ label, hideLabel = false, value: valueProp, defaultV
             accessibilityLabelledBy={hideLabel ? undefined : labelId}
             accessibilityState={{ disabled }}
             editable={!disabled}
+            maxLength={maxLength}
             value={draft}
             placeholder={tags.length ? undefined : placeholder}
             placeholderTextColor={t.pick<string>("--ink-4")}

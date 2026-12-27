@@ -7,7 +7,7 @@ import { useRefy } from "../theme";
 import type { RefyContext } from "../theme";
 import { baseText } from "../primitives";
 
-export function FieldLabel({ children, nativeID }: { children: ReactNode; nativeID?: string }) {
+export function FieldLabel({ children, nativeID }: { children?: ReactNode; nativeID?: string }) {
   const t = useRefy();
   const size = t.pick<number>("--field-label-size", "--text-eyebrow");
   return (

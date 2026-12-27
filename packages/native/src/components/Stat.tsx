@@ -8,8 +8,6 @@ import { baseText, renderText } from "../primitives";
 export type { StatDelta, StatDeltaSentiment, StatSize, StatTrend };
 export interface StatProps extends StatCoreProps, Omit<ViewProps, "children"> {}
 export interface StatGroupProps extends StatGroupCoreProps, Omit<ViewProps, "children"> {
-  /** Largura mínima do tile; a web usa minmax(180px, 1fr). */
-  minTileWidth?: number;
 }
 
 const trendPath: Record<StatTrend, string> = { up: "M7 17 17 7M8 7h9v9", down: "M7 7l10 10M17 8v9H8" };

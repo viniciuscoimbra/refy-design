@@ -8,7 +8,12 @@ import { hitSlopFor } from "../primitives";
 import { FieldShell, surfaceStyle } from "./Field";
 
 export type { NumberInputSize };
-export interface NumberInputProps extends NumberInputCoreProps, Omit<ViewProps, "children"> {}
+export interface NumberInputProps extends NumberInputCoreProps, Omit<ViewProps, "children"> {
+  /** Text shown while the field is empty, as on the web. */
+  placeholder?: string;
+  /** Most characters the field accepts, as on the web. */
+  maxLength?: number;
+}
 
 const HOLD_DELAY = 400;
 const HOLD_EVERY = 70;
@@ -26,7 +31,7 @@ export function parseNumber(text: string): number | null {
  * Quantidade com − e +. No leitor de tela é um ajustável: deslizar para cima e para baixo muda
  * um passo. Segurar o botão repete até o limite. Texto no formato pt-BR (vírgula decimal).
  */
-export function NumberInput({ label, hideLabel = false, value: valueProp, defaultValue = null, onChange, min, max, step = 1, formatOptions, hint, error, disabled = false, readOnly = false, size = "md", style, ...rest }: NumberInputProps) {
+export function NumberInput({ label, hideLabel = false, value: valueProp, defaultValue = null, onChange, min, max, step = 1, formatOptions, hint, error, disabled = false, readOnly = false, size = "md", placeholder, maxLength, style, ...rest }: NumberInputProps) {
   const t = useRefy();
   const labelId = useId();
   const [inner, setInner] = useState<number | null>(defaultValue);
@@ -110,6 +115,9 @@ export function NumberInput({ label, hideLabel = false, value: valueProp, defaul
             onAccessibilityAction={(event) => stepBy(event.nativeEvent.actionName === "increment" ? 1 : -1)}
             accessibilityState={{ disabled }}
             editable={!locked}
+            placeholder={placeholder}
+            placeholderTextColor={t.pick<string>("--ink-4")}
+            maxLength={maxLength}
             hitSlop={hitSlopFor(innerH, size === "sm" ? 40 : 56)}
             keyboardType={precision > 0 ? "decimal-pad" : "number-pad"}
             value={draft ?? (value === null ? "" : format(value))}

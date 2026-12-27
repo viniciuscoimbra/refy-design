@@ -10,10 +10,7 @@ import { GlassFill, useMaterial } from "../material";
 import { useNativeFlush } from "../nativeFlush";
 
 export type { ToastData, ToastTone };
-export interface ToastProps extends ToastCoreProps, Omit<ViewProps, "children" | "id"> {
-  /** Interno da região: o toast de cima entra de cima. */
-  fromTop?: boolean;
-}
+export interface ToastProps extends ToastCoreProps, Omit<ViewProps, "children" | "id"> {}
 export interface ToastRegionProps extends ToastRegionCoreProps, Omit<ViewProps, "children"> {}
 
 function ToneIcon({ tone, color }: { tone: Exclude<ToastTone, "default">; color: string }) {

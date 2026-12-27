@@ -138,4 +138,6 @@ export interface Matrix2x2CoreProps {
   onPointClick?: (point: MatrixPoint | null) => void;
   /** Writes each point's `label` beside it, so the matrix reads without a separate list. Points past 70% of the width get the name on their left. Default false: the name only goes to the tooltip and screen readers. */
   showLabels?: boolean;
+  /** Height of the matrix area, in px. Default 460. On the web it is the minimum height: long quadrant labels can make it taller. */
+  height?: number;
 }

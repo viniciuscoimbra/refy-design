@@ -55,6 +55,9 @@ for (const mode of ["light", "dark"]) {
     // O número do contador vem do CSS (fora do axe): o contraste é conferido aqui, texto pequeno ≥ 4,5.
     const badge = await nav.locator("[data-count]").first().evaluate((el) => { const cs = getComputedStyle(el); return [cs.color, cs.backgroundColor]; });
     expect(contrast(badge[0], badge[1])).toBeGreaterThanOrEqual(4.5);
+    // O ícone do item atual fica sobre o indicador: objeto gráfico, ≥ 3 (com --primary-ink dava 1,25 no claro).
+    const indicator = await nav.locator("[aria-current] svg").first().evaluate((svg) => { const pill = svg.parentElement!; return [getComputedStyle(svg).color, getComputedStyle(pill).backgroundColor]; });
+    expect(contrast(indicator[0], indicator[1])).toBeGreaterThanOrEqual(3);
     // Ícone e rótulo sempre visíveis.
     for (const name of ["Home", "Search", "Inbox", "Profile"]) await expect(nav.getByText(name, { exact: true })).toBeVisible();
     // Alvos de toque de 44 px no mínimo.

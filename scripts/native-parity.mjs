@@ -30,6 +30,8 @@ export const PLATFORM_MOBILE = new Map([
   ['onChangeText', 'evento do TextInput; onValueChange nos dois'], ['insets', 'env(safe-area-inset-*)'],
 ]);
 // `appearance` e `locale` não entram: mudam o desenho ou a ordem dos campos, e são API (revisão de 25/12).
+/** Os conjuntos de props exigidas que não contêm outro conjunto da lista: com sobrecarga, a assinatura que exige tudo o que outra exige e mais alguma coisa não muda o mínimo para compilar (RadioGroup da web com e sem `name`). */
+export const minimalSets = (sets) => sets.filter((set) => !sets.some((other) => other.length < set.length && other.every((prop) => set.includes(prop))));
 const SAME_REQUIREMENT = new Map([['aria-label', 'rótulo acessível'], ['accessibilityLabel', 'rótulo acessível']]);
 const platformWeb = (prop) => PLATFORM_WEB.has(prop) || /^(aria-|role$|tabIndex$|on(Key|Mouse|Pointer|Focus|Blur))/.test(prop);
 const platformMobile = (prop) => PLATFORM_MOBILE.has(prop) || /^(accessibility|\w*Style$|style$)/.test(prop);
@@ -43,7 +45,7 @@ export function divergence(doc) {
   // O que cada lado exige para compilar, com o nome de cada lado: tirar `onChangeText` publicaria que o
   // CEP do celular compila sem retorno nenhum (revisão de 25/12, rodada 3). Só `aria-label` e
   // `accessibilityLabel` viram a mesma exigência, a do rótulo acessível.
-  const exige = (sets) => [...new Set(sets.map((set) => set.map((prop) => SAME_REQUIREMENT.get(prop) ?? prop).sort().join('+')))].sort();
+  const exige = (sets) => [...new Set(minimalSets(sets.map((set) => set.map((prop) => SAME_REQUIREMENT.get(prop) ?? prop))).map((set) => [...set].sort().join('+')))].sort();
   const required = doc.requiredDiffer && exige(doc.requiredDiffer.web).join() !== exige(doc.requiredDiffer.mobile).join()
     ? { web: exige(doc.requiredDiffer.web), mobile: exige(doc.requiredDiffer.mobile) } : null;
   const variants = (doc.variantsDiffer ?? []).map(({ when, onlyWeb: web, onlyMobile: mobile, values: vals }) => ({
@@ -51,6 +53,73 @@ export function divergence(doc) {
   })).filter((diff) => diff.onlyWeb.length || diff.onlyMobile.length || diff.values.length);
   if (!onlyWeb.length && !onlyMobile.length && !values.length && !required && !variants.length) return null;
   return { onlyWeb, onlyMobile, values, ...(required ? { required } : {}), ...(variants.length ? { variants } : {}) };
+}
+
+// Limite da plataforma: a diferença existe porque o outro lado não tem o recurso, e não porque a API
+// foi escrita diferente. Sai da dívida, fica listada em `limits` com o motivo, e a família ganha o
+// estado limite-da-plataforma. Só entra aqui o que tem motivo escrito; o resto da régua não muda.
+const FORM = 'validação do <form> do HTML ao enviar; o RN não tem formulário';
+const HTML_VALUE = 'tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto';
+const BUTTON_VALUE = 'valor do <button> enviado com o <form>; o RN não tem formulário';
+const INPUT_ATTR = 'atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois';
+const CSS_TEXT = 'texto de CSS (rem, %, calc) não existe no estilo do RN, que mede em pt';
+const buttonValue = { web: { value: BUTTON_VALUE } };
+const inputAttrs = { web: { value: INPUT_ATTR, defaultValue: INPUT_ATTR, placeholder: INPUT_ATTR, maxLength: INPUT_ATTR } };
+// `values` só cobre os tipos que o motivo explica (`types`); outro tipo a mais na web continua dívida.
+// `required` só cobre a diferença descrita: `extra` são props que a web exige a mais, `swap` troca
+// uma exigência da web pela do celular; depois disso os conjuntos têm de ficar iguais.
+const htmlValue = { reason: HTML_VALUE, types: ['number', 'array'] };
+const cssText = { reason: CSS_TEXT, types: ['string'] };
+export const PLATFORM_LIMITS = {
+  '*': { web: { required: FORM, minLength: FORM }, values: { value: htmlValue, defaultValue: htmlValue } },
+  Button: buttonValue, IconButton: buttonValue, OAuthButton: buttonValue, GoogleButton: buttonValue, Fab: buttonValue,
+  Checkbox: inputAttrs, Switch: inputAttrs,
+  Select: { web: { children: '<option> e <optgroup> do <select>; o RN só tem options' }, required: { swap: { children: 'options' }, reason: 'os filhos <option> são a forma da web de passar as opções; no celular é options' } },
+  RadioGroup: { required: { extra: ['name'], reason: 'name agrupa os rádios do <form> do HTML e dá nome ao campo no envio; o RN não tem formulário' } },
+  RichTextEditor: { mobile: { maxLength: 'o editor da web é contenteditable, que não tem maxLength' } },
+  LinkCard: { mobile: { disabled: 'o cartão da web é um link (<a>), e link do HTML não tem disabled' } },
+  Marker: { mobile: { disabled: 'disabled do Text do RN; o <mark> do HTML não tem' } },
+  Video: { web: { captions: 'legenda em <track> do <video>; no celular o player é do app (renderVideo)' } },
+  Menu: { mobile: { scrim: 'véu da folha modal do celular; o menu da web é um popover sem véu' } },
+  Tooltip: { web: { delayMs: 'espera do hover; o celular abre no toque longo', shortcut: 'atalho de teclado; o celular não tem teclado físico' } },
+  Drawer: { values: { width: cssText } },
+  Table: { values: { minTableWidth: cssText } },
+  Trace: { mobile: { codeBlockProps: 'copiar e realçar que o app injeta no CodeBlock do celular (copyToClipboard, highlight), como no CodeBlock' } },
+};
+
+/** A diferença de exigência é só a que o limite descreve: tirada a `extra` e feita a `swap`, os conjuntos batem. */
+export function requiredExplained(required, rule) {
+  const norm = (set) => set.split('+').filter((prop) => prop && !(rule.extra ?? []).includes(prop)).map((prop) => rule.swap?.[prop] ?? prop);
+  const key = (sets) => [...new Set(sets.map((set) => [...new Set(norm(set))].sort().join('+')))].sort().join('|');
+  return key(required.web) === key(required.mobile);
+}
+
+/** Separa da diferença de um componente o que é limite da plataforma, com o motivo. */
+export function splitLimits(name, diff) {
+  if (!diff) return { debt: null, limits: [] };
+  const own = PLATFORM_LIMITS[name] ?? {};
+  const all = PLATFORM_LIMITS['*'];
+  const reason = (kind, key) => own[kind]?.[key] ?? all[kind]?.[key];
+  const limits = [];
+  const keep = (side, kind) => (prop) => {
+    const why = reason(kind, prop);
+    if (!why) return true;
+    limits.push({ side, prop, reason: why });
+    return false;
+  };
+  const onlyWeb = diff.onlyWeb.filter(keep('web', 'web'));
+  const onlyMobile = diff.onlyMobile.filter(keep('mobile', 'mobile'));
+  const values = diff.values.filter((value) => {
+    const rule = !value.onlyMobile.length && reason('values', value.name);
+    if (!rule || !value.onlyWeb.every((type) => rule.types.includes(type))) return true;
+    limits.push({ side: 'web', prop: value.name, values: value.onlyWeb, reason: rule.reason });
+    return false;
+  });
+  let required = diff.required;
+  if (required && own.required && requiredExplained(required, own.required)) { limits.push({ side: 'both', prop: 'required', reason: own.required.reason, ...required }); required = undefined; }
+  const debt = onlyWeb.length || onlyMobile.length || values.length || required || diff.variants?.length
+    ? { onlyWeb, onlyMobile, values, ...(required ? { required } : {}), ...(diff.variants?.length ? { variants: diff.variants } : {}) } : null;
+  return { debt, limits };
 }
 
 /**
@@ -66,25 +135,28 @@ export function familyDivergence({ id, publicName, members = [] }, native, docs)
   const components = [...new Set([id, publicName, ...members])].filter((name) => /^[A-Z]/.test(name) && /[a-z]/.test(name) && (name !== id || native.has(id) || name === publicName || members.includes(id)));
   if (!components.some((name) => native.has(name))) return undefined;
   const missing = components.filter((name) => !native.has(name));
-  const byMember = Object.fromEntries(components.filter((name) => native.has(name))
+  const byMember = components.filter((name) => native.has(name))
     .map((name) => {
       // Ficha ausente passaria por igual; o gerador para em vez de contar errado.
       if (!docs[name]) throw new Error(`${name} existe no mobile e não tem ficha em nativeDocs.json; rode node scripts/native-components.mjs`);
-      return [name, divergence(docs[name])];
-    }).filter(([, diff]) => diff));
-  return missing.length || Object.keys(byMember).length ? { missing, members: byMember } : null;
+      return [name, splitLimits(name, divergence(docs[name]))];
+    });
+  const debts = Object.fromEntries(byMember.filter(([, { debt }]) => debt).map(([name, { debt }]) => [name, debt]));
+  const limits = Object.fromEntries(byMember.filter(([, { limits: found }]) => found.length).map(([name, { limits: found }]) => [name, found]));
+  if (missing.length || Object.keys(debts).length) return { missing, members: debts, ...(Object.keys(limits).length ? { limits } : {}) };
+  return Object.keys(limits).length ? { missing: [], members: {}, limits } : null;
 }
 
 export function parity(components, nativeNames, docs) {
   const native = new Set(nativeNames);
   return Object.fromEntries(components.map((component) => {
     const diff = familyDivergence(component, native, docs);
-    return [component.id, diff === undefined ? 'so-web' : diff ? 'com-divergencia' : 'igual'];
+    return [component.id, diff === undefined ? 'so-web' : !diff ? 'igual' : diff.missing.length || Object.keys(diff.members).length ? 'com-divergencia' : 'limite-da-plataforma'];
   }));
 }
 
 export function summary(map) {
-  const counts = { igual: 0, 'com-divergencia': 0, 'so-web': 0 };
+  const counts = { igual: 0, 'limite-da-plataforma': 0, 'com-divergencia': 0, 'so-web': 0 };
   for (const status of Object.values(map)) counts[status] += 1;
   return counts;
 }
@@ -119,9 +191,12 @@ function build() {
   const withMembers = components.map(({ id, publicName }) => ({ id, publicName, members: membersOf(id, modules) }));
   const families = parity(withMembers, nativeNames, docs);
   const native = new Set(nativeNames);
-  const divergences = Object.fromEntries(withMembers.filter(({ id }) => families[id] === 'com-divergencia')
+  const diffs = Object.fromEntries(withMembers.filter(({ id }) => ['com-divergencia', 'limite-da-plataforma'].includes(families[id]))
     .map((component) => [component.id, familyDivergence(component, native, docs)]));
-  return { about: 'Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); com-divergencia: um componente da família falta no mobile, ou uma prop ou um valor só um lado aceita, listado em divergences; so-web: não existe no mobile.', mobileVersion, summary: summary(families), families, divergences };
+  const divergences = Object.fromEntries(Object.entries(diffs).filter(([id]) => families[id] === 'com-divergencia')
+    .map(([id, { limits: _limits, ...diff }]) => [id, diff]));
+  const limits = Object.fromEntries(Object.entries(diffs).filter(([, diff]) => diff.limits).map(([id, diff]) => [id, diff.limits]));
+  return { about: 'Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); limite-da-plataforma: o que difere existe porque o outro lado não tem o recurso (formulário do HTML, texto de CSS, teclado), listado em limits com o motivo; com-divergencia: um componente da família falta no mobile, ou uma prop, um valor ou uma exigência difere sem ser limite, listado em divergences; so-web: não existe no mobile.', mobileVersion, summary: summary(families), families, divergences, limits };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { divergence, familyDivergence, membersOf, parity, summary } from '../scripts/native-parity.mjs';
+import { divergence, splitLimits, familyDivergence, membersOf, parity, summary } from '../scripts/native-parity.mjs';
 
 const doc = (props, onlyWeb = [], valuesDiffer = []) => ({ props: props.map(([name, onlyMobile, deprecated]) => ({ name, onlyMobile, ...(deprecated ? { deprecated } : {}) })), onlyWeb, valuesDiffer });
 
@@ -43,6 +43,9 @@ test('exigência diferente e variante diferente contam; exigência de plataforma
   // Rodada 3: tirar onChangeText publicaria que o CEP do celular compila sem retorno nenhum.
   const postal = { ...doc([]), requiredDiffer: { web: [['lookup']], mobile: [['lookup', 'onChangeText'], ['lookup', 'onValueChange']] } };
   assert.deepEqual(divergence(postal).required, { web: ['lookup'], mobile: ['lookup+onChangeText', 'lookup+onValueChange'] });
+  // Lote 6: a assinatura que exige mais do que outra não muda o mínimo para compilar (RadioGroup da web).
+  const twoSignatures = { ...doc([]), requiredDiffer: { web: [['name', 'options'], ['options']], mobile: [['options']] } };
+  assert.equal(divergence(twoSignatures), null);
   const chart = { ...doc([]), variantsDiffer: [{ when: 'type="area"', onlyWeb: ['areaFill'], onlyMobile: [], values: [] }] };
   assert.deepEqual(divergence(chart).variants, [{ when: 'type="area"', onlyWeb: ['areaFill'], onlyMobile: [], values: [] }]);
 });
@@ -63,8 +66,12 @@ test('o gerador lê interseção, herdada que carrega dado, obrigatórias e vari
   // O celular também aceita o texto do CSS desde o lote 5, então o aspectRatio deixa de diferir.
   assert.equal(values('PropertyMedia', 'aspectRatio'), undefined);
   assert.ok(values('Input', 'value').onlyWeb.includes('number'));
-  assert.ok(docs.Label.requiredDiffer);
-  assert.ok(docs.PostalCodeInput.requiredDiffer);
+  // Lote 6: Label sem filhos compila nos dois; o CEP do celular aceita os dois nomes e ainda exige um
+  // retorno, e o Select da web exige filhos ou options.
+  assert.equal(docs.Label.requiredDiffer, undefined);
+  assert.deepEqual(docs.PostalCodeInput.requiredDiffer.mobile, [['lookup', 'onAddressFound', 'onChangeText', 'value']]);
+  // Select da web como na 1.35.0: exige os filhos <option>.
+  assert.deepEqual(docs.Select.requiredDiffer.web, [['children']]);
   assert.ok(docs.D3Chart.variantsDiffer.some((diff) => diff.when === 'type="area"' && diff.onlyWeb.includes('areaFill')));
   // Rodada 3: herdada que carrega dado e só um lado aceita; a genérica de todo elemento do DOM não conta.
   assert.ok(docs.Checkbox.onlyWeb.includes('value'));
@@ -73,10 +80,9 @@ test('o gerador lê interseção, herdada que carrega dado, obrigatórias e vari
   assert.ok(docs.Select.onlyWeb.includes('children'));
   assert.ok(values('Select', 'value').onlyWeb.includes('array'));
   // Rodada 4: defaultValue do campo com value próprio, minLength e required, alias local e sobrecarga.
-  assert.ok(docs.Select.onlyWeb.includes('defaultValue') && docs.Checkbox.onlyWeb.includes('defaultValue'));
+  assert.ok(!docs.Select.onlyWeb.includes('defaultValue') && docs.Checkbox.onlyWeb.includes('defaultValue'));
   assert.ok(docs.Combobox.onlyWeb.includes('minLength') && docs.Combobox.onlyWeb.includes('required'));
   assert.ok(JSON.parse(readFileSync('src/pages/RefySitePage/nativeComponents.json', 'utf8')).includes('ActivityTimeline'));
-  assert.deepEqual(docs.PostalCodeInput.requiredDiffer.mobile, [['lookup', 'onAddressFound', 'onChangeText', 'value']]);
   // defaultValue genérico do DOM não conta no QRCode, cujo value não é de formulário.
   assert.ok(!docs.QRCode.onlyWeb.includes('defaultValue'));
 });
@@ -100,7 +106,37 @@ test('família sem export nativo é so-web; com divergência real é com-diverge
   const docs = { Select: doc([['options', true]]), Badge: doc([['style', true]], ['className']) };
   const map = parity([{ id: 'Select', publicName: 'Select' }, { id: 'Badge', publicName: 'Badge' }, { id: 'Command', publicName: 'Command' }], ['Select', 'Badge'], docs);
   assert.deepEqual(map, { Select: 'com-divergencia', Badge: 'igual', Command: 'so-web' });
-  assert.deepEqual(summary(map), { igual: 1, 'com-divergencia': 1, 'so-web': 1 });
+  assert.deepEqual(summary(map), { igual: 1, 'limite-da-plataforma': 0, 'com-divergencia': 1, 'so-web': 1 });
+});
+
+// Lote 6: o que existe de um lado porque o outro não tem o recurso sai da dívida com o motivo escrito;
+// o que sobra continua contando.
+test('limite da plataforma sai da dívida com motivo, e o resto continua divergente', () => {
+  const input = doc([], ['required', 'minLength'], [{ name: 'value', onlyWeb: ['number'], onlyMobile: [] }]);
+  assert.equal(parity([{ id: 'Input', publicName: 'Input' }], ['Input'], { Input: input }).Input, 'limite-da-plataforma');
+  const limited = familyDivergence({ id: 'Input', publicName: 'Input' }, new Set(['Input']), { Input: input });
+  assert.deepEqual(limited.members, {});
+  assert.deepEqual(limited.limits.Input.map(({ prop }) => prop), ['required', 'minLength', 'value']);
+  assert.ok(limited.limits.Input.every(({ reason }) => reason.length > 20));
+  const button = doc([], ['appearance', 'value']);
+  const mixed = familyDivergence({ id: 'Button', publicName: 'Button' }, new Set(['Button']), { Button: button });
+  assert.deepEqual(mixed.members.Button.onlyWeb, ['appearance']);
+  assert.deepEqual(mixed.limits.Button.map(({ prop }) => prop), ['value']);
+  assert.equal(parity([{ id: 'Button', publicName: 'Button' }], ['Button'], { Button: button }).Button, 'com-divergencia');
+  // Valor que o celular aceita e a web não, ou prop sem motivo escrito, não vira limite.
+  const other = doc([], ['appearance'], [{ name: 'value', onlyWeb: ['number'], onlyMobile: ['boolean'] }]);
+  assert.equal(splitLimits('Input', divergence(other)).debt.values.length, 1);
+  // O limite cobre só o tipo e a exigência que o motivo explica (revisão de 27/12).
+  const text = doc([], [], [{ name: 'value', onlyWeb: ['number', 'string'], onlyMobile: [] }]);
+  assert.equal(splitLimits('Input', divergence(text)).debt.values.length, 1);
+  const radio = { ...doc([]), requiredDiffer: { web: [['name', 'options']], mobile: [['options']] } };
+  assert.equal(splitLimits('RadioGroup', divergence(radio)).debt, null);
+  const radioMore = { ...doc([]), requiredDiffer: { web: [['label', 'name', 'options']], mobile: [['options']] } };
+  assert.ok(splitLimits('RadioGroup', divergence(radioMore)).debt.required);
+  const select = { ...doc([]), requiredDiffer: { web: [['children']], mobile: [['options']] } };
+  assert.equal(splitLimits('Select', divergence(select)).debt, null);
+  const selectNone = { ...doc([]), requiredDiffer: { web: [[]], mobile: [['options']] } };
+  assert.ok(splitLimits('Select', divergence(selectNone)).debt.required);
 });
 
 test('catálogo e relatório dizem o mesmo para cada família', () => {

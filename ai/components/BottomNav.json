@@ -317,6 +317,10 @@
       "fallback": "var(--primary-container)"
     },
     {
+      "name": "--bottom-nav-indicator-ink",
+      "fallback": "var(--on-primary-container)"
+    },
+    {
       "name": "--bottom-nav-item-active-color",
       "fallback": "var(--ink-1)"
     },

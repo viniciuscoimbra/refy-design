@@ -91,6 +91,12 @@
           "description": "Writes each point's `label` beside it. Points past 70% of the width get the name on their left."
         },
         {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Height of the matrix area, in px. Default 460. On the web it is the minimum height: long quadrant labels can make it taller."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,

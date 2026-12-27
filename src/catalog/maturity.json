@@ -671,19 +671,19 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
+        "tests/curated-bottomnav-overflow.spec.ts:101",
         "tests/curated-bottomnav-overflow.spec.ts:42",
-        "tests/curated-bottomnav-overflow.spec.ts:79",
-        "tests/curated-bottomnav-overflow.spec.ts:98"
+        "tests/curated-bottomnav-overflow.spec.ts:82"
       ]
     },
     "OverflowList": {
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/curated-bottomnav-overflow.spec.ts:124",
-        "tests/curated-bottomnav-overflow.spec.ts:164",
-        "tests/curated-bottomnav-overflow.spec.ts:188",
-        "tests/curated-bottomnav-overflow.spec.ts:209"
+        "tests/curated-bottomnav-overflow.spec.ts:127",
+        "tests/curated-bottomnav-overflow.spec.ts:167",
+        "tests/curated-bottomnav-overflow.spec.ts:191",
+        "tests/curated-bottomnav-overflow.spec.ts:212"
       ]
     },
     "InstallmentPicker": {

@@ -12,7 +12,7 @@ export type { StatSize, StatTrend, StatDeltaSentiment, StatDelta, StatCoreProps,
 export type { ScrollAreaCoreProps } from "./scroll-area";
 export type { InputCoreProps } from "./input";
 export type { TextareaCoreProps } from "./textarea";
-export type { SelectCoreProps } from "./select";
+export type { SelectCoreProps, SelectOption } from "./select";
 export type { SettingRowCoreProps, SettingRowGroupCoreProps } from "./setting-row";
 export type { ChoiceCardMode, ChoiceCardGroupCoreProps, ChoiceCardCoreProps } from "./choice-card";
 export type { SegmentedOption, SegmentedCoreProps } from "./segmented";
@@ -21,7 +21,7 @@ export type { WizardStep, WizardStepperCoreProps } from "./wizard-stepper";
 export type { ModalCoreProps } from "./modal";
 export type { ToastTone, ToastData, ToastCoreProps, ToastRegionCoreProps } from "./toast";
 export type { OAuthProvider, OAuthButtonCoreProps } from "./oauth-button";
-export type { ChipTone, ChipSelectionMode, ChipCoreProps } from "./chip";
+export type { ChipTone, ChipSelectionMode, ChipCoreProps, ChipGroupMode, ChipGroupCoreProps } from "./chip";
 export type { IconButtonVariant, IconButtonSize, IconButtonCoreProps } from "./icon-button";
 export type { AvatarSize, AvatarShape, AvatarCoreProps } from "./avatar";
 export type { FabSize, FabVariant, FabPlacement, FabCoreProps } from "./fab";

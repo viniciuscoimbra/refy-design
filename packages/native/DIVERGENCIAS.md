@@ -21,9 +21,29 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 | Fundo de token com `linear-gradient(...)` (ex.: `--button-primary-background`) | `experimental_backgroundImage` com a mesma string, em Button, IconButton e Fab | `backgroundColor` não aceita degradê; antes deste ajuste o botão primário de um tema com degradê ficava transparente |
 | `.md svg { width: 16px }` e `color` herdado pelo ícone | `useIconStyle()` devolve tamanho e cor que o componente decidiu | O RN não herda cor nem seleciona o filho por CSS. O ícone do app lê o contexto |
 
+## Limite da plataforma
+
+A régua de paridade (`scripts/native-parity.mjs`) separa da dívida o que difere porque um lado não tem o recurso. A família fica `limite-da-plataforma` no catálogo, e cada diferença vai para `limits` em `src/catalog/native-parity.json`, com o motivo. Só sai da dívida o que está em `PLATFORM_LIMITS`, com motivo escrito; prop ou valor sem motivo continua contando como divergência.
+
+| O que difere | Onde | Motivo |
+|---|---|---|
+| `required` e `minLength` | campos da web | Validação do `<form>` do HTML ao enviar; o RN não tem formulário |
+| `value` e `defaultValue` número ou lista | campos da web | Tipo do atributo `value` do HTML; no RN o valor é texto |
+| `value` | Button, IconButton, OAuthButton, GoogleButton, Fab | Valor do `<button>` enviado com o `<form>` |
+| `value`, `defaultValue`, `placeholder`, `maxLength` | Checkbox, Switch | Atributos do `<input>` que a caixa de marcar não usa |
+| filhos `<option>` | Select | `<option>` e `<optgroup>` do `<select>`; o celular recebe `options` |
+| `name` obrigatório | RadioGroup da web | Agrupa os rádios do `<form>` e dá nome ao campo no envio; o RN não tem formulário |
+| `maxLength` | RichTextEditor do celular | O editor da web é `contenteditable`, sem `maxLength` |
+| `disabled` | LinkCard e Marker do celular | `<a>` e `<mark>` do HTML não têm `disabled` |
+| `captions` | Video da web | Legenda em `<track>`; no celular o player é do app (`renderVideo`) |
+| `scrim` | Menu do celular | Véu da folha modal; o menu da web é um popover sem véu |
+| `delayMs` e `shortcut` | Tooltip da web | Espera do hover e atalho de teclado; o celular abre no toque longo |
+| texto em `width` e `minTableWidth` | Drawer e Table da web | Texto de CSS (rem, %, calc) não existe no estilo do RN |
+| `codeBlockProps` | Trace do celular | Copiar e realçar que o app injeta no CodeBlock do celular |
+
 ## Por componente
 
-**Select.** `label`, `hint`, `error`, `block`, `placeholder` e `onValueChange` são os mesmos nos dois. A web recebe `<option>` como filhos; o nativo recebe `options`, porque o RN não tem `<select>`, e abre a lista numa folha modal que sobe de baixo enquanto o véu esmaece (no tema de vidro a folha é vidro). O `placeholder` da web é uma primeira opção vazia: na escolha única, escolhê-la limpa o valor; com `multiple`, `onValueChange` recebe o valor da primeira opção marcada na ordem da lista, ou texto vazio se nenhuma estiver marcada; no celular ele fica fora da lista, que só tem `options`.
+**Select.** `label`, `hint`, `error`, `block`, `placeholder` e `onValueChange` são os mesmos nos dois. A web recebe `<option>` como filhos; o nativo recebe `options`, porque o RN não tem `<select>`, e abre a lista numa folha modal que sobe de baixo enquanto o véu esmaece (no tema de vidro a folha é vidro). O `placeholder` da web é uma primeira opção vazia: na escolha única, escolhê-la limpa o valor; com `multiple`, `onValueChange` recebe o valor da primeira opção marcada na ordem da lista, ou texto vazio se nenhuma estiver marcada; no celular ele fica fora da lista, que só tem `options`. Diferença que sobra: `options` ainda não existe na web; com sobrecarga ou com `children` opcional, o tipo de quem já usa quebrava (revisão de 27/12). `defaultValue` guarda a escolha sem `value` nos dois. `required`, os valores número e lista de `value` e os filhos `<option>` são do `<select>` do HTML e ficam só na web.
 
 **SettingRow.** `href`, `target`, `rel` e `onClick` saem; entram `onPress` e `switchProps` (o `Switch` do sistema). Navegação no app é do roteador, não de link.
 
@@ -37,9 +57,9 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **Modal.** Usa o `Modal` do RN: o botão voltar do Android fecha, e o título é anunciado ao abrir. O desfoque do scrim (`backdrop-filter`) não existe no RN.
 
-**Toast e ToastRegion.** Não há popover nem top layer: a região é `position: absolute` e deve ser montada uma vez na raiz do app. A área segura entra por `style`, porque o Refy não depende de `react-native-safe-area-context`. Segurar o dedo pausa o tempo, no lugar do hover. Com leitor de tela ligado o toast não some sozinho; na web ele some depois de `duration`.
+**Toast e ToastRegion.** Não há popover nem top layer: a região é `position: absolute` e deve ser montada uma vez na raiz do app. A área segura entra por `style`, porque o Refy não depende de `react-native-safe-area-context`. Segurar o dedo pausa o tempo, no lugar do hover. Com leitor de tela ligado o toast não some sozinho; na web ele some depois de `duration`. `fromTop` existe nos dois: a região de cima o passa, e o toast solto entra por cima.
 
-**Chip.** `aria-pressed` vira `accessibilityRole="togglebutton"` com `selected`; em `selectionMode="radio"`, papel `radio` com `checked`. O check aparece sem a animação de giro e largura. Sem `translateY` de hover.
+**Chip.** `aria-pressed` vira `accessibilityRole="togglebutton"` com `selected`; em `selectionMode="radio"`, papel `radio` com `checked`. `ChipGroup` existe nos dois, com o mesmo `value` por chip: `single` é um `radiogroup` nomeado pelo rótulo, `multiple` alterna cada chip; sem setas, porque o leitor de tela percorre chip a chip. O check aparece sem a animação de giro e largura. Sem `translateY` de hover.
 
 **IconButton.** O nome acessível obrigatório é `accessibilityLabel` (na web, `aria-label`). Os tamanhos de 28, 32 e 36 pt ganham `hitSlop` até 44 pt.
 
@@ -55,9 +75,9 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **Checkbox.** O estado sai por `onValueChange(checked)`, como na web; `onCheckedChange` segue aceito na 1.x e, com os dois, só ele roda. `description` também vira `accessibilityHint`. O check aparece sem a animação de escala da web.
 
-**RadioGroup.** `name` e `inputProps` saem: são do formulário HTML. O grupo tem papel `radiogroup` e cada linha papel `radio` com `checked`.
+**RadioGroup.** `name` e `inputProps` saem: são do formulário HTML (na web `name` segue obrigatório). O grupo tem papel `radiogroup` e cada linha papel `radio` com `checked`.
 
-**Label.** É o `FieldLabel` que Input, Textarea e Select já usam, exportado com o nome da web. Sem `htmlFor`: no RN o campo aponta para o rótulo com `accessibilityLabelledBy` e o `nativeID` do Label.
+**Label.** É o `FieldLabel` que Input, Textarea e Select já usam, exportado com o nome da web. Filhos opcionais, como no `<label>`. Sem `htmlFor`: no RN o campo aponta para o rótulo com `accessibilityLabelledBy` e o `nativeID` do Label.
 
 **Divider.** Papel `separator` com `aria-orientation`. O rótulo central só aparece na horizontal, como na web.
 
@@ -79,7 +99,9 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **Marker.** Vai dentro de um `<Text>`. Texto aninhado no RN não aceita padding nem raio, então o realce é só fundo e cor.
 
-**GoogleButton.** É o Button secundário com as cores `--auth-control-*`, como na web. Sem hover; o toque usa `--auth-control-active`.
+**GoogleButton.** É o Button secundário com as cores `--auth-control-*`, como na web. Sem hover; o toque usa `--auth-control-active`. Com `appearance="field"` a marca continua vencendo: só o conteúdo vai para o começo, como na web.
+
+**Button.** `appearance="field"` segue a precedência do `.btn.field` da web: no repouso, fundo, borda e texto de campo, peso regular e conteúdo no começo (o link mantém as cores dele); no toque, que soma hover e aperto, borda e texto do hover do campo, com o fundo da variante. Sucesso e erro vencem nos dois. Sem vidro, como na web.
 
 **AspectRatio.** Igual à web: largura toda e `aspectRatio`.
 
@@ -97,7 +119,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **ActivityItem.** O autor não vira link (`href`, `target`): navegar é do roteador do app. Em largura estreita a web quebra a ação para a linha de baixo por container query; no nativo a ação fica sempre à direita.
 
-**NavCard.** `href`, `target`, `rel` e `onClick` saem; entra `onPress`. O estado de hover (borda da marca, sombra, seta colorida) aparece enquanto o dedo está apertando. `current` anuncia `selected`.
+**NavCard.** `href`, `target`, `rel` e `onClick` saem; entra `onPress`. O estado de hover (borda da marca, sombra, seta colorida) aparece enquanto o dedo está apertando. `current` anuncia `selected`. `eyebrow` e `direction` são os da web: `back` põe a seta à esquerda, `forward` alinha o texto à direita.
 
 **PersonCell.** Igual à web; nome e linha de apoio cortam com reticências numa linha.
 
@@ -107,7 +129,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **StickyBar.** Na web a barra gruda no topo com `position: sticky`; o RN não tem isso. O app monta a barra sobre a lista e liga `visible` pela rolagem; a entrada e a saída são as mesmas (opacidade e deslize). O meta só aparece acima de 720 pt de largura, a mesma regra da web.
 
-**StickyFooter.** Sem `position`: no app o rodapé é montado fora do ScrollView, e isso já o prende embaixo. A área segura entra por `bottomInset`, porque o Refy não depende de `react-native-safe-area-context`; na web é `env(safe-area-inset-bottom)`.
+**StickyFooter.** `sticky` (padrão) é o rodapé montado fora do ScrollView, que já o prende embaixo; `fixed` o põe sobre o pé do pai (`position: absolute`), e a tela deixa o espaço dele, porque o celular não insere o espaçador da web. A área segura entra por `bottomInset`, porque o Refy não depende de `react-native-safe-area-context`; na web é `env(safe-area-inset-bottom)`.
 
 **Camada ancorada (AnchoredLayer).** A web posiciona o painel na top layer do documento; o nativo abre um Modal transparente e mede o gatilho com `measureInWindow`. A conta de posição (virar de lado, encostar na borda) é cópia de `floatingPosition` da web, e o teste de paridade compara as duas em 144 combinações. Escape do teclado vira voltar do Android e o gesto de escape do VoiceOver.
 
@@ -127,7 +149,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **PhoneInput.** O país abre num Menu (a web usa um `select` invisível sobre a bandeira). Teclado de telefone e preenchimento automático do sistema. `onValueChange` e `onChangeText` entregam o número (com os dois, só `onChangeText` roda); com `country="BR"` ele vem com máscara, como na web, e o campo só mostra a máscara quando é controlado por `value` (sem `value`, ele mostra os dígitos digitados). A lista de países e a máscara são cópias da web conferidas no teste de paridade.
 
-**PostalCodeInput.** `onChangeText` recebe o CEP já com máscara 00000-000 e é obrigatória: o celular ainda não tem `onValueChange`. Na web, `onChange` e `onValueChange` são opcionais. Botão embaixo do campo em telas de até 480 pt, como a regra de 30rem da web.
+**PostalCodeInput.** `onChangeText` recebe o CEP já com máscara 00000-000 e é obrigatória: o celular ainda não tem `onValueChange`. Na web, `onChange` e `onValueChange` são opcionais. Igualar quebra quem já usa um dos lados (sobrecarga quebra wrapper tipado com `typeof`), por isso fica para a 2.0. Botão embaixo do campo em telas de até 480 pt, como a regra de 30rem da web.
 
 **HelpField.** Sem hover: o ícone abre a ajuda num Popover no toque. O texto de ajuda vai para o `accessibilityHint` do campo. `htmlFor` fica só na web.
 
@@ -171,7 +193,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **PropertyCard.** `mediaProps` e `actions` usam os tipos nativos do PropertyMedia e do PropertyActionGroup. O `list` vira duas colunas só acima de 768 pt de tela, como a regra de 48rem da web.
 
-**Matrix2x2.** A altura é `height` (padrão 460, a altura mínima da web). Sem hover: o ponto cresce ao pressionar. Os rótulos dos quadrantes ocupam até 44% da largura no lugar de 190 px fixos, para não se cruzarem em 390 pt.
+**Matrix2x2.** A altura é `height` nos dois (padrão 460); na web ela é a altura mínima. Sem hover: o ponto cresce ao pressionar. Os rótulos dos quadrantes ocupam até 44% da largura no lugar de 190 px fixos, para não se cruzarem em 390 pt.
 
 **Table.** A largura da coluna é `width` em pt e `minTableWidth` liga a rolagem lateral; no lugar de `className`, `style`. Os filtros abrem num painel ancorado com opções marcáveis, e a ordem é anunciada como "ordem crescente" ou "ordem decrescente".
 
@@ -179,7 +201,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **SwipeDeck.** Sem atalhos de teclado. O arrasto tem o mesmo limiar da web (72 pt) e fica preso a 140 pt; salvar não tem gesto e some com o cartão encolhendo. O item usa o PropertyCard nativo.
 
-**Coverflow.** Sem teclado (Home, End, setas); no lugar, os botões de anterior e próximo e o toque no cartão vizinho. `itemWidth` em pt (padrão 256, os 16rem da web). Com movimento reduzido, os cartões ficam retos e a troca é instantânea, como na web. `loop` e `autoplay` (web 1.10.0) ainda não existem no nativo: o carrossel do app é finito e só anda pelo toque.
+**Coverflow.** Sem teclado (Home, End, setas); no lugar, os botões de anterior e próximo e o toque no cartão vizinho. `itemWidth` nos dois (padrão 256, os 16rem da web). Com movimento reduzido, os cartões ficam retos e a troca é instantânea, como na web. `loop` e `autoplay` nos dois. No loop a trilha fica parada e cada cartão anda até a sua posição no círculo; quem troca de lado salta, sem cruzar a fila. O arrasto vai até metade do círculo para cada lado. O autoplay pausa com o dedo na tela, com o app em segundo plano, com o leitor de tela ligado (no lugar do foco dentro e do hover da web) e quando `disabled`; o botão de pausa anuncia `checked`, no lugar de `aria-pressed`.
 
 **Questionnaire.** Sem `<form>`: o botão Continuar e o "enviar" do teclado fazem o envio da pergunta.
 
@@ -252,7 +274,7 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 
 **ImageCropper.** Sem canvas no RN: o componente devolve só o recorte em pixels da imagem (`onCropChange`, `onCropComplete`), e o app gera o arquivo com a ferramenta dele (expo-image-manipulator, por exemplo); `cropImage` e `cropImageToDataURL` são só da web. O arraste e a pinça usam `PanResponder`; sem roda do mouse e sem teclado. No lugar do Slider, botões de 44 pt "Diminuir zoom", "Aumentar zoom" e "Recomeçar", com o zoom em texto ao lado. Para o leitor de tela, a moldura é `adjustable`: deslizar para cima e para baixo dá zoom, e as ações "Mover para a esquerda", "para a direita", "para cima", "para baixo" e "Recomeçar" fazem o que as setas e o Home fazem na web; o valor lido e o anúncio por `announceForAccessibility` têm o mesmo resumo da web ("Zoom 140%. Centro a 50% na horizontal e 50% na vertical."), no lugar da região viva. A moldura redonda é um `borderRadius` de metade da largura (com `aspect` diferente de 1 vira cápsula, não elipse). O tamanho natural da imagem vem do `onLoad`. Textos fixos em pt-BR.
 
-**DataGrid.** Edição por toque, sem teclado de planilha: cada célula é um botão de 44 pt que lê coluna, linha, valor e erro ("Preço, linha 2: R$ 189,00"), sem papel de grade, `aria-rowindex` nem tabindex móvel. Tocar em texto ou número abre um campo na própria célula (o Enter do teclado confirma; sair do campo também), a opção abre a lista de rádios numa folha (Modal do refy) e a data abre o Calendar na folha, com Limpar; a caixa alterna no toque com `accessibilityRole="checkbox"`. Ficam de fora a seleção de intervalo (Shift + setas e arrastar), copiar, recortar e colar várias células em TSV, Delete para limpar e Ctrl/Cmd + A. A validação é a mesma (obrigatório, tipo e `validate`): o valor que não serve deixa o campo aberto e o erro vai por `announceForAccessibility` e no `accessibilityHint` do campo, no lugar de `aria-invalid` e da região live. Leitura e formatação dos valores são cópia idêntica da web em `src/pure/gridValues.ts`, conferida no smoke test. Sem `position: sticky` no RN: com `stickyFirstColumn` a primeira coluna fica fora da rolagem lateral e o cabeçalho rola junto com as linhas; sem ela, o cabeçalho fica parado. `maxHeight` só aceita número. Idioma dos números e datas pela prop `locale` (padrão "pt-BR"; na web, o do provider); textos fixos em pt-BR. Ordenar e selecionar linhas seguem a web: o cabeçalho de coluna `sortable` é um botão que lê "Preço, ordenado crescente" e ordena em três toques, a ordem fica guardada por id (editar não faz a linha pular) e `selectable` põe uma caixa de 48 pt no começo de cada linha e uma no cabeçalho, com estado `mixed` quando só parte está marcada. `resizableColumns` fica só na web: no celular a largura vem de `width` e a tabela rola de lado.
+**DataGrid.** Edição por toque, sem teclado de planilha: cada célula é um botão de 44 pt que lê coluna, linha, valor e erro ("Preço, linha 2: R$ 189,00"), sem papel de grade, `aria-rowindex` nem tabindex móvel. Tocar em texto ou número abre um campo na própria célula (o Enter do teclado confirma; sair do campo também), a opção abre a lista de rádios numa folha (Modal do refy) e a data abre o Calendar na folha, com Limpar; a caixa alterna no toque com `accessibilityRole="checkbox"`. Ficam de fora a seleção de intervalo (Shift + setas e arrastar), copiar, recortar e colar várias células em TSV, Delete para limpar e Ctrl/Cmd + A. A validação é a mesma (obrigatório, tipo e `validate`): o valor que não serve deixa o campo aberto e o erro vai por `announceForAccessibility` e no `accessibilityHint` do campo, no lugar de `aria-invalid` e da região live. Leitura e formatação dos valores são cópia idêntica da web em `src/pure/gridValues.ts`, conferida no smoke test. Sem `position: sticky` no RN: com `stickyFirstColumn` a primeira coluna fica fora da rolagem lateral e o cabeçalho rola junto com as linhas; sem ela, o cabeçalho fica parado. `maxHeight` só aceita número. Idioma dos números e datas pela prop `locale` (padrão "pt-BR"; na web, o do provider); textos fixos em pt-BR. Ordenar e selecionar linhas seguem a web: o cabeçalho de coluna `sortable` é um botão que lê "Preço, ordenado crescente" e ordena em três toques, a ordem fica guardada por id (editar não faz a linha pular) e `selectable` põe uma caixa de 48 pt no começo de cada linha e uma no cabeçalho, com estado `mixed` quando só parte está marcada. `resizableColumns` nos dois: no celular, uma alça de 20 pt na borda direita do cabeçalho muda a largura no arrasto e chama `onColumnResize` ao soltar; o leitor de tela a lê como ajustável ("Redimensionar Preço") e aumenta ou diminui de 16 em 16, o passo das setas da web. Limites de 64 a 1200, como na web.
 
 **PropertyPicker.** Sem atalhos de teclado: `shortcut` da propriedade e das opções é ignorado e não aparece. Cada propriedade é um botão de 44 pt ("Status: Em andamento") que abre uma folha (Modal do refy) com o campo de busca e a lista, no lugar do Popover ancorado com combobox e `aria-activedescendant`: as opções são rádios que se tocam, e nas etiquetas são caixas que marcam várias com a folha aberta. A data abre o Calendar na folha, com Limpar. A mudança vai por `announceForAccessibility` ("Prioridade: Alta"), no lugar da região live. No layout vertical o nome ao lado do botão fica fora do leitor de tela, porque o botão já o lê. Idioma da data pela prop `locale` (padrão "pt-BR"; na web, o do provider); textos fixos em pt-BR, e a prioridade sem opções usa os cinco níveis em português.
 

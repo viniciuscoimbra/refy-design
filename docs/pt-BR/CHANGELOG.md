@@ -6,6 +6,32 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.36.0] - 2026-12-27
+
+Celular: `@refy-design/mobile` vai para 1.22.0: `ChipGroup`, `defaultValue` no `Select`, `resizableColumns` no `DataGrid`, `loop` e `autoplay` no `Coverflow` e outras props que a web já tinha, e o ícone do item atual do `BottomNav` fica legível sobre o indicador.
+
+### Adicionado
+
+- `defaultValue` no `Select` do celular: sem `value`, o campo guarda a escolha, como na web.
+- `ChipGroup` no celular, com `value` no `Chip`, igual à web: `single` é um grupo de rádio nomeado pelo rótulo e `multiple` alterna cada chip.
+- No celular, `eyebrow` e `direction` no `NavCard`, `position` no `StickyFooter`, e `placeholder` e `maxLength` em `PasswordInput`, `NumberInput` e `TimePicker` (`maxLength` também no `TagsInput`), as mesmas props da web.
+- Na web, `minTileWidth` no `StatGroup`, `height` no `Matrix2x2` (a altura mínima) e `itemWidth` no `Coverflow`, as mesmas props do celular.
+- `loop` e `autoplay` no `Coverflow` do celular, como na web: o autoplay pausa com o dedo na tela, com o app em segundo plano, com o leitor de tela ligado e quando `disabled`, e tem botão de pausa.
+- `appearance="field"` no `Button`, no `OAuthButton` e no `GoogleButton` do celular, com a mesma precedência da web: cores de campo no repouso, fundo da variante no toque e as cores do Google mantidas.
+- `resizableColumns` e `onColumnResize` no `DataGrid` do celular: uma alça na borda de cada cabeçalho muda a largura no arrasto, e o leitor de tela ajusta de 16 em 16.
+- `fromTop` no `Toast` da web, como no celular: o toast mostrado sozinho no alto entra e sai por cima. A região no centro de cima agora também entra por cima, como a da direita já fazia.
+
+### Alterado
+
+- A paridade com o celular por API passa de 129 para 138 famílias iguais de 191. Das outras 31 que existem nos dois, 28 diferem só por limite da plataforma, listado com o motivo (validação de formulário do HTML, valor em texto de CSS, teclado e hover), e 3 ainda têm diferença própria (`Select`, `PostalCodeInput` e `Charts`); 22 são só da web. O relatório de paridade ganha o estado `limite-da-plataforma` e a lista `limits`; antes desta versão as 40 famílias diferentes contavam todas como dívida.
+- No `Button` da web com `appearance="field"`, as cores de sucesso e erro agora vencem as de campo, no repouso e no hover.
+- O `Label` do celular aceita ficar sem filhos, como o `<label>` da web.
+- Publicação: depois do `promote.mjs preparar`, a suíte Chromium no Linux roda uma vez na árvore pública, não duas. A rodada no Docker antes do PR, a preparação e o CI do PR continuam iguais.
+
+### Corrigido
+
+- `BottomNav`: o ícone do item atual usava `--primary-ink` sobre o indicador, 1,25:1 no tema refy claro e 1,63:1 no cobalto. Agora usa `--on-primary-container` (9,6:1 e 12,2:1), na web e no celular, e o tema pode trocar a cor com `--bottom-nav-indicator-ink`. A validação de tema passa a conferir esse par a 3:1.
+
 ## [1.35.0] - 2026-12-26
 
 Celular: `@refy-design/mobile` vai para 1.21.0: `DecisionActions`, `DecisionDeck`, `ContentCard` e `MediaGallery` chegam com os nomes da web, e o `PropertyMedia` aceita `aspectRatio` em texto do CSS, e o `Button` dá aos ícones 14 px e a cor do rótulo.

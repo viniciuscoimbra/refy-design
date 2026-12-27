@@ -24,4 +24,26 @@ export interface ChipCoreProps {
   onRemove?: () => void;
   leadingIcon?: ReactNode;
   children: ReactNode;
+  /** Value of the chip inside a ChipGroup. Defaults to the text of `children`. */
+  value?: string;
+}
+
+export type ChipGroupMode = "single" | "multiple";
+
+/** Props for the group that gives Chips radio or toggle semantics. */
+export interface ChipGroupCoreProps {
+  /** Visible label of the group, with the field label tokens. */
+  label: ReactNode;
+  /** `single`: one chip at a time, as radios. `multiple`: each chip toggles. Default `single`. */
+  mode?: ChipGroupMode;
+  /** Selected value (`single`) or values (`multiple`), controlled. */
+  value?: string | string[];
+  /** Initial selection in uncontrolled state. */
+  defaultValue?: string | string[];
+  /** Receives the value (`single`) or the list of values (`multiple`). */
+  onChange?: (value: string | string[]) => void;
+  /** Hides the label visually; it keeps naming the group. */
+  hideLabel?: boolean;
+  /** Chips with `value` (or plain text children). */
+  children: ReactNode;
 }

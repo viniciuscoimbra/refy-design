@@ -12,4 +12,8 @@ export interface NavCardCoreProps {
   current?: boolean;
   variant?: "solid" | "dashed";
   showChevron?: boolean;
+  /** Short label above the title (e.g. "Next", "Previous"). */
+  eyebrow?: ReactNode;
+  /** `back` points the chevron backwards and puts it on the left; `forward` aligns the text to the right. Default: chevron on the right, text on the left. */
+  direction?: "back" | "forward";
 }

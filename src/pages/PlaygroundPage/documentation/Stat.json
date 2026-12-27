@@ -145,6 +145,12 @@
           "description": "Content shown by the component."
         },
         {
+          "name": "minTileWidth",
+          "type": "number | undefined",
+          "required": false,
+          "description": "Smallest width of a tile, in px, before the row wraps. Default 180."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,

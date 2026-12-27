@@ -5,7 +5,7 @@
 
 .canvas {
   position: relative;
-  min-height: 460px;
+  min-height: var(--matrix-height, 460px);
   overflow: hidden;
   border-radius: var(--card-radius);
   border: var(--surface-border-width, 1px) solid var(--line, var(--surface-container-high));

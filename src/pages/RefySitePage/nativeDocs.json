@@ -1044,6 +1044,12 @@
     "discriminant": null,
     "props": [
       {
+        "name": "appearance",
+        "type": "\"field\" | \"default\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "block",
         "type": "boolean",
         "required": false,
@@ -1123,7 +1129,6 @@
       }
     ],
     "onlyWeb": [
-      "appearance",
       "href",
       "rel",
       "target",
@@ -1780,18 +1785,80 @@
         "onlyMobile": false
       },
       {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "variant",
         "type": "\"selection\" | \"filter\"",
         "required": false,
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [
-      "value"
-    ],
+    "onlyWeb": [],
     "valuesDiffer": [],
     "example": "<Chip selected>Para você</Chip>",
     "section": "Chip"
+  },
+  "ChipGroup": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "mode",
+        "type": "ChipGroupMode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string | string[]) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<ViewStyle>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string | string[]",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
   },
   "ChoiceCard": {
     "byType": false,
@@ -2677,6 +2744,12 @@
         "onlyMobile": false
       },
       {
+        "name": "autoplay",
+        "type": "boolean | { interval?: number | undefined; }",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "defaultSelectedId",
         "type": "string",
         "required": false,
@@ -2698,11 +2771,17 @@
         "name": "itemWidth",
         "type": "number",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "label",
         "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
         "required": false,
         "onlyMobile": false
       },
@@ -2731,10 +2810,7 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [
-      "autoplay",
-      "loop"
-    ],
+    "onlyWeb": [],
     "valuesDiffer": [],
     "example": "<Coverflow label=\"Arquivos em destaque\" items={[\n  { id: \"c1\", label: \"Orçamento\" }, { id: \"c2\", label: \"Cronograma\" }, { id: \"c3\", label: \"Relatório anual\" }, { id: \"c4\", label: \"Briefing\" },\n]} defaultSelectedId=\"c2\" renderItem={(item, s) => (\n  <View style={{ alignItems: \"center\", gap: 10, paddingVertical: 20 }}>\n    <Text style={{ fontSize: 28, color: t.pick<string>(\"--primary\") }}>{String(s.index + 1).padStart(2, \"0\")}</Text>\n    <Text style={{ fontWeight: \"600\", color: t.pick<string>(\"--ink-1\") }}>{item.label}</Text>\n    <Text style={{ color: t.pick<string>(\"--ink-3\") }}>{s.selected ? \"Selecionado\" : \"Selecionar\"}</Text>\n  </View>\n)} />",
     "section": "Coverflow"
@@ -3172,6 +3248,12 @@
         "onlyMobile": false
       },
       {
+        "name": "onColumnResize",
+        "type": "(columnKey: string, width: number) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "onRowsChange",
         "type": "(rows: Row[], changes: DataGridCellChange[]) => void",
         "required": false,
@@ -3191,6 +3273,12 @@
       },
       {
         "name": "readOnly",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "resizableColumns",
         "type": "boolean",
         "required": false,
         "onlyMobile": false
@@ -3220,10 +3308,7 @@
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [
-      "onColumnResize",
-      "resizableColumns"
-    ],
+    "onlyWeb": [],
     "valuesDiffer": [],
     "example": "<DataGrid\n  label=\"Estoque\"\n  stickyFirstColumn\n  maxHeight={300}\n  getRowId={(row) => row.id}\n  columns={[\n    { key: \"name\", header: \"Produto\", required: true, width: 150 },\n    { key: \"kind\", header: \"Categoria\", type: \"select\", options: [{ value: \"luz\", label: \"Iluminação\" }, { value: \"movel\", label: \"Móveis\" }, { value: \"tecido\", label: \"Tecidos\" }] },\n    { key: \"price\", header: \"Preço\", type: \"number\", format: { style: \"currency\", currency: \"BRL\" }, validate: (v) => (typeof v === \"number\" && v < 0 ? \"O preço não pode ser negativo.\" : undefined) },\n    { key: \"active\", header: \"Ativo\", type: \"checkbox\", width: 80 },\n    { key: \"restock\", header: \"Reposição\", type: \"date\" },\n    { key: \"sku\", header: \"SKU\", readOnly: true, width: 100 },\n  ]}\n  rows={[\n    { id: \"1\", name: \"Luminária de mesa\", kind: \"luz\", price: 189.9, active: true, restock: \"2027-03-20\", sku: \"LMP-01\" },\n    { id: \"2\", name: \"Prateleira de carvalho\", kind: \"movel\", price: 420, active: true, restock: null, sku: \"SHF-02\" },\n    { id: \"3\", name: \"Tapete de lã\", kind: \"tecido\", price: 690, active: false, restock: \"2027-04-02\", sku: \"RUG-03\" },\n  ]}\n/>",
     "section": "DataGrid"
@@ -4729,6 +4814,12 @@
     "discriminant": null,
     "props": [
       {
+        "name": "appearance",
+        "type": "\"field\" | \"default\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "block",
         "type": "boolean",
         "required": false,
@@ -4796,7 +4887,6 @@
       }
     ],
     "onlyWeb": [
-      "appearance",
       "href",
       "rel",
       "target",
@@ -6114,7 +6204,7 @@
       {
         "name": "children",
         "type": "ReactNode",
-        "required": true,
+        "required": false,
         "onlyMobile": false
       },
       {
@@ -6126,16 +6216,6 @@
     ],
     "onlyWeb": [],
     "valuesDiffer": [],
-    "requiredDiffer": {
-      "web": [
-        []
-      ],
-      "mobile": [
-        [
-          "children"
-        ]
-      ]
-    },
     "example": "<Label>E-mail da conta</Label>",
     "section": "Label / Divider / StatusDot"
   },
@@ -6702,7 +6782,7 @@
         "name": "height",
         "type": "number",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "legend",
@@ -7488,8 +7568,20 @@
         "onlyMobile": false
       },
       {
+        "name": "direction",
+        "type": "\"back\" | \"forward\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "eyebrow",
+        "type": "ReactNode",
         "required": false,
         "onlyMobile": false
       },
@@ -7525,8 +7617,6 @@
       }
     ],
     "onlyWeb": [
-      "direction",
-      "eyebrow",
       "href",
       "onClick",
       "rel",
@@ -7635,6 +7725,12 @@
         "onlyMobile": false
       },
       {
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "min",
         "type": "number",
         "required": false,
@@ -7643,6 +7739,12 @@
       {
         "name": "onChange",
         "type": "(value: number | null) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
         "required": false,
         "onlyMobile": false
       },
@@ -7672,8 +7774,6 @@
       }
     ],
     "onlyWeb": [
-      "placeholder",
-      "maxLength",
       "minLength",
       "required",
       "children"
@@ -7693,6 +7793,12 @@
         "name": "provider",
         "type": "OAuthProvider",
         "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "appearance",
+        "type": "\"field\" | \"default\"",
+        "required": false,
         "onlyMobile": false
       },
       {
@@ -7763,7 +7869,6 @@
       }
     ],
     "onlyWeb": [
-      "appearance",
       "href",
       "rel",
       "target",
@@ -8040,8 +8145,20 @@
         "onlyMobile": false
       },
       {
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "onChange",
         "type": "(value: string) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
         "required": false,
         "onlyMobile": false
       },
@@ -8065,8 +8182,6 @@
       }
     ],
     "onlyWeb": [
-      "placeholder",
-      "maxLength",
       "minLength",
       "required",
       "children"
@@ -9908,6 +10023,12 @@
         "onlyMobile": false
       },
       {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -9951,13 +10072,20 @@
       }
     ],
     "onlyWeb": [
-      "defaultValue",
       "required",
       "children"
     ],
     "valuesDiffer": [
       {
         "name": "value",
+        "onlyWeb": [
+          "array",
+          "number"
+        ],
+        "onlyMobile": []
+      },
+      {
+        "name": "defaultValue",
         "onlyWeb": [
           "array",
           "number"
@@ -10862,7 +10990,7 @@
         "name": "minTileWidth",
         "type": "number",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       }
     ],
     "onlyWeb": [],
@@ -10955,15 +11083,19 @@
         "onlyMobile": false
       },
       {
+        "name": "position",
+        "type": "\"sticky\" | \"fixed\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "start",
         "type": "ReactNode",
         "required": false,
         "onlyMobile": false
       }
     ],
-    "onlyWeb": [
-      "position"
-    ],
+    "onlyWeb": [],
     "valuesDiffer": [],
     "example": "<StickyFooter start=\"3 arquivos selecionados\"><Button size=\"sm\">Cancelar</Button><Button size=\"sm\" variant=\"primary\">Revisar</Button></StickyFooter>",
     "section": "UsageMeter / ScoreGauge / Sticky"
@@ -11457,6 +11589,12 @@
         "onlyMobile": false
       },
       {
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "onChange",
         "type": "(tags: string[]) => void",
         "required": false,
@@ -11488,7 +11626,6 @@
       }
     ],
     "onlyWeb": [
-      "maxLength",
       "minLength",
       "required",
       "children"
@@ -11731,6 +11868,12 @@
         "onlyMobile": false
       },
       {
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "min",
         "type": "string",
         "required": false,
@@ -11745,6 +11888,12 @@
       {
         "name": "onTimeZoneChange",
         "type": "(timeZone: string) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
         "required": false,
         "onlyMobile": false
       },
@@ -11786,8 +11935,6 @@
       }
     ],
     "onlyWeb": [
-      "placeholder",
-      "maxLength",
       "minLength",
       "required",
       "children"
@@ -11983,7 +12130,7 @@
         "name": "fromTop",
         "type": "boolean",
         "required": false,
-        "onlyMobile": true
+        "onlyMobile": false
       },
       {
         "name": "onDismiss",

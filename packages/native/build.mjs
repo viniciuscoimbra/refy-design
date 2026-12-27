@@ -16,8 +16,8 @@ execFileSync("node", [join(root, "packages/tokens/build.mjs")], { stdio: "inheri
 rmSync(stage, { recursive: true, force: true });
 rmSync(dist, { recursive: true, force: true });
 cpSync(join(here, "src"), join(stage, "src"), { recursive: true });
-// conformance.ts confere a web contra os contratos; não é contrato e não vai no pacote.
-cpSync(join(root, "src/contracts"), join(stage, "src/_contracts"), { recursive: true, filter: (from) => !from.endsWith("conformance.ts") });
+// conformance.ts e os *-compat.tsx conferem a web contra os contratos; não são contrato e não vão no pacote.
+cpSync(join(root, "src/contracts"), join(stage, "src/_contracts"), { recursive: true, filter: (from) => !from.endsWith("conformance.ts") && !from.endsWith("-compat.tsx") });
 // As molas do Material 3 são as mesmas da web: tokens.ts e spring.ts vão juntos para a cópia.
 mkdirSync(join(stage, "src/_motion"), { recursive: true });
 for (const file of ["tokens.ts", "spring.ts"]) cpSync(join(root, "src/motion", file), join(stage, "src/_motion", file));

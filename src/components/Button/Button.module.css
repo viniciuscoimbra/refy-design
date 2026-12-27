@@ -148,8 +148,8 @@ a.btn {
 .loading:disabled {
   opacity: 1;
 }
-.success, .success:not(:disabled):is(:hover, [data-refy-interaction="hover"]), .success:not(:disabled):is(:active, [data-refy-interaction="pressed"]) { background: var(--good); color: var(--on-good); }
-.error, .error:not(:disabled):is(:hover, [data-refy-interaction="hover"]), .error:not(:disabled):is(:active, [data-refy-interaction="pressed"]) { background: var(--critical); color: var(--on-critical); }
+.success, .btn.field.success, .btn.field.success:not(:disabled):is(:hover, [data-refy-interaction="hover"]), .success:not(:disabled):is(:hover, [data-refy-interaction="hover"]), .success:not(:disabled):is(:active, [data-refy-interaction="pressed"]) { background: var(--good); color: var(--on-good); }
+.error, .btn.field.error, .btn.field.error:not(:disabled):is(:hover, [data-refy-interaction="hover"]), .error:not(:disabled):is(:hover, [data-refy-interaction="hover"]), .error:not(:disabled):is(:active, [data-refy-interaction="pressed"]) { background: var(--critical); color: var(--on-critical); }
 .feedbackIcon { position: relative; z-index: 2; font-size: 16px; line-height: 1; }
 .progress { position: absolute; z-index: 1; pointer-events: none; }
 .spinner {

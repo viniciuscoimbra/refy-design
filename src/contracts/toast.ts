@@ -18,6 +18,8 @@ export interface ToastData {
 /** Props for a single Toast notification. */
 export interface ToastCoreProps extends ToastData {
   onDismiss?: (id: string) => void;
+  /** Enters and leaves from above, for a toast shown at the top of the screen. The region at the top passes it. Default false. */
+  fromTop?: boolean;
 }
 
 /** Props for the ToastRegion stack. */

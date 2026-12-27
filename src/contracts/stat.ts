@@ -42,4 +42,6 @@ export interface StatCoreProps {
 /** Props for the StatGroup grid wrapper. */
 export interface StatGroupCoreProps {
   children: ReactNode;
+  /** Smallest width of a tile, in px, before the row wraps. Default 180. */
+  minTileWidth?: number;
 }

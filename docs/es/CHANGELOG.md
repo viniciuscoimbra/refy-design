@@ -6,6 +6,32 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.36.0] - 2026-12-27
+
+Móvil: `@refy-design/mobile` pasa a 1.22.0: `ChipGroup`, `defaultValue` en `Select`, `resizableColumns` en `DataGrid`, `loop` y `autoplay` en `Coverflow` y otras props que la web ya tenía, y el icono del elemento actual de `BottomNav` se vuelve legible sobre el indicador.
+
+### Añadido
+
+- `defaultValue` en el `Select` de móvil: sin `value`, el campo guarda la elección, como en la web.
+- `ChipGroup` en móvil, con `value` en `Chip`, igual que en la web: `single` es un grupo de radio con el nombre de su etiqueta y `multiple` alterna cada chip.
+- En móvil, `eyebrow` y `direction` en `NavCard`, `position` en `StickyFooter`, y `placeholder` y `maxLength` en `PasswordInput`, `NumberInput` y `TimePicker` (`maxLength` también en `TagsInput`), las mismas props que en la web.
+- En la web, `minTileWidth` en `StatGroup`, `height` en `Matrix2x2` (la altura mínima) y `itemWidth` en `Coverflow`, las mismas props que en móvil.
+- `loop` y `autoplay` en el `Coverflow` de móvil, como en la web: el autoplay se pausa con el dedo en la pantalla, con la app en segundo plano, con el lector de pantalla activado y cuando está `disabled`, y tiene botón de pausa.
+- `appearance="field"` en el `Button`, el `OAuthButton` y el `GoogleButton` de móvil, con la misma precedencia que la web: colores de campo en reposo, fondo de la variante al tocar y los colores de Google intactos.
+- `resizableColumns` y `onColumnResize` en el `DataGrid` de móvil: un tirador en el borde de cada encabezado cambia el ancho al arrastrar, y el lector de pantalla lo ajusta de 16 en 16.
+- `fromTop` en el `Toast` de la web, como en móvil: el toast mostrado solo arriba entra y sale por arriba. La región arriba al centro ahora también entra por arriba, como ya lo hacía la de la derecha.
+
+### Cambiado
+
+- La paridad con móvil por API pasa de 129 a 138 familias iguales de 191. De las otras 31 que existen en los dos, 28 difieren solo por un límite de la plataforma, listado con su motivo (validación de formulario del HTML, valores en texto de CSS, teclado y hover), y 3 todavía tienen una diferencia propia (`Select`, `PostalCodeInput` y `Charts`); 22 son solo web. El informe de paridad gana el estado `limite-da-plataforma` y la lista `limits`; antes de esta versión las 40 familias que diferían contaban todas como deuda.
+- En el `Button` de la web con `appearance="field"`, los colores de éxito y error ahora ganan a los de campo, en reposo y en hover.
+- El `Label` de móvil acepta no tener hijos, como el `<label>` de la web.
+- Publicación: después de `promote.mjs preparar`, la suite Chromium en Linux corre una vez en el árbol público, no dos. La ronda en Docker antes del PR, la preparación y el CI del PR siguen iguales.
+
+### Corregido
+
+- `BottomNav`: el icono del elemento actual usaba `--primary-ink` sobre el indicador, 1,25:1 en el tema refy claro y 1,63:1 en cobalto. Ahora usa `--on-primary-container` (9,6:1 y 12,2:1), en la web y en el móvil, y el tema puede cambiar el color con `--bottom-nav-indicator-ink`. La validación de tema pasa a comprobar ese par a 3:1.
+
 ## [1.35.0] - 2026-12-26
 
 Móvil: `@refy-design/mobile` pasa a 1.21.0: `DecisionActions`, `DecisionDeck`, `ContentCard` y `MediaGallery` llegan con los nombres de la web, y `PropertyMedia` acepta `aspectRatio` como texto de CSS, y `Button` da a sus íconos 14 px y el color de la etiqueta.

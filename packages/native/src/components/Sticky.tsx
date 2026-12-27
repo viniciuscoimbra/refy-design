@@ -53,7 +53,7 @@ export function StickyBar({ title, meta, status, actions, visible = true, style,
 }
 
 /** Rodapé de ações preso embaixo da tela: contexto à esquerda e botões à direita. Montado fora do ScrollView. */
-export function StickyFooter({ start, children, bottomInset = 0, style, ...rest }: StickyFooterProps) {
+export function StickyFooter({ start, children, position = "sticky", bottomInset = 0, style, ...rest }: StickyFooterProps) {
   const t = useRefy();
   const pad = t.pick<number>("--space-3", 12);
   return (
@@ -63,7 +63,7 @@ export function StickyFooter({ start, children, bottomInset = 0, style, ...rest 
         flexDirection: "row", alignItems: "center", gap: pad, borderTopWidth: 1, borderTopColor: t.pick<string>("--line"), backgroundColor: t.pick<string>("--surface"),
         paddingTop: pad, paddingHorizontal: t.pick<number>("--space-5", 20), paddingBottom: pad + bottomInset,
         boxShadow: `0 -8px 24px ${t.mix(t.pick<string>("--ink-1"), 4, "transparent")}`,
-      }, style]}
+      }, position === "fixed" ? { position: "absolute", left: 0, right: 0, bottom: 0 } : null, style]}
     >
       {start != null && <View style={{ flexDirection: "row", alignItems: "center", gap: t.pick<number>("--space-2", 8), minWidth: 0, flexShrink: 1 }}>{renderText(start, { fontSize: t.pick<number>("--text-sm", 13), color: t.pick<string>("--ink-3"), ...t.font("--font-body", "--weight-regular") })}</View>}
       <View style={{ marginLeft: "auto", flexDirection: "row", alignItems: "center", gap: t.pick<number>("--space-2", 8), flexShrink: 0 }}>{children}</View>

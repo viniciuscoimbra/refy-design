@@ -38,6 +38,8 @@ export const CONTRAST_PAIRS = [
   ["--code-syntax-string", "--code-surface", 4.5], ["--brand-on-primary-container", "--brand-primary-container", 3],
   // Button pinta --on-primary sobre --primary-hover.
   ["--on-primary", "--primary-hover", 4.5],
+  // Ícone do item atual do BottomNav sobre o indicador (web e celular): objeto gráfico, 3:1.
+  ["--on-primary-container", "--primary-container", 3],
 ];
 
 /**

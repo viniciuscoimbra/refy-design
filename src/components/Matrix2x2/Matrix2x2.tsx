@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import styles from "./Matrix2x2.module.css";
 
@@ -41,6 +41,8 @@ export interface Matrix2x2Props {
   onPointClick?: (point: MatrixPoint | null) => void;
   /** Writes each point's `label` beside it. Points past 70% of the width get the name on their left. */
   showLabels?: boolean;
+  /** Height of the matrix area, in px. Default 460. On the web it is the minimum height: long quadrant labels can make it taller. */
+  height?: number;
   className?: string;
 }
 
@@ -65,6 +67,7 @@ export function Matrix2x2({
   defaultSelectedId = null,
   onPointClick,
   showLabels = false,
+  height,
   className,
 }: Matrix2x2Props) {
   const m = useComponentMessages("matrix2x2", enMessages.matrix2x2);
@@ -87,7 +90,7 @@ export function Matrix2x2({
 
   return (
     <div className={cn(styles.block, className)}>
-      <div className={styles.canvas} role="group" aria-label={m.aria(yLabel, xLabel, points.length)}>
+      <div className={styles.canvas} style={height != null ? ({ "--matrix-height": `${height}px` } as CSSProperties) : undefined} role="group" aria-label={m.aria(yLabel, xLabel, points.length)}>
         <span className={cn(styles.axis, styles.axisX)} aria-hidden="true">{xLabel}</span>
         <span className={cn(styles.axis, styles.axisY)} aria-hidden="true">{yLabel}</span>
 

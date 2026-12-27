@@ -10,7 +10,12 @@ import { passwordStrength } from "./passwordStrength";
 
 export type { PasswordRule, PasswordStrengthLevel, PasswordStrengthResult };
 export { passwordStrength };
-export interface PasswordInputProps extends PasswordInputCoreProps, Omit<ViewProps, "children"> {}
+export interface PasswordInputProps extends PasswordInputCoreProps, Omit<ViewProps, "children"> {
+  /** Text shown while the field is empty, as on the web. */
+  placeholder?: string;
+  /** Most characters the field accepts, as on the web. */
+  maxLength?: number;
+}
 
 const LEVEL: Record<Exclude<PasswordStrengthLevel, "empty">, string> = { weak: "fraca", medium: "média", strong: "forte" };
 const ANNOUNCE_DELAY = 800;
@@ -19,7 +24,7 @@ const ANNOUNCE_DELAY = 800;
  * Password field with an eye toggle (the keyboard stays open) and, when creating a password, a
  * strength meter and requirements. Screen readers hear the strength after a pause in typing.
  */
-export function PasswordInput({ label, hideLabel = false, value: valueProp, defaultValue = "", onChange, hint, error, disabled = false, showStrength = false, rules, autoComplete, style, ...rest }: PasswordInputProps) {
+export function PasswordInput({ label, hideLabel = false, value: valueProp, defaultValue = "", onChange, hint, error, disabled = false, showStrength = false, rules, autoComplete, placeholder, maxLength, style, ...rest }: PasswordInputProps) {
   const t = useRefy();
   const labelId = useId();
   const [inner, setInner] = useState(defaultValue);
@@ -57,6 +62,9 @@ export function PasswordInput({ label, hideLabel = false, value: valueProp, defa
             accessibilityLabelledBy={hideLabel ? undefined : labelId}
             accessibilityState={{ disabled }}
             editable={!disabled}
+            placeholder={placeholder}
+            placeholderTextColor={t.pick<string>("--ink-4")}
+            maxLength={maxLength}
             secureTextEntry={!visible}
             autoComplete={complete}
             textContentType={complete === "new-password" ? "newPassword" : "password"}

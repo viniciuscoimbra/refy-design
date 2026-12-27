@@ -31,4 +31,10 @@ export interface ButtonCoreProps {
   loadingLabel?: ReactNode;
   /** Ocupa 100% da largura do container. */
   block?: boolean;
+  /**
+   * `field` makes the button read as a field (search, picker): field background, border and text,
+   * regular weight, content at the start. Pressing keeps the variant's background. Success and error
+   * colors still win. Default `default`.
+   */
+  appearance?: "default" | "field";
 }

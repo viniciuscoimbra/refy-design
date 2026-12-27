@@ -118,7 +118,7 @@ import type { ToastTone as WebToastTone } from "../components/Toast/Toast";
 import type { WizardStep as WebWizardStep } from "../components/WizardStepper/WizardStepper";
 import type { WizardStepperProps } from "../components/WizardStepper/WizardStepper";
 
-import type { ChipProps, ChipTone as WebChipTone, ChipSelectionMode as WebChipSelectionMode } from "../components/Chip/Chip";
+import type { ChipProps, ChipGroupProps, ChipGroupMode as WebChipGroupMode, ChipTone as WebChipTone, ChipSelectionMode as WebChipSelectionMode } from "../components/Chip/Chip";
 import type { IconButtonProps, IconButtonVariant as WebIconButtonVariant, IconButtonSize as WebIconButtonSize } from "../components/IconButton/IconButton";
 import type { AvatarProps, AvatarSize as WebAvatarSize, AvatarShape as WebAvatarShape } from "../components/Avatar/Avatar";
 import type { FabProps, FabSize as WebFabSize, FabVariant as WebFabVariant } from "../components/Fab/Fab";
@@ -260,6 +260,8 @@ export type ContractConformance = [
   Expect<Equal<Pick<FabProps, keyof C.FabCoreProps>, C.FabCoreProps>>,
   Expect<Equal<WebChipTone, C.ChipTone>>,
   Expect<Equal<WebChipSelectionMode, C.ChipSelectionMode>>,
+  Expect<Equal<WebChipGroupMode, C.ChipGroupMode>>,
+  Expect<Equal<Pick<ChipGroupProps, keyof C.ChipGroupCoreProps>, C.ChipGroupCoreProps>>,
   Expect<Equal<WebIconButtonVariant, C.IconButtonVariant>>,
   Expect<Equal<WebIconButtonSize, C.IconButtonSize>>,
   Expect<Equal<WebAvatarSize, C.AvatarSize>>,
@@ -370,8 +372,7 @@ export type ContractConformance = [
   Expect<Equal<GuidedTourProps, C.GuidedTourCoreProps>>,
   Expect<Equal<Omit<GuidedTourAnchorProps, "className">, C.GuidedTourAnchorCoreProps>>,
   Expect<Equal<WebGuidedTourStep, C.GuidedTourStep>>,
-  // loop e autoplay são só da web por enquanto (packages/native/DIVERGENCIAS.md, Coverflow).
-  Expect<Equal<Omit<CoverflowProps<WebCoverflowItem>, "className" | "loop" | "autoplay">, C.CoverflowCoreProps>>,
+  Expect<Equal<Omit<CoverflowProps<WebCoverflowItem>, "className">, C.CoverflowCoreProps>>,
   Expect<Equal<WebCoverflowItem, C.CoverflowItem>>,
   Expect<Equal<Pick<ApprovalWorkbenchProps, keyof C.ApprovalWorkbenchCoreProps>, C.ApprovalWorkbenchCoreProps>>,
   Expect<Equal<WebApprovalWorkbenchItem, C.ApprovalWorkbenchItem>>,

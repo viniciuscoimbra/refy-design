@@ -434,10 +434,26 @@ function propsFor(symbol) {
   )
     return null;
   let type = checker.getTypeOfSymbolAtLocation(target, declaration);
-  const call = type.getCallSignatures()[0];
-  const param = call?.parameters[0];
-  if (!param) return null;
-  const props = checker.getTypeOfSymbolAtLocation(param, declaration);
+  // Componente com sobrecarga (o Select com filhos ou com `options`) junta as props de todas as
+  // assinaturas: obrigatória só se toda assinatura exigir, e o tipo vem de onde a prop não é `never`.
+  // A assinatura antiga é a última, e a ordem das linhas segue a dela.
+  const params = type.getCallSignatures().map((call) => call.parameters[0]).filter(Boolean).reverse();
+  if (!params.length) return null;
+  const signatures = params.map((param) => checker.getTypeOfSymbolAtLocation(param, declaration));
+  // Lido da declaração, sem pedir o tipo ao checker: pedir antes da hora muda a ordem das uniões
+  // nas fichas de outros componentes.
+  const absent = (prop) => prop.valueDeclaration?.type?.kind === ts.SyntaxKind.NeverKeyword;
+  const merged = new Map();
+  for (const signature of signatures)
+    for (const prop of signature.getProperties()) {
+      const seen = merged.get(prop.name);
+      if (!seen || (absent(seen) && !absent(prop))) merged.set(prop.name, prop);
+    }
+  const optionalSomewhere = new Set(signatures.length < 2 ? [] : [...merged.keys()].filter((name) => signatures.some((signature) => {
+    const prop = signature.getProperty(name);
+    return !prop || prop.flags & ts.SymbolFlags.Optional || absent(prop);
+  })));
+  const props = { getProperties: () => [...merged.values()] };
   const own = props
     .getProperties()
     .filter((prop) =>
@@ -503,7 +519,7 @@ function propsFor(symbol) {
         ts.TypeFormatFlags.NoTruncation,
       )
       .replace(/import\("[^"]+"\)\./g, ""),
-    required: !(prop.flags & ts.SymbolFlags.Optional),
+    required: !(prop.flags & ts.SymbolFlags.Optional) && !optionalSomewhere.has(prop.name),
     description:
       ts.displayPartsToString(prop.getDocumentationComment(checker)) ||
       nativeDescription(prop, declaredIn(prop), checkable) ||

@@ -14,4 +14,10 @@ export interface StickyBarCoreProps {
 export interface StickyFooterCoreProps {
   start?: ReactNode;
   children?: ReactNode;
+  /**
+   * `sticky` (default) stays at the end of the nearest scroll container; `fixed` stays at the bottom of the screen.
+   * On the web `fixed` inserts a spacer so it does not cover content; on mobile it is placed over the bottom of its
+   * parent, and the screen leaves room for it.
+   */
+  position?: "sticky" | "fixed";
 }

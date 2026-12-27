@@ -32,6 +32,8 @@ export function BottomNav({ items, value, defaultValue, onSelect, action, label 
   const inactive = t.pick<string>("--bottom-nav-item-color", "--ink-2");
   const active = t.pick<string>("--bottom-nav-item-active-color", "--primary-ink", "--primary");
   const indicator = t.pick<string>("--bottom-nav-indicator", "--primary-container");
+  // O ícone ativo fica sobre o indicador: usa a cor do texto sobre ele, não --primary-ink (1,25:1 no refy claro).
+  const indicatorInk = t.pick<string>("--bottom-nav-indicator-ink", "--on-primary-container");
   const badgeColor = t.pick<string>("--bottom-nav-badge", "--critical");
   const badgeInk = t.pick<string>("--bottom-nav-badge-ink", "--on-critical");
   const labelSize = t.pick<number>("--bottom-nav-label-size", "--text-2xs", 11);
@@ -54,7 +56,7 @@ export function BottomNav({ items, value, defaultValue, onSelect, action, label 
         style={({ pressed }) => ({ flex: 1, minHeight: 48, minWidth: 44, alignItems: "center", justifyContent: "center", gap: 4, paddingVertical: 4, opacity: item.disabled ? 0.6 : pressed ? 0.7 : 1 })}
       >
         <View style={{ width: iconSize + 20, height: iconSize + 8, borderRadius: 999, alignItems: "center", justifyContent: "center", backgroundColor: selected ? indicator : "transparent" }}>
-          <IconSlot size={iconSize} color={color}>{item.icon}</IconSlot>
+          <IconSlot size={iconSize} color={selected && !item.disabled ? indicatorInk : color}>{item.icon}</IconSlot>
           {(dot || count > 0) && (
             <View
               accessibilityElementsHidden

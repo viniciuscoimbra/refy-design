@@ -44,6 +44,7 @@
   "--bottom-nav-height",
   "--bottom-nav-icon-size",
   "--bottom-nav-indicator",
+  "--bottom-nav-indicator-ink",
   "--bottom-nav-item-active-color",
   "--bottom-nav-item-color",
   "--bottom-nav-label-size",

@@ -65,6 +65,10 @@ export interface DataGridCoreProps<Row = Record<string, unknown>> {
   locale?: string;
   /** Accessible name of the grid, e.g. "Inventory". */
   label: string;
+  /** Each header gets a handle to change the column width: drag it, or use the arrow keys on the web and the adjust gestures of the screen reader on mobile. Width between 64 and 1200. */
+  resizableColumns?: boolean;
+  /** Called with the new width when a column is resized, at the end of a drag and on each keyboard or screen reader step. */
+  onColumnResize?: (columnKey: string, width: number) => void;
   /** Columns, in order. */
   columns: DataGridColumn<Row>[];
   /** Rows. Each value is read from `row[column.key]`. */

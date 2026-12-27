@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.35.0",
-  "sourceSha256": "ca7899c6210c5cead09d48439fffd5f57eaae7e7fc9f05483cb2ff1105011c0c",
+  "packageVersion": "1.36.0",
+  "sourceSha256": "f9cf2030d7417248ec27378d6232e890558dac8fc50b2081db25505082820b82",
   "collections": [
     {
       "id": "core",
@@ -221,6 +221,7 @@
     "--bottom-nav-height",
     "--bottom-nav-icon-size",
     "--bottom-nav-indicator",
+    "--bottom-nav-indicator-ink",
     "--bottom-nav-item-active-color",
     "--bottom-nav-item-color",
     "--bottom-nav-label-size",
@@ -1573,7 +1574,7 @@
         "--weight-regular",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Button.json"
     },
     {
@@ -1665,7 +1666,7 @@
         "--surface-2",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/IconButton.json"
     },
     {
@@ -1817,7 +1818,7 @@
         "GoogleButton"
       ],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/OAuthButton.json"
     },
     {
@@ -1871,7 +1872,7 @@
         "--control-font-size",
         "--control-shadow"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/GoogleButton.json"
     },
     {
@@ -1945,7 +1946,7 @@
         "--text-base",
         "--z-sticky"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Fab.json"
     },
     {
@@ -2170,7 +2171,7 @@
         "--text-xs",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Input.json"
     },
     {
@@ -2234,7 +2235,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Textarea.json"
     },
     {
@@ -2456,7 +2457,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Combobox.json"
     },
     {
@@ -2546,7 +2547,7 @@
         "--text-xs",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Multiselect.json"
     },
     {
@@ -2623,7 +2624,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Checkbox.json"
     },
     {
@@ -2702,7 +2703,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/RadioGroup.json"
     },
     {
@@ -2790,7 +2791,7 @@
         "--text-xs",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Switch.json"
     },
     {
@@ -3217,7 +3218,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/PhoneInput.json"
     },
     {
@@ -3398,7 +3399,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/NumberInput.json"
     },
     {
@@ -3471,7 +3472,7 @@
         "--text-xs",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/TimePicker.json"
     },
     {
@@ -4900,7 +4901,7 @@
         "--weak-ink",
         "--weight-medium"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/PasswordInput.json"
     },
     {
@@ -4985,7 +4986,7 @@
         "--text-xs",
         "--z-dropdown"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/TagsInput.json"
     },
     {
@@ -5071,7 +5072,7 @@
         "--weight-bold",
         "--weight-regular"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Mentions.json"
     },
     {
@@ -5142,7 +5143,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/SlashMenu.json"
     },
     {
@@ -5234,7 +5235,7 @@
         "--weight-bold",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/RichTextEditor.json"
     },
     {
@@ -6223,7 +6224,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/DataGrid.json"
     },
     {
@@ -6556,6 +6557,7 @@
         "--bottom-nav-height",
         "--bottom-nav-icon-size",
         "--bottom-nav-indicator",
+        "--bottom-nav-indicator-ink",
         "--bottom-nav-item-active-color",
         "--bottom-nav-item-color",
         "--bottom-nav-label-size",
@@ -6575,6 +6577,7 @@
         "--motion-feedback-duration",
         "--on-critical",
         "--on-primary",
+        "--on-primary-container",
         "--primary",
         "--primary-container",
         "--primary-hover",
@@ -7714,7 +7717,7 @@
         "--text-sm",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Video.json"
     },
     {
@@ -7859,7 +7862,7 @@
         "--weight-bold",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/LinkCard.json"
     },
     {
@@ -8629,7 +8632,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/NavCard.json"
     },
     {
@@ -9227,7 +9230,7 @@
         "--text-xs",
         "--z-dropdown"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Menu.json"
     },
     {
@@ -9400,7 +9403,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Chip.json"
     },
     {
@@ -9870,7 +9873,7 @@
         "--weight-semi",
         "--z-toast"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Toast.json"
     },
     {
@@ -10087,7 +10090,7 @@
         "--weight-regular",
         "--z-tooltip"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Tooltip.json"
     },
     {
@@ -10511,7 +10514,7 @@
         "--z-modal",
         "--z-overlay"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Drawer.json"
     },
     {
@@ -10901,7 +10904,7 @@
         "--weight-medium",
         "--z-dropdown"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Table.json"
     },
     {
@@ -11077,7 +11080,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Stat.json"
     },
     {
@@ -11309,7 +11312,7 @@
         "--text-xs",
         "--weight-bold"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Matrix2x2.json"
     },
     {
@@ -12387,7 +12390,7 @@
         "--space-8",
         "--text-sm"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Coverflow.json"
     },
     {
@@ -13606,7 +13609,7 @@
         "--text-sm",
         "--z-sticky"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/StickyFooter.json"
     },
     {
@@ -14494,7 +14497,7 @@
       },
       "composition": [],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Label.json"
     },
     {
@@ -14533,7 +14536,7 @@
       },
       "composition": [],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Marker.json"
     },
     {
@@ -14975,7 +14978,7 @@
         "CodeBlock"
       ],
       "hooks": [],
-      "mobile": "com-divergencia",
+      "mobile": "limite-da-plataforma",
       "document": "components/Trace.json"
     },
     {

@@ -1,40 +1,41 @@
 {
-  "about": "Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); com-divergencia: um componente da família falta no mobile, ou uma prop ou um valor só um lado aceita, listado em divergences; so-web: não existe no mobile.",
-  "mobileVersion": "1.21.0",
+  "about": "Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); limite-da-plataforma: o que difere existe porque o outro lado não tem o recurso (formulário do HTML, texto de CSS, teclado), listado em limits com o motivo; com-divergencia: um componente da família falta no mobile, ou uma prop, um valor ou uma exigência difere sem ser limite, listado em divergences; so-web: não existe no mobile.",
+  "mobileVersion": "1.22.0",
   "summary": {
-    "igual": 129,
-    "com-divergencia": 40,
+    "igual": 138,
+    "limite-da-plataforma": 28,
+    "com-divergencia": 3,
     "so-web": 22
   },
   "families": {
-    "Button": "com-divergencia",
-    "IconButton": "com-divergencia",
+    "Button": "limite-da-plataforma",
+    "IconButton": "limite-da-plataforma",
     "ButtonGroup": "igual",
     "SplitButton": "igual",
-    "OAuthButton": "com-divergencia",
-    "GoogleButton": "com-divergencia",
-    "Fab": "com-divergencia",
+    "OAuthButton": "limite-da-plataforma",
+    "GoogleButton": "limite-da-plataforma",
+    "Fab": "limite-da-plataforma",
     "FabMenu": "igual",
     "PropertyActionGroup": "igual",
-    "Input": "com-divergencia",
-    "Textarea": "com-divergencia",
+    "Input": "limite-da-plataforma",
+    "Textarea": "limite-da-plataforma",
     "DateInput": "igual",
     "Select": "com-divergencia",
-    "Combobox": "com-divergencia",
-    "Multiselect": "com-divergencia",
-    "Checkbox": "com-divergencia",
-    "RadioGroup": "com-divergencia",
-    "Switch": "com-divergencia",
+    "Combobox": "limite-da-plataforma",
+    "Multiselect": "limite-da-plataforma",
+    "Checkbox": "limite-da-plataforma",
+    "RadioGroup": "limite-da-plataforma",
+    "Switch": "limite-da-plataforma",
     "Segmented": "igual",
     "ToggleGroup": "igual",
     "Range": "igual",
     "Slider": "igual",
     "Otp": "igual",
-    "PhoneInput": "com-divergencia",
+    "PhoneInput": "limite-da-plataforma",
     "PostalCodeInput": "com-divergencia",
     "ColorField": "so-web",
-    "NumberInput": "com-divergencia",
-    "TimePicker": "com-divergencia",
+    "NumberInput": "limite-da-plataforma",
+    "TimePicker": "limite-da-plataforma",
     "PaymentCardInput": "igual",
     "QRCode": "igual",
     "Figure": "so-web",
@@ -54,11 +55,11 @@
     "JsonTreeView": "igual",
     "Masonry": "igual",
     "Truncate": "igual",
-    "PasswordInput": "com-divergencia",
-    "TagsInput": "com-divergencia",
-    "Mentions": "com-divergencia",
-    "SlashMenu": "com-divergencia",
-    "RichTextEditor": "com-divergencia",
+    "PasswordInput": "limite-da-plataforma",
+    "TagsInput": "limite-da-plataforma",
+    "Mentions": "limite-da-plataforma",
+    "SlashMenu": "limite-da-plataforma",
+    "RichTextEditor": "limite-da-plataforma",
     "FilterBar": "igual",
     "Reactions": "igual",
     "EmojiPicker": "igual",
@@ -71,7 +72,7 @@
     "Countdown": "igual",
     "Timer": "igual",
     "UptimeBar": "igual",
-    "DataGrid": "com-divergencia",
+    "DataGrid": "igual",
     "PropertyPicker": "igual",
     "DeliveryTracker": "igual",
     "Ticket": "igual",
@@ -90,9 +91,9 @@
     "Agenda": "igual",
     "EntityCard": "igual",
     "ImageGallery": "igual",
-    "Video": "com-divergencia",
+    "Video": "limite-da-plataforma",
     "AudioPlayer": "igual",
-    "LinkCard": "com-divergencia",
+    "LinkCard": "limite-da-plataforma",
     "Citation": "igual",
     "FollowUp": "igual",
     "Calendar": "igual",
@@ -102,7 +103,7 @@
     "GeoAreaPicker": "igual",
     "Breadcrumb": "so-web",
     "Tabs": "igual",
-    "NavCard": "com-divergencia",
+    "NavCard": "igual",
     "Pagination": "igual",
     "SettingsSubnav": "igual",
     "TableOfContents": "so-web",
@@ -110,34 +111,34 @@
     "UserMenu": "igual",
     "HelpMenu": "igual",
     "WizardStepper": "igual",
-    "Menu": "com-divergencia",
+    "Menu": "limite-da-plataforma",
     "Badge": "igual",
-    "Chip": "com-divergencia",
+    "Chip": "igual",
     "StatusDot": "igual",
     "Callout": "igual",
     "EmptyState": "igual",
     "Skeleton": "igual",
     "ProgressBar": "igual",
     "UsageMeter": "igual",
-    "Toast": "com-divergencia",
+    "Toast": "igual",
     "Snackbar": "igual",
     "NotificationBell": "igual",
-    "Tooltip": "com-divergencia",
+    "Tooltip": "limite-da-plataforma",
     "Popover": "igual",
     "HoverCard": "so-web",
     "HelpField": "igual",
     "GuidedTour": "igual",
     "Modal": "igual",
-    "Drawer": "com-divergencia",
+    "Drawer": "limite-da-plataforma",
     "FloatingPanel": "so-web",
     "VideoCall": "igual",
     "Command": "so-web",
-    "Table": "com-divergencia",
+    "Table": "limite-da-plataforma",
     "Charts": "com-divergencia",
-    "Stat": "com-divergencia",
+    "Stat": "igual",
     "ReferenceRange": "igual",
     "ScoreGauge": "igual",
-    "Matrix2x2": "com-divergencia",
+    "Matrix2x2": "igual",
     "ActivityItem": "igual",
     "Timeline": "igual",
     "EventTimeline": "igual",
@@ -152,7 +153,7 @@
     "Accordion": "igual",
     "CodeBlock": "igual",
     "PropertyCard": "igual",
-    "Coverflow": "com-divergencia",
+    "Coverflow": "igual",
     "PropertyMedia": "igual",
     "SwipeDeck": "igual",
     "VoiceRecorder": "igual",
@@ -170,7 +171,7 @@
     "SiteFooter": "so-web",
     "Divider": "igual",
     "StickyBar": "igual",
-    "StickyFooter": "com-divergencia",
+    "StickyFooter": "igual",
     "SettingRow": "igual",
     "PlanCard": "igual",
     "BillingCard": "igual",
@@ -186,8 +187,8 @@
     "DatePicker": "igual",
     "Direction": "so-web",
     "Item": "igual",
-    "Label": "com-divergencia",
-    "Marker": "com-divergencia",
+    "Label": "igual",
+    "Marker": "limite-da-plataforma",
     "Menubar": "so-web",
     "Message": "igual",
     "MessageScroller": "igual",
@@ -196,271 +197,19 @@
     "Resizable": "so-web",
     "ScrollArea": "igual",
     "Spinner": "igual",
-    "Trace": "com-divergencia",
+    "Trace": "limite-da-plataforma",
     "Prose": "so-web"
   },
   "divergences": {
-    "Button": {
-      "missing": [],
-      "members": {
-        "Button": {
-          "onlyWeb": [
-            "appearance",
-            "value"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "IconButton": {
-      "missing": [],
-      "members": {
-        "IconButton": {
-          "onlyWeb": [
-            "value"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "OAuthButton": {
-      "missing": [],
-      "members": {
-        "OAuthButton": {
-          "onlyWeb": [
-            "appearance",
-            "value"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "GoogleButton": {
-      "missing": [],
-      "members": {
-        "GoogleButton": {
-          "onlyWeb": [
-            "appearance",
-            "value"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "Fab": {
-      "missing": [],
-      "members": {
-        "Fab": {
-          "onlyWeb": [
-            "value"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "Input": {
-      "missing": [],
-      "members": {
-        "Input": {
-          "onlyWeb": [
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": [
-            {
-              "name": "defaultValue",
-              "onlyWeb": [
-                "array",
-                "number"
-              ],
-              "onlyMobile": []
-            },
-            {
-              "name": "value",
-              "onlyWeb": [
-                "array",
-                "number"
-              ],
-              "onlyMobile": []
-            }
-          ]
-        }
-      }
-    },
-    "Textarea": {
-      "missing": [],
-      "members": {
-        "Textarea": {
-          "onlyWeb": [
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": [
-            {
-              "name": "defaultValue",
-              "onlyWeb": [
-                "array",
-                "number"
-              ],
-              "onlyMobile": []
-            },
-            {
-              "name": "value",
-              "onlyWeb": [
-                "array",
-                "number"
-              ],
-              "onlyMobile": []
-            }
-          ]
-        }
-      }
-    },
     "Select": {
       "missing": [],
       "members": {
         "Select": {
-          "onlyWeb": [
-            "defaultValue",
-            "required",
-            "children"
-          ],
+          "onlyWeb": [],
           "onlyMobile": [
             "options"
           ],
-          "values": [
-            {
-              "name": "value",
-              "onlyWeb": [
-                "array",
-                "number"
-              ],
-              "onlyMobile": []
-            }
-          ],
-          "required": {
-            "web": [
-              "children"
-            ],
-            "mobile": [
-              "options"
-            ]
-          }
-        }
-      }
-    },
-    "Combobox": {
-      "missing": [],
-      "members": {
-        "Combobox": {
-          "onlyWeb": [
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
           "values": []
-        }
-      }
-    },
-    "Multiselect": {
-      "missing": [],
-      "members": {
-        "Multiselect": {
-          "onlyWeb": [
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "Checkbox": {
-      "missing": [],
-      "members": {
-        "Checkbox": {
-          "onlyWeb": [
-            "value",
-            "defaultValue",
-            "placeholder",
-            "maxLength",
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "RadioGroup": {
-      "missing": [],
-      "members": {
-        "RadioGroup": {
-          "onlyWeb": [],
-          "onlyMobile": [],
-          "values": [],
-          "required": {
-            "web": [
-              "name+options"
-            ],
-            "mobile": [
-              "options"
-            ]
-          }
-        }
-      }
-    },
-    "Switch": {
-      "missing": [],
-      "members": {
-        "Switch": {
-          "onlyWeb": [
-            "value",
-            "defaultValue",
-            "placeholder",
-            "maxLength",
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "PhoneInput": {
-      "missing": [],
-      "members": {
-        "PhoneInput": {
-          "onlyWeb": [
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": [
-            {
-              "name": "defaultValue",
-              "onlyWeb": [
-                "array",
-                "number"
-              ],
-              "onlyMobile": []
-            },
-            {
-              "name": "value",
-              "onlyWeb": [
-                "array",
-                "number"
-              ],
-              "onlyMobile": []
-            }
-          ]
         }
       }
     },
@@ -481,240 +230,6 @@
               "lookup+onAddressFound+onChangeText+value"
             ]
           }
-        }
-      }
-    },
-    "NumberInput": {
-      "missing": [],
-      "members": {
-        "NumberInput": {
-          "onlyWeb": [
-            "placeholder",
-            "maxLength",
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "TimePicker": {
-      "missing": [],
-      "members": {
-        "TimePicker": {
-          "onlyWeb": [
-            "placeholder",
-            "maxLength",
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "PasswordInput": {
-      "missing": [],
-      "members": {
-        "PasswordInput": {
-          "onlyWeb": [
-            "placeholder",
-            "maxLength",
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "TagsInput": {
-      "missing": [],
-      "members": {
-        "TagsInput": {
-          "onlyWeb": [
-            "maxLength",
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "Mentions": {
-      "missing": [],
-      "members": {
-        "Mentions": {
-          "onlyWeb": [
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "SlashMenu": {
-      "missing": [],
-      "members": {
-        "SlashMenu": {
-          "onlyWeb": [
-            "minLength",
-            "required"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "RichTextEditor": {
-      "missing": [],
-      "members": {
-        "RichTextEditor": {
-          "onlyWeb": [],
-          "onlyMobile": [
-            "maxLength"
-          ],
-          "values": []
-        }
-      }
-    },
-    "DataGrid": {
-      "missing": [],
-      "members": {
-        "DataGrid": {
-          "onlyWeb": [
-            "onColumnResize",
-            "resizableColumns"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "Video": {
-      "missing": [],
-      "members": {
-        "Video": {
-          "onlyWeb": [
-            "captions"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "LinkCard": {
-      "missing": [],
-      "members": {
-        "LinkCard": {
-          "onlyWeb": [],
-          "onlyMobile": [
-            "disabled"
-          ],
-          "values": []
-        }
-      }
-    },
-    "NavCard": {
-      "missing": [],
-      "members": {
-        "NavCard": {
-          "onlyWeb": [
-            "direction",
-            "eyebrow"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "Menu": {
-      "missing": [],
-      "members": {
-        "Menu": {
-          "onlyWeb": [],
-          "onlyMobile": [
-            "scrim"
-          ],
-          "values": []
-        }
-      }
-    },
-    "Chip": {
-      "missing": [
-        "ChipGroup"
-      ],
-      "members": {
-        "Chip": {
-          "onlyWeb": [
-            "value"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "Toast": {
-      "missing": [],
-      "members": {
-        "Toast": {
-          "onlyWeb": [],
-          "onlyMobile": [
-            "fromTop"
-          ],
-          "values": []
-        }
-      }
-    },
-    "Tooltip": {
-      "missing": [],
-      "members": {
-        "Tooltip": {
-          "onlyWeb": [
-            "delayMs",
-            "shortcut"
-          ],
-          "onlyMobile": [],
-          "values": []
-        }
-      }
-    },
-    "Drawer": {
-      "missing": [],
-      "members": {
-        "Drawer": {
-          "onlyWeb": [],
-          "onlyMobile": [],
-          "values": [
-            {
-              "name": "width",
-              "onlyWeb": [
-                "string"
-              ],
-              "onlyMobile": []
-            }
-          ]
-        }
-      }
-    },
-    "Table": {
-      "missing": [],
-      "members": {
-        "Table": {
-          "onlyWeb": [],
-          "onlyMobile": [],
-          "values": [
-            {
-              "name": "minTableWidth",
-              "onlyWeb": [
-                "string"
-              ],
-              "onlyMobile": []
-            }
-          ]
         }
       }
     },
@@ -759,99 +274,479 @@
           ]
         }
       }
-    },
-    "Stat": {
-      "missing": [],
-      "members": {
-        "StatGroup": {
-          "onlyWeb": [],
-          "onlyMobile": [
-            "minTileWidth"
-          ],
-          "values": []
+    }
+  },
+  "limits": {
+    "Button": {
+      "Button": [
+        {
+          "side": "web",
+          "prop": "value",
+          "reason": "valor do <button> enviado com o <form>; o RN não tem formulário"
         }
-      }
+      ]
     },
-    "Matrix2x2": {
-      "missing": [],
-      "members": {
-        "Matrix2x2": {
-          "onlyWeb": [],
-          "onlyMobile": [
-            "height"
-          ],
-          "values": []
+    "IconButton": {
+      "IconButton": [
+        {
+          "side": "web",
+          "prop": "value",
+          "reason": "valor do <button> enviado com o <form>; o RN não tem formulário"
         }
-      }
+      ]
     },
-    "Coverflow": {
-      "missing": [],
-      "members": {
-        "Coverflow": {
-          "onlyWeb": [
-            "autoplay",
-            "loop"
-          ],
-          "onlyMobile": [
-            "itemWidth"
-          ],
-          "values": []
+    "OAuthButton": {
+      "OAuthButton": [
+        {
+          "side": "web",
+          "prop": "value",
+          "reason": "valor do <button> enviado com o <form>; o RN não tem formulário"
         }
-      }
+      ]
     },
-    "StickyFooter": {
-      "missing": [],
-      "members": {
-        "StickyFooter": {
-          "onlyWeb": [
-            "position"
-          ],
-          "onlyMobile": [],
-          "values": []
+    "GoogleButton": {
+      "GoogleButton": [
+        {
+          "side": "web",
+          "prop": "value",
+          "reason": "valor do <button> enviado com o <form>; o RN não tem formulário"
         }
-      }
+      ]
     },
-    "Label": {
-      "missing": [],
-      "members": {
-        "Label": {
-          "onlyWeb": [],
-          "onlyMobile": [],
-          "values": [],
-          "required": {
-            "web": [
-              ""
-            ],
-            "mobile": [
-              "children"
-            ]
-          }
+    "Fab": {
+      "Fab": [
+        {
+          "side": "web",
+          "prop": "value",
+          "reason": "valor do <button> enviado com o <form>; o RN não tem formulário"
         }
-      }
+      ]
+    },
+    "Input": {
+      "Input": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "defaultValue",
+          "values": [
+            "array",
+            "number"
+          ],
+          "reason": "tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto"
+        },
+        {
+          "side": "web",
+          "prop": "value",
+          "values": [
+            "array",
+            "number"
+          ],
+          "reason": "tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto"
+        }
+      ]
+    },
+    "Textarea": {
+      "Textarea": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "defaultValue",
+          "values": [
+            "array",
+            "number"
+          ],
+          "reason": "tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto"
+        },
+        {
+          "side": "web",
+          "prop": "value",
+          "values": [
+            "array",
+            "number"
+          ],
+          "reason": "tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto"
+        }
+      ]
+    },
+    "Select": {
+      "Select": [
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "children",
+          "reason": "<option> e <optgroup> do <select>; o RN só tem options"
+        },
+        {
+          "side": "web",
+          "prop": "value",
+          "values": [
+            "array",
+            "number"
+          ],
+          "reason": "tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto"
+        },
+        {
+          "side": "web",
+          "prop": "defaultValue",
+          "values": [
+            "array",
+            "number"
+          ],
+          "reason": "tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto"
+        },
+        {
+          "side": "both",
+          "prop": "required",
+          "reason": "os filhos <option> são a forma da web de passar as opções; no celular é options",
+          "web": [
+            "children"
+          ],
+          "mobile": [
+            "options"
+          ]
+        }
+      ]
+    },
+    "Combobox": {
+      "Combobox": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "Multiselect": {
+      "Multiselect": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "Checkbox": {
+      "Checkbox": [
+        {
+          "side": "web",
+          "prop": "value",
+          "reason": "atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois"
+        },
+        {
+          "side": "web",
+          "prop": "defaultValue",
+          "reason": "atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois"
+        },
+        {
+          "side": "web",
+          "prop": "placeholder",
+          "reason": "atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois"
+        },
+        {
+          "side": "web",
+          "prop": "maxLength",
+          "reason": "atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois"
+        },
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "RadioGroup": {
+      "RadioGroup": [
+        {
+          "side": "both",
+          "prop": "required",
+          "reason": "name agrupa os rádios do <form> do HTML e dá nome ao campo no envio; o RN não tem formulário",
+          "web": [
+            "name+options"
+          ],
+          "mobile": [
+            "options"
+          ]
+        }
+      ]
+    },
+    "Switch": {
+      "Switch": [
+        {
+          "side": "web",
+          "prop": "value",
+          "reason": "atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois"
+        },
+        {
+          "side": "web",
+          "prop": "defaultValue",
+          "reason": "atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois"
+        },
+        {
+          "side": "web",
+          "prop": "placeholder",
+          "reason": "atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois"
+        },
+        {
+          "side": "web",
+          "prop": "maxLength",
+          "reason": "atributo do <input> que só vale no envio do <form> ou em campo de texto; a caixa não tem nenhum dos dois"
+        },
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "PhoneInput": {
+      "PhoneInput": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "defaultValue",
+          "values": [
+            "array",
+            "number"
+          ],
+          "reason": "tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto"
+        },
+        {
+          "side": "web",
+          "prop": "value",
+          "values": [
+            "array",
+            "number"
+          ],
+          "reason": "tipo do atributo value do HTML (número, ou lista no <select multiple>); no RN o valor é texto"
+        }
+      ]
+    },
+    "NumberInput": {
+      "NumberInput": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "TimePicker": {
+      "TimePicker": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "PasswordInput": {
+      "PasswordInput": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "TagsInput": {
+      "TagsInput": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "Mentions": {
+      "Mentions": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "SlashMenu": {
+      "SlashMenu": [
+        {
+          "side": "web",
+          "prop": "minLength",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        },
+        {
+          "side": "web",
+          "prop": "required",
+          "reason": "validação do <form> do HTML ao enviar; o RN não tem formulário"
+        }
+      ]
+    },
+    "RichTextEditor": {
+      "RichTextEditor": [
+        {
+          "side": "mobile",
+          "prop": "maxLength",
+          "reason": "o editor da web é contenteditable, que não tem maxLength"
+        }
+      ]
+    },
+    "Video": {
+      "Video": [
+        {
+          "side": "web",
+          "prop": "captions",
+          "reason": "legenda em <track> do <video>; no celular o player é do app (renderVideo)"
+        }
+      ]
+    },
+    "LinkCard": {
+      "LinkCard": [
+        {
+          "side": "mobile",
+          "prop": "disabled",
+          "reason": "o cartão da web é um link (<a>), e link do HTML não tem disabled"
+        }
+      ]
+    },
+    "Menu": {
+      "Menu": [
+        {
+          "side": "mobile",
+          "prop": "scrim",
+          "reason": "véu da folha modal do celular; o menu da web é um popover sem véu"
+        }
+      ]
+    },
+    "Tooltip": {
+      "Tooltip": [
+        {
+          "side": "web",
+          "prop": "delayMs",
+          "reason": "espera do hover; o celular abre no toque longo"
+        },
+        {
+          "side": "web",
+          "prop": "shortcut",
+          "reason": "atalho de teclado; o celular não tem teclado físico"
+        }
+      ]
+    },
+    "Drawer": {
+      "Drawer": [
+        {
+          "side": "web",
+          "prop": "width",
+          "values": [
+            "string"
+          ],
+          "reason": "texto de CSS (rem, %, calc) não existe no estilo do RN, que mede em pt"
+        }
+      ]
+    },
+    "Table": {
+      "Table": [
+        {
+          "side": "web",
+          "prop": "minTableWidth",
+          "values": [
+            "string"
+          ],
+          "reason": "texto de CSS (rem, %, calc) não existe no estilo do RN, que mede em pt"
+        }
+      ]
     },
     "Marker": {
-      "missing": [],
-      "members": {
-        "Marker": {
-          "onlyWeb": [],
-          "onlyMobile": [
-            "disabled"
-          ],
-          "values": []
+      "Marker": [
+        {
+          "side": "mobile",
+          "prop": "disabled",
+          "reason": "disabled do Text do RN; o <mark> do HTML não tem"
         }
-      }
+      ]
     },
     "Trace": {
-      "missing": [],
-      "members": {
-        "Trace": {
-          "onlyWeb": [],
-          "onlyMobile": [
-            "codeBlockProps"
-          ],
-          "values": []
+      "Trace": [
+        {
+          "side": "mobile",
+          "prop": "codeBlockProps",
+          "reason": "copiar e realçar que o app injeta no CodeBlock do celular (copyToClipboard, highlight), como no CodeBlock"
         }
-      }
+      ]
     }
   }
 }

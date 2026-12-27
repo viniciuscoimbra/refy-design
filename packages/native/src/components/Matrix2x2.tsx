@@ -8,8 +8,6 @@ import { hitSlopFor, renderText } from "../primitives";
 
 export type { MatrixPoint };
 export interface Matrix2x2Props extends Matrix2x2CoreProps {
-  /** Só no nativo: altura da área. Padrão 460, a mesma altura mínima da web. */
-  height?: number;
   style?: StyleProp<ViewStyle>;
 }
 

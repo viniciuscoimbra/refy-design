@@ -2,33 +2,32 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Animated, Easing, FlatList, Modal, Pressable, StyleSheet, Text } from "react-native";
 import type { ViewProps } from "react-native";
 import Svg, { Path } from "react-native-svg";
-import type { SelectCoreProps } from "@refy-design/web/contracts";
+import type { SelectCoreProps, SelectOption } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 import { MIN_TOUCH, baseText } from "../primitives";
 import { FieldShell, surfaceStyle } from "./Field";
 import { GlassFill, GlassNest, useMaterial } from "../material";
-import { useReducedMotion } from "../hooks";
+import { useControllable, useReducedMotion } from "../hooks";
 import { useNativeFlush } from "../nativeFlush";
 
-export interface SelectOption {
-  value: string;
-  label: string;
-  disabled?: boolean;
-}
+export type { SelectOption };
 
 // A web recebe <option> como filhos; o RN não tem <select>, então aqui as opções vêm como dados.
 export interface SelectProps extends SelectCoreProps, Omit<ViewProps, "children"> {
   /** As opções, como dados: o RN não tem `<select>`. A web recebe `<option>` como filhos. */
   options: SelectOption[];
   value?: string;
+  /** Initial choice when `value` is not given; the field then keeps its own choice, as on the web. */
+  defaultValue?: string;
   disabled?: boolean;
 }
 
 /** Seleção única. Abre uma lista em folha modal no lugar do popup do sistema. */
-export function Select({ label, hint, error, block = true, options, value, onValueChange, placeholder = "Selecione", disabled = false, style, ...rest }: SelectProps) {
+export function Select({ label, hint, error, block = true, options, value: valueProp, defaultValue, onValueChange, placeholder = "Selecione", disabled = false, style, ...rest }: SelectProps) {
   const t = useRefy();
   const [open, setOpen] = useState(false);
   const labelId = useId();
+  const [value, setValue] = useControllable<string | undefined>(valueProp, defaultValue, (next) => next !== undefined && onValueChange?.(next));
   const selected = options.find((option) => option.value === value);
   const height = t.pick<number>("--field-height", 38);
   const fontSize = t.pick<number>("--field-font-size", "--text-sm");
@@ -94,7 +93,7 @@ export function Select({ label, hint, error, block = true, options, value, onVal
                   accessibilityRole="menuitem"
                   accessibilityState={{ selected: active, disabled: item.disabled }}
                   disabled={item.disabled}
-                  onPress={() => { onValueChange?.(item.value); setOpen(false); }}
+                  onPress={() => { setValue(item.value); setOpen(false); }}
                   style={({ pressed }) => ({ minHeight: MIN_TOUCH, justifyContent: "center", paddingHorizontal: t.pick<number>("--space-4"), backgroundColor: pressed || active ? (glass ? t.mix(t.pick<string>("--ink-1"), 8, "transparent") : t.pick<string>("--surface-2")) : "transparent", opacity: item.disabled ? 0.55 : 1 })}
                 >
                   <Text style={{ ...baseText(t, { size: fontSize, color: "--ink-1", weight: active ? "--weight-semi" : "--weight-regular" }) }}>{item.label}</Text>

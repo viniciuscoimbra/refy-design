@@ -35,12 +35,6 @@
       "name": "GoogleButton",
       "props": [
         {
-          "name": "appearance",
-          "type": "\"default\" | \"field\" | undefined",
-          "required": false,
-          "description": "Web: `field` makes the button read as a field (search, picker), with field background and text."
-        },
-        {
           "name": "href",
           "type": "string | undefined",
           "required": false,
@@ -105,6 +99,12 @@
           "type": "boolean | undefined",
           "required": false,
           "description": "Takes 100% of the container width."
+        },
+        {
+          "name": "appearance",
+          "type": "\"default\" | \"field\" | undefined",
+          "required": false,
+          "description": "`field` makes the button read as a field (search, picker): field background, border and text,\nregular weight, content at the start. Pressing keeps the variant's background. Success and error\ncolors still win. Default `default`."
         },
         {
           "name": "disabled",

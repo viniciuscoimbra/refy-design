@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { AccessibilityInfo, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { useRef, useState } from "react";
+import { AccessibilityInfo, PanResponder, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import type { ViewProps } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import type { DataGridCellChange, DataGridCellValue, DataGridColumn, DataGridColumnType, DataGridCoreProps, DataGridOption, DataGridSort } from "@refy-design/web/contracts";
@@ -20,6 +20,56 @@ type Cell = { r: number; c: number };
 const reasonText = { number: "Digite um número.", date: "Digite uma data.", option: "Escolha uma das opções." } as const;
 const requiredText = "Esta célula não pode ficar vazia.";
 const SELECT_WIDTH = 48;
+// Mesmos limites e passo do teclado da web (DataGrid.tsx).
+const MIN_COLUMN_WIDTH = 64;
+const MAX_COLUMN_WIDTH = 1200;
+const RESIZE_STEP = 16;
+const clampWidth = (width: number) => Math.max(MIN_COLUMN_WIDTH, Math.min(MAX_COLUMN_WIDTH, Math.round(width)));
+
+/**
+ * Alça de largura na borda direita do cabeçalho: arrastar muda a largura e avisa no fim, como o
+ * ponteiro da web; o leitor de tela ajusta de 16 em 16 com os gestos de aumentar e diminuir, como as setas.
+ */
+function ResizeHandle({ label, width, color, onResize }: { label: string; width: number; color: string; onResize: (width: number, report: boolean) => number }) {
+  const live = useRef({ width, onResize, start: width, last: width });
+  live.current.width = width;
+  live.current.onResize = onResize;
+  const [active, setActive] = useState(false);
+  const pan = useRef(PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onMoveShouldSetPanResponderCapture: () => true,
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderGrant: () => {
+      live.current.start = live.current.last = live.current.width;
+      setActive(true);
+    },
+    onPanResponderMove: (_, g) => {
+      live.current.last = live.current.onResize(live.current.start + g.dx, false);
+    },
+    onPanResponderRelease: () => {
+      setActive(false);
+      live.current.onResize(live.current.last, true);
+    },
+    onPanResponderTerminate: () => {
+      setActive(false);
+      live.current.onResize(live.current.last, true);
+    },
+  })).current;
+  return (
+    <View
+      accessible
+      accessibilityRole="adjustable"
+      accessibilityLabel={label}
+      accessibilityValue={{ min: MIN_COLUMN_WIDTH, max: MAX_COLUMN_WIDTH, now: width }}
+      accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
+      onAccessibilityAction={(e) => onResize(width + (e.nativeEvent.actionName === "increment" ? RESIZE_STEP : -RESIZE_STEP), true)}
+      {...pan.panHandlers}
+      style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: 20, alignItems: "flex-end" }}
+    >
+      <View style={{ width: active ? 3 : 2, height: "100%", backgroundColor: color, opacity: active ? 1 : 0.6 }} />
+    </View>
+  );
+}
 const sameSort = (a: DataGridSort | null, b: DataGridSort | null) => (a?.columnKey ?? null) === (b?.columnKey ?? null) && (a?.direction ?? null) === (b?.direction ?? null);
 const directionText = { ascending: "crescente", descending: "decrescente" } as const;
 
@@ -42,6 +92,8 @@ export function DataGrid<Row = Record<string, unknown>>({
   stickyFirstColumn = false,
   maxHeight,
   locale = "pt-BR",
+  resizableColumns = false,
+  onColumnResize,
   sort,
   defaultSort = null,
   onSortChange,
@@ -171,7 +223,19 @@ export function DataGrid<Row = Record<string, unknown>>({
   const criticalInk = t.pick<string>("--critical-ink", critical);
   const primaryInk = t.pick<string>("--primary-ink", "--primary");
   const small = t.pick<number>("--text-sm", 13);
-  const widthOf = (column: DataGridColumn<Row>) => column.width ?? 120;
+  const [widths, setWidths] = useState<Record<string, number>>({});
+  const [gridWidth, setGridWidth] = useState(0);
+  // Só chave própria: uma coluna com key "constructor" não pode ler o protótipo do objeto.
+  const widthOf = (column: DataGridColumn<Row>) => (Object.prototype.hasOwnProperty.call(widths, column.key) ? widths[column.key] : undefined) ?? column.width ?? 120;
+  const resizeTo = (column: DataGridColumn<Row>, width: number, report: boolean) => {
+    // A primeira coluna fixa fica fora da rolagem: mais larga que a grade, ela cortaria a própria
+    // alça e não teria como voltar. Sobra sempre a caixa de seleção e uma faixa da parte que rola.
+    const sticky = stickyFirstColumn && columns.length > 1 && column.key === columns[0].key && gridWidth > 0;
+    const next = sticky ? Math.min(clampWidth(width), Math.max(MIN_COLUMN_WIDTH, gridWidth - (selectable ? SELECT_WIDTH : 0) - 64)) : clampWidth(width);
+    setWidths((all) => (all[column.key] === next ? all : { ...all, [column.key]: next }));
+    if (report) onColumnResize?.(column.key, next);
+    return next;
+  };
   const rowHeight = Math.max(MIN_TOUCH, t.pick<number>("--data-grid-row-height", 44));
   const editingColumn = editing ? columns[editing.c] : null;
   const sheetColumn = sheet ? columns[sheet.c] : null;
@@ -257,7 +321,17 @@ export function DataGrid<Row = Record<string, unknown>>({
     </Text>
   );
   const headerCell = (column: DataGridColumn<Row>, last: boolean) => {
-    const box = { width: widthOf(column), minHeight: 36, paddingHorizontal: 12, justifyContent: "center" as const, borderRightWidth: last ? 0 : 1, borderColor: lineSoft };
+    const cell = sortableHeader(column, last);
+    if (!resizableColumns) return cell;
+    return (
+      <View key={column.key}>
+        {cell}
+        <ResizeHandle label={`Redimensionar ${column.header}`} width={widthOf(column)} color={t.pick<string>("--line-strong", line)} onResize={(width, report) => resizeTo(column, width, report)} />
+      </View>
+    );
+  };
+  const sortableHeader = (column: DataGridColumn<Row>, last: boolean) => {
+    const box = { width: widthOf(column), minHeight: 36, paddingLeft: 12, paddingRight: resizableColumns ? 24 : 12, justifyContent: "center" as const, borderRightWidth: last ? 0 : 1, borderColor: lineSoft };
     if (!column.sortable) return <View key={column.key} style={box}>{headerText(column)}</View>;
     const sorted = currentSort?.columnKey === column.key ? currentSort.direction : undefined;
     return (
@@ -344,7 +418,7 @@ export function DataGrid<Row = Record<string, unknown>>({
   );
 
   return (
-    <View {...rest} accessibilityLabel={label} style={[{ borderWidth: 1, borderColor: line, borderRadius: t.pick<number>("--radius-lg", 12), backgroundColor: surface, overflow: "hidden" }, style]}>
+    <View {...rest} onLayout={(e) => { setGridWidth(e.nativeEvent.layout.width); rest.onLayout?.(e); }} accessibilityLabel={label} style={[{ borderWidth: 1, borderColor: line, borderRadius: t.pick<number>("--radius-lg", 12), backgroundColor: surface, overflow: "hidden" }, style]}>
       {grid}
       {editing?.error && editingColumn ? (
         <Text accessibilityLiveRegion="polite" style={{ color: criticalInk, fontSize: t.pick<number>("--text-xs", 12), paddingHorizontal: 12, paddingVertical: 8, borderTopWidth: 1, borderColor: line }}>

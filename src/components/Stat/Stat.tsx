@@ -1,6 +1,6 @@
 import type { StatCoreProps, StatGroupCoreProps } from "../../contracts/stat";
 import { forwardRef } from "react";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import styles from "./Stat.module.css";
 
@@ -102,11 +102,12 @@ export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat(
  * resumo do plano). Colunas automáticas com mínimo confortável de leitura.
  */
 export const StatGroup = forwardRef<HTMLDivElement, StatGroupProps>(function StatGroup(
-  { children, className, ...rest },
+  { children, className, minTileWidth, style, ...rest },
   ref
 ) {
+  const tile = minTileWidth != null ? ({ "--stat-tile-min": `${minTileWidth}px` } as CSSProperties) : undefined;
   return (
-    <div ref={ref} className={cn(styles.group, className)} {...rest}>
+    <div ref={ref} className={cn(styles.group, className)} style={tile ? { ...tile, ...style } : style} {...rest}>
       {children}
     </div>
   );

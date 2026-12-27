@@ -24,7 +24,7 @@
   padding-inline: calc(
     (
         100cqw -
-          min(var(--coverflow-item-width, 16rem), 100cqw - var(--space-8))
+          min(var(--coverflow-card-width, var(--coverflow-item-width, 16rem)), 100cqw - var(--space-8))
       ) /
       2
   );
@@ -32,7 +32,7 @@
 }
 .item {
   flex: 0 0 auto;
-  width: min(var(--coverflow-item-width, 16rem), calc(100cqw - var(--space-8)));
+  width: min(var(--coverflow-card-width, var(--coverflow-item-width, 16rem)), calc(100cqw - var(--space-8)));
   min-width: 0;
   transform: translateX(var(--coverflow-shift, 0px))
     perspective(var(--coverflow-perspective, 900px))
