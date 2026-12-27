@@ -1,12 +1,11 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { Badge, Button, Callout, EmptyState, Input, Skeleton, StickyFooter, TableOfContents, useLocale } from "../index";
+import { Badge, Button, Callout, EmptyState, Input, Skeleton, StickyFooter, TableOfContents, useCurrency, useLocale } from "../index";
 import styles from "./MenuBlock.module.css";
 
 // Store menu as in food delivery apps: cover with the store's state, search, one section per category
 // and a footer with the bag. On a phone the categories are a row that scrolls sideways and sticks to the
 // top; on a wide screen they are a side rail. Both follow the section on screen. Made-up store.
-const CURRENCY = "BRL";
 
 interface Dish {
   id: string;
@@ -71,8 +70,9 @@ const normalize = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}
 export type MenuState = "open" | "closed" | "loading";
 
 export function MenuBlock({ state = "open" }: { state?: MenuState }) {
+  const currency = useCurrency();
   const locale = useLocale();
-  const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency: CURRENCY }).format(value);
+  const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
   const [query, setQuery] = useState("");
   const [bag, setBag] = useState<Record<string, number>>({});
   const [narrow, setNarrow] = useState(false);

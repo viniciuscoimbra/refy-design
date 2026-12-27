@@ -1,11 +1,10 @@
 "use client";
 import { useState } from "react";
-import { ActivityItem, Button, Card, MaskedValue, MaskedValueGroup, Stat, useLocale } from "../index";
+import { ActivityItem, Button, Card, MaskedValue, MaskedValueGroup, Stat, useCurrency, useLocale } from "../index";
 import styles from "./BankBlock.module.css";
 
 // Fixed dates and zone, so the preview and its tests read the same on any machine.
 const TIME_ZONE = "America/Sao_Paulo";
-const CURRENCY = "BRL";
 const BILL_DUE = "2027-01-10T12:00:00-03:00";
 
 const icon = (path: string) => (
@@ -31,6 +30,7 @@ const activity = [
 const signed = { signDisplay: "exceptZero" } as const;
 
 export function BankBlock() {
+  const currency = useCurrency();
   const locale = useLocale();
   const [notice, setNotice] = useState("");
   const day = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: TIME_ZONE });
@@ -51,14 +51,14 @@ export function BankBlock() {
             <Stat
               label="Available balance"
               size="lg"
-              value={<MaskedValue value={8421.37} currency={CURRENCY} label="balance" size="lg" />}
+              value={<MaskedValue value={8421.37} currency={currency} label="balance" size="lg" />}
               description="Ready to spend or transfer"
             />
           </Card>
           <Card padding="md" className={styles.card}>
             <Stat
               label="Card bill"
-              value={<MaskedValue value={1240.9} currency={CURRENCY} label="card bill" />}
+              value={<MaskedValue value={1240.9} currency={currency} label="card bill" />}
               description={`Closes on ${due}`}
             />
           </Card>
@@ -90,7 +90,7 @@ export function BankBlock() {
                     timestamp={`${day.format(date)}, ${time.format(date)} · ${entry.detail}`}
                     action={
                       <span className={styles.amount} data-direction={entry.amount < 0 ? "out" : "in"}>
-                        <MaskedValue value={entry.amount} currency={CURRENCY} formatOptions={signed} label={entry.title} />
+                        <MaskedValue value={entry.amount} currency={currency} formatOptions={signed} label={entry.title} />
                       </span>
                     }
                   />

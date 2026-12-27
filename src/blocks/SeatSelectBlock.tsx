@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Button, Callout, PageHeader, SeatMap, WizardStepper, useLocale } from "../index";
+import { Button, Callout, PageHeader, SeatMap, WizardStepper, useCurrency, useLocale } from "../index";
 import type { SeatAssignments, SeatCategory, SeatRow } from "../index";
 import styles from "./SeatSelectBlock.module.css";
 
@@ -11,7 +11,7 @@ const passengers = [
   { id: "p2", name: "Bruno Lima" },
 ];
 
-// Prices in reais; Intl writes them the way the page's language does.
+// Prices in the page currency (useCurrency); Intl writes them the way the page's language does.
 const categories: SeatCategory[] = [
   { id: "front", label: "Front rows", price: 119, tone: "primary" },
   { id: "exit", label: "Exit row", price: 89, tone: "info" },
@@ -43,8 +43,9 @@ const steps = [
 ];
 
 export function SeatSelectBlock() {
+  const currency = useCurrency();
   const locale = useLocale();
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" });
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency });
   const when = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const [step, setStep] = useState("seats");
   // Who sits where: each traveler id points to a seat id.

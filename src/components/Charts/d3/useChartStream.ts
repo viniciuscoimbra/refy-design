@@ -54,24 +54,31 @@ export function useChartStream(props: D3ChartProps) {
   const stream = props.stream;
   const supported = Boolean(source && seriesTypes.includes(props.type));
   const max = stream?.maxPoints ?? 120;
+  // `streamed` marca que algum lote já entrou: antes disso a janela sai sempre da fonte, para ligar o
+  // stream ou aumentar maxPoints não cortar o histórico que a série já trazia.
   const [state, setState] = useState<{
     source: typeof source;
     series: ChartSeries[];
+    streamed?: boolean;
     error?: string;
   }>({
     source,
     series: source?.map((s) => ({ ...s, data: s.data.slice(-max) })) ?? [],
   });
   const [error, setError] = useState<string>();
+  // Desligar o stream descarta a janela dele: religar começa da série inteira, sem aviso velho.
+  const on = Boolean(stream);
   useEffect(() => {
     setState((current) => ({
       source,
-      series: (current.source === source ? current.series : (source ?? [])).map(
-        (s) => ({ ...s, data: s.data.slice(-max) }),
-      ),
+      streamed: on && current.source === source && current.streamed,
+      series: (on && current.source === source && current.streamed
+        ? current.series
+        : (source ?? [])
+      ).map((s) => ({ ...s, data: s.data.slice(-max) })),
     }));
     setError(undefined);
-  }, [source, max]);
+  }, [source, max, on]);
   useEffect(() => {
     if (!stream || !supported) return;
     if (!Number.isInteger(max) || max < 2 || max > 10000) {
@@ -107,8 +114,11 @@ export function useChartStream(props: D3ChartProps) {
         setError(undefined);
         setState((current) => ({
           source,
+          streamed: true,
           series: appendChartBatch(
-            current.source === source ? current.series : (source ?? []),
+            current.source === source && current.streamed
+              ? current.series
+              : (source ?? []).map((s) => ({ ...s, data: s.data.slice(-max) })),
             snapshot,
             max,
           ),
@@ -132,8 +142,10 @@ export function useChartStream(props: D3ChartProps) {
   const series = state.source === source ? state.series : source;
   return {
     props: stream && supported ? ({ ...props, series } as D3ChartProps) : props,
-    error:
-      stream && !supported
+    // Desligar o stream leva junto o aviso do último lote recusado.
+    error: !stream
+      ? undefined
+      : !supported
         ? "Subscription streaming requires a cartesian series."
         : error,
   };

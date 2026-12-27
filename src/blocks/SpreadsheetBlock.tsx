@@ -1,6 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
-import { Badge, Button, DataGrid, Input, useLocale } from "../index";
+import { useMemo, useRef, useState } from "react";
+import { Badge, Button, DataGrid, Input, useCurrency, useLocale } from "../index";
 import type { DataGridColumn } from "../index";
 import styles from "./SpreadsheetBlock.module.css";
 
@@ -15,7 +15,6 @@ type Order = {
   paid: boolean;
 };
 
-const CURRENCY = "BRL";
 
 const start: Order[] = [
   { id: "o1", item: "Office chair", supplier: "Casa Norte", price: 899, quantity: 6, stage: "received", arrives: "2027-01-08", paid: true },
@@ -26,7 +25,7 @@ const start: Order[] = [
   { id: "o6", item: "Whiteboard", supplier: "Lume Design", price: 310, quantity: 2, stage: "draft", arrives: null, paid: false },
 ];
 
-const columns: DataGridColumn<Order>[] = [
+const columnsIn = (currency: string): DataGridColumn<Order>[] => [
   { key: "item", header: "Item", required: true, width: 200 },
   { key: "supplier", header: "Supplier", width: 150 },
   {
@@ -34,7 +33,7 @@ const columns: DataGridColumn<Order>[] = [
     header: "Unit price",
     type: "number",
     width: 140,
-    format: { style: "currency", currency: CURRENCY },
+    format: { style: "currency", currency },
     validate: (value) => (typeof value === "number" && value < 0 ? "Price can't be negative." : undefined),
   },
   {
@@ -70,6 +69,8 @@ const searchIcon = (
 
 export function SpreadsheetBlock() {
   const locale = useLocale();
+  const currency = useCurrency();
+  const columns = useMemo(() => columnsIn(currency), [currency]);
   const [rows, setRows] = useState(start);
   const [query, setQuery] = useState("");
   const [note, setNote] = useState("");
@@ -77,7 +78,7 @@ export function SpreadsheetBlock() {
 
   const words = query.trim().toLocaleLowerCase(locale);
   const shown = words ? rows.filter((row) => `${row.item} ${row.supplier}`.toLocaleLowerCase(locale).includes(words)) : rows;
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: CURRENCY });
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency });
   // Totals count every row, also the ones the filter hides.
   const total = rows.reduce((sum, row) => sum + (row.price ?? 0) * (row.quantity ?? 0), 0);
   const unpaid = rows.filter((row) => !row.paid).reduce((sum, row) => sum + (row.price ?? 0) * (row.quantity ?? 0), 0);

@@ -95,12 +95,12 @@ test("bento-01: Tab mostra o foco nos links e as setas trocam o período", async
   expect(ring.outline || ring.shadow).toBe(true);
 
   const headline = frame.getByTestId("bento-headline");
-  await expect(headline).toContainText("R$ 2,850");
+  await expect(headline).toContainText(/R\$\s2\.850/);
   await expect(headline).toContainText("vs. last month");
   await headline.getByRole("radio", { name: "Month" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(headline.getByRole("radio", { name: "Year" })).toBeChecked();
-  await expect(headline).toContainText("R$ 2,710");
+  await expect(headline).toContainText(/R\$\s2\.710/);
   await expect(headline).toContainText("vs. last year");
 });
 

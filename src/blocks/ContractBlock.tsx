@@ -7,6 +7,7 @@ import {
   Checkbox,
   KeyValueList,
   SignaturePad,
+  useCurrency,
   useLocale,
 } from "../index";
 import type { SignatureValue } from "../index";
@@ -39,6 +40,7 @@ const CLAUSES = [
 ];
 
 export function ContractBlock() {
+  const currency = useCurrency();
   const locale = useLocale();
   const [read, setRead] = useState(false);
   const [signature, setSignature] = useState<SignatureValue | null>(null);
@@ -47,7 +49,7 @@ export function ContractBlock() {
   const money = (n: number) =>
     new Intl.NumberFormat(locale, {
       style: "currency",
-      currency: "BRL",
+      currency,
     }).format(n);
 
   const sign = () => {

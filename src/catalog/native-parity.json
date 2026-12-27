@@ -1,11 +1,11 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); limite-da-plataforma: o que difere existe porque o outro lado não tem o recurso (formulário do HTML, texto de CSS, teclado), listado em limits com o motivo; com-divergencia: um componente da família falta no mobile, ou uma prop, um valor ou uma exigência difere sem ser limite, listado em divergences; so-web: não existe no mobile.",
-  "mobileVersion": "1.22.0",
+  "mobileVersion": "1.23.0",
   "summary": {
-    "igual": 138,
+    "igual": 143,
     "limite-da-plataforma": 28,
-    "com-divergencia": 3,
-    "so-web": 22
+    "com-divergencia": 2,
+    "so-web": 21
   },
   "families": {
     "Button": "limite-da-plataforma",
@@ -33,7 +33,7 @@
     "Otp": "igual",
     "PhoneInput": "limite-da-plataforma",
     "PostalCodeInput": "com-divergencia",
-    "ColorField": "so-web",
+    "ColorField": "igual",
     "NumberInput": "limite-da-plataforma",
     "TimePicker": "limite-da-plataforma",
     "PaymentCardInput": "igual",
@@ -134,7 +134,7 @@
     "VideoCall": "igual",
     "Command": "so-web",
     "Table": "limite-da-plataforma",
-    "Charts": "com-divergencia",
+    "Charts": "igual",
     "Stat": "igual",
     "ReferenceRange": "igual",
     "ScoreGauge": "igual",
@@ -180,6 +180,9 @@
     "AlertDialog": "igual",
     "AspectRatio": "igual",
     "Stack": "igual",
+    "Money": "igual",
+    "LevelMeter": "igual",
+    "MediaRail": "igual",
     "Bubble": "igual",
     "Carousel": "igual",
     "Collapsible": "igual",
@@ -230,48 +233,6 @@
               "lookup+onAddressFound+onChangeText+value"
             ]
           }
-        }
-      }
-    },
-    "Charts": {
-      "missing": [],
-      "members": {
-        "D3Chart": {
-          "onlyWeb": [
-            "brush",
-            "renderMark",
-            "renderOverlay",
-            "stream",
-            "zoom"
-          ],
-          "onlyMobile": [],
-          "values": [],
-          "variants": [
-            {
-              "when": "type=\"area\"",
-              "onlyWeb": [
-                "areaFill",
-                "colorScale",
-                "dataTable",
-                "dataTableLabel",
-                "orientation"
-              ],
-              "onlyMobile": [],
-              "values": []
-            },
-            {
-              "when": "type=\"line\"",
-              "onlyWeb": [
-                "areaFill",
-                "colorScale",
-                "dataTable",
-                "dataTableLabel",
-                "orientation"
-              ],
-              "onlyMobile": [],
-              "values": []
-            }
-          ]
         }
       }
     }

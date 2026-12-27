@@ -1,0 +1,188 @@
+{
+  "id": "LevelMeter",
+  "description": "Meter in discrete, labeled steps, with the steps up to the current level lit, for a short ordered scale such as priority or difficulty.",
+  "usage": {
+    "howToUse": [
+      "Use it for a short ordered scale with names: priority, difficulty, password strength, signal.",
+      "Pass the step names in `levels`, from the lowest to the highest, and the index of the current one in `value`. Out-of-range values are clamped.",
+      "Turn `showLabels` off when the text next to it already says the level."
+    ],
+    "alternatives": [
+      "Usage against a limit: UsageMeter.",
+      "A score from 0 to 100: ScoreGauge.",
+      "Progress of a task: ProgressBar."
+    ],
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "LevelMeter does not receive focus. Screen readers announce the label and the current level."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "LevelMeter",
+  "selected": "Padrao",
+  "import": "import { LevelMeter } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "LevelMeter",
+      "props": [
+        {
+          "name": "levels",
+          "type": "string[]",
+          "required": true,
+          "description": "Step labels, from the lowest to the highest level (Low, Medium, High)."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "description": "Index of the current level (0 = first step); steps up to it are lit. Out-of-range values are clamped."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the measure (\"Priority\")."
+        },
+        {
+          "name": "showLabels",
+          "defaultValue": "true",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Shows the label of each step below the bar. Default true."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLDivElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { LevelMeter } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof LevelMeter>, 'label' | 'levels' | 'value'> = {\n    label: 'Priority',\n    levels: ['Low', 'Medium', 'High', 'Urgent'],\n    value: 1,\n  };\n  return <LevelMeter {...args} />;\n}"
+    },
+    {
+      "id": "SemRotulos",
+      "label": "Without labels",
+      "description": "Without labels, next to text that already says the level: the bar only reinforces it.",
+      "code": "import { LevelMeter } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 6 }}>\n      <span>Password strength: strong</span>\n      <LevelMeter\n        label=\"Password strength\"\n        levels={['Weak', 'Fair', 'Good', 'Strong']}\n        value={3}\n        showLabels={false}\n      />\n    </div>\n  );\n}"
+    },
+    {
+      "id": "Comparacao",
+      "label": "Comparison",
+      "description": "Three meters side by side: the same scale reads at a glance in a comparison.",
+      "code": "import { LevelMeter } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 16 }}>\n      {[\n        ['Trail A', 0],\n        ['Trail B', 2],\n        ['Trail C', 1],\n      ].map(([name, value]) => (\n        <div key={name} style={{ display: 'grid', gap: 6 }}>\n          <strong>{name}</strong>\n          <LevelMeter\n            label={`${name} difficulty`}\n            levels={['Easy', 'Moderate', 'Hard']}\n            value={value as number}\n          />\n        </div>\n      ))}\n    </div>\n  );\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--level-meter-fill",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--level-meter-gap",
+      "fallback": "var(--space-1)"
+    },
+    {
+      "name": "--level-meter-height",
+      "fallback": "6px"
+    },
+    {
+      "name": "--level-meter-label-active-color",
+      "fallback": "var(--ink-2)"
+    },
+    {
+      "name": "--level-meter-label-color",
+      "fallback": "var(--ink-3)"
+    },
+    {
+      "name": "--level-meter-label-gap",
+      "fallback": "var(--space-1)"
+    },
+    {
+      "name": "--level-meter-label-size",
+      "fallback": "var(--text-xs)"
+    },
+    {
+      "name": "--level-meter-radius",
+      "fallback": "var(--radius-pill)"
+    },
+    {
+      "name": "--level-meter-track",
+      "fallback": "var(--surface-2)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A support ticket detail page with status, assignee and a priority meter from Low to Urgent.",
+      "A sign-up form whose password field shows a strength meter with four levels as the person types.",
+      "A list of hiking trails, each with distance, elevation and a difficulty meter from Easy to Hard."
+    ],
+    "runs": []
+  }
+}

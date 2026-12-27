@@ -23,6 +23,8 @@ function colors(t: RefyContext, variant: IconButtonVariant, pressed: boolean) {
       return { bg: pressed ? t.mix(p("--ink-1"), 10, "transparent") : "transparent", fg: pressed ? p("--ink-1") : p("--ink-2"), border: "transparent" };
     case "outline":
       return { bg: pressed ? t.mix(p("--ink-1"), 8, p("--surface")) : p("--surface"), fg: pressed ? p("--ink-1") : p("--ink-2"), border: pressed ? p("--ink-4") : p("--border") };
+    case "floating":
+      return { bg: pressed ? p("--surface") : t.mix(p("--surface"), 78, "transparent"), fg: p("--ink-1"), border: p("--icon-button-floating-border", "--line", "--border") };
     case "solid":
       return {
         bg: pressed ? p("--button-primary-background-active", "--primary-container") : p("--button-primary-background", "--primary"),
@@ -56,7 +58,8 @@ export const IconButton = forwardRef<ViewType, IconButtonProps>(function IconBut
           {
             width: box, height: box, alignItems: "center" as const, justifyContent: "center" as const,
             borderWidth: t.pick<number>("--control-border-width", 1), borderColor: c.border, ...fill(c.bg),
-            borderRadius: t.pick<number>("--control-radius", "--radius-default"),
+            borderRadius: variant === "floating" ? box / 2 : t.pick<number>("--control-radius", "--radius-default"),
+            boxShadow: variant === "floating" ? t.pick<string>("--icon-button-floating-shadow", "--shadow-1") || undefined : undefined,
             opacity: disabled ? t.pick<number>("--control-disabled-opacity", 0.5) : 1,
             transform: pressed && !reduced && variant !== "ghost" ? [{ scale: t.pick<number>("--motion-pressed-scale", 0.97) }] : undefined,
           },

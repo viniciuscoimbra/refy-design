@@ -6,6 +6,39 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.37.0] - 2026-12-27
+
+Móvil: `@refy-design/mobile` pasa a 1.23.0: `ColorField`, zoom, selección de tramo y datos en vivo en `D3Chart`, `Money`, `LevelMeter` y `MediaRail`, `block` en `Segmented`, `tone` en `Avatar` y la variante `floating` en `IconButton`.
+
+### Añadido
+
+- `Money` (Beta), en la web y en el móvil: un importe en cifras tabulares, escrito por `Intl` en el idioma y la moneda de la página, con la moneda a un espacio corto del lado que pide el idioma y la puntuación ajustada. `signed` escribe el signo más antes de los créditos.
+- `LevelMeter` (Beta), en la web y en el móvil: un medidor en tramos con nombre, con los tramos hasta el nivel actual encendidos, para una escala corta y ordenada, como prioridad, dificultad o fuerza de la contraseña. El lector de pantalla anuncia el nombre del nivel.
+- `MediaRail` (Beta), en la web y en el móvil: un riel de tarjetas de medio cuadrado, con título, línea de apoyo y detalle, que se desplaza de lado. Una tarjeta con `href` es un enlace y, con `onItemPress` sin `href`, un botón; en la web el borde de salida se difumina, a la izquierda en los idiomas de derecha a izquierda.
+- `block` en `Segmented`, en la web y en el móvil: el control ocupa el contenedor y los segmentos reparten el ancho en partes iguales.
+- `tone` en `Avatar`, en la web y en el móvil: un tono plano para las iniciales (fondo suave, texto fuerte de la misma familia de estado); `"auto"` elige el tono por el nombre, y la misma persona siempre recibe el mismo.
+- La variante `floating` en `IconButton`, en la web y en el móvil: una píldora translúcida que sigue legible sobre un mapa, una foto o un vídeo que se desplaza por debajo.
+- `useCurrency` y `currencyOf` en la biblioteca: la moneda de la región del idioma de la página (en es dólar, es es euro, pt es real).
+- `width` en `Hero` (`auto`, `content`, `wide`, `full`), con los mismos tokens que `Section`. Debajo de un `SiteHeader`, `width="content"` alinea la cabecera, el hero y las secciones.
+- `refy check` avisa con `page-width-unset` cuando un `Hero` o una `Section` de nivel superior queda sin `width` en una página con `SiteHeader`.
+- `ColorField` en el móvil, con las mismas props que en la web: la muestra abre el selector con controles de tono, saturación y luminosidad y los colores del tema, y el hexadecimal se aplica cuando el campo pierde el foco o con la tecla de retorno del teclado.
+- En el `D3Chart` del móvil, `stream`, `zoom`, `brush`, `renderMark` y `renderOverlay`, como en la web: zoom con botones o pellizco, el rango del eje X elegido en un intervalo de dos controles bajo el gráfico, y el mismo SVG (`<circle>`, `<path>`) dibujado por `renderMark` en las dos plataformas. `line` y `area` en el móvil también reciben `areaFill`, `dataTable` y `dataTableLabel`.
+
+### Cambiado
+
+- Las plantillas con precio usan la moneda del idioma de la página: en inglés muestran dólares, en español euros y en portugués reales. `checkout-01` ofrece Pix solo en reales, y billetera de tarjeta en las otras monedas.
+- El lead de `Hero` usa la fuente de cuerpo en el tamaño de lead del tema. Un tema que quiera otra fuente define `--hero-lead-font`, `--hero-lead-leading` y `--hero-lead-tracking`; el tema del sitio mantiene su fuente de título.
+- `SiteHeader` toma el margen lateral de `--section-padding-inline`, como `Section`.
+- Las reglas de página que se devuelven con cada familia (`refy component`, `refy_component`) ahora dicen: debajo de un `SiteHeader`, `width="content"`; precio por `useCurrency`, y Pix solo en reales.
+- La paridad del móvil por API pasa de 138 a 143 familias iguales de 194: `Charts` y `ColorField` ahora son iguales, y `Money`, `LevelMeter` y `MediaRail` nacen iguales. 28 difieren solo por un límite de la plataforma, 2 todavía tienen una diferencia propia (`Select` y `PostalCodeInput`, que cambian en la 2.0) y 21 son solo de la web.
+
+### Corregido
+
+- La extracción de tema (`refy theme extract`, `refy_theme_extract`) tomaba el color de un pseudo-elemento o de una etiqueta pequeña como superficie. Ahora ignora `::before`, `::after`, sellos, chips y etiquetas para la superficie, y da más peso al fondo de tarjeta.
+- En el `DataGrid` del móvil, la primera columna fija cabe en la cuadrícula también cuando su `width` es mayor que la cuadrícula y después de que la cuadrícula se estrecha, como al girar la pantalla.
+- En el `Coverflow` del móvil, un dedo fuera del carrusel ya no mantiene la pausa del autoplay, y con dos elementos en bucle la otra tarjeta entra por el lado que revela el arrastre.
+- En el `D3Chart` de la web y del móvil, activar `stream` o aumentar `maxPoints` mantiene los puntos que la serie ya tenía hasta que llega el primer lote, y desactivar `stream` borra el aviso del último lote rechazado.
+
 ## [1.36.0] - 2026-12-27
 
 Móvil: `@refy-design/mobile` pasa a 1.22.0: `ChipGroup`, `defaultValue` en `Select`, `resizableColumns` en `DataGrid`, `loop` y `autoplay` en `Coverflow` y otras props que la web ya tenía, y el icono del elemento actual de `BottomNav` se vuelve legible sobre el indicador.

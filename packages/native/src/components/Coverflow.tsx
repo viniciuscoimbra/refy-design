@@ -53,6 +53,22 @@ export function coverflowPosition(index: number, currentIndex: number, count: nu
   return linear + count * (tie && direction > 0 ? Math.floor(turns) : Math.round(turns)) || 0;
 }
 
+type TouchEventLike = { nativeEvent: { identifier?: string | number; changedTouches?: { identifier?: string | number }[] } };
+// O React Native entrega um evento por toque que mudou, no alvo desse toque, com `identifier` dele;
+// `changedTouches` traz os toques que mudaram no mesmo lote em qualquer lugar da tela, inclusive fora
+// do carrossel, e um dedo de fora que entrasse por ali nunca sairia da conta.
+// Na entrada conta só o dedo do evento. Na saída sai também todo dedo do lote: os de fora nunca
+// entraram na conta, e dois dedos de dentro que saem juntos não podem deixar um preso.
+const touchIds = (e: TouchEventLike, each: (id: string) => void) => {
+  if (e.nativeEvent.identifier !== undefined) return each(String(e.nativeEvent.identifier));
+  e.nativeEvent.changedTouches?.forEach((t) => each(String(t.identifier)));
+};
+const endedIds = (e: TouchEventLike, each: (id: string) => void) => {
+  if (e.nativeEvent.identifier !== undefined) each(String(e.nativeEvent.identifier));
+  e.nativeEvent.changedTouches?.forEach((t) => each(String(t.identifier)));
+};
+
+
 /**
  * Navegação por conteúdo visual: toque, arrasto lateral ou setas. Finita por padrão; `loop` dá a
  * volta e `autoplay` avança sozinho, com botão de pausa.
@@ -66,6 +82,7 @@ export function Coverflow<T extends CoverflowItem>({ items, renderItem, selected
   const currentIndex = Math.max(0, items.findIndex((item) => item.id === requested));
   const current = items[currentIndex];
   const count = items.length;
+  const fingers = useRef(new Set<string>());
   const circular = loop && count > 1;
   const space4 = t.size("--space-4", 16);
   const cardWidth = Math.max(0, Math.min(itemWidth, width - t.size("--space-8", 32) * 2));
@@ -77,6 +94,10 @@ export function Coverflow<T extends CoverflowItem>({ items, renderItem, selected
   state.current = { currentIndex, stride, count, disabled, circular };
   // Lado de onde a navegação veio: decide o empate do círculo com número par de itens.
   const direction = useRef(0);
+  // Lado do arrasto em curso. Com número par de itens, o cartão do meio do círculo pode ficar dos dois
+  // lados; durante o arrasto ele fica do lado que o dedo revela, senão com dois itens entrava pelo
+  // lado errado.
+  const [dragSide, setDragSide] = useState(0);
 
   const select = (index: number) => {
     if (disabled || !count) return;
@@ -95,7 +116,7 @@ export function Coverflow<T extends CoverflowItem>({ items, renderItem, selected
   const duration = reduced ? 0 : t.pick<number>("--motion-context-duration", "--duration-base", 240);
   const places = useRef(new Map<string, { value: Animated.Value; position: number; stride: number }>()).current;
   const placeOf = (item: T, index: number) => {
-    const position = coverflowPosition(index, currentIndex, count, circular, direction.current);
+    const position = coverflowPosition(index, currentIndex, count, circular, dragSide || direction.current);
     let place = places.get(item.id);
     if (!place) {
       place = { value: new Animated.Value((position - index) * stride), position, stride };
@@ -133,17 +154,21 @@ export function Coverflow<T extends CoverflowItem>({ items, renderItem, selected
       // itens, um passo para cada lado.
       const half = Math.max(1, Math.floor((n - 1) / 2)) * s;
       drag.setValue(c ? Math.max(-half, Math.min(half, g.dx)) : Math.max(-(n - 1 - i) * s, Math.min(i * s, g.dx)));
+      if (c && g.dx) setDragSide(g.dx > 0 ? 1 : -1);
     },
     onPanResponderGrant: () => setPressing(true),
     onPanResponderRelease: (_, g) => {
       const { currentIndex: i, stride: s, count: n, circular: c } = state.current;
       drag.setValue(0);
-      setPressing(false);
+      // Outro dedo ainda na seta segura a pausa até sair também.
+      if (!fingers.current.size) setPressing(false);
+      setDragSide(0);
       selectRef.current(c ? coverflowLoopTarget(i, g.dx, s, n) : coverflowTarget(i, g.dx, s, n));
     },
     onPanResponderTerminate: () => {
       drag.setValue(0);
-      setPressing(false);
+      if (!fingers.current.size) setPressing(false);
+      setDragSide(0);
     },
   })).current;
 
@@ -185,11 +210,11 @@ export function Coverflow<T extends CoverflowItem>({ items, renderItem, selected
       accessibilityRole="none"
       accessibilityLabel={label}
       // Qualquer toque no carrossel, inclusive nas setas, segura o autoplay até soltar.
-      // Sempre ligado, para desligar o autoplay no meio de um toque não deixar o estado preso; só
-      // o último dedo a sair solta.
-      onTouchStart={() => setPressing(true)}
-      onTouchEnd={(e) => { if (!e.nativeEvent.touches?.length) setPressing(false); }}
-      onTouchCancel={() => setPressing(false)}
+      // Sempre ligado, para desligar o autoplay no meio de um toque não deixar o estado preso. Conta
+      // só os dedos que começaram aqui: `touches` inclui os de fora do carrossel e prendia a pausa.
+      onTouchStart={(e) => { touchIds(e, (id) => fingers.current.add(id)); setPressing(true); }}
+      onTouchEnd={(e) => { endedIds(e, (id) => fingers.current.delete(id)); if (!fingers.current.size) setPressing(false); }}
+      onTouchCancel={() => { fingers.current.clear(); setPressing(false); }}
       style={[{ gap: t.size("--space-3", 12) }, style]}
     >
       {current ? (

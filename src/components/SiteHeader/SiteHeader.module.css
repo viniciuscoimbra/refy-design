@@ -24,7 +24,8 @@
   max-width: var(--site-header-max-width, var(--section-width-content, 72rem));
   min-height: var(--site-header-height, 64px);
   margin-inline: auto;
-  padding-inline: var(--space-4);
+  /* A mesma margem lateral da Section e do Hero, para o conteúdo começar na mesma linha. */
+  padding-inline: var(--section-padding-inline, var(--space-4));
   color: var(--site-header-ink);
 }
 .home {

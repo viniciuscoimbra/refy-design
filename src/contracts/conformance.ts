@@ -132,6 +132,9 @@ import type { RadioGroupProps, RadioOption as WebRadioOption } from "../componen
 
 import type { AspectRatioProps } from "../components/AspectRatio/AspectRatio";
 import type { StackProps } from "../components/Stack/Stack";
+import type { MoneyProps } from "../components/Money/Money";
+import type { LevelMeterProps } from "../components/LevelMeter/LevelMeter";
+import type { MediaRailProps } from "../components/MediaRail/MediaRail";
 import type { BubbleProps } from "../components/Bubble/Bubble";
 import type { ToggleGroupProps, ToggleOption as WebToggleOption } from "../components/ToggleGroup/ToggleGroup";
 import type { PaginationProps } from "../components/Pagination/Pagination";
@@ -154,6 +157,7 @@ import type { ScoreGaugeProps, ScoreGaugeSize as WebScoreGaugeSize, ScoreBand as
 import type { StickyBarProps } from "../components/StickyBar/StickyBar";
 import type { StickyFooterProps } from "../components/StickyFooter/StickyFooter";
 
+import type { ColorFieldProps } from "../components/ColorField/ColorField";
 import type { PopoverProps, PopoverSide as WebPopoverSide, PopoverAlign as WebPopoverAlign } from "../components/Popover/Popover";
 import type { TooltipProps } from "../components/Tooltip/Tooltip";
 import type { MenuProps, MenuEntry as WebMenuEntry } from "../components/Menu/Menu";
@@ -280,6 +284,9 @@ export type ContractConformance = [
   Expect<Equal<WebRadioOption, C.RadioOption>>,
   Expect<Equal<Pick<AspectRatioProps, keyof C.AspectRatioCoreProps>, C.AspectRatioCoreProps>>,
   Expect<Equal<Pick<StackProps, keyof C.StackCoreProps>, C.StackCoreProps>>,
+  Expect<Equal<Pick<MoneyProps, keyof C.MoneyCoreProps>, C.MoneyCoreProps>>,
+  Expect<Equal<Pick<LevelMeterProps, keyof C.LevelMeterCoreProps>, C.LevelMeterCoreProps>>,
+  Expect<Equal<Pick<MediaRailProps, keyof C.MediaRailCoreProps>, C.MediaRailCoreProps>>,
   Expect<Equal<Pick<BubbleProps, keyof C.BubbleCoreProps>, C.BubbleCoreProps>>,
   Expect<Equal<Pick<ToggleGroupProps, keyof C.ToggleGroupCoreProps>, C.ToggleGroupCoreProps>>,
   Expect<Equal<Pick<PaginationProps, keyof C.PaginationCoreProps>, C.PaginationCoreProps>>,
@@ -309,6 +316,7 @@ export type ContractConformance = [
   Expect<Equal<Pick<StickyBarProps, keyof C.StickyBarCoreProps>, C.StickyBarCoreProps>>,
   Expect<Equal<Pick<StickyFooterProps, keyof C.StickyFooterCoreProps>, C.StickyFooterCoreProps>>,
   Expect<Equal<Pick<PopoverProps, keyof C.PopoverCoreProps>, C.PopoverCoreProps>>,
+  Expect<Equal<Pick<ColorFieldProps, keyof C.ColorFieldCoreProps>, C.ColorFieldCoreProps>>,
   Expect<Equal<Pick<TooltipProps, keyof C.TooltipCoreProps>, C.TooltipCoreProps>>,
   Expect<Equal<Pick<MenuProps, keyof C.MenuCoreProps>, C.MenuCoreProps>>,
   Expect<Equal<Pick<ContextMenuProps, keyof C.ContextMenuCoreProps>, C.ContextMenuCoreProps>>,

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useMemo, useState } from "react";
 import type { CalendarDayInfo, FilterBarItem } from "../index";
-import { Button, Calendar, Checkbox, Drawer, EmptyState, EntityCard, FilterBar, LineChart, Segmented, Select, useLocale } from "../index";
+import { Button, Calendar, Checkbox, Drawer, EmptyState, EntityCard, FilterBar, LineChart, Segmented, Select, useCurrency, useLocale } from "../index";
 import styles from "./FlightSearchBlock.module.css";
 
 // One-way flights between two made-up cities. Airlines, cities and prices are invented; there are no
@@ -17,7 +17,7 @@ interface Flight {
   duration: number;
   stops: Stops;
   via?: string;
-  /** Fare on an ordinary day, in BRL. */
+  /** Fare on an ordinary day, in the page currency. */
   base: number;
   bag: boolean;
 }
@@ -52,9 +52,10 @@ type Window = "any" | "morning" | "afternoon" | "evening";
 const windowOf = (minutes: number): Window => (minutes < 12 * 60 ? "morning" : minutes < 18 * 60 ? "afternoon" : "evening");
 
 export function FlightSearchBlock() {
+  const currency = useCurrency();
   const locale = useLocale();
   const money = useMemo(() => {
-    const format = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const format = new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 });
     return (value: number) => format.format(value);
   }, [locale]);
   const dayText = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }), [locale]);

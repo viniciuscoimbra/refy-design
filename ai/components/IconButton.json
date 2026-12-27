@@ -147,10 +147,12 @@
     },
     {
       "name": "IconButtonVariant",
+      "description": "`floating`: translucent pill that stays readable over content that scrolls under it (map, photo, video).",
       "values": [
         "\"ghost\"",
         "\"outline\"",
-        "\"solid\""
+        "\"solid\"",
+        "\"floating\""
       ]
     }
   ],
@@ -174,6 +176,12 @@
       "code": "import { IconButton } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst Search = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.8}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <circle cx=\"11\" cy=\"11\" r=\"7\" />\n    <path d=\"m21 21-4.3-4.3\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof IconButton>,\n    'aria-label' | 'icon' | 'variant' | 'size'\n  > = { 'aria-label': 'Search', icon: Search, variant: 'solid', size: 'md' };\n  return <IconButton {...args} />;\n}"
     },
     {
+      "id": "Floating",
+      "label": "Floating",
+      "description": "Floating: translucent pill that stays readable over a photo, a map or a video scrolling under it.",
+      "code": "import { IconButton } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst photos = {\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n};\nconst homeBalcony = photos.homeBalcony;\nconst Search = (\n  <svg\n    viewBox=\"0 0 24 24\"\n    fill=\"none\"\n    stroke=\"currentColor\"\n    strokeWidth={1.8}\n    strokeLinecap=\"round\"\n    strokeLinejoin=\"round\"\n  >\n    <circle cx=\"11\" cy=\"11\" r=\"7\" />\n    <path d=\"m21 21-4.3-4.3\" />\n  </svg>\n);\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof IconButton>,\n    'aria-label' | 'icon' | 'variant' | 'size'\n  > = { 'aria-label': 'Search', icon: Search, variant: 'floating', size: 'md' };\n  return (\n    <div style={{ position: 'relative', width: 320 }}>\n      <img\n        src={homeBalcony}\n        alt=\"Living room with balcony and plants\"\n        loading=\"eager\"\n        style={{\n          display: 'block',\n          width: '100%',\n          aspectRatio: '4 / 3',\n          objectFit: 'cover',\n        }}\n      />\n      <div style={{ position: 'absolute', top: 12, insetInlineEnd: 12 }}>\n        <IconButton {...args} />\n      </div>\n    </div>\n  );\n}"
+    },
+    {
       "id": "Desabilitado",
       "label": "Disabled",
       "description": "Explicit public state; it does not call external services.",
@@ -187,6 +195,26 @@
     }
   ],
   "tokens": [
+    {
+      "name": "--icon-button-floating-background",
+      "fallback": "color-mix(in srgb, var(--surface) 78%, transparent)"
+    },
+    {
+      "name": "--icon-button-floating-background-hover",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--icon-button-floating-blur",
+      "fallback": "12px"
+    },
+    {
+      "name": "--icon-button-floating-border",
+      "fallback": "var(--line)"
+    },
+    {
+      "name": "--icon-button-floating-shadow",
+      "fallback": "var(--shadow-1)"
+    },
     {
       "name": "--icon-button-icon-lg",
       "fallback": "19px"

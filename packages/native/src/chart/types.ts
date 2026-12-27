@@ -3,6 +3,9 @@
 import type { ReactNode } from "react";
 import type { ScaleContinuousNumeric } from "d3-scale";
 import type { CurveFactory } from "d3-shape";
+import type { ChartBrushSelection, ChartMark, ChartScene, ChartStreamOptions } from "./d3/types";
+
+export type { ChartStreamOptions, ChartStreamBatch, ChartBrushSelection, ChartMark, ChartScene, ChartOptions } from "./d3/types";
 
 export type ChartX = number | string | Date;
 export interface ChartPoint {
@@ -59,10 +62,7 @@ export interface ChartViewport {
 }
 export type ChartCurve = "linear" | "natural" | "monotone" | "step" | "step-before" | "step-after" | "basis" | "cardinal" | "catmull-rom" | "bump" | CurveFactory;
 
-/**
- * Props do gráfico nativo. Ficam de fora, por ora: zoom, brush, stream, renderMark e
- * renderOverlay (desenham SVG do DOM), e as famílias além de line e area.
- */
+/** Props do gráfico nativo de line e area, com os mesmos tipos da web. */
 export interface D3ChartProps {
   type: "line" | "area";
   title: string;
@@ -86,4 +86,24 @@ export interface D3ChartProps {
   tooltip?: boolean | { render?: (datum: ChartDatum) => ReactNode };
   onSelect?: (datum: ChartDatum) => void;
   onHover?: (datum: ChartDatum | null) => void;
+  /** Pontos novos chegando por assinatura (WebSocket, SSE, timer), com o mesmo contrato da web. */
+  stream?: ChartStreamOptions;
+  /** "solid" (padrão) ou "gradient", que esmaece a cor da série até transparente. Só em area. */
+  areaFill?: "solid" | "gradient";
+  /** "disclosure" (padrão) mostra "Ver dados de…" abaixo do gráfico; "screen-reader" deixa os dados só no rótulo acessível. */
+  dataTable?: "disclosure" | "screen-reader";
+  /** Texto do botão de "disclosure". Padrão: "Ver dados de {title}". */
+  dataTableLabel?: string;
+  /** Como na web, só a barra usa; em line e area não muda nada. */
+  orientation?: "vertical" | "horizontal";
+  /** Como na web, só barra e heatmap usam; em line e area não muda nada. */
+  colorScale?: (value: number) => string;
+  /** Desenho próprio de cada ponto. O SVG da web (`<circle>`, `<path>`) serve: é traduzido para o react-native-svg. */
+  renderMark?: (mark: ChartMark, context: ChartLayout) => ReactNode;
+  /** Camada por cima do gráfico, com a área e as marcas; o mesmo SVG da web serve. */
+  renderOverlay?: (context: ChartLayout & { scene: ChartScene }) => ReactNode;
+  /** Botões de aproximar e afastar, e pinça com dois dedos. `maxScale` padrão 16; `wheel` não tem efeito no toque. */
+  zoom?: boolean | { maxScale?: number; wheel?: boolean; onChange?: (viewport: ChartViewport) => void };
+  /** Faixa do eixo X escolhida num intervalo de dois controles abaixo do gráfico. */
+  brush?: boolean | { onChange?: (selection: ChartBrushSelection | null) => void };
 }

@@ -3,7 +3,8 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import styles from "./IconButton.module.css";
 
-export type IconButtonVariant = "ghost" | "outline" | "solid";
+/** `floating`: translucent pill that stays readable over content that scrolls under it (map, photo, video). */
+export type IconButtonVariant = "ghost" | "outline" | "solid" | "floating";
 export type IconButtonSize = "sm" | "md" | "lg";
 
 /** Props for icon-only buttons. */

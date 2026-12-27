@@ -75,6 +75,12 @@
           "description": "Seed for a deterministic brand gradient (e.g. the workspace name).\nThe same string always produces the same gradient. Ignored with `src`/`color`."
         },
         {
+          "name": "tone",
+          "type": "AvatarTone | \"auto\" | undefined",
+          "required": false,
+          "description": "Solid tone for initials, without gradient: soft background and strong text of the same status family. `\"auto\"` picks one of the five tones from `seed` (or `initials`), so the same name always gets the same tone. Ignored with `src` or `color`."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -154,6 +160,17 @@
         "\"lg\"",
         "\"xl\""
       ]
+    },
+    {
+      "name": "AvatarTone",
+      "description": "Solid tone for initials: soft background with the strong text of the same status family.",
+      "values": [
+        "\"good\"",
+        "\"info\"",
+        "\"weak\"",
+        "\"critical\"",
+        "\"neutral\""
+      ]
     }
   ],
   "examples": [
@@ -186,6 +203,12 @@
       "label": "Profile (xl, 72px)",
       "description": "",
       "code": "import { Avatar } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Avatar>, 'initials' | 'size' | 'shape'> = {\n    initials: 'JM',\n    size: 'xl',\n    shape: 'circle',\n  };\n  return <Avatar {...args} />;\n}"
+    },
+    {
+      "id": "Tons",
+      "label": "Tones",
+      "description": "Solid tones for initials: soft background with the strong text of the same status family; `auto` picks the tone from the name.",
+      "code": "import { Avatar } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>\n      {(['good', 'info', 'weak', 'critical', 'neutral'] as const).map((tone) => (\n        <Avatar\n          key={tone}\n          tone={tone}\n          initials={tone.slice(0, 2).toUpperCase()}\n          title={tone}\n        />\n      ))}\n      {['Ana Lima', 'Bruno Reis', 'Carla Dias'].map((name) => (\n        <Avatar\n          key={name}\n          tone=\"auto\"\n          seed={name}\n          initials={name\n            .split(' ')\n            .map((p) => p[0])\n            .join('')}\n          title={name}\n        />\n      ))}\n    </div>\n  );\n}"
     }
   ],
   "tokens": [

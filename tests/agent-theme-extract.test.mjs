@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { SITE_PROBE, probeFrames, checkUrl, resolvePublic, launchGuarded, guardedPage, isPublicAddress, observeHtml, parseColor, primaryFamily, themeFromObservations } from "../tools/refy-agent/theme-extract.mjs";
+import { SITE_PROBE, probeFrames, checkUrl, resolvePublic, launchGuarded, guardedPage, isPublicAddress, observeCss, observeHtml, parseColor, primaryFamily, themeFromObservations } from "../tools/refy-agent/theme-extract.mjs";
 
 const context = {
   catalog: JSON.parse(readFileSync("ai/catalog.json", "utf8")),
@@ -203,4 +203,14 @@ test("navegador preso ao proxy: redirecionamento, WebSocket, popup e iframe para
     await browser.close();
     for (const s of [inner, ws, site, stun]) s.close();
   }
+});
+
+test("superfície vem do cartão: onda desenhada num ::after e etiqueta pequena com a cor de areia não viram --surface", () => {
+  // Mesma entrada que o refy_theme_extract recebe: o documento e uma lista com o CSS do site.
+  const html = readFileSync("tests/fixtures/theme-extract/onda.html", "utf8");
+  const css = readFileSync("tests/fixtures/theme-extract/onda.css", "utf8");
+  const result = themeFromObservations([...observeHtml(html), ...[css].flatMap((c) => observeCss(c))], { name: "onda" }, context);
+  assert.equal(result.decided.bg, "#f4efe6");
+  assert.equal(result.decided.surface, "#ffffff");
+  assert.equal(result.evidence.surface, "fundo de cartão");
 });

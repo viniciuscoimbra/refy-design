@@ -719,6 +719,64 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | — | The Stack does not receive focus. Focus follows the order of the children. |
+#### Money
+
+[API and examples](../ai/components/Money.json)
+
+How to use:
+
+- Use it for every price, balance or total on screen, so the amounts line up in a column and follow the page language.
+- Leave `currency` out to take it from the page language, the same as `useCurrency`. Pass it when the product sells in a single currency.
+- `signed` writes the plus sign before credits, next to debits in a statement.
+
+Choose something else:
+
+- A figure with a label and a trend: Stat.
+- A price with installments: InstallmentPicker.
+- A number that is not money: the plain text, formatted with Intl.NumberFormat.
+
+| Key | What it does |
+|---|---|
+| — | Money does not receive focus. |
+#### LevelMeter
+
+[API and examples](../ai/components/LevelMeter.json)
+
+How to use:
+
+- Use it for a short ordered scale with names: priority, difficulty, password strength, signal.
+- Pass the step names in `levels`, from the lowest to the highest, and the index of the current one in `value`. Out-of-range values are clamped.
+- Turn `showLabels` off when the text next to it already says the level.
+
+Choose something else:
+
+- Usage against a limit: UsageMeter.
+- A score from 0 to 100: ScoreGauge.
+- Progress of a task: ProgressBar.
+
+| Key | What it does |
+|---|---|
+| — | LevelMeter does not receive focus. Screen readers announce the label and the current level. |
+#### MediaRail
+
+[API and examples](../ai/components/MediaRail.json)
+
+How to use:
+
+- Use it for a row of things to browse sideways under a section title: products, playlists, homes, recent items.
+- Give each card a `title` and square `media`; `subtitle` and `meta` add the supporting line and the price or date. With `href` the card is a link.
+- Name the list with `label`, usually the same words as the section title above it.
+
+Choose something else:
+
+- Pick one among many with arrows and dots: Carousel.
+- Photos of the same thing: ImageGallery.
+- Every item visible at once: a grid of Card.
+
+| Key | What it does |
+|---|---|
+| Tab | Moves to the next card that is a link and scrolls it into view. |
+| Shift + scroll / swipe | Scrolls the rail sideways. |
 #### Direction
 
 [API and examples](../ai/components/Direction.json)

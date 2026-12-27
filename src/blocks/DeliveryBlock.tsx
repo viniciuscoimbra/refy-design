@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Avatar, Button, Card, DeliveryTracker, useLocale } from "../index";
+import { Avatar, Button, Card, DeliveryTracker, useCurrency, useLocale } from "../index";
 import type { DeliveryMapData, DeliveryStage } from "../index";
 import styles from "./DeliveryBlock.module.css";
 
@@ -39,9 +39,10 @@ const items = [
 const DELIVERY_FEE = 7.99;
 
 export function DeliveryBlock() {
+  const currency = useCurrency();
   const locale = useLocale();
   const [contact, setContact] = useState("");
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" });
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency });
   const subtotal = items.reduce((sum, item) => sum + item.quantity * item.price, 0);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
 

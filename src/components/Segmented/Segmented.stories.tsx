@@ -139,3 +139,17 @@ export const Icones: Story = {
     ],
   },
 };
+
+/** Full width: segments split the container evenly, with the label centered. */
+export const FullWidth: Story = {
+  name: "Full width",
+  args: {
+    label: "View",
+    block: true,
+    options: [
+      { value: "list", label: "List" },
+      { value: "board", label: "Board" },
+    ],
+  },
+  decorators: [(Story) => <div style={{ width: 345 }}><Story /></div>],
+};

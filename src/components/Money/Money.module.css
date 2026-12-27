@@ -1,0 +1,10 @@
+.money {
+  font-family: var(--money-font, var(--font-mono));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+/* O espaço entre moeda e número vem daqui, nos dois lados: "R$ 10" e "10 €". */
+.currency:first-child { margin-inline-end: var(--money-currency-gap, 0.4ch); }
+.currency:last-child { margin-inline-start: var(--money-currency-gap, 0.4ch); }
+.punct { margin-inline: calc(var(--money-punct-tighten, 0.25ch) * -1); }

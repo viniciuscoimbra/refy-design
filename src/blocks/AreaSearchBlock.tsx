@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { D3Chart, GeoAreaPicker, PageHeader, PropertyCard, Segmented, useLocale } from "../index";
+import { D3Chart, GeoAreaPicker, PageHeader, PropertyCard, Segmented, useCurrency, useLocale } from "../index";
 import type { GeoNeighborhood } from "../index";
 import { neighborhoodFeatureCollection } from "./neighborhoods.geojson";
 import { photos } from "./photos";
@@ -30,15 +30,17 @@ const features = {
 };
 
 const homes = [
-  { id: "a1", area: "planalto", title: "Balcony with plants", value: "R$ 2.900", photo: photos.homeBalcony, alt: "Living room with balcony and plants", rooms: "2", size: "68 m²", badge: "Pets allowed" },
-  { id: "a2", area: "planalto", title: "Furnished studio", value: "R$ 1.850", photo: photos.homeStudio, alt: "Bright studio with bed and table", rooms: "1", size: "36 m²", badge: "Furnished" },
-  { id: "a3", area: "itapoa", title: "Penthouse with terrace", value: "R$ 4.300", photo: photos.homePenthouse, alt: "Penthouse terrace with a view", rooms: "3", size: "120 m²", badge: "Terrace" },
-  { id: "a4", area: "campo-alegre", title: "Back-facing, no noise", value: "R$ 2.400", photo: photos.homeQuiet, alt: "Living room with a window onto trees", rooms: "2", size: "72 m²", badge: "Quiet" },
-  { id: "a5", area: "santa-amelia", title: "House with a backyard", value: "R$ 3.200", photo: photos.homeBalcony, alt: "Balcony with plants", rooms: "3", size: "140 m²", badge: "Backyard" },
+  { id: "a1", area: "planalto", title: "Balcony with plants", rent: 2900, photo: photos.homeBalcony, alt: "Living room with balcony and plants", rooms: "2", size: "68 m²", badge: "Pets allowed" },
+  { id: "a2", area: "planalto", title: "Furnished studio", rent: 1850, photo: photos.homeStudio, alt: "Bright studio with bed and table", rooms: "1", size: "36 m²", badge: "Furnished" },
+  { id: "a3", area: "itapoa", title: "Penthouse with terrace", rent: 4300, photo: photos.homePenthouse, alt: "Penthouse terrace with a view", rooms: "3", size: "120 m²", badge: "Terrace" },
+  { id: "a4", area: "campo-alegre", title: "Back-facing, no noise", rent: 2400, photo: photos.homeQuiet, alt: "Living room with a window onto trees", rooms: "2", size: "72 m²", badge: "Quiet" },
+  { id: "a5", area: "santa-amelia", title: "House with a backyard", rent: 3200, photo: photos.homeBalcony, alt: "Balcony with plants", rooms: "3", size: "140 m²", badge: "Backyard" },
 ];
 
 export function AreaSearchBlock() {
   const locale = useLocale();
+  const currency = useCurrency();
+  const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
   const [radius, setRadius] = useState(2);
   const [included, setIncluded] = useState<string[]>(["itapoa"]);
   const [order, setOrder] = useState("near");
@@ -52,7 +54,7 @@ export function AreaSearchBlock() {
   const results = homes
     .filter((home) => inSearch(home.area))
     .sort((a, b) =>
-      order === "near" ? distance(a.area) - distance(b.area) : Number(a.value.replace(/\D/g, "")) - Number(b.value.replace(/\D/g, "")),
+      order === "near" ? distance(a.area) - distance(b.area) : a.rent - b.rent,
     );
   const map = (
     <D3Chart
@@ -137,7 +139,7 @@ export function AreaSearchBlock() {
                 layout="grid"
                 title={home.title}
                 subtitle={`${neighborhoods.find((row) => row.id === home.area)!.label} · ${distance(home.area) === 0 ? "in the main neighborhood" : `${distance(home.area).toLocaleString(locale)} km`}`}
-                value={home.value}
+                value={money(home.rent)}
                 valueSuffix="/mo"
                 media={[{ src: home.photo, alt: home.alt }]}
                 badges={[{ label: home.badge }]}

@@ -1,20 +1,20 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Badge, Button, Card, Hero, Segmented, Sparkline, Stat } from "../index";
+import { Badge, Button, Card, Hero, Segmented, Sparkline, Stat, useCurrency, useLocale } from "../index";
 import { photos } from "./photos";
 import styles from "./BentoBlock.module.css";
 
 // Sample numbers for a rent market home. Replace them with your own data source.
 const headline = {
-  month: { amount: "R$ 2,850", change: "+1.8%", trend: "up", comparison: "vs. last month" },
-  year: { amount: "R$ 2,710", change: "+6.4%", trend: "up", comparison: "vs. last year" },
+  month: { amount: 2850, change: "+1.8%", trend: "up", comparison: "vs. last month" },
+  year: { amount: 2710, change: "+6.4%", trend: "up", comparison: "vs. last year" },
 } as const;
 type Period = keyof typeof headline;
 
 const indicators = [
   { label: "Vacancy", chartLabel: "Vacancy, last six months", figure: "6.2", unit: "%", description: "Homes listed and empty for 30 days or more.", trend: [7.4, 7.1, 6.9, 6.8, 6.5, 6.2], tone: "good" },
   { label: "Days to rent", chartLabel: "Days to rent, last six months", figure: "23", unit: "days", description: "Median time from listing to signed lease.", trend: [31, 29, 27, 26, 24, 23], tone: "good" },
-  { label: "Price per m²", chartLabel: "Price per m², last six months", figure: "R$ 38", unit: "/m²", description: "Median asking rent divided by usable area.", trend: [34, 35, 35, 36, 37, 38], tone: "bad" },
+  { label: "Price per m²", chartLabel: "Price per m², last six months", figure: 38, money: true, unit: "/m²", description: "Median asking rent divided by usable area.", trend: [34, 35, 35, 36, 37, 38], tone: "bad" },
 ] as const;
 
 const analysis =
@@ -29,6 +29,9 @@ const sections = [
 ];
 
 export function BentoBlock() {
+  const locale = useLocale();
+  const currency = useCurrency();
+  const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
   const [period, setPeriod] = useState<Period>("month");
   const current = headline[period];
   // The pill marks the section the reader went to, by click or by the address (back and forward too).
@@ -96,7 +99,7 @@ export function BentoBlock() {
           <Stat
             size="lg"
             label="Median rent, two-bedroom"
-            value={current.amount}
+            value={money(current.amount)}
             unit="/month"
             delta={{ value: current.change, trend: current.trend, sentiment: "negative" }}
             description={current.comparison}
@@ -106,7 +109,7 @@ export function BentoBlock() {
           <Card key={item.label} padding="md" elevation={1} className={`${styles.tile} ${styles.third}`} data-testid={`bento-indicator-${index + 1}`}>
             <Stat
               label={item.label}
-              value={item.figure}
+              value={"money" in item ? money(item.figure) : item.figure}
               unit={item.unit}
               description={item.description}
               chart={<Sparkline data={[...item.trend]} tone={item.tone} width={160} height={40} label={item.chartLabel} className={styles.spark} />}

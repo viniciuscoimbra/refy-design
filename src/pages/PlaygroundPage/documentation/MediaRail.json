@@ -1,0 +1,258 @@
+{
+  "id": "MediaRail",
+  "description": "Horizontal rail of media cards (square media, title, supporting line and detail) that scrolls sideways, with a faded exit edge.",
+  "usage": {
+    "howToUse": [
+      "Use it for a row of things to browse sideways under a section title: products, playlists, homes, recent items.",
+      "Give each card a `title` and square `media`; `subtitle` and `meta` add the supporting line and the price or date. With `href` the card is a link.",
+      "Name the list with `label`, usually the same words as the section title above it."
+    ],
+    "alternatives": [
+      "Pick one among many with arrows and dots: Carousel.",
+      "Photos of the same thing: ImageGallery.",
+      "Every item visible at once: a grid of Card."
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the next card that is a link and scrolls it into view."
+      },
+      {
+        "keys": "Shift + scroll / swipe",
+        "action": "Scrolls the rail sideways."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "MediaRail",
+  "selected": "Padrao",
+  "import": "import { MediaRail } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "MediaRail",
+      "props": [
+        {
+          "name": "items",
+          "type": "MediaRailItem[]",
+          "required": true,
+          "description": "Cards in reading order."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the list, usually the section title."
+        },
+        {
+          "name": "onItemPress",
+          "type": "((item: MediaRailItem) => void) | undefined",
+          "required": false,
+          "description": "Press on a card: in-app navigation or opening a detail. A card with it and no `href` is a button."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLUListElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "MediaRailItem",
+      "description": "One card in the rail.",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": false,
+          "description": "Stable identity of the item. Default: `title`."
+        },
+        {
+          "name": "media",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Square media of the card: an image that fills the frame."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Single-line title, cut with an ellipsis."
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Supporting line below the title."
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Closing detail in emphasis, such as a price or a date."
+        },
+        {
+          "name": "badge",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Decorative badge in the corner of the media, such as an icon; hidden from screen readers."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Target of the card; without it the card is not a link."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { MediaRail } from '@refy-design/web';\nimport type { MediaRailItem } from '@refy-design/web';\nimport { Money } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst img = (src: string) => <img src={src} alt=\"\" loading=\"eager\" />;\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopNotebook: 'https://refy.design/demo/loja-caderno.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopBlanket: 'https://refy.design/demo/loja-manta.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nconst shop: MediaRailItem[] = [\n  {\n    title: 'Ceramic teapot',\n    subtitle: 'Kitchen',\n    meta: <Money value={48} />,\n    media: img(photos.shopTeapot),\n    href: '#teapot',\n  },\n  {\n    title: 'Linen notebook',\n    subtitle: 'Stationery',\n    meta: <Money value={16} />,\n    media: img(photos.shopNotebook),\n    href: '#notebook',\n  },\n  {\n    title: 'Stoneware mug',\n    subtitle: 'Kitchen',\n    meta: <Money value={22} />,\n    media: img(photos.shopMug),\n    href: '#mug',\n  },\n  {\n    title: 'Brass desk lamp',\n    subtitle: 'Lighting',\n    meta: <Money value={120} />,\n    media: img(photos.shopLamp),\n    href: '#lamp',\n  },\n  {\n    title: 'Wool blanket',\n    subtitle: 'Home',\n    meta: <Money value={89} />,\n    media: img(photos.shopBlanket),\n    href: '#blanket',\n  },\n  {\n    title: 'Glass vase',\n    subtitle: 'Home',\n    meta: <Money value={34} />,\n    media: img(photos.shopVase),\n    href: '#vase',\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof MediaRail>, 'label' | 'items'> = {\n    label: 'Recently viewed',\n    items: shop,\n  };\n  return <MediaRail {...args} />;\n}"
+    },
+    {
+      "id": "ComSelo",
+      "label": "With badge",
+      "description": "Playlists with a corner badge and no link: the badge is decoration and stays hidden from screen readers.",
+      "code": "import { MediaRail } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst img = (src: string) => <img src={src} alt=\"\" loading=\"eager\" />;\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopNotebook: 'https://refy.design/demo/loja-caderno.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopBlanket: 'https://refy.design/demo/loja-manta.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nexport function Example() {\n  const args: Pick<ComponentProps<typeof MediaRail>, 'label' | 'items'> = {\n    label: 'Made for you',\n    items: [\n      {\n        title: 'Sunday morning',\n        subtitle: '32 songs',\n        media: img(photos.coverSunday),\n        badge: '♪',\n      },\n      {\n        title: 'Coast road',\n        subtitle: '48 songs',\n        media: img(photos.coverCoast),\n        badge: '♪',\n      },\n      {\n        title: 'Neon nights',\n        subtitle: '27 songs',\n        media: img(photos.coverNeon),\n        badge: '♪',\n      },\n      {\n        title: 'High plains',\n        subtitle: '40 songs',\n        media: img(photos.coverPlateau),\n        badge: '♪',\n      },\n    ],\n  };\n  return <MediaRail {...args} />;\n}"
+    },
+    {
+      "id": "Imoveis",
+      "label": "Homes",
+      "description": "Homes for rent: three lines per card, with the price as the closing detail.",
+      "code": "import { MediaRail } from '@refy-design/web';\nimport { Money } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst img = (src: string) => <img src={src} alt=\"\" loading=\"eager\" />;\nconst photos = {\n  coverSunday: 'https://refy.design/demo/capa-domingo.webp',\n  coverCoast: 'https://refy.design/demo/capa-litoral.webp',\n  coverNeon: 'https://refy.design/demo/capa-neon.webp',\n  coverPlateau: 'https://refy.design/demo/capa-planalto.webp',\n  homePenthouse: 'https://refy.design/demo/ape-cobertura.webp',\n  homeQuiet: 'https://refy.design/demo/ape-silencioso.webp',\n  homeStudio: 'https://refy.design/demo/ape-studio.webp',\n  homeBalcony: 'https://refy.design/demo/ape-varanda.webp',\n  shopTeapot: 'https://refy.design/demo/loja-bule.webp',\n  shopNotebook: 'https://refy.design/demo/loja-caderno.webp',\n  shopMug: 'https://refy.design/demo/loja-caneca.webp',\n  shopLamp: 'https://refy.design/demo/loja-luminaria.webp',\n  shopBlanket: 'https://refy.design/demo/loja-manta.webp',\n  shopVase: 'https://refy.design/demo/loja-vaso.webp',\n};\nexport function Example() {\n  const args: Pick<ComponentProps<typeof MediaRail>, 'label' | 'items'> = {\n    label: 'Homes near you',\n    items: [\n      {\n        title: 'Penthouse with terrace',\n        subtitle: '3 bedrooms · 140 m²',\n        meta: (\n          <>\n            <Money value={3200} /> / month\n          </>\n        ),\n        media: img(photos.homePenthouse),\n        href: '#penthouse',\n      },\n      {\n        title: 'Quiet two-bedroom',\n        subtitle: '2 bedrooms · 78 m²',\n        meta: (\n          <>\n            <Money value={1850} /> / month\n          </>\n        ),\n        media: img(photos.homeQuiet),\n        href: '#quiet',\n      },\n      {\n        title: 'Bright studio',\n        subtitle: '1 room · 34 m²',\n        meta: (\n          <>\n            <Money value={1100} /> / month\n          </>\n        ),\n        media: img(photos.homeStudio),\n        href: '#studio',\n      },\n      {\n        title: 'Flat with balcony',\n        subtitle: '2 bedrooms · 85 m²',\n        meta: (\n          <>\n            <Money value={2050} /> / month\n          </>\n        ),\n        media: img(photos.homeBalcony),\n        href: '#balcony',\n      },\n    ],\n  };\n  return <MediaRail {...args} />;\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--media-rail-badge-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--media-rail-badge-color",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--media-rail-fade",
+      "fallback": "var(--space-8)"
+    },
+    {
+      "name": "--media-rail-gap",
+      "fallback": "var(--space-3)"
+    },
+    {
+      "name": "--media-rail-item-width",
+      "fallback": "136px"
+    },
+    {
+      "name": "--media-rail-media-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--media-rail-meta-color",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--media-rail-meta-size",
+      "fallback": "var(--text-xs)"
+    },
+    {
+      "name": "--media-rail-meta-weight",
+      "fallback": "var(--weight-medium)"
+    },
+    {
+      "name": "--media-rail-radius",
+      "fallback": "var(--radius-md)"
+    },
+    {
+      "name": "--media-rail-subtitle-color",
+      "fallback": "var(--ink-2)"
+    },
+    {
+      "name": "--media-rail-subtitle-size",
+      "fallback": "var(--text-xs)"
+    },
+    {
+      "name": "--media-rail-title-gap",
+      "fallback": "var(--space-2)"
+    },
+    {
+      "name": "--media-rail-title-size",
+      "fallback": "var(--text-sm)"
+    },
+    {
+      "name": "--media-rail-title-weight",
+      "fallback": "var(--weight-semi)"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A store home page with a hero and two rails of products: Recently viewed and Picked for you.",
+      "A music app home screen with three rails of playlists, each card with cover, name and number of songs.",
+      "A rentals search page with a rail of homes near you above the full list of results."
+    ],
+    "runs": []
+  }
+}

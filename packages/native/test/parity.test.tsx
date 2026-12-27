@@ -117,12 +117,16 @@ describe("Charts nativos com a geometria da web (largura 520, a padrão da web)"
 });
 
 test("cenas do D3Chart nativo são cópia fiel das da web", () => {
-  for (const file of ["shared.tsx", "cartesian.tsx", "radial.tsx", "hierarchy.tsx", "relations.tsx", "types.ts"]) {
+  for (const file of ["shared.tsx", "cartesian.tsx", "radial.tsx", "hierarchy.tsx", "relations.tsx", "types.ts", "useChartStream.ts"]) {
     const web = readFileSync(join(root, "src/components/Charts/d3", file), "utf8").replace('import styles from "../D3Chart.module.css";', 'import styles from "./styles";').replaceAll('"../../../lib/messages/en"', '"../../messages/en"');
     expect(readFileSync(join(root, "packages/native/src/chart/d3", file), "utf8")).toBe(web);
   }
   expect(readFileSync(join(root, "packages/native/src/messages/en.ts"), "utf8")).toBe(readFileSync(join(root, "src/lib/messages/en.ts"), "utf8"));
   expect(readFileSync(join(root, "packages/native/src/messages/all.ts"), "utf8")).toBe(readFileSync(join(root, "src/lib/messages/all.ts"), "utf8"));
+});
+
+test("conversão de cor do ColorField é cópia fiel da web", () => {
+  expect(readFileSync(join(root, "packages/native/src/components/color.ts"), "utf8")).toBe(readFileSync(join(root, "src/components/ColorField/color.ts"), "utf8"));
 });
 
 test("agrupamento da Agenda, leitura de vídeo e domínio são cópia fiel da web", () => {

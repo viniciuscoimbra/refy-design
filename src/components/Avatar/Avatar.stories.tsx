@@ -89,3 +89,18 @@ export const PerfilXL: Story = {
   name: "Profile (xl, 72px)",
   args: { size: "xl", initials: "JM" },
 };
+
+/** Solid tones for initials: soft background with the strong text of the same status family; `auto` picks the tone from the name. */
+export const Tons: Story = {
+  name: "Tones",
+  render: () => (
+    <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+      {(["good", "info", "weak", "critical", "neutral"] as const).map((tone) => (
+        <Avatar key={tone} tone={tone} initials={tone.slice(0, 2).toUpperCase()} title={tone} />
+      ))}
+      {["Ana Lima", "Bruno Reis", "Carla Dias"].map((name) => (
+        <Avatar key={name} tone="auto" seed={name} initials={name.split(" ").map((p) => p[0]).join("")} title={name} />
+      ))}
+    </div>
+  ),
+};

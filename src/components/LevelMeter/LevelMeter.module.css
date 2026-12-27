@@ -1,0 +1,27 @@
+.meter {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--level-meter-gap, var(--space-1));
+}
+.step {
+  display: grid;
+  align-content: start;
+  gap: var(--level-meter-label-gap, var(--space-1));
+}
+.step::before {
+  content: "";
+  height: var(--level-meter-height, 6px);
+  border-radius: var(--level-meter-radius, var(--radius-pill));
+  background: var(--level-meter-track, var(--surface-2));
+}
+.step[data-on]::before {
+  background: var(--level-meter-fill, var(--primary));
+}
+.label {
+  font-size: var(--level-meter-label-size, var(--text-xs));
+  color: var(--level-meter-label-color, var(--ink-3));
+}
+.step[data-on] .label {
+  color: var(--level-meter-label-active-color, var(--ink-2));
+}

@@ -10,28 +10,11 @@ import * as enMessages from "../../lib/messages/en";
 import { DEFAULT_HEX, hexToHsl, hslToHex, normalizeHex } from "./color";
 import type { Hsl } from "./color";
 import styles from "./ColorField.module.css";
+import type { ColorFieldCoreProps } from "../../contracts/color-field";
 
-export interface ColorFieldProps {
-  /** Field name, shown above it and used as the accessible name of the swatch and the sliders. */
-  label: string;
-  /** Controlled color in hexadecimal (`#rrggbb`). */
-  value?: string;
-  /** Initial color (uncontrolled). Default black, #000000. */
-  defaultValue?: string;
-  /** Called with `#rrggbb` in lowercase whenever the color changes. */
-  onChange?: (hex: string) => void;
-  /** Colors offered as one-click swatches in the picker (e.g. the theme palette). */
-  presets?: readonly string[];
-  /** Help text below the field. */
-  hint?: string;
-  disabled?: boolean;
+export interface ColorFieldProps extends ColorFieldCoreProps {
   /** Form field name. The form receives the accepted color as `#rrggbb`, never an invalid draft. */
   name?: string;
-  /**
-   * `field` (default): label, swatch and hexadecimal input. `swatch`: only a swatch that fills the
-   * width, with the value below; `label` stays as the accessible name. For palettes in a row.
-   */
-  appearance?: "field" | "swatch";
   className?: string;
 }
 

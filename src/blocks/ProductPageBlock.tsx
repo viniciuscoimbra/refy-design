@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Accordion, Avatar, Badge, Button, CompareSlider, Countdown, ImageGallery, Rating, Tabs, ToastRegion, VariantPicker, useLocale } from "../index";
+import { Accordion, Avatar, Badge, Button, CompareSlider, Countdown, ImageGallery, Rating, Tabs, ToastRegion, VariantPicker, useCurrency, useLocale } from "../index";
 import type { ToastData, VariantOption } from "../index";
 import { photos } from "./photos";
 import styles from "./ProductPageBlock.module.css";
@@ -42,9 +42,10 @@ const reviews = [
 ];
 
 export function ProductPageBlock() {
-  // Prices are in reais and dates are fixed; Intl writes both the way the page's language does.
+  const currency = useCurrency();
+  // Prices follow the page currency and dates are fixed; Intl writes both the way the page's language does.
   const locale = useLocale();
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" });
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency });
   const day = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
   const [finish, setFinish] = useState("oak");
   const [size, setSize] = useState("m");

@@ -1,0 +1,164 @@
+{
+  "id": "Money",
+  "description": "Amount of money in tabular figures, written by Intl in the page language and currency, with the currency at a short gap and tight separators.",
+  "usage": {
+    "howToUse": [
+      "Use it for every price, balance or total on screen, so the amounts line up in a column and follow the page language.",
+      "Leave `currency` out to take it from the page language, the same as `useCurrency`. Pass it when the product sells in a single currency.",
+      "`signed` writes the plus sign before credits, next to debits in a statement."
+    ],
+    "alternatives": [
+      "A figure with a label and a trend: Stat.",
+      "A price with installments: InstallmentPicker.",
+      "A number that is not money: the plain text, formatted with Intl.NumberFormat."
+    ],
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "Money does not receive focus."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "Money",
+  "selected": "Padrao",
+  "import": "import { Money } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "Money",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "description": "Amount in currency units (412.8, not cents)."
+        },
+        {
+          "name": "currency",
+          "type": "string | undefined",
+          "required": false,
+          "description": "ISO 4217 code (USD, EUR, BRL). Default: the currency of the page language (`useCurrency`)."
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "description": "BCP 47 tag the amount is written in. Default: the `LocaleProvider` language."
+        },
+        {
+          "name": "signed",
+          "defaultValue": "false",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": "Writes `+` before positive amounts, for credits next to debits. Default false."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLSpanElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "",
+      "code": "import { Money } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<ComponentProps<typeof Money>, 'value'> = { value: 412.8 };\n  return <Money {...args} />;\n}"
+    },
+    {
+      "id": "TresIdiomas",
+      "label": "Three languages",
+      "description": "The same amount in three languages: each one with its own currency, order and separators.",
+      "code": "import { LocaleProvider } from '@refy-design/web';\nimport { Money } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 8 }}>\n      {(['en-US', 'pt-BR', 'es-ES'] as const).map((locale) => (\n        <LocaleProvider key={locale} locale={locale}>\n          <Money value={12480.5} />\n        </LocaleProvider>\n      ))}\n    </div>\n  );\n}"
+    },
+    {
+      "id": "ComSinal",
+      "label": "Signed",
+      "description": "Credits and debits in a statement: `signed` writes the plus sign before positive amounts.",
+      "code": "import { Money } from '@refy-design/web';\nexport function Example() {\n  return (\n    <div style={{ display: 'grid', gap: 8, justifyItems: 'end', width: 160 }}>\n      <Money value={1250} signed />\n      <Money value={-89.9} signed />\n      <Money value={-1432.15} signed />\n    </div>\n  );\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--money-currency-gap",
+      "fallback": "0.4ch"
+    },
+    {
+      "name": "--money-font",
+      "fallback": "var(--font-mono)"
+    },
+    {
+      "name": "--money-punct-tighten",
+      "fallback": "0.25ch"
+    }
+  ],
+  "maturity": {
+    "state": "experimental",
+    "gaps": [
+      "O teste de IA não passou 9 de 9 no modelo forte"
+    ]
+  },
+  "aiTests": {
+    "prompts": [
+      "A bank statement with ten lines of credits and debits, each with date, description and amount, and the balance at the bottom.",
+      "A shopping cart with three items, quantities and line totals, shipping and the order total, for a store in Spain.",
+      "A pricing page with three plans and a monthly or yearly toggle that changes the prices."
+    ],
+    "runs": []
+  }
+}

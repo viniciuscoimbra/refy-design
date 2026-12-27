@@ -153,3 +153,15 @@
 .glassLabel, :global([data-glass-host]) .icon { position: relative; z-index: 20; }
 :global([data-glass-traveling]) .active { color: var(--segment-color, var(--ink-3, var(--on-surface-variant))); }
 :global([data-glass-moving]) .segment { transition: none; }
+
+/* block: largura total, segmentos iguais e rótulo centralizado. */
+.block {
+  display: flex;
+  width: 100%;
+}
+.block .segment {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+}

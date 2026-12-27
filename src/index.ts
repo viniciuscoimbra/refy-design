@@ -23,7 +23,7 @@ export { Switch } from "./components/Switch";
 export type { SwitchProps } from "./components/Switch";
 
 export { Avatar } from "./components/Avatar";
-export type { AvatarProps, AvatarSize, AvatarShape } from "./components/Avatar";
+export type { AvatarProps, AvatarSize, AvatarShape, AvatarTone } from "./components/Avatar";
 
 export { AvatarGroup } from "./components/AvatarGroup";
 export type { AvatarGroupProps, AvatarGroupItem } from "./components/AvatarGroup";
@@ -327,6 +327,8 @@ export type { ScoreGaugeProps, ScoreGaugeSize, ScoreBand } from "./components/Sc
 
 export { cn } from "./lib/cn";
 export { useLocale, useMessages } from "./lib/locale";
+export { currencyOf } from "./lib/currencyOf";
+export { useCurrency } from "./lib/currency";
 export { LocaleProvider, builtInMessages } from "./lib/localeProvider";
 export type { RefyMessages } from "./lib/locale";
 export type { LocaleProviderProps } from "./lib/localeProvider";
@@ -348,6 +350,9 @@ export type { FontSet } from './lib/fontSets';
 
 export * from "./components/AspectRatio";
 export * from "./components/Stack";
+export * from "./components/Money";
+export * from "./components/LevelMeter";
+export * from "./components/MediaRail";
 
 export * from "./components/Direction";
 

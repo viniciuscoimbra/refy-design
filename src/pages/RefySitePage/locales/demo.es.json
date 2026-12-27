@@ -747,7 +747,10 @@
     "Chat with the assistant": "Conversación con el asistente",
     "Cheapest": "Más económico",
     "E.g.: near the subway, furnished, up to 3k": "Ej.: cerca del metro, amueblado, hasta 3 mil",
-    "Found 2, one in Pinheiros and one in Perdizes. The cheaper one is in Perdizes, at R$ 3,100.": "Encontré 2, uno en Pinheiros y otro en Perdizes. El más barato es el de Perdizes, por R$ 3.100.",
+    "`Found 2, one in Pinheiros and one in Perdizes. The cheaper one is in Perdizes, at \u0001.": [
+      "Encontré 2, uno en Pinheiros y otro en Perdizes. El más barato es el de Perdizes, por ",
+      "."
+    ],
     "Furnished": "Amueblado",
     "Furnished studio": "Estudio amueblado",
     "Furnished, up to 2,500": "Amueblado, hasta 2.500",
@@ -839,8 +842,6 @@
     "Period": "Período",
     "Price per m²": "Precio por m²",
     "Price per m², last six months": "Precio por m², últimos seis meses",
-    "R$ 2,710": "R$ 2.710",
-    "R$ 2,850": "R$ 2.850",
     "Rent Atlas": "Rent Atlas",
     "Rent in Belo Horizonte": "Alquiler en Belo Horizonte",
     "Rent in Belo Horizonte, block by block": "Alquiler en Belo Horizonte, cuadra por cuadra",
@@ -1475,6 +1476,9 @@
     "Continue": "Continuar"
   },
   "src/blocks/CheckoutBlock.tsx": {
+    "Wallet": "Billetera",
+    "Pay with the wallet saved on this device. You confirm it on your phone or watch, and the card number is not shared with the store.": "Paga con la billetera guardada en este dispositivo. Confirmas en el móvil o en el reloj, y el número de la tarjeta no llega a la tienda.",
+    "`\u0001 paid with the wallet.": ["", " pagados con la billetera."],
     "Linen throw": "Manta de lino",
     "Stoneware mug": "Taza de cerámica",
     "Scented candle": "Vela aromática",
@@ -2073,7 +2077,10 @@
     "Shipping": "Envío",
     "Spiral notebook": "Cuaderno espiral",
     "Terracotta, 18 cm": "Terracota, 18 cm",
-    "Things to use every day. Free shipping from R$ 300.": "Objetos para usar todos los días. Envío gratis desde R$ 300.",
+    "`Things to use every day. Free shipping from \u0001.": [
+      "Objetos para usar todos los días. Envío gratis desde ",
+      "."
+    ],
     "White porcelain, 300 ml": "Porcelana blanca, 300 ml",
     "Wooden base, warm light": "Base de madera, luz cálida",
     "Your bag": "Tu bolsa",
@@ -2104,6 +2111,10 @@
     ]
   },
   "src/blocks/SwipeBlock.tsx": {
+    "`Up to \u0001": [
+      "Hasta ",
+      ""
+    ],
     "/mo": "/mes",
     "1 bedroom or more": "1 habitación o más",
     "Apartment with balcony": "Apartamento con balcón",
@@ -2135,7 +2146,6 @@
     "The apartments you select show up here.": "Los departamentos que selecciones aparecen aquí.",
     "To visit": "Para visitar",
     "Tree-lined street, quiet back side and a park two blocks away.": "Calle arbolada, interior sin ruido y parque a dos cuadras.",
-    "Up to R$ 6,000": "Hasta R$ 6.000",
     "You've seen them all for today": "Ya viste todos por hoy",
     "Your search": "Tu búsqueda",
     "`\u0001 to visit and \u0001 saved.": [
@@ -2376,6 +2386,7 @@
     "Without artwork": "Sin portada"
   },
   "src/components/Avatar/Avatar.stories.tsx": {
+    "Tones": "Tonos",
     "Aurora team": "Equipo Aurora",
     "Deterministic gradient (seed)": "Degradado determinístico (seed)",
     "Example team": "Equipo Ejemplo",
@@ -3456,6 +3467,8 @@
     "Project · tracked for 12 days": "Proyecto · seguido hace 12 días"
   },
   "src/components/IconButton/IconButton.stories.tsx": {
+    "Floating": "Flotante",
+    "Living room with balcony and plants": "Salón con balcón y plantas",
     "Disabled": "Deshabilitado",
     "Search": "Buscar"
   },
@@ -4713,7 +4726,10 @@
     "List": "Lista",
     "Map": "Mapa",
     "Overview": "Visión",
-    "Phone": "Móvil"
+    "Phone": "Móvil",
+    "Full width": "Ancho completo",
+    "View": "Ver",
+    "Board": "Tablero"
   },
   "src/components/Select/Select.stories.tsx": {
     "Applied to every new analysis.": "Se aplica a todo análisis nuevo.",
@@ -5996,5 +6012,67 @@
     "to": "a",
     "`Note from \u0001": ["Comentario de la ", ""],
     "Learn more about this test": "Más información sobre este examen"
+  },
+  "src/components/Money/Money.stories.tsx": {
+    "Default": "Predeterminado",
+    "Signed": "Con signo",
+    "Three languages": "Tres idiomas"
+  },
+  "src/components/LevelMeter/LevelMeter.stories.tsx": {
+    "Comparison": "Comparación",
+    "Default": "Predeterminado",
+    "Easy": "Fácil",
+    "Fair": "Aceptable",
+    "Good": "Buena",
+    "Hard": "Difícil",
+    "High": "Alta",
+    "Low": "Baja",
+    "Medium": "Media",
+    "Moderate": "Moderada",
+    "Password strength": "Fuerza de la contraseña",
+    "Password strength: strong": "Fuerza de la contraseña: fuerte",
+    "Priority": "Prioridad",
+    "Strong": "Fuerte",
+    "Trail A": "Sendero A",
+    "Trail B": "Sendero B",
+    "Trail C": "Sendero C",
+    "Urgent": "Urgente",
+    "Weak": "Débil",
+    "Without labels": "Sin nombres"
+  },
+  "src/components/MediaRail/MediaRail.stories.tsx": {
+    " / month": " / mes",
+    "1 room · 34 m²": "1 ambiente · 34 m²",
+    "2 bedrooms · 78 m²": "2 dormitorios · 78 m²",
+    "2 bedrooms · 85 m²": "2 dormitorios · 85 m²",
+    "27 songs": "27 canciones",
+    "3 bedrooms · 140 m²": "3 dormitorios · 140 m²",
+    "32 songs": "32 canciones",
+    "40 songs": "40 canciones",
+    "48 songs": "48 canciones",
+    "Brass desk lamp": "Lámpara de latón",
+    "Bright studio": "Estudio luminoso",
+    "Ceramic teapot": "Tetera de cerámica",
+    "Coast road": "Carretera de la costa",
+    "Default": "Predeterminado",
+    "Flat with balcony": "Piso con balcón",
+    "Glass vase": "Jarrón de vidrio",
+    "High plains": "Altiplano",
+    "Home": "Hogar",
+    "Homes": "Viviendas",
+    "Homes near you": "Viviendas cerca de ti",
+    "Kitchen": "Cocina",
+    "Lighting": "Iluminación",
+    "Linen notebook": "Cuaderno de lino",
+    "Made for you": "Hecho para ti",
+    "Neon nights": "Noches de neón",
+    "Penthouse with terrace": "Ático con terraza",
+    "Quiet two-bedroom": "Dos dormitorios tranquilo",
+    "Recently viewed": "Vistos recientemente",
+    "Stationery": "Papelería",
+    "Stoneware mug": "Taza de gres",
+    "Sunday morning": "Domingo por la mañana",
+    "With badge": "Con sello",
+    "Wool blanket": "Manta de lana"
   }
 }

@@ -97,3 +97,24 @@ test("files-01 escreve data e tamanho no idioma de cada página", async ({ page 
   expect(es).toContain("4,2 MB");
   expect(englishLeft(es), "linhas em inglês na prévia em espanhol").toEqual([]);
 });
+
+// Correção da 1.37.0: em inglês e espanhol os templates mostravam R$ fixo, e o checkout oferecia
+// Pix, que só existe no Brasil. A moeda segue o idioma (useCurrency) e o Pix só aparece em reais.
+test("moeda e pagamento seguem o idioma da página: dólar em inglês, euro em espanhol, Pix só em português", async ({ page }) => {
+  const en = await previewText(page, "en/templates/checkout-01");
+  expect(en).toMatch(/Pay \$402\.30/);
+  expect(en).not.toMatch(/R\$|Pix/);
+  expect(en).toContain("Wallet");
+  const es = await previewText(page, "es/plantillas/checkout-01");
+  expect(es).toMatch(/402,30\s€/);
+  expect(es).not.toMatch(/R\$|Pix/);
+  expect(es).toContain("Billetera");
+  const pt = await previewText(page, "templates/checkout-01");
+  expect(pt).toMatch(/Pagar R\$\s402,30/);
+  expect(pt).toContain("Pix");
+  for (const [path, money] of [["en/templates/store-01", /\$300\.00/], ["es/plantillas/store-01", /300,00\s€/]] as const) {
+    const text = await previewText(page, path);
+    expect(text, path).toMatch(money);
+    expect(text, path).not.toMatch(/R\$/);
+  }
+});

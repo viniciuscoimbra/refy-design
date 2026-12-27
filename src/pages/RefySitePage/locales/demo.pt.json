@@ -747,7 +747,10 @@
     "Chat with the assistant": "Conversa com o assistente",
     "Cheapest": "Mais em conta",
     "E.g.: near the subway, furnished, up to 3k": "Ex.: perto do metrô, mobiliado, até 3 mil",
-    "Found 2, one in Pinheiros and one in Perdizes. The cheaper one is in Perdizes, at R$ 3,100.": "Achei 2, um em Pinheiros e outro em Perdizes. O mais em conta é o de Perdizes, por R$ 3.100.",
+    "`Found 2, one in Pinheiros and one in Perdizes. The cheaper one is in Perdizes, at \u0001.": [
+      "Achei 2, um em Pinheiros e outro em Perdizes. O mais em conta é o de Perdizes, por ",
+      "."
+    ],
     "Furnished": "Mobiliado",
     "Furnished studio": "Studio mobiliado",
     "Furnished, up to 2,500": "Mobiliado, até 2.500",
@@ -839,8 +842,6 @@
     "Period": "Período",
     "Price per m²": "Preço por m²",
     "Price per m², last six months": "Preço por m², últimos seis meses",
-    "R$ 2,710": "R$ 2.710",
-    "R$ 2,850": "R$ 2.850",
     "Rent Atlas": "Rent Atlas",
     "Rent in Belo Horizonte": "Aluguel em Belo Horizonte",
     "Rent in Belo Horizonte, block by block": "Aluguel em Belo Horizonte, quadra a quadra",
@@ -1475,6 +1476,9 @@
     "Continue": "Continuar"
   },
   "src/blocks/CheckoutBlock.tsx": {
+    "Wallet": "Carteira",
+    "Pay with the wallet saved on this device. You confirm it on your phone or watch, and the card number is not shared with the store.": "Pague com a carteira salva neste aparelho. Você confirma no celular ou no relógio, e o número do cartão não vai para a loja.",
+    "`\u0001 paid with the wallet.": ["", " pagos com a carteira."],
     "Linen throw": "Manta de linho",
     "Stoneware mug": "Caneca de cerâmica",
     "Scented candle": "Vela perfumada",
@@ -2073,7 +2077,10 @@
     "Shipping": "Frete",
     "Spiral notebook": "Bloco espiral",
     "Terracotta, 18 cm": "Terracota, 18 cm",
-    "Things to use every day. Free shipping from R$ 300.": "Objetos para usar todo dia. Frete grátis a partir de R$ 300.",
+    "`Things to use every day. Free shipping from \u0001.": [
+      "Objetos para usar todo dia. Frete grátis a partir de ",
+      "."
+    ],
     "White porcelain, 300 ml": "Porcelana branca, 300 ml",
     "Wooden base, warm light": "Base de madeira, luz quente",
     "Your bag": "Sua sacola",
@@ -2104,6 +2111,10 @@
     ]
   },
   "src/blocks/SwipeBlock.tsx": {
+    "`Up to \u0001": [
+      "Até ",
+      ""
+    ],
     "/mo": "/mês",
     "1 bedroom or more": "1 quarto ou mais",
     "Apartment with balcony": "Apartamento com varanda",
@@ -2135,7 +2146,6 @@
     "The apartments you select show up here.": "Os apartamentos que você selecionar aparecem aqui.",
     "To visit": "Para visitar",
     "Tree-lined street, quiet back side and a park two blocks away.": "Rua arborizada, fundos sem barulho e parque a duas quadras.",
-    "Up to R$ 6,000": "Até R$ 6.000",
     "You've seen them all for today": "Você viu todos por hoje",
     "Your search": "Sua busca",
     "`\u0001 to visit and \u0001 saved.": [
@@ -2376,6 +2386,7 @@
     "Without artwork": "Sem capa"
   },
   "src/components/Avatar/Avatar.stories.tsx": {
+    "Tones": "Tons",
     "Aurora team": "Equipe Aurora",
     "Deterministic gradient (seed)": "Gradiente determinístico (seed)",
     "Example team": "Equipe Exemplo",
@@ -3456,6 +3467,8 @@
     "Project · tracked for 12 days": "Projeto · acompanhado há 12 dias"
   },
   "src/components/IconButton/IconButton.stories.tsx": {
+    "Floating": "Flutuante",
+    "Living room with balcony and plants": "Sala com varanda e plantas",
     "Disabled": "Desabilitado",
     "Search": "Pesquisar"
   },
@@ -4713,7 +4726,10 @@
     "List": "Lista",
     "Map": "Mapa",
     "Overview": "Visão",
-    "Phone": "Celular"
+    "Phone": "Celular",
+    "Full width": "Largura total",
+    "View": "Ver",
+    "Board": "Quadro"
   },
   "src/components/Select/Select.stories.tsx": {
     "Applied to every new analysis.": "Aplicado a toda nova análise.",
@@ -5996,5 +6012,67 @@
     "to": "a",
     "`Note from \u0001": ["Comentário da ", ""],
     "Learn more about this test": "Saiba mais sobre este exame"
+  },
+  "src/components/Money/Money.stories.tsx": {
+    "Default": "Padrão",
+    "Signed": "Com sinal",
+    "Three languages": "Três idiomas"
+  },
+  "src/components/LevelMeter/LevelMeter.stories.tsx": {
+    "Comparison": "Comparação",
+    "Default": "Padrão",
+    "Easy": "Fácil",
+    "Fair": "Razoável",
+    "Good": "Boa",
+    "Hard": "Difícil",
+    "High": "Alta",
+    "Low": "Baixa",
+    "Medium": "Média",
+    "Moderate": "Moderada",
+    "Password strength": "Força da senha",
+    "Password strength: strong": "Força da senha: forte",
+    "Priority": "Prioridade",
+    "Strong": "Forte",
+    "Trail A": "Trilha A",
+    "Trail B": "Trilha B",
+    "Trail C": "Trilha C",
+    "Urgent": "Urgente",
+    "Weak": "Fraca",
+    "Without labels": "Sem nomes"
+  },
+  "src/components/MediaRail/MediaRail.stories.tsx": {
+    " / month": " / mês",
+    "1 room · 34 m²": "1 cômodo · 34 m²",
+    "2 bedrooms · 78 m²": "2 quartos · 78 m²",
+    "2 bedrooms · 85 m²": "2 quartos · 85 m²",
+    "27 songs": "27 músicas",
+    "3 bedrooms · 140 m²": "3 quartos · 140 m²",
+    "32 songs": "32 músicas",
+    "40 songs": "40 músicas",
+    "48 songs": "48 músicas",
+    "Brass desk lamp": "Luminária de latão",
+    "Bright studio": "Estúdio claro",
+    "Ceramic teapot": "Bule de cerâmica",
+    "Coast road": "Estrada da costa",
+    "Default": "Padrão",
+    "Flat with balcony": "Apartamento com varanda",
+    "Glass vase": "Vaso de vidro",
+    "High plains": "Planalto",
+    "Home": "Casa",
+    "Homes": "Imóveis",
+    "Homes near you": "Imóveis perto de você",
+    "Kitchen": "Cozinha",
+    "Lighting": "Iluminação",
+    "Linen notebook": "Caderno de linho",
+    "Made for you": "Feito para você",
+    "Neon nights": "Noites de neon",
+    "Penthouse with terrace": "Cobertura com terraço",
+    "Quiet two-bedroom": "Dois quartos silencioso",
+    "Recently viewed": "Vistos por último",
+    "Stationery": "Papelaria",
+    "Stoneware mug": "Caneca de grés",
+    "Sunday morning": "Domingo de manhã",
+    "With badge": "Com selo",
+    "Wool blanket": "Manta de lã"
   }
 }

@@ -2,6 +2,8 @@
 // A web estende este tipo com os atributos do DOM; o nativo, com os do React Native.
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 export type AvatarShape = "circle" | "square";
+/** Solid tone for initials: soft background with the strong text of the same status family. */
+export type AvatarTone = "good" | "info" | "weak" | "critical" | "neutral";
 
 /** Props for the Avatar component. */
 export interface AvatarCoreProps {
@@ -23,4 +25,8 @@ export interface AvatarCoreProps {
    * A mesma string sempre gera o mesmo gradiente. Ignorada com `src`/`color`.
    */
   seed?: string;
+  /**
+   * Solid tone for initials, without gradient: soft background and strong text of the same status family. `"auto"` picks one of the five tones from `seed` (or `initials`), so the same name always gets the same tone. Ignored with `src` or `color`.
+   */
+  tone?: AvatarTone | "auto";
 }

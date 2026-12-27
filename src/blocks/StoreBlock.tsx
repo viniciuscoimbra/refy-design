@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Badge, Button, Drawer, EmptyState, IconButton, NumberInput, PageHeader, ProgressBar, Segmented, useLocale } from "../index";
+import { Badge, Button, Drawer, EmptyState, IconButton, NumberInput, PageHeader, ProgressBar, Segmented, useCurrency, useLocale } from "../index";
 import { photos } from "./photos";
 import styles from "./StoreBlock.module.css";
 
@@ -32,8 +32,9 @@ const products: Product[] = [
 const freeShipping = 300;
 
 export function StoreBlock() {
-  // Prices are in reais; Intl writes them the way the page's language does.
-  const money = new Intl.NumberFormat(useLocale(), { style: "currency", currency: "BRL" });
+  const currency = useCurrency();
+  // Prices follow the page currency (useCurrency); Intl writes them the way the page's language does.
+  const money = new Intl.NumberFormat(useLocale(), { style: "currency", currency });
   const [category, setCategory] = useState("all"),
     [cart, setCart] = useState<Record<string, number>>({ mug: 2 }),
     [open, setOpen] = useState(false),
@@ -59,7 +60,7 @@ export function StoreBlock() {
     <div className={styles.page}>
       <PageHeader
         title="Home store"
-        lead="Things to use every day. Free shipping from R$ 300."
+        lead={`Things to use every day. Free shipping from ${money.format(freeShipping)}.`}
         actions={
           <Button leadingIcon={bagIcon} onClick={() => setOpen(true)}>
             Bag{count ? ` (${count})` : ""}

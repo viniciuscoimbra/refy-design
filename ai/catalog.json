@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.36.0",
-  "sourceSha256": "f9cf2030d7417248ec27378d6232e890558dac8fc50b2081db25505082820b82",
+  "packageVersion": "1.37.0",
+  "sourceSha256": "e7b6bda3fe27f2a2d6a280f0b7a858051de06d47332e7dcb8bcae9f0ac496399",
   "collections": [
     {
       "id": "core",
@@ -14,7 +14,7 @@
         "fundação",
         "interface"
       ],
-      "count": 116
+      "count": 119
     },
     {
       "id": "media",
@@ -580,6 +580,7 @@
     "--hero-column-gap",
     "--hero-columns",
     "--hero-lead-color",
+    "--hero-lead-font",
     "--hero-lead-leading",
     "--hero-lead-margin",
     "--hero-lead-size",
@@ -596,6 +597,11 @@
     "--hero-title-size",
     "--hero-title-tracking",
     "--hero-title-weight",
+    "--icon-button-floating-background",
+    "--icon-button-floating-background-hover",
+    "--icon-button-floating-blur",
+    "--icon-button-floating-border",
+    "--icon-button-floating-shadow",
     "--icon-button-icon-lg",
     "--icon-button-icon-md",
     "--icon-button-lg",
@@ -668,6 +674,15 @@
     "--legacy-switch-shadow",
     "--legacy-warn-ink",
     "--legacy-white",
+    "--level-meter-fill",
+    "--level-meter-gap",
+    "--level-meter-height",
+    "--level-meter-label-active-color",
+    "--level-meter-label-color",
+    "--level-meter-label-gap",
+    "--level-meter-label-size",
+    "--level-meter-radius",
+    "--level-meter-track",
     "--line",
     "--line-soft",
     "--line-strong",
@@ -676,6 +691,21 @@
     "--log-viewer-font-size",
     "--log-viewer-radius",
     "--matrix-point-size",
+    "--media-rail-badge-background",
+    "--media-rail-badge-color",
+    "--media-rail-fade",
+    "--media-rail-gap",
+    "--media-rail-item-width",
+    "--media-rail-media-background",
+    "--media-rail-meta-color",
+    "--media-rail-meta-size",
+    "--media-rail-meta-weight",
+    "--media-rail-radius",
+    "--media-rail-subtitle-color",
+    "--media-rail-subtitle-size",
+    "--media-rail-title-gap",
+    "--media-rail-title-size",
+    "--media-rail-title-weight",
     "--menu-font-size",
     "--menu-item-active-background",
     "--menu-item-height",
@@ -700,6 +730,9 @@
     "--mini-player-z",
     "--modifier-group-image-size",
     "--modifier-group-row-height",
+    "--money-currency-gap",
+    "--money-font",
+    "--money-punct-tighten",
     "--motion-context-duration",
     "--motion-context-exit-duration",
     "--motion-context-x",
@@ -1409,6 +1442,8 @@
     "Cor, fundo, fonte, tamanho de texto, raio e sombra vêm do tema: nada disso escrito na página, nem com token (`background-local`, `typography-local`, `appearance-literal`).",
     "Página em português ou espanhol monta `LocaleProvider` de `@refy-design/web/locales/pt` (ou `/es`) em volta do app; sem ele, as peças escrevem rótulos e nomes para leitor de tela em inglês.",
     "Nada de `button`, `input`, `select` ou `textarea` crus (`raw-control`).",
+    "Página com `SiteHeader`: `Hero` e `Section` de topo levam `width=\"content\"` (ou `wide` para grade e galeria), para o texto começar e terminar na linha do cabeçalho; sem `width` o `refy check` avisa (`page-width-unset`).",
+    "Preço segue o idioma da página: a moeda vem de `useCurrency()` (dólar em inglês, euro em espanhol, real em português), também no `currency` do `InstallmentPicker`. Pix só em página que cobra em reais.",
     "Ícone vem da Lucide, instalada no app: `lucide-react` na web, `lucide-react-native` no Mobile (o refy não traz ícones nem depende dela). Passe o componente na prop de ícone sem `size` nem `color`, como `leadingIcon={<Plus />}`: o refy dimensiona e pinta. No Mobile o ícone lê `useIconStyle()`. Não desenhe `svg` à mão."
   ],
   "choices": "control-choices.md",
@@ -1644,6 +1679,11 @@
         "--duration-fast",
         "--ease-out",
         "--font-body",
+        "--icon-button-floating-background",
+        "--icon-button-floating-background-hover",
+        "--icon-button-floating-blur",
+        "--icon-button-floating-border",
+        "--icon-button-floating-shadow",
         "--icon-button-icon-lg",
         "--icon-button-icon-md",
         "--icon-button-lg",
@@ -1652,6 +1692,7 @@
         "--ink-1",
         "--ink-2",
         "--ink-4",
+        "--line",
         "--motion-ease-enter",
         "--motion-feedback-duration",
         "--motion-pressed-scale",
@@ -1662,6 +1703,8 @@
         "--primary-hover",
         "--primary-ink",
         "--radius-default",
+        "--radius-pill",
+        "--shadow-1",
         "--surface",
         "--surface-2",
         "--text-xs"
@@ -3331,7 +3374,7 @@
         "--surface",
         "--text-xs"
       ],
-      "mobile": "so-web",
+      "mobile": "igual",
       "document": "components/ColorField.json"
     },
     {
@@ -11009,7 +11052,7 @@
         "--weight-medium",
         "--weight-semi"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/Charts.json"
     },
     {
@@ -11785,15 +11828,25 @@
         "--avatar-text",
         "--brand-gradient",
         "--critical",
+        "--critical-ink",
+        "--critical-soft",
         "--font-body",
+        "--good",
+        "--good-ink",
+        "--good-soft",
         "--info",
+        "--info-ink",
+        "--info-soft",
         "--ink-2",
         "--legacy-black",
         "--legacy-white",
         "--radius-lg",
         "--radius-md",
         "--radius-sm",
+        "--surface-2",
         "--weak",
+        "--weak-ink",
+        "--weak-soft",
         "--weight-semi"
       ],
       "mobile": "igual",
@@ -13169,6 +13222,7 @@
       },
       "composition": [],
       "hooks": [
+        "--font-body",
         "--font-heading",
         "--hero-accent",
         "--hero-actions-justify",
@@ -13178,6 +13232,7 @@
         "--hero-column-gap",
         "--hero-columns",
         "--hero-lead-color",
+        "--hero-lead-font",
         "--hero-lead-leading",
         "--hero-lead-margin",
         "--hero-lead-size",
@@ -13197,11 +13252,14 @@
         "--ink-1",
         "--primary",
         "--section-padding-inline",
+        "--section-width-content",
+        "--section-width-wide",
         "--space-3",
         "--space-4",
         "--space-6",
         "--space-8",
-        "--text-display"
+        "--text-display",
+        "--type-body-lead-size"
       ],
       "mobile": "so-web",
       "document": "components/Hero.json"
@@ -13374,6 +13432,7 @@
         "--radius-default",
         "--radius-md",
         "--radius-sm",
+        "--section-padding-inline",
         "--section-width-content",
         "--site-header-background",
         "--site-header-height",
@@ -14107,6 +14166,197 @@
       ],
       "mobile": "igual",
       "document": "components/Stack.json"
+    },
+    {
+      "id": "Money",
+      "label": "Money",
+      "level": "Átomos",
+      "area": "content",
+      "storyId": "components-atoms-money--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "experimental",
+      "publicName": "Money",
+      "description": "Amount of money in tabular figures, written by Intl in the page language and currency, with the currency at a short gap and tight separators.",
+      "usage": [],
+      "howToUse": [
+        "Use it for every price, balance or total on screen, so the amounts line up in a column and follow the page language.",
+        "Leave `currency` out to take it from the page language, the same as `useCurrency`. Pass it when the product sells in a single currency.",
+        "`signed` writes the plus sign before credits, next to debits in a statement."
+      ],
+      "alternatives": [
+        "A figure with a label and a trend: Stat.",
+        "A price with installments: InstallmentPicker.",
+        "A number that is not money: the plain text, formatted with Intl.NumberFormat."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Valor em dinheiro em números tabulares, escrito pelo Intl no idioma e na moeda da página, com a moeda a um espaço curto e a pontuação justa.",
+          "alternatives": [
+            "Número com rótulo e tendência: Stat.",
+            "Preço com parcelas: InstallmentPicker.",
+            "Número que não é dinheiro: o texto simples, formatado com Intl.NumberFormat."
+          ]
+        },
+        "es": {
+          "description": "Importe de dinero en cifras tabulares, escrito por Intl en el idioma y la moneda de la página, con la moneda a un espacio corto y la puntuación ajustada.",
+          "alternatives": [
+            "Cifra con etiqueta y tendencia: Stat.",
+            "Precio en cuotas: InstallmentPicker.",
+            "Número que no es dinero: el texto simple, formateado con Intl.NumberFormat."
+          ]
+        }
+      },
+      "composition": [],
+      "hooks": [
+        "--font-mono",
+        "--money-currency-gap",
+        "--money-font",
+        "--money-punct-tighten"
+      ],
+      "mobile": "igual",
+      "document": "components/Money.json"
+    },
+    {
+      "id": "LevelMeter",
+      "label": "LevelMeter",
+      "level": "Átomos",
+      "area": "feedback",
+      "storyId": "components-atoms-levelmeter--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "experimental",
+      "publicName": "LevelMeter",
+      "description": "Meter in discrete, labeled steps, with the steps up to the current level lit, for a short ordered scale such as priority or difficulty.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a short ordered scale with names: priority, difficulty, password strength, signal.",
+        "Pass the step names in `levels`, from the lowest to the highest, and the index of the current one in `value`. Out-of-range values are clamped.",
+        "Turn `showLabels` off when the text next to it already says the level."
+      ],
+      "alternatives": [
+        "Usage against a limit: UsageMeter.",
+        "A score from 0 to 100: ScoreGauge.",
+        "Progress of a task: ProgressBar."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Régua em faixas rotuladas, com as faixas até o nível atual acesas, para escala curta e ordenada, como prioridade ou dificuldade.",
+          "alternatives": [
+            "Uso contra um limite: UsageMeter.",
+            "Uma nota de 0 a 100: ScoreGauge.",
+            "Progresso de uma tarefa: ProgressBar."
+          ]
+        },
+        "es": {
+          "description": "Medidor en tramos con etiqueta, con los tramos hasta el nivel actual encendidos, para una escala corta y ordenada, como prioridad o dificultad.",
+          "alternatives": [
+            "Uso frente a un límite: UsageMeter.",
+            "Una puntuación de 0 a 100: ScoreGauge.",
+            "Progreso de una tarea: ProgressBar."
+          ]
+        }
+      },
+      "composition": [],
+      "hooks": [
+        "--ink-2",
+        "--ink-3",
+        "--level-meter-fill",
+        "--level-meter-gap",
+        "--level-meter-height",
+        "--level-meter-label-active-color",
+        "--level-meter-label-color",
+        "--level-meter-label-gap",
+        "--level-meter-label-size",
+        "--level-meter-radius",
+        "--level-meter-track",
+        "--primary",
+        "--radius-pill",
+        "--space-1",
+        "--surface-2",
+        "--text-xs"
+      ],
+      "mobile": "igual",
+      "document": "components/LevelMeter.json"
+    },
+    {
+      "id": "MediaRail",
+      "label": "MediaRail",
+      "level": "Moléculas",
+      "area": "content",
+      "storyId": "components-molecules-mediarail--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "experimental",
+      "publicName": "MediaRail",
+      "description": "Horizontal rail of media cards (square media, title, supporting line and detail) that scrolls sideways, with a faded exit edge.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a row of things to browse sideways under a section title: products, playlists, homes, recent items.",
+        "Give each card a `title` and square `media`; `subtitle` and `meta` add the supporting line and the price or date. With `href` the card is a link.",
+        "Name the list with `label`, usually the same words as the section title above it."
+      ],
+      "alternatives": [
+        "Pick one among many with arrows and dots: Carousel.",
+        "Photos of the same thing: ImageGallery.",
+        "Every item visible at once: a grid of Card."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Trilho horizontal de cartões de mídia (mídia quadrada, título, linha de apoio e detalhe) que rola de lado, com a borda de saída esmaecida.",
+          "alternatives": [
+            "Escolher um entre vários, com setas e pontos: Carousel.",
+            "Fotos de uma mesma coisa: ImageGallery.",
+            "Todos os itens à vista de uma vez: uma grade de Card."
+          ]
+        },
+        "es": {
+          "description": "Riel horizontal de tarjetas de medios (medio cuadrado, título, línea de apoyo y detalle) que se desplaza de lado, con el borde de salida difuminado.",
+          "alternatives": [
+            "Elegir uno entre varios, con flechas y puntos: Carousel.",
+            "Fotos de una misma cosa: ImageGallery.",
+            "Todos los elementos a la vista a la vez: una cuadrícula de Card."
+          ]
+        }
+      },
+      "composition": [],
+      "hooks": [
+        "--ink-1",
+        "--ink-2",
+        "--media-rail-badge-background",
+        "--media-rail-badge-color",
+        "--media-rail-fade",
+        "--media-rail-gap",
+        "--media-rail-item-width",
+        "--media-rail-media-background",
+        "--media-rail-meta-color",
+        "--media-rail-meta-size",
+        "--media-rail-meta-weight",
+        "--media-rail-radius",
+        "--media-rail-subtitle-color",
+        "--media-rail-subtitle-size",
+        "--media-rail-title-gap",
+        "--media-rail-title-size",
+        "--media-rail-title-weight",
+        "--primary",
+        "--radius-md",
+        "--radius-pill",
+        "--space-1",
+        "--space-2",
+        "--space-3",
+        "--space-8",
+        "--surface",
+        "--surface-2",
+        "--text-sm",
+        "--text-xs",
+        "--weight-medium",
+        "--weight-semi"
+      ],
+      "mobile": "igual",
+      "document": "components/MediaRail.json"
     },
     {
       "id": "Bubble",

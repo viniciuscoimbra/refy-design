@@ -6,6 +6,39 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.37.0] - 2026-12-27
+
+Celular: `@refy-design/mobile` vai para 1.23.0: `ColorField`, zoom, seleção de trecho e dados ao vivo no `D3Chart`, `Money`, `LevelMeter` e `MediaRail`, `block` no `Segmented`, `tone` no `Avatar` e a variante `floating` no `IconButton`.
+
+### Adicionado
+
+- `Money` (Beta), na web e no celular: valor em números tabulares, escrito pelo `Intl` no idioma e na moeda da página, com a moeda a um espaço curto do lado que o idioma pede e a pontuação justa. `signed` escreve o sinal de mais antes dos créditos.
+- `LevelMeter` (Beta), na web e no celular: régua em faixas rotuladas, com as faixas até o nível atual acesas, para escala curta e ordenada, como prioridade, dificuldade ou força da senha. O leitor de tela anuncia o nome do nível.
+- `MediaRail` (Beta), na web e no celular: trilho de cartões de mídia quadrada, com título, linha de apoio e detalhe, que rola de lado. Cartão com `href` é link e, com `onItemPress` sem `href`, botão; na web a borda de saída esmaece, à esquerda nos idiomas da direita para a esquerda.
+- `block` no `Segmented`, na web e no celular: o controle ocupa o contêiner e os segmentos dividem a largura em partes iguais.
+- `tone` no `Avatar`, na web e no celular: tom chapado para as iniciais (fundo suave, texto forte da mesma família de status); `"auto"` escolhe o tom pelo nome, e a mesma pessoa sempre ganha o mesmo.
+- A variante `floating` no `IconButton`, na web e no celular: pílula translúcida que continua legível sobre um mapa, uma foto ou um vídeo que rola por baixo.
+- `useCurrency` e `currencyOf` na biblioteca: a moeda da região do idioma da página (en é dólar, es é euro, pt é real).
+- `width` no `Hero` (`auto`, `content`, `wide`, `full`), com os mesmos tokens da `Section`. Embaixo de um `SiteHeader`, `width="content"` alinha o cabeçalho, o hero e as seções.
+- O `refy check` avisa com `page-width-unset` quando um `Hero` ou uma `Section` de topo fica sem `width` numa página com `SiteHeader`.
+- `ColorField` no celular, com as mesmas props da web: a amostra abre o seletor com controles de matiz, saturação e luminosidade e as cores do tema, e o hexadecimal vale quando o campo perde o foco ou no retorno do teclado.
+- No `D3Chart` do celular, `stream`, `zoom`, `brush`, `renderMark` e `renderOverlay`, como na web: zoom por botões ou pinça, a faixa do eixo X escolhida num intervalo de dois controles abaixo do gráfico, e o mesmo SVG (`<circle>`, `<path>`) desenhado por `renderMark` nas duas plataformas. `line` e `area` no celular também recebem `areaFill`, `dataTable` e `dataTableLabel`.
+
+### Alterado
+
+- Os templates com preço usam a moeda do idioma da página: em inglês mostram dólar, em espanhol euro e em português real. O `checkout-01` oferece Pix só em reais, e carteira de cartão nas outras moedas.
+- O lead do `Hero` usa a fonte de corpo no tamanho de lead do tema. Um tema que queira outra fonte define `--hero-lead-font`, `--hero-lead-leading` e `--hero-lead-tracking`; o tema do site mantém a fonte de título.
+- O `SiteHeader` tira o recuo lateral de `--section-padding-inline`, como a `Section`.
+- As regras de página devolvidas com cada família (`refy component`, `refy_component`) agora dizem: embaixo de um `SiteHeader`, `width="content"`; preço pelo `useCurrency`, e Pix só em reais.
+- A paridade do celular por API passa de 138 para 143 famílias iguais de 194: `Charts` e `ColorField` agora são iguais, e `Money`, `LevelMeter` e `MediaRail` já nascem iguais. 28 diferem só por um limite da plataforma, 2 ainda têm diferença própria (`Select` e `PostalCodeInput`, que mudam na 2.0) e 21 são só da web.
+
+### Corrigido
+
+- A extração de tema (`refy theme extract`, `refy_theme_extract`) tomava a cor de um pseudo-elemento ou de uma etiqueta pequena como superfície. Agora ignora `::before`, `::after`, selos, chips e rótulos para a superfície, e dá mais peso ao fundo de cartão.
+- No `DataGrid` do celular, a primeira coluna fixa cabe na grade também quando o `width` dela é maior que a grade e depois que a grade estreita, como ao girar a tela.
+- No `Coverflow` do celular, um dedo fora do carrossel não segura mais a pausa do autoplay, e com dois itens em loop o outro cartão entra pelo lado que o arrasto revela.
+- No `D3Chart` da web e do celular, ligar o `stream` ou aumentar `maxPoints` mantém os pontos que a série já tinha até o primeiro lote chegar, e desligar o `stream` apaga o aviso do último lote recusado.
+
 ## [1.36.0] - 2026-12-27
 
 Celular: `@refy-design/mobile` vai para 1.22.0: `ChipGroup`, `defaultValue` no `Select`, `resizableColumns` no `DataGrid`, `loop` e `autoplay` no `Coverflow` e outras props que a web já tinha, e o ícone do item atual do `BottomNav` fica legível sobre o indicador.

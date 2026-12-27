@@ -1,0 +1,9 @@
+{
+  "family": "LevelMeter",
+  "prompts": [
+    "A support ticket detail page with status, assignee and a priority meter from Low to Urgent.",
+    "A sign-up form whose password field shows a strength meter with four levels as the person types.",
+    "A list of hiking trails, each with distance, elevation and a difficulty meter from Easy to Hard."
+  ],
+  "runs": []
+}

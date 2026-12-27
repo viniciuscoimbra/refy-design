@@ -4,6 +4,9 @@ import styles from "./Avatar.module.css";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 export type AvatarShape = "circle" | "square";
+/** Solid tone for initials: soft background with the strong text of the same status family. */
+export type AvatarTone = "good" | "info" | "weak" | "critical" | "neutral";
+const TONES: AvatarTone[] = ["good", "info", "weak", "critical", "neutral"];
 
 /** Props for the Avatar component. */
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
@@ -25,6 +28,10 @@ rounded corners proportional to size).
 The same string always produces the same gradient. Ignored with `src`/`color`.
    */
   seed?: string;
+  /**
+   * Solid tone for initials, without gradient: soft background and strong text of the same status family. `"auto"` picks one of the five tones from `seed` (or `initials`), so the same name always gets the same tone. Ignored with `src` or `color`.
+   */
+  tone?: AvatarTone | "auto";
 }
 
 /** Quantidade de gradientes de marca (classes g0–g4 no CSS Module). */
@@ -50,11 +57,13 @@ export function Avatar({
   shape = "circle",
   color,
   seed,
+  tone,
   className,
   style,
   ...rest
 }: AvatarProps) {
-  const useSeed = !src && !color && seed != null && seed.length > 0;
+  const toneName: AvatarTone | null = src || color || !tone ? null : tone === "auto" ? TONES[gradientIndex(seed ?? initials ?? "")] : tone;
+  const useSeed = !toneName && !src && !color && seed != null && seed.length > 0;
   return (
     <span
       data-refy-avatar=""
@@ -64,10 +73,11 @@ export function Avatar({
         shape === "square" && styles.square,
         useSeed && styles[`g${gradientIndex(seed)}`],
         color && styles.customColor,
+        toneName && styles[`tone-${toneName}`],
         className
       )}
       style={{
-        background: src || useSeed ? undefined : color ?? "var(--avatar-background, var(--brand-gradient))",
+        background: src || useSeed || toneName ? undefined : color ?? "var(--avatar-background, var(--brand-gradient))",
         ...style,
       }}
       {...rest}

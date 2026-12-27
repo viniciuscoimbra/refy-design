@@ -92,3 +92,16 @@
 
 .iconbtn:not(:disabled):active { scale: var(--motion-pressed-scale, .97); }
 @media (prefers-reduced-motion: reduce) { .iconbtn:not(:disabled):active { scale: none; } }
+
+/* floating: pílula translúcida sobre conteúdo que rola por baixo (mapa, foto, vídeo). */
+.floating {
+  border-color: var(--icon-button-floating-border, var(--line));
+  border-radius: var(--radius-pill);
+  background: var(--icon-button-floating-background, color-mix(in srgb, var(--surface) 78%, transparent));
+  box-shadow: var(--icon-button-floating-shadow, var(--shadow-1));
+  color: var(--ink-1);
+  backdrop-filter: blur(var(--icon-button-floating-blur, 12px));
+  -webkit-backdrop-filter: blur(var(--icon-button-floating-blur, 12px));
+}
+.floating:hover:not(:disabled) { background: var(--icon-button-floating-background-hover, var(--surface)); }
+.floating:not(:disabled):active { background: color-mix(in srgb, var(--ink-1) 10%, var(--surface)); }

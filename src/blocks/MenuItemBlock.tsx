@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Button, Callout, ModifierGroup, NumberInput, Skeleton, StickyFooter, Textarea, modifiersPrice, requiredFirst, useLocale, validateModifiers } from "../index";
+import { Button, Callout, ModifierGroup, NumberInput, Skeleton, StickyFooter, Textarea, modifiersPrice, requiredFirst, useCurrency, useLocale, validateModifiers } from "../index";
 import type { ModifierGroupData, ModifierValue } from "../index";
 import styles from "./MenuItemBlock.module.css";
 
@@ -94,8 +94,9 @@ export interface MenuItemBlockProps {
 }
 
 export function MenuItemBlock({ state = "ready" }: MenuItemBlockProps) {
+  const currency = useCurrency();
   const locale = useLocale();
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" });
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency });
   const [value, setValue] = useState<ModifierValue>({ medium: 1 });
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState("");

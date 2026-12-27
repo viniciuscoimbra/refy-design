@@ -71,6 +71,9 @@ function radiusPx(value) {
 // ---- observações --------------------------------------------------------------------------
 // { role: root|button|heading|card|code|text|any|token, prop, value, weight, name? }
 const ROLE_BY_SELECTOR = [
+  // Enfeite não define superfície: pseudo-elemento (a onda desenhada num ::after) e etiqueta pequena
+  // (tag, badge, chip) pintam pouco da tela e com a cor de destaque do site.
+  [/::?(before|after|marker|placeholder|selection|backdrop)\b|\.(tag|badge|chip|pill|label|eyebrow|kicker|dot)\b/, "decor"],
   [/(^|[\s,>+~])(html|body|:root)\b|\[data-theme|\.dark\b|\.light\b/, "root"],
   [/button|\.btn|\bcta\b|\[type=["']?submit|\[role=["']?button/, "button"],
   [/(^|[\s,>+~.])h[1-3]\b|heading|headline|display|\.title\b|hero/, "heading"],
@@ -439,7 +442,9 @@ export function chooseTokens(observations) {
   if (bg) {
     const candidates = tally([
       ...colors((o) => o.role === "token" && NAMES.surface.test(o.name)).map((o) => ({ ...o, weight: o.weight * 3, why: `variável ${o.name}` })),
-      ...colors((o) => o.prop === "background" && (o.role === "card" || o.role === "any")).map((o) => ({ ...o, why: "fundo de cartão" })),
+      // O fundo de contêiner de conteúdo (cartão, painel) pesa mais que um fundo solto.
+      ...colors((o) => o.prop === "background" && o.role === "card").map((o) => ({ ...o, weight: o.weight * 3, why: "fundo de cartão" })),
+      ...colors((o) => o.prop === "background" && o.role === "any").map((o) => ({ ...o, why: "fundo de bloco" })),
     ]).filter((g) => g.hex !== bg.hex && Math.abs(g.lch.l - bg.lch.l) < 0.12 && Math.abs(g.lch.l - bg.lch.l) > 0.005 && g.lch.c < 0.06);
     if (candidates[0]) { decided.surface = candidates[0].hex; evidence.surface = candidates[0].why[0]; }
   }

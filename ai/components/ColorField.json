@@ -50,6 +50,18 @@
       "name": "ColorField",
       "props": [
         {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Form field name. The form receives the accepted color as `#rrggbb`, never an invalid draft."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
           "name": "label",
           "type": "string",
           "required": true,
@@ -94,23 +106,11 @@
           "description": "Disables interaction."
         },
         {
-          "name": "name",
-          "type": "string | undefined",
-          "required": false,
-          "description": "Form field name. The form receives the accepted color as `#rrggbb`, never an invalid draft."
-        },
-        {
           "name": "appearance",
           "defaultValue": "\"field\"",
           "type": "\"field\" | \"swatch\" | undefined",
           "required": false,
           "description": "`field` (default): label, swatch and hexadecimal input. `swatch`: only a swatch that fills the\nwidth, with the value below; `label` stays as the accessible name. For palettes in a row."
-        },
-        {
-          "name": "className",
-          "type": "string | undefined",
-          "required": false,
-          "description": "Extra CSS class."
         }
       ]
     }

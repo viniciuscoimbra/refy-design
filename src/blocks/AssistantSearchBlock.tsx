@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Badge, IntentComposer, Item, Message, MessageScroller, PropertyCard } from "../index";
+import { Badge, IntentComposer, Item, Message, MessageScroller, PropertyCard, useCurrency, useLocale } from "../index";
 import type { IntentFilterGroup } from "../index";
 import { photos } from "./photos";
 import styles from "./AssistantSearchBlock.module.css";
@@ -20,7 +20,7 @@ const filters: IntentFilterGroup[] = [
   { id: "deal", label: "I want to", mode: "single", options: [{ value: "rent", label: "Rent" }, { value: "buy", label: "Buy", disabled: true }] },
 ];
 
-const brl = (value: number) => `R$ ${value.toLocaleString("pt-BR")}`;
+type Money = (value: number) => string;
 
 // Local, deterministic reading of the request; in a real app this function calls your model.
 // It understands English, Portuguese and Spanish, the languages the refy site renders this template in.
@@ -41,7 +41,7 @@ function read(text: string, previous: Criteria): Criteria {
 const matches = (home: Home, c: Criteria) =>
   (!c.rooms || home.rooms >= c.rooms) && (!c.max || home.rent <= c.max) && (!c.pet || home.pet) && (!c.furnished || home.furnished) && (!c.metro || home.metro);
 
-function chips(c: Criteria) {
+function chips(c: Criteria, brl: Money) {
   return [
     c.rooms && `${c.rooms}+ bedroom${c.rooms > 1 ? "s" : ""}`,
     c.max && `Up to ${brl(c.max)}`,
@@ -51,24 +51,27 @@ function chips(c: Criteria) {
   ].filter(Boolean) as string[];
 }
 
-function answer(found: Home[], c: Criteria) {
-  if (!chips(c).length) return "Tell me what matters: bedrooms, max rent, pets, subway or furniture.";
-  if (!found.length) return `No home with ${chips(c).join(", ").toLowerCase()}. Raise the cap or drop a criterion and I'll search again.`;
+function answer(found: Home[], c: Criteria, brl: Money) {
+  if (!chips(c, brl).length) return "Tell me what matters: bedrooms, max rent, pets, subway or furniture.";
+  if (!found.length) return `No home with ${chips(c, brl).join(", ").toLowerCase()}. Raise the cap or drop a criterion and I'll search again.`;
   const first = found[0];
   if (found.length === 1) return `Only one matches everything: ${first.title.toLowerCase()} in ${first.area}, for ${brl(first.rent)}.`;
   return `Found ${found.length} ${found.length === 1 ? "option" : "options"}. The cheapest is ${first.title.toLowerCase()} in ${first.area}, for ${brl(first.rent)}.`;
 }
 
 const start: Criteria = { rooms: 2, max: 3500, pet: true };
-const history: Turn[] = [
+const historyIn = (brl: Money): Turn[] => [
   { id: "t1", mine: true, time: "09:12", text: "I'm looking for two bedrooms up to 3,500." },
-  { id: "t2", mine: false, time: "09:12", text: "Found 2, one in Pinheiros and one in Perdizes. The cheaper one is in Perdizes, at R$ 3,100." },
+  { id: "t2", mine: false, time: "09:12", text: `Found 2, one in Pinheiros and one in Perdizes. The cheaper one is in Perdizes, at ${brl(3100)}.` },
   { id: "t3", mine: true, time: "09:13", text: "I have a dog, so it needs to allow pets." },
   { id: "t4", mine: false, time: "09:13", text: "Both allow pets. The one in Perdizes faces the trees at the back and is one block from the square." },
 ];
 
 export function AssistantSearchBlock() {
-  const [turns, setTurns] = useState(history);
+  const locale = useLocale();
+  const currency = useCurrency();
+  const brl: Money = (value) => new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
+  const [turns, setTurns] = useState(() => historyIn(brl));
   const [criteria, setCriteria] = useState<Criteria>(start);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -88,7 +91,7 @@ export function AssistantSearchBlock() {
     timer.current = setTimeout(() => {
       const result = homes.filter((home) => matches(home, next)).sort((a, b) => a.rent - b.rent);
       setCriteria(next);
-      setTurns((rows) => [...rows, { id: `a${rows.length}`, mine: false, time, text: answer(result, next) }]);
+      setTurns((rows) => [...rows, { id: `a${rows.length}`, mine: false, time, text: answer(result, next, brl) }]);
       setBusy(false);
     }, 900);
   };
@@ -130,7 +133,7 @@ export function AssistantSearchBlock() {
           <h2>Here is what I understood</h2>
           <div className={styles.chips}>
             <Badge tone="info">Rent</Badge>
-            {chips(criteria).map((chip) => (
+            {chips(criteria, brl).map((chip) => (
               <Badge key={chip}>{chip}</Badge>
             ))}
           </div>

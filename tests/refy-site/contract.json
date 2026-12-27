@@ -892,6 +892,24 @@
       "storyId": "components-atoms-stack--padrao"
     },
     {
+      "id": "Money",
+      "label": "Money",
+      "story": "Padrao",
+      "storyId": "components-atoms-money--padrao"
+    },
+    {
+      "id": "LevelMeter",
+      "label": "LevelMeter",
+      "story": "Padrao",
+      "storyId": "components-atoms-levelmeter--padrao"
+    },
+    {
+      "id": "MediaRail",
+      "label": "MediaRail",
+      "story": "Padrao",
+      "storyId": "components-molecules-mediarail--padrao"
+    },
+    {
       "id": "Bubble",
       "label": "Bubble",
       "story": "Interativo",

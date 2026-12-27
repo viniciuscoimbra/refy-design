@@ -72,7 +72,10 @@ test('o gerador lê interseção, herdada que carrega dado, obrigatórias e vari
   assert.deepEqual(docs.PostalCodeInput.requiredDiffer.mobile, [['lookup', 'onAddressFound', 'onChangeText', 'value']]);
   // Select da web como na 1.35.0: exige os filhos <option>.
   assert.deepEqual(docs.Select.requiredDiffer.web, [['children']]);
-  assert.ok(docs.D3Chart.variantsDiffer.some((diff) => diff.when === 'type="area"' && diff.onlyWeb.includes('areaFill')));
+  // O gerador lê as variantes pelo discriminante `type`; desde o lote 8 o `area` do celular também
+  // aceita `areaFill`, então nenhuma variante do gráfico difere.
+  assert.equal(docs.D3Chart.discriminant, 'type');
+  assert.equal(docs.D3Chart.variantsDiffer, undefined);
   // Rodada 3: herdada que carrega dado e só um lado aceita; a genérica de todo elemento do DOM não conta.
   assert.ok(docs.Checkbox.onlyWeb.includes('value'));
   assert.deepEqual(docs.LinkCard.inheritedOnlyMobile, ['disabled']);

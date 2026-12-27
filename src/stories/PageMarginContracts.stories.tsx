@@ -23,3 +23,15 @@ export const SemContainer: StoryObj = { render: () => (
     </main>
   </>
 ) };
+// Página com SiteHeader: Hero e Section em width="content" alinham o texto com o cabeçalho. Mede
+// tests/page-margins.spec.ts.
+export const ComCabecalho: StoryObj = { render: () => (
+  <>
+    <SiteHeader homeLabel="Clara Menezes" links={[{ id: "work", label: "Work", href: "#work" }, { id: "about", label: "About", href: "#about" }]} action={{ label: "Contact", href: "#contact" }} />
+    <main>
+      <Hero data-testid="hero" width="content" title="Objects and spaces made to be used." lead="Product designer in São Paulo, working with craftspeople since 2019." />
+      <Section data-testid="workshop" layout="stacked" width="content"><SectionHeader title="From the workshop" /><p>{text}</p></Section>
+      <Section data-testid="spaces" layout="split" width="content" aside={<div>Photo</div>}><SectionHeader title="Spaces" /><p>{text}</p></Section>
+    </main>
+  </>
+) };

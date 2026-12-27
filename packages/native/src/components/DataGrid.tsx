@@ -225,13 +225,20 @@ export function DataGrid<Row = Record<string, unknown>>({
   const small = t.pick<number>("--text-sm", 13);
   const [widths, setWidths] = useState<Record<string, number>>({});
   const [gridWidth, setGridWidth] = useState(0);
+  const stickyMax = () => Math.max(MIN_COLUMN_WIDTH, gridWidth - (selectable ? SELECT_WIDTH : 0) - 64);
+  const isSticky = (column: DataGridColumn<Row>) => stickyFirstColumn && columns.length > 1 && column.key === columns[0].key && gridWidth > 0;
+  // A largura (ajustada ou de column.width) é guardada como foi pedida; a coluna fixa é limitada na hora
+  // de desenhar, também quando a grade encolhe depois (giro de tela), para as outras continuarem
+  // alcançáveis pela rolagem.
   // Só chave própria: uma coluna com key "constructor" não pode ler o protótipo do objeto.
-  const widthOf = (column: DataGridColumn<Row>) => (Object.prototype.hasOwnProperty.call(widths, column.key) ? widths[column.key] : undefined) ?? column.width ?? 120;
+  const widthOf = (column: DataGridColumn<Row>) => {
+    const own = (Object.prototype.hasOwnProperty.call(widths, column.key) ? widths[column.key] : undefined) ?? column.width ?? 120;
+    return isSticky(column) ? Math.min(own, stickyMax()) : own;
+  };
   const resizeTo = (column: DataGridColumn<Row>, width: number, report: boolean) => {
     // A primeira coluna fixa fica fora da rolagem: mais larga que a grade, ela cortaria a própria
     // alça e não teria como voltar. Sobra sempre a caixa de seleção e uma faixa da parte que rola.
-    const sticky = stickyFirstColumn && columns.length > 1 && column.key === columns[0].key && gridWidth > 0;
-    const next = sticky ? Math.min(clampWidth(width), Math.max(MIN_COLUMN_WIDTH, gridWidth - (selectable ? SELECT_WIDTH : 0) - 64)) : clampWidth(width);
+    const next = isSticky(column) ? Math.min(clampWidth(width), stickyMax()) : clampWidth(width);
     setWidths((all) => (all[column.key] === next ? all : { ...all, [column.key]: next }));
     if (report) onColumnResize?.(column.key, next);
     return next;

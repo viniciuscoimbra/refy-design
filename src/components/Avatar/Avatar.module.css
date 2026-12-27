@@ -94,3 +94,10 @@
 
 /* An explicit background keeps its own foreground pair; consumer classes can still override color. */
 .customColor { --avatar-text: var(--avatar-custom-text, var(--legacy-white)); }
+
+/* tone: fundo suave com o texto forte da mesma família de status, sem gradiente. */
+.tone-good { background: var(--good-soft); --avatar-text: var(--good-ink, var(--good)); }
+.tone-info { background: var(--info-soft); --avatar-text: var(--info-ink, var(--info)); }
+.tone-weak { background: var(--weak-soft); --avatar-text: var(--weak-ink, var(--weak)); }
+.tone-critical { background: var(--critical-soft); --avatar-text: var(--critical-ink, var(--critical)); }
+.tone-neutral { background: var(--surface-2); --avatar-text: var(--ink-2); }

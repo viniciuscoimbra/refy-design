@@ -1,0 +1,9 @@
+{
+  "family": "Money",
+  "prompts": [
+    "A bank statement with ten lines of credits and debits, each with date, description and amount, and the balance at the bottom.",
+    "A shopping cart with three items, quantities and line totals, shipping and the order total, for a store in Spain.",
+    "A pricing page with three plans and a monthly or yearly toggle that changes the prices."
+  ],
+  "runs": []
+}

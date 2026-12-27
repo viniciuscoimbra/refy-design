@@ -918,6 +918,8 @@ test("Coverflow com loop dá a volta e com autoplay avança, pausa e para no fim
   const { Coverflow, coverflowPosition, coverflowLoopTarget } = require("../src");
   expect([coverflowLoopTarget(0, -300, 272, 2), coverflowLoopTarget(1, 300, 272, 2), coverflowLoopTarget(0, 900, 272, 5), coverflowLoopTarget(0, 100, 272, 5)]).toEqual([1, 0, -2, 0]);
   expect([coverflowPosition(3, 0, 4, true), coverflowPosition(1, 3, 4, true), coverflowPosition(2, 0, 4, true, 1), coverflowPosition(2, 0, 4, true, -1), coverflowPosition(3, 0, 4, false)]).toEqual([-1, 2, -2, 2, 3]);
+  // Com dois itens, o outro cartão fica do lado que o arrasto revela: dedo para a direita (+1) mostra o da esquerda.
+  expect([coverflowPosition(1, 0, 2, true, 1), coverflowPosition(1, 0, 2, true, -1)]).toEqual([-1, 1]);
   const items = [{ id: "a", label: "A" }, { id: "b", label: "B" }, { id: "c", label: "C" }];
   const log: string[] = [];
   jest.useFakeTimers();
@@ -942,6 +944,28 @@ test("Coverflow com loop dá a volta e com autoplay avança, pausa e para no fim
   act(() => { host("Pausar avanço automático").props.onClick({}); });
   act(() => { jest.advanceTimersByTime(2000); });
   act(() => { jest.advanceTimersByTime(10000); });
+  expect(log).toEqual(["b", "c"]);
+  // Dois dedos no carrossel e um fora, que começou no mesmo lote (vem em changedTouches): o React
+  // Native entrega um evento por dedo, com o identifier dele, e só os de dentro seguram a pausa.
+  log.length = 0;
+  act(() => { tree.update(<RefyProvider><Coverflow key="auto2" loop autoplay={{ interval: 10 }} items={items} renderItem={(i: { label: string }) => i.label} onSelectionChange={(id: string) => log.push(id)} /></RefyProvider>); });
+  const root = host("Explorar conteúdos");
+  const ev = (id: number, touches: number[], batch = [id, 9]) => ({ nativeEvent: { identifier: id, changedTouches: batch.map((identifier) => ({ identifier })), touches: touches.map((identifier) => ({ identifier })) } });
+  act(() => { root.props.onTouchStart(ev(1, [1, 9])); });
+  act(() => { root.props.onTouchStart(ev(2, [1, 2, 9])); });
+  act(() => { jest.advanceTimersByTime(5000); });
+  expect(log).toEqual([]);
+  act(() => { root.props.onTouchEnd(ev(1, [2, 9], [1])); });
+  act(() => { jest.advanceTimersByTime(5000); });
+  expect(log).toEqual([]);
+  act(() => { root.props.onTouchEnd(ev(2, [9], [2])); });
+  act(() => { jest.advanceTimersByTime(2000); });
+  expect(log).toEqual(["b"]);
+  // Dois dedos de dentro que saem no mesmo evento: os dois saem da conta.
+  act(() => { root.props.onTouchStart(ev(3, [3], [3])); });
+  act(() => { root.props.onTouchStart(ev(4, [3, 4], [4])); });
+  act(() => { root.props.onTouchEnd(ev(3, [], [3, 4])); });
+  act(() => { jest.advanceTimersByTime(2000); });
   expect(log).toEqual(["b", "c"]);
   act(() => { tree.unmount(); });
   jest.useRealTimers();
@@ -1049,6 +1073,239 @@ test("D3Chart desenha as famílias da web no SVG nativo", () => {
     expect(tree.root.findAll((n) => n.props.accessibilityRole === "alert")).toHaveLength(0);
     act(() => { tree.unmount(); });
   }
+});
+
+test("D3Chart com stream: o ponto escolhido continua o mesmo quando a janela anda, e ligar o stream não corta o histórico", () => {
+  const { D3Chart } = require("../src");
+  const { Circle } = require("react-native-svg");
+  let push!: (b: { seriesId: string; points: { x: number; y: number }[] }[]) => void;
+  const subscribe = (p: typeof push) => { push = p; return () => {}; };
+  const series = [{ id: "a", label: "A", data: [{ x: 1, y: 2 }, { x: 2, y: 3 }, { x: 3, y: 1 }] }];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><D3Chart type="line" title="T" label="T" stream={{ subscribe, maxPoints: 3 }} series={series} /></RefyProvider>); });
+  const view = tree.root.findAll((n) => typeof n.props.onLayout === "function")[0];
+  act(() => { view.props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+  const plot = () => hosts(tree, (p) => p.accessibilityRole === "adjustable" && p.accessibilityLabel === "T")[0];
+  act(() => { plot().props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  act(() => { plot().props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+  expect(plot().props.accessibilityValue.text.startsWith("2:")).toBe(true);
+  act(() => { push([{ seriesId: "a", points: [{ x: 4, y: 5 }] }]); });
+  expect(plot().props.accessibilityValue.text.startsWith("2:")).toBe(true);
+  act(() => { tree.unmount(); });
+  // 200 pontos sem stream; ligar o stream com maxPoints 300 mantém os 200.
+  const long = [{ id: "a", label: "A", data: Array.from({ length: 200 }, (_, i) => ({ x: i, y: i % 7 })) }];
+  act(() => { tree = create(<RefyProvider><D3Chart type="line" title="T" label="T" series={long} /></RefyProvider>); });
+  act(() => { tree.root.findAll((n) => typeof n.props.onLayout === "function")[0].props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+  act(() => { tree.update(<RefyProvider><D3Chart type="line" title="T" label="T" series={long} stream={{ subscribe, maxPoints: 300 }} /></RefyProvider>); });
+  expect(tree.root.findAllByType(Circle).filter((c) => c.props.r === 3)).toHaveLength(200);
+  // Desligar o stream leva junto o aviso do lote recusado.
+  act(() => { push([{ seriesId: "a", points: [{ x: 200, y: 1 }] }]); });
+  expect(tree.root.findAllByType(Circle).filter((c) => c.props.r === 3)).toHaveLength(201);
+  act(() => { push([{ seriesId: "x", points: [{ x: 500, y: 1 }] }]); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "alert").length).toBeGreaterThan(0);
+  act(() => { tree.update(<RefyProvider><D3Chart type="line" title="T" label="T" series={long} /></RefyProvider>); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "alert")).toHaveLength(0);
+  // Religar o stream começa da série inteira, sem o aviso velho.
+  act(() => { tree.update(<RefyProvider><D3Chart type="line" title="T" label="T" series={long} stream={{ subscribe, maxPoints: 300 }} /></RefyProvider>); });
+  expect(tree.root.findAllByType(Circle).filter((c) => c.props.r === 3)).toHaveLength(200);
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "alert")).toHaveLength(0);
+  act(() => { tree.unmount(); });
+  // Medidas de hora em hora num dia: o rótulo do X é o mesmo, e o leitor de tela ainda anda ponto a ponto.
+  const hourly = [{ id: "h", label: "H", data: [9, 10, 11].map((h, i) => ({ x: new Date(2026, 0, 5, h), y: (i + 1) * 10 })) }];
+  act(() => { tree = create(<RefyProvider><D3Chart type="line" title="T" label="T" stream={{ subscribe, maxPoints: 3 }} series={hourly} /></RefyProvider>); });
+  act(() => { tree.root.findAll((n) => typeof n.props.onLayout === "function")[0].props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+  const read: string[] = [];
+  for (let i = 0; i < 3; i++) {
+    act(() => { plot().props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+    read.push(plot().props.accessibilityValue.text.split(" ").at(-1));
+  }
+  expect(read).toEqual(["10", "20", "30"]);
+  act(() => { tree.unmount(); });
+  // Sem stream, duas folhas de mesmo nome no treemap continuam itens diferentes para o leitor de tela.
+  act(() => { tree = create(<RefyProvider><D3Chart type="treemap" title="M" label="M" root={{ id: "r", name: "R", children: [{ id: "a", name: "Igual", value: 3 }, { id: "b", name: "Igual", value: 2 }] }} /></RefyProvider>); });
+  act(() => { tree.root.findAll((n) => typeof n.props.onLayout === "function")[0].props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+  const map = () => hosts(tree, (p) => p.accessibilityRole === "adjustable" && p.accessibilityLabel === "M")[0];
+  const seen = new Set<string>();
+  for (let i = 0; i < 2; i++) {
+    act(() => { map().props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
+    seen.add(map().props.accessibilityValue.text);
+  }
+  expect(seen.size).toBe(2);
+  act(() => { tree.unmount(); });
+});
+
+test("D3Chart com legenda à direita: o gráfico guarda a largura, e faixa e tabela vão abaixo", () => {
+  const { D3Chart } = require("../src");
+  const flat = (style: unknown) => require("react-native").StyleSheet.flatten(style);
+  const series = [{ id: "a", label: "Receita recorrente mensal da operação inteira", data: [{ x: 1, y: 2 }, { x: 2, y: 3 }] }, { id: "b", label: "B", data: [{ x: 1, y: 1 }, { x: 2, y: 2 }] }];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><D3Chart type="line" title="T" label="T" brush legend={{ position: "right" }} series={series} /></RefyProvider>); });
+  const measure = () => tree.root.findAll((n) => typeof n.props.onLayout === "function")[0];
+  // A margem não cabe em 60: aparece o erro, e a medida segue montada para a largura seguinte.
+  act(() => { measure().props.onLayout({ nativeEvent: { layout: { width: 220, height: 300 } } }); });
+  act(() => { measure().props.onLayout({ nativeEvent: { layout: { width: 60, height: 300 } } }); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "alert").length).toBeGreaterThan(0);
+  // A legenda segue reservando a largura com o erro: se sumisse, a medida alternaria entre erro e gráfico.
+  expect(tree.root.findAll((n) => n.props.accessibilityLabel === "Séries de T").length).toBeGreaterThan(0);
+  act(() => { measure().props.onLayout({ nativeEvent: { layout: { width: 220, height: 300 } } }); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "alert")).toHaveLength(0);
+  // A legenda tem teto de largura, e a faixa e a tabela não ficam na fileira do gráfico.
+  const row = tree.root.findAll((n) => typeof n.type === "string" && flat(n.props.style)?.flexDirection === "row" && n.findAll((c) => c.props.accessibilityLabel === "Séries de T").length > 0).at(-1)!;
+  expect(row.findAll((c) => flat(c.props.style)?.maxWidth === "40%").length).toBeGreaterThan(0);
+  expect(row.findAll((c) => c.props.label === "Faixa visível")).toHaveLength(0);
+  expect(row.findAll((c) => c.props.title === "Ver dados de T")).toHaveLength(0);
+  act(() => { tree.unmount(); });
+});
+
+test("D3Chart de área recebe stream, preenche em gradiente e dá a tabela de dados com o rótulo pedido", () => {
+  const { D3Chart } = require("../src");
+  const { Path, LinearGradient, Circle } = require("react-native-svg");
+  let push!: (b: { seriesId: string; points: { x: number; y: number }[] }[]) => void;
+  const subscribe = (p: typeof push) => { push = p; return () => {}; };
+  const series = [{ id: "a", label: "A", data: [{ x: 1, y: 2 }, { x: 2, y: 3 }] }];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><D3Chart type="area" title="Vendas" label="Vendas" areaFill="gradient" dataTableLabel="Ver a tabela" stream={{ subscribe, maxPoints: 3 }} series={series} /></RefyProvider>); });
+  const view = tree.root.findAll((n) => typeof n.props.onLayout === "function")[0];
+  act(() => { view.props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+  expect(tree.root.findAllByType(LinearGradient)).toHaveLength(1);
+  expect(tree.root.findAllByType(Path).some((p) => String(p.props.fill).startsWith("url(#fill-"))).toBe(true);
+  expect(tree.root.findAll((n) => n.props.title === "Ver a tabela")).not.toHaveLength(0);
+  const marks = () => tree.root.findAllByType(Circle).filter((c) => c.props.r === 3).length;
+  expect(marks()).toBe(2);
+  act(() => { push([{ seriesId: "a", points: [{ x: 3, y: 4 }, { x: 4, y: 1 }] }]); });
+  expect(marks()).toBe(3);
+  act(() => { push([{ seriesId: "x", points: [{ x: 5, y: 1 }] }]); });
+  expect(tree.root.findAll((n) => typeof n.type === "string" && n.props.accessibilityRole === "alert").length).toBeGreaterThan(0);
+  act(() => { tree.unmount(); });
+});
+
+test("D3Chart aceita renderMark e renderOverlay com o SVG da web, em line e nas outras famílias", () => {
+  const { D3Chart } = require("../src");
+  const { Rect, Line: SvgLine } = require("react-native-svg");
+  const series = [{ id: "a", label: "A", data: [{ x: 1, y: 2 }, { x: 2, y: 3 }] }];
+  const mark = (m: { id: string; x?: number; y?: number }) => <rect key={m.id} data-mark={m.id} x={(m.x ?? 0) - 2} y={(m.y ?? 0) - 2} width={4} height={4} fill="currentColor" />;
+  const scales: string[] = [];
+  const overlay = (c: { left: number; width: number; right: number; top: number; scene: { xScale?: unknown; yScale?: unknown; xInvert?: unknown } }) => (scales.push([c.scene.xScale, c.scene.yScale, c.scene.xInvert].map((f) => typeof f).join()), <line data-overlay x1={c.left} x2={c.width - c.right} y1={c.top} y2={c.top} stroke="var(--ink-1)" strokeWidth={7} />);
+  for (const props of [{ type: "line", series }, { type: "scatter", series }]) {
+    let tree!: ReturnType<typeof create>;
+    act(() => { tree = create(<RefyProvider><D3Chart title="T" label="T" renderMark={mark} renderOverlay={overlay} {...props} /></RefyProvider>); });
+    const view = tree.root.findAll((n) => typeof n.props.onLayout === "function")[0];
+    act(() => { view.props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+    expect([props.type, tree.root.findAllByType(Rect).filter((r) => r.props.width === 4).length]).toEqual([props.type, 2]);
+    expect(tree.root.findAllByType(SvgLine).filter((l) => l.props.strokeWidth === 7).map((l) => l.props.stroke.startsWith("var("))).toEqual([false]);
+    // O overlay recebe as escalas da cena, como na web, para desenhar uma meta ou uma faixa no eixo.
+    expect([props.type, scales.at(-1)]).toEqual([props.type, "function,function,function"]);
+    act(() => { tree.unmount(); });
+  }
+});
+
+test("D3Chart com zoom e brush: botões, pinça e faixa do eixo X, como na web", () => {
+  const { D3Chart } = require("../src");
+  const { constrainViewport, visibleRange, windowViewport } = require("../src/chart/navigation");
+  const layout = { width: 360, height: 300, top: 24, right: 20, bottom: 42, left: 52 };
+  expect(constrainViewport({ k: 40, x: 500, y: 9 }, layout, "x", 16)).toEqual({ k: 16, x: 52 - 16 * 52, y: 0 });
+  expect(visibleRange(windowViewport([0.25, 0.75], layout, 16), layout).map((v: number) => +v.toFixed(3))).toEqual([0.25, 0.75]);
+  const series = [{ id: "a", label: "A", data: Array.from({ length: 10 }, (_, i) => ({ x: i, y: i % 3 })) }];
+  const views: { k: number }[] = [];
+  const picks: ({ range: number[]; items: { label: string }[] } | null)[] = [];
+  const selected: unknown[] = [];
+  for (const type of ["line", "scatter"]) {
+    views.length = 0; picks.length = 0; selected.length = 0;
+    let tree!: ReturnType<typeof create>;
+    act(() => { tree = create(<RefyProvider><D3Chart type={type} title="T" label="T" onSelect={(d: unknown) => selected.push(d)} zoom={{ onChange: (v: { k: number }) => views.push(v) }} brush={{ onChange: (p: { range: number[]; items: { label: string }[] } | null) => picks.push(p) }} series={series} /></RefyProvider>); });
+    const view = tree.root.findAll((n) => typeof n.props.onLayout === "function")[0];
+    act(() => { view.props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+    act(() => { hosts(tree, (p) => p.accessibilityLabel === "Aproximar")[0].props.onClick({}); });
+    expect([type, views.at(-1)?.k]).toEqual([type, 1.5]);
+    expect(picks.at(-1)?.range.length).toBe(2);
+    const plot = hosts(tree, (p) => p.accessibilityRole === "adjustable" && p.accessibilityLabel === "T")[0];
+    const touch = (x: number) => ({ locationX: x, locationY: 150 });
+    act(() => { plot.props.onResponderMove({ nativeEvent: { locationX: 200, locationY: 150, touches: [touch(150), touch(250)] } }); });
+    act(() => { plot.props.onResponderMove({ nativeEvent: { locationX: 200, locationY: 150, touches: [touch(100), touch(300)] } }); });
+    expect(views.at(-1)?.k).toBe(3);
+    // Soltar um dedo de cada vez: o último a sair chega sozinho no release e não pode selecionar.
+    act(() => { plot.props.onResponderMove({ nativeEvent: { locationX: 300, locationY: 150, touches: [touch(300)] } }); });
+    act(() => { plot.props.onResponderRelease({ nativeEvent: { locationX: 300, locationY: 150, changedTouches: [touch(300)] } }); });
+    expect([type, selected.length]).toEqual([type, 0]);
+    // Com zoom, a tabela continua com todos os dados, e uma nova pinça é aceita mesmo sem ponto à vista.
+    expect(tree.root.findAll((n) => n.props.title === "Ver dados de T").length).toBeGreaterThan(0);
+    expect(plot.props.onStartShouldSetResponder()).toBe(true);
+    // Um toque simples depois do gesto volta a selecionar.
+    act(() => { plot.props.onResponderGrant({ nativeEvent: { locationX: 200, locationY: 150 } }); });
+    act(() => { plot.props.onResponderRelease({ nativeEvent: { locationX: 200, locationY: 150, changedTouches: [touch(200)] } }); });
+    expect([type, selected.length]).toEqual([type, 1]);
+    // A faixa de 0% a 100% pelo Range devolve todos os pontos, inclusive os das duas pontas.
+    const range = tree.root.findAll((n) => n.props.label === "Faixa visível" && typeof n.props.onChange === "function")[0];
+    act(() => { range.props.onChange([20, 60]); });
+    act(() => { range.props.onChange([0, 100]); });
+    act(() => { range.props.onChange([10, 40]); });
+    // O eixo vai de 0 a 10 (domínio arredondado): 10% e 40% caem exatamente em 1 e 4, e as pontas entram.
+    expect([type, picks.at(-1)?.items.map((d) => d.label)]).toEqual([type, ["1", "2", "3", "4"]]);
+    act(() => { tree.root.findAll((n) => n.props.children === "Voltar ao todo" && typeof n.props.onPress === "function")[0]?.props.onPress(); });
+    expect(views.at(-1)?.k).toBe(1);
+    expect(picks.at(-1)).toBe(null);
+    act(() => { tree.unmount(); });
+  }
+  // Faixa de 20% a 30% num eixo de 0 a 1000: 199 e 301 ficam fora, mesmo com a folga do arredondamento.
+  for (const type of ["line", "scatter"]) {
+    picks.length = 0;
+    let tree!: ReturnType<typeof create>;
+    act(() => { tree = create(<RefyProvider><D3Chart type={type} title="F" label="F" brush={{ onChange: (p: { range: number[]; items: { label: string }[] } | null) => picks.push(p) }} series={[{ id: "a", label: "A", data: [0, 199, 301, 1000].map((x) => ({ x, y: 1 })) }]} /></RefyProvider>); });
+    act(() => { tree.root.findAll((n) => typeof n.props.onLayout === "function")[0].props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+    const range = tree.root.findAll((n) => n.props.label === "Faixa visível" && typeof n.props.onChange === "function")[0];
+    act(() => { range.props.onChange([20, 30]); });
+    expect([type, picks.at(-1)?.items]).toEqual([type, []]);
+    act(() => { tree.unmount(); });
+  }
+  // Hierarquia: o zoom move o espaço inteiro, e não há faixa do eixo X.
+  const { G } = require("react-native-svg");
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><D3Chart type="treemap" title="M" label="M" zoom brush root={{ id: "r", name: "R", children: [{ id: "a", name: "A", value: 3 }, { id: "b", name: "B", value: 2 }] }} /></RefyProvider>); });
+  const view = tree.root.findAll((n) => typeof n.props.onLayout === "function")[0];
+  act(() => { view.props.onLayout({ nativeEvent: { layout: { width: 360, height: 300 } } }); });
+  act(() => { hosts(tree, (p) => p.accessibilityLabel === "Aproximar")[0].props.onClick({}); });
+  expect(tree.root.findAllByType(G).some((g) => String(g.props.transform).includes("scale(1.5)"))).toBe(true);
+  expect(tree.root.findAll((n) => n.props.label === "Faixa visível")).toHaveLength(0);
+  act(() => { tree.unmount(); });
+});
+
+test("ColorField do celular: hexadecimal digitado, sliders e cores do tema, como na web", () => {
+  const { ColorField } = require("../src");
+  const { TextInput } = require("react-native");
+  const log: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><ColorField label="Marca" defaultValue="#2163ad" presets={["#ff0000", "xyz"]} onChange={(h: string) => log.push(h)} /></RefyProvider>); });
+  const input = () => tree.root.findByType(TextInput);
+  act(() => { input().props.onChangeText("0f0"); });
+  act(() => { input().props.onBlur({}); });
+  expect(log).toEqual(["#00ff00"]);
+  act(() => { input().props.onChangeText("nada"); });
+  act(() => { input().props.onSubmitEditing({ nativeEvent: { text: "nada" } }); });
+  expect(log).toEqual(["#00ff00"]);
+  expect(tree.root.findAll((n) => n.props.error === "Use uma cor hexadecimal, como #2163AD.").length).toBeGreaterThan(0);
+  act(() => { hosts(tree, (p) => p.accessibilityLabel === "Marca: #00FF00. Abrir o seletor de cor")[0].props.onClick({}); });
+  expect(hosts(tree, (p) => p.accessibilityLabel === "#FF0000")).toHaveLength(1);
+  act(() => { hosts(tree, (p) => p.accessibilityLabel === "#FF0000")[0].props.onClick({}); });
+  expect(log.at(-1)).toBe("#ff0000");
+  const hue = tree.root.findAll((n) => n.props.label === "Matiz" && typeof n.props.onChange === "function")[0];
+  act(() => { hue.props.onChange(120); });
+  expect(log.at(-1)).toBe("#00ff00");
+  // Sair do campo na mesma volta em que a última tecla chega ainda aplica o que foi digitado.
+  act(() => {
+    input().props.onChangeText("00f");
+    input().props.onBlur({});
+  });
+  expect(log.at(-1)).toBe("#0000ff");
+  act(() => { tree.unmount(); });
+  // Na aparência swatch, o gatilho ocupa a largura da coluna: a caixa do Popover estica com ele.
+  const { Popover } = require("../src");
+  const { ScrollView } = require("react-native");
+  act(() => { tree = create(<RefyProvider><ColorField label="Fundo" appearance="swatch" defaultValue="#2163ad" /></RefyProvider>); });
+  expect(tree.root.findByType(Popover).props.style).toEqual({ alignSelf: "stretch" });
+  // O painel rola: em tela baixa a luminosidade e as cores do tema continuam ao alcance.
+  act(() => { hosts(tree, (p) => p.accessibilityLabel === "Fundo: #2163AD. Abrir o seletor de cor")[0].props.onClick({}); });
+  expect(tree.root.findAllByType(ScrollView).length).toBeGreaterThan(0);
+  act(() => { tree.unmount(); });
 });
 
 test("Rating escolhe no toque, desmarca no segundo toque e lê fração na leitura", () => {
@@ -1724,6 +1981,13 @@ test("DataGrid com primeira coluna fixa não deixa a alça passar da grade", () 
   expect(log).toEqual([156]);
   for (let i = 0; i < 20; i++) act(() => { handle().props.onAccessibilityAction({ nativeEvent: { actionName: "increment" } }); });
   expect(log.at(-1)).toBe(256);
+  act(() => { grid.props.onLayout({ nativeEvent: { layout: { width: 240, height: 200, x: 0, y: 0 } } }); });
+  expect(handle().props.accessibilityValue.now).toBe(176);
+  act(() => { tree.unmount(); });
+  // Sem redimensionar à mão: column.width maior que a grade também cabe.
+  act(() => { tree = create(<RefyProvider><DataGrid label="Estoque" testID="grade" stickyFirstColumn resizableColumns getRowId={(r: { id: string }) => r.id} columns={[{ key: "a", header: "Nome", width: 256 }, { key: "b", header: "B" }]} rows={[{ id: "1", a: "Mesa", b: "x" }]} /></RefyProvider>); });
+  act(() => { tree.root.find((n) => typeof n.type === "string" && n.props.testID === "grade").props.onLayout({ nativeEvent: { layout: { width: 240, height: 200, x: 0, y: 0 } } }); });
+  expect(handle().props.accessibilityValue.now).toBe(176);
   act(() => { tree.unmount(); });
 });
 

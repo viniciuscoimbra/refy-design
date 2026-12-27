@@ -57,3 +57,19 @@ for (const width of [320, 390, 1440]) test(`SiteHeader sem logo mostra o nome do
   expect(homeBox!.x + homeBox!.width).toBeLessThanOrEqual(action!.x);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+// 1.37.0: num site novo, a Section depois do Hero não alinhava com o cabeçalho. Com width="content"
+// no Hero e nas Sections, o começo e o fim do conteúdo batem com o do SiteHeader.
+for (const width of [1440, 390]) test(`Hero e Section em content alinham com o SiteHeader em ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto(`/iframe.html?id=verification-page-margins--com-cabecalho&viewMode=story&globals=theme:refy;mode:light`);
+  await page.addStyleTag({ content: ".refy-canvas { padding: 0 !important; }" });
+  await expect(page.getByTestId("hero")).toBeVisible();
+  const inner = (testId: string | null) => page.evaluate((id) => {
+    const el = id ? document.querySelector(`[data-testid="${id}"]`)! : document.querySelector("header")!.firstElementChild!;
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    return [Math.round(r.left + parseFloat(s.paddingLeft)), Math.round(r.right - parseFloat(s.paddingRight))];
+  }, testId);
+  const header = await inner(null);
+  for (const id of ["hero", "workshop", "spaces"]) expect(await inner(id), id).toEqual(header);
+});

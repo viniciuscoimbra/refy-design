@@ -7,6 +7,8 @@ import { colorAt, finite, formatX, keyX, numericScale, resolveCurve, uniqueIds, 
 
 export interface LineMark {
   id: string;
+  /** Série mais o X original: não muda quando a janela do stream anda e o índice do ponto troca. */
+  key: string;
   datum: ChartDatum;
   color: string;
   x: number;
@@ -20,6 +22,7 @@ export interface LineScene {
   yTicks: { value: number; at: number; text: string }[];
   error?: string;
   xScale?: (value: ChartX) => number;
+  xInvert?: (pixel: number) => ChartX;
   yScale?: (value: number) => number;
 }
 
@@ -72,7 +75,7 @@ export function lineScene(props: D3ChartProps, layout: ChartLayout, hidden: stri
     paths.push({ id: `${s.id}-line`, kind: "line", color, d: line<(typeof points)[number]>().x((v) => x.at(v.p.x)).y((v) => y(v.hi)).curve(curve)(points) ?? "" });
     points.forEach(({ p, i, hi }) => {
       const datum = row(`${s.id}-${i}`, formatX(p.x, props.locale), { [d3Chart.series]: s.label, [d3Chart.value]: p.y, ...(p.size === undefined ? {} : { [d3Chart.size]: p.size }) }, s.id);
-      marks.push({ id: datum.id, datum, color, x: x.at(p.x), y: y(hi) });
+      marks.push({ id: datum.id, key: `${s.id}\u0000${keyX(p.x)}`, datum, color, x: x.at(p.x), y: y(hi) });
     });
   });
   const yValues = (yAxis?.tickValues ?? y.ticks(yAxis?.tickCount ?? 4)).map(Number);
@@ -83,6 +86,7 @@ export function lineScene(props: D3ChartProps, layout: ChartLayout, hidden: stri
     xTicks: x.ticks.map((value) => ({ value, at: x.at(value), text: props.xAxis?.format?.(value) ?? String(formatX(value, props.locale)) })),
     yTicks: yValues.map((value) => ({ value, at: y(value), text: yAxis?.format?.(value) ?? String(formatX(value, props.locale)) })),
     xScale: x.at,
+    xInvert: x.invert,
     yScale: y,
   };
 }

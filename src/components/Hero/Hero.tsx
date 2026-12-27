@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import type { SectionWidth } from "../Section/Section";
 import styles from "./Hero.module.css";
 
 /** Props for the Hero first fold. */
@@ -19,6 +20,8 @@ export interface HeroProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   children?: ReactNode;
   /** Gives View Transition names to the parts, so the theme switch animates each one. */
   transitionNames?: boolean;
+  /** Page width, the same as Section: `content` (`--section-width-content`) and `wide` (`--section-width-wide`) center the hero with side padding, so its text lines up with a SiteHeader and the Sections below; `full` goes edge to edge. Default `auto` takes the parent's width. Under a SiteHeader, use `content` here and on the Sections. */
+  width?: SectionWidth;
 }
 
 /**
@@ -27,11 +30,11 @@ export interface HeroProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
  * frase de apoio e posição das ações. Trocar o arquivo de tema troca o arranjo.
  */
 export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
-  { title, accent, lead, actions, top, children, transitionNames = false, className, ...rest },
+  { title, accent, lead, actions, top, children, transitionNames = false, width = "auto", className, ...rest },
   ref,
 ) {
   return (
-    <section ref={ref} className={cn(styles.hero, transitionNames && styles.named, className)} {...rest}>
+    <section ref={ref} className={cn(styles.hero, width !== "auto" && styles[`width-${width}`], transitionNames && styles.named, className)} {...rest}>
       <div className={styles.fold}>
         {top && <div className={styles.top} data-hero-part="">{top}</div>}
         <h1 className={styles.title} data-hero-part="">

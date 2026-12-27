@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Avatar, Badge, Button, Callout, PageHeader, PropertyMedia, VisitSchedulePicker } from "../index";
+import { Avatar, Badge, Button, Callout, PageHeader, PropertyMedia, VisitSchedulePicker, useCurrency, useLocale } from "../index";
 import type { VisitAvailability } from "../index";
 import { photos } from "./photos";
 import styles from "./VisitBlock.module.css";
@@ -13,6 +13,9 @@ const gallery = [
 const busy: VisitAvailability = { "2026-11-12": ["09:00", "09:30", "14:00"], "2026-11-13": ["10:00", "10:30"] };
 
 export function VisitBlock() {
+  const locale = useLocale();
+  const currency = useCurrency();
+  const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
   const [times, setTimes] = useState<VisitAvailability>({ "2026-11-12": ["18:00", "18:30"], "2026-11-14": ["10:00", "10:30", "11:00"] });
   const [sent, setSent] = useState(false);
   const days = Object.entries(times).filter(([, slots]) => slots.length).sort(([a], [b]) => a.localeCompare(b));
@@ -38,7 +41,7 @@ export function VisitBlock() {
               <Badge tone="success">Pets allowed</Badge>
               <h2>Back-facing, no noise</h2>
               <p>Rua Cardoso de Almeida, Perdizes · 2 bedrooms · 72 m²</p>
-              <strong>R$ 3.100 <span>/mo</span></strong>
+              <strong>{money(3100)} <span>/mo</span></strong>
             </div>
           </article>
           <section className={styles.summary} aria-label="Times summary">

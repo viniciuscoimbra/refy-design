@@ -274,6 +274,33 @@ test("fonte e tamanho na página ficam com o tema, mesmo com token", async () =>
   }
 });
 
+test("sob SiteHeader, Hero e Section de topo sem width recebem aviso; aninhada ou com width não", async () => {
+  // Defeito da 1.37.0: num site montado pela IA, a Section depois do Hero não alinhava com o cabeçalho.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-page-width-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "page.tsx"), [
+      'import { SiteHeader, Hero, Section, Card, SectionHeader } from "@refy-design/web";',
+      "export const Page = () => (<>",
+      '<SiteHeader homeLabel="Casa" links={[]} />',
+      '<main><Hero title="Oficina" lead="Móveis feitos à mão." />',
+      '<Section layout="stacked"><SectionHeader title="Peças" /><Card><Section layout="stacked"><SectionHeader title="Dentro" /></Section></Card></Section>',
+      '<Section layout="stacked" width="content"><SectionHeader title="Certo" /></Section></main>',
+      "</>);",
+    ].join("\n"));
+    const report = await inspectFiles(temp, ["page.tsx"], catalog);
+    const width = report.findings.filter((finding) => finding.rule === "page-width-unset");
+    assert.deepEqual(width.map((finding) => `${finding.line}:${finding.severity}`), ["4:warning", "5:warning"]);
+    writeFileSync(join(temp, "page.tsx"), 'import { Hero } from "@refy-design/web";\nexport const Page = () => <Hero title="Sem cabeçalho" />;');
+    const alone = await inspectFiles(temp, ["page.tsx"], catalog);
+    assert.equal(alone.findings.filter((finding) => finding.rule === "page-width-unset").length, 0);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
 test("título de página vem do Hero ou do PageHeader, nunca de h1 solto", async () => {
   // Defeito que escapou (benchmark de 24/12): 3 rodadas do mesmo pedido abriram a página de agendamento com SectionHeader, PageHeader e h1 solto, e o título saiu com 21, 30 e 28 px.
   const temp = mkdtempSync(join(tmpdir(), "refy-agent-page-title-"));

@@ -3,7 +3,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "re
 import type { KeyboardEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { CalendarDayInfo, DateRange, FilterBarItem } from "../index";
-import { Button, Calendar, Checkbox, D3Chart, Drawer, EntityCard, FilterBar, Range, Segmented, useLocale } from "../index";
+import { Button, Calendar, Checkbox, D3Chart, Drawer, EntityCard, FilterBar, Range, Segmented, useCurrency, useLocale } from "../index";
 import { neighborhoodFeatureCollection } from "./neighborhoods.geojson";
 import { photos } from "./photos";
 import styles from "./StaySearchBlock.module.css";
@@ -38,7 +38,7 @@ interface Stay {
   entire: boolean;
   place: string;
   bedrooms: number;
-  /** Price of a weeknight, in BRL. */
+  /** Price of a weeknight, in the page currency. */
   base: number;
   rating: number;
   reviews: number;
@@ -123,9 +123,10 @@ function PinLayer({ label, children }: { label: string; children: ReactNode }) {
 }
 
 export function StaySearchBlock() {
+  const currency = useCurrency();
   const locale = useLocale();
   const money = useMemo(() => {
-    const format = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const format = new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 });
     return (value: number) => format.format(value);
   }, [locale]);
   const dayMonth = useMemo(() => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }), [locale]);

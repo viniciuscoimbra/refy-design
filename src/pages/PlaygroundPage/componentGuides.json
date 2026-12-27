@@ -189,5 +189,8 @@
   "Truncate": "Long text cut to a few lines with \"Show more\" and \"Show less\", as in Airbnb and GitHub; the button only appears when the text really overflows.",
   "PasswordInput": "Password field with a show and hide button that keeps the focus, a Caps Lock warning and, when creating a password, a strength meter and a list of requirements.",
   "TagsInput": "Field where typed text becomes tags with Enter, comma or Tab, as in GitHub and Linear: paste a list, remove with Backspace, limit, check each tag and offer suggestions.",
-  "Masonry": "Wall of columns with items of different heights, as in Pinterest: columns follow the width, reading and focus keep the item order, and more items can load at the end."
+  "Masonry": "Wall of columns with items of different heights, as in Pinterest: columns follow the width, reading and focus keep the item order, and more items can load at the end.",
+  "Money": "Amount of money in tabular figures, written by Intl in the page language and currency, with the currency at a short gap and tight separators.",
+  "LevelMeter": "Meter in discrete, labeled steps, with the steps up to the current level lit, for a short ordered scale such as priority or difficulty.",
+  "MediaRail": "Horizontal rail of media cards (square media, title, supporting line and detail) that scrolls sideways, with a faded exit edge."
 }

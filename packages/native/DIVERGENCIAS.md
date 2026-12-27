@@ -153,6 +153,8 @@ A régua de paridade (`scripts/native-parity.mjs`) separa da dívida o que difer
 
 **HelpField.** Sem hover: o ícone abre a ajuda num Popover no toque. O texto de ajuda vai para o `accessibilityHint` do campo. `htmlFor` fica só na web.
 
+**ColorField.** Mesmas props da web. A amostra abre o seletor num Popover, com matiz, saturação e luminosidade em Sliders e as cores do tema como atalhos; o hexadecimal digitado vale ao sair do campo ou no ↵ do teclado. `name` é do formulário do HTML e fica só na web.
+
 **Combobox.** A lista abre dentro do contorno do campo, como na web, e fecha ao escolher ou quando o campo perde o foco. Sem navegação por setas nem a tecla ↵ na linha ativa: no toque cada sugestão é um alvo de 44 pt. O campo usa o papel `search` do sistema: o papel `combobox` do RN vira um botão no iOS e o leitor de tela deixaria de oferecer digitação. Filtro e seções (`comboboxSections`) iguais aos da web.
 
 **Multiselect.** Mesma conta da web para os chips que cabem e o "+N" (`visibleChipCount`), com a largura do contador medida uma vez. Backspace no campo vazio tira o último chip. No modo `overlay` a lista abre numa camada ancorada (Modal), então o teclado fecha enquanto ela está aberta. O campo é um texto comum com dica para o leitor de tela, pelo mesmo motivo do Combobox.
@@ -221,10 +223,7 @@ A régua de paridade (`scripts/native-parity.mjs`) separa da dívida o que difer
 
 **ChartLegend.** Item desligado anuncia "não selecionado" no lugar de `aria-pressed="false"`.
 
-**D3Chart.** Todas as famílias da web. `line` e `area` usam a cena nativa (`src/chart/scene.ts`, comparada com a web em cinco casos). As demais (barra, dispersão, bolha, histograma, boxplot, candlestick, mapa de calor, pizza, rosca, barra radial, medidor, radar, treemap, pack, árvore, cluster, partição, sunburst, rede, acorde, sankey e mapa) usam cópia fiel das cenas da web em `src/chart/d3/`: `parity.test.tsx` falha se a cópia divergir da web numa linha que seja, fora o import das classes. `src/chart/d3/svg.tsx` traduz o SVG do DOM para react-native-svg e aplica as classes do D3Chart.module.css com os tokens do tema. Ficam de fora:
-
-- `zoom`, `brush` e `stream`. O tipo nativo não aceita essas props: uma tela que as passa na web precisa tirá-las no nativo, e o TypeScript avisa;
-- `renderMark` e `renderOverlay`, que desenham SVG do DOM.
+**D3Chart.** Todas as famílias da web. `line` e `area` usam a cena nativa (`src/chart/scene.ts`, comparada com a web em cinco casos). As demais (barra, dispersão, bolha, histograma, boxplot, candlestick, mapa de calor, pizza, rosca, barra radial, medidor, radar, treemap, pack, árvore, cluster, partição, sunburst, rede, acorde, sankey e mapa) usam cópia fiel das cenas da web em `src/chart/d3/`: `parity.test.tsx` falha se a cópia divergir da web numa linha que seja, fora o import das classes. `src/chart/d3/svg.tsx` traduz o SVG do DOM para react-native-svg e aplica as classes do D3Chart.module.css com os tokens do tema, e é por ele que `renderMark` e `renderOverlay` desenham o mesmo SVG (`<circle>`, `<path>`) nas duas plataformas. `stream` usa a cópia fiel do `useChartStream` da web. `zoom` usa a conta do `useChartNavigation` sem DOM (`src/chart/navigation.tsx`): no lugar da roda do mouse e do arrasto, botões Aproximar, Afastar, Anterior e Próxima e a pinça com dois dedos; o gesto que teve pinça não seleciona ponto. `brush` é o mesmo intervalo de dois controles que a web mostra abaixo do gráfico, sem a faixa arrastável em SVG.
 
 No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com leitor de tela, o gráfico é `adjustable`: deslizar para cima ou para baixo anda item a item e lê o valor; tocar duas vezes seleciona. A tabela "Ver dados de" abre num Collapsible nas famílias novas; `dataTable="screen-reader"` não mostra a tabela, porque o nativo não tem tabela só para leitor de tela.
 
@@ -355,6 +354,12 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 **VideoCall.** Não recebe `MediaStream`: cada pessoa vem com `video`, o nó pronto do SDK da chamada. O app cuida de câmera, microfone e permissões; o componente só desenha a tela e chama os botões.
 
 **Stack.** Mesmas props e a mesma escala de espaço (`--space-1` a `--space-8`). Sem `as`: no app não há `ul`, `nav` nem `section`, só `View`. No React Native um filho não encolhe por padrão (`flexShrink: 0`, na web é 1): numa linha horizontal, texto longo pede `flexShrink: 1` no próprio filho, senão passa da borda. Texto solto precisa vir dentro de `<Text>`, como em todo `View`.
+
+**Money.** Mesmas props. Sem `LocaleProvider` no app, o idioma padrão é o do aparelho; a moeda sai da mesma tabela da web (`pure/currencyOf.ts`, cópia idêntica de `src/lib/currencyOf.ts`). O espaço entre moeda e número é um espaço fino; o aperto da vírgula (`--money-punct-tighten`) não existe, porque `Text` não tem margem negativa por trecho.
+
+**LevelMeter.** Mesmas props e as mesmas faixas. O leitor de tela lê como barra de progresso (`progressbar`) com o nome do nível em `accessibilityValue.text`: o React Native não tem o papel `meter`.
+
+**MediaRail.** Mesmas props, com `onItemPress` para navegar no app. Sem ele, o cartão com `href` abre o endereço pelo `Linking`. A borda esmaecida da web fica de fora: a rolagem de lado já mostra que há mais cartões, e a máscara pediria uma dependência nativa.
 
 ## Só na web
 

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Button, Callout, NumberInput, PageHeader, PaymentCardInput, QRCode, Segmented, ToastRegion, useLocale } from "../index";
+import { Button, Callout, NumberInput, PageHeader, PaymentCardInput, QRCode, Segmented, ToastRegion, useCurrency, useLocale } from "../index";
 import type { PaymentCardValue, ToastData } from "../index";
 import styles from "./CheckoutBlock.module.css";
 
@@ -17,7 +17,7 @@ interface Line {
   id: string;
   name: string;
   detail: string;
-  /** Unit price in reais, formatted in the page locale. */
+  /** Unit price in the page currency, formatted in the page locale. */
   price: number;
 }
 
@@ -55,11 +55,24 @@ const pixCode = (amount: number) => {
   return body + crc16(body);
 };
 
-export function CheckoutBlock() {
-  // Prices are in reais; Intl writes them the way the page's language does.
-  const money = new Intl.NumberFormat(useLocale(), { style: "currency", currency: "BRL" });
+export type CheckoutMethod = "card" | "wallet" | "pix";
+
+export interface CheckoutBlockProps {
+  /** Payment methods, in order. Default: card and Pix when the page pays in reais (pt-BR); card and wallet elsewhere. */
+  methods?: CheckoutMethod[];
+}
+
+const methodLabel: Record<CheckoutMethod, string> = { card: "Card", wallet: "Wallet", pix: "Pix" };
+
+export function CheckoutBlock({ methods }: CheckoutBlockProps = {}) {
+  // The currency follows the page language (USD in en, EUR in es, BRL in pt-BR); Intl writes the amounts.
+  const currency = useCurrency();
+  const money = new Intl.NumberFormat(useLocale(), { style: "currency", currency });
+  // Pix only exists in Brazil: it shows up by default only when the page pays in reais.
+  const offered = methods?.length ? methods : currency === "BRL" ? (["card", "pix"] as CheckoutMethod[]) : (["card", "wallet"] as CheckoutMethod[]);
   const [quantities, setQuantities] = useState<Record<string, number>>({ throw: 1, mug: 2, candle: 1 });
-  const [method, setMethod] = useState("card");
+  const [chosen, setMethod] = useState<string>(offered[0]);
+  const method = offered.includes(chosen as CheckoutMethod) ? chosen : offered[0];
   const [card, setCard] = useState<PaymentCardValue | null>(null);
   const [paid, setPaid] = useState<{ amount: number; method: string } | null>(null);
   const [toasts, setToasts] = useState<ToastData[]>([]);
@@ -70,7 +83,7 @@ export function CheckoutBlock() {
   const subtotal = lines.reduce((sum, line) => sum + line.price * (quantities[line.id] ?? 0), 0);
   const total = subtotal + SHIPPING;
   const pix = pixCode(total);
-  const ready = method === "pix" || Boolean(card?.complete);
+  const ready = method !== "card" || Boolean(card?.complete);
 
   const copy = async () => {
     try {
@@ -101,7 +114,7 @@ export function CheckoutBlock() {
             <div className={styles.done}>
               <span className={styles.doneIcon}>{checkIcon}</span>
               <h2 id="checkout-payment" ref={doneRef} tabIndex={-1}>Payment confirmed</h2>
-              <p>{paid.method === "pix" ? `${money.format(paid.amount)} paid with Pix.` : `${money.format(paid.amount)} paid by card.`}</p>
+              <p>{paid.method === "pix" ? `${money.format(paid.amount)} paid with Pix.` : paid.method === "wallet" ? `${money.format(paid.amount)} paid with the wallet.` : `${money.format(paid.amount)} paid by card.`}</p>
               <p className={styles.muted}>A receipt is on its way to your email. In this demo nothing was charged.</p>
               <Button variant="secondary" onClick={back}>Back to checkout</Button>
             </div>
@@ -112,10 +125,7 @@ export function CheckoutBlock() {
                 label="Payment method"
                 value={method}
                 onChange={setMethod}
-                options={[
-                  { value: "card", label: "Card" },
-                  { value: "pix", label: "Pix" },
-                ]}
+                options={offered.map((value) => ({ value, label: methodLabel[value] }))}
               />
               {/* Both panels stay mounted, so switching back keeps what was typed in the card. */}
               <div className={styles.panel} hidden={method !== "card"}>
@@ -125,6 +135,12 @@ export function CheckoutBlock() {
                   hint="Test card: 4242 4242 4242 4242, any future date, any 3 digits."
                 />
               </div>
+              {offered.includes("wallet") && (
+                <div className={styles.panel} hidden={method !== "wallet"}>
+                  <p className={styles.muted}>Pay with the wallet saved on this device. You confirm it on your phone or watch, and the card number is not shared with the store.</p>
+                </div>
+              )}
+              {offered.includes("pix") && (
               <div className={styles.panel} hidden={method !== "pix"}>
                 <div className={styles.pix}>
                   <QRCode
@@ -141,6 +157,7 @@ export function CheckoutBlock() {
                   </div>
                 </div>
               </div>
+              )}
               <Button variant="primary" size="lg" block leadingIcon={lockIcon} disabled={!ready} onClick={pay}>
                 {method === "pix" ? "I've paid" : `Pay ${money.format(total)}`}
               </Button>

@@ -1,0 +1,9 @@
+{
+  "family": "MediaRail",
+  "prompts": [
+    "A store home page with a hero and two rails of products: Recently viewed and Picked for you.",
+    "A music app home screen with three rails of playlists, each card with cover, name and number of songs.",
+    "A rentals search page with a rail of homes near you above the full list of results."
+  ],
+  "runs": []
+}

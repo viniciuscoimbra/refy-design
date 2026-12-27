@@ -23,7 +23,7 @@ export type { ToastTone, ToastData, ToastCoreProps, ToastRegionCoreProps } from 
 export type { OAuthProvider, OAuthButtonCoreProps } from "./oauth-button";
 export type { ChipTone, ChipSelectionMode, ChipCoreProps, ChipGroupMode, ChipGroupCoreProps } from "./chip";
 export type { IconButtonVariant, IconButtonSize, IconButtonCoreProps } from "./icon-button";
-export type { AvatarSize, AvatarShape, AvatarCoreProps } from "./avatar";
+export type { AvatarSize, AvatarShape, AvatarTone, AvatarCoreProps } from "./avatar";
 export type { FabSize, FabVariant, FabPlacement, FabCoreProps } from "./fab";
 export type { DividerOrientation, DividerSpacing, DividerCoreProps } from "./divider";
 export type { SkeletonCoreProps } from "./skeleton";
@@ -53,6 +53,7 @@ export type {
   PopoverSide, PopoverAlign, PopoverCoreProps, TooltipCoreProps, MenuEntry, MenuCoreProps, ContextMenuCoreProps,
   SnackbarCoreProps, SplitButtonOption, SplitButtonVariant, SplitButtonCoreProps, FabMenuAction, FabMenuCoreProps,
 } from "./overlay";
+export type { ColorFieldCoreProps } from "./color-field";
 export type { CalendarMode, DateRange, CalendarDayInfo, CalendarDayTone, CalendarCoreProps, DatePickerCoreProps } from "./calendar";
 export type { TimePickerSize, TimeZoneOption, TimePickerCoreProps } from "./time-picker";
 export type { PhoneCountry, PhoneInputCoreProps, PostalCodeAddress, PostalCodeInputCoreProps, HelpFieldCoreProps } from "./form-fields";
@@ -117,3 +118,6 @@ export type { VideoCallState, VideoCallParticipantBase, VideoCallCoreProps } fro
 export type { FloatingPanelPosition, FloatingPanelSize, FloatingPanelPlacement, FloatingPanelCoreProps } from "./floating-panel";
 export type { TicketPlace, TicketHeader, TicketField, TicketTime, TicketBadge, TicketCodeType, TicketCode, TicketStatus, TicketVariant, TicketAction, TicketCoreProps } from "./ticket";
 export type { ReferenceRangeStatus, ReferenceRangeCoreProps } from "./reference-range";
+export type { MoneyCoreProps } from "./money";
+export type { LevelMeterCoreProps } from "./level-meter";
+export type { MediaRailItem, MediaRailCoreProps } from "./media-rail";

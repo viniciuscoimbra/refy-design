@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ActivityTimeline, Badge, Button, Callout, Item, PageHeader, WizardStepper } from "../index";
+import { ActivityTimeline, Badge, Button, Callout, Item, PageHeader, WizardStepper, useCurrency, useLocale } from "../index";
 import type { ActivityEvent } from "../index";
 import { photos } from "./photos";
 import styles from "./OrderBlock.module.css";
@@ -26,9 +26,11 @@ const items = [
   { id: "mug", name: "Mug", detail: "White porcelain, 300 ml · 2 units", price: 98, photo: photos.shopMug },
   { id: "teapot", name: "Cast iron teapot", detail: "Cast iron, 800 ml", price: 189, photo: photos.shopTeapot },
 ];
-const brl = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 export function OrderBlock() {
+  const locale = useLocale();
+  const currency = useCurrency();
+  const brl = (value: number) => value.toLocaleString(locale, { style: "currency", currency });
   const [notify, setNotify] = useState(false);
   const total = items.reduce((sum, item) => sum + item.price, 0);
   return (

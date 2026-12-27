@@ -34,6 +34,8 @@ export const CONTRAST_PAIRS = [
   ["--good-ink", "--good-soft", 4.5], ["--on-good", "--good", 4.5], ["--good", "--surface", 3],
   ["--critical-ink", "--critical-soft", 4.5], ["--on-critical", "--critical", 4.5],
   ["--info-ink", "--info-soft", 4.5], ["--on-info", "--info", 4.5],
+  // Avatar tone="weak" (web e celular): iniciais em --weak-ink sobre --weak-soft.
+  ["--weak-ink", "--weak-soft", 4.5], ["--ink-2", "--surface-2", 4.5],
   ["--brand-mark", "--bg", 3],
   ["--code-syntax-string", "--code-surface", 4.5], ["--brand-on-primary-container", "--brand-primary-container", 3],
   // Button pinta --on-primary sobre --primary-hover.

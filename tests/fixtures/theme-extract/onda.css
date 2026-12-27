@@ -1,0 +1,18 @@
+:root{--ink:#0f2a3d;--sea:#0e6e8c;--foam:#f4efe6;--sand:#e8d9bf;--coral:#e4572e}
+body{margin:0;background:var(--foam);color:var(--ink);font-family:"Manrope",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 56px}
+header b{font-family:"Space Grotesk",sans-serif;font-size:26px;letter-spacing:-.02em;color:var(--sea)}
+nav a{margin-left:28px;color:var(--ink);text-decoration:none;font-weight:600}
+.cta{background:var(--sea);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;border:0}
+.hero{padding:60px 56px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-family:"Space Grotesk",sans-serif;font-size:84px;line-height:.95;letter-spacing:-.04em;margin:0 0 20px}
+h1 em{font-style:normal;color:var(--coral)}
+p{font-size:20px;line-height:1.5;color:#3d5567}
+.wave{height:420px;border-radius:28px;background:linear-gradient(180deg,#7cc3d6 0%,#0e6e8c 60%,#0f2a3d 100%);position:relative;overflow:hidden}
+.wave:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:160px;border-radius:50%;background:var(--sand)}
+.row{display:flex;gap:14px;margin-top:28px}
+.ghost{border:2px solid var(--ink);background:transparent;color:var(--ink);padding:10px 20px;border-radius:999px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 56px 60px}
+.card{background:#fff;border-radius:22px;padding:26px;border:1px solid var(--sand)}
+.card h3{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:0 0 6px}
+.tag{display:inline-block;background:var(--sand);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}

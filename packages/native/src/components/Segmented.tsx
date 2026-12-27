@@ -18,7 +18,7 @@ export interface SegmentedProps extends SegmentedCoreProps, Omit<ViewProps, "chi
  * Seleção única em pílula. Semântica de radiogroup; cada segmento é radio. Sem tooltip no
  * toque: em iconOnly o rótulo textual vira só o nome acessível.
  */
-export function Segmented({ options, value, defaultValue, onChange, label, disabled = false, sliding: slidingProp = false, iconOnly = false, style, ...rest }: SegmentedProps) {
+export function Segmented({ options, value, defaultValue, onChange, label, disabled = false, sliding: slidingProp = false, iconOnly = false, block = false, style, ...rest }: SegmentedProps) {
   // Vidro (web: Segmented.tsx): a seleção é uma lente de vidro que viaja; sempre deslizante.
   const glass = useMaterial() === "glass";
   const sliding = slidingProp || glass;
@@ -134,14 +134,14 @@ export function Segmented({ options, value, defaultValue, onChange, label, disab
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
       {...rest}
-      style={[{ alignSelf: "flex-start", maxWidth: "100%", opacity: disabled ? 0.55 : 1, padding: t.pick<number>("--segmented-padding", 3), backgroundColor: t.pick<string>("--segmented-background", "--surface-2", "--surface-container-low"), borderWidth: t.pick<number>("--segmented-border-width", "--control-border-width", 1), borderColor: t.pick<string>("--line", "--surface-container-high"), borderRadius: groupRadius }, style]}
+      style={[{ alignSelf: block ? "stretch" : "flex-start", maxWidth: "100%", opacity: disabled ? 0.55 : 1, padding: t.pick<number>("--segmented-padding", 3), backgroundColor: t.pick<string>("--segmented-background", "--surface-2", "--surface-container-low"), borderWidth: t.pick<number>("--segmented-border-width", "--control-border-width", 1), borderColor: t.pick<string>("--line", "--surface-container-high"), borderRadius: groupRadius }, style]}
     >
       {/* A lente fica fora da rolagem: a ScrollView recorta, e a sombra e a borda da lente saíam
           em tracinhos colados à pílula (iPhone, 10/12). Como na web, parada ela é o destaque liso
           por baixo dos rótulos; andando, é vidro por cima deles, e o rótulo sob ela é o da foto
           dobrado (por baixo, o texto saía duas vezes: "Listaa"). */}
       {glass && active && layerAt("flat")}
-      <ScrollView horizontal style={{ flexGrow: 0 }} scrollEventThrottle={16} onScroll={glass ? (e) => setScrollX(e.nativeEvent.contentOffset.x) : undefined} showsHorizontalScrollIndicator={false} scrollEnabled={!iconOnly} contentContainerStyle={{ gap: t.pick<number>("--segmented-gap", 2) }}>
+      <ScrollView horizontal style={{ flexGrow: block ? 1 : 0 }} scrollEventThrottle={16} onScroll={glass ? (e) => setScrollX(e.nativeEvent.contentOffset.x) : undefined} showsHorizontalScrollIndicator={false} scrollEnabled={!iconOnly && !block} contentContainerStyle={{ gap: t.pick<number>("--segmented-gap", 2), flexGrow: block ? 1 : undefined }}>
         {!glass && sliding && active && (
           <Animated.View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: w, transform: [{ translateX: x }], borderRadius: groupRadius, backgroundColor: activeBg, boxShadow: elev || undefined }} />
         )}
@@ -174,7 +174,8 @@ export function Segmented({ options, value, defaultValue, onChange, label, disab
                 justifyContent: "center",
                 gap: 6,
                 ...pad,
-                width: compact ? height : undefined,
+                width: compact && !block ? height : undefined,
+                flex: block ? 1 : undefined,
                 height,
                 borderRadius: groupRadius,
                 opacity: option.disabled && !disabled ? 0.45 : 1,

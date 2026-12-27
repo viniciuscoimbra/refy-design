@@ -73,6 +73,13 @@
           "description": "Gives View Transition names to the parts, so the theme switch animates each one."
         },
         {
+          "name": "width",
+          "defaultValue": "\"auto\"",
+          "type": "SectionWidth | undefined",
+          "required": false,
+          "description": "Page width, the same as Section: `content` (`--section-width-content`) and `wide` (`--section-width-wide`) center the hero with side padding, so its text lines up with a SiteHeader and the Sections below; `full` goes edge to edge. Default `auto` takes the parent's width. Under a SiteHeader, use `content` here and on the Sections."
+        },
+        {
           "name": "className",
           "type": "string | undefined",
           "required": false,
@@ -129,7 +136,17 @@
       ]
     }
   ],
-  "types": [],
+  "types": [
+    {
+      "name": "SectionWidth",
+      "values": [
+        "\"auto\"",
+        "\"content\"",
+        "\"wide\"",
+        "\"full\""
+      ]
+    }
+  ],
   "examples": [
     {
       "id": "Playground",
@@ -178,8 +195,12 @@
       "fallback": "var(--ink-1)"
     },
     {
+      "name": "--hero-lead-font",
+      "fallback": "var(--font-body)"
+    },
+    {
       "name": "--hero-lead-leading",
-      "fallback": "1.25"
+      "fallback": "1.5"
     },
     {
       "name": "--hero-lead-margin",
@@ -187,15 +208,15 @@
     },
     {
       "name": "--hero-lead-size",
-      "fallback": "clamp(22px, 2.5vw, 36px)"
+      "fallback": "var(--type-body-lead-size, 20px)"
     },
     {
       "name": "--hero-lead-tracking",
-      "fallback": "-0.04em"
+      "fallback": "normal"
     },
     {
       "name": "--hero-lead-weight",
-      "fallback": "500"
+      "fallback": "400"
     },
     {
       "name": "--hero-media-gap",

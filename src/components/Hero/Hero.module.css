@@ -5,6 +5,16 @@
   box-sizing: border-box;
   padding-inline: clamp(0px, (100% - 100vw + 20px) * 999, var(--section-padding-inline, var(--space-4, 16px)));
 }
+/* Largura de página, a mesma da Section: o texto do Hero alinha com o SiteHeader e as seções abaixo. */
+.width-content,
+.width-wide {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--section-padding-inline, var(--space-4, 16px));
+}
+.width-content { max-width: var(--section-width-content, 72rem); }
+.width-wide { max-width: var(--section-width-wide, 90rem); }
+.width-full { width: 100%; max-width: none; }
 .fold {
   display: grid;
   grid-template-columns: var(--hero-columns, minmax(0, 1fr));
@@ -39,8 +49,10 @@
   grid-area: lead;
   margin: var(--hero-lead-margin, 4px 0 0);
   color: var(--hero-lead-color, var(--ink-1));
-  font: var(--hero-lead-weight, 500) var(--hero-lead-size, clamp(22px, 2.5vw, 36px)) / var(--hero-lead-leading, 1.25) var(--font-heading);
-  letter-spacing: var(--hero-lead-tracking, -0.04em);
+  /* O lead é texto corrido: fonte de corpo no tamanho de lead do tema. Quem quer o lead em fonte de
+     título (como o site do refy) liga --hero-lead-font e --hero-lead-size no tema. */
+  font: var(--hero-lead-weight, 400) var(--hero-lead-size, var(--type-body-lead-size, 20px)) / var(--hero-lead-leading, 1.5) var(--hero-lead-font, var(--font-body));
+  letter-spacing: var(--hero-lead-tracking, normal);
 }
 .actions {
   grid-area: actions;

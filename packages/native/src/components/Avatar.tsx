@@ -1,10 +1,11 @@
 import { Image, Text, View } from "react-native";
 import type { ImageSourcePropType, ViewProps } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
-import type { AvatarCoreProps, AvatarShape, AvatarSize } from "@refy-design/web/contracts";
+import type { AvatarCoreProps, AvatarShape, AvatarSize, AvatarTone } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
 
-export type { AvatarShape, AvatarSize };
+export type { AvatarShape, AvatarSize, AvatarTone };
+const TONES: AvatarTone[] = ["good", "info", "weak", "critical", "neutral"];
 export interface AvatarProps extends AvatarCoreProps, Omit<ViewProps, "children"> {
   /** Só no nativo: imagem empacotada (`require("./foto.jpg")`). `src` continua aceitando URL. */
   source?: ImageSourcePropType;
@@ -20,11 +21,16 @@ function gradientIndex(seed: string) {
 }
 
 /** Avatar de pessoa (círculo) ou de entidade (`shape="square"`): foto, iniciais ou gradiente por semente. */
-export function Avatar({ initials, src, source, alt = "", size = "md", shape = "circle", color, seed, style, ...rest }: AvatarProps) {
+export function Avatar({ initials, src, source, alt = "", size = "md", shape = "circle", color, seed, tone, style, ...rest }: AvatarProps) {
   const t = useRefy();
   const [box, fontSize] = sizes[size];
   const image = source ?? (src ? { uri: src } : undefined);
-  const useSeed = !image && !color && seed != null && seed.length > 0;
+  // Tom chapado (Avatar.module.css .tone-*): fundo suave e texto forte da mesma família de status.
+  const toneName = image || color || !tone ? null : tone === "auto" ? TONES[gradientIndex(seed ?? initials ?? "")] : tone;
+  const toneColors = !toneName ? null
+    : toneName === "neutral" ? { bg: t.pick<string>("--surface-2"), fg: t.pick<string>("--ink-2") }
+    : { bg: t.pick<string>(`--${toneName}-soft`), fg: t.pick<string>(`--${toneName}-ink`, `--${toneName}`) };
+  const useSeed = !toneName && !image && !color && seed != null && seed.length > 0;
   const radius = shape === "square"
     ? t.pick<number>("--avatar-square-radius", ...(size === "xs" || size === "sm" ? ["--radius-sm"] : size === "lg" || size === "xl" ? ["--radius-lg"] : ["--radius-md"]))
     : box / 2;
@@ -36,7 +42,7 @@ export function Avatar({ initials, src, source, alt = "", size = "md", shape = "
         const base = t.pick<string>(["", "--info", "--critical", "--weak", "--ink-2"][i]);
         return [base, t.mix(base, i === 4 ? 55 : 45, black)];
       })()
-    : !image && !color ? [t.pick<string>("--brand-primary-container", "--primary"), t.pick<string>("--brand-inverse-primary", "--primary")] : undefined;
+    : !image && !color && !toneName ? [t.pick<string>("--brand-primary-container", "--primary"), t.pick<string>("--brand-inverse-primary", "--primary")] : undefined;
   const label = alt || initials;
   return (
     <View
@@ -45,7 +51,7 @@ export function Avatar({ initials, src, source, alt = "", size = "md", shape = "
       accessibilityLabel={label || undefined}
       importantForAccessibility={label ? "yes" : "no-hide-descendants"}
       {...rest}
-      style={[{ width: box, height: box, borderRadius: radius, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: !image && color ? color : undefined }, style]}
+      style={[{ width: box, height: box, borderRadius: radius, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: !image && color ? color : toneColors?.bg }, style]}
     >
       {stops && (
         <Svg pointerEvents="none" style={{ position: "absolute", top: 0, left: 0 }} width={box} height={box}>
@@ -61,7 +67,7 @@ export function Avatar({ initials, src, source, alt = "", size = "md", shape = "
       {image ? (
         <Image source={image} style={{ width: box, height: box }} resizeMode="cover" />
       ) : initials ? (
-        <Text style={{ color: t.pick<string>(color ? "--avatar-custom-text" : "--avatar-text", "--legacy-white"), fontSize, lineHeight: fontSize, ...t.font("--font-body", "--weight-semi") }}>{initials}</Text>
+        <Text style={{ color: toneColors?.fg ?? t.pick<string>(color ? "--avatar-custom-text" : "--avatar-text", "--legacy-white"), fontSize, lineHeight: fontSize, ...t.font("--font-body", "--weight-semi") }}>{initials}</Text>
       ) : null}
     </View>
   );

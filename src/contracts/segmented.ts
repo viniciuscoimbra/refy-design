@@ -23,4 +23,6 @@ export interface SegmentedCoreProps {
   sliding?: boolean;
   /** Só ícones; rótulos textuais viram nomes acessíveis e tooltips. */
   iconOnly?: boolean;
+  /** Fills the container width; segments split the space evenly, with the label centered. */
+  block?: boolean;
 }

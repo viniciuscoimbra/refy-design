@@ -1509,6 +1509,27 @@
         "tests/curated-stack.spec.ts:96"
       ]
     },
+    "Money": {
+      "state": "experimental",
+      "since": "1.36.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
+      ]
+    },
+    "LevelMeter": {
+      "state": "experimental",
+      "since": "1.36.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
+      ]
+    },
+    "MediaRail": {
+      "state": "experimental",
+      "since": "1.36.0",
+      "gaps": [
+        "O teste de IA não passou 9 de 9 no modelo forte"
+      ]
+    },
     "Bubble": {
       "state": "experimental",
       "since": "1.19.0",

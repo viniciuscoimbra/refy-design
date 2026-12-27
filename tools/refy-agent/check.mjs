@@ -272,7 +272,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
     throw Error(
       "Provide explicit .tsx/.jsx/.ts/.js/.mjs/.cjs/.css files or directories inside this project, or list them in refy-agent.config.json include.",
     );
-  const rules = ["input-children", "raw-control", "appearance-literal", "typography-local", "page-title-local", "card-title-local", "heading-local", "background-local", "text-contrast", "theme-incomplete", "router-missing", "image-loading", "locale-provider-single", "color-literal", "internal-import", "absolute-import", "board-source"];
+  const rules = ["input-children", "raw-control", "appearance-literal", "typography-local", "page-title-local", "card-title-local", "heading-local", "background-local", "text-contrast", "theme-incomplete", "router-missing", "image-loading", "locale-provider-single", "color-literal", "internal-import", "absolute-import", "board-source", "page-width-unset"];
   for (const item of config.exceptions) {
     if (
       !item ||
@@ -537,6 +537,21 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
             "raw-control",
             `Use ${controls[tag]}; justify intrinsic/external widgets explicitly.`,
           );
+        // Sob um SiteHeader, Hero e Section sem width ocupam a janela toda e o texto não começa na linha
+        // do cabeçalho, que fica na largura de conteúdo. Só a seção de topo conta: dentro de outra peça
+        // do refy (Card, Section) a largura é a do pai.
+        if (["Hero", "Section"].includes(localRefy.get(tag)) && !props.some((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "width")
+          && [...localRefy].some(([local, name]) => name === "SiteHeader" && new RegExp(`<${local}[\\s/>]`).test(code))) {
+          let up = node.parent?.parent, nested = false;
+          while (up && !nested) {
+            if (ts.isJsxElement(up) && localRefy.has(up.openingElement.tagName.getText(sf))) nested = true;
+            up = up.parent;
+          }
+          if (!nested)
+            add(file, code, node.getStart(sf), "page-width-unset",
+              `${localRefy.get(tag)} under a SiteHeader without width spans the whole window, so its text does not line up with the header. Write width="content" (or "wide" for grids and galleries).`,
+              "warning", { suggestion: `<${tag} width="content" …>` });
+        }
         if (tag === "h1")
           add(file, code, node.getStart(sf), "page-title-local",
             "The page title belongs to Hero title on the home page and PageHeader title on every other page, including the confirmation step. A loose h1 gets a different size each round; SectionHeader is a block title (h2), never the page title.");

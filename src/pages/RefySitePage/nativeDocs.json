@@ -638,6 +638,12 @@
         "type": "string",
         "required": false,
         "onlyMobile": false
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | AvatarTone",
+        "required": false,
+        "onlyMobile": false
       }
     ],
     "onlyWeb": [],
@@ -2126,6 +2132,72 @@
     "example": "<Collapsible title=\"Seções\">\n  <Text style={{ color: t.pick<string>(\"--ink-2\") }}>So What · Freddie Freeloader · Blue in Green</Text>\n</Collapsible>",
     "section": "Accordion / Collapsible"
   },
+  "ColorField": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "appearance",
+        "type": "\"field\" | \"swatch\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onChange",
+        "type": "(hex: string) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "presets",
+        "type": "readonly string[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<ViewStyle>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [
+      "name"
+    ],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "Combobox": {
     "byType": false,
     "discriminant": null,
@@ -2844,6 +2916,12 @@
         "onlyMobile": false
       },
       {
+        "name": "brush",
+        "type": "boolean | { onChange?: ((selection: ChartBrushSelection | null) => void) | undefined; }",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "cells",
         "type": "{ x: string; y: string; value: number; }[]",
         "required": false,
@@ -3012,6 +3090,18 @@
         "onlyMobile": false
       },
       {
+        "name": "renderMark",
+        "type": "(mark: ChartMark, context: ChartLayout) => ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "renderOverlay",
+        "type": "(context: ChartLayout & { scene: ChartScene; }) => ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "root",
         "type": "ChartNode",
         "required": false,
@@ -3044,6 +3134,12 @@
       {
         "name": "startAngle",
         "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "stream",
+        "type": "ChartStreamOptions",
         "required": false,
         "onlyMobile": false
       },
@@ -3082,42 +3178,16 @@
         "type": "ChartAxis",
         "required": false,
         "onlyMobile": false
-      }
-    ],
-    "onlyWeb": [
-      "brush",
-      "renderMark",
-      "renderOverlay",
-      "stream",
-      "zoom"
-    ],
-    "valuesDiffer": [],
-    "variantsDiffer": [
-      {
-        "when": "type=\"area\"",
-        "onlyWeb": [
-          "areaFill",
-          "colorScale",
-          "dataTable",
-          "dataTableLabel",
-          "orientation"
-        ],
-        "onlyMobile": [],
-        "values": []
       },
       {
-        "when": "type=\"line\"",
-        "onlyWeb": [
-          "areaFill",
-          "colorScale",
-          "dataTable",
-          "dataTableLabel",
-          "orientation"
-        ],
-        "onlyMobile": [],
-        "values": []
+        "name": "zoom",
+        "type": "boolean | { maxScale?: number | undefined; wheel?: boolean | undefined; onChange?: ((viewport: ChartViewport) => void) | undefined; }",
+        "required": false,
+        "onlyMobile": false
       }
     ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
     "example": "<D3Chart type=\"line\" title=\"Preço histórico\" label=\"Preço do arquivo por coleta, de julho a dezembro de 2023\" showTitle height={200} margin={{ left: 72, right: 20 }} series={[{ id: \"min\", label: \"Preço mínimo\", color: \"var(--primary)\", data: prices }]} curve=\"linear\" dots grid=\"y\" legend={false} yAxis={{ format: money, tickCount: 3 }} xAxis={{ format: (v) => new Date(v).toLocaleDateString(\"pt-BR\", { month: \"short\" }), tickCount: 3 }} />",
     "section": "D3Chart"
   },
@@ -6219,6 +6289,40 @@
     "example": "<Label>E-mail da conta</Label>",
     "section": "Label / Divider / StatusDot"
   },
+  "LevelMeter": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "levels",
+        "type": "string[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "showLabels",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "LineChart": {
     "byType": false,
     "discriminant": null,
@@ -6908,6 +7012,34 @@
     "example": null,
     "section": null
   },
+  "MediaRail": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "items",
+        "type": "MediaRailItem[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "onItemPress",
+        "type": "(item: MediaRailItem) => void",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "Mentions": {
     "byType": false,
     "discriminant": null,
@@ -7442,6 +7574,40 @@
       {
         "name": "value",
         "type": "ModifierValue",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
+  "Money": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "signed",
+        "type": "boolean",
         "required": false,
         "onlyMobile": false
       }
@@ -9956,6 +10122,12 @@
         "name": "options",
         "type": "SegmentedOption[]",
         "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false,
         "onlyMobile": false
       },
       {

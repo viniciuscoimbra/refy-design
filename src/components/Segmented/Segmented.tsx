@@ -52,6 +52,7 @@ export function Segmented({
   className,
   sliding = false,
   iconOnly = false,
+  block = false,
 }: SegmentedProps) {
   const [internal, setInternal] = useState(defaultValue ?? options[0]?.value);
   const current = value !== undefined ? value : internal;
@@ -127,6 +128,7 @@ export function Segmented({
         sliding && styles.sliding,
         disabled && styles.disabled,
         iconOnly && styles.iconOnly,
+        block && styles.block,
         className,
       )}
       onKeyDown={onKeyDown}

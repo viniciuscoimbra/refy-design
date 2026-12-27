@@ -5,7 +5,7 @@ import { componentAreas, componentCatalog } from '../src/pages/PlaygroundPage/ca
 import { axeSource } from "./support/axe";
 const axe = axeSource;
 const url = '/iframe.html?id=verification-component-matrix--matriz&viewMode=story';
-// Cada exemplo carrega o próprio pedaço e aparece em lotes: com 191 famílias e 2 CPUs o catálogo
+// Cada exemplo carrega o próprio pedaço e aparece em lotes: com 194 famílias e 2 CPUs o catálogo
 // inteiro leva uns 5 s, o limite de uma única espera. Esperar família por família faz a espera
 // crescer junto com o catálogo, e a falha diz qual exemplo não abriu.
 async function demosReady(scope: Locator, entries: { id: string }[]) {
