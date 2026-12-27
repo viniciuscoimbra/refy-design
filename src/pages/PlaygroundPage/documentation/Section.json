@@ -6,7 +6,8 @@
       "Use it for each block of a public page: an argument with its proof, such as text next to an image, a demo or numbers.",
       "Put the proof in `aside`. Use `layout=\"split\"` for side by side, and `reverse` to alternate sides down the page.",
       "On mobile the parts stack, and screen readers always read the text first.",
-      "Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`."
+      "Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`.",
+      "Without `width`, a section that spans the window gets the page side margin, the same as `content` and `wide`; inside a narrower container, such as a `wide` section or a Card, it gets none."
     ],
     "alternatives": [
       "Data grids inside an app: Table or Card."

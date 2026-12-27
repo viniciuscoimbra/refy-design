@@ -30,7 +30,7 @@ const slugs: Record<Exclude<Locale, "pt">, Record<string, string>> = {
   en: {
     componentes: "components", colecoes: "collections", temas: "themes", tipografia: "typography", "para-ias": "for-ai",
     contribuir: "contributing", "quem-mantem": "maintainer", "primeiros-passos": "getting-started", instalacao: "installation",
-    "tema-por-arquivo": "theming", "sem-bundler": "no-bundler", compatibilidade: "compatibility", versoes: "releases",
+    "tema-por-arquivo": "theming", "sem-bundler": "no-bundler", icones: "icons", compatibilidade: "compatibility", versoes: "releases",
     "quando-usar": "when-to-use", "como-funciona": "how-it-works", "tela-de-entrada": "sign-in-screen", "tema-da-marca": "brand-theme",
     "feito-com-refy": "built-with-refy", "design-system-agentico": "agentic-design-system",
     "por-que-a-ia-erra-a-interface": "why-ai-gets-your-ui-wrong",
@@ -43,7 +43,7 @@ const slugs: Record<Exclude<Locale, "pt">, Record<string, string>> = {
   },
   es: {
     colecoes: "colecciones", templates: "plantillas", "quem-mantem": "quien-lo-mantiene", "primeiros-passos": "primeros-pasos", instalacao: "instalacion",
-    "tema-por-arquivo": "tema-por-archivo", "sem-bundler": "sin-bundler", compatibilidade: "compatibilidad", versoes: "versiones",
+    "tema-por-arquivo": "tema-por-archivo", "sem-bundler": "sin-bundler", icones: "iconos", compatibilidade: "compatibilidad", versoes: "versiones",
     "quando-usar": "cuando-usar", "como-funciona": "como-funciona", "tela-de-entrada": "pantalla-de-acceso", "tema-da-marca": "tema-de-marca",
     "feito-com-refy": "hecho-con-refy",
     "por-que-a-ia-erra-a-interface": "por-que-la-ia-se-equivoca-con-la-interfaz",

@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it for the first screen of a public page: the main title, one sentence and the main actions.",
       "Write the `title` as the promise of the page, the `lead` as the proof in one sentence, and put one primary and one secondary action in `actions`.",
-      "The layout comes from the theme: switching the theme changes the hero without code."
+      "The layout comes from the theme: switching the theme changes the hero without code.",
+      "Put it straight in the page, without a container: when it spans the window it gets the page side margin (`--section-padding-inline`), the same as Section."
     ],
     "alternatives": [
       "The title of an app screen: PageHeader."

@@ -8,6 +8,7 @@ import { renderText } from "../primitives";
 import { Button } from "./Button";
 import { EmptyState } from "./EmptyState";
 import { PropertyActionGroup, decisionLabels } from "./PropertyActionGroup";
+import type { DecisionAction } from "./PropertyActionGroup";
 import { PropertyCard } from "./PropertyCard";
 import type { PropertyCardProps } from "./PropertyCard";
 
@@ -142,5 +143,25 @@ export function SwipeDeck({ items, index, defaultIndex = 0, onIndexChange, onAct
         statusMessage={processing ? "Registrando decisão…" : lastDecision || (instructions === "hidden" ? "" : actions && !actions.includes("save") ? "Arraste o cartão ou use os botões." : "Arraste o cartão ou use os botões. Para salvar, use o botão Salvar.")}
       />
     </View>
+  );
+}
+
+export type DecisionDeckItem = SwipeDeckItem;
+export interface DecisionDeckProps extends Omit<SwipeDeckProps, "onAction" | "actions" | "labels"> {
+  onAction?: (action: DecisionAction, item: DecisionDeckItem) => void;
+  /** Which decision buttons show, always in the order reject, save, select. Leave out "save" for a yes or no queue. */
+  actions?: DecisionAction[];
+  /** Text of the buttons and of the drag label, such as `{ reject: "Pass", select: "Like" }`. */
+  labels?: Partial<Record<DecisionAction, string>>;
+}
+/** O mesmo nome da web: `select` no lugar de `visit`. */
+export function DecisionDeck({ onAction, actions, labels, ...rest }: DecisionDeckProps) {
+  return (
+    <SwipeDeck
+      {...rest}
+      actions={actions?.map((action) => (action === "select" ? "visit" : action))}
+      labels={labels ? { reject: labels.reject, save: labels.save, visit: labels.select } : undefined}
+      onAction={(action, item) => onAction?.(action === "visit" ? "select" : action, item)}
+    />
   );
 }

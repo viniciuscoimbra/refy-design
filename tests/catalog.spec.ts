@@ -33,22 +33,34 @@ test('galeria mostra o conjunto por nível e busca sem perder o tema', async ({ 
   await expect(scope.getByTestId('component-demo')).toHaveCSS('font-family', /DM Sans/);
 });
 
-for (const [level, levelLabel] of [['Átomos', 'Atoms'], ['Moléculas', 'Molecules'], ['Organismos', 'Organisms']]) for (const mode of ['light', 'dark']) test(`${level} / ${mode}: famílias, temas, fontes e contraste`, async ({ page }) => {
-  test.setTimeout(180000);
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-  await page.goto(`${url}&globals=theme:${mode}`);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+// Um grupo do catálogo passa por quatro temas com axe em cada família e por três fontes em três
+// larguras. Num teste só, Moléculas chegou a 3,1 min num runner do GitHub, acima dos 180 s: o
+// trabalho cresce com o catálogo. Cada tema e as fontes viram um teste próprio, com o mesmo limite.
+const levels = [['Átomos', 'Atoms'], ['Moléculas', 'Molecules'], ['Organismos', 'Organisms']] as const;
+async function openLevel(page: import('@playwright/test').Page, globals: string, level: string, levelLabel: string) {
   const scope = page.getByTestId('playground');
   const entries = componentCatalog.filter(entry => entry.level === level);
+  await page.goto(`${url}&globals=${globals}`);
   await scope.getByRole('radio', { name: `${levelLabel} (${entries.length})`, exact: true }).click();
   await demosReady(scope, entries);
-  await expect(scope).not.toContainText('Não foi possível abrir');
-  await page.addScriptTag({ content: axe });
-  for (const skin of ['refy-site', 'cobalto', 'gradient', 'terracota']) {
-    await page.goto(`${url}&globals=theme:${skin};mode:${mode}`);
-    await scope.getByRole('radio', { name: `${levelLabel} (${entries.length})`, exact: true }).click();
-    await demosReady(scope, entries);
+  return { scope, entries };
+}
+for (const [level, levelLabel] of levels) for (const mode of ['light', 'dark']) {
+  test(`${level} / ${mode}: famílias abrem sem erro`, async ({ page }) => {
+    test.setTimeout(180000);
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const { scope } = await openLevel(page, `theme:${mode}`, level, levelLabel);
+    await expect(scope).not.toContainText('Não foi possível abrir');
+    expect(errors).toEqual([]);
+  });
+  for (const skin of ['refy-site', 'cobalto', 'gradient', 'terracota']) test(`${level} / ${mode} / ${skin}: contraste`, async ({ page }) => {
+    test.setTimeout(180000);
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const { scope, entries } = await openLevel(page, `theme:${skin};mode:${mode}`, level, levelLabel);
     await page.addScriptTag({ content: axe });
     for (const entry of entries) {
       const stage = scope.locator(`[data-component="${entry.id}"]`);
@@ -56,19 +68,25 @@ for (const [level, levelLabel] of [['Átomos', 'Atoms'], ['Moléculas', 'Molecul
       const failures = await stage.evaluate(async el => (await (window as any).axe.run(el, { runOnly: ['color-contrast'] })).violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => ({ target: n.target, summary: n.failureSummary })) })));
       expect.soft(failures, `${entry.id} / ${skin}`).toEqual([]);
     }
-  }
-  for (const [font, family] of [['humanist', 'Source Sans 3'], ['plex', 'IBM Plex Sans'], ['studio', 'DM Sans']]) {
-    await page.goto(`${url}&globals=theme:${mode};skin:gradient;fonts:${font}`);
-    await scope.getByRole('radio', { name: `${levelLabel} (${entries.length})`, exact: true }).click();
-    await demosReady(scope, entries);
-    for (const width of [375, 768, 1280]) {
-      await page.setViewportSize({ width, height: 900 });
-      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), { message: `${level}/${font}/${width} overflow` }).toBe(true);
+    expect(errors).toEqual([]);
+  });
+  test(`${level} / ${mode}: fontes e largura`, async ({ page }) => {
+    test.setTimeout(180000);
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const [font, family] of [['humanist', 'Source Sans 3'], ['plex', 'IBM Plex Sans'], ['studio', 'DM Sans']]) {
+      await page.setViewportSize({ width: 1280, height: 720 });
+      const { scope, entries } = await openLevel(page, `theme:${mode};skin:gradient;fonts:${font}`, level, levelLabel);
+      for (const width of [375, 768, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), { message: `${level}/${font}/${width} overflow` }).toBe(true);
+      }
+      for (const entry of entries) await expect(scope.locator(`[data-component="${entry.id}"]`)).toHaveCSS('font-family', new RegExp(family));
     }
-    for (const entry of entries) await expect(scope.locator(`[data-component="${entry.id}"]`)).toHaveCSS('font-family', new RegExp(family));
-  }
-  expect(errors).toEqual([]);
-});
+    expect(errors).toEqual([]);
+  });
+}
 
 test('geometria alcança avatar, campos, paginação, calendário, cards e timeline nos dois modos', async ({ page }) => {
   const scope = page.getByTestId('playground');

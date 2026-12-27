@@ -362,7 +362,6 @@ export const Multiselect = forwardRef<HTMLInputElement, MultiselectProps>(
                   variant="selection"
                   removable
                   data-selection-chip=""
-                  aria-pressed={undefined}
                   aria-label={m.remove(option.label)}
                   title={option.label}
                   aria-hidden={index >= visibleCount || undefined}

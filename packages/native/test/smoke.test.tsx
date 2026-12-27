@@ -572,6 +572,32 @@ test("PropertyActionGroup trava as outras ações enquanto uma processa", () => 
   expect(propertyActionMessage("idle", undefined, decisionLabels)).toBe("Escolha o que deseja fazer com este item.");
 });
 
+test("DecisionActions traduz select para visit e volta, como na web", () => {
+  const { DecisionActions, ContentCard, PropertyCard, MediaGallery, PropertyMedia } = require("../src");
+  expect(ContentCard).toBe(PropertyCard);
+  expect(MediaGallery).toBe(PropertyMedia);
+  const seen: string[] = [];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><DecisionActions actions={["reject", "select"]} labels={{ select: "Curtir" }} onAction={(a: string) => seen.push(a)} /></RefyProvider>); });
+  const buttons = hosts(tree, (p) => p.accessibilityRole === "button");
+  expect(buttons).toHaveLength(2);
+  act(() => { buttons[1].props.onClick({}); });
+  expect(seen).toEqual(["select"]);
+  expect(JSON.stringify(tree.toJSON())).toContain("Curtir");
+});
+
+test("PropertyMedia aceita a proporção no texto do CSS, como a web", () => {
+  const { PropertyMedia } = require("../src");
+  const ratio = (aspectRatio: number | string) => {
+    let tree!: ReturnType<typeof create>;
+    act(() => { tree = create(<RefyProvider><PropertyMedia items={[{ src: "https://x/1.jpg", alt: "Foto" }]} aspectRatio={aspectRatio} /></RefyProvider>); });
+    return hosts(tree, (p) => [p.style].flat(Infinity).some((s: { aspectRatio?: number } | undefined) => s?.aspectRatio !== undefined))
+      .map((h) => [h.props.style].flat(Infinity).find((s: { aspectRatio?: number } | undefined) => s?.aspectRatio !== undefined).aspectRatio)[0];
+  };
+  expect([" 16 / 9 ", "16/9", "1.5", ".5", "1 / .5", "+2", "1e1", 2, 0].map(ratio)).toEqual([16 / 9, 16 / 9, 1.5, 0.5, 2, 2, 10, 2, 0]);
+  expect(["auto", "auto 16 / 9", "16\u00A0/9", "16/9/2", "-16/-9", "0x10/9", "0/9", "1.", "e1"].map(ratio)).toEqual(Array(9).fill(4 / 3));
+});
+
 test("PropertyMedia dá a volta nas fotos e mostra o erro com nova tentativa", () => {
   const { PropertyMedia, wrapIndex } = require("../src");
   expect([wrapIndex(-1, 3), wrapIndex(3, 3), wrapIndex(1, 3)]).toEqual([2, 0, 1]);

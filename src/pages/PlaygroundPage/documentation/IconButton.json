@@ -45,7 +45,7 @@
           "name": "icon",
           "type": "ReactNode",
           "required": true,
-          "description": ""
+          "description": "The icon, such as `<Trash2 />` from lucide-react, without size or color: the button sizes and paints it."
         },
         {
           "name": "variant",

@@ -26,7 +26,7 @@ import type { FoundationTopic } from "./SiteFoundationsMeta";
 // Docs técnica: uma página por assunto, menu da esquerda lista as páginas e o sumário da
 // direita lista as seções da página aberta. Texto curto, só o que o pacote faz hoje.
 
-type BaseTopic = "primeiros-passos" | "instalacao" | "tema-por-arquivo" | "sem-bundler" | "compatibilidade" | "versoes" | "a2ui" | "movimento";
+type BaseTopic = "primeiros-passos" | "instalacao" | "tema-por-arquivo" | "sem-bundler" | "icones" | "compatibilidade" | "versoes" | "a2ui" | "movimento";
 export type DocTopic = BaseTopic | GuideTopic | FoundationTopic | PatternTopic;
 
 const appCodeFor = (label: string) => `import { Button, ThemeProvider, refySiteTheme } from "@refy-design/web";
@@ -671,6 +671,61 @@ function a2uiPage(locale: Locale): DocPage {
   };
 }
 
+// Ícones: o refy não traz conjunto próprio e recomenda a Lucide (decisão de 26/12). A página mostra o
+// mesmo código que a regra de página do kit de IA pede, para a IA e quem lê verem a mesma coisa.
+const iconsWebCode = `import { Plus, Trash2 } from "lucide-react";
+import { Button, IconButton } from "@refy-design/web";
+
+<Button variant="primary" leadingIcon={<Plus />}>Novo</Button>
+<IconButton icon={<Trash2 />} aria-label="Excluir" />`;
+const iconsNativeCode = `import { Plus } from "lucide-react-native";
+import { Button, useIconStyle } from "@refy-design/mobile";
+
+function Icon({ as: Glyph }: { as: typeof Plus }) {
+  const { size, color } = useIconStyle();
+  return <Glyph size={size} color={color} />;
+}
+
+<Button variant="primary" leadingIcon={<Icon as={Plus} />}>Novo</Button>`;
+const iconsText = {
+  pt: {
+    label: "Ícones", description: "O refy não traz conjunto de ícones. Use a Lucide: os mesmos nomes na web e no Mobile.",
+    sections: [["por-que", "Por que a Lucide"], ["web-icons", "Web"], ["mobile-icons", "Mobile"], ["regras", "Regras"]] as Array<[string, string]>,
+    why: <>Licença ISC, cada ícone é importado sozinho (o resto não entra no bundle) e o desenho segue a mesma grade de 24 com traço 2 dos glifos internos do refy. <code>lucide-react</code> e <code>lucide-react-native</code> têm os mesmos nomes. O refy não depende dela: instale no seu app. Outra biblioteca serve se o ícone for um <code>svg</code> que pinta com <code>currentColor</code>.</>,
+    web: <>Instale com <code>npm i lucide-react</code> e passe o ícone na prop do componente. O CSS do componente dá o tamanho e o ícone herda a cor do texto.</>,
+    mobile: <>Instale com <code>npm i lucide-react-native</code>; o <code>react-native-svg</code> já é requisito do refy. No React Native o ícone não herda tamanho nem cor: o componente publica os dois e o ícone lê com <code>useIconStyle()</code>.</>,
+    rules: [<>Não passe <code>size</code> nem <code>color</code> na web: quem decide é o componente.</>, <>Botão só com ícone leva <code>aria-label</code>.</>, <>Não desenhe <code>svg</code> à mão nem copie o caminho de um ícone para a página.</>],
+  },
+  en: {
+    label: "Icons", description: "refy ships no icon set. Use Lucide: the same names on the web and on Mobile.",
+    sections: [["por-que", "Why Lucide"], ["web-icons", "Web"], ["mobile-icons", "Mobile"], ["regras", "Rules"]] as Array<[string, string]>,
+    why: <>ISC license, each icon is imported on its own (the rest stays out of the bundle) and the drawing follows the same 24 grid with a 2 stroke as refy's internal glyphs. <code>lucide-react</code> and <code>lucide-react-native</code> share the same names. refy does not depend on it: install it in your app. Another library works if the icon is an <code>svg</code> painted with <code>currentColor</code>.</>,
+    web: <>Install with <code>npm i lucide-react</code> and pass the icon in the component's prop. The component's CSS sets the size and the icon inherits the text color.</>,
+    mobile: <>Install with <code>npm i lucide-react-native</code>; <code>react-native-svg</code> is already a refy requirement. In React Native the icon inherits neither size nor color: the component publishes both and the icon reads them with <code>useIconStyle()</code>.</>,
+    rules: [<>Do not pass <code>size</code> or <code>color</code> on the web: the component decides.</>, <>An icon-only button takes <code>aria-label</code>.</>, <>Do not draw an <code>svg</code> by hand or copy an icon's path into the page.</>],
+  },
+  es: {
+    label: "Íconos", description: "refy no trae un conjunto de íconos. Usa Lucide: los mismos nombres en la web y en Móvil.",
+    sections: [["por-que", "Por qué Lucide"], ["web-icons", "Web"], ["mobile-icons", "Móvil"], ["regras", "Reglas"]] as Array<[string, string]>,
+    why: <>Licencia ISC, cada ícono se importa solo (el resto no entra en el bundle) y el dibujo sigue la misma grilla de 24 con trazo 2 de los glifos internos de refy. <code>lucide-react</code> y <code>lucide-react-native</code> tienen los mismos nombres. refy no depende de ella: instálala en tu app. Otra biblioteca sirve si el ícono es un <code>svg</code> que pinta con <code>currentColor</code>.</>,
+    web: <>Instala con <code>npm i lucide-react</code> y pasa el ícono en la prop del componente. El CSS del componente da el tamaño y el ícono hereda el color del texto.</>,
+    mobile: <>Instala con <code>npm i lucide-react-native</code>; <code>react-native-svg</code> ya es requisito de refy. En React Native el ícono no hereda tamaño ni color: el componente publica los dos y el ícono los lee con <code>useIconStyle()</code>.</>,
+    rules: [<>No pases <code>size</code> ni <code>color</code> en la web: decide el componente.</>, <>Un botón solo con ícono lleva <code>aria-label</code>.</>, <>No dibujes un <code>svg</code> a mano ni copies el trazado de un ícono en la página.</>],
+  },
+};
+function iconsPage(locale: Locale): DocPage {
+  const x = iconsText[locale];
+  return {
+    label: x.label, group: "use", description: x.description, sections: x.sections,
+    body: (<>
+      <section id="por-que"><h2>{x.sections[0][1]}</h2><p>{x.why}</p></section>
+      <section id="web-icons"><h2>{x.sections[1][1]}</h2><p>{x.web}</p><CodeBlock label="App.tsx" language="tsx" code={iconsWebCode} /></section>
+      <section id="mobile-icons"><h2>{x.sections[2][1]}</h2><p>{x.mobile}</p><CodeBlock label="App.tsx" language="tsx" code={iconsNativeCode} /></section>
+      <section id="regras"><h2>{x.sections[3][1]}</h2><ul>{x.rules.map((rule, i) => <li key={i}>{rule}</li>)}</ul></section>
+    </>),
+  };
+}
+
 const pt: Record<BaseTopic, DocPage> = {
   "primeiros-passos": startPage("pt"),
   instalacao: {
@@ -743,6 +798,7 @@ const pt: Record<BaseTopic, DocPage> = {
     </>),
   },
   "sem-bundler": noBundlerPage("pt"),
+  icones: iconsPage("pt"),
   compatibilidade: {
     label: "Compatibilidade", group: "ref",
     description: "Versões que o pacote exige.",
@@ -835,6 +891,7 @@ const en: Record<BaseTopic, DocPage> = {
     </>),
   },
   "sem-bundler": noBundlerPage("en"),
+  icones: iconsPage("en"),
   compatibilidade: {
     label: "Compatibility", group: "ref",
     description: "Versions the package requires.",
@@ -927,6 +984,7 @@ const es: Record<BaseTopic, DocPage> = {
     </>),
   },
   "sem-bundler": noBundlerPage("es"),
+  icones: iconsPage("es"),
   compatibilidade: {
     label: "Compatibilidad", group: "ref",
     description: "Versiones que exige el paquete.",
@@ -953,7 +1011,7 @@ export const docTopics: DocTopic[] = [
   "cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "direcao", "movimento",
   "formularios", "carregamento", "avisos", "dados",
   "tela-de-entrada", "tema-da-marca", "nextjs", "expo",
-  "tema-por-arquivo", "sem-bundler",
+  "tema-por-arquivo", "sem-bundler", "icones",
   "compatibilidade", "versoes", "feito-com-refy",
   "a2ui",
 ];

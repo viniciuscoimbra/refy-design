@@ -6,6 +6,32 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-26
+
+Mobile: `@refy-design/mobile` goes to 1.21.0: `DecisionActions`, `DecisionDeck`, `ContentCard` and `MediaGallery` arrive with the web names, and `PropertyMedia` takes `aspectRatio` as CSS text, and `Button` gives its icons 14 px and the label color.
+
+### Added
+
+- Docs: an Icons page (`/docs/icones`) in pt, en and es. refy ships no icon set and recommends Lucide, `lucide-react` on the web and `lucide-react-native` on Mobile, installed in the app; the AI page rules, the `Button` and `IconButton` prop docs and the Mobile README say the same: pass the icon with no size or color, and do not draw `svg` by hand.
+- `DecisionActions`, `DecisionDeck`, `ContentCard` and `MediaGallery` on mobile, with the types `DecisionAction`, `DecisionDeckItem` and `MediaGalleryItem`, the same names as on the web. On mobile, `aspectRatio` of `PropertyMedia` also takes text with a positive number or two separated by `/`, such as `"4 / 3"`; other text, such as `"auto 16 / 9"`, falls back to 4/3.
+
+### Changed
+
+- Mobile parity by API goes from 125 to 129 equal families of 191, with 40 that differ and 22 web only. Of the 40, 22 have a prop, value, requirement or component of their own on one side, and 18 differ only in props one side inherits from the HTML element or from React Native, such as `required` and `minLength` on web fields. Before this version it was 26 and 18.
+- `Hero` and `Section` without `width` get the page side margin (`--section-padding-inline`) when they span the window, so a page built without a container no longer has its title and text touching the edge of the phone screen. Inside a narrower container, such as a `wide` section or a Card, nothing changes, and `width="full"` stays edge to edge.
+- A link without a component style uses `--primary-ink`, the brand text color every theme measures at 4.5:1 against the surface. `--primary` is a fill color and gave 3.7:1 in the dark mode of refy-site and vidro. A hand-made theme that sets `--primary` without `--primary-ink` now gets refy's text color on loose links; themes from `refy theme` always set both.
+
+### Fixed
+
+- Mobile: `Button` did not pass size and color to `leadingIcon` and `trailingIcon`, so an icon that reads `useIconStyle()` came out at 24 px in black; it now gets the same 14 px as the web and the label color.
+
+- AI catalog: the `LocaleProvider` card said `locale` was optional without saying it holds only for the `@refy-design/web/locales/pt` import; in a light model test, a session mixed the root `LocaleProvider` with the `messages` of `/locales/pt` and no `locale`, and its three screens failed to compile. The card and the prop docs now say which import is which, that the one-language one takes no props, and that the two never mix.
+- `SiteHeader` without a logo showed an empty home link: `homeLabel` was only its accessible name. It now shows as the name of the site, cut with an ellipsis before the action and the Menu.
+- Site: the prerendered HTML pointed imported images to source paths (`/src/...`), which gave 404 on refy.design. They now point to the built files, and the site check refuses `/src/` in `src`, `href`, `srcset` and `poster`.
+- `Chip` with `removable` no longer says it is a toggle: it kept `aria-pressed`, so screen readers heard "not pressed" on a button that removes, and the examples and `Multiselect` cleared it by hand with `aria-pressed={undefined}`. A removable chip is now an action, and its docs say a click anywhere removes it and that it needs an `aria-label` such as "Remove Design".
+- AI catalog: the page rules came at the end of `refy component` and the MCP card, after examples and tokens (line 354 of 361 for `Chip`), where a model that reads part of the output never gets; in a light model test a session wrote a loose `h1` on all three screens. They now come right after `import`.
+- Usage guide: `Stat` says `StatGroup` places the stats side by side at 180 px each and wraps, with no column prop; `Table` says how to let people hide columns; `AppShell` points a phone-only app with a bottom bar to `PageHeader` and `BottomNav` without the shell.
+
 ## [1.34.0] - 2026-12-26
 
 Mobile: `@refy-design/mobile` goes to 1.20.0: `DataGrid` sorts by a column header and selects rows.

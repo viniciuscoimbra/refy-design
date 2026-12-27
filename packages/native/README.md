@@ -24,7 +24,17 @@ export default function App() {
 
 `theme` é o mesmo JSON do `ThemeProvider` web. `mode` aceita `light`, `dark`, `editorial` ou `system`. `fonts` recebe a família e o peso do token e devolve `fontFamily` e `fontWeight` com o nome que o app registrou no expo-font; sem ele, a família do token vai direto e o sistema cai na fonte padrão quando ela não está carregada.
 
-Ícones passados em `icon` ou `leadingIcon` leem tamanho e cor com `useIconStyle()`: o componente decide os dois, como o CSS faz na web.
+Ícones passados em `icon` ou `leadingIcon` leem tamanho e cor com `useIconStyle()`: o componente decide os dois, como o CSS faz na web. O refy não traz conjunto de ícones e recomenda a Lucide (`lucide-react-native`, os mesmos nomes da `lucide-react` da web), instalada no app:
+
+```tsx
+import { Plus } from "lucide-react-native";
+import { useIconStyle } from "@refy-design/mobile";
+
+function Icon({ as: Glyph }: { as: typeof Plus }) {
+  const { size, color } = useIconStyle();
+  return <Glyph size={size} color={color} />;
+}
+```
 
 `ToastRegion` fica uma vez na raiz, acima da navegação.
 

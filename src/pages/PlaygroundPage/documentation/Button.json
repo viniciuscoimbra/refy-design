@@ -86,13 +86,13 @@
           "name": "leadingIcon",
           "type": "ReactNode",
           "required": false,
-          "description": "Icon to the left of the label (16px recommended)."
+          "description": "Icon to the left of the label, such as `<Plus />` from lucide-react. Pass it without size or color: the button sizes and paints it."
         },
         {
           "name": "trailingIcon",
           "type": "ReactNode",
           "required": false,
-          "description": "Icon to the right of the label."
+          "description": "Icon to the right of the label, sized and painted by the button like `leadingIcon`."
         },
         {
           "name": "loading",

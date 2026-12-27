@@ -10,6 +10,7 @@ export type IconButtonSize = "sm" | "md" | "lg";
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Required accessible label: the button has no visible text. */
   "aria-label": string;
+  /** The icon, such as `<Trash2 />` from lucide-react, without size or color: the button sizes and paints it. */
   icon: ReactNode;
   variant?: IconButtonVariant;
   size?: IconButtonSize;

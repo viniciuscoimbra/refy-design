@@ -51,6 +51,13 @@
 .home[data-plate="dark"]:has(img) {
   background: var(--site-header-logo-plate-dark, var(--ink-1));
 }
+/* Sem logo, o nome da casa aparece em texto e corta com reticências antes da ação e do Menu. */
+.homeText {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .home :where(img, svg) {
   display: block;
   max-height: 32px;

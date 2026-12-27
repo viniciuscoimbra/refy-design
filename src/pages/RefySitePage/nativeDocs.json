@@ -2433,6 +2433,129 @@
     "example": "<ConnectorCard name=\"Last.fm\" description=\"Seu histórico de escuta\" status={<Badge tone=\"success\" dot>Sincronizado</Badge>} actions={<Button size=\"sm\" variant=\"secondary\">Desconectar</Button>} />",
     "section": "Item / ConnectorCard"
   },
+  "ContentCard": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "media",
+        "type": "{ src: string; alt: string; }[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "actions",
+        "type": "false | PropertyActionGroupProps",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "address",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "badges",
+        "type": "PropertyCardBadge[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "detailsAction",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "facts",
+        "type": "PropertyCardFact[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "headerAction",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "layout",
+        "type": "PropertyCardLayout",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "matchScore",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "mediaProps",
+        "type": "Omit<PropertyMediaProps, \"items\">",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "price",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "priceSuffix",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<ViewStyle>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "subtitle",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "summary",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "value",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "valueSuffix",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "deprecatedWeb": [
+      "address",
+      "price",
+      "priceSuffix"
+    ],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "ContextMenu": {
     "byType": false,
     "discriminant": null,
@@ -3244,6 +3367,158 @@
     "valuesDiffer": [],
     "example": "<DatePicker label=\"Data da revisão\" defaultValue={new Date(2026, 10, 20)} />",
     "section": "Calendar / DatePicker"
+  },
+  "DecisionActions": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "actions",
+        "type": "DecisionAction[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "activeAction",
+        "type": "DecisionAction",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "disabledActions",
+        "type": "DecisionAction[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "labels",
+        "type": "Partial<Record<DecisionAction, string>>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onAction",
+        "type": "(action: DecisionAction) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"auto\" | \"vertical\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "state",
+        "type": "PropertyActionGroupState",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "statusMessage",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<ViewStyle>",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
+  "DecisionDeck": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "items",
+        "type": "SwipeDeckItem[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "actions",
+        "type": "DecisionAction[]",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultIndex",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "gestureEnabled",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "instructions",
+        "type": "\"visible\" | \"hidden\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "labels",
+        "type": "Partial<Record<DecisionAction, string>>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "motion",
+        "type": "\"auto\" | \"reduced\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onAction",
+        "type": "(action: DecisionAction, item: SwipeDeckItem) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onIndexChange",
+        "type": "(index: number) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onReset",
+        "type": "() => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<ViewStyle>",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
   },
   "DeliveryTracker": {
     "byType": false,
@@ -6483,6 +6758,76 @@
     "example": "<Matrix2x2 style={{ marginTop: 16 }} height={380} quadrants={{ topLeft: \"Fazer já\", topRight: \"Planejar\", bottomLeft: \"Encaixar\", bottomRight: \"Deixar para depois\" }} points={[\n  { id: \"p1\", label: \"Corrigir busca por artista\", x: 22, y: 82, prioritized: true },\n  { id: \"p2\", label: \"Importar do Drive\", x: 70, y: 74 },\n  { id: \"p3\", label: \"Tema escuro\", x: 30, y: 30 },\n  { id: \"p4\", label: \"Exportar PDF\", x: 78, y: 22 },\n]} defaultSelectedId=\"p2\" />",
     "section": "PropertyCard / Matrix2x2"
   },
+  "MediaGallery": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "items",
+        "type": "PropertyMediaItem[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "aspectRatio",
+        "type": "string | number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "defaultIndex",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "fit",
+        "type": "\"cover\" | \"contain\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "index",
+        "type": "number",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onIndexChange",
+        "type": "(index: number) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<ViewStyle>",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "Mentions": {
     "byType": false,
     "discriminant": null,
@@ -8485,7 +8830,7 @@
       },
       {
         "name": "aspectRatio",
-        "type": "number",
+        "type": "string | number",
         "required": false,
         "onlyMobile": false
       },
@@ -8539,15 +8884,7 @@
       }
     ],
     "onlyWeb": [],
-    "valuesDiffer": [
-      {
-        "name": "aspectRatio",
-        "onlyWeb": [
-          "string"
-        ],
-        "onlyMobile": []
-      }
-    ],
+    "valuesDiffer": [],
     "example": "<PropertyMedia items={[\n  { src: \"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900\", alt: \"Fachada de casa com jardim\" },\n  { src: \"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900\", alt: \"Quarto com cama de casal\" },\n  { src: \"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900\", alt: \"Casa com piscina\" },\n]} />",
     "section": "PropertyActionGroup / PropertyMedia"
   },

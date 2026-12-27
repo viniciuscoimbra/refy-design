@@ -26,13 +26,16 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Links herdam por padrão — componentes definem o próprio estilo. */
+/* Link sem estilo de componente usa a cor de texto da marca, --primary-ink, que todo tema mede a
+   4.5:1 contra a superfície; --primary é cor de preenchimento e no escuro dá 3.7:1. */
 a {
-  color: var(--primary);
+  color: var(--primary-ink);
   text-decoration: none;
 }
 a:hover {
-  color: var(--primary-hover, var(--primary-ink));
+  color: var(--primary-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* Foco visível consistente. */

@@ -15,6 +15,7 @@ Valem para toda tela, qualquer que seja a família; o `refy component` e o `refy
 - Cor, fundo, fonte, tamanho de texto, raio e sombra vêm do tema: nada disso escrito na página, nem com token (`background-local`, `typography-local`, `appearance-literal`).
 - Página em português ou espanhol monta `LocaleProvider` de `@refy-design/web/locales/pt` (ou `/es`) em volta do app; sem ele, as peças escrevem rótulos e nomes para leitor de tela em inglês.
 - Nada de `button`, `input`, `select` ou `textarea` crus (`raw-control`).
+- Ícone vem da Lucide, instalada no app: `lucide-react` na web, `lucide-react-native` no Mobile (o refy não traz ícones nem depende dela). Passe o componente na prop de ícone sem `size` nem `color`, como `leadingIcon={<Plus />}`: o refy dimensiona e pinta. No Mobile o ícone lê `useIconStyle()`. Não desenhe `svg` à mão.
 
 ## Fluxo obrigatório de transformação
 

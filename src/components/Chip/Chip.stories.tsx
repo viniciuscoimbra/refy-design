@@ -154,7 +154,6 @@ export const Removivel: Story = { name: "Removable",
             key={label}
             variant="selection"
             removable
-            aria-pressed={undefined}
             aria-label={`Remove ${label}`}
             onRemove={() =>
               setItems((current) => current.filter((item) => item !== label))

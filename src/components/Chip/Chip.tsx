@@ -40,7 +40,7 @@ export interface ChipProps extends Omit<
   value?: string;
   /** Shows the animated check when selected. */
   showCheck?: boolean;
-  /** Close icon: fires onRemove. */
+  /** Close icon. A click anywhere on the chip fires `onRemove`, and the chip stops being a toggle; name it with `aria-label`, such as "Remove Design". */
   removable?: boolean;
   onRemove?: () => void;
   leadingIcon?: ReactNode;
@@ -103,7 +103,9 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
       )}
       role={selectionMode === "radio" ? "radio" : undefined}
       aria-checked={selectionMode === "radio" ? selected : undefined}
-      aria-pressed={selectionMode === "toggle" ? selected : undefined}
+      // Chip removível é ação, não alternância: com aria-pressed o leitor de tela dizia "não pressionado" num
+      // botão que remove, e quem usava o refy tinha de apagar o atributo à mão (aria-pressed={undefined}).
+      aria-pressed={selectionMode === "toggle" && !removable ? selected : undefined}
       onClick={(event) => {
         onClick?.(event);
         if (inGroup && !event.defaultPrevented) group.select(value);

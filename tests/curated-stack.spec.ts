@@ -48,10 +48,16 @@ test("Stack: cada degrau de gap segue o token --space-*, e trocar o token troca 
 test("Stack horizontal: ações no fim da linha, que em RTL é a esquerda", async ({ page }) => {
   for (const dir of ["", ";dir:rtl"]) {
     await story(page, "horizontal", "light", dir);
-    const el = stack(page);
-    const box = (await el.boundingBox())!;
-    const save = (await el.getByRole("button", { name: "Save" }).boundingBox())!;
-    const cancel = (await el.getByRole("button", { name: "Cancel" }).boundingBox())!;
+    // A fonte do tema chega depois do primeiro render e alarga os botões (73 → 79 px no Linux).
+    // Medir em três idas ao navegador pegava metade antes e metade depois da troca: o layout
+    // é forçado para a fonte começar a carregar, espera-se por ela e tudo é medido no mesmo quadro.
+    const { box, save, cancel } = await stack(page).evaluate(async (el) => {
+      el.getBoundingClientRect();
+      await document.fonts.ready;
+      const rect = (node: Element) => { const r = node.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width }; };
+      const [cancel, save] = ["Cancel", "Save"].map((name) => rect([...el.querySelectorAll("button")].find((b) => b.textContent?.trim() === name)!));
+      return { box: rect(el), save, cancel };
+    });
     expect(Math.abs(save.y - cancel.y)).toBeLessThanOrEqual(1);
     if (dir) {
       expect(Math.abs(save.x - box.x)).toBeLessThanOrEqual(1);

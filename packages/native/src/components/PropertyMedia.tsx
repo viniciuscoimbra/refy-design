@@ -13,8 +13,8 @@ import { Skeleton } from "./Skeleton";
 
 export type { PropertyMediaItem };
 export interface PropertyMediaProps extends PropertyMediaCoreProps {
-  /** Só no nativo: largura ÷ altura. Na web é `aspectRatio` do CSS ("4 / 3"). */
-  aspectRatio?: number;
+  /** Largura ÷ altura, em número (`4 / 3`) ou em texto com um número positivo ou dois separados por `/` (`"4 / 3"`, `".5"`). Outro texto, como `"auto 16 / 9"`, cai no padrão 4 ÷ 3. */
+  aspectRatio?: number | string;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -28,11 +28,25 @@ export function wrapIndex(next: number, length: number) {
   return length === 0 ? 0 : (next + length) % length;
 }
 
+// Do texto que a web passa ao `aspect-ratio` do CSS, só "a / b" ou um número, positivos, com os
+// números e os espaços do CSS (".5", "+2", "1e1"). Número passa como veio, porque o zero da 1.34.0 é
+// tamanho automático no Yoga.
+const cssNumber = String.raw`\+?(?:\d*\.\d+|\d+)(?:[eE][+-]?\d+)?`;
+const space = "[ \\t\\n\\r\\f]*";
+const ratioText = new RegExp(`^${space}(${cssNumber})${space}(?:/${space}(${cssNumber})${space})?$`);
+function ratioOf(value: number | string): number {
+  if (typeof value === "number") return value;
+  const match = ratioText.exec(value);
+  const ratio = match ? Number(match[1]) / Number(match[2] ?? 1) : NaN;
+  return Number.isFinite(ratio) && ratio > 0 ? ratio : 4 / 3;
+}
+
 /**
  * Galeria de fotos com setas, pontos e contador "Foto X de N". Carregando mostra o esqueleto;
  * se a foto falha, um aviso com "Tentar novamente". A foto entra deslizando do lado escolhido.
  */
-export function PropertyMedia({ items, index, defaultIndex = 0, onIndexChange, aspectRatio = 4 / 3, fit = "cover", loading = false, errorMessage, onRetry, style }: PropertyMediaProps) {
+export function PropertyMedia({ items, index, defaultIndex = 0, onIndexChange, aspectRatio: aspectRatioProp = 4 / 3, fit = "cover", loading = false, errorMessage, onRetry, style }: PropertyMediaProps) {
+  const aspectRatio = ratioOf(aspectRatioProp);
   const t = useRefy();
   const reduced = useReducedMotion(t.pick("--motion-reduced", 0) === 1);
   const [internal, setInternal] = useState(defaultIndex);
@@ -143,3 +157,8 @@ export function PropertyMedia({ items, index, defaultIndex = 0, onIndexChange, a
     </View>
   );
 }
+
+/** O mesmo nome da web. */
+export const MediaGallery = PropertyMedia;
+export type MediaGalleryProps = PropertyMediaProps;
+export type MediaGalleryItem = PropertyMediaItem;

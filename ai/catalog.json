@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.34.0",
-  "sourceSha256": "0db034bed59d4cdf7dcfa6467f8989b39a494e2f9a6eff64c78a05f53f535d69",
+  "packageVersion": "1.35.0",
+  "sourceSha256": "ca7899c6210c5cead09d48439fffd5f57eaae7e7fc9f05483cb2ff1105011c0c",
   "collections": [
     {
       "id": "core",
@@ -1407,7 +1407,8 @@
     "Título de bloco é `SectionHeader`; título de cartão é o `title` do `CardHeader`; título de janela, gaveta, aviso ou vazio é a prop `title` do componente. `h2` a `h6` soltos o `refy check` recusa (`heading-local`).",
     "Cor, fundo, fonte, tamanho de texto, raio e sombra vêm do tema: nada disso escrito na página, nem com token (`background-local`, `typography-local`, `appearance-literal`).",
     "Página em português ou espanhol monta `LocaleProvider` de `@refy-design/web/locales/pt` (ou `/es`) em volta do app; sem ele, as peças escrevem rótulos e nomes para leitor de tela em inglês.",
-    "Nada de `button`, `input`, `select` ou `textarea` crus (`raw-control`)."
+    "Nada de `button`, `input`, `select` ou `textarea` crus (`raw-control`).",
+    "Ícone vem da Lucide, instalada no app: `lucide-react` na web, `lucide-react-native` no Mobile (o refy não traz ícones nem depende dela). Passe o componente na prop de ícone sem `size` nem `color`, como `leadingIcon={<Plus />}`: o refy dimensiona e pinta. No Mobile o ícone lê `useIconStyle()`. Não desenhe `svg` à mão."
   ],
   "choices": "control-choices.md",
   "providers": [
@@ -1419,7 +1420,7 @@
     },
     {
       "name": "LocaleProvider",
-      "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. A site in one language imports it from '@refy-design/web/locales/pt' (or '/locales/es'): one dictionary, and `locale` is optional. Only a screen that switches language imports it from '@refy-design/web', with `locale` required: that one ships en, pt and es (about 21 kB gzip more), and refy check refuses it with a fixed locale.",
+      "description": "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. A site in one language imports it from '@refy-design/web/locales/pt' (or '/locales/es') and wraps the app in `<LocaleProvider>` with no props: one dictionary, and the props below belong to this import. The LocaleProvider from '@refy-design/web' (`switchingLanguagesImport`) is another one, only for a screen that switches language: there `locale` is required, it ships en, pt and es (about 21 kB gzip more), and refy check refuses it with a fixed locale. Never mix the two: the root one with the `messages` of '/locales/pt' still needs `locale`.",
       "import": "import { LocaleProvider } from '@refy-design/web/locales/pt';",
       "document": "providers.json"
     }
@@ -2055,7 +2056,7 @@
         "--space-2",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/PropertyActionGroup.json"
     },
     {
@@ -9324,7 +9325,7 @@
       "howToUse": [
         "Use it for filters people turn on and off above a list, and for choices shown inside a field.",
         "Mark the active filter with `selected` and show how many items it has with `count`.",
-        "Use `removable` with `onRemove` for a choice that can be taken out, and update your list in it.",
+        "Use `removable` with `onRemove` for a choice that can be taken out, and update your list in it. A click anywhere on the chip removes it, so name it with `aria-label`, such as \"Remove Design\".",
         "When only one chip of the row can be on, put the row in `ChipGroup` with `mode=\"single\"` and a `label`: the group gives the arrow keys and one Tab stop.",
         "For a row of independent filters with a name, use `ChipGroup` with `mode=\"multiple\"`. Give each chip a `value`."
       ],
@@ -10809,7 +10810,8 @@
         "For actions on several rows, turn on `selectable` and read the checked keys in `onSelectionChange`; the header box checks every filtered row.",
         "To flag a whole row, such as low stock, return a tone from `rowTone`: `success`, `info`, `warn` or `danger`, the same names as `Badge`.",
         "Show `loading`, `error` and `empty` in place of the rows instead of hiding the table.",
-        "On mobile, set `minTableWidth`: the table scrolls sideways instead of squeezing the columns."
+        "On mobile, set `minTableWidth`: the table scrolls sideways instead of squeezing the columns.",
+        "To let people hide columns, keep the visible keys in state and pass only those columns in `columns`; a Popover with one Checkbox per column works as the picker. The table has no visibility prop of its own."
       ],
       "alternatives": [
         "Records that move between stages: KanbanBoard.",
@@ -11023,7 +11025,8 @@
       "howToUse": [
         "Use it for the main numbers of a dashboard or plan: revenue, active users, limit per minute.",
         "Write the name in `label`, the number in `value` and the unit in `unit`. Explain the number in `description` when it is not obvious.",
-        "Show the change with `delta` and a small trend in `chart`. Your application calculates both."
+        "Show the change with `delta` and a small trend in `chart`. Your application calculates both.",
+        "Put several in a `StatGroup`: it places them side by side, as many as fit at 180 px each, and wraps on a narrow screen. It has no column prop."
       ],
       "alternatives": [
         "Usage against a limit: UsageMeter.",
@@ -12318,7 +12321,7 @@
         "--weight-bold",
         "--weight-regular"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/PropertyCard.json"
     },
     {
@@ -12448,7 +12451,7 @@
         "--surface-border-width",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/PropertyMedia.json"
     },
     {
@@ -12528,7 +12531,7 @@
         "--text-sm",
         "--text-xs"
       ],
-      "mobile": "com-divergencia",
+      "mobile": "igual",
       "document": "components/SwipeDeck.json"
     },
     {
@@ -12781,19 +12784,22 @@
         "The page keeps 72 px clear under the fixed top bar when the browser scrolls to a focused control. With a taller top bar, set `--app-shell-scroll-padding` on `html`: scroll padding belongs to the document, so the `ThemeProvider` cannot set it."
       ],
       "alternatives": [
-        "A public site page: SiteHeader, Hero, Section and SiteFooter."
+        "A public site page: SiteHeader, Hero, Section and SiteFooter.",
+        "An app made only for phones, with a bottom bar and no sidebar: PageHeader and the page, with a BottomNav at the end, without AppShell."
       ],
       "locales": {
         "pt": {
           "description": "Estrutura de aplicação que compõe navegação lateral, barra superior e área de conteúdo.",
           "alternatives": [
-            "Página de site público: SiteHeader, Hero, Section e SiteFooter."
+            "Página de site público: SiteHeader, Hero, Section e SiteFooter.",
+            "App feito só para celular, com barra no rodapé e sem menu lateral: PageHeader e a página, com um BottomNav no fim, sem AppShell."
           ]
         },
         "es": {
           "description": "Estructura de aplicación que compone navegación lateral, barra superior y área de contenido.",
           "alternatives": [
-            "Una página de sitio público: SiteHeader, Hero, Section y SiteFooter."
+            "Una página de sitio público: SiteHeader, Hero, Section y SiteFooter.",
+            "App hecha solo para móvil, con barra inferior y sin menú lateral: PageHeader y la página, con un BottomNav al final, sin AppShell."
           ]
         }
       },
@@ -13138,7 +13144,8 @@
       "howToUse": [
         "Use it for the first screen of a public page: the main title, one sentence and the main actions.",
         "Write the `title` as the promise of the page, the `lead` as the proof in one sentence, and put one primary and one secondary action in `actions`.",
-        "The layout comes from the theme: switching the theme changes the hero without code."
+        "The layout comes from the theme: switching the theme changes the hero without code.",
+        "Put it straight in the page, without a container: when it spans the window it gets the page side margin (`--section-padding-inline`), the same as Section."
       ],
       "alternatives": [
         "The title of an app screen: PageHeader."
@@ -13186,7 +13193,9 @@
         "--hero-title-weight",
         "--ink-1",
         "--primary",
+        "--section-padding-inline",
         "--space-3",
+        "--space-4",
         "--space-6",
         "--space-8",
         "--text-display"
@@ -13211,7 +13220,8 @@
         "Use it for each block of a public page: an argument with its proof, such as text next to an image, a demo or numbers.",
         "Put the proof in `aside`. Use `layout=\"split\"` for side by side, and `reverse` to alternate sides down the page.",
         "On mobile the parts stack, and screen readers always read the text first.",
-        "Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`."
+        "Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`.",
+        "Without `width`, a section that spans the window gets the page side margin, the same as `content` and `wide`; inside a narrower container, such as a `wide` section or a Card, it gets none."
       ],
       "alternatives": [
         "Data grids inside an app: Table or Card."
@@ -13324,6 +13334,7 @@
         "Use it at the top of public pages: logo that leads home, up to five links and one call to action.",
         "On a narrow screen the links go to a drawer behind the Menu button; the logo and the action stay in the bar.",
         "Use `tone=\"brand\"` to paint the bar in the brand color. Pass `logo` (drawn for light backgrounds), `logoInverse` (drawn for dark backgrounds) or both: the header measures its own background and shows the one made for it. With only the other one, an image logo sits on a plate of the opposite tone, so it never disappears.",
+        "Without a logo, `homeLabel` shows as the name of the site, cut with an ellipsis before the action and the Menu.",
         "Pass `onNavigate` when the app has its own router; without it the links follow `href`."
       ],
       "alternatives": [

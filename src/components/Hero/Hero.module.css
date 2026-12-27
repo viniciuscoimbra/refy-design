@@ -1,6 +1,9 @@
 .hero {
   display: grid;
   gap: var(--hero-media-gap, var(--space-6));
+  /* Margem lateral da página, a mesma da Section, só quando o Hero ocupa a janela (ver Section). */
+  box-sizing: border-box;
+  padding-inline: clamp(0px, (100% - 100vw + 20px) * 999, var(--section-padding-inline, var(--space-4, 16px)));
 }
 .fold {
   display: grid;

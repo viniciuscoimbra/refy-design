@@ -1,9 +1,9 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); com-divergencia: um componente da família falta no mobile, ou uma prop ou um valor só um lado aceita, listado em divergences; so-web: não existe no mobile.",
-  "mobileVersion": "1.20.0",
+  "mobileVersion": "1.21.0",
   "summary": {
-    "igual": 125,
-    "com-divergencia": 44,
+    "igual": 129,
+    "com-divergencia": 40,
     "so-web": 22
   },
   "families": {
@@ -15,7 +15,7 @@
     "GoogleButton": "com-divergencia",
     "Fab": "com-divergencia",
     "FabMenu": "igual",
-    "PropertyActionGroup": "com-divergencia",
+    "PropertyActionGroup": "igual",
     "Input": "com-divergencia",
     "Textarea": "com-divergencia",
     "DateInput": "igual",
@@ -151,10 +151,10 @@
     "Card": "igual",
     "Accordion": "igual",
     "CodeBlock": "igual",
-    "PropertyCard": "com-divergencia",
+    "PropertyCard": "igual",
     "Coverflow": "com-divergencia",
-    "PropertyMedia": "com-divergencia",
-    "SwipeDeck": "com-divergencia",
+    "PropertyMedia": "igual",
+    "SwipeDeck": "igual",
     "VoiceRecorder": "igual",
     "IntentComposer": "igual",
     "Kbd": "so-web",
@@ -262,12 +262,6 @@
           "values": []
         }
       }
-    },
-    "PropertyActionGroup": {
-      "missing": [
-        "DecisionActions"
-      ],
-      "members": {}
     },
     "Input": {
       "missing": [],
@@ -790,12 +784,6 @@
         }
       }
     },
-    "PropertyCard": {
-      "missing": [
-        "ContentCard"
-      ],
-      "members": {}
-    },
     "Coverflow": {
       "missing": [],
       "members": {
@@ -810,32 +798,6 @@
           "values": []
         }
       }
-    },
-    "PropertyMedia": {
-      "missing": [
-        "MediaGallery"
-      ],
-      "members": {
-        "PropertyMedia": {
-          "onlyWeb": [],
-          "onlyMobile": [],
-          "values": [
-            {
-              "name": "aspectRatio",
-              "onlyWeb": [
-                "string"
-              ],
-              "onlyMobile": []
-            }
-          ]
-        }
-      }
-    },
-    "SwipeDeck": {
-      "missing": [
-        "DecisionDeck"
-      ],
-      "members": {}
     },
     "StickyFooter": {
       "missing": [],

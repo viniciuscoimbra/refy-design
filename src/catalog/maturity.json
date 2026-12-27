@@ -967,7 +967,7 @@
       "since": "1.20.0",
       "evidence": [
         "tests/curated-reference-range.spec.ts:19",
-        "tests/curated-stack.spec.ts:67",
+        "tests/curated-stack.spec.ts:73",
         "tests/curated-ticket.spec.ts:22",
         "tests/template-issue-chat.spec.ts:152"
       ]
@@ -1504,9 +1504,9 @@
         "tests/curated-stack.spec.ts:21",
         "tests/curated-stack.spec.ts:35",
         "tests/curated-stack.spec.ts:48",
-        "tests/curated-stack.spec.ts:67",
-        "tests/curated-stack.spec.ts:80",
-        "tests/curated-stack.spec.ts:90"
+        "tests/curated-stack.spec.ts:73",
+        "tests/curated-stack.spec.ts:86",
+        "tests/curated-stack.spec.ts:96"
       ]
     },
     "Bubble": {

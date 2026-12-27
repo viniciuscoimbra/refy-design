@@ -40,6 +40,13 @@
   width: 100%;
   max-width: none;
 }
+/* Sem largura de página: a seção que ocupa a janela ganha a margem lateral da página, a mesma de
+   content e wide; dentro de um contêiner mais estreito que a janela, o cálculo dá 0 e nada muda.
+   Os 20px absorvem a barra de rolagem. */
+.width-auto {
+  box-sizing: border-box;
+  padding-inline: clamp(0px, (100% - 100vw + 20px) * 999, var(--section-padding-inline, var(--space-4, 16px)));
+}
 .text,
 .aside {
   min-width: 0;

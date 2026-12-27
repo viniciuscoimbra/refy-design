@@ -92,3 +92,7 @@ export function PropertyCard({ title, subtitle, value, valueSuffix, address, pri
     </Card>
   );
 }
+
+/** O mesmo nome da web. */
+export const ContentCard = PropertyCard;
+export type ContentCardProps = PropertyCardProps;

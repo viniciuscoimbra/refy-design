@@ -126,8 +126,8 @@ export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(function Site
       )}
       <header ref={setRefs} className={cn(styles.header, sticky && styles.sticky, className)} data-tone={tone} data-ink={dark ? "light" : "dark"} {...rest}>
         <div className={styles.bar}>
-          <a href={homeHref} className={styles.home} aria-label={homeLabel} data-plate={plate}>
-            {shownLogo}
+          <a href={homeHref} className={styles.home} aria-label={shownLogo ? homeLabel : undefined} data-plate={plate}>
+            {shownLogo ?? <span className={styles.homeText}>{homeLabel}</span>}
           </a>
           <div className={styles.links}>
             <NavigationMenu items={items} activeId={activeId} onNavigate={onNavigate} label={m.navigation} />

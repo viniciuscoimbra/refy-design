@@ -11,7 +11,8 @@
       "For actions on several rows, turn on `selectable` and read the checked keys in `onSelectionChange`; the header box checks every filtered row.",
       "To flag a whole row, such as low stock, return a tone from `rowTone`: `success`, `info`, `warn` or `danger`, the same names as `Badge`.",
       "Show `loading`, `error` and `empty` in place of the rows instead of hiding the table.",
-      "On mobile, set `minTableWidth`: the table scrolls sideways instead of squeezing the columns."
+      "On mobile, set `minTableWidth`: the table scrolls sideways instead of squeezing the columns.",
+      "To let people hide columns, keep the visible keys in state and pass only those columns in `columns`; a Popover with one Checkbox per column works as the picker. The table has no visibility prop of its own."
     ],
     "alternatives": [
       "Records that move between stages: KanbanBoard.",

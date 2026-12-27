@@ -6,6 +6,32 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.35.0] - 2026-12-26
+
+Celular: `@refy-design/mobile` vai para 1.21.0: `DecisionActions`, `DecisionDeck`, `ContentCard` e `MediaGallery` chegam com os nomes da web, e o `PropertyMedia` aceita `aspectRatio` em texto do CSS, e o `Button` dá aos ícones 14 px e a cor do rótulo.
+
+### Adicionado
+
+- Docs: página Ícones (`/docs/icones`) em pt, en e es. O refy não traz conjunto de ícones e recomenda a Lucide, `lucide-react` na web e `lucide-react-native` no Mobile, instalada no app; as regras de página da IA, a documentação das props de `Button` e `IconButton` e o README do Mobile dizem o mesmo: passe o ícone sem tamanho nem cor e não desenhe `svg` à mão.
+- `DecisionActions`, `DecisionDeck`, `ContentCard` e `MediaGallery` no celular, com os tipos `DecisionAction`, `DecisionDeckItem` e `MediaGalleryItem`, os mesmos nomes da web. No celular, o `aspectRatio` do `PropertyMedia` também aceita texto com um número positivo ou dois separados por `/`, como `"4 / 3"`; outro texto, como `"auto 16 / 9"`, cai em 4/3.
+
+### Alterado
+
+- A paridade com o celular por API passa de 125 para 129 famílias iguais de 191, com 40 que diferem e 22 só da web. Das 40, 22 têm prop, valor, exigência ou componente próprio de um lado, e 18 diferem só em props que um lado herda do elemento HTML ou do React Native, como `required` e `minLength` nos campos da web. Antes desta versão eram 26 e 18.
+- `Hero` e `Section` sem `width` ganham a margem lateral da página (`--section-padding-inline`) quando ocupam a janela: numa página montada sem contêiner, título e texto não encostam mais na borda da tela do celular. Dentro de um contêiner mais estreito, como uma seção `wide` ou um Card, nada muda, e `width="full"` continua de ponta a ponta.
+- Link sem estilo de componente usa `--primary-ink`, a cor de texto da marca que todo tema mede a 4.5:1 contra a superfície. `--primary` é cor de preenchimento e dava 3.7:1 no modo escuro de refy-site e vidro. Um tema feito à mão que define `--primary` sem `--primary-ink` passa a ter a cor de texto do refy nos links soltos; os temas do `refy theme` sempre definem as duas.
+
+### Corrigido
+
+- Celular: o `Button` não passava tamanho e cor ao `leadingIcon` e ao `trailingIcon`, e o ícone que lê `useIconStyle()` saía com 24 px e preto; agora recebe os mesmos 14 px da web e a cor do rótulo.
+
+- Catálogo de IA: a ficha do `LocaleProvider` dizia que `locale` era opcional sem dizer que isso só vale para o import de `@refy-design/web/locales/pt`; num teste com modelo leve, uma sessão juntou o `LocaleProvider` da raiz com o `messages` de `/locales/pt` e sem `locale`, e as três telas não compilaram. A ficha e a documentação das props agora dizem qual import é cada um, que o de um idioma vai sem props e que os dois não se misturam.
+- `SiteHeader` sem logo mostrava o link da página inicial vazio: `homeLabel` era só o nome acessível dele. Agora aparece como o nome do site, cortado com reticências antes da ação e do Menu.
+- Site: o HTML pré-renderizado apontava imagens importadas para caminhos de fonte (`/src/...`), que davam 404 no refy.design. Agora aponta para os arquivos do build, e a conferência do site recusa `/src/` em `src`, `href`, `srcset` e `poster`.
+- `Chip` com `removable` não se anuncia mais como alternância: ele mantinha `aria-pressed`, então o leitor de tela dizia "não pressionado" num botão que remove, e os exemplos e o `Multiselect` apagavam o atributo à mão com `aria-pressed={undefined}`. O chip removível agora é uma ação, e a documentação diz que um clique em qualquer ponto o remove e que ele precisa de `aria-label`, como "Remover Design".
+- Catálogo de IA: as regras de página vinham no fim do `refy component` e da ficha do MCP, depois de exemplos e tokens (linha 354 de 361 no `Chip`), onde um modelo que lê parte da saída não chega; num teste com modelo leve, uma sessão escreveu `h1` solto nas três telas. Agora elas vêm logo depois do `import`.
+- Guia de uso: `Stat` diz que o `StatGroup` põe os números lado a lado com 180 px cada e quebra a linha, sem prop de colunas; `Table` diz como deixar a pessoa esconder colunas; `AppShell` manda o app só de celular com barra no rodapé para `PageHeader` e `BottomNav`, sem a moldura.
+
 ## [1.34.0] - 2026-12-26
 
 Celular: `@refy-design/mobile` vai para 1.20.0: o `DataGrid` ordena pelo cabeçalho da coluna e seleciona linhas.

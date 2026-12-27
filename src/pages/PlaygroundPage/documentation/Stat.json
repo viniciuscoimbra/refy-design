@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it for the main numbers of a dashboard or plan: revenue, active users, limit per minute.",
       "Write the name in `label`, the number in `value` and the unit in `unit`. Explain the number in `description` when it is not obvious.",
-      "Show the change with `delta` and a small trend in `chart`. Your application calculates both."
+      "Show the change with `delta` and a small trend in `chart`. Your application calculates both.",
+      "Put several in a `StatGroup`: it places them side by side, as many as fit at 180 px each, and wraps on a narrow screen. It has no column prop."
     ],
     "alternatives": [
       "Usage against a limit: UsageMeter.",

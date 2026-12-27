@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ActivityIndicator, Animated, Easing, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Animated, Easing, Pressable, Text } from "react-native";
 import type { PressableProps, StyleProp, TextStyle, View as ViewType } from "react-native";
 import type { ButtonCoreProps, ButtonProgressEffect, ButtonSize, ButtonStatus, ButtonVariant } from "@refy-design/web/contracts";
 import { useRefy } from "../theme";
@@ -8,6 +8,7 @@ import type { RefyContext } from "../theme";
 import { useReducedMotion } from "../hooks";
 import { fill, hitSlopFor } from "../primitives";
 import { GlassFill, useMaterial } from "../material";
+import { IconSlot } from "../icon";
 
 export type { ButtonProgressEffect, ButtonSize, ButtonStatus, ButtonVariant };
 export interface ButtonProps extends ButtonCoreProps, Omit<PressableProps, "children" | "style"> {
@@ -166,13 +167,15 @@ export const Button = forwardRef<ViewType, ButtonProps>(function Button(
         const c = colors(t, variant, pressed ? "pressed" : "rest");
         const fg = current === "success" ? t.pick<string>("--on-good") : current === "error" ? t.pick<string>("--on-critical") : c.fg;
         const text = { color: fg, fontSize, ...t.font("--font-body", t.pick<number>("--control-font-weight", "--weight-semi")) };
+        // Mesmo tamanho que o CSS da web impõe ao svg do ícone; a cor acompanha o rótulo.
+        const iconSize = t.pick<number>("--control-icon-size-sm", 14);
         const content = (
           <>
             {isLoading && effect === "spinner" && <ActivityIndicator size="small" color={fg} style={{ transform: [{ scale: 0.7 }], opacity: 0.85 }} />}
-            {!isLoading && !feedback && leadingIcon ? <View>{leadingIcon}</View> : null}
+            {!isLoading && !feedback && leadingIcon ? <IconSlot size={iconSize} color={fg}>{leadingIcon}</IconSlot> : null}
             {feedback && <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: fg, fontSize: 16, lineHeight: 16 }}>{current === "success" ? "✓" : "×"}</Text>}
             {label != null && label !== false && (typeof label === "string" || typeof label === "number" ? <Text numberOfLines={1} style={[text, labelStyle]}>{label}</Text> : label)}
-            {!isLoading && !feedback && trailingIcon ? <View>{trailingIcon}</View> : null}
+            {!isLoading && !feedback && trailingIcon ? <IconSlot size={iconSize} color={fg}>{trailingIcon}</IconSlot> : null}
           </>
         );
         return (

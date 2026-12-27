@@ -18,6 +18,14 @@ import { comparePng, decodePng, encodePng } from "./compare.mjs";
 import { SITE_PROBE, fetchSite, guardedPage, launchGuarded, observeCss, observeHtml, probeWithBrowser, resolvePublic, themeFromObservations } from "./theme-extract.mjs";
 import { READING_SCHEMA, mergeReadings, readingRequest, translateDescription, translateHtml } from "./translate.mjs";
 import { PARTS_APP_HTML, PARTS_APP_MIME, PARTS_APP_URI, partsMarkdown, partsOf } from "./screen-parts.mjs";
+// As regras de toda tela iam no fim da ficha, depois de exemplos e tokens (linha 354 de 361 no Chip): quem
+// lê a ficha pela metade, como o modelo leve que corta a saída com head, nunca chegava a elas. Em 26/12 uma
+// sessão Haiku escreveu h1 solto nas três telas com a regra na ficha. Agora elas vêm logo depois do import.
+const withPageRules = (doc, rules) => {
+  if (!rules) return doc;
+  if (!("import" in doc)) return { ...doc, pageRules: rules };
+  return Object.fromEntries(Object.entries(doc).flatMap(([key, value]) => key === "import" ? [[key, value], ["pageRules", rules]] : [[key, value]]));
+};
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(join(packageRoot, path), "utf8");
@@ -417,7 +425,7 @@ const TOOLS = [
       const provider = context.providerFor(String(name));
       if (provider) return { ...context.header, ...provider, kind: "provider" };
       const { component, member } = findComponent(String(name), context);
-      return { ...context.header, ...(await context.fullDocumentFor(component)), maturity: component.maturity, mobile: component.mobile, ...(context.catalog?.pageRules ? { pageRules: context.catalog.pageRules } : {}), ...(member ? { resolution: { family: component.id, apiMember: member } } : {}) };
+      return withPageRules({ ...context.header, ...(await context.fullDocumentFor(component)), maturity: component.maturity, mobile: component.mobile, ...(member ? { resolution: { family: component.id, apiMember: member } } : {}) }, context.catalog?.pageRules);
     },
   },
   {

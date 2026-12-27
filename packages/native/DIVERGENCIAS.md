@@ -155,7 +155,7 @@ Este arquivo lista o que o nativo faz diferente da web e por quê. Ele foi escri
 
 **PropertyActionGroup.** A largura de 360 pt que empilha os botões é medida no próprio grupo, como o `@container` da web. O contorno do botão ativo é uma borda em volta dele (o RN não tem `outline-offset`). O botão que processa também fica desativado ao toque, porque o Button nativo trava durante o carregamento.
 
-**PropertyMedia.** `aspectRatio` é número (largura ÷ altura, padrão 4/3); na web é o texto do CSS. Sem setas do teclado. Até 544 pt de largura as setas descem para baixo e os pontos sobem 44, como a regra de 34rem da web. Cada ponto tem 22 pt de altura com 11 de folga para cima e para baixo, e encosta no vizinho sem sobrepor o alvo.
+**PropertyMedia.** `aspectRatio` aceita número (largura ÷ altura, padrão 4/3) ou, em texto, um número positivo ou dois separados por `/` (`"4 / 3"`, `".5"`); outro texto, como `"auto 16 / 9"`, cai em 4/3. Na web o texto vai inteiro ao CSS. Sem setas do teclado. Até 544 pt de largura as setas descem para baixo e os pontos sobem 44, como a regra de 34rem da web. Cada ponto tem 22 pt de altura com 11 de folga para cima e para baixo, e encosta no vizinho sem sobrepor o alvo.
 
 **FileUpload.** O celular não tem arrastar e soltar nem `<input type="file">`. A escolha vem de `pickFiles({ accept, multiple })`, injetado pelo app (expo-document-picker ou react-native-document-picker), e sem ele o botão não aparece: nenhuma dependência nova no pacote. O arquivo é `{ name, size, type?, uri? }` no lugar do `File` do DOM; a miniatura usa `uri` quando o tipo é `image/*`. A dica padrão diz "Escolha no seu dispositivo." porque "Arraste arquivos para cá" não vale no toque.
 

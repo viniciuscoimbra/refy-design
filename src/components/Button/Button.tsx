@@ -45,9 +45,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, Bu
   /** Visual preview of a linked gesture; it does not click or change disabled. */
   interactionState?: "hover" | "pressed";
   size?: ButtonSize;
-  /** Icon to the left of the label (16px recommended). */
+  /** Icon to the left of the label, such as `<Plus />` from lucide-react. Pass it without size or color: the button sizes and paints it. */
   leadingIcon?: ReactNode;
-  /** Icon to the right of the label. */
+  /** Icon to the right of the label, sized and painted by the button like `leadingIcon`. */
   trailingIcon?: ReactNode;
   /** Shows a spinner and blocks clicks. */
   loading?: boolean;

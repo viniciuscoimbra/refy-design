@@ -4,6 +4,14 @@ import { fileURLToPath } from "node:url";
 import { resolve, relative, isAbsolute, sep } from "node:path";
 import { inspectFiles } from "./check.mjs";
 import { buildIndex, normalize, searchCatalog } from "./search.mjs";
+// As regras de toda tela iam no fim da ficha, depois de exemplos e tokens (linha 354 de 361 no Chip): quem
+// lê a ficha pela metade, como o modelo leve que corta a saída com head, nunca chegava a elas. Em 26/12 uma
+// sessão Haiku escreveu h1 solto nas três telas com a regra na ficha. Agora elas vêm logo depois do import.
+const withPageRules = (doc, rules) => {
+  if (!rules) return doc;
+  if (!("import" in doc)) return { ...doc, pageRules: rules };
+  return Object.fromEntries(Object.entries(doc).flatMap(([key, value]) => key === "import" ? [[key, value], ["pageRules", rules]] : [[key, value]]));
+};
 const catalog = JSON.parse(
   readFileSync(
     fileURLToPath(new URL("../../ai/catalog.json", import.meta.url)),
@@ -187,7 +195,7 @@ try {
       throw Error(`Ambiguous API member ${args[0]}; use family id: ${candidates.map(c => c.id).join(", ")}`);
     const component = candidates[0];
     // NATP-02: o agente sabe se a família existe no @refy-design/mobile sem abrir outra fonte.
-    const document = { ...documentFor(component), maturity: component.maturity, mobile: component.mobile, ...(catalog.pageRules ? { pageRules: catalog.pageRules } : {}) };
+    const document = withPageRules({ ...documentFor(component), maturity: component.maturity, mobile: component.mobile }, catalog.pageRules);
     console.log(JSON.stringify(primary ? document : {
       ...document,
       resolution: {

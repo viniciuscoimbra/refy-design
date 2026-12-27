@@ -12,9 +12,9 @@ import type { DeepPartial } from "../lib/mergeMessages";
 export { pt as messages };
 
 export interface LocaleProviderProps {
-  /** Tag BCP 47 usada na formatação de datas e números. Padrão: "pt-BR". */
+  /** Opcional só neste import: tag BCP 47 usada na formatação de datas e números, padrão "pt-BR". O LocaleProvider importado de "@refy-design/web" é outro, exige `locale` e é só para tela que troca de idioma. */
   locale?: string;
-  /** Substitui textos prontos, parcial ou inteiro. */
+  /** Troca textos prontos, parcial ou inteiro. Não serve para escolher o idioma: este import já traz o dicionário em português. */
   messages?: DeepPartial<RefyMessages>;
   children: ReactNode;
 }

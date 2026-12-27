@@ -6,6 +6,7 @@
       "Use it at the top of public pages: logo that leads home, up to five links and one call to action.",
       "On a narrow screen the links go to a drawer behind the Menu button; the logo and the action stay in the bar.",
       "Use `tone=\"brand\"` to paint the bar in the brand color. Pass `logo` (drawn for light backgrounds), `logoInverse` (drawn for dark backgrounds) or both: the header measures its own background and shows the one made for it. With only the other one, an image logo sits on a plate of the opposite tone, so it never disappears.",
+      "Without a logo, `homeLabel` shows as the name of the site, cut with an ellipsis before the action and the Menu.",
       "Pass `onNavigate` when the app has its own router; without it the links follow `href`."
     ],
     "alternatives": [
@@ -58,7 +59,7 @@
           "name": "logo",
           "type": "ReactNode",
           "required": false,
-          "description": "Logo drawn for light backgrounds: an `<img>`, an SVG or text. An SVG drawn in `currentColor` follows the bar by itself. Pass `logo`, `logoInverse` or both."
+          "description": "Logo drawn for light backgrounds: an `<img>`, an SVG or text. An SVG drawn in `currentColor` follows the bar by itself. Pass `logo`, `logoInverse` or both; without either, `homeLabel` shows as text."
         },
         {
           "name": "logoInverse",
@@ -70,7 +71,7 @@
           "name": "homeLabel",
           "type": "string",
           "required": true,
-          "description": "Accessible name of the link around the logo, e.g. \"Casa Lume, home\"."
+          "description": "Name of the home link, e.g. \"Casa Lume\". With a logo it is the accessible name of the link; without one it is the visible text, cut with an ellipsis when space runs out."
         },
         {
           "name": "homeHref",

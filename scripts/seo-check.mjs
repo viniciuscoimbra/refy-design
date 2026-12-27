@@ -32,6 +32,8 @@ for (const path of files) {
   const canonical = attr(html, /<link rel="canonical" href="([^"]*)"/);
   const lang = attr(html, /<html lang="([^"]*)"/);
   const expectedLang = LANG[route.split("/")[1] === "en" || route.split("/")[1] === "es" ? route.split("/")[1] : ""];
+  // Caminho de fonte do servidor de desenvolvimento (/src/...) não existe no ar: dá 404.
+  for (const [, attr, value] of html.matchAll(/\b(src|href|srcset|poster)="(\/src\/[^"]*)"/g)) fail(file, `${attr}="${value}" aponta para o código-fonte e dá 404 no ar`);
   if (!title) fail(file, "sem <title>");
   else if (/[—–]/.test(title)) fail(file, `título com travessão: ${title}`);
   else titles.set(`${lang} ${title}`, [...(titles.get(`${lang} ${title}`) ?? []), file]);

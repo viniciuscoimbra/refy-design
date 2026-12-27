@@ -58,8 +58,10 @@ test('o id da família conta como componente, e basta um no mobile para não ser
 test('o gerador lê interseção, herdada que carrega dado, obrigatórias e variantes do código real', () => {
   const docs = JSON.parse(readFileSync('src/pages/RefySitePage/nativeDocs.json', 'utf8'));
   const values = (name, prop) => docs[name].valuesDiffer.find((diff) => diff.name === prop);
-  // `number & {}` na web e no celular: só a web aceita texto.
-  assert.deepEqual(values('PropertyMedia', 'aspectRatio'), { name: 'aspectRatio', onlyWeb: ['string'], onlyMobile: [] });
+  // `number | string` na web e número no celular: só a web aceita texto.
+  assert.deepEqual(values('Drawer', 'width'), { name: 'width', onlyWeb: ['string'], onlyMobile: [] });
+  // O celular também aceita o texto do CSS desde o lote 5, então o aspectRatio deixa de diferir.
+  assert.equal(values('PropertyMedia', 'aspectRatio'), undefined);
   assert.ok(values('Input', 'value').onlyWeb.includes('number'));
   assert.ok(docs.Label.requiredDiffer);
   assert.ok(docs.PostalCodeInput.requiredDiffer);

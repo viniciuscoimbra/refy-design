@@ -29,7 +29,7 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
   { layout = "split", reverse = false, wide = false, width = "auto", aside, className, children, ...rest },
   ref,
 ) {
-  const sized = width !== "auto" && styles[`width-${width}`];
+  const sized = styles[`width-${width}`];
   if (layout === "columns")
     return <section ref={ref} className={cn(styles.columns, sized, className)} {...rest}>{children}</section>;
   return (

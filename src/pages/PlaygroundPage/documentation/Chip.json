@@ -5,7 +5,7 @@
     "howToUse": [
       "Use it for filters people turn on and off above a list, and for choices shown inside a field.",
       "Mark the active filter with `selected` and show how many items it has with `count`.",
-      "Use `removable` with `onRemove` for a choice that can be taken out, and update your list in it.",
+      "Use `removable` with `onRemove` for a choice that can be taken out, and update your list in it. A click anywhere on the chip removes it, so name it with `aria-label`, such as \"Remove Design\".",
       "When only one chip of the row can be on, put the row in `ChipGroup` with `mode=\"single\"` and a `label`: the group gives the arrow keys and one Tab stop.",
       "For a row of independent filters with a name, use `ChipGroup` with `mode=\"multiple\"`. Give each chip a `value`."
     ],
@@ -95,7 +95,7 @@
           "defaultValue": "false",
           "type": "boolean | undefined",
           "required": false,
-          "description": "Close icon: fires onRemove."
+          "description": "Close icon. A click anywhere on the chip fires `onRemove`, and the chip stops being a toggle; name it with `aria-label`, such as \"Remove Design\"."
         },
         {
           "name": "onRemove",
@@ -288,7 +288,7 @@
       "id": "Removivel",
       "label": "Removable",
       "description": "",
-      "code": "import { Chip } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [items, setItems] = useState(['Document', 'Design', 'Image']);\n  const [expanded, setExpanded] = useState(false);\n  const visible = expanded ? items : items.slice(0, 1);\n  return (\n    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>\n      {visible.map((label) => (\n        <Chip\n          key={label}\n          variant=\"selection\"\n          removable\n          aria-pressed={undefined}\n          aria-label={`Remove ${label}`}\n          onRemove={() =>\n            setItems((current) => current.filter((item) => item !== label))\n          }\n        >\n          {label}\n        </Chip>\n      ))}\n      {items.length > visible.length && (\n        <Chip\n          variant=\"selection\"\n          aria-pressed={undefined}\n          aria-label=\"Show other selections\"\n          onClick={() => setExpanded(true)}\n        >\n          +{items.length - visible.length}\n        </Chip>\n      )}\n      {items.length === 0 && (\n        <Chip\n          onClick={() => {\n            setItems(['Document', 'Design', 'Image']);\n            setExpanded(false);\n          }}\n        >\n          Restart\n        </Chip>\n      )}\n    </div>\n  );\n}"
+      "code": "import { Chip } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const [items, setItems] = useState(['Document', 'Design', 'Image']);\n  const [expanded, setExpanded] = useState(false);\n  const visible = expanded ? items : items.slice(0, 1);\n  return (\n    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>\n      {visible.map((label) => (\n        <Chip\n          key={label}\n          variant=\"selection\"\n          removable\n          aria-label={`Remove ${label}`}\n          onRemove={() =>\n            setItems((current) => current.filter((item) => item !== label))\n          }\n        >\n          {label}\n        </Chip>\n      ))}\n      {items.length > visible.length && (\n        <Chip\n          variant=\"selection\"\n          aria-pressed={undefined}\n          aria-label=\"Show other selections\"\n          onClick={() => setExpanded(true)}\n        >\n          +{items.length - visible.length}\n        </Chip>\n      )}\n      {items.length === 0 && (\n        <Chip\n          onClick={() => {\n            setItems(['Document', 'Design', 'Image']);\n            setExpanded(false);\n          }}\n        >\n          Restart\n        </Chip>\n      )}\n    </div>\n  );\n}"
     },
     {
       "id": "VariacoesDoHandoff",

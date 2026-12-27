@@ -74,7 +74,7 @@
           "name": "trailingIcon",
           "type": "ReactNode",
           "required": false,
-          "description": "Icon to the right of the label."
+          "description": "Icon to the right of the label, sized and painted by the button like `leadingIcon`."
         },
         {
           "name": "loading",

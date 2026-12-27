@@ -67,3 +67,23 @@ export function PropertyActionGroup({ state = "idle", activeAction, onAction, or
     </View>
   );
 }
+
+export type DecisionAction = "reject" | "save" | "select";
+export interface DecisionActionsProps extends Omit<PropertyActionGroupProps, "activeAction" | "onAction" | "disabledActions" | "labels" | "actions"> {
+  activeAction?: DecisionAction;
+  onAction?: (action: DecisionAction) => void;
+  disabledActions?: DecisionAction[];
+  labels?: Partial<Record<DecisionAction, string>>;
+  /** Which buttons show, always in the order reject, save, select. Leave out "save" for a yes or no decision. */
+  actions?: DecisionAction[];
+}
+const toVisit = (action: DecisionAction): PropertyAction => (action === "select" ? "visit" : action);
+/** O mesmo nome da web: `select` no lugar de `visit`. */
+export function DecisionActions({ activeAction, onAction, disabledActions, labels, actions, ...rest }: DecisionActionsProps) {
+  return <PropertyActionGroup {...rest}
+    activeAction={activeAction && toVisit(activeAction)}
+    disabledActions={disabledActions?.map(toVisit)}
+    labels={labels ? { reject: labels.reject, save: labels.save, visit: labels.select } : undefined}
+    actions={actions?.map(toVisit)}
+    onAction={action => onAction?.(action === "visit" ? "select" : action)} />;
+}

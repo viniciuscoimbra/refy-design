@@ -343,6 +343,18 @@ const preloads = (r) => [
   ].filter(Boolean).map((href) => `<link rel="modulepreload" crossorigin href="${href}" />`),
   ...(r.family ? familyChunks(r.family) : []),
 ];
+// O servidor de desenvolvimento devolve o caminho de fonte de uma imagem importada (/src/...), que
+// não existe no ar. Troca pelo arquivo que o build gerou, lido do manifesto; imagem pequena que o
+// build embutiu no JS (fora do manifesto) vai embutida também aqui.
+const MIME = { svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", avif: "image/avif" };
+const builtAsset = (source) => {
+  const entry = Object.entries(manifest).find(([key]) => resolve("site", key) === resolve(source.slice(1)));
+  if (entry) return `/${entry[1].file}`;
+  const ext = source.split(".").pop().toLowerCase();
+  if (!MIME[ext]) throw Error(`${source}: nem no manifesto do build, nem imagem que dê para embutir.`);
+  return `data:${MIME[ext]};base64,${readFileSync(resolve(source.slice(1))).toString("base64")}`;
+};
+const builtAssets = (markup) => markup.replace(/\b(src|href|srcset|poster)="(\/src\/[^"]+)"/g, (_, attr, source) => `${attr}="${builtAsset(source)}"`);
 const page = (r, { noindex = false } = {}) => {
   const url = SITE + r.path;
   const ld = r.ld?.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": r.ld }).replace(/</g, "\\u003c")}</script>` : "";
@@ -361,7 +373,7 @@ const page = (r, { noindex = false } = {}) => {
     ...verify, ld, ...preloads(r),
   ].filter(Boolean).join("\n    ");
   // Oculto só na tela: o React troca este conteúdo no primeiro render, e robô sem JS lê o texto.
-  const stat = `<div data-static style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${r.nav}<main>${r.body}</main></div>`;
+  const stat = builtAssets(`<div data-static style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${r.nav}<main>${r.body}</main></div>`);
   let html = template.replace(/<title>[\s\S]*?<\/title>\s*/, "").replace(/<meta name="description"[^>]*>\s*/, "").replace(/<html lang="[^"]*">/, `<html lang="${HTML_LANG[r.locale]}">`);
   html = html.replace("</head>", `  ${head}\n  </head>`).replace('<div id="root"></div>', `<div id="root">${stat}</div>`);
   if (!html.includes("data-static")) throw Error('index.html sem <div id="root"></div>; o template mudou.');

@@ -437,7 +437,7 @@ How to use:
 
 - Use it for filters people turn on and off above a list, and for choices shown inside a field.
 - Mark the active filter with `selected` and show how many items it has with `count`.
-- Use `removable` with `onRemove` for a choice that can be taken out, and update your list in it.
+- Use `removable` with `onRemove` for a choice that can be taken out, and update your list in it. A click anywhere on the chip removes it, so name it with `aria-label`, such as "Remove Design".
 - When only one chip of the row can be on, put the row in `ChipGroup` with `mode="single"` and a `label`: the group gives the arrow keys and one Tab stop.
 - For a row of independent filters with a name, use `ChipGroup` with `mode="multiple"`. Give each chip a `value`.
 
@@ -2247,6 +2247,7 @@ How to use:
 - Use it for the main numbers of a dashboard or plan: revenue, active users, limit per minute.
 - Write the name in `label`, the number in `value` and the unit in `unit`. Explain the number in `description` when it is not obvious.
 - Show the change with `delta` and a small trend in `chart`. Your application calculates both.
+- Put several in a `StatGroup`: it places them side by side, as many as fit at 180 px each, and wraps on a narrow screen. It has no column prop.
 
 Choose something else:
 
@@ -3329,6 +3330,7 @@ How to use:
 - To flag a whole row, such as low stock, return a tone from `rowTone`: `success`, `info`, `warn` or `danger`, the same names as `Badge`.
 - Show `loading`, `error` and `empty` in place of the rows instead of hiding the table.
 - On mobile, set `minTableWidth`: the table scrolls sideways instead of squeezing the columns.
+- To let people hide columns, keep the visible keys in state and pass only those columns in `columns`; a Popover with one Checkbox per column works as the picker. The table has no visibility prop of its own.
 
 Choose something else:
 
@@ -3970,6 +3972,7 @@ How to use:
 Choose something else:
 
 - A public site page: SiteHeader, Hero, Section and SiteFooter.
+- An app made only for phones, with a bottom bar and no sidebar: PageHeader and the page, with a BottomNav at the end, without AppShell.
 
 | Key | What it does |
 |---|---|
@@ -4049,6 +4052,7 @@ How to use:
 - Use it for the first screen of a public page: the main title, one sentence and the main actions.
 - Write the `title` as the promise of the page, the `lead` as the proof in one sentence, and put one primary and one secondary action in `actions`.
 - The layout comes from the theme: switching the theme changes the hero without code.
+- Put it straight in the page, without a container: when it spans the window it gets the page side margin (`--section-padding-inline`), the same as Section.
 
 Choose something else:
 
@@ -4067,6 +4071,7 @@ How to use:
 - Put the proof in `aside`. Use `layout="split"` for side by side, and `reverse` to alternate sides down the page.
 - On mobile the parts stack, and screen readers always read the text first.
 - Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`.
+- Without `width`, a section that spans the window gets the page side margin, the same as `content` and `wide`; inside a narrower container, such as a `wide` section or a Card, it gets none.
 
 Choose something else:
 
@@ -4084,6 +4089,7 @@ How to use:
 - Use it at the top of public pages: logo that leads home, up to five links and one call to action.
 - On a narrow screen the links go to a drawer behind the Menu button; the logo and the action stay in the bar.
 - Use `tone="brand"` to paint the bar in the brand color. Pass `logo` (drawn for light backgrounds), `logoInverse` (drawn for dark backgrounds) or both: the header measures its own background and shows the one made for it. With only the other one, an image logo sits on a plate of the opposite tone, so it never disappears.
+- Without a logo, `homeLabel` shows as the name of the site, cut with an ellipsis before the action and the Menu.
 - Pass `onNavigate` when the app has its own router; without it the links follow `href`.
 
 Choose something else:

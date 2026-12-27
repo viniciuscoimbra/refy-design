@@ -23,11 +23,11 @@ export type SiteHeaderTone = "surface" | "brand";
 
 /** Props for the SiteHeader component. */
 export interface SiteHeaderCoreProps {
-  /** Logo drawn for light backgrounds: an `<img>`, an SVG or text. An SVG drawn in `currentColor` follows the bar by itself. Pass `logo`, `logoInverse` or both. */
+  /** Logo drawn for light backgrounds: an `<img>`, an SVG or text. An SVG drawn in `currentColor` follows the bar by itself. Pass `logo`, `logoInverse` or both; without either, `homeLabel` shows as text. */
   logo?: ReactNode;
   /** Logo drawn for dark backgrounds. The header measures its own background and shows the logo made for it. When only one is given and the background does not suit it, an image logo sits on a plate of the opposite tone, so it never disappears. */
   logoInverse?: ReactNode;
-  /** Accessible name of the link around the logo, e.g. "Casa Lume, home". */
+  /** Name of the home link, e.g. "Casa Lume". With a logo it is the accessible name of the link; without one it is the visible text, cut with an ellipsis when space runs out. */
   homeLabel: string;
   /** Where the logo leads. Default "/". */
   homeHref?: string;
