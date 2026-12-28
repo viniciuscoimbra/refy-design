@@ -295,10 +295,7 @@
     }
   ],
   "maturity": {
-    "state": "experimental",
-    "gaps": [
-      "O teste de interação não roda o axe"
-    ]
+    "state": "estavel"
   },
   "aiTests": {
     "prompts": [

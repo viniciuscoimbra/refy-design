@@ -18,6 +18,7 @@
   font-size: var(--text-sm);
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h1);
   font-weight: var(--weight-semi);
@@ -58,6 +59,7 @@
   gap: var(--space-1);
 }
 .tipTitle {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-md);
   font-weight: var(--weight-semi);

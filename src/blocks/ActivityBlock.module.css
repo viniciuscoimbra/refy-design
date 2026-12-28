@@ -184,6 +184,7 @@
   font-variant-numeric: tabular-nums;
 }
 .heading {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);

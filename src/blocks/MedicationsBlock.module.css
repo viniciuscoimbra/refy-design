@@ -1,0 +1,229 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  grid-template-areas:
+    "header aside"
+    "day aside";
+  align-items: start;
+  gap: var(--space-6) var(--space-8);
+  max-width: 1080px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+.header {
+  grid-area: header;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+}
+.progress {
+  margin-block-start: var(--space-2);
+}
+.day {
+  grid-area: day;
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.period {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.periodTitle {
+  margin: 0;
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--border);
+  color: var(--ink-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semi);
+}
+.items {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A late dose gets a soft warning background that reaches past the list on both sides, so the text
+   stays in line with the period titles and the buttons keep room from the edge of the color. */
+.items > li > * {
+  margin-inline: calc(var(--space-3) * -1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+}
+.items > li[data-late] > * {
+  background: var(--weak-soft);
+}
+.items > li[data-state="taken"] .pillBox,
+.items > li[data-state="skipped"] .pillBox {
+  opacity: 0.45;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+.late {
+  color: var(--weak-ink);
+  font-weight: var(--weight-semi);
+}
+.done {
+  color: var(--good-ink);
+  font-weight: var(--weight-semi);
+}
+li[data-state="skipped"] .done {
+  color: var(--ink-3);
+}
+.actions {
+  display: flex;
+  gap: var(--space-1);
+}
+.pillBox {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2, var(--surface-container));
+  --pill: var(--primary);
+}
+.pillBox[data-color="1"] {
+  --pill: var(--info);
+}
+.pillBox[data-color="2"] {
+  --pill: var(--weak);
+}
+.pillBox[data-color="3"] {
+  --pill: var(--tertiary, var(--ink-2));
+}
+.pill {
+  width: 28px;
+  height: 28px;
+  fill: var(--pill);
+}
+.half {
+  fill: color-mix(in srgb, var(--pill) 45%, var(--surface));
+}
+.notice {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.aside {
+  grid-area: aside;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.card {
+  display: grid;
+  gap: var(--space-3);
+}
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semi);
+}
+.refill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.refill p {
+  margin: 0;
+}
+.refillName {
+  font-weight: var(--weight-semi);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.week {
+  margin: 0;
+  color: var(--ink-2);
+}
+.week strong {
+  color: var(--ink-1);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semi);
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.days li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+.bar {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 28px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2, var(--surface-container));
+}
+.bar > span {
+  width: 100%;
+  background: var(--primary);
+}
+.days li[data-today] .bar > span {
+  background: color-mix(in srgb, var(--primary) 55%, var(--surface));
+}
+.dayName {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+.days li[data-today] .dayName {
+  color: var(--ink-1);
+  font-weight: var(--weight-semi);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Phone: one column, the doses first and the refill and the week under them. */
+@media (max-width: 820px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "day" "aside";
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4)) var(--space-8);
+  }
+  .items > li > * {
+    margin-inline: calc(var(--space-2) * -1);
+    padding-inline: var(--space-2);
+  }
+}

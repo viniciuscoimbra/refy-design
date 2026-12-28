@@ -1,0 +1,206 @@
+.page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 560px) 340px;
+  justify-content: center;
+  align-items: start;
+  gap: var(--space-10);
+  min-width: 0;
+  padding: var(--space-10) var(--page-margin, var(--space-6));
+  color: var(--ink-1);
+}
+.main {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.header {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+.eyebrow {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.title {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+}
+.stars {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+/* The stars are the question of the screen: big enough to tap with a thumb. */
+.stars > div {
+  --rating-star: 2.5rem;
+}
+.word {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--ink-2);
+  font-weight: var(--weight-semi);
+}
+.tip {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--line);
+}
+.sectionTitle {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.send {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.sum {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+}
+.done {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--text-md);
+}
+.aside {
+  position: sticky;
+  top: var(--space-6);
+  min-width: 0;
+}
+.receipt {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 4;
+  border-radius: var(--radius-md);
+}
+.ground {
+  fill: color-mix(in srgb, var(--surface-2) 60%, var(--surface));
+}
+.blocks {
+  fill: var(--surface-2);
+}
+.park {
+  fill: color-mix(in srgb, var(--good) 22%, var(--surface-2));
+}
+.street {
+  stroke: var(--surface);
+  stroke-width: 10;
+}
+.routeHalo {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 14;
+  stroke-linejoin: round;
+}
+.route {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+.pickup,
+.destination {
+  stroke: var(--surface);
+  stroke-width: 4;
+}
+.pickup {
+  fill: var(--primary);
+}
+.destination {
+  fill: var(--ink-1);
+}
+.stops {
+  display: grid;
+  gap: var(--space-2);
+}
+.stops p {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+.dot,
+.square {
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+.square {
+  border-radius: 2px;
+  background: var(--ink-1);
+}
+.time {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.fare {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--line);
+}
+.fare div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.fare dt {
+  color: var(--ink-2);
+}
+.fare dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.fare .total {
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--line);
+  font-weight: var(--weight-semi);
+}
+.fare .total dt {
+  color: var(--ink-1);
+}
+/* Phone: the rating comes first, as the screen that opens when the ride ends; the receipt follows. */
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding: var(--space-8) var(--page-margin-phone, var(--space-4));
+  }
+  .aside {
+    position: static;
+  }
+}

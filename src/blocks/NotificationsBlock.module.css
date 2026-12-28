@@ -1,0 +1,116 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: 640px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+}
+.filter {
+  justify-self: start;
+}
+.group {
+  display: grid;
+  gap: var(--space-2);
+}
+.groupTitle {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+.list {
+  display: grid;
+  /* The tint reaches past the text by the same amount on both sides, wide enough to hold the dot. */
+  margin: 0 calc(var(--space-5) * -1);
+  padding: 0;
+  list-style: none;
+}
+/* Unread lines: a soft tint and a dot at the start, which go away with "Mark all as read". */
+.item {
+  position: relative;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+}
+.item[data-unread] {
+  /* A light wash of the brand over the page, quiet in dark mode too (--primary-soft is a strong green there). */
+  background: color-mix(in srgb, var(--primary) 8%, var(--bg, var(--surface)));
+}
+/* Unread lines in a row read as one tinted block: round corners only where the run starts and ends. */
+.item[data-unread] + .item[data-unread] {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.item[data-unread]:has(+ .item[data-unread]) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.item[data-unread]::before {
+  content: "";
+  position: absolute;
+  /* Level with the avatar's center, not the middle of a line that may wrap to three rows. */
+  top: calc(var(--space-3) + var(--space-4));
+  /* Centered in the side padding: the same room to the block edge and to the photo. */
+  inset-inline-start: calc(var(--space-5) / 2 - var(--space-1));
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background: var(--primary-ink);
+  transform: translateY(-50%);
+}
+.thumb {
+  display: block;
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.quote {
+  color: var(--ink-2);
+}
+.empty {
+  margin: 0;
+  color: var(--ink-2);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  /* On a phone the unread tint runs from one screen edge to the other, as in the apps. */
+  .list {
+    margin-inline: calc(var(--page-margin-phone, var(--space-4)) * -1);
+  }
+  .item {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+    border-radius: 0;
+  }
+  .item[data-unread]::before {
+    inset-inline-start: calc(var(--page-margin-phone, var(--space-4)) / 2 - 3px);
+    width: 6px;
+    height: 6px;
+  }
+  .page {
+    gap: var(--space-4);
+    padding: var(--space-4) var(--page-margin-phone, var(--space-4)) var(--space-8);
+  }
+}

@@ -58,37 +58,39 @@
   border-radius: var(--avatar-square-radius, var(--radius-lg));
 }
 
-/* Gradientes determinísticos de marca (prop `seed`) — só tokens semânticos;
- * segundo stop escurecido via color-mix (135deg, como o brand-gradient). */
+/* Gradientes determinísticos de marca (prop `seed`), só com tokens semânticos. As iniciais são
+ * brancas, e no tema escuro --info, --critical e --ink-2 são claros (feitos para texto sobre fundo
+ * escuro): o primeiro stop dava 1,6:1. Os dois stops saem escurecidos (55% da cor), o que deixa o
+ * stop mais claro acima de 4,5:1 nos temas da casa, claro e escuro. O da marca recebe o mesmo véu. */
 .g0 {
-  background: var(--avatar-background, var(--brand-gradient));
+  background: var(--avatar-background, linear-gradient(color-mix(in srgb, var(--legacy-black) 45%, transparent), color-mix(in srgb, var(--legacy-black) 45%, transparent)), var(--brand-gradient));
 }
 .g1 {
   background: var(--avatar-background, linear-gradient(
     135deg,
-    var(--info),
-    color-mix(in srgb, var(--info) 45%, var(--legacy-black))
+    color-mix(in srgb, var(--info) 55%, var(--legacy-black)),
+    color-mix(in srgb, var(--info) 35%, var(--legacy-black))
   ));
 }
 .g2 {
   background: var(--avatar-background, linear-gradient(
     135deg,
-    var(--critical),
-    color-mix(in srgb, var(--critical) 45%, var(--legacy-black))
+    color-mix(in srgb, var(--critical) 55%, var(--legacy-black)),
+    color-mix(in srgb, var(--critical) 35%, var(--legacy-black))
   ));
 }
 .g3 {
   background: var(--avatar-background, linear-gradient(
     135deg,
-    var(--weak),
-    color-mix(in srgb, var(--weak) 45%, var(--legacy-black))
+    color-mix(in srgb, var(--weak) 55%, var(--legacy-black)),
+    color-mix(in srgb, var(--weak) 35%, var(--legacy-black))
   ));
 }
 .g4 {
   background: var(--avatar-background, linear-gradient(
     135deg,
-    var(--ink-2),
-    color-mix(in srgb, var(--ink-2) 55%, var(--legacy-black))
+    color-mix(in srgb, var(--ink-2) 55%, var(--legacy-black)),
+    color-mix(in srgb, var(--ink-2) 35%, var(--legacy-black))
   ));
 }
 

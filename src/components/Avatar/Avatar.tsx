@@ -77,7 +77,8 @@ export function Avatar({
         className
       )}
       style={{
-        background: src || useSeed || toneName ? undefined : color ?? "var(--avatar-background, var(--brand-gradient))",
+        // The brand gradient gets the same dark veil as the seeded ones, so white initials pass 4.5:1.
+        background: src || useSeed || toneName ? undefined : color ?? "var(--avatar-background, linear-gradient(color-mix(in srgb, var(--legacy-black) 45%, transparent), color-mix(in srgb, var(--legacy-black) 45%, transparent)), var(--brand-gradient))",
         ...style,
       }}
       {...rest}

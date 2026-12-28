@@ -93,14 +93,16 @@
         "tests/template-document-bank.spec.ts:280",
         "tests/template-flights-reviews.spec.ts:119",
         "tests/template-product-status.spec.ts:202",
-        "tests/template-product-status.spec.ts:74"
+        "tests/template-product-status.spec.ts:74",
+        "tests/template-social.spec.ts:22",
+        "tests/template-social.spec.ts:68",
+        "tests/template-social.spec.ts:81"
       ]
     },
     "IconButton": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -239,7 +241,9 @@
         "tests/template-checkout.spec.ts:75",
         "tests/template-flights-reviews.spec.ts:43",
         "tests/template-flights-reviews.spec.ts:81",
-        "tests/template-roadmap-seat.spec.ts:44"
+        "tests/template-roadmap-seat.spec.ts:44",
+        "tests/template-social.spec.ts:22",
+        "tests/template-social.spec.ts:81"
       ]
     },
     "ToggleGroup": {
@@ -559,7 +563,8 @@
         "tests/curated-comments-emoji.spec.ts:236",
         "tests/template-discussion-playlist.spec.ts:103",
         "tests/template-discussion-playlist.spec.ts:133",
-        "tests/template-issue-chat.spec.ts:107"
+        "tests/template-issue-chat.spec.ts:107",
+        "tests/template-social.spec.ts:22"
       ]
     },
     "StoryViewer": {
@@ -890,6 +895,7 @@
       "evidence": [
         "tests/direction-rtl.spec.ts:67",
         "tests/template-product-status.spec.ts:109",
+        "tests/template-social.spec.ts:68",
         "tests/template-week-sheet-deploy.spec.ts:315"
       ]
     },
@@ -1157,10 +1163,10 @@
       ]
     },
     "Stat": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "O teste de interação não roda o axe"
+      "state": "estavel",
+      "since": "1.39.0",
+      "evidence": [
+        "tests/template-social.spec.ts:68"
       ]
     },
     "ReferenceRange": {
@@ -1194,7 +1200,6 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -1242,7 +1247,8 @@
       "state": "estavel",
       "since": "1.30.0",
       "evidence": [
-        "tests/curated-video-call.spec.ts:53"
+        "tests/curated-video-call.spec.ts:53",
+        "tests/template-social.spec.ts:22"
       ]
     },
     "AvatarGroup": {
@@ -1270,10 +1276,10 @@
       ]
     },
     "Card": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "Sem teste de interação marcado"
+      "state": "estavel",
+      "since": "1.39.0",
+      "evidence": [
+        "tests/template-social.spec.ts:22"
       ]
     },
     "Accordion": {
@@ -1531,7 +1537,7 @@
     },
     "LessonPath": {
       "state": "estavel",
-      "since": "1.42.0",
+      "since": "1.43.0",
       "evidence": [
         "tests/curated-lesson-path.spec.ts:20"
       ]

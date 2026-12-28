@@ -152,7 +152,7 @@ export function Drawer({ open, modal = true, onOpenChange, side = "right", title
         <Pressable {...pan.panHandlers} onLayout={measure("handle")} accessibilityRole="button" accessibilityLabel={`Altura do painel: ${name(current!)}`} onPress={cycle} hitSlop={8} style={{ paddingTop: 12, paddingBottom: 8, alignItems: "center", minHeight: 24 }}>{grabBar}</Pressable>
       ) : <View {...pan.panHandlers} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ paddingTop: 12, paddingBottom: 4, alignItems: "center" }}>{grabBar}</View>)}
       {(title != null || !hideClose) && (
-        <View {...(bottom ? pan.panHandlers : {})} onLayout={measure("head")} style={{ flexDirection: "row", alignItems: "center", gap: t.size("--space-3", 12), paddingTop: bottom ? 12 : 20, paddingBottom: bottom ? t.size("--space-2", 8) : 20, paddingHorizontal: 22, borderBottomWidth: bottom ? 0 : 1, borderBottomColor: lineSoft }}>
+        <View {...(bottom ? pan.panHandlers : {})} onLayout={measure("head")} style={{ flexDirection: "row", alignItems: "center", gap: t.size("--space-3", 12), paddingTop: bottom ? 12 : 20, paddingBottom: bottom ? t.size("--space-2", 8) : 20, paddingHorizontal: t.size("--space-4", 16), borderBottomWidth: bottom ? 0 : 1, borderBottomColor: lineSoft }}>
           <View accessibilityRole="header" style={{ flex: 1, minWidth: 0 }}>
             {title != null ? renderText(title, { color: t.pick<string>("--ink-1", "--on-surface"), fontSize: h5, letterSpacing: -0.01 * h5, ...t.font("--font-headline", "--weight-bold") }) : null}
           </View>
@@ -165,7 +165,7 @@ export function Drawer({ open, modal = true, onOpenChange, side = "right", title
           {renderText(children, { color: t.pick<string>("--ink-2", "--on-surface-variant"), fontSize: t.size("--text-sm", 13), lineHeight: Math.round(t.size("--text-sm", 13) * 1.55), ...t.font("--font-body", "--weight-regular") })}
         </ScrollView>
       </View>
-      {footer != null && <View onLayout={measure("foot")} style={{ paddingVertical: t.size("--space-4", 16), paddingHorizontal: 22, borderTopWidth: 1, borderTopColor: lineSoft }}>{footer}</View>}
+      {footer != null && <View onLayout={measure("foot")} style={{ paddingVertical: t.size("--space-4", 16), paddingHorizontal: t.size("--space-4", 16), borderTopWidth: 1, borderTopColor: lineSoft }}>{footer}</View>}
     </>
   );
   const panel = (

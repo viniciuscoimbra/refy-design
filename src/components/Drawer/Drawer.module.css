@@ -94,7 +94,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 20px 22px;
+  /* Title and footer start where the content starts (the body's 16 px), not 6 px further in. */
+  padding: 20px var(--space-4);
   border-bottom: 1px solid var(--line-soft, var(--surface-container-high));
   flex: none;
 }
@@ -128,7 +129,7 @@
 
 .foot {
   flex: none;
-  padding: var(--space-4) 22px;
+  padding: var(--space-4);
   border-top: 1px solid var(--line-soft, var(--surface-container-high));
 }
 
@@ -202,11 +203,22 @@
   touch-action: none;
 }
 .handle:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--primary));
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
   outline-offset: -2px;
   border-radius: var(--radius-sm);
 }
+.panel:focus:not(:focus-visible) {
+  /* The panel takes focus by script when it opens, so the reader starts inside it. Opened by a tap or
+     a click, a ring around the whole sheet only looked like a stray green border; opened from the
+     keyboard, the browser marks it :focus-visible and the ring below shows where focus is. The rings use
+     the control outline: --focus-ring is a shadow, which made the outline invalid and hid it. */
+  outline: none;
+}
+.panel:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: -2px;
+}
 .body:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--primary));
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
   outline-offset: -2px;
 }

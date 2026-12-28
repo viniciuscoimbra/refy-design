@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.42.0",
-  "sourceSha256": "e1818f97e747abde1aa0ef73691bb4ce608892abfc79d7059b9f1c83ad3df834",
+  "packageVersion": "1.43.0",
+  "sourceSha256": "f3ca63d1b0cdd12a86eeca9700bbb13500c295f5a025eca84405b52903bc52b7",
   "collections": [
     {
       "id": "core",
@@ -10559,12 +10559,12 @@
         "IconButton"
       ],
       "hooks": [
+        "--control-focus-outline",
         "--drawer-body-padding",
         "--drawer-radius",
         "--drawer-surface",
         "--drawer-width",
         "--elev-5",
-        "--focus-ring",
         "--font-body",
         "--font-headline",
         "--ink-1",
@@ -10579,7 +10579,7 @@
         "--motion-orientation-exit-duration",
         "--on-surface",
         "--on-surface-variant",
-        "--primary",
+        "--primary-ink",
         "--radius-sm",
         "--space-1",
         "--space-2",
@@ -11101,7 +11101,7 @@
       "collections": [
         "analytics"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "Stat",
       "description": "Display of a value with optional label, change and trend.",
       "usage": [],
@@ -11720,6 +11720,7 @@
         "--critical-ink",
         "--elev-2",
         "--font-body",
+        "--font-heading",
         "--ink-1",
         "--ink-2",
         "--ink-3",
@@ -12075,7 +12076,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "Card",
       "description": "Content surface with spacing, header and elevation levels.",
       "usage": [],
@@ -17131,6 +17132,209 @@
       "document": "templates/lab-results-01.json"
     },
     {
+      "id": "doctor-search-01",
+      "title": "Find a doctor",
+      "description": "Doctor search as in health plan apps: the specialty, filters for the plan, video visits and this week, each doctor with the rating, where they see patients and the next free times, and the chosen time beside the list, or as the next screen on a phone, with what the visit costs.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "Combobox",
+        "Chip",
+        "Card",
+        "Avatar",
+        "Badge",
+        "Segmented",
+        "KeyValueList",
+        "Callout",
+        "EmptyState"
+      ],
+      "pieces": [
+        "Combobox",
+        "ChipGroup",
+        "Card",
+        "Avatar",
+        "Badge",
+        "Chip",
+        "Segmented",
+        "KeyValueList",
+        "Callout",
+        "EmptyState"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Encontrar médico",
+          "description": "Busca de médico como nos apps de plano de saúde: a especialidade, filtros de plano, consulta por vídeo e esta semana, cada médico com a nota, onde atende e os próximos horários livres, e o horário escolhido ao lado da lista, ou como tela seguinte no celular, com quanto a consulta custa."
+        },
+        "es": {
+          "title": "Encontrar médico",
+          "description": "Búsqueda de médico como en las apps de planes de salud: la especialidad, filtros de plan, consulta por video y esta semana, cada médico con la nota, dónde atiende y los próximos horarios libres, y el horario elegido junto a la lista, o como pantalla siguiente en el móvil, con lo que cuesta la consulta."
+        }
+      },
+      "url": "https://refy.design/templates/doctor-search-01",
+      "document": "templates/doctor-search-01.json"
+    },
+    {
+      "id": "medications-01",
+      "title": "Today's medicines",
+      "description": "Today's medicines as in reminder apps: the morning, afternoon and night doses with the dose and how to take it, take or skip with one tap and undo, the late dose marked, the medicine running out with the refill request and the week in bars.",
+      "category": "dashboards",
+      "featured": false,
+      "families": [
+        "Item",
+        "ProgressBar",
+        "Badge",
+        "Button",
+        "Card"
+      ],
+      "pieces": [
+        "Item",
+        "ProgressBar",
+        "Badge",
+        "Button",
+        "Card"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Remédios do dia",
+          "description": "Remédios do dia como nos apps de lembrete: as doses da manhã, da tarde e da noite com a dose e como tomar, tomar ou pular com um toque e desfazer, a dose atrasada marcada, o remédio que está acabando com o pedido de reposição e a semana em barras."
+        },
+        "es": {
+          "title": "Medicamentos del día",
+          "description": "Medicamentos del día como en las apps de recordatorio: las dosis de la mañana, la tarde y la noche con la dosis y cómo tomarla, tomar u omitir con un toque y deshacer, la dosis atrasada marcada, el medicamento que se acaba con el pedido de reposición y la semana en barras."
+        }
+      },
+      "url": "https://refy.design/templates/medications-01",
+      "document": "templates/medications-01.json"
+    },
+    {
+      "id": "health-goals-01",
+      "title": "Health goals",
+      "description": "Health goals as in tracking apps: today's steps, water, sleep and active minutes, each against its goal, water counted with a tap, a goal changed in place with a slider, and the week's steps in bars with the goal line and the days in a row.",
+      "category": "dashboards",
+      "featured": false,
+      "families": [
+        "Card",
+        "ProgressBar",
+        "Slider",
+        "Button",
+        "IconButton"
+      ],
+      "pieces": [
+        "Card",
+        "ProgressBar",
+        "Slider",
+        "Button",
+        "IconButton"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Metas de saúde",
+          "description": "Metas de saúde como nos apps de acompanhamento: passos, água, sono e minutos ativos de hoje, cada um contra a sua meta, água contada com um toque, meta trocada no lugar com um controle deslizante, e os passos da semana em barras com a linha da meta e os dias seguidos."
+        },
+        "es": {
+          "title": "Metas de salud",
+          "description": "Metas de salud como en las apps de seguimiento: pasos, agua, sueño y minutos activos de hoy, cada uno frente a su meta, el agua contada con un toque, la meta cambiada en el lugar con un control deslizante, y los pasos de la semana en barras con la línea de la meta y los días seguidos."
+        }
+      },
+      "url": "https://refy.design/templates/health-goals-01",
+      "document": "templates/health-goals-01.json"
+    },
+    {
+      "id": "feed-01",
+      "title": "Photo feed",
+      "description": "Feed social: posts with a photo, like (also with a double click on the photo), save and comments opened in the post itself, the switch between For you and Following, and suggestions of whom to follow on the side. On a phone the posts touch the screen edges and the suggestions come after them.",
+      "category": "content",
+      "featured": false,
+      "families": [
+        "Card",
+        "Avatar",
+        "IconButton",
+        "CommentThread",
+        "Segmented",
+        "Button"
+      ],
+      "pieces": [
+        "Card",
+        "Avatar",
+        "IconButton",
+        "CommentThread",
+        "Segmented",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Feed de fotos",
+          "description": "Feed social: posts com foto, curtir (também com dois cliques na foto), salvar e comentários abertos no próprio post, a troca entre Para você e Seguindo, e sugestões de quem seguir ao lado. No celular os posts encostam nas bordas da tela e as sugestões vêm depois deles."
+        },
+        "es": {
+          "title": "Feed de fotos",
+          "description": "Feed social: publicaciones con foto, me gusta (también con doble clic en la foto), guardar y comentarios abiertos en la propia publicación, el cambio entre Para ti y Siguiendo, y sugerencias de a quién seguir al lado. En el móvil las publicaciones llegan a los bordes de la pantalla y las sugerencias vienen después."
+        }
+      },
+      "url": "https://refy.design/templates/feed-01",
+      "document": "templates/feed-01.json"
+    },
+    {
+      "id": "profile-01",
+      "title": "Profile with grid",
+      "description": "Public profile: photo, posts, followers and following, the follow and message buttons, the bio with a link and the photos in a three-column portrait grid, with the tab of photos the person was tagged in. Following adds one follower. On a phone the photo sits next to the numbers and the buttons take the full width.",
+      "category": "content",
+      "featured": false,
+      "families": [
+        "Avatar",
+        "Stat",
+        "Tabs",
+        "Button"
+      ],
+      "pieces": [
+        "Avatar",
+        "Stat",
+        "Tabs",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Perfil com grade",
+          "description": "Perfil público: foto, publicações, seguidores e seguindo, os botões de seguir e de mensagem, a bio com link e as fotos numa grade de três colunas em retrato, com a aba das fotos em que a pessoa foi marcada. Seguir soma um seguidor. No celular a foto fica ao lado dos números e os botões ocupam a largura."
+        },
+        "es": {
+          "title": "Perfil con cuadrícula",
+          "description": "Perfil público: foto, publicaciones, seguidores y seguidos, los botones de seguir y de mensaje, la biografía con enlace y las fotos en una cuadrícula de tres columnas en vertical, con la pestaña de las fotos en las que etiquetaron a la persona. Seguir suma un seguidor. En el móvil la foto queda junto a los números y los botones ocupan el ancho."
+        }
+      },
+      "url": "https://refy.design/templates/profile-01",
+      "document": "templates/profile-01.json"
+    },
+    {
+      "id": "notifications-01",
+      "title": "Notifications",
+      "description": "Social network notifications: likes, comments, mentions and new followers grouped into today, this week and earlier, with a filter for mentions and for activity on your posts. Unread ones stay marked until Mark all as read, and following back happens on the line itself.",
+      "category": "content",
+      "featured": false,
+      "families": [
+        "ActivityItem",
+        "Segmented",
+        "Button"
+      ],
+      "pieces": [
+        "ActivityItem",
+        "Segmented",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Notificações",
+          "description": "Notificações de rede social: curtidas, comentários, menções e novos seguidores agrupados em hoje, nesta semana e antes, com filtro de menções e de atividade nos seus posts. As não lidas ficam marcadas até Marcar todas como lidas, e seguir de volta acontece na própria linha."
+        },
+        "es": {
+          "title": "Notificaciones",
+          "description": "Notificaciones de red social: me gusta, comentarios, menciones y nuevos seguidores agrupados en hoy, esta semana y antes, con filtro de menciones y de actividad en tus publicaciones. Las no leídas quedan marcadas hasta Marcar todas como leídas, y seguir también se hace en la propia línea."
+        }
+      },
+      "url": "https://refy.design/templates/notifications-01",
+      "document": "templates/notifications-01.json"
+    },
+    {
       "id": "week-01",
       "title": "Week",
       "description": "Week schedule like work calendars: month and week at the top with previous, next and today, calendars to show or hide, events side by side when they overlap, drag to move and click an empty time to create one.",
@@ -17333,6 +17537,145 @@
       },
       "url": "https://refy.design/templates/ride-01",
       "document": "templates/ride-01.json"
+    },
+    {
+      "id": "place-search-01",
+      "title": "Address search",
+      "description": "Plan the ride: pickup and destination in two linked search fields, with saved places, recent ones and the distance to each, and a button that swaps the two. Once the destination is chosen, the trip shows distance and time, and the map beside it draws the route. On a phone the search fills the screen, and the map comes back as a strip on top when there is a destination.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "Combobox",
+        "Item",
+        "IconButton",
+        "Button"
+      ],
+      "pieces": [
+        "Combobox",
+        "Item",
+        "IconButton",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Buscar endereço",
+          "description": "Planejar a corrida: embarque e destino em dois campos de busca ligados, com lugares salvos, recentes e a distância de cada um, e o botão de trocar os dois. Escolhido o destino, a viagem mostra distância e tempo, e o mapa ao lado desenha a rota. No celular a busca ocupa a tela, e o mapa volta numa faixa no alto quando há destino."
+        },
+        "es": {
+          "title": "Buscar dirección",
+          "description": "Planear el viaje: recogida y destino en dos campos de búsqueda enlazados, con lugares guardados, recientes y la distancia de cada uno, y el botón que los intercambia. Elegido el destino, el viaje muestra distancia y tiempo, y el mapa al lado dibuja la ruta. En el móvil la búsqueda ocupa la pantalla, y el mapa vuelve en una franja arriba cuando hay destino."
+        }
+      },
+      "url": "https://refy.design/templates/place-search-01",
+      "document": "templates/place-search-01.json"
+    },
+    {
+      "id": "ride-tracking-01",
+      "title": "Driver on the way",
+      "description": "The driver on the way: the car on the map with the minutes to the pickup, who is coming, the rating, the car and the plate in large type, the code to say before getting in, quick messages, the trip, and cancelling with the fee stated first. On a phone the map opens the screen edge to edge.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "Card",
+        "Avatar",
+        "Badge",
+        "KeyValueList",
+        "Callout",
+        "Button"
+      ],
+      "pieces": [
+        "Card",
+        "Avatar",
+        "Badge",
+        "KeyValueList",
+        "Callout",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Motorista a caminho",
+          "description": "O motorista a caminho: o carro no mapa com os minutos até o embarque, quem vem, a nota, o carro e a placa em destaque, o código para dizer antes de entrar, mensagens prontas, a viagem e o cancelamento com a taxa dita antes. No celular o mapa abre a tela de ponta a ponta."
+        },
+        "es": {
+          "title": "Conductor en camino",
+          "description": "El conductor en camino: el coche en el mapa con los minutos hasta la recogida, quién viene, la nota, el coche y la matrícula destacada, el código que se dice antes de subir, mensajes rápidos, el viaje y la cancelación con el cargo dicho antes. En el móvil el mapa abre la pantalla de borde a borde."
+        }
+      },
+      "url": "https://refy.design/templates/ride-tracking-01",
+      "document": "templates/ride-tracking-01.json"
+    },
+    {
+      "id": "ride-rating-01",
+      "title": "Rate and tip",
+      "description": "End of the ride: stars for the driver with a word for each score, what went well or wrong (the list switches at four stars), a tip in ready amounts or another value, a total that follows, and the receipt beside it with route, times and fare.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "Rating",
+        "Chip",
+        "NumberInput",
+        "Avatar",
+        "Card",
+        "Badge",
+        "Button"
+      ],
+      "pieces": [
+        "Rating",
+        "ChipGroup",
+        "Chip",
+        "NumberInput",
+        "Avatar",
+        "Card",
+        "Badge",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Avaliar e dar gorjeta",
+          "description": "Fim da corrida: estrelas para o motorista com a palavra de cada nota, o que foi bom ou ruim (a lista troca de lado em quatro estrelas), gorjeta em valores prontos ou outro valor, o total que acompanha e o recibo ao lado com rota, horários e tarifa."
+        },
+        "es": {
+          "title": "Valorar y dejar propina",
+          "description": "Fin del viaje: estrellas para el conductor con la palabra de cada nota, lo que estuvo bien o mal (la lista cambia de lado en cuatro estrellas), propina en importes listos u otro importe, el total que acompaña y el recibo al lado con ruta, horarios y tarifa."
+        }
+      },
+      "url": "https://refy.design/templates/ride-rating-01",
+      "document": "templates/ride-rating-01.json"
+    },
+    {
+      "id": "ride-history-01",
+      "title": "Ride history",
+      "description": "Past rides by month, with the total spent, the personal or business profile and the cancelled ones marked. The chosen ride opens beside the list on a wide screen and as the next screen on a phone, with the route, the driver and the rating given, the fare, the receipt by email and riding there again.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "Item",
+        "Segmented",
+        "KeyValueList",
+        "Avatar",
+        "Badge",
+        "Button"
+      ],
+      "pieces": [
+        "Item",
+        "Segmented",
+        "KeyValueList",
+        "Avatar",
+        "Badge",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Histórico de viagens",
+          "description": "Viagens passadas por mês, com o total gasto, o perfil pessoal ou de trabalho e as canceladas marcadas. A viagem escolhida abre ao lado na tela larga e como a tela seguinte no celular, com a rota, o motorista e a nota dada, a tarifa, o recibo por e-mail e pedir de novo."
+        },
+        "es": {
+          "title": "Historial de viajes",
+          "description": "Viajes pasados por mes, con el total gastado, el perfil personal o de trabajo y los cancelados marcados. El viaje elegido se abre al lado en la pantalla ancha y como la pantalla siguiente en el móvil, con la ruta, el conductor y la nota dada, la tarifa, el recibo por correo y volver a pedirlo."
+        }
+      },
+      "url": "https://refy.design/templates/ride-history-01",
+      "document": "templates/ride-history-01.json"
     },
     {
       "id": "listing-01",

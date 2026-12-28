@@ -27,9 +27,10 @@
   margin: 0;
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-lg);
-  font-weight: 600;
+  font-weight: var(--weight-semi);
   color: var(--ink-1);
 }
 .title:focus-visible {

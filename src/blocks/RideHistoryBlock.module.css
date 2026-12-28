@@ -1,0 +1,223 @@
+.page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  align-items: start;
+  gap: var(--space-8);
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6));
+  color: var(--ink-1);
+}
+.list {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.title {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+}
+.month {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.monthTitle {
+  font-family: var(--font-heading);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--line);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+.items {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The chosen row gets a background: it reaches past the list on both sides, so the text stays in
+   line with the month titles and the price does not touch the edge of the color. */
+.items > li > * {
+  margin-inline: calc(var(--space-3) * -1);
+  padding-inline: var(--space-3);
+}
+/* On the phone the list already sits 16 px from the screen: 8 px each side keeps the color off the edge. */
+@media (max-width: 860px) {
+  .items > li > * {
+    margin-inline: calc(var(--space-2) * -1);
+    padding-inline: var(--space-2);
+  }
+}
+.streetName {
+  fill: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 4px;
+}
+.price {
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.thumbBox {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+/* Inside the row's button the icon rule shrinks any svg; the thumbnail keeps its own size. */
+.thumbBox > .thumb {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+}
+.large {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+.ground {
+  fill: color-mix(in srgb, var(--surface-2) 60%, var(--surface));
+}
+.street {
+  stroke: var(--surface);
+  stroke-width: 5;
+}
+.route {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.thumb .route {
+  stroke-width: 9;
+}
+.thumb .street {
+  stroke-width: 7;
+}
+.large .street {
+  stroke-width: 3;
+}
+.large .route {
+  stroke-width: 3;
+}
+.large .pickup,
+.large .destination {
+  stroke-width: 1.5;
+}
+[data-cancelled] .route {
+  stroke: var(--ink-3);
+  stroke-dasharray: 6 5;
+}
+.pickup,
+.destination {
+  stroke: var(--surface);
+  stroke-width: 2.5;
+}
+.pickup {
+  fill: var(--primary);
+}
+[data-cancelled] .pickup {
+  fill: var(--ink-3);
+}
+.destination {
+  fill: var(--ink-1);
+}
+.detail {
+  position: sticky;
+  top: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+.back {
+  display: none;
+  justify-self: start;
+}
+.detailHead {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+.detailTitle {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semi);
+}
+.driver {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.name {
+  margin: 0;
+  font-weight: var(--weight-semi);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.notice {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.notice:empty {
+  margin-block-start: calc(var(--space-5) * -1);
+}
+/* Phone: the list is the screen and a ride opens as the next one, with a way back, as in the app. */
+@media (max-width: 860px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4));
+  }
+  .detail {
+    display: none;
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .page[data-open] .list {
+    display: none;
+  }
+  .page[data-open] .detail {
+    display: grid;
+  }
+  .back {
+    display: inline-flex;
+  }
+}

@@ -38,11 +38,13 @@ export function Avatar({ initials, src, source, alt = "", size = "md", shape = "
   const stops: [string, string] | undefined = useSeed
     ? (() => {
         const i = gradientIndex(seed);
-        if (i === 0) return [t.pick<string>("--brand-primary-container", "--primary"), t.pick<string>("--brand-inverse-primary", "--primary")];
+        // White initials: both stops darkened to 55% and 35% of the color, as on the web, so the lighter
+        // stop stays above 4.5:1 in dark mode, where --info, --critical and --ink-2 are light.
+        if (i === 0) return [t.mix(t.pick<string>("--brand-primary-container", "--primary"), 55, black), t.mix(t.pick<string>("--brand-inverse-primary", "--primary"), 55, black)];
         const base = t.pick<string>(["", "--info", "--critical", "--weak", "--ink-2"][i]);
-        return [base, t.mix(base, i === 4 ? 55 : 45, black)];
+        return [t.mix(base, 55, black), t.mix(base, 35, black)];
       })()
-    : !image && !color && !toneName ? [t.pick<string>("--brand-primary-container", "--primary"), t.pick<string>("--brand-inverse-primary", "--primary")] : undefined;
+    : !image && !color && !toneName ? [t.mix(t.pick<string>("--brand-primary-container", "--primary"), 55, black), t.mix(t.pick<string>("--brand-inverse-primary", "--primary"), 55, black)] : undefined;
   const label = alt || initials;
   return (
     <View

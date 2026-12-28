@@ -23,6 +23,7 @@
   min-width: 0;
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h3);
   font-weight: var(--weight-semi);
@@ -52,6 +53,7 @@
   min-width: 0;
 }
 .filtersTitle {
+  font-family: var(--font-heading);
   margin: 0;
   color: var(--ink-2);
   font-size: var(--text-sm);

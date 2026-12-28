@@ -50,6 +50,7 @@
 .save:focus-visible { opacity: 1; }
 @media (hover: none) { .save { opacity: 1; } }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   color: var(--ink-1);
   font-size: var(--text-sm);

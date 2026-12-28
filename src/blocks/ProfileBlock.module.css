@@ -1,0 +1,124 @@
+.page {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 935px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+/* Wide screen: the photo on the left and everything about the person beside it. */
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-10);
+  padding-inline: var(--space-8);
+}
+/* Larger than the biggest Avatar size: on a profile the face is the page. */
+.header > .photo {
+  width: 150px;
+  height: 150px;
+}
+.info {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+.name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+}
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+.counts {
+  grid-template-columns: repeat(3, max-content);
+  gap: var(--space-8);
+}
+.bio {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.link {
+  color: var(--primary-ink);
+  font-weight: var(--weight-semibold);
+}
+.tabs {
+  --tabs-panel-gap: var(--space-1);
+  min-width: 0;
+}
+/* Portrait tiles, three to a row, with a hairline between them. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+/* Phone: photo and counters side by side, then the name, the bio and two buttons across the width. */
+@media (max-width: 640px) {
+  .page {
+    gap: var(--space-5);
+    padding: var(--space-4) 0 var(--space-8);
+  }
+  .header {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "photo counts"
+      "name name"
+      "bio bio"
+      "buttons buttons";
+    gap: var(--space-3) var(--space-5);
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+  .info,
+  .nameRow {
+    display: contents;
+  }
+  .header > .photo {
+    grid-area: photo;
+    width: 80px;
+    height: 80px;
+  }
+  .counts {
+    grid-area: counts;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .name {
+    grid-area: name;
+    font-size: var(--text-md);
+  }
+  .bio {
+    grid-area: bio;
+  }
+  /* The tab names keep the page margin; the grid under them runs to the screen edges. */
+  .tabs > [role="tablist"] {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+  .buttons {
+    grid-area: buttons;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

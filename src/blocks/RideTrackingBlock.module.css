@@ -1,0 +1,246 @@
+.page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+  min-height: 100dvh;
+  min-width: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink-1);
+}
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--space-8) var(--space-6);
+  border-inline-end: 1px solid var(--line);
+  background: var(--surface);
+}
+.header {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.title {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.notice {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.notice:empty {
+  display: block;
+  min-height: 0;
+}
+.mapArea {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+}
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ground {
+  fill: color-mix(in srgb, var(--surface-2) 60%, var(--surface));
+}
+.blocks {
+  fill: var(--surface-2);
+}
+.park {
+  fill: color-mix(in srgb, var(--good) 22%, var(--surface-2));
+}
+.water {
+  fill: color-mix(in srgb, var(--info, var(--primary)) 22%, var(--surface-2));
+}
+.street {
+  stroke: var(--surface);
+  stroke-width: 10;
+}
+.avenue {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 18;
+}
+.routeHalo {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.route {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pickupHalo {
+  fill: color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.pickup {
+  stroke: var(--surface);
+  stroke-width: 4;
+}
+.pickup {
+  fill: var(--primary);
+}
+.streetName {
+  fill: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 10px;
+}
+.narrow .streetName {
+  font-size: 14px;
+}
+.car rect {
+  fill: var(--ink-1);
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+.car .glass {
+  fill: color-mix(in srgb, var(--surface) 70%, var(--ink-1));
+  stroke: none;
+}
+.bubble rect {
+  fill: var(--ink-1);
+}
+.bubble text {
+  fill: var(--surface);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: var(--weight-semi);
+}
+.driver {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.who {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.whoText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.name {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+}
+.car {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: end;
+}
+/* The plate is what the person looks for on the street, so it is the biggest text in the card. */
+.plate {
+  padding: 2px var(--space-2);
+  border: 1.5px solid var(--ink-1);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--line);
+}
+.codeLabel {
+  margin: 0;
+  font-weight: var(--weight-semi);
+}
+.digits {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+.digits span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+}
+.replies {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.sectionTitle {
+  font-family: var(--font-heading);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+}
+.replyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+/* Phone: the map opens the screen edge to edge, with the car and the pickup in view, and the panel
+   follows it, as the app does with its sheet pulled halfway. */
+.narrow {
+  display: none;
+}
+@media (max-width: 760px) {
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: block;
+  }
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+  .panel {
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4) var(--space-8);
+    border-inline-end: 0;
+  }
+  .mapArea {
+    position: static;
+    order: -1;
+    height: 300px;
+  }
+}

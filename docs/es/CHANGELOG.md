@@ -6,6 +6,28 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.43.0] - 2026-12-28
+
+Mobile: `@refy-design/mobile` pasa a 1.27.0, con los arreglos de `Combobox`, `Drawer` y `Avatar`.
+
+### Añadido
+
+- Plantillas de movilidad: Buscar dirección (`place-search-01`), recogida y destino en dos búsquedas enlazadas con lugares guardados y recientes, el botón de intercambiar y la ruta en el mapa; Conductor en camino (`ride-tracking-01`), el coche y los minutos en el mapa, la matrícula destacada, el código de recogida, mensajes rápidos y la cancelación con el cargo dicho antes; Valorar y dejar propina (`ride-rating-01`), estrellas con la palabra de cada nota, motivos que cambian en cuatro estrellas, propina en importes listos u otro importe y el recibo al lado; e Historial de viajes (`ride-history-01`), viajes por mes con el total gastado, perfil personal o de trabajo y el viaje elegido al lado de la lista o como la pantalla siguiente en el móvil.
+- Plantillas de salud: Encontrar médico (`doctor-search-01`), la especialidad y los filtros de plan, consulta por video y esta semana, cada médico con la nota, dónde atiende y los horarios libres por día, y la reserva con lo que cuesta; Medicamentos del día (`medications-01`), las dosis por momento del día con tomar, omitir y deshacer, la dosis atrasada marcada, la reposición que se acaba y la semana en barras; y Metas de salud (`health-goals-01`), pasos, agua, sueño y minutos activos frente a sus metas, el agua contada con un toque, la meta cambiada con un control deslizante y los pasos de la semana con la línea de la meta y los días seguidos.
+- Plantillas de red social: Feed de fotos (`feed-01`), con publicaciones a las que das me gusta (también con doble clic en la foto), guardas y comentas en la propia publicación, Para ti y Siguiendo, y sugerencias de a quién seguir, con las publicaciones llegando a los bordes de la pantalla en el móvil; Perfil con cuadrícula (`profile-01`), con publicaciones, seguidores y seguidos, seguir y mensaje, la biografía y las fotos en una cuadrícula de tres columnas en vertical, con la pestaña de las fotos en las que etiquetaron a la persona; y Notificaciones (`notifications-01`), con me gusta, comentarios, menciones y nuevos seguidores agrupados en hoy, esta semana y antes, filtros de menciones y de tus publicaciones, no leídas marcadas hasta Marcar todas como leídas y seguir también en la propia línea.
+
+### Cambiado
+
+- Madurez de los componentes: `Card` y `Stat` pasan a Estables, con las pruebas de interacción de las plantillas de red social, que ejecutan axe en claro y oscuro.
+
+### Corregido
+
+- El `Combobox` con `value` controlado, en la web y en el móvil, muestra la etiqueta de la opción nueva cuando `value` cambia desde fuera, como un lugar guardado elegido en otro punto de la pantalla o dos campos intercambiados, y vacía el campo cuando `value` se limpia desde fuera. El campo se quedaba con el texto anterior. Lo que la persona escribe se queda cuando la pantalla limpia la elección en cada tecla, y la opción que llega después de cargar completa su etiqueta.
+- `ActivityItem`: en una fila estrecha, la acción baja bajo el texto solo cuando el texto quedaría con menos de 10rem. Antes bajaba siempre por debajo de 380 px de contenedor, aunque cupiera.
+- `ActivityItem` pone un solo espacio entre el nombre y el texto. Había un espacio más un margen, que parecía un hueco doble.
+- `Drawer` empieza el título y el pie en la misma línea que el contenido (16 px, en la web y en el móvil). Abierto con un toque o un clic, el panel ya no muestra anillo de foco al recibir el foco; abierto con el teclado, muestra el contorno de foco de los controles, que antes era inválido y no se veía.
+- `Avatar` con `seed` o con el degradado de la marca oscurece sus colores para que las iniciales blancas superen 4,5:1, en la web y en el móvil. En el tema oscuro, los degradados de información, crítico y gris empezaban en 1,6:1.
+
 ## [1.42.0] - 2026-12-28
 
 Mobile: `@refy-design/mobile` pasa a 1.26.0, con calles y áreas bajo la ruta en `DeliveryTracker`.
@@ -32,7 +54,6 @@ Mobile: `@refy-design/mobile` pasa a 1.26.0, con calles y áreas bajo la ruta en
 - Las plantillas siguen el margen de página del tema en todas partes: los pies del inmueble, del ítem del menú y del quiz, el cuerpo del quiz, las pantallas de acceso en el teléfono, la configuración de cuenta y el artículo en la computadora usaban 16 o 24 px fijos. El editor de temas conserva `--page-margin` y `--page-margin-phone` al importar un tema; antes los descartaba.
 - El `Timer` se lee de izquierda a derecha en páginas de derecha a izquierda. Cada dígito tiene su celda, y 12:34 aparecía como 43:21. En la plantilla de entrenamiento, una hora (1:00:00) cabe en una pantalla de 320 px en temas de cifras anchas.
 - El título de la plantilla de Contrato (`contract-01`) tiene tamaño de título. Usaba un tamaño de texto que no existe y se veía al tamaño del cuerpo.
-
 ## [1.41.0] - 2026-12-27
 
 Mobile: `@refy-design/mobile` pasa a 1.25.0, con `LessonPath`.

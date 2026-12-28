@@ -49,6 +49,7 @@
   padding: var(--space-8) var(--space-6) var(--space-12);
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h2);
   font-weight: var(--weight-semi);
@@ -63,6 +64,7 @@
   border-top: 1px solid var(--line);
 }
 .activityTitle {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-md);
   font-weight: var(--weight-semi);

@@ -6,6 +6,28 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.43.0] - 2026-12-28
+
+Mobile: `@refy-design/mobile` vai a 1.27.0, com os consertos do `Combobox`, do `Drawer` e do `Avatar`.
+
+### Adicionado
+
+- Templates de mobilidade: Buscar endereço (`place-search-01`), embarque e destino em duas buscas ligadas com lugares salvos e recentes, o botão de trocar e a rota no mapa; Motorista a caminho (`ride-tracking-01`), o carro e os minutos no mapa, a placa em destaque, o código de embarque, mensagens prontas e o cancelamento com a taxa dita antes; Avaliar e dar gorjeta (`ride-rating-01`), estrelas com a palavra de cada nota, motivos que trocam em quatro estrelas, gorjeta em valores prontos ou outro valor e o recibo ao lado; e Histórico de viagens (`ride-history-01`), viagens por mês com o total gasto, perfil pessoal ou de trabalho e a viagem escolhida ao lado da lista ou como a tela seguinte no celular.
+- Templates de saúde: Encontrar médico (`doctor-search-01`), a especialidade e os filtros de plano, consulta por vídeo e esta semana, cada médico com a nota, onde atende e os horários livres por dia, e o agendamento com quanto custa; Remédios do dia (`medications-01`), as doses por período com tomar, pular e desfazer, a dose atrasada marcada, a reposição que está acabando e a semana em barras; e Metas de saúde (`health-goals-01`), passos, água, sono e minutos ativos contra as metas, água contada com um toque, meta trocada com controle deslizante e os passos da semana com a linha da meta e os dias seguidos.
+- Templates de rede social: Feed de fotos (`feed-01`), com posts que você curte (também com dois cliques na foto), salva e comenta no próprio post, Para você e Seguindo, e sugestões de quem seguir, com os posts encostando nas bordas da tela no celular; Perfil com grade (`profile-01`), com publicações, seguidores e seguindo, seguir e mensagem, a bio e as fotos numa grade de três colunas em retrato, com a aba das fotos em que a pessoa foi marcada; e Notificações (`notifications-01`), com curtidas, comentários, menções e novos seguidores agrupados em hoje, nesta semana e antes, filtros de menções e dos seus posts, não lidas marcadas até Marcar todas como lidas e seguir de volta na própria linha.
+
+### Alterado
+
+- Maturidade dos componentes: `Card` e `Stat` passam a Estáveis, com os testes de interação dos templates de rede social, que rodam o axe no claro e no escuro.
+
+### Corrigido
+
+- O `Combobox` com `value` controlado, na web e no celular, mostra o rótulo da opção nova quando `value` muda por fora, como um lugar salvo escolhido em outro ponto da tela ou dois campos trocados, e esvazia o campo quando `value` é limpo por fora. O campo ficava com o texto antigo. O que a pessoa digita fica quando a tela limpa a escolha a cada tecla, e a opção que chega depois de carregar preenche o rótulo.
+- `ActivityItem`: na linha estreita, a ação só desce para baixo do texto quando o texto ficaria com menos de 10rem. Antes ela descia sempre abaixo de 380 px de contêiner, mesmo quando cabia.
+- O `ActivityItem` põe um espaço só entre o nome e o texto. Havia um espaço mais uma margem, que parecia vão duplo.
+- O `Drawer` começa o título e o rodapé na mesma linha do conteúdo (16 px, na web e no celular). Aberto por toque ou clique, o painel não mostra mais contorno de foco ao receber o foco; aberto pelo teclado, mostra o contorno de foco dos controles, que antes era inválido e não aparecia.
+- O `Avatar` com `seed` ou com o degradê da marca escurece as cores para as iniciais brancas passarem de 4,5:1, na web e no celular. No tema escuro, os degradês de informação, crítico e cinza começavam em 1,6:1.
+
 ## [1.42.0] - 2026-12-28
 
 Mobile: `@refy-design/mobile` vai a 1.26.0, com ruas e áreas sob a rota no `DeliveryTracker`.
@@ -32,7 +54,6 @@ Mobile: `@refy-design/mobile` vai a 1.26.0, com ruas e áreas sob a rota no `Del
 - Os templates seguem a margem de página do tema em todo lugar: os rodapés do imóvel, do item do cardápio e do quiz, o corpo do quiz, as telas de acesso no celular, a configuração de conta e o artigo no computador usavam 16 ou 24 px fixos. O editor de tema guarda `--page-margin` e `--page-margin-phone` ao importar um tema; antes, descartava os dois.
 - O `Timer` se lê da esquerda para a direita em páginas da direita para a esquerda. Cada dígito tem sua célula, e 12:34 aparecia como 43:21. No template de treino, uma hora (1:00:00) cabe numa tela de 320 px em temas de algarismos largos.
 - O título do template de Contrato (`contract-01`) tem tamanho de título. Ele usava um tamanho de texto que não existe e aparecia no tamanho do corpo.
-
 ## [1.41.0] - 2026-12-27
 
 Mobile: `@refy-design/mobile` vai a 1.25.0, com o `LessonPath`.

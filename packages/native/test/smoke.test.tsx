@@ -477,6 +477,19 @@ test("Combobox filtra, separa por grupo e escolhe", () => {
   expect(picked).toEqual(["b", null]);
 });
 
+test("Combobox controlado mostra o rótulo quando a escolha muda por fora", () => {
+  const { Combobox } = require("../src");
+  const { TextInput } = require("react-native");
+  const options = [{ value: "a", label: "Casa" }, { value: "b", label: "Escritório" }];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<RefyProvider><Combobox label="Destino" options={options} value="a" /></RefyProvider>); });
+  expect(tree.root.findByType(TextInput).props.value).toBe("Casa");
+  act(() => { tree.update(<RefyProvider><Combobox label="Destino" options={options} value="b" /></RefyProvider>); });
+  expect(tree.root.findByType(TextInput).props.value).toBe("Escritório");
+  act(() => { tree.update(<RefyProvider><Combobox label="Destino" options={options} value={null} /></RefyProvider>); });
+  expect(tree.root.findByType(TextInput).props.value).toBe("");
+});
+
 test("Multiselect marca e desmarca e o +N segue a conta da web", () => {
   const { Multiselect, visibleChipCount } = require("../src");
   expect(visibleChipCount([60, 60, 60], 4, 200, 30)).toBe(3);

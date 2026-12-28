@@ -190,6 +190,27 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     const [textInternal, setTextInternal] = useState(
       selectedOption?.label ?? "",
     );
+    // Com `value` controlado, a escolha pode mudar por fora (outro botão da tela, trocar dois campos):
+    // o texto segue o rótulo da opção nova. Antes, o campo ficava com o texto antigo.
+    // Com `value` controlado, a escolha pode mudar por fora: o texto segue o rótulo da opção nova, e
+    // limpar por fora esvazia o campo. Duas exceções guardam o que a pessoa digitou: a seleção limpa por
+    // causa da digitação (o pai zera `value` em onInputValueChange) e a opção que chega depois, carregando.
+    const [labelFor, setLabelFor] = useState({ value: selected, found: selectedOption != null });
+    const [typed, setTyped] = useState(false);
+    if (value !== undefined) {
+      if (labelFor.value !== selected) {
+        setLabelFor({ value: selected, found: selectedOption != null });
+        if (selected == null) {
+          if (!typed) setTextInternal("");
+        } else {
+          setTyped(false);
+          setTextInternal(selectedOption?.label ?? "");
+        }
+      } else if (selected != null && !labelFor.found && selectedOption != null) {
+        setLabelFor({ value: selected, found: true });
+        if (!typed) setTextInternal(selectedOption.label);
+      }
+    }
     const text = inputValue !== undefined ? inputValue : textInternal;
     function setText(next: string) {
       if (inputValue === undefined) setTextInternal(next);
@@ -245,6 +266,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     function commit(option: ComboboxOption) {
       if (option.disabled) return;
       if (value === undefined) setSelectedInternal(option.value);
+      setTyped(false);
       setText(option.label);
       onChange?.(option);
       setOpen(false);
@@ -252,6 +274,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
 
     function clear() {
       if (value === undefined) setSelectedInternal(null);
+      setTyped(false);
       setText("");
       onChange?.(null);
       setActiveIndex(0);
@@ -347,6 +370,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               disabled={disabled}
               value={text}
               onChange={(e) => {
+                setTyped(true);
                 setText(e.target.value);
                 setOpen(true);
                 setActiveIndex(0);

@@ -111,6 +111,7 @@
   font-size: var(--text-sm);
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h2);
   font-weight: var(--weight-semi);
@@ -122,6 +123,7 @@
   min-width: 0;
 }
 .stepTitle {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h4);
   font-weight: var(--weight-semi);

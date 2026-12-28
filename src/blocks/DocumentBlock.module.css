@@ -43,6 +43,7 @@
   padding: var(--space-10) var(--space-6) var(--space-12);
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h1);
   font-weight: var(--weight-semi);

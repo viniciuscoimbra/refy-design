@@ -53,6 +53,7 @@
   gap: var(--space-3);
 }
 .prepTitle {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h5);
 }
@@ -70,6 +71,7 @@
   font-size: var(--text-sm);
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h2);
 }

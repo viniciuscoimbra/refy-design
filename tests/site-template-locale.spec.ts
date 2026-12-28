@@ -86,6 +86,18 @@ for (const [path, expected] of [
   // Fitness por indústria. A corrida gravada e a semana são inventadas.
   ["templates/workout-01", ["5 km leve", "Distância", "Ritmo médio", "Último km", "Iniciar", "Ritmo alvo", "Parciais", "Aperte Volta a cada marco de quilômetro.", "Nesta semana", "Falta: 12 km"]],
   ["templates/activity-01", ["Longão de domingo", "Beira-rio e Morro do Parque", "Tempo em movimento", "1:02:12", "Ganho de altitude", "Altimetria", "Mais rápido", "Subida do Morro do Parque · 1,2 km", "Você ficou em 6º de 8 em 5:01.", "Quem você segue"]],
+  // Mobilidade por indústria. Lugares, motorista e preços são inventados.
+  ["templates/place-search-01", ["Planeje a corrida", "Embarque", "Destino", "Lugares salvos", "Casa", "Rua das Oliveiras, 88", "Recentes", "Estação Central"]],
+  ["templates/ride-tracking-01", ["A caminho", "A Marta chega em 4 min", "Embarque na Rua das Acácias, 120, entrada principal", "Hatch cinza", "Seu código", "Mensagem para a Marta", "Estou na entrada principal", "Cartão final 4242", "Cancelar a corrida"]],
+  ["templates/ride-rating-01", ["Hoje · Econômico com a Marta", "Como foi a corrida?", "Toque nas estrelas", "Dar gorjeta", "Sem gorjeta", "Outro valor", "Enviar", "Tarifa", "Taxa de serviço", "21h14"]],
+  ["templates/ride-history-01", ["Suas corridas", "Todas", "Pessoal", "Trabalho", "Dezembro de 2026", "4 corridas", "27 de dez · 21h14 · Econômico", "Cancelada", "Novembro de 2026"]],
+  // Saúde por indústria. Médicos, remédios e números são inventados.
+  ["templates/doctor-search-01", ["Encontrar médico", "Especialidade", "Clínica geral", "Aceita Bosque Health", "Consulta por vídeo", "Esta semana", "4 médicos", "Dra. Clara Mendes", "Clínica Bosque", "Escolha um horário"]],
+  ["templates/medications-01", ["Segunda-feira, 28 de dezembro", "Remédios de hoje", "2 de 5 doses tomadas", "Manhã", "Losartana 50 mg", "Atrasada", "Tomar", "Hora de repor", "Pedir reposição", "das doses tomadas"]],
+  ["templates/health-goals-01", ["Suas metas", "1 de 4 alcançadas hoje", "Passos", "Água", "5 copos", "Mudar meta", "Mais um copo", "Passos da semana", "3 dias seguidos na meta"]],
+  ["templates/feed-01", ["Início", "Para você", "Seguindo", "Litoral de Lisboa", "1.204 curtidas", "Maré baixa na volta do litoral.", "Ver 2 comentários", "Sugestões para você", "Seguida por Clara"]],
+  ["templates/profile-01", ["Publicações", "Seguidores", "Seguindo", "12.480", "Seguir", "Mensagem", "Fotógrafa em Lisboa.", "Marcações"]],
+  ["templates/notifications-01", ["Notificações", "Marcar todas como lidas", "Menções", "Meus posts", "Hoje", "Nesta semana", "curtiu sua foto.", "Que praia é essa?", "Seguir de volta", "2 sem"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

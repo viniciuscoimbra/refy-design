@@ -62,6 +62,25 @@ export const Combobox = forwardRef<TextInput, ComboboxProps>(function Combobox(
   const selected = value !== undefined ? value : selectedInternal;
   const selectedOption = useMemo(() => options.find((o) => o.value === selected) ?? null, [options, selected]);
   const [textInternal, setTextInternal] = useState(selectedOption?.label ?? "");
+  // Com `value` controlado, a escolha pode mudar por fora: o texto segue o rótulo da opção nova, e
+  // limpar por fora esvazia o campo. A seleção limpa por causa da digitação e a opção que chega depois,
+  // carregando, guardam o que a pessoa digitou. Mesma regra da web.
+  const [labelFor, setLabelFor] = useState({ value: selected, found: selectedOption != null });
+  const [typed, setTyped] = useState(false);
+  if (value !== undefined) {
+    if (labelFor.value !== selected) {
+      setLabelFor({ value: selected, found: selectedOption != null });
+      if (selected == null) {
+        if (!typed) setTextInternal("");
+      } else {
+        setTyped(false);
+        setTextInternal(selectedOption?.label ?? "");
+      }
+    } else if (selected != null && !labelFor.found && selectedOption != null) {
+      setLabelFor({ value: selected, found: true });
+      if (!typed) setTextInternal(selectedOption.label);
+    }
+  }
   const text = inputValue !== undefined ? inputValue : textInternal;
   const setText = (next: string) => { if (inputValue === undefined) setTextInternal(next); onInputValueChange?.(next); };
   const [open, setOpen] = useState(defaultOpen);
@@ -72,12 +91,14 @@ export const Combobox = forwardRef<TextInput, ComboboxProps>(function Combobox(
   const commit = (option: ComboboxOption) => {
     if (option.disabled) return;
     if (value === undefined) setSelectedInternal(option.value);
+    setTyped(false);
     setText(option.label);
     onChange?.(option);
     setOpen(false);
   };
   const clear = () => {
     if (value === undefined) setSelectedInternal(null);
+    setTyped(false);
     setText("");
     onChange?.(null);
   };
@@ -120,7 +141,7 @@ export const Combobox = forwardRef<TextInput, ComboboxProps>(function Combobox(
             placeholder={placeholder}
             placeholderTextColor={t.pick<string>("--ink-4")}
             value={text}
-            onChangeText={(next) => { setText(next); setOpen(true); }}
+            onChangeText={(next) => { setTyped(true); setText(next); setOpen(true); }}
             onFocus={(e) => { setFocused(true); setOpen(true); onFocus?.(e); }}
             onBlur={(e) => { setFocused(false); setOpen(false); onBlur?.(e); }}
             {...rest}

@@ -104,6 +104,18 @@ const templates = [
   "mortgage-01",
   "workout-01",
   "activity-01",
+  // Mobilidade por indústria.
+  "place-search-01",
+  "ride-tracking-01",
+  "ride-rating-01",
+  "ride-history-01",
+  // Saúde por indústria.
+  "doctor-search-01",
+  "medications-01",
+  "health-goals-01",
+  "feed-01",
+  "profile-01",
+  "notifications-01",
 ];
 
 for (const id of templates) {

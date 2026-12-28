@@ -112,6 +112,15 @@ import boardingPassCSS from "../../blocks/BoardingPassBlock.module.css?raw";
 import { LabResultsBlock } from "../../blocks/LabResultsBlock";
 import labResults from "../../blocks/LabResultsBlock.tsx?raw";
 import labResultsCSS from "../../blocks/LabResultsBlock.module.css?raw";
+import { MedicationsBlock } from "../../blocks/MedicationsBlock";
+import { DoctorSearchBlock } from "../../blocks/DoctorSearchBlock";
+import { HealthGoalsBlock } from "../../blocks/HealthGoalsBlock";
+import healthGoals from "../../blocks/HealthGoalsBlock.tsx?raw";
+import healthGoalsCSS from "../../blocks/HealthGoalsBlock.module.css?raw";
+import doctorSearch from "../../blocks/DoctorSearchBlock.tsx?raw";
+import doctorSearchCSS from "../../blocks/DoctorSearchBlock.module.css?raw";
+import medications from "../../blocks/MedicationsBlock.tsx?raw";
+import medicationsCSS from "../../blocks/MedicationsBlock.module.css?raw";
 import { WeekBlock } from "../../blocks/WeekBlock";
 import week from "../../blocks/WeekBlock.tsx?raw";
 import weekCSS from "../../blocks/WeekBlock.module.css?raw";
@@ -130,6 +139,18 @@ import teamChatCSS from "../../blocks/TeamChatBlock.module.css?raw";
 import { RideRequestBlock } from "../../blocks/RideRequestBlock";
 import rideRequest from "../../blocks/RideRequestBlock.tsx?raw";
 import rideRequestCSS from "../../blocks/RideRequestBlock.module.css?raw";
+import { PlaceSearchBlock } from "../../blocks/PlaceSearchBlock";
+import placeSearch from "../../blocks/PlaceSearchBlock.tsx?raw";
+import placeSearchCSS from "../../blocks/PlaceSearchBlock.module.css?raw";
+import { RideTrackingBlock } from "../../blocks/RideTrackingBlock";
+import rideTracking from "../../blocks/RideTrackingBlock.tsx?raw";
+import rideTrackingCSS from "../../blocks/RideTrackingBlock.module.css?raw";
+import { RideRatingBlock } from "../../blocks/RideRatingBlock";
+import rideRating from "../../blocks/RideRatingBlock.tsx?raw";
+import rideRatingCSS from "../../blocks/RideRatingBlock.module.css?raw";
+import { RideHistoryBlock } from "../../blocks/RideHistoryBlock";
+import rideHistory from "../../blocks/RideHistoryBlock.tsx?raw";
+import rideHistoryCSS from "../../blocks/RideHistoryBlock.module.css?raw";
 import { CourseTrailBlock } from "../../blocks/CourseTrailBlock";
 import courseTrail from "../../blocks/CourseTrailBlock.tsx?raw";
 import { QuizBlock } from "../../blocks/QuizBlock";
@@ -180,6 +201,15 @@ import articleCSS from "../../blocks/TextArticleBlock.module.css?raw";
 import setup from "../../blocks/SetupBlock.tsx?raw";
 import setupCSS from "../../blocks/SetupBlock.module.css?raw";
 import css from "../../blocks/blocks.module.css?raw";
+import { FeedBlock } from "../../blocks/FeedBlock";
+import feed from "../../blocks/FeedBlock.tsx?raw";
+import feedCSS from "../../blocks/FeedBlock.module.css?raw";
+import { ProfileBlock } from "../../blocks/ProfileBlock";
+import profile from "../../blocks/ProfileBlock.tsx?raw";
+import profileCSS from "../../blocks/ProfileBlock.module.css?raw";
+import { NotificationsBlock } from "../../blocks/NotificationsBlock";
+import notifications from "../../blocks/NotificationsBlock.tsx?raw";
+import notificationsCSS from "../../blocks/NotificationsBlock.module.css?raw";
 
 // Grouped by what the screen is for (decision 05/11): templates are the layer above organisms.
 export const blockCategories = [
@@ -737,6 +767,60 @@ export const blockRegistry = [
     ...recipe(LabResultsBlock, "LabResultsBlock", {}, { "LabResultsBlock.tsx": labResults, "LabResultsBlock.module.css": labResultsCSS }),
   },
   {
+    id: "doctor-search-01",
+    title: tr("Encontrar médico"),
+    category: "discovery",
+    description:
+      tr("Busca de médico como nos apps de plano de saúde: a especialidade, filtros de plano, consulta por vídeo e esta semana, cada médico com a nota, onde atende e os próximos horários livres, e o horário escolhido ao lado da lista, ou como tela seguinte no celular, com quanto a consulta custa."),
+    composition: "Combobox · ChipGroup · Card · Avatar · Badge · Chip · Segmented · KeyValueList · Callout · EmptyState",
+    ...recipe(DoctorSearchBlock, "DoctorSearchBlock", {}, { "DoctorSearchBlock.tsx": doctorSearch, "DoctorSearchBlock.module.css": doctorSearchCSS }),
+  },
+  {
+    id: "medications-01",
+    title: tr("Remédios do dia"),
+    category: "dashboards",
+    description:
+      tr("Remédios do dia como nos apps de lembrete: as doses da manhã, da tarde e da noite com a dose e como tomar, tomar ou pular com um toque e desfazer, a dose atrasada marcada, o remédio que está acabando com o pedido de reposição e a semana em barras."),
+    composition: "Item · ProgressBar · Badge · Button · Card",
+    ...recipe(MedicationsBlock, "MedicationsBlock", {}, { "MedicationsBlock.tsx": medications, "MedicationsBlock.module.css": medicationsCSS }),
+  },
+  {
+    id: "health-goals-01",
+    title: tr("Metas de saúde"),
+    category: "dashboards",
+    description:
+      tr("Metas de saúde como nos apps de acompanhamento: passos, água, sono e minutos ativos de hoje, cada um contra a sua meta, água contada com um toque, meta trocada no lugar com um controle deslizante, e os passos da semana em barras com a linha da meta e os dias seguidos."),
+    composition: "Card · ProgressBar · Slider · Button · IconButton",
+    ...recipe(HealthGoalsBlock, "HealthGoalsBlock", {}, { "HealthGoalsBlock.tsx": healthGoals, "HealthGoalsBlock.module.css": healthGoalsCSS }),
+  },
+  {
+    id: "feed-01",
+    title: tr("Feed de fotos"),
+    category: "content",
+    description:
+      tr("Feed social: posts com foto, curtir (também com dois cliques na foto), salvar e comentários abertos no próprio post, a troca entre Para você e Seguindo, e sugestões de quem seguir ao lado. No celular os posts encostam nas bordas da tela e as sugestões vêm depois deles."),
+    composition: "Card · Avatar · IconButton · CommentThread · Segmented · Button",
+    ...recipe(FeedBlock, "FeedBlock", {}, { "FeedBlock.tsx": feed, "FeedBlock.module.css": feedCSS }),
+  },
+  {
+    id: "profile-01",
+    title: tr("Perfil com grade"),
+    category: "content",
+    description:
+      tr("Perfil público: foto, publicações, seguidores e seguindo, os botões de seguir e de mensagem, a bio com link e as fotos numa grade de três colunas em retrato, com a aba das fotos em que a pessoa foi marcada. Seguir soma um seguidor. No celular a foto fica ao lado dos números e os botões ocupam a largura."),
+    composition: "Avatar · Stat · Tabs · Button",
+    ...recipe(ProfileBlock, "ProfileBlock", {}, { "ProfileBlock.tsx": profile, "ProfileBlock.module.css": profileCSS }),
+  },
+  {
+    id: "notifications-01",
+    title: tr("Notificações"),
+    category: "content",
+    description:
+      tr("Notificações de rede social: curtidas, comentários, menções e novos seguidores agrupados em hoje, nesta semana e antes, com filtro de menções e de atividade nos seus posts. As não lidas ficam marcadas até Marcar todas como lidas, e seguir de volta acontece na própria linha."),
+    composition: "ActivityItem · Segmented · Button",
+    ...recipe(NotificationsBlock, "NotificationsBlock", {}, { "NotificationsBlock.tsx": notifications, "NotificationsBlock.module.css": notificationsCSS }),
+  },
+  {
     id: "week-01",
     title: tr("Semana"),
     category: "productivity",
@@ -789,6 +873,42 @@ export const blockRegistry = [
       tr("Pedir corrida sobre o mapa em tela cheia: o destino com a lista de lugares, as opções num painel que para em três alturas (resumo, lista e tudo) com a mais rápida marcada, a confirmação do embarque, a busca com cancelar, o aviso quando não há motorista e o motorista a caminho com carro e placa. O mapa atrás continua respondendo."),
     composition: "Drawer · ChoiceCard · Badge · Input · KeyValueList · Avatar · Skeleton · Spinner · Callout · Button",
     ...recipe(RideRequestBlock, "RideRequestBlock", {}, { "RideRequestBlock.tsx": rideRequest, "RideRequestBlock.module.css": rideRequestCSS }),
+  },
+  {
+    id: "place-search-01",
+    title: tr("Buscar endereço"),
+    category: "discovery",
+    description:
+      tr("Planejar a corrida: embarque e destino em dois campos de busca ligados, com lugares salvos, recentes e a distância de cada um, e o botão de trocar os dois. Escolhido o destino, a viagem mostra distância e tempo, e o mapa ao lado desenha a rota. No celular a busca ocupa a tela, e o mapa volta numa faixa no alto quando há destino."),
+    composition: "Combobox · Item · IconButton · Button",
+    ...recipe(PlaceSearchBlock, "PlaceSearchBlock", {}, { "PlaceSearchBlock.tsx": placeSearch, "PlaceSearchBlock.module.css": placeSearchCSS }),
+  },
+  {
+    id: "ride-tracking-01",
+    title: tr("Motorista a caminho"),
+    category: "discovery",
+    description:
+      tr("O motorista a caminho: o carro no mapa com os minutos até o embarque, quem vem, a nota, o carro e a placa em destaque, o código para dizer antes de entrar, mensagens prontas, a viagem e o cancelamento com a taxa dita antes. No celular o mapa abre a tela de ponta a ponta."),
+    composition: "Card · Avatar · Badge · KeyValueList · Callout · Button",
+    ...recipe(RideTrackingBlock, "RideTrackingBlock", {}, { "RideTrackingBlock.tsx": rideTracking, "RideTrackingBlock.module.css": rideTrackingCSS }),
+  },
+  {
+    id: "ride-rating-01",
+    title: tr("Avaliar e dar gorjeta"),
+    category: "discovery",
+    description:
+      tr("Fim da corrida: estrelas para o motorista com a palavra de cada nota, o que foi bom ou ruim (a lista troca de lado em quatro estrelas), gorjeta em valores prontos ou outro valor, o total que acompanha e o recibo ao lado com rota, horários e tarifa."),
+    composition: "Rating · ChipGroup · Chip · NumberInput · Avatar · Card · Badge · Button",
+    ...recipe(RideRatingBlock, "RideRatingBlock", {}, { "RideRatingBlock.tsx": rideRating, "RideRatingBlock.module.css": rideRatingCSS }),
+  },
+  {
+    id: "ride-history-01",
+    title: tr("Histórico de viagens"),
+    category: "discovery",
+    description:
+      tr("Viagens passadas por mês, com o total gasto, o perfil pessoal ou de trabalho e as canceladas marcadas. A viagem escolhida abre ao lado na tela larga e como a tela seguinte no celular, com a rota, o motorista e a nota dada, a tarifa, o recibo por e-mail e pedir de novo."),
+    composition: "Item · Segmented · KeyValueList · Avatar · Badge · Button",
+    ...recipe(RideHistoryBlock, "RideHistoryBlock", {}, { "RideHistoryBlock.tsx": rideHistory, "RideHistoryBlock.module.css": rideHistoryCSS }),
   },
   {
     id: "listing-01",

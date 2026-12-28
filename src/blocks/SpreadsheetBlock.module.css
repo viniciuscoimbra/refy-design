@@ -25,6 +25,7 @@
   min-width: 0;
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h4);
   font-weight: var(--weight-semi);

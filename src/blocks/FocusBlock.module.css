@@ -98,6 +98,7 @@
   gap: var(--space-3);
 }
 .subtitle {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-lg);
 }

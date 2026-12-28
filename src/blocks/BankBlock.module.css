@@ -102,6 +102,7 @@
   font-size: var(--text-sm);
 }
 .sectionTitle {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-lg);
   font-weight: var(--weight-semi);

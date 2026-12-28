@@ -7,7 +7,7 @@
 .header { display: flex; align-items: flex-start; gap: var(--space-3); }
 .copy { min-width: 0; flex: 1; }
 .copy h3 { margin: 0; color: var(--ink-1); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: var(--leading-relaxed); overflow-wrap: anywhere; }
-.copy strong { font-weight: var(--weight-bold); margin-inline-end: var(--space-1); }
+.copy strong { font-weight: var(--weight-bold); }
 .copy a { color: inherit; text-underline-offset: 3px; }
 .time { margin-top: var(--space-1); color: var(--ink-3); font-size: var(--text-xs); line-height: var(--leading-normal); }
 .action { flex: none; }
@@ -20,7 +20,9 @@
 .compact .description { margin-top: var(--space-1); }
 .compact .meta { margin-top: var(--space-2); }
 
-@container (max-width: 380px) { .header { flex-wrap: wrap; } .copy { flex-basis: calc(100% - 40px); } .action { margin-inline-start: auto; } }
+/* Narrow row: the action drops under the text only when the text would get narrower than 10rem. A
+   thumbnail or a short button stays on the line, as in the notification lists of the apps. */
+@container (max-width: 380px) { .header { flex-wrap: wrap; } .copy { flex: 1 1 10rem; } .action { margin-inline-start: auto; } }
 /* Narrow compact row: the time goes under the title instead of squeezing it letter by letter. */
 @container (max-width: 420px) { .compact .copy { grid-template-columns: minmax(0, 1fr); gap: 0; } .compact .time { margin-top: var(--space-1); text-align: start; } }
 /* Narrow compact row: a short action, such as an amount, stays beside the title. It drops to its own

@@ -1,0 +1,164 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 320px);
+  justify-content: center;
+  align-items: start;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-6) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+.feed {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+}
+/* The photo runs edge to edge of the card, as in the apps; the text keeps the card padding. */
+.post {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+.who strong {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+.who span {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2) 0;
+}
+.save {
+  margin-inline-start: auto;
+}
+/* Action icons at the size the apps use, big enough to aim with a thumb. */
+.actions {
+  --icon-button-icon-lg: var(--space-6);
+}
+.liked {
+  color: var(--danger);
+}
+.body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  padding: 0 var(--space-4) var(--space-4);
+}
+.likes {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+.caption {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.caption strong {
+  font-weight: var(--weight-semibold);
+}
+.more {
+  padding-inline: 0;
+  color: var(--ink-2);
+}
+.thread {
+  justify-self: stretch;
+  margin-block-start: var(--space-3);
+}
+.side {
+  position: sticky;
+  top: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.sideTitle {
+  font-family: var(--font-heading);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+.people {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+/* Phone and tablet: one column; the suggestions come after the posts, never before. */
+@media (max-width: 980px) {
+  .page {
+    grid-template-columns: minmax(0, 470px);
+    gap: var(--space-6);
+    padding: var(--space-4) var(--page-margin-phone, var(--space-4)) var(--space-8);
+  }
+  .side {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .page {
+    padding-inline: 0;
+  }
+  .top,
+  .side {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+  /* On a phone the posts touch the screen edges, without the card frame, as in the apps. */
+  /* One line between posts: each post keeps only its bottom edge, with no gap that would show two. */
+  .feed {
+    gap: 0;
+  }
+  .post {
+    border-inline: 0;
+    border-block-start: 0;
+    border-radius: 0;
+  }
+}

@@ -6,6 +6,28 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.43.0] - 2026-12-28
+
+Mobile: `@refy-design/mobile` goes to 1.27.0, with the fixes to `Combobox`, `Drawer` and `Avatar`.
+
+### Added
+
+- Templates for mobility: Address search (`place-search-01`), pickup and destination as two linked searches with saved and recent places, a swap button and the route on the map; Driver on the way (`ride-tracking-01`), the car and the minutes on the map, the plate in large type, the pickup code, quick messages and cancelling with the fee stated first; Rate and tip (`ride-rating-01`), stars with a word for each score, reasons that switch at four stars, a tip in ready amounts or another value and the receipt beside it; and Ride history (`ride-history-01`), rides by month with the total spent, personal or business profile and the chosen ride beside the list or as the next screen on a phone.
+- Templates for health: Find a doctor (`doctor-search-01`), the specialty and filters for the plan, video visits and this week, each doctor with the rating, where they see patients and the free times by day, and the booking with what it costs; Today's medicines (`medications-01`), the doses by time of day with take, skip and undo, the late dose marked, the refill running out and the week in bars; and Health goals (`health-goals-01`), steps, water, sleep and active minutes against their goals, water counted with a tap, a goal changed with a slider and the week's steps with the goal line and the days in a row.
+- Templates for social apps: Photo feed (`feed-01`), with posts that you like (also with a double click on the photo), save and comment on in the post itself, For you and Following, and suggestions of whom to follow, the posts touching the screen edges on a phone; Profile with grid (`profile-01`), with posts, followers and following, follow and message, the bio and the photos in a three-column portrait grid with a tab for the photos the person was tagged in; and Notifications (`notifications-01`), with likes, comments, mentions and new followers grouped by today, this week and earlier, filters for mentions and your posts, unread ones marked until Mark all as read, and follow back on the line itself.
+
+### Changed
+
+- Component maturity: `Card` and `Stat` become Stable, with the interaction tests of the social templates, which run axe in light and dark.
+
+### Fixed
+
+- `Combobox` with a controlled `value`, on the web and on mobile, shows the label of the new option when `value` changes from outside, such as a saved place picked elsewhere on the screen or two fields swapped, and empties the field when `value` is cleared from outside. The field kept the old text. Typing is kept when the screen clears the choice on each key, and an option that arrives after loading fills in its label.
+- `ActivityItem`: on a narrow row the action moves below the text only when the text would get narrower than 10rem. Before, it always moved below under a 380 px container, even when it fit.
+- `ActivityItem` puts one space between the name and the text. It had a space plus a margin, which read as a double gap.
+- `Drawer` starts the title and the footer on the same line as the content (16 px, on the web and on mobile). Opened by a tap or a click, the panel no longer shows a focus ring as it takes focus; opened from the keyboard, it shows the controls' focus outline, which was invalid and hidden before.
+- `Avatar` with a `seed` or with the brand gradient darkens its colors so the white initials pass 4.5:1, on the web and on mobile. In dark mode the info, critical and gray gradients started at 1.6:1.
+
 ## [1.42.0] - 2026-12-28
 
 Mobile: `@refy-design/mobile` goes to 1.26.0, with streets and areas under the route on `DeliveryTracker`.
@@ -32,7 +54,6 @@ Mobile: `@refy-design/mobile` goes to 1.26.0, with streets and areas under the r
 - Templates read the theme's page edge everywhere: the footers of the listing, menu item and quiz, the quiz body, the sign-in screens on phones, account setup and the article on a computer used fixed 16 or 24 px. The theme editor keeps `--page-margin` and `--page-margin-phone` when a theme is imported; it used to drop them.
 - The `Timer` reads left to right on right-to-left pages. Each digit has its own cell, so 12:34 showed as 43:21. In the workout template an hour (1:00:00) fits a 320 px screen in themes with wide figures.
 - The Contract template (`contract-01`) title has a heading size. It used a text size that does not exist, so it showed at body size.
-
 ## [1.41.0] - 2026-12-27
 
 Mobile: `@refy-design/mobile` goes to 1.25.0, with `LessonPath`.

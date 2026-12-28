@@ -214,7 +214,7 @@
   "tokens": [
     {
       "name": "--avatar-background",
-      "fallback": "var(--brand-gradient)"
+      "fallback": "linear-gradient(color-mix(in srgb, var(--legacy-black) 45%, transparent), color-mix(in srgb, var(--legacy-black) 45%, transparent)), var(--brand-gradient)"
     },
     {
       "name": "--avatar-custom-text",
