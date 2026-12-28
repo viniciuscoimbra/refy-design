@@ -23,21 +23,17 @@
   gap: var(--space-4);
   min-width: 0;
 }
-/* Two by two at every width: the group's own auto-fit left one card alone on the last row. */
+/* Two columns while each card keeps 14rem, one below that, never three: the group's own auto-fit
+   left one card alone on the last row, and a viewport breakpoint missed the narrow result column
+   beside the form. 14rem holds the largest amount the price field accepts. */
 .result > .stats {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(14rem, calc(50% - var(--space-4))), 1fr));
   gap: var(--space-4);
 }
 .note {
   margin: 0;
   color: var(--ink-2);
   font-size: var(--text-sm);
-}
-/* One card per row on a narrow phone, so a large amount stays inside its card. */
-@media (max-width: 420px) {
-  .result > .stats {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 @media (max-width: 900px) {
   .page {

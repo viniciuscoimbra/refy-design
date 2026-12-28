@@ -71,8 +71,10 @@ export function MortgageBlock() {
               value={price}
               onChange={setPrice}
               min={50000}
+              max={99999999}
               step={10000}
               formatOptions={{ style: "currency", currency, maximumFractionDigits: 0 }}
+              hint={`Up to ${money(99999999)}`}
               error={price === null ? "Enter the price of the home" : undefined}
             />
             <Slider label="Down payment" min={20} max={80} step={5} value={down} onChange={setDown} formatValue={(v) => `${percent(v / 100)} · ${money(Math.round(((price ?? 0) * v) / 100))}`} ticks={[percent(0.2), percent(0.8)]} />

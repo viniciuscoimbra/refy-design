@@ -20,6 +20,17 @@
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
+/* At display size the tabular "1" floats in a cell as wide as the "0". Each digit gets its own cell,
+   narrower than the widest figure and centered, so a ticking second never moves the others and the
+   two ones of "11" stay close. The cell is a fraction of the em, so it follows the font size. */
+.lg > .time {
+  font-variant-numeric: proportional-nums;
+}
+.digit {
+  display: inline-block;
+  inline-size: 0.55em;
+  text-align: center;
+}
 [data-done] > .time {
   color: var(--good-ink);
 }
@@ -32,7 +43,6 @@
   display: grid;
   gap: var(--space-1);
   width: 100%;
-  max-width: 24rem;
   margin: 0;
   padding: 0;
   list-style: none;

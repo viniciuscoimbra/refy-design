@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.39.0",
-  "sourceSha256": "e963edd36f65343581339babddb13f9303be2a246f53a228e5f97224e79a8ba9",
+  "packageVersion": "1.41.0",
+  "sourceSha256": "58ac29f505905dff170dde25eecb872235a4977e42f16b322bd2fcd3040e688c",
   "collections": [
     {
       "id": "core",
@@ -14,7 +14,7 @@
         "fundação",
         "interface"
       ],
-      "count": 119
+      "count": 120
     },
     {
       "id": "media",
@@ -674,6 +674,31 @@
     "--legacy-switch-shadow",
     "--legacy-warn-ink",
     "--legacy-white",
+    "--lesson-path-current",
+    "--lesson-path-current-background",
+    "--lesson-path-current-ink",
+    "--lesson-path-current-ring",
+    "--lesson-path-done",
+    "--lesson-path-done-ink",
+    "--lesson-path-header-background",
+    "--lesson-path-header-gap",
+    "--lesson-path-header-ink",
+    "--lesson-path-header-padding",
+    "--lesson-path-header-radius",
+    "--lesson-path-list-node-size",
+    "--lesson-path-locked-background",
+    "--lesson-path-locked-ink",
+    "--lesson-path-node-background",
+    "--lesson-path-node-border",
+    "--lesson-path-node-ink",
+    "--lesson-path-node-size",
+    "--lesson-path-resume-background",
+    "--lesson-path-resume-ink",
+    "--lesson-path-resume-offset",
+    "--lesson-path-step-gap",
+    "--lesson-path-title-size",
+    "--lesson-path-unit-gap",
+    "--lesson-path-zigzag",
     "--level-meter-fill",
     "--level-meter-gap",
     "--level-meter-height",
@@ -14289,6 +14314,108 @@
       "document": "components/LevelMeter.json"
     },
     {
+      "id": "LessonPath",
+      "label": "LessonPath",
+      "level": "Organismos",
+      "area": "navigation",
+      "storyId": "components-organisms-lessonpath--padrao",
+      "collections": [
+        "core"
+      ],
+      "maturity": "estavel",
+      "publicName": "LessonPath",
+      "description": "Course path in units and steps followed one after another, each step with its status in text and icon, a floating button back to the current step, as a zigzag trail or a list with level.",
+      "usage": [],
+      "howToUse": [
+        "Use it for a course the learner follows step by step: units with lessons, practice, stories and a test at the end.",
+        "Pass `units`, each with `title`, an optional `description` and `action`, and its `steps`. Each step has `kind` (`lesson`, `practice`, `story` or `test`) and `status` (`done`, `current`, `available` or `locked`).",
+        "Keep `current` in your state and update it in `onStepSelect`. A done step can be opened again; a locked one cannot.",
+        "`layout=\"path\"` zigzags the steps like a trail; `layout=\"list\"` stacks name, status and the free `level` of each step (\"Familiar\", \"Proficient\").",
+        "The status of each step is said in text and icon, not only in color, and each step is named like \"Lesson 3 of 5, completed\".",
+        "When the current step leaves the screen, a floating button brings it back into view.",
+        "Based on the Duolingo post on its new home screen design, a path the learner follows step by step, and on the Khan Academy help on course and unit mastery levels (Not started, Attempted, Familiar, Proficient, Mastered)."
+      ],
+      "alternatives": [
+        "Steps of one form or flow: WizardStepper.",
+        "Onboarding tasks to tick off: SetupChecklist.",
+        "Sections of a long page: TableOfContents."
+      ],
+      "locales": {
+        "pt": {
+          "description": "Trilha de curso em unidades e passos seguidos um depois do outro, cada passo com o seu estado em texto e ícone, um botão flutuante que volta ao passo atual, em zigue-zague ou em lista com nível.",
+          "alternatives": [
+            "Etapas de um formulário ou fluxo: WizardStepper.",
+            "Tarefas de começo para marcar: SetupChecklist.",
+            "Seções de uma página longa: TableOfContents."
+          ]
+        },
+        "es": {
+          "description": "Ruta de curso en unidades y pasos seguidos uno tras otro, cada paso con su estado en texto e icono, un botón flotante que vuelve al paso actual, en zigzag o en lista con nivel.",
+          "alternatives": [
+            "Etapas de un formulario o flujo: WizardStepper.",
+            "Tareas de inicio para marcar: SetupChecklist.",
+            "Secciones de una página larga: TableOfContents."
+          ]
+        }
+      },
+      "composition": [],
+      "hooks": [
+        "--control-focus-offset",
+        "--control-focus-outline",
+        "--duration-fast",
+        "--ease-out",
+        "--elev-3",
+        "--ink-1",
+        "--ink-2",
+        "--lesson-path-current",
+        "--lesson-path-current-background",
+        "--lesson-path-current-ink",
+        "--lesson-path-current-ring",
+        "--lesson-path-done",
+        "--lesson-path-done-ink",
+        "--lesson-path-header-background",
+        "--lesson-path-header-gap",
+        "--lesson-path-header-ink",
+        "--lesson-path-header-padding",
+        "--lesson-path-header-radius",
+        "--lesson-path-list-node-size",
+        "--lesson-path-locked-background",
+        "--lesson-path-locked-ink",
+        "--lesson-path-node-background",
+        "--lesson-path-node-border",
+        "--lesson-path-node-ink",
+        "--lesson-path-node-size",
+        "--lesson-path-resume-background",
+        "--lesson-path-resume-ink",
+        "--lesson-path-resume-offset",
+        "--lesson-path-step-gap",
+        "--lesson-path-title-size",
+        "--lesson-path-unit-gap",
+        "--lesson-path-zigzag",
+        "--line-strong",
+        "--on-primary",
+        "--primary",
+        "--primary-ink",
+        "--primary-soft",
+        "--radius-md",
+        "--radius-pill",
+        "--space-1",
+        "--space-3",
+        "--space-4",
+        "--space-5",
+        "--space-8",
+        "--surface",
+        "--surface-2",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--weight-medium",
+        "--weight-semibold"
+      ],
+      "mobile": "igual",
+      "document": "components/LessonPath.json"
+    },
+    {
       "id": "MediaRail",
       "label": "MediaRail",
       "level": "Moléculas",
@@ -17317,6 +17444,144 @@
       },
       "url": "https://refy.design/templates/product-search-01",
       "document": "templates/product-search-01.json"
+    },
+    {
+      "id": "course-01",
+      "title": "Lesson path",
+      "description": "Course home: the bar with the percentage done, the summary of the last activity with the skills that went up and the one that went down, and the path of units and steps with the current step marked. The loading, empty and finished states come from the state prop.",
+      "category": "education",
+      "featured": false,
+      "families": [
+        "LessonPath",
+        "ProgressBar",
+        "Badge",
+        "Card",
+        "Callout",
+        "Skeleton",
+        "EmptyState",
+        "PageHeader"
+      ],
+      "pieces": [
+        "LessonPath",
+        "ProgressBar",
+        "Badge",
+        "Card",
+        "Callout",
+        "Skeleton",
+        "EmptyState",
+        "PageHeader"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Trilha de lições",
+          "description": "Tela inicial de um curso: a barra com a porcentagem feita, o resumo da última atividade com as habilidades que subiram e a que caiu, e a trilha de unidades e passos com o passo atual marcado. Os estados carregando, vazio e concluído vêm da prop state."
+        },
+        "es": {
+          "title": "Ruta de lecciones",
+          "description": "Pantalla inicial de un curso: la barra con el porcentaje hecho, el resumen de la última actividad con las habilidades que subieron y la que bajó, y la ruta de unidades y pasos con el paso actual marcado. Los estados cargando, vacío y terminado vienen de la prop state."
+        }
+      },
+      "url": "https://refy.design/templates/course-01",
+      "document": "templates/course-01.json"
+    },
+    {
+      "id": "quiz-01",
+      "title": "Right or wrong exercise",
+      "description": "One exercise at a time: the situation, the question in large type, a photo of the scene when there is one and the answers as large cards. Check marks the right answer and the one chosen, and the bottom bar says whether it was right. At the end, how many were right.",
+      "category": "education",
+      "featured": false,
+      "families": [
+        "ChoiceCard",
+        "StickyFooter",
+        "Badge",
+        "ProgressBar",
+        "EmptyState",
+        "Button"
+      ],
+      "pieces": [
+        "ChoiceCard",
+        "StickyFooter",
+        "Badge",
+        "ProgressBar",
+        "EmptyState",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Exercício com certo ou errado",
+          "description": "Um exercício por vez: a situação, a pergunta em destaque, a foto da cena quando há uma e as respostas em cartões grandes. Conferir marca a resposta certa e a escolhida, e a barra de baixo diz se acertou. No fim, quantas acertou."
+        },
+        "es": {
+          "title": "Ejercicio de acierto o error",
+          "description": "Un ejercicio a la vez: la situación, la pregunta destacada, la foto de la escena cuando hay una y las respuestas en tarjetas grandes. Comprobar marca la respuesta correcta y la elegida, y la barra de abajo dice si acertó. Al final, cuántas acertó."
+        }
+      },
+      "url": "https://refy.design/templates/quiz-01",
+      "document": "templates/quiz-01.json"
+    },
+    {
+      "id": "modules-01",
+      "title": "Modules and lessons",
+      "description": "Course split into modules that open and close, each with its progress and its lessons with length and status; opening a lesson marks it done and moves the module and course progress.",
+      "category": "education",
+      "featured": false,
+      "families": [
+        "Accordion",
+        "ProgressBar",
+        "Item",
+        "Badge",
+        "PageHeader"
+      ],
+      "pieces": [
+        "Accordion",
+        "ProgressBar",
+        "Item",
+        "Badge",
+        "PageHeader"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Módulos e aulas",
+          "description": "Curso dividido em módulos que abrem e fecham, cada um com o seu progresso e as aulas com duração e estado; abrir uma aula marca como feita e move o progresso do módulo e do curso."
+        },
+        "es": {
+          "title": "Módulos y clases",
+          "description": "Curso dividido en módulos que se abren y cierran, cada uno con su progreso y sus clases con duración y estado; abrir una clase la marca como hecha y mueve el progreso del módulo y del curso."
+        }
+      },
+      "url": "https://refy.design/templates/modules-01",
+      "document": "templates/modules-01.json"
+    },
+    {
+      "id": "video-lesson-01",
+      "title": "Video lesson",
+      "description": "Lesson with the video, the chapter list right under it (beside it on a wide screen), which follows the reading and goes to each part, and the transcript split in chapters.",
+      "category": "education",
+      "featured": false,
+      "families": [
+        "Video",
+        "Prose",
+        "TableOfContents",
+        "PageHeader"
+      ],
+      "pieces": [
+        "Video",
+        "Prose",
+        "TableOfContents",
+        "PageHeader"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Aula em vídeo",
+          "description": "Aula com o vídeo, a lista de capítulos logo abaixo dele (ao lado, na tela larga), que acompanha a leitura e leva a cada trecho, e a transcrição dividida em capítulos."
+        },
+        "es": {
+          "title": "Clase en video",
+          "description": "Clase con el video, la lista de capítulos justo debajo (al lado, en pantalla ancha), que sigue la lectura y lleva a cada parte, y la transcripción dividida en capítulos."
+        }
+      },
+      "url": "https://refy.design/templates/video-lesson-01",
+      "document": "templates/video-lesson-01.json"
     },
     {
       "id": "inspiration-01",

@@ -177,3 +177,33 @@ test("Input copiável: Copiado visível e avisado por 2 s; a cobrança Pix cabe 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await noAxeViolations(page);
 });
+
+// interação: Timer
+test("Timer grande: cada algarismo numa célula, o segundo que corre não move os outros, e as voltas ocupam a largura", async ({ page }) => {
+  await page.clock.install({ time: NOW });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await story(page, "components-molecules-timer--tamanhos");
+  const large = page.getByRole("timer").nth(2);
+  const cells = large.locator("span > span");
+  await expect(cells).toHaveCount(5);
+  // "05:00": quatro algarismos, cada um na mesma célula estreita, e os dois-pontos fora dela.
+  const widths = await cells.evaluateAll((els) => els.map((el) => [el.textContent, Math.round(el.getBoundingClientRect().width * 10) / 10]));
+  const digitWidths = widths.filter(([t]) => /\d/.test(String(t))).map(([, w]) => w);
+  expect(digitWidths).toHaveLength(4);
+  expect(new Set(digitWidths).size).toBe(1);
+  const lefts = async () => cells.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+  await page.getByRole("button", { name: "Start" }).nth(2).click();
+  const before = await lefts();
+  await page.clock.runFor(1_000);
+  await expect(large).toHaveText("04:59");
+  expect(await lefts()).toEqual(before);
+
+  // A lista de voltas não para mais em 24rem: ocupa a largura que o contêiner der.
+  await story(page, "components-molecules-timer--cronometro");
+  await page.getByRole("button", { name: "Start" }).click();
+  await page.clock.runFor(5_000);
+  await page.getByRole("button", { name: "Lap" }).click();
+  const list = page.getByRole("list");
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  expect(await list.evaluate((el) => getComputedStyle(el).maxWidth)).toBe("none");
+});

@@ -359,6 +359,8 @@ No toque, arrastar o dedo escolhe a marca mais próxima e mostra o tooltip. Com 
 
 **LevelMeter.** Mesmas props e as mesmas faixas. O leitor de tela lê como barra de progresso (`progressbar`) com o nome do nível em `accessibilityValue.text`: o React Native não tem o papel `meter`.
 
+**LessonPath.** Mesmas props e os mesmos estados, ícones e zigue-zague. No app o componente é a própria área de rolagem (`ScrollView`): sem rolagem de página nem `IntersectionObserver`, é ele quem sabe quando o passo atual saiu da tela e rola até ele no botão redondo do canto inicial, com o nome "Voltar para onde parei". Os textos prontos saem em português, como nos outros componentes do app; troque por `label` e `resumeLabel`. As setas, Home e End da web não existem no toque; o leitor de tela anda pelos passos na ordem.
+
 **MediaRail.** Mesmas props, com `onItemPress` para navegar no app. Sem ele, o cartão com `href` abre o endereço pelo `Linking`. A borda esmaecida da web fica de fora: a rolagem de lado já mostra que há mais cartões, e a máscara pediria uma dependência nativa.
 
 ## Só na web

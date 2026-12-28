@@ -191,6 +191,7 @@
   "TagsInput": "Field where typed text becomes tags with Enter, comma or Tab, as in GitHub and Linear: paste a list, remove with Backspace, limit, check each tag and offer suggestions.",
   "Masonry": "Wall of columns with items of different heights, as in Pinterest: columns follow the width, reading and focus keep the item order, and more items can load at the end.",
   "Money": "Amount of money in tabular figures, written by Intl in the page language and currency, with the currency at a short gap and tight separators.",
+  "LessonPath": "Course path in units and steps followed one after another, each step with its status in text and icon, a floating button back to the current step, as a zigzag trail or a list with level.",
   "LevelMeter": "Meter in discrete, labeled steps, with the steps up to the current level lit, for a short ordered scale such as priority or difficulty.",
   "MediaRail": "Horizontal rail of media cards (square media, title, supporting line and detail) that scrolls sideways, with a faded exit edge."
 }

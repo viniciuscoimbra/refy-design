@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Badge,
   Button,
@@ -72,7 +72,24 @@ export function ListingBlock() {
     setVisit({ day, slot });
     setOpen(false);
   };
-  const visitText = visit ? `${dayName(days[Number(visit.day)])}, ${visit.slot}` : "";
+  // The confirmation enters the status region only after the panel leaves the page: while an
+  // aria-modal dialog is open, screen readers ignore changes outside it, and the panel stays
+  // during its closing animation. The wait looks at this panel's own content, not at any dialog on
+  // the page, and gives up after two seconds so the notice always shows.
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(visit);
+  useEffect(() => {
+    if (open) return;
+    let frame = 0;
+    const until = performance.now() + 2000;
+    const settle = () => {
+      if (sheetRef.current?.isConnected && performance.now() < until) frame = requestAnimationFrame(settle);
+      else setShown(visit);
+    };
+    settle();
+    return () => cancelAnimationFrame(frame);
+  }, [open, visit]);
+  const visitText = shown ? `${dayName(days[Number(shown.day)])}, ${shown.slot}` : "";
   const visitButton = (block: boolean) => (
     <Button block={block} variant="primary" onClick={() => setOpen(true)}>
       {visit ? "Change visit" : "Schedule a visit"}
@@ -101,7 +118,7 @@ export function ListingBlock() {
           </div>
           {/* The status region stays on the page, so a new or changed visit is announced. */}
           <div role="status">
-            {visit && (
+            {shown && (
               <Callout tone="success" title="Visit scheduled">
                 {`${visitText}. The agent confirms by message the day before.`}
               </Callout>
@@ -160,7 +177,7 @@ export function ListingBlock() {
           </Button>
         }
       >
-        <div className={styles.sheet}>
+        <div ref={sheetRef} className={styles.sheet}>
           <Segmented
             label="Day"
             block

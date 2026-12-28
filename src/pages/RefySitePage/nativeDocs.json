@@ -6319,6 +6319,52 @@
     "example": "<Label>E-mail da conta</Label>",
     "section": "Label / Divider / StatusDot"
   },
+  "LessonPath": {
+    "byType": false,
+    "discriminant": null,
+    "props": [
+      {
+        "name": "units",
+        "type": "LessonUnit[]",
+        "required": true,
+        "onlyMobile": false
+      },
+      {
+        "name": "current",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "layout",
+        "type": "\"list\" | \"path\"",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "onStepSelect",
+        "type": "(step: LessonStep, unit: LessonUnit) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
+        "name": "resumeLabel",
+        "type": "string",
+        "required": false,
+        "onlyMobile": false
+      }
+    ],
+    "onlyWeb": [],
+    "valuesDiffer": [],
+    "example": null,
+    "section": null
+  },
   "LevelMeter": {
     "byType": false,
     "discriminant": null,

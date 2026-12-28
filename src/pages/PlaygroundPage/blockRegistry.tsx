@@ -130,6 +130,15 @@ import teamChatCSS from "../../blocks/TeamChatBlock.module.css?raw";
 import { RideRequestBlock } from "../../blocks/RideRequestBlock";
 import rideRequest from "../../blocks/RideRequestBlock.tsx?raw";
 import rideRequestCSS from "../../blocks/RideRequestBlock.module.css?raw";
+import { CourseTrailBlock } from "../../blocks/CourseTrailBlock";
+import courseTrail from "../../blocks/CourseTrailBlock.tsx?raw";
+import { QuizBlock } from "../../blocks/QuizBlock";
+import quiz from "../../blocks/QuizBlock.tsx?raw";
+import { CourseModulesBlock } from "../../blocks/CourseModulesBlock";
+import courseModules from "../../blocks/CourseModulesBlock.tsx?raw";
+import { VideoLessonBlock } from "../../blocks/VideoLessonBlock";
+import videoLesson from "../../blocks/VideoLessonBlock.tsx?raw";
+import educationCSS from "../../blocks/EducationBlocks.module.css?raw";
 import { ProductSearchBlock } from "../../blocks/ProductSearchBlock";
 import productSearch from "../../blocks/ProductSearchBlock.tsx?raw";
 import productSearchCSS from "../../blocks/ProductSearchBlock.module.css?raw";
@@ -171,6 +180,7 @@ export const blockCategories = [
   { id: "media", label: tr("Mídia") },
   { id: "discovery", label: tr("Descoberta") },
   { id: "store", label: tr("Loja") },
+  { id: "education", label: tr("Educação") },
   { id: "productivity", label: tr("Produtividade") },
   { id: "dashboards", label: tr("Painéis") },
   { id: "operations", label: tr("Operações") },
@@ -191,6 +201,15 @@ const sample = (color: string) =>
 
 export const photos = {
 ${photoKeys.map((key, index) => `  ${key}: sample("${["#c7d9ce", "#cbd4e4", "#e4d3c7", "#d9cbe4", "#d4e4cb"][index % 5]}"),`).join("\n")}
+};
+`;
+// The template media (video, poster) is not part of the package either: copied code gets a media.ts
+// with the same keys, to point at your own files.
+const sampleMedia = `// Sample media for this template. Replace each entry with your own video, poster or audio URL.
+export const media = {
+  gradient: "/media/lesson.webm",
+  gradientPoster: \`data:image/svg+xml;charset=UTF-8,\${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#cbd4e4"/></svg>')}\`,
+  tones: "/media/tones.mp3",
 };
 `;
 function recipe<P extends object>(
@@ -249,6 +268,10 @@ function recipe<P extends object>(
     "RideRequestBlock",
     "ListingBlock",
     "MortgageBlock",
+    "CourseTrailBlock",
+    "QuizBlock",
+    "CourseModulesBlock",
+    "VideoLessonBlock",
   ].includes(name)
     ? "0"
     : "var(--space-6)";
@@ -267,6 +290,7 @@ function recipe<P extends object>(
         ]),
       ),
       ...(Object.values(files).some((source) => /from ['"]\.\/photos['"]/.test(source)) ? { "photos.ts": samplePhotos } : {}),
+      ...(Object.values(files).some((source) => /from ['"]\.\/media['"]/.test(source)) ? { "media.ts": sampleMedia } : {}),
     },
   };
 }
@@ -851,6 +875,42 @@ export const blockRegistry = [
       tr("Resultado de busca de uma loja: pílulas para estoque, frete grátis, promoção, marca e preço, o painel com todos os filtros e o botão que diz quantos produtos sobram, a ordem por preço ou avaliação e a grade de produtos com selo de promoção e de esgotado. Sem contagem por opção de filtro."),
     composition: "FilterBar · Checkbox · Range · Select · EntityCard · EmptyState · Button",
     ...recipe(ProductSearchBlock, "ProductSearchBlock", {}, { "ProductSearchBlock.tsx": productSearch, "ProductSearchBlock.module.css": productSearchCSS }),
+  },
+  {
+    id: "course-01",
+    title: tr("Trilha de lições"),
+    category: "education",
+    description:
+      tr("Tela inicial de um curso: a barra com a porcentagem feita, o resumo da última atividade com as habilidades que subiram e a que caiu, e a trilha de unidades e passos com o passo atual marcado. Os estados carregando, vazio e concluído vêm da prop state."),
+    composition: "LessonPath · ProgressBar · Badge · Card · Callout · Skeleton · EmptyState · PageHeader",
+    ...recipe(CourseTrailBlock, "CourseTrailBlock", {}, { "CourseTrailBlock.tsx": courseTrail, "EducationBlocks.module.css": educationCSS }),
+  },
+  {
+    id: "quiz-01",
+    title: tr("Exercício com certo ou errado"),
+    category: "education",
+    description:
+      tr("Um exercício por vez: a situação, a pergunta em destaque, a foto da cena quando há uma e as respostas em cartões grandes. Conferir marca a resposta certa e a escolhida, e a barra de baixo diz se acertou. No fim, quantas acertou."),
+    composition: "ChoiceCard · StickyFooter · Badge · ProgressBar · EmptyState · Button",
+    ...recipe(QuizBlock, "QuizBlock", {}, { "QuizBlock.tsx": quiz, "EducationBlocks.module.css": educationCSS }),
+  },
+  {
+    id: "modules-01",
+    title: tr("Módulos e aulas"),
+    category: "education",
+    description:
+      tr("Curso dividido em módulos que abrem e fecham, cada um com o seu progresso e as aulas com duração e estado; abrir uma aula marca como feita e move o progresso do módulo e do curso."),
+    composition: "Accordion · ProgressBar · Item · Badge · PageHeader",
+    ...recipe(CourseModulesBlock, "CourseModulesBlock", {}, { "CourseModulesBlock.tsx": courseModules, "EducationBlocks.module.css": educationCSS }),
+  },
+  {
+    id: "video-lesson-01",
+    title: tr("Aula em vídeo"),
+    category: "education",
+    description:
+      tr("Aula com o vídeo, a lista de capítulos logo abaixo dele (ao lado, na tela larga), que acompanha a leitura e leva a cada trecho, e a transcrição dividida em capítulos."),
+    composition: "Video · Prose · TableOfContents · PageHeader",
+    ...recipe(VideoLessonBlock, "VideoLessonBlock", {}, { "VideoLessonBlock.tsx": videoLesson, "EducationBlocks.module.css": educationCSS }),
   },
   {
     id: "inspiration-01",

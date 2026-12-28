@@ -104,6 +104,8 @@
      widened the whole page on a 320 px screen. */
   .footer > * {
     min-width: 0;
+    /* Edge to edge, like an app bar: inset by the page margin it read as a loose box over the text. */
+    margin-inline: calc(-1 * var(--space-4));
   }
   .main {
     padding-block-end: var(--space-6);

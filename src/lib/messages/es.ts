@@ -1259,4 +1259,12 @@ uptimeBar: {
     reconnecting: "Se perdió la conexión. Reconectando…",
     ended: "Llamada finalizada",
   },
+  lessonPath: {
+    label: "Ruta del curso",
+    resume: "Volver a donde lo dejé",
+    here: "Continuar",
+    kinds: { lesson: "Lección", practice: "Práctica", story: "Historia", test: "Prueba" },
+    statuses: { done: "completada", current: "actual", available: "disponible", locked: "bloqueada" },
+    step: (kind: string, n: number, total: number, status: string, label: string) => `${kind} ${n} de ${total}, ${status}: ${label}`,
+  },
 };

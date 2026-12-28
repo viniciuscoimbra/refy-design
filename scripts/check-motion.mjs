@@ -43,7 +43,7 @@ const purposeGroups = [
   [
     "navigation",
     "Orientar seleção e posição, mantendo conteúdo legível",
-    "SiteHeader Breadcrumb Tabs NavCard SettingsSubnav TableOfContents WizardStepper Calendar Carousel Coverflow PropertyMedia ImageGallery TreeView BottomNav",
+    "SiteHeader Breadcrumb Tabs NavCard SettingsSubnav TableOfContents WizardStepper LessonPath Calendar Carousel Coverflow PropertyMedia ImageGallery TreeView BottomNav",
   ],
   [
     "context",

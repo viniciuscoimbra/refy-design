@@ -220,7 +220,7 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
+        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -1014,7 +1014,7 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
+        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -1528,6 +1528,13 @@
         "O teste de IA não passou 9 de 9 no modelo forte"
       ]
     },
+    "LessonPath": {
+      "state": "estavel",
+      "since": "1.41.0",
+      "evidence": [
+        "tests/curated-lesson-path.spec.ts:20"
+      ]
+    },
     "MediaRail": {
       "state": "experimental",
       "since": "1.36.0",
@@ -1682,7 +1689,7 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
+        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     }

@@ -1267,3 +1267,11 @@ export const videoCall = {
 // O dicionário inteiro mora em all.ts: um módulo só para ele, para o bundler não levar o texto de todos os
 // componentes para o pedaço comum quando alguém (LocaleProvider) precisa do objeto completo.
 export type { RefyMessages } from "./all";
+export const lessonPath = {
+  label: "Course path",
+  resume: "Back to where I left off",
+  here: "Continue",
+  kinds: { lesson: "Lesson", practice: "Practice", story: "Story", test: "Test" },
+  statuses: { done: "completed", current: "current", available: "available", locked: "locked" },
+  step: (kind: string, n: number, total: number, status: string, label: string) => `${kind} ${n} of ${total}, ${status}: ${label}`,
+};

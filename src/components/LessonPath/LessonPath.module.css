@@ -1,0 +1,180 @@
+.root {
+  display: grid;
+  gap: var(--lesson-path-unit-gap, var(--space-8));
+  color: var(--ink-1);
+}
+.unit {
+  display: grid;
+  gap: var(--lesson-path-header-gap, var(--space-5));
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--lesson-path-header-padding, var(--space-4));
+  border-radius: var(--lesson-path-header-radius, var(--radius-md));
+  background: var(--lesson-path-header-background, var(--primary));
+  color: var(--lesson-path-header-ink, var(--on-primary));
+}
+.headerText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font-size: var(--lesson-path-title-size, var(--text-md));
+  font-weight: var(--weight-semibold);
+}
+.description {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.action {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+.action:focus-visible,
+.node:focus-visible,
+.resume:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: var(--control-focus-offset, 2px);
+}
+/* Sobre o cabeçalho colorido, o anel de foco usa a cor do texto dele, para ter contraste. */
+.action:focus-visible {
+  outline-color: currentColor;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--lesson-path-step-gap, var(--space-4));
+}
+.step {
+  display: grid;
+  justify-items: center;
+  justify-self: center;
+  max-inline-size: 100%;
+  gap: var(--space-1);
+  /* Zigue-zague: cada passo anda até dois degraus para um lado e volta. O passo tem a largura
+     do conteúdo e fica no centro, para o deslocamento não empurrar a linha para fora da tela. */
+  transform: translateX(calc(var(--lesson-path-offset, 0) * var(--lesson-path-zigzag, 44px)));
+}
+[data-layout="list"] .step {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-items: start;
+  gap: var(--space-3);
+  justify-self: stretch;
+  transform: none;
+}
+.node {
+  inline-size: var(--lesson-path-node-size, 64px);
+  block-size: var(--lesson-path-node-size, 64px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--lesson-path-node-border, var(--line-strong));
+  border-radius: 50%;
+  background: var(--lesson-path-node-background, var(--surface));
+  color: var(--lesson-path-node-ink, var(--ink-1));
+  cursor: pointer;
+}
+[data-layout="list"] .node {
+  inline-size: var(--lesson-path-list-node-size, 44px);
+  block-size: var(--lesson-path-list-node-size, 44px);
+}
+.icon {
+  display: grid;
+  inline-size: 45%;
+  block-size: 45%;
+}
+.icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+[data-status="done"] .node {
+  border-color: var(--lesson-path-done, var(--primary));
+  background: var(--lesson-path-done, var(--primary));
+  color: var(--lesson-path-done-ink, var(--on-primary));
+}
+[data-status="current"] .node {
+  border-color: var(--lesson-path-current, var(--primary));
+  background: var(--lesson-path-current-background, var(--primary-soft));
+  color: var(--lesson-path-current-ink, var(--primary-ink));
+  box-shadow: 0 0 0 4px var(--lesson-path-current-ring, var(--primary-soft));
+}
+[data-status="locked"] .node {
+  border-style: dashed;
+  background: var(--lesson-path-locked-background, var(--surface-2));
+  color: var(--lesson-path-locked-ink, var(--ink-2));
+  cursor: not-allowed;
+}
+.text {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+  max-inline-size: 14ch;
+}
+[data-layout="list"] .text {
+  justify-items: start;
+  text-align: start;
+  max-inline-size: none;
+}
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.meta,
+.here {
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+.here {
+  color: var(--primary-ink);
+  font-weight: var(--weight-semibold);
+}
+.resume {
+  position: sticky;
+  bottom: var(--lesson-path-resume-offset, var(--space-4));
+  justify-self: start;
+  z-index: 1;
+  inline-size: 48px;
+  block-size: 48px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--lesson-path-resume-background, var(--primary));
+  color: var(--lesson-path-resume-ink, var(--on-primary));
+  box-shadow: var(--elev-3);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+.resume svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .node {
+    transition: box-shadow var(--duration-fast) var(--ease-out);
+  }
+}

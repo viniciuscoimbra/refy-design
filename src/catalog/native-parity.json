@@ -1,8 +1,8 @@
 {
   "about": "Gerado por scripts/native-parity.mjs. igual: mesma API nos dois, salvo o que é da plataforma (onPress e onClick, style e className, href); limite-da-plataforma: o que difere existe porque o outro lado não tem o recurso (formulário do HTML, texto de CSS, teclado), listado em limits com o motivo; com-divergencia: um componente da família falta no mobile, ou uma prop, um valor ou uma exigência difere sem ser limite, listado em divergences; so-web: não existe no mobile.",
-  "mobileVersion": "1.24.0",
+  "mobileVersion": "1.25.0",
   "summary": {
-    "igual": 143,
+    "igual": 144,
     "limite-da-plataforma": 28,
     "com-divergencia": 2,
     "so-web": 21
@@ -182,6 +182,7 @@
     "Stack": "igual",
     "Money": "igual",
     "LevelMeter": "igual",
+    "LessonPath": "igual",
     "MediaRail": "igual",
     "Bubble": "igual",
     "Carousel": "igual",

@@ -6,6 +6,23 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.41.0] - 2026-12-27
+
+Mobile: `@refy-design/mobile` pasa a 1.25.0, con `LessonPath`.
+
+### Añadido
+
+- `LessonPath`, en la web y en el móvil: el recorrido de un curso en unidades y pasos, cada paso hecho, actual, disponible o bloqueado, con el actual marcado y un botón redondo en la esquina que lo trae de vuelta cuando sale de la pantalla, sin tapar ningún paso. En la web, las flechas del teclado se mueven entre los pasos; `layout="list"` muestra los pasos en filas con el nivel de dominio.
+- Plantillas de educación: Ruta de lecciones (`course-01`), Ejercicio de acierto o error (`quiz-01`), Módulos y clases (`modules-01`) y Clase en video (`video-lesson-01`).
+
+### Corregido
+
+- `Timer`: la lista de vueltas ocupa el ancho del contenedor. Se detenía en 24rem y dejaba los tiempos en medio de una tarjeta ancha. En el tamaño grande, cada cifra del tiempo ocupa su propia celda, más estrecha: el "11" no abre hueco y el segundo que corre no mueve las otras cifras.
+- Plantillas de educación: los mismos márgenes de página que las demás plantillas. La ruta de lecciones ya no tiene pestañas de demostración (los estados cargando, vacío y terminado vienen de la prop `state`) y, en pantalla ancha, pone el progreso al lado de la ruta. El ejercicio muestra la situación y la pregunta en letra grande, las respuestas en tarjetas grandes cerca del pulgar en el móvil, y marca la respuesta correcta y la elegida. La clase en video tiene portada con foto y los capítulos justo debajo del video. El título del módulo ya no parte el conteo de clases en dos líneas.
+- Anuncio de inmueble: en el móvil, la barra con el precio y el botón de visita va de borde a borde, y la última fila de la página queda libre de ella.
+- La tabla con los datos de un gráfico toma su leyenda del idioma de la página: decía "Dados:" en portugués también en inglés y español.
+- Plantillas de inmuebles: el Simulador de hipoteca pone las tarjetas de resultado en una columna cuando la columna de resultado es estrecha, para que el mayor precio quepa, y el Anuncio del inmueble anuncia la visita agendada al lector de pantalla después de que el panel se cierra.
+
 ## [1.39.0] - 2026-12-27
 
 A2UI: `@refy-design/a2ui` pasa a 0.8.0, con 77 piezas.

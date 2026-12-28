@@ -6,6 +6,23 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.41.0] - 2026-12-27
+
+Mobile: `@refy-design/mobile` vai a 1.25.0, com o `LessonPath`.
+
+### Adicionado
+
+- `LessonPath`, na web e no celular: a trilha de um curso em unidades e passos, cada passo feito, atual, disponível ou bloqueado, com o atual marcado e um botão redondo no canto que traz ele de volta quando sai da tela, sem cobrir nenhum passo. Na web, as setas do teclado andam entre os passos; `layout="list"` mostra os passos em linhas com o nível de domínio.
+- Templates de educação: Trilha de lições (`course-01`), Exercício com certo ou errado (`quiz-01`), Módulos e aulas (`modules-01`) e Aula em vídeo (`video-lesson-01`).
+
+### Corrigido
+
+- `Timer`: a lista de voltas ocupa a largura do contêiner. Ela parava em 24rem e deixava os tempos no meio de um cartão largo. No tamanho grande, cada algarismo do tempo fica numa célula própria e mais estreita: o "11" não abre vão e o segundo que corre não move os outros algarismos.
+- Templates de educação: as mesmas margens de página dos outros templates. A trilha de lições não tem mais abas de demonstração (os estados carregando, vazio e concluído vêm da prop `state`) e, na tela larga, põe o progresso ao lado da trilha. O exercício mostra a situação e a pergunta em letra grande, as respostas em cartões grandes perto do polegar no celular, e marca a resposta certa e a escolhida. A aula em vídeo tem capa com foto e os capítulos logo abaixo do vídeo. O título do módulo não quebra mais a contagem de aulas em duas linhas.
+- Anúncio de imóvel: no celular, a barra com o preço e o botão de visita vai de ponta a ponta, e a última linha da página fica livre dela.
+- A tabela com os dados de um gráfico tira a legenda do idioma da página: dizia "Dados:" em português também em inglês e espanhol.
+- Templates de imóveis: o Simulador de financiamento põe os cartões de resultado numa coluna quando a coluna de resultado é estreita, para o maior preço caber, e o Anúncio do imóvel anuncia a visita marcada ao leitor de tela depois que o painel fecha.
+
 ## [1.39.0] - 2026-12-27
 
 A2UI: o `@refy-design/a2ui` vai para 0.8.0, com 77 peças.

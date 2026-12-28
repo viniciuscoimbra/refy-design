@@ -1,0 +1,73 @@
+{
+  "family": "LessonPath",
+  "prompts": [
+    "A language course home screen with two units, each a path of lessons, a practice, a story and a unit test, with the current lesson marked.",
+    "A coding course page listing modules as steps with their mastery level, where finished steps can be reopened and future ones are locked.",
+    "A math app where the learner scrolls a long path of units and can jump back to the lesson they are on."
+  ],
+  "runs": [
+    {
+      "date": "2026-12-27",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "note": "Round 3 was written again by a model that consulted only the catalog; the first round 3 had consulted a reviewer model and was discarded",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ]
+    }
+  ]
+}

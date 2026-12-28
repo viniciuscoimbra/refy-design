@@ -120,4 +120,5 @@ export type { TicketPlace, TicketHeader, TicketField, TicketTime, TicketBadge, T
 export type { ReferenceRangeStatus, ReferenceRangeCoreProps } from "./reference-range";
 export type { MoneyCoreProps } from "./money";
 export type { LevelMeterCoreProps } from "./level-meter";
+export type { LessonPathCoreProps, LessonStep, LessonStepKind, LessonStepStatus, LessonUnit, LessonUnitAction } from "./lesson-path";
 export type { MediaRailItem, MediaRailCoreProps } from "./media-rail";

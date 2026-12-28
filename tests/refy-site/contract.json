@@ -904,6 +904,12 @@
       "storyId": "components-atoms-levelmeter--padrao"
     },
     {
+      "id": "LessonPath",
+      "label": "LessonPath",
+      "story": "Padrao",
+      "storyId": "components-organisms-lessonpath--padrao"
+    },
+    {
       "id": "MediaRail",
       "label": "MediaRail",
       "story": "Padrao",

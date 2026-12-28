@@ -10,7 +10,6 @@
     "PropertyActionGroup",
     "Textarea",
     "Multiselect",
-    "RadioGroup",
     "ToggleGroup",
     "Otp",
     "PostalCodeInput",
@@ -22,7 +21,6 @@
     "WorkspaceSwitcher",
     "UserMenu",
     "HelpMenu",
-    "ProgressBar",
     "UsageMeter",
     "Snackbar",
     "NotificationBell",
@@ -74,7 +72,6 @@
     "Questionnaire",
     "Resizable",
     "ScrollArea",
-    "Trace",
-    "Prose"
+    "Trace"
   ]
 }

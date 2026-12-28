@@ -162,7 +162,13 @@ export const Timer = forwardRef<HTMLDivElement, TimerProps>(function Timer(
     <div ref={ref} className={cn(styles.root, styles[size], className)} data-running={running || undefined} data-done={done || undefined} {...rest}>
       <div role="timer" aria-label={name} className={styles.time}>
         <span aria-hidden="true" suppressHydrationWarning>
-          {clock(value, mode)}
+          {size === "lg"
+            ? [...clock(value, mode)].map((char, index) => (
+                <span key={index} className={/\d/.test(char) ? styles.digit : undefined}>
+                  {char}
+                </span>
+              ))
+            : clock(value, mode)}
         </span>
       </div>
       {controls && (

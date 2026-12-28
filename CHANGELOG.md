@@ -6,6 +6,23 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.41.0] - 2026-12-27
+
+Mobile: `@refy-design/mobile` goes to 1.25.0, with `LessonPath`.
+
+### Added
+
+- `LessonPath`, on the web and on mobile: the path of a course in units and steps, each step done, current, available or locked, with the current one marked and a round button in the corner that brings it back when it leaves the screen, without covering any step. Arrow keys move between steps on the web; `layout="list"` shows the steps as rows with the mastery level.
+- Templates for education: Lesson path (`course-01`), Right or wrong exercise (`quiz-01`), Modules and lessons (`modules-01`) and Video lesson (`video-lesson-01`).
+
+### Fixed
+
+- `Timer`: the lap list fills the width of its container. It stopped at 24rem and left the lap times in the middle of a wide card. At the large size each digit of the time sits in its own narrower cell, so "11" no longer shows a gap and a ticking second does not move the other digits.
+- Education templates: the same page margins as the other templates. The lesson path has no demo tabs (its loading, empty and finished states come from the `state` prop) and puts the progress beside the path on a wide screen. The exercise shows the situation and the question in large type, the answers as large cards near the thumb on a phone, and marks the right answer and the one chosen. The video lesson has a photo cover and the chapters right under the video. A module title no longer breaks the count of lessons in two lines.
+- Property listing: on a phone the bar with the price and the visit button goes edge to edge, and the last row of the page stays clear of it.
+- The table with the data of a chart takes its caption from the page language: it said "Dados:" in Portuguese in English and Spanish too.
+- Real estate templates: the Mortgage simulator puts its result cards in one column when the result column is narrow, so the largest price still fits, and the Property listing announces the scheduled visit to screen readers after the panel closes.
+
 ## [1.39.0] - 2026-12-27
 
 A2UI: `@refy-design/a2ui` goes to 0.8.0, with 77 pieces.

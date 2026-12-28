@@ -738,6 +738,32 @@ Choose something else:
 | Key | What it does |
 |---|---|
 | — | Money does not receive focus. |
+#### LessonPath
+
+[API and examples](../ai/components/LessonPath.json)
+
+How to use:
+
+- Use it for a course the learner follows step by step: units with lessons, practice, stories and a test at the end.
+- Pass `units`, each with `title`, an optional `description` and `action`, and its `steps`. Each step has `kind` (`lesson`, `practice`, `story` or `test`) and `status` (`done`, `current`, `available` or `locked`).
+- Keep `current` in your state and update it in `onStepSelect`. A done step can be opened again; a locked one cannot.
+- `layout="path"` zigzags the steps like a trail; `layout="list"` stacks name, status and the free `level` of each step ("Familiar", "Proficient").
+- The status of each step is said in text and icon, not only in color, and each step is named like "Lesson 3 of 5, completed".
+- When the current step leaves the screen, a floating button brings it back into view.
+- Based on the Duolingo post on its new home screen design, a path the learner follows step by step, and on the Khan Academy help on course and unit mastery levels (Not started, Attempted, Familiar, Proficient, Mastered).
+
+Choose something else:
+
+- Steps of one form or flow: WizardStepper.
+- Onboarding tasks to tick off: SetupChecklist.
+- Sections of a long page: TableOfContents.
+
+| Key | What it does |
+|---|---|
+| `Tab` | Moves into the path and on to the next control. |
+| `↑` `↓` `←` `→` | Moves the focus to the previous or next step. |
+| `Home` `End` | Moves to the first or last step. |
+| `Enter` or `Space` | Opens the step, unless it is locked. |
 #### LevelMeter
 
 [API and examples](../ai/components/LevelMeter.json)

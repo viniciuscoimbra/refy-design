@@ -51,6 +51,7 @@ export * from "./components/AspectRatio";
 export * from "./components/Stack";
 export * from "./components/Money";
 export * from "./components/LevelMeter";
+export * from "./components/LessonPath";
 export * from "./components/MediaRail";
 export * from "./components/Bubble";
 export * from "./components/GoogleButton";

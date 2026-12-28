@@ -60,6 +60,7 @@ export type Conformance = [
   Expect<Implements<N.StackProps, Core.StackCoreProps>>,
   Expect<Implements<N.MoneyProps, Core.MoneyCoreProps>>,
   Expect<Implements<N.LevelMeterProps, Core.LevelMeterCoreProps>>,
+  Expect<Implements<N.LessonPathProps, Core.LessonPathCoreProps>>,
   Expect<Implements<N.MediaRailProps, Core.MediaRailCoreProps>>,
   Expect<Implements<N.BubbleProps, Core.BubbleCoreProps>>,
   Expect<Implements<N.ToggleGroupProps, Core.ToggleGroupCoreProps>>,

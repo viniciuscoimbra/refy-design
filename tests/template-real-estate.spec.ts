@@ -53,11 +53,23 @@ test("listing-01: custo com total, salvar e visita marcada no painel com horári
   await page.keyboard.press("Space");
   await expect(sheet.getByRole("radio", { name: /09:00/ })).toBeChecked();
   const confirm = sheet.getByRole("button", { name: /^Confirm .+, 09:00$/ });
+  // A região de status já existe vazia, e a confirmação só entra nela quando nenhum diálogo modal
+  // está na página: com o painel aria-modal aberto, o leitor de tela ignora o que muda fora dele.
+  await expect(frame.locator('[role="status"]:empty')).toHaveCount(1);
+  await frame.locator("body").evaluate((body) => {
+    const w = window as unknown as { visitAnnounce?: { modal: boolean } };
+    const observer = new MutationObserver(() => {
+      const region = [...body.querySelectorAll('[role="status"]')].find((el) => el.textContent?.includes("Visit scheduled"));
+      if (region && !w.visitAnnounce) w.visitAnnounce = { modal: Boolean(body.ownerDocument.querySelector('[role="dialog"][aria-modal="true"]')) };
+    });
+    observer.observe(body, { subtree: true, childList: true, characterData: true });
+  });
   await confirm.focus();
   await page.keyboard.press("Enter");
   await expect(sheet).toBeHidden();
   const status = frame.getByRole("status").filter({ hasText: "Visit scheduled" });
   await expect(status).toContainText(/, 09:00\. The agent confirms by message the day before\./);
+  expect(await frame.locator("body").evaluate(() => (window as unknown as { visitAnnounce?: { modal: boolean } }).visitAnnounce)).toEqual({ modal: false });
   await expect(aside.getByRole("button", { name: "Change visit" })).toBeVisible();
 
   // Tocar de novo no dia escolhido não limpa o horário; trocar de dia limpa, e o 10:30 volta a valer.
@@ -131,6 +143,7 @@ test("mortgage-01: parcelas pelos dois jeitos de pagar, aviso de renda e prazo p
 
   // Outro preço: entrada e financiado somam o preço mostrado.
   const price = frame.getByRole("spinbutton", { name: "Home price" });
+  await expect(frame.getByText(/^Up to R\$\s99\.999\.999$/)).toBeVisible();
   await price.click();
   await price.press("ControlOrMeta+A");
   await price.pressSequentially("650005");
@@ -153,4 +166,38 @@ test("mortgage-01: parcelas pelos dois jeitos de pagar, aviso de renda e prazo p
   await expect(stat("First payment")).toContainText(/R\$\s5\.230/);
   await expect(stat("Total interest")).toContainText("Over 420 payments");
   expect(errors).toEqual([]);
+});
+
+// Os cartões trocam de duas para uma coluna pela largura da própria coluna de resultado, e o maior
+// valor que o preço aceita cabe em cada cartão nas larguras de borda (421, 480 e 901 px).
+test("mortgage-01: o maior valor cabe nos cartões perto de onde a grade muda", async ({ page }) => {
+  for (const width of [421, 480, 901]) {
+    await page.setViewportSize({ width, height: 1200 });
+    await page.goto("/block-preview.html?refy-block=mortgage-01");
+    await expect(page.locator("[data-refy-scope]")).toBeVisible();
+    const price = page.getByRole("spinbutton", { name: "Home price" });
+    await price.click();
+    await price.press("ControlOrMeta+A");
+    await price.pressSequentially("99999999");
+    await price.press("Tab");
+    for (const [name, key] of [["Down payment", "Home"], ["Term", "End"], ["Yearly interest rate", "End"]] as const) {
+      await page.getByRole("slider", { name }).focus();
+      await page.keyboard.press(key);
+    }
+    await expect(page.getByText(/R\$\s79\.999\.999/).first()).toBeVisible();
+    const slack = await page.locator("[class*=stats]").first().evaluate((grid) =>
+      [...grid.children].map((card) => {
+        const style = getComputedStyle(card);
+        const inner = card.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const value = [...card.querySelectorAll("*")].find((el) => el.children.length === 0 && /R\$/.test(el.textContent ?? ""))!;
+        const range = document.createRange();
+        range.selectNodeContents(value);
+        return { room: Math.round(inner - range.getBoundingClientRect().width), lines: range.getClientRects().length };
+      }),
+    );
+    for (const card of slack) {
+      expect(card.room, `${width}px`).toBeGreaterThanOrEqual(0);
+      expect(card.lines, `${width}px`).toBe(1);
+    }
+  }
 });

@@ -1,0 +1,396 @@
+{
+  "id": "LessonPath",
+  "description": "Course path in units and steps followed one after another, each step with its status in text and icon, a floating button back to the current step, as a zigzag trail or a list with level.",
+  "usage": {
+    "howToUse": [
+      "Use it for a course the learner follows step by step: units with lessons, practice, stories and a test at the end.",
+      "Pass `units`, each with `title`, an optional `description` and `action`, and its `steps`. Each step has `kind` (`lesson`, `practice`, `story` or `test`) and `status` (`done`, `current`, `available` or `locked`).",
+      "Keep `current` in your state and update it in `onStepSelect`. A done step can be opened again; a locked one cannot.",
+      "`layout=\"path\"` zigzags the steps like a trail; `layout=\"list\"` stacks name, status and the free `level` of each step (\"Familiar\", \"Proficient\").",
+      "The status of each step is said in text and icon, not only in color, and each step is named like \"Lesson 3 of 5, completed\".",
+      "When the current step leaves the screen, a floating button brings it back into view.",
+      "Based on the Duolingo post on its new home screen design, a path the learner follows step by step, and on the Khan Academy help on course and unit mastery levels (Not started, Attempted, Familiar, Proficient, Mastered)."
+    ],
+    "alternatives": [
+      "Steps of one form or flow: WizardStepper.",
+      "Onboarding tasks to tick off: SetupChecklist.",
+      "Sections of a long page: TableOfContents."
+    ],
+    "keyboard": [
+      {
+        "keys": "`Tab`",
+        "action": "Moves into the path and on to the next control."
+      },
+      {
+        "keys": "`↑` `↓` `←` `→`",
+        "action": "Moves the focus to the previous or next step."
+      },
+      {
+        "keys": "`Home` `End`",
+        "action": "Moves to the first or last step."
+      },
+      {
+        "keys": "`Enter` or `Space`",
+        "action": "Opens the step, unless it is locked."
+      }
+    ]
+  },
+  "collections": [
+    "core"
+  ],
+  "publicName": "LessonPath",
+  "selected": "Padrao",
+  "import": "import { LessonPath } from '@refy-design/web';",
+  "composition": [],
+  "api": [
+    {
+      "name": "LessonPath",
+      "props": [
+        {
+          "name": "units",
+          "type": "LessonUnit[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "current",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Id of the step the learner is on (controlled). Default: the first step with status `current`."
+        },
+        {
+          "name": "onStepSelect",
+          "type": "((step: LessonStep, unit: LessonUnit) => void) | undefined",
+          "required": false,
+          "description": "Called when a step that is not locked is chosen, a done step included."
+        },
+        {
+          "name": "layout",
+          "defaultValue": "\"path\"",
+          "type": "\"list\" | \"path\" | undefined",
+          "required": false,
+          "description": "`path` zigzags the steps like a trail; `list` stacks them with name, status and level. Default `path`."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name of the path. Default \"Course path\" in the current language."
+        },
+        {
+          "name": "resumeLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Accessible name and tooltip of the round floating button that brings the current step back into view."
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Extra CSS class."
+        },
+        {
+          "name": "dir",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | undefined",
+          "required": false,
+          "description": "The component's inline styles."
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "onFocus",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "FocusEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "KeyboardEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement> | undefined",
+          "required": false,
+          "description": "Activation callback."
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "LessonStep",
+      "description": "One step of a unit.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Short name of the step (\"Greetings\")."
+        },
+        {
+          "name": "kind",
+          "type": "LessonStepKind",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "LessonStepStatus",
+          "required": true
+        },
+        {
+          "name": "level",
+          "type": "string",
+          "required": false,
+          "description": "Free mastery level shown in the `list` layout (\"Familiar\", \"Proficient\")."
+        }
+      ]
+    },
+    {
+      "name": "LessonStepKind",
+      "description": "What a step asks of the learner.",
+      "values": [
+        "\"lesson\"",
+        "\"practice\"",
+        "\"story\"",
+        "\"test\""
+      ]
+    },
+    {
+      "name": "LessonStepStatus",
+      "description": "Where the learner is on a step. `locked` cannot be opened yet; `done` can be opened again.",
+      "values": [
+        "\"done\"",
+        "\"current\"",
+        "\"available\"",
+        "\"locked\""
+      ]
+    },
+    {
+      "name": "LessonUnit",
+      "description": "A unit: a titled group of steps.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "LessonUnitAction",
+          "required": false
+        },
+        {
+          "name": "steps",
+          "type": "LessonStep[]",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "LessonUnitAction",
+      "description": "Action at the end of a unit header (\"Guidebook\").",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Link target; on the web it renders a link."
+        },
+        {
+          "name": "onPress",
+          "type": "() => void",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "Padrao",
+      "label": "Default",
+      "description": "Trail with two units: three steps done, the current one marked, the next open and the test locked.",
+      "code": "import { LessonPath } from '@refy-design/web';\nimport type { LessonUnit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst units: LessonUnit[] = [\n  {\n    id: 'u1',\n    title: 'Unit 1: Order at a café',\n    description: 'Greet, ask for the menu and pay',\n    action: { label: 'Guidebook', href: '#guidebook' },\n    steps: [\n      {\n        id: 's1',\n        label: 'Greetings',\n        kind: 'lesson',\n        status: 'done',\n        level: 'Mastered',\n      },\n      {\n        id: 's2',\n        label: 'The menu',\n        kind: 'lesson',\n        status: 'done',\n        level: 'Proficient',\n      },\n      {\n        id: 's3',\n        label: 'Review',\n        kind: 'practice',\n        status: 'done',\n        level: 'Familiar',\n      },\n      {\n        id: 's4',\n        label: 'Paying',\n        kind: 'lesson',\n        status: 'current',\n        level: 'Attempted',\n      },\n      { id: 's5', label: 'At the counter', kind: 'story', status: 'available' },\n      { id: 's6', label: 'Unit test', kind: 'test', status: 'locked' },\n    ],\n  },\n  {\n    id: 'u2',\n    title: 'Unit 2: Find your way',\n    description: 'Ask for directions and read signs',\n    steps: [\n      { id: 's7', label: 'Left and right', kind: 'lesson', status: 'locked' },\n      { id: 's8', label: 'Street signs', kind: 'lesson', status: 'locked' },\n      { id: 's9', label: 'Lost in town', kind: 'story', status: 'locked' },\n      { id: 's10', label: 'Unit test', kind: 'test', status: 'locked' },\n    ],\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof LessonPath>, 'units'> = { units };\n  return <LessonPath {...args} />;\n}"
+    },
+    {
+      "id": "Lista",
+      "label": "List",
+      "description": "The same course as a list, with the status and the mastery level of each step.",
+      "code": "import { LessonPath } from '@refy-design/web';\nimport type { LessonUnit } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst units: LessonUnit[] = [\n  {\n    id: 'u1',\n    title: 'Unit 1: Order at a café',\n    description: 'Greet, ask for the menu and pay',\n    action: { label: 'Guidebook', href: '#guidebook' },\n    steps: [\n      {\n        id: 's1',\n        label: 'Greetings',\n        kind: 'lesson',\n        status: 'done',\n        level: 'Mastered',\n      },\n      {\n        id: 's2',\n        label: 'The menu',\n        kind: 'lesson',\n        status: 'done',\n        level: 'Proficient',\n      },\n      {\n        id: 's3',\n        label: 'Review',\n        kind: 'practice',\n        status: 'done',\n        level: 'Familiar',\n      },\n      {\n        id: 's4',\n        label: 'Paying',\n        kind: 'lesson',\n        status: 'current',\n        level: 'Attempted',\n      },\n      { id: 's5', label: 'At the counter', kind: 'story', status: 'available' },\n      { id: 's6', label: 'Unit test', kind: 'test', status: 'locked' },\n    ],\n  },\n  {\n    id: 'u2',\n    title: 'Unit 2: Find your way',\n    description: 'Ask for directions and read signs',\n    steps: [\n      { id: 's7', label: 'Left and right', kind: 'lesson', status: 'locked' },\n      { id: 's8', label: 'Street signs', kind: 'lesson', status: 'locked' },\n      { id: 's9', label: 'Lost in town', kind: 'story', status: 'locked' },\n      { id: 's10', label: 'Unit test', kind: 'test', status: 'locked' },\n    ],\n  },\n];\nexport function Example() {\n  const args: Pick<ComponentProps<typeof LessonPath>, 'units' | 'layout'> = {\n    units,\n    layout: 'list',\n  };\n  return <LessonPath {...args} />;\n}"
+    },
+    {
+      "id": "Controlado",
+      "label": "Controlled",
+      "description": "Controlled: choosing a step that is not locked moves `current`, a done step included.",
+      "code": "import { LessonPath } from '@refy-design/web';\nimport type { LessonUnit } from '@refy-design/web';\nimport { useState } from 'react';\nconst units: LessonUnit[] = [\n  {\n    id: 'u1',\n    title: 'Unit 1: Order at a café',\n    description: 'Greet, ask for the menu and pay',\n    action: { label: 'Guidebook', href: '#guidebook' },\n    steps: [\n      {\n        id: 's1',\n        label: 'Greetings',\n        kind: 'lesson',\n        status: 'done',\n        level: 'Mastered',\n      },\n      {\n        id: 's2',\n        label: 'The menu',\n        kind: 'lesson',\n        status: 'done',\n        level: 'Proficient',\n      },\n      {\n        id: 's3',\n        label: 'Review',\n        kind: 'practice',\n        status: 'done',\n        level: 'Familiar',\n      },\n      {\n        id: 's4',\n        label: 'Paying',\n        kind: 'lesson',\n        status: 'current',\n        level: 'Attempted',\n      },\n      { id: 's5', label: 'At the counter', kind: 'story', status: 'available' },\n      { id: 's6', label: 'Unit test', kind: 'test', status: 'locked' },\n    ],\n  },\n  {\n    id: 'u2',\n    title: 'Unit 2: Find your way',\n    description: 'Ask for directions and read signs',\n    steps: [\n      { id: 's7', label: 'Left and right', kind: 'lesson', status: 'locked' },\n      { id: 's8', label: 'Street signs', kind: 'lesson', status: 'locked' },\n      { id: 's9', label: 'Lost in town', kind: 'story', status: 'locked' },\n      { id: 's10', label: 'Unit test', kind: 'test', status: 'locked' },\n    ],\n  },\n];\nexport function Example() {\n  const [current, setCurrent] = useState('s4');\n  return (\n    <div style={{ display: 'grid', gap: 12 }}>\n      <span>Open step: {current}</span>\n      <LessonPath\n        units={units}\n        current={current}\n        onStepSelect={(step) => setCurrent(step.id)}\n      />\n    </div>\n  );\n}"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--lesson-path-current",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--lesson-path-current-background",
+      "fallback": "var(--primary-soft)"
+    },
+    {
+      "name": "--lesson-path-current-ink",
+      "fallback": "var(--primary-ink)"
+    },
+    {
+      "name": "--lesson-path-current-ring",
+      "fallback": "var(--primary-soft)"
+    },
+    {
+      "name": "--lesson-path-done",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--lesson-path-done-ink",
+      "fallback": "var(--on-primary)"
+    },
+    {
+      "name": "--lesson-path-header-background",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--lesson-path-header-gap",
+      "fallback": "var(--space-5)"
+    },
+    {
+      "name": "--lesson-path-header-ink",
+      "fallback": "var(--on-primary)"
+    },
+    {
+      "name": "--lesson-path-header-padding",
+      "fallback": "var(--space-4)"
+    },
+    {
+      "name": "--lesson-path-header-radius",
+      "fallback": "var(--radius-md)"
+    },
+    {
+      "name": "--lesson-path-list-node-size",
+      "fallback": "44px"
+    },
+    {
+      "name": "--lesson-path-locked-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--lesson-path-locked-ink",
+      "fallback": "var(--ink-2)"
+    },
+    {
+      "name": "--lesson-path-node-background",
+      "fallback": "var(--surface)"
+    },
+    {
+      "name": "--lesson-path-node-border",
+      "fallback": "var(--line-strong)"
+    },
+    {
+      "name": "--lesson-path-node-ink",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--lesson-path-node-size",
+      "fallback": "64px"
+    },
+    {
+      "name": "--lesson-path-resume-background",
+      "fallback": "var(--primary)"
+    },
+    {
+      "name": "--lesson-path-resume-ink",
+      "fallback": "var(--on-primary)"
+    },
+    {
+      "name": "--lesson-path-resume-offset",
+      "fallback": "var(--space-4)"
+    },
+    {
+      "name": "--lesson-path-step-gap",
+      "fallback": "var(--space-4)"
+    },
+    {
+      "name": "--lesson-path-title-size",
+      "fallback": "var(--text-md)"
+    },
+    {
+      "name": "--lesson-path-unit-gap",
+      "fallback": "var(--space-8)"
+    },
+    {
+      "name": "--lesson-path-zigzag",
+      "fallback": "44px"
+    }
+  ],
+  "maturity": {
+    "state": "estavel"
+  },
+  "aiTests": {
+    "prompts": [
+      "A language course home screen with two units, each a path of lessons, a practice, a story and a unit test, with the current lesson marked.",
+      "A coding course page listing modules as steps with their mastery level, where finished steps can be reopened and future ones are locked.",
+      "A math app where the learner scrolls a long path of units and can jump back to the lesson they are on."
+    ],
+    "runs": [
+      {
+        "date": "2026-12-27",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Round 3 was written again by a model that consulted only the catalog; the first round 3 had consulted a reviewer model and was discarded",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      }
+    ]
+  }
+}

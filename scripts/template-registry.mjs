@@ -25,7 +25,7 @@ export async function loadTemplates(root) {
         setup(b) {
           b.onResolve({ filter: /\?raw$/ }, (a) => ({ path: join(a.resolveDir, a.path.replace(/\?raw$/, "")), namespace: "raw" }));
           b.onLoad({ filter: /.*/, namespace: "raw" }, (a) => ({ contents: readFileSync(a.path, "utf8"), loader: "text" }));
-          b.onResolve({ filter: /\.(css|webp|png|jpe?g|svg|woff2?)$/ }, (a) => ({ path: a.path, namespace: "asset" }));
+          b.onResolve({ filter: /\.(css|webp|png|jpe?g|svg|woff2?|webm|mp4|mp3|vtt)$/ }, (a) => ({ path: a.path, namespace: "asset" }));
           b.onLoad({ filter: /.*/, namespace: "asset" }, () => ({ contents: "export default new Proxy({}, { get: (_, key) => String(key) });", loader: "js" }));
         },
       },

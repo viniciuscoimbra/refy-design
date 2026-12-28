@@ -865,7 +865,7 @@ function ChartDataTable({
     <details className={styles.data}>
       <summary>{m.viewData(String(label))}</summary>
       <Table
-        caption={`Dados: ${label}`}
+        caption={m.dataOf(String(label))}
         rows={rows}
         rowKey={(row) => String(row.index)}
         columns={[
