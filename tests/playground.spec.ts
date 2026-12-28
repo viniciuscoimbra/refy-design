@@ -387,7 +387,7 @@ for (const width of [375, 768, 1280])
       scope = frame.getByTestId("playground");
     await scope.getByLabel("Email").fill("teste@example.com");
     await scope.getByLabel("Password", { exact: true }).fill("exemplo-local");
-    await scope.getByRole("button", { name: "Sign in to the demo" }).click();
+    await scope.getByRole("button", { name: "Sign in", exact: true }).click();
     await expect(
       scope.getByRole("heading", { name: "Visão geral", exact: true }),
     ).toBeVisible();

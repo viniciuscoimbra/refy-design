@@ -211,7 +211,7 @@ test("status-page-01: inscrição recusa e-mail inválido e confirma o válido s
   await expect(email).not.toHaveAttribute("aria-invalid", "true");
   await email.press("Enter");
   const status = frame.getByRole("status").filter({ hasText: "You're subscribed" });
-  await expect(status).toContainText("We'll write to ana@example.com when something changes. In this demo nothing is sent.");
+  await expect(status).toContainText("We'll write to ana@example.com when something changes.");
   await expect(email).toHaveValue("");
 });
 

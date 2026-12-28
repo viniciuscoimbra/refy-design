@@ -318,14 +318,14 @@ for (const mode of ["light"])
       .getByRole("button", { name: "I forgot my password", exact: true })
       .click();
     await login
-      .getByLabel("Sample email", { exact: true })
+      .getByLabel("Email", { exact: true })
       .fill("demo@example.com");
     await login
-      .getByRole("button", { name: "Prepare recovery", exact: true })
+      .getByRole("button", { name: "Send code", exact: true })
       .click();
     await login
       .getByRole("button", {
-        name: "Continue with the sample code",
+        name: "Enter the code",
         exact: true,
       })
       .click();

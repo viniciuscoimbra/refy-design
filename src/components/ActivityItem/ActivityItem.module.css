@@ -23,3 +23,6 @@
 @container (max-width: 380px) { .header { flex-wrap: wrap; } .copy { flex-basis: calc(100% - 40px); } .action { margin-inline-start: auto; } }
 /* Narrow compact row: the time goes under the title instead of squeezing it letter by letter. */
 @container (max-width: 420px) { .compact .copy { grid-template-columns: minmax(0, 1fr); gap: 0; } .compact .time { margin-top: var(--space-1); text-align: start; } }
+/* Narrow compact row: a short action, such as an amount, stays beside the title. It drops to its own
+   line only when the title would get less than 10rem, instead of always on a narrow container. */
+@container (max-width: 380px) { .compact .copy { flex-basis: min(100%, 10rem); } }

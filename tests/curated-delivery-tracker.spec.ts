@@ -130,3 +130,33 @@ test("DeliveryTracker sem mapa, no celular e com horas no locale pedido", async 
   await expect(tracker(page).getByText("Arrives between 19:40 and 19:50")).toBeVisible();
   await expect(stageList(page).getByRole("listitem").nth(0).locator("time")).toHaveText("19:02");
 });
+
+// interação: DeliveryTracker
+test("DeliveryTracker: ruas e áreas ficam sob a rota, fora do enquadramento e da tabela", async ({ page }) => {
+  await page.setViewportSize({ width: 960, height: 760 });
+  const read = async (name: string) => {
+    await story(page, name);
+    const root = tracker(page);
+    await expect(root.getByRole("button", { name: "12 Garden Street, destination" })).toBeVisible();
+    return root.evaluate((el) => {
+      const svg = el.querySelector('svg[role="img"]')!;
+      const paths = [...svg.querySelectorAll("path")];
+      const kind = (p: Element) => (p.getAttribute("class") ?? "").match(/_(street|area|route)_/)?.[1] ?? "";
+      const rows = el.querySelectorAll("table tbody tr").length;
+      const at = (n: string) => (el.querySelector(`[data-marker="${n}"]`) as HTMLElement).style.cssText;
+      return { order: paths.map(kind).filter(Boolean), areaD: paths.filter((p) => kind(p) === "area").map((p) => p.getAttribute("d") ?? ""), rows, courier: at("courier"), destination: at("destination") };
+    });
+  };
+  const plain = await read("padrao");
+  const full = await read("com-ruas");
+  expect(plain.order).toEqual(["route"]);
+  // Duas áreas, depois as ruas, e a rota por último, por cima de tudo.
+  expect(full.order.slice(0, 2)).toEqual(["area", "area"]);
+  expect(full.order.at(-1)).toBe("route");
+  expect(full.order.filter((k) => k === "street").length).toBeGreaterThan(4);
+  expect(full.areaD.every((d) => d.startsWith("M") && d.endsWith("Z"))).toBe(true);
+  // Os marcadores não saem do lugar e a tabela do mapa não ganha linhas.
+  expect(full.courier).toBe(plain.courier);
+  expect(full.destination).toBe(plain.destination);
+  expect(full.rows).toBe(plain.rows);
+});

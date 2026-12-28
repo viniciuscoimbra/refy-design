@@ -6,6 +6,33 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.42.0] - 2026-12-28
+
+Mobile: `@refy-design/mobile` pasa a 1.26.0, con calles y áreas bajo la ruta en `DeliveryTracker`.
+
+### Añadido
+
+- `DeliveryTracker` dibuja calles y áreas bajo la ruta, en la web y en el móvil: `map.streets` recibe líneas y `map.areas`, contornos con `kind` park, water o building. Ambos son opcionales y mantienen el encuadre en la ruta y los marcadores.
+- Plantillas de fitness: Entrenamiento en curso (`workout-01`), cronómetro con una vuelta en cada kilómetro, distancia, ritmo medio y último kilómetro que siguen las vueltas, la meta semanal y el resumen al terminar; y Actividad con mapa y parciales (`activity-01`), el recorrido en un mapa dibujado con la subida marcada, los totales, el ritmo y la subida de cada kilómetro con el más rápido, la altimetría, los aplausos y el ranking de la subida entre todos o quienes sigues.
+- Las plantillas toman el margen de la página del tema: `--page-margin` (24 px en el ordenador por defecto) y `--page-margin-phone` (16 px en el móvil). Un tema que las define mueve todas las plantillas a la vez; un tema sin ellas se ve igual que antes.
+
+### Cambiado
+
+- Las plantillas terminan a 16 px del borde en el móvil, sin marco extra alrededor, y la plantilla de gráfico de datos ya no muestra un botón de demostración.
+- Las plantillas de banco, Pix, iniciar sesión, enfoque y configuración inicial parecen pantallas de producto en el ordenador: banco y Pix comparten una app con menú, la familia de acceso flota sobre una foto con los campos del código del ancho del botón, y los textos de demostración salieron de esas pantallas y de las de checkout, archivos, página de estado y tienda. `SetupBlock` acepta `layout="page"`, una página con la propuesta junto al flujo; el flujo suelto sigue siendo el predeterminado.
+- La plantilla Menú (`menu-01`) es una cafetería, con foto en la portada, los más pedidos en tarjetas con foto y el botón de añadir sobre ella, la tarifa de envío bajo el nombre y un botón redondo de añadir en cada fila.
+- La plantilla Artículo con extras (`menu-item-01`) muestra el Té para dos con foto, en lugar de la hamburguesa dibujada, con té, leche, extras y endulzantes como grupos de extras.
+- La plantilla Teleconsulta (`telehealth-01`) ya no muestra controles de demostración: la médica entra unos segundos después de abrir la sala de espera, la reconexión sigue al navegador cuando se queda sin red y vuelve, y el resultado del permiso sale de lo que el navegador ya sabe de la cámara, sin abrirla.
+
+### Corregido
+
+- `ActivityItem` con `density="compact"` mantiene una acción corta, como un importe, junto al título en un contenedor de hasta 380 px. Antes bajaba a su propia línea y cada fila ocupaba tres; ahora solo baja cuando el título quedaría con menos de 10rem.
+- La validación de tema comprueba los pares invertidos, texto y acento sobre `--inverse-surface`, a 4,5:1. Terracota y Vidro no pasaban en modo oscuro (4,21:1 y 3,77:1): su `--inverse-primary` ahora es más oscuro.
+- El `Timer` grande mide la celda de cada cifra por la cifra más ancha de la fuente del tema. Antes usaba una fracción fija del tamaño de la letra, y en los temas de cifras anchas los números se solapaban.
+- Las plantillas siguen el margen de página del tema en todas partes: los pies del inmueble, del ítem del menú y del quiz, el cuerpo del quiz, las pantallas de acceso en el teléfono, la configuración de cuenta y el artículo en la computadora usaban 16 o 24 px fijos. El editor de temas conserva `--page-margin` y `--page-margin-phone` al importar un tema; antes los descartaba.
+- El `Timer` se lee de izquierda a derecha en páginas de derecha a izquierda. Cada dígito tiene su celda, y 12:34 aparecía como 43:21. En la plantilla de entrenamiento, una hora (1:00:00) cabe en una pantalla de 320 px en temas de cifras anchas.
+- El título de la plantilla de Contrato (`contract-01`) tiene tamaño de título. Usaba un tamaño de texto que no existe y se veía al tamaño del cuerpo.
+
 ## [1.41.0] - 2026-12-27
 
 Mobile: `@refy-design/mobile` pasa a 1.25.0, con `LessonPath`.

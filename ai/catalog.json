@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.41.0",
-  "sourceSha256": "58ac29f505905dff170dde25eecb872235a4977e42f16b322bd2fcd3040e688c",
+  "packageVersion": "1.42.0",
+  "sourceSha256": "e1818f97e747abde1aa0ef73691bb4ce608892abfc79d7059b9f1c83ad3df834",
   "collections": [
     {
       "id": "core",
@@ -814,6 +814,8 @@
     "--outline-variant",
     "--overflow-list-gap",
     "--overflow-list-item-height",
+    "--page-margin",
+    "--page-margin-phone",
     "--pagination-size",
     "--phone-input-height",
     "--plan-card-tag-inset-inline",
@@ -952,6 +954,7 @@
     "--space-7",
     "--space-8",
     "--split-control-size",
+    "--stat-value-size",
     "--state-pressed-layer",
     "--story-ring-gradient",
     "--story-viewer-background",
@@ -6396,6 +6399,7 @@
         "For a delivery over several days, pass `stageTimeFormat` with `day` and `month` (as in `{ day: \"numeric\", month: \"short\", hour: \"numeric\", minute: \"2-digit\" }`) so each stage shows the date too.",
         "Pass `eta` with `from` and `to` for the arrival window. Set `status` to \"delayed\" with a `note` saying why, \"cancelled\" to stop at the stage reached, or \"delivered\" to close every stage and show the delivery time.",
         "Add `map` with `destination`, `courier` and `route` as [longitude, latitude]. Nothing is fetched: update the props as the courier moves. The courier and the destination are buttons that screen readers read with the distance, and a sentence under the map says the same in text.",
+        "To draw the neighbourhood, add `streets` (lines) and `areas` (outlines with `kind` park, water or building) to `map`. They go under the route and do not move the framing, which follows the route and the markers.",
         "Each change of `current` or `status` is announced once to screen readers; the first render says nothing. Leave the map out on screens where the stages are enough."
       ],
       "alternatives": [
@@ -6433,6 +6437,7 @@
         "--font-headline",
         "--font-mono",
         "--good",
+        "--info",
         "--ink-1",
         "--ink-2",
         "--ink-3",
@@ -8894,6 +8899,7 @@
       },
       "composition": [],
       "hooks": [
+        "--bg",
         "--duration-fast",
         "--ease-out",
         "--font-body",
@@ -8915,7 +8921,6 @@
         "--space-6",
         "--space-8",
         "--state-pressed-layer",
-        "--surface",
         "--text-eyebrow",
         "--text-sm",
         "--text-xs",
@@ -11143,6 +11148,7 @@
         "--space-2",
         "--space-3",
         "--space-5",
+        "--stat-value-size",
         "--text-eyebrow",
         "--text-h2",
         "--text-h3",
@@ -16667,16 +16673,18 @@
       "category": "dashboards",
       "featured": false,
       "families": [
+        "AppShell",
         "MaskedValue",
-        "Stat",
+        "ProgressBar",
         "ActivityItem",
         "Card",
         "Button"
       ],
       "pieces": [
+        "AppShell",
         "MaskedValueGroup",
         "MaskedValue",
-        "Stat",
+        "ProgressBar",
         "ActivityItem",
         "Card",
         "Button"
@@ -16730,7 +16738,7 @@
     {
       "id": "menu-item-01",
       "title": "Menu item with add-ons",
-      "description": "Menu item as in delivery apps: photo, description and price, add-on groups with the required ones first (doneness, a side with a sauce inside, up to 3 extras, sauces with 2 free), a note for the kitchen, quantity and an Add button with the total; adding without a required choice scrolls to the group and shows the error.",
+      "description": "Menu item as in delivery apps: photo, description and price, add-on groups with the required ones first (the tea, what comes with it with the kind of milk inside, up to 3 extras, sweeteners with 2 free), a note for the kitchen, quantity and an Add button with the total; adding without a required choice scrolls to the group and shows the error.",
       "category": "store",
       "featured": false,
       "families": [
@@ -16754,11 +16762,11 @@
       "locales": {
         "pt": {
           "title": "Item com adicionais",
-          "description": "Item de cardápio como nos apps de entrega: foto, descrição e preço, grupos de adicionais com os obrigatórios primeiro (ponto da carne, acompanhamento com molho dentro, extras até 3, molhos com 2 grátis), observação para a cozinha, quantidade e botão Adicionar com o total; ao tentar adicionar sem um obrigatório, rola até o grupo e mostra o erro."
+          "description": "Item de cardápio como nos apps de entrega: foto, descrição e preço, grupos de adicionais com os obrigatórios primeiro (o chá, o que acompanha com o tipo de leite dentro, extras até 3, adoçantes com 2 grátis), observação para a cozinha, quantidade e botão Adicionar com o total; ao tentar adicionar sem um obrigatório, rola até o grupo e mostra o erro."
         },
         "es": {
           "title": "Producto con adicionales",
-          "description": "Producto del menú como en las apps de delivery: foto, descripción y precio, grupos de adicionales con los obligatorios primero (término de la carne, acompañamiento con salsa dentro, hasta 3 extras, salsas con 2 gratis), nota para la cocina, cantidad y botón Agregar con el total; al intentar agregar sin una elección obligatoria, se desplaza al grupo y muestra el error."
+          "description": "Artículo de menú como en las apps de entrega: foto, descripción y precio, grupos de extras con los obligatorios primero (el té, el acompañamiento con el tipo de leche dentro, hasta 3 extras, endulzantes con 2 gratis), nota para la cocina, cantidad y botón Añadir con el total; al intentar añadir sin un obligatorio, se desplaza hasta el grupo y muestra el error."
         }
       },
       "url": "https://refy.design/templates/menu-item-01",
@@ -16776,6 +16784,7 @@
         "EmptyState",
         "Callout",
         "Badge",
+        "IconButton",
         "Skeleton",
         "StickyFooter",
         "Button"
@@ -16786,6 +16795,7 @@
         "EmptyState",
         "Callout",
         "Badge",
+        "IconButton",
         "Skeleton",
         "StickyFooter",
         "Button"
@@ -16810,6 +16820,7 @@
       "category": "account",
       "featured": false,
       "families": [
+        "AppShell",
         "Input",
         "PersonCell",
         "NumberInput",
@@ -16822,6 +16833,7 @@
         "Button"
       ],
       "pieces": [
+        "AppShell",
         "Input",
         "PersonCell",
         "NumberInput",
@@ -17028,7 +17040,6 @@
         "EmptyState",
         "Callout",
         "KeyValueList",
-        "Segmented",
         "Button"
       ],
       "pieces": [
@@ -17036,7 +17047,6 @@
         "EmptyState",
         "Callout",
         "KeyValueList",
-        "Segmented",
         "Button"
       ],
       "locales": {
@@ -17407,6 +17417,80 @@
       },
       "url": "https://refy.design/templates/mortgage-01",
       "document": "templates/mortgage-01.json"
+    },
+    {
+      "id": "workout-01",
+      "title": "Workout in progress",
+      "description": "Run in progress: a dark panel with the time at full size, distance, average pace and last kilometer, and round buttons for lap, pause and finish; beside it, the target pace, the splits as bars and the weekly goal. No GPS: each lap counts as one kilometer, as on a track or a treadmill.",
+      "category": "dashboards",
+      "featured": false,
+      "families": [
+        "Timer",
+        "IconButton",
+        "Badge",
+        "ProgressBar",
+        "Callout",
+        "Card",
+        "Button"
+      ],
+      "pieces": [
+        "Timer",
+        "IconButton",
+        "Badge",
+        "ProgressBar",
+        "Callout",
+        "Card",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Treino em andamento",
+          "description": "Corrida em andamento: um painel escuro com o tempo grande, distância, ritmo médio e do último quilômetro, e botões redondos de volta, pausa e encerrar; ao lado, o ritmo alvo, as parciais em barras e a meta da semana. Sem GPS: cada volta conta um quilômetro, como na pista ou na esteira."
+        },
+        "es": {
+          "title": "Entrenamiento en curso",
+          "description": "Carrera en curso: un panel oscuro con el tiempo en grande, distancia, ritmo medio y del último kilómetro, y botones redondos de vuelta, pausa y terminar; al lado, el ritmo objetivo, los parciales en barras y la meta semanal. Sin GPS: cada vuelta cuenta un kilómetro, como en la pista o en la cinta."
+        }
+      },
+      "url": "https://refy.design/templates/workout-01",
+      "document": "templates/workout-01.json"
+    },
+    {
+      "id": "activity-01",
+      "title": "Activity with map and splits",
+      "description": "Recorded run: the route on a map with the kilometers and the climb marked, the three numbers that sum up the run, the pace of each kilometer as bars with the fastest highlighted, the elevation and the climb ranking among everyone or only the people you follow. On a phone the map opens the screen edge to edge.",
+      "category": "dashboards",
+      "featured": false,
+      "families": [
+        "Stat",
+        "Card",
+        "Table",
+        "Charts",
+        "Segmented",
+        "Avatar",
+        "Button"
+      ],
+      "pieces": [
+        "Stat",
+        "Card",
+        "Table",
+        "LineChart",
+        "Segmented",
+        "Avatar",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Atividade com mapa e parciais",
+          "description": "Corrida já gravada: o percurso no mapa com os quilômetros e a subida marcados, os três números que resumem a corrida, o ritmo de cada quilômetro em barras com o mais rápido em destaque, a altimetria e o ranking da subida entre todos ou só quem você segue. No celular o mapa abre a tela de ponta a ponta."
+        },
+        "es": {
+          "title": "Actividad con mapa y parciales",
+          "description": "Carrera grabada: el recorrido en un mapa con los kilómetros y la subida marcados, los tres números que resumen la carrera, el ritmo de cada kilómetro en barras con el más rápido destacado, la altimetría y la clasificación de la subida entre todos o solo a quien sigues. En el móvil el mapa abre la pantalla de borde a borde."
+        }
+      },
+      "url": "https://refy.design/templates/activity-01",
+      "document": "templates/activity-01.json"
     },
     {
       "id": "product-search-01",

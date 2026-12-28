@@ -8,6 +8,7 @@
       "For a delivery over several days, pass `stageTimeFormat` with `day` and `month` (as in `{ day: \"numeric\", month: \"short\", hour: \"numeric\", minute: \"2-digit\" }`) so each stage shows the date too.",
       "Pass `eta` with `from` and `to` for the arrival window. Set `status` to \"delayed\" with a `note` saying why, \"cancelled\" to stop at the stage reached, or \"delivered\" to close every stage and show the delivery time.",
       "Add `map` with `destination`, `courier` and `route` as [longitude, latitude]. Nothing is fetched: update the props as the courier moves. The courier and the destination are buttons that screen readers read with the distance, and a sentence under the map says the same in text.",
+      "To draw the neighbourhood, add `streets` (lines) and `areas` (outlines with `kind` park, water or building) to `map`. They go under the route and do not move the framing, which follows the route and the markers.",
       "Each change of `current` or `status` is announced once to screen readers; the first render says nothing. Leave the map out on screens where the stages are enough."
     ],
     "alternatives": [
@@ -175,6 +176,33 @@
   ],
   "types": [
     {
+      "name": "DeliveryArea",
+      "description": "An area drawn under the streets, such as a park or a lake.",
+      "fields": [
+        {
+          "name": "shape",
+          "type": "DeliveryCoordinate[]",
+          "required": true,
+          "description": "Outline of the area, in order. The last point joins the first."
+        },
+        {
+          "name": "kind",
+          "type": "DeliveryAreaKind",
+          "required": false,
+          "description": "What the area is. Default \"building\"."
+        }
+      ]
+    },
+    {
+      "name": "DeliveryAreaKind",
+      "description": "Kind of a map area, which picks its fill: green for a park, blue for water, a darker block for a building.",
+      "values": [
+        "\"park\"",
+        "\"water\"",
+        "\"building\""
+      ]
+    },
+    {
       "name": "DeliveryCoordinate",
       "description": "A point on the map as [longitude, latitude], in degrees.",
       "definition": "[number, number]"
@@ -218,6 +246,18 @@
           "type": "DeliveryCoordinate[]",
           "required": false,
           "description": "Path from the store to the destination, drawn as a line."
+        },
+        {
+          "name": "streets",
+          "type": "DeliveryCoordinate[][]",
+          "required": false,
+          "description": "Streets drawn under the route, each one a line of coordinates. They do not change the framing, which follows the route and the markers."
+        },
+        {
+          "name": "areas",
+          "type": "DeliveryArea[]",
+          "required": false,
+          "description": "Areas drawn under the streets, such as parks and water. They do not change the framing either."
         },
         {
           "name": "destinationLabel",
@@ -282,6 +322,12 @@
       "label": "Default",
       "description": "",
       "code": "import type { DeliveryMapData } from '@refy-design/web';\nimport type { DeliveryStage } from '@refy-design/web';\nimport { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst stages: DeliveryStage[] = [\n  { id: 'placed', time: at('19:02') },\n  { id: 'preparing', time: at('19:06') },\n  { id: 'out-for-delivery', time: at('19:24') },\n  { id: 'arriving' },\n  { id: 'delivered' },\n];\nconst eta = { from: at('19:40'), to: at('19:50') };\nconst route: DeliveryMapData['route'] = [\n  [-46.6588, -23.5614],\n  [-46.6561, -23.5629],\n  [-46.6532, -23.5611],\n  [-46.6497, -23.5634],\n  [-46.6468, -23.5652],\n];\nconst map: DeliveryMapData = {\n  route,\n  courier: [-46.6532, -23.5611],\n  destination: [-46.6468, -23.5652],\n  courierLabel: 'Sam',\n  destinationLabel: '12 Garden Street',\n};\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone'\n  > = { stages, current: 'out-for-delivery', eta, map, timeZone: zone };\n  return <DeliveryTracker {...args} />;\n}"
+    },
+    {
+      "id": "ComRuas",
+      "label": "With streets and areas",
+      "description": "Streets, a park and water under the route. The framing still follows the route and the markers.",
+      "code": "import type { DeliveryMapData } from '@refy-design/web';\nimport type { DeliveryStage } from '@refy-design/web';\nimport { DeliveryTracker } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst at = (time: string) => `2027-03-12T${time}:00-03:00`;\nconst stages: DeliveryStage[] = [\n  { id: 'placed', time: at('19:02') },\n  { id: 'preparing', time: at('19:06') },\n  { id: 'out-for-delivery', time: at('19:24') },\n  { id: 'arriving' },\n  { id: 'delivered' },\n];\nconst eta = { from: at('19:40'), to: at('19:50') };\nconst route: DeliveryMapData['route'] = [\n  [-46.6588, -23.5614],\n  [-46.6561, -23.5629],\n  [-46.6532, -23.5611],\n  [-46.6497, -23.5634],\n  [-46.6468, -23.5652],\n];\nconst map: DeliveryMapData = {\n  route,\n  courier: [-46.6532, -23.5611],\n  destination: [-46.6468, -23.5652],\n  courierLabel: 'Sam',\n  destinationLabel: '12 Garden Street',\n};\nconst streets: DeliveryMapData['streets'] = [\n  [\n    [-46.675, -23.5524],\n    [-46.6399, -23.5719],\n  ],\n  [\n    [-46.6735, -23.5737],\n    [-46.6358, -23.5503],\n  ],\n  [\n    [-46.6742, -23.5473],\n    [-46.6287, -23.5772],\n  ],\n  [\n    [-46.6671, -23.5526],\n    [-46.6294, -23.576],\n  ],\n  [\n    [-46.6733, -23.5704],\n    [-46.6414, -23.5506],\n  ],\n  [\n    [-46.6642, -23.5724],\n    [-46.6323, -23.5526],\n  ],\n  [\n    [-46.6613, -23.5742],\n    [-46.6294, -23.5544],\n  ],\n  [\n    [-46.6655, -23.568],\n    [-46.6336, -23.5482],\n  ],\n  [\n    [-46.6722, -23.5495],\n    [-46.6371, -23.569],\n  ],\n];\nconst areas: DeliveryMapData['areas'] = [\n  {\n    kind: 'park',\n    shape: [\n      [-46.656, -23.559],\n      [-46.6541, -23.56],\n      [-46.6524, -23.5589],\n      [-46.6543, -23.5579],\n    ],\n  },\n  {\n    kind: 'water',\n    shape: [\n      [-46.6556, -23.5668],\n      [-46.6536, -23.5676],\n      [-46.6519, -23.5671],\n      [-46.6522, -23.566],\n      [-46.654, -23.5655],\n    ],\n  },\n];\nconst zone = 'America/Sao_Paulo';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeliveryTracker>,\n    'stages' | 'current' | 'eta' | 'map' | 'timeZone'\n  > = {\n    stages,\n    current: 'out-for-delivery',\n    eta,\n    map: { ...map, streets, areas },\n    timeZone: zone,\n  };\n  return <DeliveryTracker {...args} />;\n}"
     },
     {
       "id": "AoVivo",

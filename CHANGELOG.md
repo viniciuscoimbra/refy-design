@@ -6,6 +6,33 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.42.0] - 2026-12-28
+
+Mobile: `@refy-design/mobile` goes to 1.26.0, with streets and areas under the route on `DeliveryTracker`.
+
+### Added
+
+- `DeliveryTracker` draws streets and areas under the route, on the web and on mobile: `map.streets` takes lines and `map.areas` takes outlines with `kind` park, water or building. Both are optional and keep the framing on the route and the markers.
+- Templates for fitness: Workout in progress (`workout-01`), a stopwatch with a lap at each kilometer, the distance, average pace and last kilometer that follow the laps, the weekly goal and the summary when the run ends; and Activity with map and splits (`activity-01`), the route on a drawn map with the climb marked, the totals, the pace and climb of each kilometer with the fastest one, the elevation chart, kudos and the climb ranking among everyone or the people you follow.
+- Templates take their page edge from the theme: `--page-margin` (24 px on a computer by default) and `--page-margin-phone` (16 px on phones). A theme that sets them moves every template at once; a theme without them looks the same as before.
+
+### Changed
+
+- Templates end 16 px from the screen edge on phones, with no extra frame around them, and the data chart template no longer shows a demo button.
+- Bank, Pix, sign-in, focus and setup templates look like product screens on a computer: bank and Pix share one app with a menu, the sign-in family floats over a photo with the code fields as wide as the button, and the demo texts left these screens and the checkout, files, status page and store ones. `SetupBlock` takes `layout="page"` for a page with the pitch beside the flow; the inline flow stays the default.
+- The Menu template (`menu-01`) is a café with a cover photo, the best sellers as photo cards with the add button on the photo, the delivery fee under the store name and a round add button on each row.
+- The Menu item template (`menu-item-01`) shows Tea for two with a photo, in place of the drawn burger, with tea, milk, extras and sweeteners as the add-on groups.
+- The Telehealth template (`telehealth-01`) no longer shows demo controls: the clinician joins a few seconds after the waiting area opens, the reconnecting state follows the browser going offline and online, and the permission result comes from what the browser already knows about the camera, without opening it.
+
+### Fixed
+
+- `ActivityItem` with `density="compact"` keeps a short action, such as an amount, beside the title in a container up to 380 px wide. It used to drop to its own line there, so each row took three lines; now it drops only when the title would get less than 10rem.
+- Theme validation checks the inverse pairs, text and accent on `--inverse-surface`, at 4.5:1. Terracota and Vidro failed it in dark mode (4.21:1 and 3.77:1): their `--inverse-primary` is darker now.
+- The large `Timer` sizes each digit cell by the widest figure of the theme font. It used a fixed fraction of the font size, so in themes with wide figures the digits overlapped.
+- Templates read the theme's page edge everywhere: the footers of the listing, menu item and quiz, the quiz body, the sign-in screens on phones, account setup and the article on a computer used fixed 16 or 24 px. The theme editor keeps `--page-margin` and `--page-margin-phone` when a theme is imported; it used to drop them.
+- The `Timer` reads left to right on right-to-left pages. Each digit has its own cell, so 12:34 showed as 43:21. In the workout template an hour (1:00:00) fits a 320 px screen in themes with wide figures.
+- The Contract template (`contract-01`) title has a heading size. It used a text size that does not exist, so it showed at body size.
+
 ## [1.41.0] - 2026-12-27
 
 Mobile: `@refy-design/mobile` goes to 1.25.0, with `LessonPath`.

@@ -3,7 +3,7 @@
   gap: var(--space-6);
   max-width: 1160px;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-8) var(--page-margin, var(--space-6));
   min-width: 0;
 }
 .track {
@@ -59,7 +59,7 @@
 .total dd { margin: 0; color: var(--ink-1); font-size: var(--text-sm); font-weight: var(--weight-semi); }
 .total div:last-child dd { font: var(--weight-semi) var(--text-h4) / 1.2 var(--font-heading); }
 @media (max-width: 900px) {
-  .page { padding: var(--space-5) var(--space-4); }
+  .page { padding: var(--space-5) var(--page-margin-phone, var(--space-4)); }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .track { padding: var(--space-4); overflow-x: auto; }
 }

@@ -3,7 +3,7 @@
   max-width: 480px;
   min-width: 0;
   margin-inline: auto;
-  padding: var(--space-10) var(--space-6);
+  padding: var(--space-10) var(--page-margin, var(--space-6));
   color: var(--ink-1);
 }
 .receipt {
@@ -88,4 +88,11 @@
 }
 .notice:empty {
   display: none;
+}
+
+/* Phone: the same 16 px edge as every other template; a card inside keeps its border at that edge. */
+@media (max-width: 720px) {
+  .page {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
 }

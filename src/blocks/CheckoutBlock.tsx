@@ -115,7 +115,7 @@ export function CheckoutBlock({ methods }: CheckoutBlockProps = {}) {
               <span className={styles.doneIcon}>{checkIcon}</span>
               <h2 id="checkout-payment" ref={doneRef} tabIndex={-1}>Payment confirmed</h2>
               <p>{paid.method === "pix" ? `${money.format(paid.amount)} paid with Pix.` : paid.method === "wallet" ? `${money.format(paid.amount)} paid with the wallet.` : `${money.format(paid.amount)} paid by card.`}</p>
-              <p className={styles.muted}>A receipt is on its way to your email. In this demo nothing was charged.</p>
+              <p className={styles.muted}>A receipt is on its way to your email.</p>
               <Button variant="secondary" onClick={back}>Back to checkout</Button>
             </div>
           ) : (

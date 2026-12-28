@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Avatar, Button, Callout, Input, KeyValueList, MaskedValue, NumberInput, PersonCell, QRCode, Segmented, Skeleton, Textarea, useLocale } from "../index";
+import { BankShell } from "./BankShell";
 import styles from "./PixBlock.module.css";
 
 // Pix transfer as the Brazilian Central Bank asks banks to show it: one key field for any kind of key,
@@ -9,7 +10,8 @@ import styles from "./PixBlock.module.css";
 // is made up.
 const CURRENCY = "BRL";
 const TIME_ZONE = "America/Sao_Paulo";
-const BALANCE = 2480.15;
+// The same account as the bank home.
+const BALANCE = 8421.37;
 const TODAY = "2026-12-23";
 
 /** What the bank answers in this demo. "ok" is the normal flow; the others show each error screen. */
@@ -18,11 +20,12 @@ export type PixScenario = "ok" | "unavailable" | "communication" | "blocked" | "
 type Step = "key" | "amount" | "confirm" | "authorize" | "sending" | "done";
 type KeyKind = "cpf" | "cnpj" | "phone" | "email" | "random";
 
-const recipient = {
-  name: "Marina Costa da Silva",
-  document: "***.777.888-**",
-  bank: "Banco Aurora S.A.",
-};
+// Recent recipients, as the bank app keeps them; a typed key that matches none reaches the first.
+const contacts = [
+  { id: "marina", name: "Marina Costa da Silva", initials: "MC", document: "***.777.888-**", bank: "Banco Aurora S.A.", key: "marina.costa@example.com" },
+  { id: "joao", name: "João Pereira Lima", initials: "JP", document: "***.123.456-**", bank: "Banco Horizonte S.A.", key: "+55 11 98765-4321" },
+  { id: "ana", name: "Ana Ribeiro Souza", initials: "AR", document: "***.654.321-**", bank: "Banco Aurora S.A.", key: "ana.ribeiro@example.com" },
+];
 
 /** Which kind of Pix key the text is, or null when it fits none: the person types any key in one field. */
 export function pixKeyKind(raw: string): KeyKind | null {
@@ -96,6 +99,7 @@ function PixSend({ scenario }: { scenario: PixScenario }) {
   }, [step]);
 
   const kind = pixKeyKind(key);
+  const recipient = contacts.find((contact) => contact.key === key.trim()) ?? contacts[0];
   const scheduleDay = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: TIME_ZONE }).format(new Date(`${date}T12:00:00-03:00`));
 
   const lookUp = () => {
@@ -140,7 +144,7 @@ function PixSend({ scenario }: { scenario: PixScenario }) {
 
   const person = (
     <PersonCell
-      avatar={<Avatar initials="MC" size="sm" />}
+      avatar={<Avatar initials={recipient.initials} size="sm" />}
       name={recipient.name}
       secondary={`CPF ${recipient.document} · ${recipient.bank}`}
     />
@@ -155,12 +159,18 @@ function PixSend({ scenario }: { scenario: PixScenario }) {
     { id: "when", label: "When", value: when === "now" ? "Now" : `Scheduled for ${scheduleDay}` },
   ];
 
+  const stepNumber = { key: 1, amount: 2, confirm: 3, authorize: 4, sending: 4, done: 4 }[step];
+  const known = step !== "key";
+
   return (
-    <div className={styles.page}>
+    <BankShell active="pix">
+    <div className={styles.page} data-layout="app">
+      <div className={styles.app}>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>Pix · Transfer</p>
+        <p className={styles.eyebrow}>{`Pix · Transfer · Step ${stepNumber} of 4`}</p>
         <h1 className={styles.title}>Send a Pix</h1>
       </header>
+      <div className={styles.flow}>
 
       {step === "key" && (
         <section className={styles.step} aria-labelledby="pix-key-title">
@@ -188,6 +198,26 @@ function PixSend({ scenario }: { scenario: PixScenario }) {
           <Button variant="primary" onClick={lookUp} loading={looking} block>
             Continue
           </Button>
+          <div className={styles.recent}>
+            <p className={styles.panelLabel}>Recent</p>
+            <ul className={styles.contacts}>
+              {contacts.map((contact) => (
+                <li key={contact.id}>
+                  <button
+                    type="button"
+                    className={styles.contact}
+                    aria-pressed={key.trim() === contact.key}
+                    onClick={() => {
+                      setKey(contact.key);
+                      setKeyError("");
+                    }}
+                  >
+                    <PersonCell avatar={<Avatar initials={contact.initials} size="sm" />} name={contact.name} secondary={contact.key} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
@@ -259,6 +289,36 @@ function PixSend({ scenario }: { scenario: PixScenario }) {
           </div>
         </section>
       )}
+      </div>
+
+      {/* Beside the flow on the computer, below it on the phone: what the person checks while sending. */}
+      <aside className={styles.aside} aria-label="Account and recipients">
+        <div className={styles.panel}>
+          <p className={styles.panelLabel}>Available balance</p>
+          <MaskedValue value={BALANCE} currency={CURRENCY} label="balance in the summary" size="lg" defaultVisible />
+          <p className={styles.panelHint}>{`Pix limit tonight: ${money(1000)}. Daytime: ${money(5000)}.`}</p>
+        </div>
+        {known && step !== "confirm" ? (
+          <div className={styles.panel}>
+            <p className={styles.panelLabel}>Summary</p>
+            <KeyValueList
+              items={[
+                { id: "to", label: "To", value: recipient.name },
+                { id: "bank", label: "Institution", value: recipient.bank },
+                { id: "amount", label: "Amount", value: amount ? money(amount) : "Not set" },
+                { id: "when", label: "When", value: when === "now" ? "Now" : `Scheduled for ${scheduleDay}` },
+              ]}
+            />
+          </div>
+        ) : (
+          <div className={styles.panel}>
+            <p className={styles.panelLabel}>Scheduled</p>
+            <PersonCell avatar={<Avatar initials="HP" size="sm" />} name="Helena Prado · Rent" secondary={`${money(2800)} on ${new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: TIME_ZONE }).format(new Date("2027-01-05T12:00:00-03:00"))}`} />
+          </div>
+        )}
+      </aside>
+      </div>
     </div>
+    </BankShell>
   );
 }

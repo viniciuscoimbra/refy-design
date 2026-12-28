@@ -2,7 +2,7 @@
 .page {
   max-width: 1200px;
   margin-inline: auto;
-  padding: var(--space-4) var(--space-6) var(--space-10);
+  padding: var(--space-4) var(--page-margin, var(--space-6)) var(--space-10);
   min-width: 0;
 }
 .bar {
@@ -109,7 +109,7 @@
 }
 @media (max-width: 759px) {
   .page {
-    padding-inline: var(--space-3);
+    padding-inline: var(--page-margin-phone, var(--space-4));
   }
   .grid {
     grid-template-columns: minmax(0, 1fr);

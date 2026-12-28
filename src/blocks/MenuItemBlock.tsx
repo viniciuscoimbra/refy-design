@@ -2,9 +2,10 @@
 import { useRef, useState } from "react";
 import { Button, Callout, ModifierGroup, NumberInput, Skeleton, StickyFooter, Textarea, modifiersPrice, requiredFirst, useCurrency, useLocale, validateModifiers } from "../index";
 import type { ModifierGroupData, ModifierValue } from "../index";
+import { photos } from "./photos";
 import styles from "./MenuItemBlock.module.css";
 
-const BASE_PRICE = 32.9;
+const BASE_PRICE = 42;
 
 // Required groups first, as delivery menus do; the order inside each part is kept.
 const groups: ModifierGroupData[] = requiredFirst([
@@ -13,80 +14,63 @@ const groups: ModifierGroupData[] = requiredFirst([
     label: "Extras",
     max: 3,
     options: [
-      { id: "cheddar", label: "Cheddar", price: 4 },
-      { id: "bacon", label: "Bacon", price: 5 },
-      { id: "egg", label: "Fried egg", price: 3, soldOut: true },
-      { id: "onion", label: "Caramelized onion", price: 3 },
+      { id: "cookies", label: "Butter cookies", description: "Six, baked here", price: 6 },
+      { id: "cheese-bread", label: "Cheese bread", description: "Four pão de queijo", price: 12 },
+      { id: "scone", label: "Scone with jam", price: 9, soldOut: true },
+      { id: "lemon-cake", label: "Lemon cake slice", price: 11 },
     ],
   },
   {
-    id: "doneness",
-    label: "Doneness",
+    id: "tea",
+    label: "Tea",
     min: 1,
     max: 1,
     options: [
-      { id: "medium-rare", label: "Medium rare", description: "Pink center" },
-      { id: "medium", label: "Medium" },
-      { id: "well-done", label: "Well done" },
+      { id: "black", label: "Black tea", description: "Assam, strong" },
+      { id: "green", label: "Green tea", description: "Sencha, light" },
+      { id: "earl-grey", label: "Earl Grey", description: "Black tea with bergamot", price: 3 },
     ],
   },
   {
-    id: "side",
-    label: "Side",
+    id: "served",
+    label: "Served with",
     min: 1,
     max: 1,
     options: [
       {
-        id: "fries",
-        label: "Fries",
+        id: "milk",
+        label: "Milk",
         price: 0,
         groups: [
           {
-            id: "fries-sauce",
-            label: "Sauce for the fries",
+            id: "milk-kind",
+            label: "Kind of milk",
             min: 1,
             max: 1,
             options: [
-              { id: "fries-ketchup", label: "Ketchup" },
-              { id: "fries-mayo", label: "Herb mayo" },
-              { id: "fries-smoky", label: "Smoky sauce", price: 2 },
+              { id: "milk-whole", label: "Whole milk" },
+              { id: "milk-lactose-free", label: "Lactose free" },
+              { id: "milk-oat", label: "Oat milk", price: 2 },
             ],
           },
         ],
       },
-      { id: "salad", label: "Green salad", price: 0 },
-      { id: "rings", label: "Onion rings", price: 6 },
+      { id: "lemon", label: "Lemon slices", price: 0 },
+      { id: "plain", label: "Nothing, just the tea", price: 0 },
     ],
   },
   {
-    id: "sauces",
-    label: "Dipping sauces",
+    id: "sweeteners",
+    label: "Sweeteners",
     max: 4,
     freeCount: 2,
     options: [
-      { id: "garlic", label: "Garlic mayo", price: 2, max: 2 },
-      { id: "pickle", label: "Pickle mayo", price: 2, max: 2 },
-      { id: "hot", label: "Hot sauce", price: 1.5, max: 2 },
+      { id: "honey", label: "Honey", price: 1.5, max: 2 },
+      { id: "sugar", label: "Brown sugar", price: 1, max: 2 },
+      { id: "stevia", label: "Stevia", price: 1, max: 2 },
     ],
   },
 ]);
-
-/** Simple drawing of the dish, in theme colors: no third-party photo. */
-function Dish() {
-  return (
-    <svg className={styles.dish} viewBox="0 0 320 200" role="img" aria-label="Smash burger with cheddar">
-      <ellipse className={styles.plate} cx="160" cy="168" rx="130" ry="18" />
-      <path className={styles.bunTop} d="M70 104c0-38 40-62 90-62s90 24 90 62z" />
-      <rect className={styles.lettuce} x="62" y="104" width="196" height="10" rx="5" />
-      <rect className={styles.cheese} x="66" y="114" width="188" height="10" rx="3" />
-      <rect className={styles.patty} x="64" y="124" width="192" height="20" rx="10" />
-      <rect className={styles.bunBottom} x="70" y="144" width="180" height="18" rx="9" />
-      <circle className={styles.seed} cx="130" cy="66" r="3" />
-      <circle className={styles.seed} cx="160" cy="58" r="3" />
-      <circle className={styles.seed} cx="190" cy="68" r="3" />
-    </svg>
-  );
-}
 
 export interface MenuItemBlockProps {
   /** "loading" while the item comes from the server; "soldOut" when the kitchen ran out of it. */
@@ -97,7 +81,7 @@ export function MenuItemBlock({ state = "ready" }: MenuItemBlockProps) {
   const currency = useCurrency();
   const locale = useLocale();
   const money = new Intl.NumberFormat(locale, { style: "currency", currency });
-  const [value, setValue] = useState<ModifierValue>({ medium: 1 });
+  const [value, setValue] = useState<ModifierValue>({ black: 1 });
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState("");
   const [tried, setTried] = useState(false);
@@ -122,7 +106,7 @@ export function MenuItemBlock({ state = "ready" }: MenuItemBlockProps) {
       group?.querySelector<HTMLElement>("input")?.focus({ preventScroll: true });
       return;
     }
-    setAdded(`Added to your bag: ${quantity}× Smash burger.`);
+    setAdded(`Added to your bag: ${quantity}× Tea for two.`);
   };
 
   if (state === "loading") {
@@ -150,20 +134,20 @@ export function MenuItemBlock({ state = "ready" }: MenuItemBlockProps) {
     <div className={styles.page}>
       <div className={styles.layout}>
         <figure className={styles.media}>
-          <Dish />
+          <img className={styles.photo} src={photos.shopTeapot} alt="Cast iron teapot beside two cups" />
         </figure>
 
         <div className={styles.content}>
           <header className={styles.header}>
-            <p className={styles.eyebrow}>Village Kitchen · Burgers</p>
-            <h1 className={styles.title}>Smash burger</h1>
-            <p className={styles.description}>Two thin beef patties pressed on the grill, cheddar, lettuce and house sauce on a brioche bun.</p>
+            <p className={styles.eyebrow}>Casa Bosque · Tea</p>
+            <h1 className={styles.title}>Tea for two</h1>
+            <p className={styles.description}>A cast iron pot of loose leaf tea with two cups, enough for four servings. Steeped when you order.</p>
             <p className={styles.price}>{money.format(BASE_PRICE)}</p>
           </header>
 
           {soldOut ? (
             <Callout tone="warn" title="Sold out for today">
-              The kitchen ran out of this item. It comes back tomorrow at 11 am.
+              The café ran out of this item. It comes back tomorrow at 7 am.
             </Callout>
           ) : (
             <div ref={list} className={styles.groups}>
@@ -171,7 +155,7 @@ export function MenuItemBlock({ state = "ready" }: MenuItemBlockProps) {
                 <ModifierGroup key={group.id} {...group} value={value} onChange={setValue} error={errors[group.id]} groupErrors={errors} />
               ))}
 
-              <Textarea label="Notes for the kitchen" placeholder="No pickles, cut in half…" maxLength={140} value={note} onChange={(event) => setNote(event.target.value)} />
+              <Textarea label="Notes for the kitchen" placeholder="Weaker tea, milk on the side…" maxLength={140} value={note} onChange={(event) => setNote(event.target.value)} />
             </div>
           )}
         </div>

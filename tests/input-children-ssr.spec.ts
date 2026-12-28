@@ -43,7 +43,7 @@ test("Switch e Checkbox com texto dentro: SSR e hidratação sem erro, texto vir
     platform: "browser",
     outdir: "out",
     define: { "process.env.NODE_ENV": '"production"' },
-    loader: { ".woff2": "empty", ".woff": "empty", ".ttf": "empty", ".png": "empty", ".jpg": "empty", ".svg": "dataurl" },
+    loader: { ".woff2": "empty", ".woff": "empty", ".ttf": "empty", ".png": "empty", ".jpg": "empty", ".webp": "empty", ".svg": "dataurl" },
     logLevel: "silent",
   });
   const js = out.outputFiles.find((f) => f.path.endsWith(".js"))!.text;

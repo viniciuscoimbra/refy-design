@@ -77,12 +77,12 @@ export function AccessBlock({
     otp: "Check your email",
     reset: "Create a new password",
     signup: "Create your account",
-    success: "Sign-in demonstrated",
+    success: "You are signed in",
   };
   return (
     <section
       className={styles.access}
-      aria-label={onEnter ? "Sign-in page" : "Demo sign-in"}
+      aria-label={onEnter ? "Sign-in page" : "Sign in"}
     >
       <BrandLogo brand="refy" size="lg" symbol />
       <header>
@@ -91,14 +91,14 @@ export function AccessBlock({
         </h1>
         <p className={styles.meta}>
           {step === "otp"
-            ? `Code for ${email || "you@company.com"}. Use 123456 in this demo.`
+            ? `We sent a 6-digit code to ${email || "you@company.com"}.`
             : "A space to work with your team."}
         </p>
       </header>
       {step === "success" ? (
         <>
-          <Callout title="Sign-in demonstrated">
-            Local validation finished for {email}.
+          <Callout tone="success" title="Signed in">
+            Signed in as {email}.
           </Callout>
           <Button onClick={() => changeStep("login")}>Back to sign-in</Button>
         </>
@@ -111,7 +111,7 @@ export function AccessBlock({
             if (step === "recover") {
               setPurpose("recover");
               setMessage(
-                `Request prepared for ${email}. This preview does not send emails.`,
+                `If ${email} has an account, a code to reset the password is on its way.`,
               );
               return;
             }
@@ -122,7 +122,7 @@ export function AccessBlock({
             }
             if (step === "otp") {
               if (code !== "123456") {
-                setError("Invalid code. Use 123456 to test.");
+                setError("This code does not match the one we sent.");
                 return;
               }
               if (purpose === "recover") changeStep("reset");
@@ -137,7 +137,7 @@ export function AccessBlock({
               }
               changeStep("login");
               setMessage(
-                "Password reset in this demo. You can sign in now.",
+                "Password changed. Sign in with the new one.",
               );
               return;
             }
@@ -156,7 +156,7 @@ export function AccessBlock({
           )}
           {["login", "recover", "signup"].includes(step) && (
             <Input
-              label={onEnter ? "Email" : "Sample email"}
+              label="Email"
               type="email"
               required
               autoComplete="off"
@@ -172,9 +172,7 @@ export function AccessBlock({
                 label={
                   step === "reset"
                     ? "New password"
-                    : onEnter
-                      ? "Password"
-                      : "Sample password"
+                    : "Password"
                 }
                 type={visible ? "text" : "password"}
                 required
@@ -182,7 +180,6 @@ export function AccessBlock({
                 autoComplete="off"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                hint="Use a made-up password, not data from a real account."
                 block
               />
               <Checkbox
@@ -219,23 +216,23 @@ export function AccessBlock({
           )}
           <Button variant="primary" type="submit" block>
             {step === "login"
-              ? onEnter
-                ? "Sign in to the demo"
-                : "Sign in to the example"
+              ? "Sign in"
               : step === "recover"
-                ? "Prepare recovery"
+                ? "Send code"
                 : step === "otp"
                   ? "Verify code"
                   : step === "reset"
                     ? "Save new password"
-                    : "Create sample account"}
+                    : "Create account"}
           </Button>
           {message && (
             <Callout
               title={
                 step === "recover"
-                  ? "Account recovery"
-                  : "Local demo"
+                  ? "Check your email"
+                  : step === "otp"
+                    ? "New code sent"
+                    : "Sign in"
               }
             >
               {message}
@@ -243,7 +240,7 @@ export function AccessBlock({
           )}
           {step === "recover" && message && (
             <Button type="button" onClick={() => changeStep("otp")}>
-              Continue with the sample code
+              Enter the code
             </Button>
           )}
           {step === "otp" && (
@@ -254,11 +251,11 @@ export function AccessBlock({
                 setCode("");
                 setError("");
                 setMessage(
-                  "Sample code prepared again: 123456. No email was sent.",
+                  `A new code is on its way to ${email || "you@company.com"}.`,
                 );
               }}
             >
-              Prepare a new code
+              Send a new code
             </Button>
           )}
           {step === "login" ? (
@@ -292,7 +289,7 @@ export function AccessBlock({
                   type="button"
                   onClick={() =>
                     setMessage(
-                      `Signing in with ${oauthProviders[provider]} requires setting up the provider in your project. This demo does not open an external session.`,
+                      `${oauthProviders[provider]} opens its own sign-in window in your app.`,
                     )
                   }
                 />
@@ -325,9 +322,6 @@ export function AccessBlock({
           )}
         </form>
       )}
-      <p className={styles.meta}>
-        Local preview. Use made-up data. There is no authentication, email sending or real password change.
-      </p>
     </section>
   );
 }

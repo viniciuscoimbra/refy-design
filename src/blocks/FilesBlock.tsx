@@ -126,11 +126,11 @@ export function FilesBlock() {
       setFiles((map) => ({ ...map, [folder]: rows.filter((row) => !selected.includes(row.id)) }));
       setNotice(one ? "1 file moved to the trash." : `${count} files moved to the trash.`);
     } else if (action === "download") {
-      setNotice(one ? "Downloading 1 file. In this demo nothing leaves the page." : `Downloading ${count} files. In this demo nothing leaves the page.`);
+      setNotice(one ? "Downloading 1 file." : `Downloading ${count} files.`);
     } else if (action === "move") {
-      setNotice(one ? "Ready to move 1 file. In this demo nothing leaves the page." : `Ready to move ${count} files. In this demo nothing leaves the page.`);
+      setNotice(one ? "Ready to move 1 file." : `Ready to move ${count} files.`);
     } else {
-      setNotice(one ? "Sharing 1 file. In this demo nothing leaves the page." : `Sharing ${count} files. In this demo nothing leaves the page.`);
+      setNotice(one ? "Sharing 1 file." : `Sharing ${count} files.`);
     }
     setSelected([]);
   };

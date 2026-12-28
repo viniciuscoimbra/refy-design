@@ -75,7 +75,7 @@ for (const [path, expected] of [
   ["templates/flight-search-01", ["Só ida · 1 adulto", "De Porto Lume a Vale Aurora", "Ida: qua., 10 de fev.", "8 voos", "Melhores", "Mais baratos", "Ordenar por", "Mala despachada inclusa", "1 parada em Campo Sereno", /R\$\s500/, "Menor tarifa por dia"]],
   ["templates/reviews-01", ["Luminária de mesa Lume", "Avaliações de clientes", "Média de 10 avaliações", "10 avaliações", "Compra verificada", "Mais recentes", "Luz quente, não cansa a vista", "4 pessoas acharam útil"]],
   // Lote 10. O vídeo é simulado; a prévia começa pedindo câmera e microfone.
-  ["templates/telehealth-01", ["Teleconsulta · Hoje, 15h30", "Dra. Clara Mendes, medicina de família", "Câmera e microfone", "Permitir câmera e microfone", "Demonstração: o que o navegador responde", "Rui Tavares (você)"]],
+  ["templates/telehealth-01", ["Teleconsulta · Hoje, 15h30", "Dra. Clara Mendes, medicina de família", "Câmera e microfone", "Permitir câmera e microfone", "Rui Tavares (você)"]],
   // Lote 10. Cada hora no fuso do seu aeroporto (Porto Claro UTC-3, Vale Norte UTC-4).
   ["templates/boarding-pass-01", ["Cartão de embarque", "Voo VL 482 · domingo, 14 de março", "No horário", "Embarque", "07:20", "Chegada", "10:30", "Portão", "Assento", "Cadeira de rodas no portão", "Código do cartão de embarque", "Adicionar à carteira", "Compartilhar"]],
   // Lote 10. Data da coleta fixa, no fuso de São Paulo; o potássio crítico abre escolhido.
@@ -83,6 +83,9 @@ for (const [path, expected] of [
   // Imóveis por indústria. Os dias da visita são fixos (11 a 15 de janeiro de 2027).
   ["templates/listing-01", ["Apartamento para alugar · Pinheiros", "Dois quartos com vista para as árvores", "Rua das Tílias, 214, São Paulo", "Total por mês", /R\$\s4\.000/, "Condomínio", "IPTU", "Seguro incêndio", "Agendar visita", "O apartamento", "No prédio", "Fotos do apartamento"]],
   ["templates/mortgage-01", ["Financiamento imobiliário", "Simule seu financiamento", "Preço do imóvel", "Entrada", "Prazo", "Juros ao ano", "Decrescentes", "Fixas", "Primeira parcela", /R\$\s5\.410/, "27% da sua renda", "Em 360 parcelas", "Saldo devedor por ano"]],
+  // Fitness por indústria. A corrida gravada e a semana são inventadas.
+  ["templates/workout-01", ["5 km leve", "Distância", "Ritmo médio", "Último km", "Iniciar", "Ritmo alvo", "Parciais", "Aperte Volta a cada marco de quilômetro.", "Nesta semana", "Falta: 12 km"]],
+  ["templates/activity-01", ["Longão de domingo", "Beira-rio e Morro do Parque", "Tempo em movimento", "1:02:12", "Ganho de altitude", "Altimetria", "Mais rápido", "Subida do Morro do Parque · 1,2 km", "Você ficou em 6º de 8 em 5:01.", "Quem você segue"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

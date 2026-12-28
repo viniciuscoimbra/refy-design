@@ -1,0 +1,343 @@
+/* Wide screen: the map large on the left with the three numbers beside it, the splits and the
+   elevation under it, the climb ranking at the end. Phone: the map edge to edge on top, as the app
+   opens a run, then everything in one column. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  grid-template-areas:
+    "head head"
+    "map stats"
+    "splits elevation"
+    "board board";
+  gap: var(--space-6);
+  align-items: start;
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+.mapArea {
+  grid-area: map;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.map {
+  display: block;
+  inline-size: 100%;
+  block-size: 400px;
+  border-radius: var(--radius-lg);
+}
+.ground {
+  fill: color-mix(in srgb, var(--surface-2) 70%, var(--surface));
+}
+.blocks {
+  fill: var(--surface-2);
+}
+.park {
+  fill: color-mix(in srgb, var(--good) 22%, var(--surface-2));
+}
+.contour {
+  fill: none;
+  stroke: color-mix(in srgb, var(--good) 34%, var(--surface-2));
+  stroke-width: 1.5;
+}
+.water {
+  fill: color-mix(in srgb, var(--info, var(--primary)) 22%, var(--surface-2));
+}
+.minor {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.major {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+.place {
+  fill: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* The route sits over the town with a light outline, as on a printed map, so it never sinks into a street. */
+.halo {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+.route {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.climbPath {
+  fill: none;
+  stroke: var(--chart-tertiary);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.marker circle {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+.marker text {
+  fill: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+}
+.start {
+  fill: var(--good);
+  stroke: var(--surface);
+  stroke-width: 4;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.keyRoute,
+.keyClimb {
+  display: inline-block;
+  inline-size: var(--space-5);
+  block-size: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+}
+.keyClimb {
+  background: var(--chart-tertiary);
+}
+.head {
+  grid-area: head;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+/* Who ran, when and where, with kudos at the end of the same line: the button belongs to the post, not to a row of its own. */
+.byline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.byline .meta {
+  flex: 1;
+  min-width: 0;
+}
+.meta {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+}
+.stats {
+  grid-area: stats;
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  min-width: 0;
+  padding-block-start: var(--space-2);
+}
+.more {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--line);
+}
+.more > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.more dt {
+  color: var(--ink-2);
+}
+.more dd {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.heading {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+.splitsCard {
+  grid-area: splits;
+  align-self: stretch;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.elevation {
+  grid-area: elevation;
+  align-self: stretch;
+  align-content: start;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.splits {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Km, the bar, the pace and the climb, in fixed columns so twelve rows read as one chart. */
+.splits li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 5rem 3.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+.splitKm {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.track {
+  display: block;
+  height: var(--space-4);
+}
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--primary) 45%, var(--surface));
+}
+.splits li[data-fastest] .bar {
+  background: var(--primary);
+}
+.splitPace {
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.splitClimb {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+/* The word sits inside the fastest bar, so the row keeps its height and nothing covers the bar. */
+.track {
+  min-inline-size: 0;
+}
+.barLabel {
+  display: block;
+  padding-inline: var(--space-2);
+  color: var(--on-primary, var(--surface));
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: var(--space-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.board {
+  grid-area: board;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.boardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.note {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+/* Block flex: an inline box would sit on the baseline of the photo, and rows with a photo would grow. */
+.runner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "map"
+      "head"
+      "stats"
+      "splits"
+      "elevation"
+      "board";
+    gap: var(--space-5);
+    padding: 0 0 var(--space-8);
+  }
+  .page > :not(.mapArea) {
+    margin-inline: var(--page-margin-phone, var(--space-4));
+  }
+  /* The whole drawing on a phone: a fixed height cropped the sides and cut the hill and its label. */
+  .map {
+    block-size: auto;
+    aspect-ratio: 800 / 420;
+    border-radius: 0;
+  }
+  .legend {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+  .title {
+    font-size: var(--text-h3);
+  }
+  /* The three numbers in one row on a phone, as the app shows them under the map. */
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+    padding-block-start: 0;
+    align-items: end;
+    --stat-value-size: var(--text-h4);
+  }
+  .more {
+    grid-column: 1 / -1;
+  }
+}
+.showAll {
+  justify-self: start;
+  margin-block-start: var(--space-2);
+}
+/* The fastest kilometer, shown after a jump when the list is short: space marks the skipped ones. */
+.splits li[data-gap] {
+  margin-block-start: var(--space-4);
+}
+/* Below 360 px the bar column is narrower than the word, so the label would be cut. The fastest bar
+   keeps its full color, and "Fastest km" in the summary above says which one it is. */
+@media (max-width: 359px) {
+  .barLabel {
+    display: none;
+  }
+}

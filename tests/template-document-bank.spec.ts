@@ -248,7 +248,7 @@ for (const mode of ["light", "dark"] as const) {
 
 // ---------------------------------------------------------------- bank-01
 
-const amounts = [/^R\$\s8\.421,37$/, /^R\$\s1\.240,90$/, /^\+R\$\s6\.850,00$/, /^-R\$\s184,32$/, /^-R\$\s212,90$/, /^-R\$\s120,00$/, /^-R\$\s23,50$/];
+const amounts = [/^R\$\s8\.421,37$/, /^R\$\s1\.240,90$/, /^R\$\s3\.759,10$/, /^R\$\s2\.184,62$/, /^R\$\s742,30$/, /^R\$\s512,90$/, /^R\$\s401,02$/, /^R\$\s318,40$/, /^R\$\s210,00$/, /^\+R\$\s6\.850,00$/, /^-R\$\s184,32$/, /^-R\$\s212,90$/, /^-R\$\s120,00$/, /^-R\$\s23,50$/];
 
 // interação: MaskedValue
 test("bank-01: valores em reais pelo idioma, um olho oculta todos e o leitor ouve \"Valor oculto\"", async ({ page }) => {
@@ -281,7 +281,7 @@ test("bank-01: atalhos são botões e avisam o que fariam", async ({ page }) => 
   test.setTimeout(90000);
   const { frame } = await openTemplate(page, "bank-01");
   const shortcuts = frame.getByRole("navigation", { name: "Shortcuts" });
-  await expect(shortcuts.getByRole("button")).toHaveText(["Transfer", "Pay", "Request"]);
+  await expect(shortcuts.getByRole("button")).toHaveText(["Pix", "Transfer", "Pay", "Request"]);
   await shortcuts.getByRole("button", { name: "Pay" }).click();
   await expect(frame.getByRole("status").filter({ hasText: "Pay opens here in your app." })).toBeVisible();
 });

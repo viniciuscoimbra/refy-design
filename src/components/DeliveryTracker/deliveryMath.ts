@@ -14,3 +14,19 @@ export const toDate = (value: Date | string | undefined) => {
   const date = value instanceof Date ? value : new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date;
 };
+
+/**
+ * SVG path of a line or outline, point by point through the projection. Areas are drawn this way and
+ * not through geoPath because d3-geo reads a polygon on the sphere: an outline given counterclockwise
+ * would fill the whole world instead of the park.
+ */
+export function projectedPath(
+  points: readonly DeliveryCoordinate[],
+  project: (point: DeliveryCoordinate) => [number, number] | null,
+  closed: boolean,
+) {
+  const xy = points.map(project).filter((point): point is [number, number] => point !== null && Number.isFinite(point[0]) && Number.isFinite(point[1]));
+  if (xy.length < (closed ? 3 : 2)) return "";
+  const d = xy.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
+  return closed ? `${d}Z` : d;
+}

@@ -1,5 +1,5 @@
 .layout {
-  padding: var(--space-10);
+  padding: var(--space-10) var(--page-margin, var(--space-10));
   display: grid;
   grid-template-columns: minmax(0, 1fr) 180px;
   gap: var(--space-10);
@@ -11,7 +11,7 @@
 }
 @media (max-width: 760px) {
   .layout {
-    padding: var(--space-6);
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4));
     grid-template-columns: minmax(0, 1fr);
   }
   .layout aside {

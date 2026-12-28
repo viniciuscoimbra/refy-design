@@ -79,7 +79,7 @@ test("focus-01: no celular a lista do dia fica embaixo do timer, sem rolagem lat
     const iframe = region?.querySelector("iframe");
     return !!iframe && Math.round(iframe.getBoundingClientRect().width) === 375;
   }, "Template: focus-01");
-  const timer = await frame.getByRole("heading", { name: "Focus" }).boundingBox();
+  const timer = await frame.getByRole("heading", { name: "Focus", exact: true }).boundingBox();
   const today = await frame.getByRole("heading", { name: "Today" }).boundingBox();
   expect(timer && today).toBeTruthy();
   expect(today!.y).toBeGreaterThan(timer!.y + 100);

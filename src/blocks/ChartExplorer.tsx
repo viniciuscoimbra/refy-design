@@ -3,7 +3,6 @@ import { useState } from "react";
 import {
   AreaChart,
   BarChart,
-  Button,
   DonutChart,
   LineChart,
   Segmented,
@@ -34,12 +33,13 @@ export function ChartExplorer() {
   const [kind, setKind] = useState("area"),
     [period, setPeriod] = useState("all"),
     [curve, setCurve] = useState<"smooth" | "linear" | "step">("smooth"),
-    [stacked, setStacked] = useState(false),
-    [empty, setEmpty] = useState(false);
+    [stacked, setStacked] = useState(false);
   const count = period === "quarter" ? 3 : period === "semester" ? 6 : 12;
-  const data = empty ? [] : visits.slice(-count),
-    secondary = empty ? [] : downloads.slice(-count),
-    ticks = empty ? [] : labels.slice(-count);
+  const data = visits.slice(-count),
+    secondary = downloads.slice(-count),
+    ticks = labels.slice(-count);
+  // With no data the chart gives way to the empty state; the app reaches it when the account has no visits yet.
+  const empty = data.length === 0;
   const series = [
     { name: "Views", data, tone: "primary" as const },
     { name: "Downloads", data: secondary, tone: "info" as const },
@@ -163,14 +163,6 @@ export function ChartExplorer() {
             )}
           </div>
         )}
-        <footer className={styles.header}>
-          <span className={styles.meta}>
-            Local sample data. Pick series in the legend and use the keyboard on the chart.
-          </span>
-          <Button size="sm" variant="ghost" onClick={() => setEmpty(!empty)}>
-            {empty ? "Reset data" : "Simulate no data"}
-          </Button>
-        </footer>
       </div>
     </section>
   );

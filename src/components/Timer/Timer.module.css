@@ -19,17 +19,29 @@
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  /* A clock reads left to right in every language: in a right-to-left page each digit cell would
+     otherwise be laid out from the right, and 12:34 would show as 43:21. */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
-/* At display size the tabular "1" floats in a cell as wide as the "0". Each digit gets its own cell,
-   narrower than the widest figure and centered, so a ticking second never moves the others and the
-   two ones of "11" stay close. The cell is a fraction of the em, so it follows the font size. */
+/* At display size the tabular "1" floats in a cell as wide as the "0", and a fixed fraction of the em
+   only fits some fonts: wide figures overlap their neighbours. Each digit gets its own grid cell, and
+   a hidden column of the ten figures, one per line, sets the cell to the widest figure of the theme
+   font. The column goes after the digit, because the first row gives the line its baseline. A ticking
+   second never moves the others, and a font change resizes the cell without script. */
 .lg > .time {
   font-variant-numeric: proportional-nums;
 }
 .digit {
-  display: inline-block;
-  inline-size: 0.55em;
-  text-align: center;
+  display: inline-grid;
+  justify-items: center;
+}
+.digit::after {
+  content: "0\00000A1\00000A2\00000A3\00000A4\00000A5\00000A6\00000A7\00000A8\00000A9";
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
 }
 [data-done] > .time {
   color: var(--good-ink);

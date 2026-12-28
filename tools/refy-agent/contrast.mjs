@@ -42,6 +42,8 @@ export const CONTRAST_PAIRS = [
   ["--on-primary", "--primary-hover", 4.5],
   // Ícone do item atual do BottomNav sobre o indicador (web e celular): objeto gráfico, 3:1.
   ["--on-primary-container", "--primary-container", 3],
+  // Painel invertido (treino do Fitness e afins): texto e destaque sobre --inverse-surface.
+  ["--inverse-on-surface", "--inverse-surface", 4.5], ["--inverse-primary", "--inverse-surface", 4.5],
 ];
 
 /**

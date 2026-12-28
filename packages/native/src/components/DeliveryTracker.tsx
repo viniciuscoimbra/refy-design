@@ -4,6 +4,7 @@ import type { ViewProps } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { geoMercator, geoPath } from "d3-geo";
 import type {
+  DeliveryAreaKind,
   DeliveryCoordinate,
   DeliveryEta,
   DeliveryMapData,
@@ -47,6 +48,17 @@ type StageState = keyof typeof text.state;
 const badgeTone = { active: "info", delayed: "warn", cancelled: "danger", delivered: "success" } as const;
 
 /** Distância em km entre dois pontos [longitude, latitude] (haversine), a mesma conta da web. */
+/**
+ * Caminho SVG de uma linha ou contorno, ponto a ponto pela projeção. Área não passa pelo geoPath porque
+ * o d3-geo lê o polígono na esfera: um contorno no sentido anti-horário pintaria o mundo inteiro.
+ */
+function projectedPath(points: readonly DeliveryCoordinate[], project: (point: DeliveryCoordinate) => [number, number] | null, closed: boolean) {
+  const xy = points.map(project).filter((point): point is [number, number] => point !== null && Number.isFinite(point[0]) && Number.isFinite(point[1]));
+  if (xy.length < (closed ? 3 : 2)) return "";
+  const d = xy.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
+  return closed ? `${d}Z` : d;
+}
+
 export function deliveryDistanceKm(a: DeliveryCoordinate, b: DeliveryCoordinate) {
   const rad = Math.PI / 180;
   const h = Math.sin(((b[1] - a[1]) * rad) / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin(((b[0] - a[0]) * rad) / 2) ** 2;
@@ -131,7 +143,11 @@ export function DeliveryTracker({ stages, current, status = "active", eta, note,
     const pad = 28;
     if (points.length > 1) projection.fitExtent([[pad, pad], [width - pad, mapHeight - pad]], { type: "MultiPoint", coordinates: points });
     else projection.center(map.destination).scale(200000).translate([width / 2, mapHeight / 2]);
+    const project = (point: DeliveryCoordinate) => projection(point);
     return {
+      // Áreas e ruas não entram no enquadramento, que segue a rota e os marcadores, como na web.
+      areas: (map.areas ?? []).map((area) => ({ kind: area.kind ?? "building", d: projectedPath(area.shape, project, true) })).filter((area) => area.d),
+      streets: (map.streets ?? []).map((street) => projectedPath(street, project, false)).filter(Boolean),
       route: route ? geoPath(projection)({ type: "LineString", coordinates: route }) ?? "" : "",
       destination: projection(map.destination) ?? [width / 2, mapHeight / 2],
       courier: courier ? projection(courier) ?? undefined : undefined,
@@ -145,6 +161,10 @@ export function DeliveryTracker({ stages, current, status = "active", eta, note,
   const primary = t.pick<string>("--primary");
   const sm = t.size("--text-sm", 14), xs = t.size("--text-xs", 12), h4 = t.size("--text-h4", 20);
   const s = (name: string, fallback: number) => t.size(name, fallback);
+
+  const mapBase = t.pick<string>("--surface-container-high", "--surface-2");
+  const areaFill = (kind: DeliveryAreaKind) =>
+    kind === "park" ? t.mix(good, 22, mapBase) : kind === "water" ? t.mix(t.pick<string>("--info"), 24, mapBase) : t.mix(ink1, 7, mapBase);
 
   const markerButton = (kind: DeliveryMarker, at: [number, number]) => (
     <Pressable
@@ -174,6 +194,8 @@ export function DeliveryTracker({ stages, current, status = "active", eta, note,
             {drawing ? (
               <>
                 <Svg width={width} height={mapHeight} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                  {drawing.areas.map((area, index) => <Path key={`a${index}`} d={area.d} fill={areaFill(area.kind)} />)}
+                  {drawing.streets.map((d, index) => <Path key={`s${index}`} d={d} fill="none" stroke={surface} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />)}
                   {drawing.route ? <Path d={drawing.route} fill="none" stroke={primary} strokeWidth={3} strokeDasharray="6 5" strokeLinecap="round" strokeLinejoin="round" /> : null}
                 </Svg>
                 {markerButton("destination", drawing.destination)}

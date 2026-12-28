@@ -87,6 +87,7 @@
       "evidence": [
         "tests/core.spec.ts:8",
         "tests/curated-floating-panel.spec.ts:112",
+        "tests/curated-score-gauge.spec.ts:11",
         "tests/curated-stack.spec.ts:48",
         "tests/curated-ticket.spec.ts:85",
         "tests/template-document-bank.spec.ts:280",
@@ -649,6 +650,7 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
+        "tests/curated-delivery-tracker.spec.ts:135",
         "tests/curated-delivery-tracker.spec.ts:23",
         "tests/curated-delivery-tracker.spec.ts:62",
         "tests/curated-delivery-tracker.spec.ts:90",
@@ -1143,7 +1145,7 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "O teste de interação não roda o axe"
       ]
     },
     "Charts": {
@@ -1177,7 +1179,6 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -1530,7 +1531,7 @@
     },
     "LessonPath": {
       "state": "estavel",
-      "since": "1.41.0",
+      "since": "1.42.0",
       "evidence": [
         "tests/curated-lesson-path.spec.ts:20"
       ]

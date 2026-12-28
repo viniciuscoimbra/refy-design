@@ -79,6 +79,26 @@
   stroke-dasharray: 6 5;
   pointer-events: none;
 }
+.basemap {
+  pointer-events: none;
+}
+.area {
+  stroke: none;
+  fill: color-mix(in srgb, var(--ink-1) 7%, var(--surface-container-high));
+}
+.area[data-kind="park"] {
+  fill: color-mix(in srgb, var(--good) 22%, var(--surface-container-high));
+}
+.area[data-kind="water"] {
+  fill: color-mix(in srgb, var(--info) 24%, var(--surface-container-high));
+}
+.street {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .markerLayer {
   position: absolute;
   inset: 0;

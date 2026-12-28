@@ -3,7 +3,7 @@
   gap: var(--space-6);
   max-width: 1160px;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-8) var(--page-margin, var(--space-6));
   min-width: 0;
 }
 .toolbar {
@@ -134,7 +134,7 @@
 }
 @media (max-width: 760px) {
   .page {
-    padding: var(--space-5) var(--space-4);
+    padding: var(--space-5) var(--page-margin-phone, var(--space-4));
   }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

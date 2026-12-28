@@ -530,7 +530,7 @@ export type { DataGridProps, DataGridColumn, DataGridColumnType, DataGridCellVal
 export { PropertyPicker } from "./components/PropertyPicker";
 export type { PropertyPickerProps, PropertyPickerOption, PropertyPickerProperty, PropertyPickerTone, PropertyPickerType, PropertyPickerValue } from "./components/PropertyPicker";
 export { DeliveryTracker } from "./components/DeliveryTracker";
-export type { DeliveryTrackerProps, DeliveryStage, DeliveryStageId, DeliveryTrackerStatus, DeliveryEta, DeliveryCoordinate, DeliveryMapData, DeliveryMarker } from "./components/DeliveryTracker";
+export type { DeliveryTrackerProps, DeliveryStage, DeliveryStageId, DeliveryTrackerStatus, DeliveryEta, DeliveryCoordinate, DeliveryMapData, DeliveryArea, DeliveryAreaKind, DeliveryMarker } from "./components/DeliveryTracker";
 export { WeekCalendar } from "./components/WeekCalendar";
 export type { WeekCalendarProps, WeekCalendarEvent, WeekCalendarChange, WeekCalendarSlot, WeekCalendarTone, WeekCalendarDate } from "./components/WeekCalendar";
 export { GuestPicker } from "./components/GuestPicker";

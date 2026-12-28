@@ -1515,6 +1515,8 @@
   --otp-cell-width: initial;
   --overflow-list-gap: initial;
   --overflow-list-item-height: initial;
+  --page-margin: initial;
+  --page-margin-phone: initial;
   --pagination-size: initial;
   --phone-input-height: initial;
   --plan-card-tag-inset-inline: initial;
@@ -1606,6 +1608,7 @@
   --site-header-logo-plate-light: initial;
   --site-header-max-width: initial;
   --split-control-size: initial;
+  --stat-value-size: initial;
   --state-pressed-layer: initial;
   --story-ring-gradient: initial;
   --story-viewer-background: initial;

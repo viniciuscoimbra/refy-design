@@ -3,7 +3,7 @@
   gap: var(--space-6);
   max-width: 1160px;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-8) var(--page-margin, var(--space-6));
   min-width: 0;
 }
 .layout {
@@ -79,7 +79,7 @@
 .days strong { color: var(--ink-1); font-size: var(--text-sm); }
 .note { margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--text-sm); line-height: var(--leading-normal); }
 @media (max-width: 900px) {
-  .page { padding: var(--space-5) var(--space-4); }
+  .page { padding: var(--space-5) var(--page-margin-phone, var(--space-4)); }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .aside { position: static; order: -1; }
 }

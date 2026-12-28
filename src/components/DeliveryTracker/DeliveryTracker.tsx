@@ -4,6 +4,8 @@ import type { HTMLAttributes, ReactNode, SVGProps } from "react";
 import { createPortal } from "react-dom";
 import { geoMercator } from "d3-geo";
 import type {
+  DeliveryArea,
+  DeliveryAreaKind,
   DeliveryCoordinate,
   DeliveryEta,
   DeliveryMapData,
@@ -21,10 +23,10 @@ import type { StatusDotTone } from "../StatusDot/StatusDot";
 import { cn } from "../../lib/cn";
 import { useComponentMessages, useLocale } from "../../lib/locale";
 import * as enMessages from "../../lib/messages/en";
-import { distanceKm, toDate } from "./deliveryMath";
+import { distanceKm, projectedPath, toDate } from "./deliveryMath";
 import styles from "./DeliveryTracker.module.css";
 
-export type { DeliveryCoordinate, DeliveryEta, DeliveryMapData, DeliveryMarker, DeliveryStage, DeliveryStageId, DeliveryTrackerStatus };
+export type { DeliveryArea, DeliveryAreaKind, DeliveryCoordinate, DeliveryEta, DeliveryMapData, DeliveryMarker, DeliveryStage, DeliveryStageId, DeliveryTrackerStatus };
 
 /** Props for the DeliveryTracker component. */
 export interface DeliveryTrackerProps extends DeliveryTrackerCoreProps, Omit<HTMLAttributes<HTMLElement>, "children"> {
@@ -186,6 +188,19 @@ export const DeliveryTracker = forwardRef<HTMLElement, DeliveryTrackerProps>(fun
     };
   }, [map, courier, m.route, destinationName, courierName]);
 
+  const basemap = (data: DeliveryMapData) => {
+    const project = (point: DeliveryCoordinate) => projection(point);
+    const areas = (data.areas ?? []).map((area, index) => ({ key: index, kind: area.kind ?? "building", d: projectedPath(area.shape, project, true) })).filter((area) => area.d);
+    const streets = (data.streets ?? []).map((street, index) => ({ key: index, d: projectedPath(street, project, false) })).filter((street) => street.d);
+    if (!areas.length && !streets.length) return null;
+    return (
+      <g aria-hidden="true" className={styles.basemap}>
+        {areas.map((area) => <path key={`a${area.key}`} d={area.d} className={styles.area} data-kind={area.kind} />)}
+        {streets.map((street) => <path key={`s${street.key}`} d={street.d} className={styles.street} />)}
+      </g>
+    );
+  };
+
   const marker = (kind: DeliveryMarker, point: DeliveryCoordinate, width: number, height: number) => {
     const [x, y] = projection(point) ?? [0, 0];
     const name = kind === "courier" ? m.courierMarker(courierName, distance ?? "") : m.destinationMarker(destinationName);
@@ -232,12 +247,24 @@ export const DeliveryTracker = forwardRef<HTMLElement, DeliveryTrackerProps>(fun
               dataTable="disclosure"
               dataTableLabel={m.routeText}
               locale={locale}
-              renderMark={(mark) =>
+              renderMark={(mark) => {
                 // The route is a line, not an area; the points become buttons in the layer above.
-                mark.id === "route" && isValidElement<SVGProps<SVGPathElement>>(mark.element)
-                  ? cloneElement(mark.element, { fill: "none", className: styles.route })
-                  : null
-              }
+                const route =
+                  mark.id === "route" && isValidElement<SVGProps<SVGPathElement>>(mark.element)
+                    ? cloneElement(mark.element, { fill: "none", className: styles.route })
+                    : null;
+                // Areas and streets go with the first mark, so they lie under everything else. They are
+                // not features of the chart: the chart frames every feature, and the framing stays on
+                // the route and the markers.
+                const layer = mark.id === features.features[0].id ? basemap(map) : null;
+                if (!layer) return route;
+                return (
+                  <g>
+                    {layer}
+                    {route}
+                  </g>
+                );
+              }}
               renderOverlay={({ width, height }) => (
                 <MarkerLayer label={m.map}>
                   {marker("destination", map.destination, width, height)}

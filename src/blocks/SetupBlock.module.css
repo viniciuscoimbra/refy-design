@@ -1,0 +1,75 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: max(620px, 100dvh);
+  background: var(--bg);
+  color: var(--ink-1);
+}
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.pitch {
+  max-width: 16ch;
+  margin: 0 0 var(--space-5);
+  font: var(--weight-semi) var(--text-h2) / 1.15 var(--font-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+.points {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+.points > li {
+  position: relative;
+  padding-left: var(--space-6);
+  line-height: 1.5;
+}
+.points > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+  transform: rotate(-45deg);
+}
+.photo {
+  flex: 1 1 200px;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+}
+/* The flow keeps its own width and sits in the middle of the free side. */
+.main {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: var(--space-10) var(--space-8);
+}
+
+/* Phone: the flow takes the page; the pitch is for a wide screen. */
+@media (max-width: 860px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .aside {
+    display: none;
+  }
+  .main {
+    align-content: start;
+    padding: 0;
+  }
+}

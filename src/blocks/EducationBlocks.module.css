@@ -1,5 +1,5 @@
-/* Same page margins as the checkout and the listing: 24 px on a wide screen, 16 px on a phone. The
-   templates are in the registry's no-padding list, so these are the only margins. */
+/* Same page margins as the checkout and the listing: the theme's page margin, 24 px on a wide screen
+   and 16 px on a phone by default. The registry adds no frame, so these are the only margins. */
 .page {
   display: grid;
   align-content: start;
@@ -7,7 +7,7 @@
   inline-size: min(100%, 720px);
   min-inline-size: 0;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-6) var(--space-10);
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
   color: var(--ink-1);
 }
 /* The page grid already spaces the sections: the header's own bottom margin would double the gap. */
@@ -52,7 +52,7 @@
   inline-size: min(100%, 640px);
   min-inline-size: 0;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-8) var(--page-margin, var(--space-6));
 }
 .quizMain {
   display: grid;
@@ -129,7 +129,7 @@
   display: none;
 }
 .quizFooter {
-  padding-inline: max(var(--space-6), calc((100% - 640px) / 2 + var(--space-6)));
+  padding-inline: max(var(--page-margin, var(--space-6)), calc((100% - 640px) / 2 + var(--page-margin, var(--space-6))));
 }
 .quizFooter[data-result="right"] {
   background: var(--good-soft);
@@ -183,7 +183,7 @@
   inline-size: min(100%, 1120px);
   min-inline-size: 0;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-6) var(--space-10);
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
   color: var(--ink-1);
 }
 .lessonHead {
@@ -216,13 +216,13 @@
   }
 }
 @media (max-width: 480px) {
-  .page,
-  .lesson {
-    padding: var(--space-6) var(--space-4) var(--space-8);
+  .lesson,
+  .page {
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4)) var(--space-8);
   }
   .quizBody {
     gap: var(--space-6);
-    padding: var(--space-6) var(--space-4);
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4));
   }
   .quizMain {
     align-content: start;
@@ -240,7 +240,7 @@
     min-block-size: 140px;
   }
   .quizFooter {
-    padding-inline: var(--space-4);
+    padding-inline: var(--page-margin-phone, var(--space-4));
   }
   .prompt {
     font-size: var(--text-h3);

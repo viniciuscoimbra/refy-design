@@ -33,17 +33,38 @@ const places = [
 const PICKUP = "120 Acacia Street";
 
 function MapDrawing({ label, route }: { label: string; route: boolean }) {
+  // The sheet covers the lower half on a phone, so the pickup, the cars and the route live in the top
+  // 400 units of the drawing; the river and the rest of the city fill what a wide screen shows below.
   return (
-    <svg className={styles.map} viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
+    <svg className={styles.map} viewBox="0 0 390 800" preserveAspectRatio="xMidYMin slice" role="img" aria-label={label}>
       <rect width="390" height="800" className={styles.ground} />
-      <path className={styles.park} d="M250 90h120v150H250z" />
-      <path className={styles.water} d="M0 560c80-30 140 10 210-10s120-60 180-40v290H0z" />
-      {[60, 170, 290, 410, 520].map((y) => <path key={`h${y}`} className={styles.street} d={`M-10 ${y}H400`} />)}
-      {[40, 150, 260, 350].map((x) => <path key={`v${x}`} className={styles.street} d={`M${x} -10V560`} />)}
-      <path className={styles.avenue} d="M-10 330 400 250" />
-      {route && <path className={styles.route} d="M150 410V290h110V170" />}
-      <circle className={styles.pickup} cx="150" cy="410" r="9" />
-      {route && <circle className={styles.destination} cx="260" cy="170" r="9" />}
+      <path
+        className={styles.blocks}
+        d="M12 12h92v70H12zM128 12h108v70H128zM258 12h120v52H258zM12 106h92v104H12zM128 106h108v42H128zM12 234h92v72H12zM128 274h92v60H128zM12 330h92v84H12zM244 290h134v60H244zM128 360h92v70H128zM244 374h134v62H244zM12 438h92v90H12zM128 456h108v74H128zM258 460h120v68H258z"
+      />
+      <path className={styles.park} d="M262 84c40-14 104-8 116 22s-6 76-46 84-78-4-86-34 -18-58 16-72Z" />
+      <text className={styles.mapLabel} x="316" y="142" textAnchor="middle">North Park</text>
+      <path className={styles.water} d="M0 600c70-26 130 8 200-8s130-58 190-36v244H0z" />
+      <text className={styles.mapLabel} x="110" y="690" textAnchor="middle">Harbor</text>
+      {[94, 222, 318, 426, 444].map((y) => <path key={`h${y}`} className={styles.street} d={`M-10 ${y}H400`} />)}
+      {[116, 248].map((x) => <path key={`v${x}`} className={styles.street} d={`M${x} -10V560`} />)}
+      <path className={styles.avenue} d="M-10 262C120 250 260 210 400 196" />
+      <text className={styles.streetName} x="40" y="252" transform="rotate(-4 40 252)">Acacia Street</text>
+      {/* Cars nearby, drawn as small rounded marks along the streets. */}
+      <g className={styles.cars}>
+        <rect x="60" y="88" width="20" height="12" rx="4" />
+        <rect x="242" y="300" width="12" height="20" rx="4" />
+        <rect x="320" y="216" width="20" height="12" rx="4" transform="rotate(-6 330 222)" />
+      </g>
+      {route && (
+        <>
+          <path className={styles.routeHalo} d="M150 258C190 250 230 236 248 230V94h60" />
+          <path className={styles.route} d="M150 258C190 250 230 236 248 230V94h60" />
+          <rect className={styles.destination} x="300" y="86" width="16" height="16" rx="3" />
+        </>
+      )}
+      <circle className={styles.pickupHalo} cx="150" cy="258" r="24" />
+      <circle className={styles.pickup} cx="150" cy="258" r="9" />
     </svg>
   );
 }

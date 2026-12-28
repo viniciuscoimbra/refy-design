@@ -3795,6 +3795,7 @@ How to use:
 - For a delivery over several days, pass `stageTimeFormat` with `day` and `month` (as in `{ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }`) so each stage shows the date too.
 - Pass `eta` with `from` and `to` for the arrival window. Set `status` to "delayed" with a `note` saying why, "cancelled" to stop at the stage reached, or "delivered" to close every stage and show the delivery time.
 - Add `map` with `destination`, `courier` and `route` as [longitude, latitude]. Nothing is fetched: update the props as the courier moves. The courier and the destination are buttons that screen readers read with the distance, and a sentence under the map says the same in text.
+- To draw the neighbourhood, add `streets` (lines) and `areas` (outlines with `kind` park, water or building) to `map`. They go under the route and do not move the framing, which follows the route and the markers.
 - Each change of `current` or `status` is announced once to screen readers; the first render says nothing. Leave the map out on screens where the stages are enough.
 
 Choose something else:

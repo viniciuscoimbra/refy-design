@@ -47,12 +47,12 @@ test("pix-01: chave inválida com o texto do Banco Central, quem recebe sem agê
   await expect(frame.getByText("Type an amount above zero.")).toBeVisible();
   // Saldo insuficiente só aparece no fim, nunca enquanto digita o valor.
   const amount = frame.getByRole("spinbutton", { name: "Amount" });
-  await amount.fill("5000");
+  await amount.fill("9000");
   await amount.press("Tab");
   await expect(frame.getByText(/Insufficient balance/)).toHaveCount(0);
   await frame.getByRole("button", { name: "Continue" }).click();
   await expect(frame.getByRole("heading", { name: "Check and confirm" })).toBeFocused();
-  await frame.getByRole("button", { name: `Send ${money(5000)}` }).click();
+  await frame.getByRole("button", { name: `Send ${money(9000)}` }).click();
   await frame.getByRole("button", { name: "Use biometrics" }).click();
   await expect(frame.getByText("Insufficient balance. The Pix was not sent and nothing left your account.")).toBeVisible();
   await frame.getByRole("button", { name: "Edit" }).click();
@@ -105,25 +105,25 @@ test("menu-01: categoria esgotada some, busca vazia, sacola soma e, no celular, 
   const { block, frame, inner } = await open(page, "menu-01");
   const nav = frame.getByRole("navigation", { name: "Categories" });
   await expect(nav).toHaveAttribute("data-orientation", "vertical");
-  await expect(nav.getByRole("link")).toHaveText(["Most ordered", "Burgers", "Sides", "Drinks"]);
-  await expect(frame.getByRole("button", { name: "Add Mushroom burger" })).toBeDisabled();
+  await expect(nav.getByRole("link")).toHaveText(["Most ordered", "Coffee", "Tea", "Pastries"]);
+  await expect(frame.getByRole("button", { name: "Add Mocha" })).toBeDisabled();
   const search = frame.getByRole("searchbox", { name: "Search the menu" });
   await search.fill("pizza");
   await expect(frame.getByText('Nothing for "pizza"')).toBeVisible();
   await frame.getByRole("button", { name: "Clear search" }).click();
-  await frame.getByRole("button", { name: "Add Lemonade" }).click();
-  await frame.getByRole("button", { name: "Add Onion rings" }).click();
+  await frame.getByRole("button", { name: "Add Green tea" }).click();
+  await frame.getByRole("button", { name: "Add Cheese bread" }).click();
   await expect(frame.getByText("2 items in the bag")).toBeVisible();
-  await expect(frame.getByText(money(27))).toBeVisible();
+  await expect(frame.getByText(money(22))).toBeVisible();
   expect(await axeViolations(inner)).toEqual([]);
   await phone(page, block);
   await expect(nav).toHaveAttribute("data-orientation", "horizontal");
-  await inner.evaluate(() => document.getElementById("menu-burgers")!.scrollIntoView());
-  await expect(nav.getByRole("link", { name: "Burgers" })).toHaveAttribute("aria-current", "location");
-  await inner.evaluate(() => document.getElementById("menu-drinks")!.scrollIntoView());
-  await expect(nav.getByRole("link", { name: "Drinks" })).toHaveAttribute("aria-current", "location");
+  await inner.evaluate(() => document.getElementById("menu-coffee")!.scrollIntoView());
+  await expect(nav.getByRole("link", { name: "Coffee" })).toHaveAttribute("aria-current", "location");
+  await inner.evaluate(() => document.getElementById("menu-pastries")!.scrollIntoView());
+  await expect(nav.getByRole("link", { name: "Pastries" })).toHaveAttribute("aria-current", "location");
   // O item ativo fica dentro da faixa, que rolou de lado sozinha.
-  await expect.poll(() => nav.getByRole("link", { name: "Drinks" }).evaluate((link) => {
+  await expect.poll(() => nav.getByRole("link", { name: "Pastries" }).evaluate((link) => {
     const row = link.closest("ul")!.getBoundingClientRect();
     const own = link.getBoundingClientRect();
     return own.left >= row.left - 1 && own.right <= row.right + 1;
@@ -134,7 +134,7 @@ test("menu-01: categoria esgotada some, busca vazia, sacola soma e, no celular, 
 test("menu-01: loja fechada desliga o Adicionar; carregando com Skeleton", async ({ page }) => {
   await page.goto("/iframe.html?id=verification-menu-states--fechada&viewMode=story&globals=theme:refy;mode:light");
   await expect(page.getByText("Closed now")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Add Lemonade" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Add Green tea" })).toBeDisabled();
   expect(await axeViolations(page, "#storybook-root")).toEqual([]);
   await page.goto("/iframe.html?id=verification-menu-states--carregando&viewMode=story&globals=theme:refy;mode:light");
   await expect(page.locator("[aria-busy='true']")).toBeVisible();

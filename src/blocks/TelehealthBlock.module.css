@@ -1,20 +1,68 @@
 .page {
   display: grid;
-  gap: var(--space-4);
-  max-width: 760px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  grid-template-areas:
+    "header header"
+    "main aside";
+  align-items: start;
+  gap: var(--space-5) var(--space-6);
+  max-width: 1080px;
   min-width: 0;
   margin-inline: auto;
-  padding: var(--space-10) var(--space-6);
+  padding: var(--space-8) var(--page-margin, var(--space-6));
   color: var(--ink-1);
 }
-.card {
+.header {
+  grid-area: header;
+  display: grid;
+  gap: var(--space-1);
+}
+.main {
+  grid-area: main;
   display: grid;
   gap: var(--space-5);
   min-width: 0;
 }
-.header {
+.aside {
+  grid-area: aside;
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-4);
+  min-width: 0;
+}
+.feed {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.clinician {
+  display: grid;
+  gap: var(--space-4);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.name {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+}
+.prep {
+  display: grid;
+  gap: var(--space-3);
+}
+.prepTitle {
+  margin: 0;
+  font-size: var(--text-h5);
+}
+.prepList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  color: var(--ink-1);
+  font-size: var(--text-sm);
 }
 .eyebrow {
   margin: 0;
@@ -23,7 +71,7 @@
 }
 .title {
   margin: 0;
-  font-size: var(--text-2xl);
+  font-size: var(--text-h2);
 }
 .subtitle {
   margin: 0;
@@ -45,8 +93,14 @@
   max-width: 480px;
   text-align: start;
 }
-.demo {
-  display: flex;
-  justify-content: center;
-  min-width: 0;
+/* Phone: one column, the call first and the appointment under it, at the same 16 px edge as the other screens. */
+@media (max-width: 860px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "main" "aside";
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4));
+  }
+  .title {
+    font-size: var(--text-h3);
+  }
 }

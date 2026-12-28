@@ -6,7 +6,6 @@ import conversationBlock from "../../blocks/ConversationBlock.tsx?raw";
 import conversationCSS from "../../blocks/ConversationBlock.module.css?raw";
 import type { ComponentType } from "react";
 import {
-  AccessBlock,
   SetupBlock,
 } from "../../index";
 import { AccessPage } from "../../blocks/AccessPage";
@@ -76,6 +75,7 @@ import accountSetupCSS from "../../blocks/AccountSetupBlock.module.css?raw";
 import { BankBlock } from "../../blocks/BankBlock";
 import bank from "../../blocks/BankBlock.tsx?raw";
 import bankCSS from "../../blocks/BankBlock.module.css?raw";
+import bankShell from "../../blocks/BankShell.tsx?raw";
 import { DeliveryBlock } from "../../blocks/DeliveryBlock";
 import delivery from "../../blocks/DeliveryBlock.tsx?raw";
 import deliveryCSS from "../../blocks/DeliveryBlock.module.css?raw";
@@ -148,6 +148,12 @@ import listingCSS from "../../blocks/ListingBlock.module.css?raw";
 import { MortgageBlock } from "../../blocks/MortgageBlock";
 import mortgage from "../../blocks/MortgageBlock.tsx?raw";
 import mortgageCSS from "../../blocks/MortgageBlock.module.css?raw";
+import { WorkoutBlock } from "../../blocks/WorkoutBlock";
+import workout from "../../blocks/WorkoutBlock.tsx?raw";
+import workoutCSS from "../../blocks/WorkoutBlock.module.css?raw";
+import { ActivityBlock } from "../../blocks/ActivityBlock";
+import activity from "../../blocks/ActivityBlock.tsx?raw";
+import activityCSS from "../../blocks/ActivityBlock.module.css?raw";
 import bento from "../../blocks/BentoBlock.tsx?raw";
 import bentoCSS from "../../blocks/BentoBlock.module.css?raw";
 import photoIndex from "../../blocks/photos/index.ts?raw";
@@ -172,6 +178,7 @@ import navigation from "../../blocks/NavigationBlock.tsx?raw";
 import article from "../../blocks/TextArticleBlock.tsx?raw";
 import articleCSS from "../../blocks/TextArticleBlock.module.css?raw";
 import setup from "../../blocks/SetupBlock.tsx?raw";
+import setupCSS from "../../blocks/SetupBlock.module.css?raw";
 import css from "../../blocks/blocks.module.css?raw";
 
 // Grouped by what the screen is for (decision 05/11): templates are the layer above organisms.
@@ -218,71 +225,15 @@ function recipe<P extends object>(
   props: P,
   files: Record<string, string>,
 ) {
-  const padding = [
-    "NavigationBlock",
-    "AccessPage",
-    "TextArticleBlock",
-    "PlaylistBlock",
-    "SwipeBlock",
-    "TaskBoardBlock",
-    "AgendaBlock",
-    "StoreBlock",
-    "AreaSearchBlock",
-    "ConversationExample",
-    "PrioritiesBlock",
-    "VisitBlock",
-    "OrderBlock",
-    "AssistantSearchBlock",
-    "VisitRouteBlock",
-    "InboxBlock",
-    "BentoBlock",
-    "FilesBlock",
-    "InspirationBlock",
-    "StaySearchBlock",
-    "CheckoutBlock",
-    "ProductPageBlock",
-    "StatusPageBlock",
-    "RoadmapBlock",
-    "SeatSelectBlock",
-    "DiscussionBlock",
-    "DocumentBlock",
-    "AccountSetupBlock",
-    "BankBlock",
-    "DeliveryBlock",
-    "MenuItemBlock",
-    "PixBlock",
-    "MenuBlock",
-    "PixReceiptBlock",
-    "ContractBlock",
-    "FocusBlock",
-    "FlightSearchBlock",
-    "ReviewsBlock",
-    "TelehealthBlock",
-    "BoardingPassBlock",
-    "LabResultsBlock",
-    "WeekBlock",
-    "SpreadsheetBlock",
-    "DeployBlock",
-    "IssueBlock",
-    "TeamChatBlock",
-    "RideRequestBlock",
-    "ListingBlock",
-    "MortgageBlock",
-    "CourseTrailBlock",
-    "QuizBlock",
-    "CourseModulesBlock",
-    "VideoLessonBlock",
-  ].includes(name)
-    ? "0"
-    : "var(--space-6)";
+  // Every template sets its own edge (16 px on the phone). A padded wrapper here would add a second margin around it.
   return {
     component: () => (
-      <div style={{ padding, minHeight: "100vh" }}>
+      <div style={{ minHeight: "100vh" }}>
         <Component {...props} />
       </div>
     ),
     files: {
-      "page.tsx": `import { ${name} } from './${name}';\n\nexport default function Page() {\n  const props = ${JSON.stringify(props, null, 2)} as const;\n  return <div style={{ padding: "${padding}", minHeight: "100vh" }}><${name} {...props} /></div>;\n}`,
+      "page.tsx": `import { ${name} } from './${name}';\n\nexport default function Page() {\n  const props = ${JSON.stringify(props, null, 2)} as const;\n  return <div style={{ minHeight: "100vh" }}><${name} {...props} /></div>;\n}`,
       ...Object.fromEntries(
         Object.entries(files).map(([file, source]) => [
           file,
@@ -549,12 +500,7 @@ export const blockRegistry = [
     description:
       tr("E-mail, código e redefinição de senha com validação demonstrativa."),
     composition: "Input · Otp · Callout · Button",
-    ...recipe(
-      AccessBlock,
-      "AccessBlock",
-      { initialScreen: "recover" as const },
-      { "AccessBlock.tsx": access, "blocks.module.css": css },
-    ),
+    ...recipe(AccessPage, "AccessPage", { screen: "recover" as const }, accessFiles),
   },
   {
     id: "verify-01",
@@ -564,12 +510,7 @@ export const blockRegistry = [
     description:
       tr("Código de seis dígitos, erro e reenvio local. Use 123456 para testar."),
     composition: "Otp · Button · Callout",
-    ...recipe(
-      AccessBlock,
-      "AccessBlock",
-      { initialScreen: "otp" as const },
-      { "AccessBlock.tsx": access, "blocks.module.css": css },
-    ),
+    ...recipe(AccessPage, "AccessPage", { screen: "otp" as const }, accessFiles),
   },
   {
     id: "setup-01",
@@ -582,8 +523,8 @@ export const blockRegistry = [
     ...recipe(
       SetupBlock,
       "SetupBlock",
-      {},
-      { "SetupBlock.tsx": setup, "blocks.module.css": css },
+      { layout: "page" as const },
+      { "SetupBlock.tsx": setup, "SetupBlock.module.css": setupCSS, "blocks.module.css": css },
     ),
   },
   {
@@ -684,8 +625,8 @@ export const blockRegistry = [
     category: "dashboards",
     description:
       tr("Tela inicial de conta bancária: saldo e fatura do cartão que um só olho oculta junto com as movimentações, atalhos para transferir, pagar e cobrar, e lista de movimentações com valores no idioma da página e sinal de entrada ou saída."),
-    composition: "MaskedValueGroup · MaskedValue · Stat · ActivityItem · Card · Button",
-    ...recipe(BankBlock, "BankBlock", {}, { "BankBlock.tsx": bank, "BankBlock.module.css": bankCSS }),
+    composition: "AppShell · MaskedValueGroup · MaskedValue · ProgressBar · ActivityItem · Card · Button",
+    ...recipe(BankBlock, "BankBlock", {}, { "BankBlock.tsx": bank, "BankBlock.module.css": bankCSS, "BankShell.tsx": bankShell }),
   },
   {
     id: "delivery-01",
@@ -701,7 +642,7 @@ export const blockRegistry = [
     title: tr("Item com adicionais"),
     category: "store",
     description:
-      tr("Item de cardápio como nos apps de entrega: foto, descrição e preço, grupos de adicionais com os obrigatórios primeiro (ponto da carne, acompanhamento com molho dentro, extras até 3, molhos com 2 grátis), observação para a cozinha, quantidade e botão Adicionar com o total; ao tentar adicionar sem um obrigatório, rola até o grupo e mostra o erro."),
+      tr("Item de cardápio como nos apps de entrega: foto, descrição e preço, grupos de adicionais com os obrigatórios primeiro (o chá, o que acompanha com o tipo de leite dentro, extras até 3, adoçantes com 2 grátis), observação para a cozinha, quantidade e botão Adicionar com o total; ao tentar adicionar sem um obrigatório, rola até o grupo e mostra o erro."),
     composition: "ModifierGroup · NumberInput · Textarea · StickyFooter · Callout · Skeleton · Button",
     ...recipe(MenuItemBlock, "MenuItemBlock", {}, { "MenuItemBlock.tsx": menuItem, "MenuItemBlock.module.css": menuItemCSS }),
   },
@@ -711,7 +652,7 @@ export const blockRegistry = [
     category: "store",
     description:
       tr("Cardápio de loja como nos apps de entrega: capa com o estado da loja, busca, uma seção por categoria e a sacola no rodapé. No celular as categorias viram uma faixa que rola de lado e gruda no topo; na tela larga, um trilho ao lado. As duas acompanham a seção na tela. Categoria esgotada some; busca sem resultado, loja fechada e carregamento têm estado próprio."),
-    composition: "TableOfContents · Input · EmptyState · Callout · Badge · Skeleton · StickyFooter · Button",
+    composition: "TableOfContents · Input · EmptyState · Callout · Badge · IconButton · Skeleton · StickyFooter · Button",
     ...recipe(MenuBlock, "MenuBlock", {}, { "MenuBlock.tsx": menuBlock, "MenuBlock.module.css": menuBlockCSS }),
   },
   {
@@ -720,8 +661,8 @@ export const blockRegistry = [
     category: "account",
     description:
       tr("Enviar um Pix como o Banco Central pede: um só campo para qualquer chave, quem recebe com nome completo, CPF mascarado e a chave, sem agência nem conta; valor, descrição e saldo; conferência com a opção de agendar; senha ou biometria. Os erros usam os textos do Banco Central, e o saldo insuficiente só aparece no fim."),
-    composition: "Input · PersonCell · NumberInput · MaskedValue · Textarea · KeyValueList · Segmented · Callout · Skeleton · Button",
-    ...recipe(PixBlock, "PixBlock", {}, { "PixBlock.tsx": pix, "PixBlock.module.css": pixCSS }),
+    composition: "AppShell · Input · PersonCell · NumberInput · MaskedValue · Textarea · KeyValueList · Segmented · Callout · Skeleton · Button",
+    ...recipe(PixBlock, "PixBlock", {}, { "PixBlock.tsx": pix, "PixBlock.module.css": pixCSS, "BankShell.tsx": bankShell }),
   },
   {
     id: "pix-receipt-01",
@@ -774,7 +715,7 @@ export const blockRegistry = [
     category: "conversation",
     description:
       tr("Teleconsulta por vídeo: a prévia pede acesso à câmera e ao microfone, a sala de espera mostra a própria imagem enquanto o profissional não entra, a chamada tem microfone, câmera e sair, e o fim mostra o resumo. Tem também o acesso bloqueado, com o passo para liberar no navegador, a falta de câmera e a conexão caindo."),
-    composition: "VideoCall · EmptyState · Callout · KeyValueList · Segmented · Button",
+    composition: "VideoCall · EmptyState · Callout · KeyValueList · Button",
     ...recipe(TelehealthBlock, "TelehealthBlock", {}, { "TelehealthBlock.tsx": telehealth, "TelehealthBlock.module.css": telehealthCSS }),
   },
   {
@@ -866,6 +807,24 @@ export const blockRegistry = [
       tr("Simulação de financiamento imobiliário: preço do imóvel, entrada, prazo e juros ao ano, com parcelas que caem com o tempo ou iguais todo mês. Mostra a primeira e a última parcela, o valor financiado, o total de juros, o saldo devedor ano a ano e um aviso quando a primeira parcela passa de 30% da renda."),
     composition: "NumberInput · Slider · Segmented · Stat · LineChart · Callout · Card · PageHeader",
     ...recipe(MortgageBlock, "MortgageBlock", {}, { "MortgageBlock.tsx": mortgage, "MortgageBlock.module.css": mortgageCSS }),
+  },
+  {
+    id: "workout-01",
+    title: tr("Treino em andamento"),
+    category: "dashboards",
+    description:
+      tr("Corrida em andamento: um painel escuro com o tempo grande, distância, ritmo médio e do último quilômetro, e botões redondos de volta, pausa e encerrar; ao lado, o ritmo alvo, as parciais em barras e a meta da semana. Sem GPS: cada volta conta um quilômetro, como na pista ou na esteira."),
+    composition: "Timer · IconButton · Badge · ProgressBar · Callout · Card · Button",
+    ...recipe(WorkoutBlock, "WorkoutBlock", {}, { "WorkoutBlock.tsx": workout, "WorkoutBlock.module.css": workoutCSS }),
+  },
+  {
+    id: "activity-01",
+    title: tr("Atividade com mapa e parciais"),
+    category: "dashboards",
+    description:
+      tr("Corrida já gravada: o percurso no mapa com os quilômetros e a subida marcados, os três números que resumem a corrida, o ritmo de cada quilômetro em barras com o mais rápido em destaque, a altimetria e o ranking da subida entre todos ou só quem você segue. No celular o mapa abre a tela de ponta a ponta."),
+    composition: "Stat · Card · Table · LineChart · Segmented · Avatar · Button",
+    ...recipe(ActivityBlock, "ActivityBlock", {}, { "ActivityBlock.tsx": activity, "ActivityBlock.module.css": activityCSS }),
   },
   {
     id: "product-search-01",

@@ -30,9 +30,10 @@
   color: var(--ink-1);
   font-variant-numeric: tabular-nums;
 }
-.sm .value { font-size: var(--text-h4); }
-.md .value { font-size: var(--text-h3); }
-.lg .value { font-size: var(--text-h2); }
+.sm .value { font-size: var(--stat-value-size, var(--text-h4)); }
+.md .value { font-size: var(--stat-value-size, var(--text-h3)); }
+/* --stat-value-size deixa a tela encolher o número numa coluna estreita (três números lado a lado no celular) sem trocar o tamanho do componente. */
+.lg .value { font-size: var(--stat-value-size, var(--text-h2)); }
 /* A unidade fica na escala do tema: 0.55em dava 16,5 px e 11 px, tamanhos que nenhum outro texto usa. */
 .sm .unit { font-size: var(--text-sm); }
 .md .unit { font-size: var(--text-h5); }

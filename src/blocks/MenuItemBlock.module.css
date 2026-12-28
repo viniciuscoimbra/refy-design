@@ -4,7 +4,7 @@
   max-width: 1040px;
   min-width: 0;
   margin-inline: auto;
-  padding: var(--space-6) var(--space-6) 0;
+  padding: var(--space-6) var(--page-margin, var(--space-6)) 0;
   color: var(--ink-1);
 }
 .layout {
@@ -26,28 +26,15 @@
   background: var(--surface-container, var(--surface-2));
   overflow: hidden;
 }
-.dish {
-  width: 86%;
-  height: auto;
-}
-.plate {
-  fill: var(--surface);
-}
-.bunTop,
-.bunBottom {
-  fill: var(--chart-tertiary);
-}
-.lettuce {
-  fill: var(--good);
-}
-.cheese {
-  fill: var(--chart-senary);
-}
-.patty {
-  fill: var(--ink-2);
-}
-.seed {
-  fill: var(--surface);
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The teapot sits low on the left of the square photo; a centered crop kept only its handle. */
+  object-position: 15% 85%;
 }
 
 .content,
@@ -70,6 +57,7 @@
   font-size: var(--text-sm);
 }
 .title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: var(--text-h2);
   font-weight: var(--weight-semi);
@@ -94,7 +82,7 @@
 }
 
 .footer {
-  margin-inline: calc(var(--space-6) * -1);
+  margin-inline: calc(var(--page-margin, var(--space-6)) * -1);
 }
 .notice {
   margin: 0;
@@ -115,17 +103,18 @@
 
 @media (max-width: 760px) {
   .page {
-    padding: var(--space-4) var(--space-4) 0;
+    padding: var(--space-4) var(--page-margin-phone, var(--space-4)) 0;
   }
   .layout {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
   }
   .media {
-    position: static;
-    aspect-ratio: 16 / 9;
+    position: relative;
+    top: auto;
+    aspect-ratio: 4 / 3;
   }
   .footer {
-    margin-inline: calc(var(--space-4) * -1);
+    margin-inline: calc(var(--page-margin-phone, var(--space-4)) * -1);
   }
 }

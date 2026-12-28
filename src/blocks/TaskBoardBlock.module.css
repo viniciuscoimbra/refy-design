@@ -1,7 +1,7 @@
 .page {
   display: grid;
   gap: var(--space-5);
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-8) var(--page-margin, var(--space-6));
   min-width: 0;
 }
 .headerActions {
@@ -47,6 +47,6 @@
 }
 @media (max-width: 760px) {
   .page {
-    padding: var(--space-5) var(--space-4);
+    padding: var(--space-5) var(--page-margin-phone, var(--space-4));
   }
 }

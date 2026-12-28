@@ -2248,6 +2248,36 @@ test("DeliveryTracker marca a etapa atual, lê hora e distância, anuncia cada m
   spy.mockRestore();
 });
 
+test("DeliveryTracker desenha ruas e áreas sob a rota sem mudar o enquadramento", () => {
+  const { DeliveryTracker } = require("../src");
+  const stages = [{ id: "placed" }, { id: "out-for-delivery" }, { id: "delivered" }];
+  const base = { courier: [-46.6532, -23.5611], destination: [-46.6468, -23.5652], route: [[-46.6588, -23.5614], [-46.6532, -23.5611], [-46.6468, -23.5652]] };
+  const streets = [[[-46.67, -23.5611], [-46.64, -23.5611]], [[-46.6532, -23.57], [-46.6532, -23.55]]];
+  // Contorno no sentido anti-horário: pelo geoPath ele pintaria o mundo inteiro.
+  const areas = [{ kind: "park", shape: [[-46.656, -23.564], [-46.652, -23.564], [-46.652, -23.562], [-46.656, -23.562]] }];
+  const draw = (map: Record<string, unknown>) => {
+    let tree!: ReturnType<typeof create>;
+    act(() => { tree = create(<RefyProvider><DeliveryTracker stages={stages} current="out-for-delivery" map={map} /></RefyProvider>); });
+    const box = tree.root.findAll((n) => typeof n.type === "string" && typeof n.props.onLayout === "function" && String(n.props.accessibilityLabel).startsWith("Mapa da entrega"))[0];
+    act(() => { box.props.onLayout({ nativeEvent: { layout: { width: 320, height: 200 } } }); });
+    const paths = tree.root.findAll((n) => typeof n.props.d === "string" && n.props.d.length > 0 && typeof n.type !== "string" && n.props.propList === undefined).map((n) => n.props as { d: string; fill?: string; strokeDasharray?: string });
+    const destination = tree.root.findAll((n) => n.props.accessibilityRole === "button" && typeof n.props.onPress === "function" && String(n.props.accessibilityLabel).startsWith("Destino"))[0].props.style;
+    act(() => { tree.unmount(); });
+    return { paths, destination };
+  };
+  const plain = draw(base);
+  const full = draw({ ...base, streets, areas });
+  expect(plain.paths).toHaveLength(1);
+  expect(full.paths).toHaveLength(4);
+  // A área vem primeiro, depois as ruas, e a rota fica por cima.
+  expect(full.paths[0].d.endsWith("Z")).toBe(true);
+  expect(full.paths[0].fill).not.toBe("none");
+  expect(full.paths[3].strokeDasharray).toBe("6 5");
+  const box = full.paths[0].d.slice(1, -1).split("L").map((pair) => pair.split(",").map(Number));
+  for (const [x, y] of box) { expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(320); expect(y).toBeGreaterThan(0); expect(y).toBeLessThan(200); }
+  expect(full.destination).toEqual(plain.destination);
+});
+
 test("InstallmentPicker calcula pela tabela Price, lê a opção inteira, marca no toque e o cálculo é cópia idêntica da web", () => {
   const { InstallmentPicker, computeInstallments } = require("../src");
   const { readFileSync } = require("node:fs");

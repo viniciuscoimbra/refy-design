@@ -311,7 +311,7 @@
   "maturity": {
     "state": "experimental",
     "gaps": [
-      "Sem teste de interação marcado"
+      "O teste de interação não roda o axe"
     ]
   },
   "aiTests": {

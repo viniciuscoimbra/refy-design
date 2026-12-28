@@ -6,6 +6,33 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.42.0] - 2026-12-28
+
+Mobile: `@refy-design/mobile` vai a 1.26.0, com ruas e áreas sob a rota no `DeliveryTracker`.
+
+### Adicionado
+
+- O `DeliveryTracker` desenha ruas e áreas sob a rota, na web e no celular: `map.streets` recebe linhas e `map.areas`, contornos com `kind` park, water ou building. Os dois são opcionais e mantêm o enquadramento na rota e nos marcadores.
+- Templates de fitness: Treino em andamento (`workout-01`), cronômetro com volta a cada quilômetro, distância, ritmo médio e último quilômetro que seguem as voltas, a meta da semana e o resumo ao encerrar; e Atividade com mapa e parciais (`activity-01`), o percurso num mapa desenhado com a subida marcada, os totais, o ritmo e a subida de cada quilômetro com o mais rápido, a altimetria, o aplauso e o ranking da subida entre todos ou quem você segue.
+- Os templates tiram a margem da página do tema: `--page-margin` (24 px no computador por padrão) e `--page-margin-phone` (16 px no celular). Um tema que define as duas move todos os templates de uma vez; um tema sem elas fica igual a antes.
+
+### Alterado
+
+- Os templates terminam a 16 px da borda no celular, sem moldura extra em volta, e o template de gráfico de dados não mostra mais um botão de demonstração.
+- Os templates de banco, Pix, entrar, foco e configuração inicial parecem telas de produto no computador: banco e Pix dividem um app com menu, a família de acesso flutua sobre uma foto com os campos do código na largura do botão, e os textos de demonstração saíram dessas telas e das de checkout, arquivos, página de status e loja. O `SetupBlock` aceita `layout="page"`, uma página com a proposta ao lado do fluxo; o fluxo solto continua o padrão.
+- O template Cardápio (`menu-01`) virou um café, com foto na capa, os mais pedidos em cartões com foto e o botão de adicionar sobre ela, a taxa de entrega abaixo do nome e um botão redondo de adicionar em cada linha.
+- O template Item com adicionais (`menu-item-01`) mostra o Chá para dois com foto, no lugar do hambúrguer desenhado, com chá, leite, extras e adoçantes como grupos de adicionais.
+- O template Teleconsulta (`telehealth-01`) não mostra mais controles de demonstração: a médica entra alguns segundos depois de abrir a sala de espera, a reconexão segue o navegador ficar sem rede e voltar, e o resultado da permissão vem do que o navegador já sabe da câmera, sem abri-la.
+
+### Corrigido
+
+- O `ActivityItem` com `density="compact"` mantém uma ação curta, como um valor, ao lado do título num contêiner de até 380 px. Antes ela descia para uma linha própria e cada linha ocupava três; agora só desce quando o título ficaria com menos de 10rem.
+- A validação de tema confere os pares invertidos, texto e destaque sobre `--inverse-surface`, a 4,5:1. Terracota e Vidro reprovavam no modo escuro (4,21:1 e 3,77:1): o `--inverse-primary` deles ficou mais escuro.
+- O `Timer` grande mede a célula de cada algarismo pelo algarismo mais largo da fonte do tema. Antes usava uma fração fixa do tamanho da letra, e nos temas de algarismos largos os números se sobrepunham.
+- Os templates seguem a margem de página do tema em todo lugar: os rodapés do imóvel, do item do cardápio e do quiz, o corpo do quiz, as telas de acesso no celular, a configuração de conta e o artigo no computador usavam 16 ou 24 px fixos. O editor de tema guarda `--page-margin` e `--page-margin-phone` ao importar um tema; antes, descartava os dois.
+- O `Timer` se lê da esquerda para a direita em páginas da direita para a esquerda. Cada dígito tem sua célula, e 12:34 aparecia como 43:21. No template de treino, uma hora (1:00:00) cabe numa tela de 320 px em temas de algarismos largos.
+- O título do template de Contrato (`contract-01`) tem tamanho de título. Ele usava um tamanho de texto que não existe e aparecia no tamanho do corpo.
+
 ## [1.41.0] - 2026-12-27
 
 Mobile: `@refy-design/mobile` vai a 1.25.0, com o `LessonPath`.

@@ -64,7 +64,9 @@
 
 /* Horizontal: one row that scrolls sideways, with the active item underlined. */
 .horizontal {
-  background: var(--surface);
+  /* Faixa opaca para ficar presa no topo: o fundo é o da página, senão vira uma tira solta quando
+     o tema separa página e superfície. */
+  background: var(--bg);
 }
 .horizontal.sticky {
   inset-block-start: 0;

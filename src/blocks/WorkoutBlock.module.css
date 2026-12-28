@@ -1,0 +1,288 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: var(--space-6);
+  align-items: start;
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+/* The run itself is the moment of the screen: an inverted panel, as running apps go dark during a
+   run, so the time reads at arm's length in the sun and the round buttons stand out. The panel uses
+   the theme's inverse roles (surface, text and accent made for each other), never --primary: a theme
+   whose primary is its ink would paint the main button in the panel's own color. */
+.panel {
+  position: sticky;
+  top: var(--space-6);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--space-8);
+  min-width: 0;
+  min-height: 640px;
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+}
+.top {
+  display: grid;
+  gap: var(--space-1);
+}
+.eyebrow {
+  margin: 0;
+  color: color-mix(in srgb, var(--inverse-on-surface) 70%, transparent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.plan {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin-block-start: var(--space-3);
+}
+.plan > span {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--inverse-on-surface) 22%, transparent);
+}
+.plan > span[data-done] {
+  background: var(--inverse-primary);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+}
+.hero {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+}
+/* The time at the size of the screen: it follows the width of the panel, as on a watch face. */
+.hero > .timer {
+  --timer-size: clamp(4.5rem, 15cqi, 8.5rem);
+  justify-items: center;
+  color: var(--inverse-on-surface);
+}
+.panel {
+  container-type: inline-size;
+}
+.state {
+  margin: 0;
+  color: var(--inverse-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.metrics > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-inline: var(--space-4);
+  border-inline-start: 1px solid color-mix(in srgb, var(--inverse-on-surface) 22%, transparent);
+  text-align: center;
+}
+.metrics > div:first-child {
+  border-inline-start: 0;
+}
+.metrics dt {
+  color: color-mix(in srgb, var(--inverse-on-surface) 70%, transparent);
+  font-size: var(--text-sm);
+}
+/* Slower than the average is not good news: it keeps the panel's quiet color instead of the accent. */
+.note[data-slower] {
+  color: color-mix(in srgb, var(--inverse-on-surface) 72%, transparent);
+}
+.metrics dd {
+  margin: 0;
+}
+.value {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.unit {
+  margin-inline-start: var(--space-1);
+  color: color-mix(in srgb, var(--inverse-on-surface) 70%, transparent);
+  font-size: var(--text-sm);
+}
+.note {
+  min-height: 1.4em;
+  color: var(--inverse-primary);
+  font-size: var(--text-sm);
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+}
+/* The button row is as tall as Pause, so the three captions sit on one line. */
+.control {
+  display: grid;
+  grid-template-rows: 88px auto;
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-2);
+  color: color-mix(in srgb, var(--inverse-on-surface) 80%, transparent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+/* Round buttons sized for a thumb on the move: Pause is the largest thing on the panel after the time. */
+.round {
+  --icon-button-floating-background: color-mix(in srgb, var(--inverse-on-surface) 16%, transparent);
+  --icon-button-floating-background-hover: color-mix(in srgb, var(--inverse-on-surface) 26%, transparent);
+  --icon-button-floating-border: transparent;
+  --icon-button-floating-shadow: none;
+  color: var(--inverse-on-surface);
+}
+.round,
+.main {
+  --control-radius: var(--radius-pill);
+  --icon-button-lg: 64px;
+  --icon-button-icon-lg: 24px;
+}
+.main {
+  --icon-button-lg: 88px;
+  --icon-button-icon-lg: 34px;
+  --button-primary-background: var(--inverse-primary);
+  --button-primary-background-hover: color-mix(in srgb, var(--inverse-primary) 86%, var(--inverse-on-surface));
+  --button-primary-background-active: color-mix(in srgb, var(--inverse-primary) 76%, var(--inverse-on-surface));
+  --button-primary-foreground: var(--inverse-surface);
+  --button-primary-foreground-active: var(--inverse-surface);
+}
+.aside {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+/* Empty, the live region leaves the grid, so the first card lines up with the top of the panel. A
+   negative margin does not do it: the grid stretches the empty box and keeps the gap after it. */
+.status:empty {
+  position: absolute;
+}
+.card {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.cardTitle {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.splits {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.splits li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+.splitKm {
+  color: var(--ink-2);
+}
+.track {
+  display: block;
+  height: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--primary) 55%, var(--surface));
+}
+.splits li[data-fastest] .bar {
+  background: var(--primary);
+}
+.splitPace {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+  text-align: end;
+}
+.weekHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.weekKm {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.zone {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.weekValue {
+  color: var(--ink-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-bold);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: 0 0 var(--space-8);
+  }
+  /* Phone: the panel fills the first screen, edge to edge, as the app does during a run. */
+  .panel {
+    position: static;
+    min-height: 640px;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4)) var(--space-8);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  }
+  .aside {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+  .metrics > div {
+    padding-inline: var(--space-2);
+  }
+  .controls {
+    gap: var(--space-6);
+  }
+  .hero > .timer {
+    /* 22% of the panel, never under 64 px: at 24% an hour (1:00:00) in a theme with wide figures
+       needed 290 px on a 320 px screen, which has 288. */
+    --timer-size: clamp(4rem, 22cqi, 8.5rem);
+  }
+}

@@ -4,7 +4,7 @@
   max-width: 1120px;
   min-width: 0;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-6) 0;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) 0;
   color: var(--ink-1);
 }
 .layout {
@@ -86,7 +86,7 @@
 }
 @media (max-width: 900px) {
   .page {
-    padding: var(--space-6) var(--space-4) 0;
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4)) 0;
   }
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -105,7 +105,7 @@
   .footer > * {
     min-width: 0;
     /* Edge to edge, like an app bar: inset by the page margin it read as a loose box over the text. */
-    margin-inline: calc(-1 * var(--space-4));
+    margin-inline: calc(-1 * var(--page-margin-phone, var(--space-4)));
   }
   .main {
     padding-block-end: var(--space-6);

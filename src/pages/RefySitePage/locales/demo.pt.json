@@ -595,59 +595,55 @@
   },
   "src/blocks/AccessBlock.tsx": {
     "A space to work with your team.": "Um espaço para trabalhar com sua equipe.",
-    "Account recovery": "Recuperação de acesso",
     "Back to sign-in": "Voltar ao acesso",
     "Check your email": "Verifique seu e-mail",
     "Confirm new password": "Confirmar nova senha",
-    "Continue with the sample code": "Continuar com o código de exemplo",
+    "Enter the code": "Digitar o código",
     "Create a new password": "Crie uma nova senha",
     "Create account": "Criar conta",
-    "Create sample account": "Criar conta de exemplo",
     "Create your account": "Crie sua conta",
-    "Demo sign-in": "Acesso demonstrativo",
     "Email": "E-mail",
     "Enter your email to continue with a code.": "Preencha seu e-mail para continuar com um código.",
     "First time here?": "Primeira vez aqui?",
     "I forgot my password": "Esqueci minha senha",
-    "Invalid code. Use 123456 to test.": "Código inválido. Use 123456 para testar.",
-    "Local demo": "Demonstração local",
-    "Local preview. Use made-up data. There is no authentication, email sending or real password change.": "Prévia local. Use dados fictícios. Não há autenticação, envio de e-mail ou alteração de senha real.",
-    "Local validation finished for": "A validação local foi concluída para",
+    "New code sent": "Novo código enviado",
     "New password": "Nova senha",
     "Password": "Senha",
-    "Password reset in this demo. You can sign in now.": "Senha redefinida nesta demonstração. Você já pode entrar.",
-    "Prepare a new code": "Preparar novo código",
-    "Prepare recovery": "Preparar recuperação",
+    "Password changed. Sign in with the new one.": "Senha alterada. Entre com a nova.",
     "Recover access": "Recuperar acesso",
     "Sample Person": "Pessoa Exemplo",
-    "Sample code prepared again: 123456. No email was sent.": "Código de exemplo preparado novamente: 123456. Nenhum e-mail foi enviado.",
-    "Sample email": "E-mail de exemplo",
-    "Sample password": "Senha de exemplo",
     "Save new password": "Salvar nova senha",
+    "Send a new code": "Enviar novo código",
+    "Send code": "Enviar código",
     "Set up a new space": "Configurar um novo espaço",
     "Show password": "Mostrar senha",
-    "Sign in to the demo": "Entrar na demonstração",
-    "Sign in to the example": "Entrar no exemplo",
+    "Sign in": "Entrar",
     "Sign in to your space": "Entre no seu espaço",
     "Sign in with a code": "Entrar com código",
-    "Sign-in demonstrated": "Acesso demonstrado",
+    "Signed in": "Acesso feito",
+    "Signed in as": "Você entrou como",
     "Sign-in page": "Página de acesso",
     "The passwords must match.": "As senhas precisam ser iguais.",
-    "Use a made-up password, not data from a real account.": "Use uma senha fictícia, sem dados de uma conta real.",
+    "This code does not match the one we sent.": "Este código não é o que enviamos.",
     "Verification code": "Código de verificação",
     "Verify code": "Verificar código",
+    "You are signed in": "Você entrou",
     "Your name": "Seu nome",
-    "`Code for \u0001. Use 123456 in this demo.": [
-      "Código para ",
-      ". Use 123456 nesta demonstração."
+    "`A new code is on its way to \u0001.": [
+      "Um novo código está a caminho de ",
+      "."
     ],
-    "`Request prepared for \u0001. This preview does not send emails.": [
-      "Solicitação preparada para ",
-      ". Esta prévia não envia e-mails."
+    "`If \u0001 has an account, a code to reset the password is on its way.": [
+      "Se ",
+      " tiver conta, um código para redefinir a senha está a caminho."
     ],
-    "`Signing in with \u0001 requires setting up the provider in your project. This demo does not open an external session.": [
-      "O acesso com ",
-      " exige configurar o provedor no seu projeto. Esta demonstração não abre uma sessão externa."
+    "`We sent a 6-digit code to \u0001.": [
+      "Enviamos um código de 6 dígitos para ",
+      "."
+    ],
+    "`\u0001 opens its own sign-in window in your app.": [
+      "",
+      " abre a própria janela de acesso no seu app."
     ],
     "you@company.com": "voce@empresa.com"
   },
@@ -874,14 +870,11 @@
     "Library activity": "Atividade da biblioteca",
     "Line": "Linha",
     "Linear": "Linear",
-    "Local sample data. Pick series in the legend and use the keyboard on the chart.": "Dados demonstrativos locais. Escolha séries pela legenda e use o teclado no gráfico.",
     "Lookups:": "Consultas:",
     "May": "Mai",
     "No data for this period.": "Sem dados para este período.",
     "Oct": "Out",
-    "Reset data": "Restaurar dados",
     "Sep": "Set",
-    "Simulate no data": "Simular sem dados",
     "Smooth": "Suave",
     "Stack series": "Empilhar séries",
     "Steps": "Degraus",
@@ -1025,10 +1018,17 @@
     "Webhook deliveries are arriving up to 15 minutes late. No events were lost.": "As entregas de webhooks estão chegando até 15 minutos atrasadas. Nenhum evento foi perdido.",
     "Enter a valid email, like name@example.com.": "Digite um e-mail válido, como nome@exemplo.com.",
     "Service status": "Status do serviço",
-    "`Updated \u0001": ["Atualizado em ", ""],
+    "`Updated \u0001": [
+      "Atualizado em ",
+      ""
+    ],
     "All systems operational": "Todos os sistemas operando",
     "Partial incident: webhooks are delayed": "Incidente parcial: webhooks com atraso",
-    "`\u0001 of \u0001 systems are operating normally.": ["", " de ", " sistemas operam normalmente."],
+    "`\u0001 of \u0001 systems are operating normally.": [
+      "",
+      " de ",
+      " sistemas operam normalmente."
+    ],
     "Systems": "Sistemas",
     "Uptime per day, newest on the right": "Disponibilidade por dia, a mais recente à direita",
     "Webhook deliveries delayed": "Entregas de webhooks atrasadas",
@@ -1039,7 +1039,10 @@
     "name@example.com": "nome@exemplo.com",
     "Subscribe": "Inscrever-se",
     "You're subscribed": "Inscrição feita",
-    "`We'll write to \u0001 when something changes. In this demo nothing is sent.": ["Vamos escrever para ", " quando algo mudar. Nesta demonstração nada é enviado."]
+    "`We'll write to \u0001 when something changes.": [
+      "Vamos escrever para ",
+      " quando algo mudar."
+    ]
   },
   "src/blocks/RoadmapBlock.tsx": {
     "Design": "Design",
@@ -1338,6 +1341,13 @@
     "Finish these steps to start answering customers.": "Conclua estes passos para começar a atender clientes.",
     "Help": "Ajuda"
   },
+  "src/blocks/BankShell.tsx": {
+    "Home": "Início",
+    "Pix": "Pix",
+    "Card": "Cartão",
+    "Statement": "Extrato",
+    "Account": "Conta"
+  },
   "src/blocks/BankBlock.tsx": {
     "Transfer": "Transferir",
     "Pay": "Pagar",
@@ -1367,7 +1377,28 @@
       "",
       " abre aqui no seu app."
     ],
-    "Recent activity": "Movimentações recentes"
+    "Recent activity": "Movimentações recentes",
+    "Pix": "Pix",
+    "Card": "Cartão",
+    "Statement": "Extrato",
+    "Visa •• 4821": "Visa •• 4821",
+    "`\u0001% of the limit used": [
+      "",
+      "% do limite usado"
+    ],
+    "Available limit": "Limite disponível",
+    "available limit": "limite disponível",
+    "Spending in December": "Gastos de dezembro",
+    "spending in December": "gastos de dezembro",
+    "Groceries": "Mercado",
+    "Restaurants": "Restaurantes",
+    "Bills": "Contas",
+    "Transport": "Transporte",
+    "Other": "Outros",
+    "`\u0001: share of the month": [
+      "",
+      ": parte do mês"
+    ]
   },
   "src/blocks/DeliveryBlock.tsx": {
     "Rafael": "Rafael",
@@ -1478,7 +1509,10 @@
   "src/blocks/CheckoutBlock.tsx": {
     "Wallet": "Carteira",
     "Pay with the wallet saved on this device. You confirm it on your phone or watch, and the card number is not shared with the store.": "Pague com a carteira salva neste aparelho. Você confirma no celular ou no relógio, e o número do cartão não vai para a loja.",
-    "`\u0001 paid with the wallet.": ["", " pagos com a carteira."],
+    "`\u0001 paid with the wallet.": [
+      "",
+      " pagos com a carteira."
+    ],
     "Linen throw": "Manta de linho",
     "Stoneware mug": "Caneca de cerâmica",
     "Scented candle": "Vela perfumada",
@@ -1492,7 +1526,7 @@
     "Checkout": "Finalizar compra",
     "1 item · delivery in 3 to 5 business days": "1 item · entrega em 3 a 5 dias úteis",
     "Payment confirmed": "Pagamento confirmado",
-    "A receipt is on its way to your email. In this demo nothing was charged.": "O recibo está a caminho do seu e-mail. Nesta demonstração nada foi cobrado.",
+    "A receipt is on its way to your email.": "O recibo está a caminho do seu e-mail.",
     "Back to checkout": "Voltar ao pagamento",
     "Payment": "Pagamento",
     "Payment method": "Forma de pagamento",
@@ -1595,20 +1629,20 @@
       "",
       " arquivos foram para a lixeira."
     ],
-    "Downloading 1 file. In this demo nothing leaves the page.": "Baixando 1 arquivo. Nesta demonstração nada sai da página.",
-    "`Downloading \u0001 files. In this demo nothing leaves the page.": [
+    "Downloading 1 file.": "Baixando 1 arquivo.",
+    "`Downloading \u0001 files.": [
       "Baixando ",
-      " arquivos. Nesta demonstração nada sai da página."
+      " arquivos."
     ],
-    "Ready to move 1 file. In this demo nothing leaves the page.": "1 arquivo pronto para mover. Nesta demonstração nada sai da página.",
-    "`Ready to move \u0001 files. In this demo nothing leaves the page.": [
+    "Ready to move 1 file.": "1 arquivo pronto para mover.",
+    "`Ready to move \u0001 files.": [
       "",
-      " arquivos prontos para mover. Nesta demonstração nada sai da página."
+      " arquivos prontos para mover."
     ],
-    "Sharing 1 file. In this demo nothing leaves the page.": "Compartilhando 1 arquivo. Nesta demonstração nada sai da página.",
-    "`Sharing \u0001 files. In this demo nothing leaves the page.": [
+    "Sharing 1 file.": "Compartilhando 1 arquivo.",
+    "`Sharing \u0001 files.": [
       "Compartilhando ",
-      " arquivos. Nesta demonstração nada sai da página."
+      " arquivos."
     ],
     "`Files in \u0001": [
       "Arquivos em ",
@@ -2014,11 +2048,11 @@
   "src/blocks/SetupBlock.tsx": {
     "A space for your team": "Um espaço para sua equipe",
     "Access": "Acesso",
-    "All set to try it": "Tudo pronto para experimentar",
+    "Ready to create": "Pronto para criar",
     "Aurora Studio": "Estúdio Aurora",
     "Continue": "Continuar",
     "Create space and open the app": "Criar espaço e abrir aplicação",
-    "Data stays in this local session.": "Os dados ficam nesta sessão local.",
+    "You can change any of this later in the settings.": "Você pode mudar tudo isso depois nas configurações.",
     "Description": "Descrição",
     "Enter at least two characters.": "Informe ao menos dois caracteres.",
     "Get notified about new deliveries": "Receber notificações de novas entregas",
@@ -2038,11 +2072,16 @@
     "Space name": "Nome do espaço",
     "Space set up": "Espaço configurado",
     "The whole team": "Toda a equipe",
-    "Three steps to start the demo.": "Três etapas para começar a demonstração.",
+    "Three steps and your team can start.": "Três etapas e sua equipe já pode começar.",
     "What will your team organize here?": "O que sua equipe vai organizar aqui?",
     "Who can access?": "Quem pode acessar?",
     "Your space": "Seu espaço",
-    "is ready in this local demo.": "está pronto nesta demonstração local."
+    "is ready. Invite your team from the settings.": "está pronto. Convide sua equipe pelas configurações.",
+    "Everything your team builds, in one place.": "Tudo o que sua equipe constrói, num lugar só.",
+    "Projects, references and deliveries side by side": "Projetos, referências e entregas lado a lado",
+    "Each person sees what changed since the last visit": "Cada pessoa vê o que mudou desde a última visita",
+    "Invite people now or after the setup": "Convide pessoas agora ou depois da configuração",
+    "Bright studio with a sofa, plants and a work table": "Estúdio claro com sofá, plantas e mesa de trabalho"
   },
   "src/blocks/StoreBlock.tsx": {
     "Add to bag": "Adicionar à sacola",
@@ -2061,7 +2100,7 @@
     "Handmade": "Feita à mão",
     "Home": "Casa",
     "Home store": "Loja da casa",
-    "In this demo the order is not sent anywhere.": "Nesta demonstração o pedido não é enviado a lugar nenhum.",
+    "Order placed. The receipt is on its way to your email.": "Pedido feito. O recibo está a caminho do seu e-mail.",
     "Kitchen": "Cozinha",
     "Knit throw": "Manta de tricô",
     "Kraft cover, 80 sheets": "Capa kraft, 80 folhas",
@@ -5438,40 +5477,58 @@
   },
   "src/blocks/MenuItemBlock.tsx": {
     "Extras": "Adicionais",
-    "Cheddar": "Cheddar",
-    "Bacon": "Bacon",
-    "Fried egg": "Ovo frito",
-    "Caramelized onion": "Cebola caramelizada",
-    "Doneness": "Ponto da carne",
-    "Medium rare": "Mal passado",
-    "Pink center": "Rosado no meio",
-    "Medium": "Ao ponto",
-    "Well done": "Bem passado",
-    "Side": "Acompanhamento",
-    "Fries": "Batata frita",
-    "Sauce for the fries": "Molho da batata",
-    "Ketchup": "Ketchup",
-    "Herb mayo": "Maionese de ervas",
-    "Smoky sauce": "Molho defumado",
-    "Green salad": "Salada verde",
-    "Onion rings": "Anéis de cebola",
-    "Dipping sauces": "Molhos à parte",
-    "Garlic mayo": "Maionese de alho",
-    "Pickle mayo": "Maionese de picles",
-    "Hot sauce": "Molho picante",
-    "Smash burger with cheddar": "Smash burger com cheddar",
-    "`Choose an option in \"\u0001\".": ["Escolha uma opção em \"", "\"."],
-    "`Choose up to \u0001 in \"\u0001\".": ["Escolha até ", " em \"", "\"."],
-    "`Added to your bag: \u0001× Smash burger.": ["Adicionado à sacola: ", "× Smash burger."],
+    "Butter cookies": "Biscoitos amanteigados",
+    "Six, baked here": "Seis, feitos aqui",
+    "Cheese bread": "Pão de queijo",
+    "Four pão de queijo": "Quatro pães de queijo",
+    "Scone with jam": "Scone com geleia",
+    "Lemon cake slice": "Fatia de bolo de limão",
+    "Tea": "Chá",
+    "Black tea": "Chá preto",
+    "Assam, strong": "Assam, encorpado",
+    "Green tea": "Chá verde",
+    "Sencha, light": "Sencha, leve",
+    "Earl Grey": "Earl Grey",
+    "Black tea with bergamot": "Chá preto com bergamota",
+    "Served with": "Acompanha",
+    "Milk": "Leite",
+    "Kind of milk": "Tipo de leite",
+    "Whole milk": "Leite integral",
+    "Lactose free": "Sem lactose",
+    "Oat milk": "Leite de aveia",
+    "Lemon slices": "Rodelas de limão",
+    "Nothing, just the tea": "Nada, só o chá",
+    "Sweeteners": "Adoçantes",
+    "Honey": "Mel",
+    "Brown sugar": "Açúcar mascavo",
+    "Stevia": "Stevia",
+    "`Choose an option in \"\u0001\".": [
+      "Escolha uma opção em \"",
+      "\"."
+    ],
+    "`Choose up to \u0001 in \"\u0001\".": [
+      "Escolha até ",
+      " em \"",
+      "\"."
+    ],
+    "`Added to your bag: \u0001× Tea for two.": [
+      "Adicionado à sacola: ",
+      "× Chá para dois."
+    ],
     "Loading the item": "Carregando o item",
-    "Village Kitchen · Burgers": "Village Kitchen · Hambúrgueres",
-    "Two thin beef patties pressed on the grill, cheddar, lettuce and house sauce on a brioche bun.": "Dois hambúrgueres finos prensados na chapa, cheddar, alface e molho da casa no pão brioche.",
+    "Cast iron teapot beside two cups": "Bule de ferro ao lado de duas xícaras",
+    "Casa Bosque · Tea": "Casa Bosque · Chás",
+    "Tea for two": "Chá para dois",
+    "A cast iron pot of loose leaf tea with two cups, enough for four servings. Steeped when you order.": "Um bule de ferro com chá em folhas e duas xícaras, para quatro doses. Preparado na hora do pedido.",
     "Sold out for today": "Esgotado por hoje",
-    "The kitchen ran out of this item. It comes back tomorrow at 11 am.": "A cozinha ficou sem este item. Ele volta amanhã às 11h.",
+    "The café ran out of this item. It comes back tomorrow at 7 am.": "O café ficou sem este item. Ele volta amanhã às 7h.",
     "Notes for the kitchen": "Observação para a cozinha",
-    "No pickles, cut in half…": "Sem picles, cortar ao meio…",
+    "Weaker tea, milk on the side…": "Chá mais fraco, leite à parte…",
     "Quantity": "Quantidade",
-    "`Add · \u0001": ["Adicionar · ", ""]
+    "`Add · \u0001": [
+      "Adicionar · ",
+      ""
+    ]
   },
   "src/components/ModifierGroup/ModifierGroup.stories.tsx": {
     "Doneness": "Ponto da carne",
@@ -5510,9 +5567,15 @@
   },
   "src/blocks/PixBlock.tsx": {
     "Pix · Charge": "Pix · Cobrança",
-    "`Pay \u0001 with Pix": ["Pagar ", " com Pix"],
+    "`Pay \u0001 with Pix": [
+      "Pagar ",
+      " com Pix"
+    ],
     "Marina Costa · order 2412": "Marina Costa · pedido 2412",
-    "`Pix QR code to pay \u0001 to Marina Costa": ["QR Code Pix para pagar ", " a Marina Costa"],
+    "`Pix QR code to pay \u0001 to Marina Costa": [
+      "QR Code Pix para pagar ",
+      " a Marina Costa"
+    ],
     "Open your bank app, choose Pix and scan the code.": "Abra o app do banco, escolha Pix e leia o código.",
     "Pix copy and paste": "Pix copia e cola",
     "Paste it in your bank app under Pix copy and paste. The code expires in 30 minutes.": "Cole no app do banco, em Pix copia e cola. O código vence em 30 minutos.",
@@ -5533,11 +5596,17 @@
     "Description": "Descrição",
     "When": "Quando",
     "Now": "Agora",
-    "`Scheduled for \u0001": ["Agendado para ", ""],
+    "`Scheduled for \u0001": [
+      "Agendado para ",
+      ""
+    ],
     "Pix · Transfer": "Pix · Transferência",
     "Send a Pix": "Enviar um Pix",
     "Who gets it?": "Para quem?",
-    "`\u0001 key": ["Chave ", ""],
+    "`\u0001 key": [
+      "Chave ",
+      ""
+    ],
     "CPF, CNPJ, phone with +55, email or random key": "CPF, CNPJ, celular com +55, e-mail ou chave aleatória",
     "Looking up the key": "Buscando a chave",
     "Continue": "Continuar",
@@ -5554,7 +5623,10 @@
     "Schedule": "Agendar",
     "Date": "Data",
     "Edit": "Editar",
-    "`Send \u0001": ["Enviar ", ""],
+    "`Send \u0001": [
+      "Enviar ",
+      ""
+    ],
     "Schedule Pix": "Agendar Pix",
     "Authorize": "Autorizar",
     "App password": "Senha do app",
@@ -5564,10 +5636,34 @@
     "Pix scheduled": "Pix agendado",
     "We need 30 more minutes to finish this Pix, for your security.": "Precisamos de 30 minutos adicionais para concluir este Pix, para a sua segurança.",
     "If it is not finished in that time, the money goes back to your account.": "Se ele não for concluído nesse tempo, o dinheiro volta para a sua conta.",
-    "`\u0001 to \u0001": ["", " para ", ""],
-    "`\u0001 on \u0001": ["", " em ", ""],
+    "`\u0001 to \u0001": [
+      "",
+      " para ",
+      ""
+    ],
+    "`\u0001 on \u0001": [
+      "",
+      " em ",
+      ""
+    ],
     "New Pix": "Novo Pix",
-    "See receipt": "Ver comprovante"
+    "See receipt": "Ver comprovante",
+    "`Pix · Transfer · Step \u0001 of 4": [
+      "Pix · Transferência · Etapa ",
+      " de 4"
+    ],
+    "Account and recipients": "Conta e destinatários",
+    "balance in the summary": "saldo no resumo",
+    "`Pix limit tonight: \u0001. Daytime: \u0001.": [
+      "Limite do Pix à noite: ",
+      ". De dia: ",
+      "."
+    ],
+    "Summary": "Resumo",
+    "Not set": "A definir",
+    "Scheduled": "Agendado",
+    "Helena Prado · Rent": "Helena Prado · Aluguel",
+    "Recent": "Recentes"
   },
   "src/blocks/PixReceiptBlock.tsx": {
     "PIX CONFIRMED": "PIX CONFIRMADO",
@@ -5593,48 +5689,69 @@
   },
   "src/blocks/MenuBlock.tsx": {
     "Most ordered": "Mais pedidos",
-    "Smash burger with cheddar": "Smash burger com cheddar",
-    "Two thin patties, cheddar, lettuce and house sauce on a brioche bun.": "Dois hambúrgueres finos, cheddar, alface e molho da casa no pão brioche.",
+    "Tea for two": "Chá para dois",
+    "Black or green tea in a cast iron pot, with two cups.": "Chá preto ou verde num bule de ferro, com duas xícaras.",
     "Popular": "Popular",
-    "Fries with herbs": "Batata frita com ervas",
-    "Thin-cut fries with rosemary salt.": "Batata em palito fino com sal de alecrim.",
-    "Burgers": "Hambúrgueres",
-    "Classic burger": "Hambúrguer clássico",
-    "Beef patty, cheese, tomato and onion.": "Hambúrguer de carne, queijo, tomate e cebola.",
-    "Crispy chicken burger": "Hambúrguer de frango crocante",
-    "Fried chicken, slaw and pickle mayo.": "Frango empanado, salada de repolho e maionese de picles.",
-    "Mushroom burger": "Hambúrguer de cogumelos",
-    "Grilled mushroom patty, greens and smoky sauce.": "Hambúrguer de cogumelos grelhados, folhas e molho defumado.",
-    "Sides": "Acompanhamentos",
-    "Onion rings": "Anéis de cebola",
-    "Ten rings with garlic mayo.": "Dez anéis com maionese de alho.",
-    "Green salad": "Salada verde",
-    "Lettuce, cucumber, herbs and lemon.": "Alface, pepino, ervas e limão.",
+    "Filter coffee": "Café coado",
+    "Brewed by the cup, beans from Minas Gerais, 240 ml.": "Passado na hora, grãos de Minas Gerais, 240 ml.",
+    "Coffee": "Cafés",
+    "Espresso": "Espresso",
+    "Single shot, 50 ml.": "Dose única, 50 ml.",
+    "Cappuccino": "Cappuccino",
+    "Espresso, steamed milk and foam, 200 ml.": "Espresso, leite vaporizado e espuma, 200 ml.",
+    "Iced latte": "Latte gelado",
+    "Double espresso over milk and ice, 400 ml.": "Espresso duplo sobre leite e gelo, 400 ml.",
+    "Mocha": "Mocha",
+    "Espresso, chocolate and milk, 300 ml.": "Espresso, chocolate e leite, 300 ml.",
+    "Tea": "Chás",
+    "Green tea": "Chá verde",
+    "Loose leaves, steeped at 80 °C, 300 ml.": "Folhas soltas, em infusão a 80 °C, 300 ml.",
+    "Chamomile": "Camomila",
+    "Dried flowers and honey on the side, 300 ml.": "Flores secas e mel à parte, 300 ml.",
+    "Chai latte": "Chai latte",
+    "Black tea, spices and steamed milk, 300 ml.": "Chá preto, especiarias e leite vaporizado, 300 ml.",
+    "Pastries": "Doces e salgados",
+    "Cheese bread": "Pão de queijo",
+    "Four warm pão de queijo.": "Quatro pães de queijo quentinhos.",
+    "Carrot cake": "Bolo de cenoura",
+    "A slice with chocolate frosting.": "Uma fatia com cobertura de chocolate.",
+    "Butter croissant": "Croissant de manteiga",
+    "Baked this morning.": "Assado hoje cedo.",
     "Today's specials": "Especiais do dia",
-    "Smoked ribs": "Costela defumada",
-    "Half rack with barbecue sauce.": "Meia costela com molho barbecue.",
-    "Drinks": "Bebidas",
-    "Lemonade": "Limonada",
-    "Fresh lemons, 400 ml.": "Limões frescos, 400 ml.",
-    "Sparkling water": "Água com gás",
-    "350 ml can.": "Lata de 350 ml.",
-    "Vanilla milkshake": "Milk-shake de baunilha",
-    "Ice cream and milk, 400 ml.": "Sorvete e leite, 400 ml.",
+    "Pumpkin cake": "Bolo de abóbora",
+    "A slice with cinnamon cream.": "Uma fatia com creme de canela.",
     "Loading the menu": "Carregando o cardápio",
-    "Burgers · 4.8 ★ · 25–35 min · ": "Hambúrgueres · 4,8 ★ · 25–35 min · ",
+    "`Café and tea · 4.9 ★ · 20–30 min · \u0001": [
+      "Café e chá · 4,9 ★ · 20–30 min · ",
+      ""
+    ],
     "Closed": "Fechada",
-    "Open until 11 pm": "Aberta até 23h",
+    "Open until 8 pm": "Aberta até 20h",
+    "`Delivery \u0001 · Free over \u0001": [
+      "Entrega ",
+      ", grátis acima de ",
+      ""
+    ],
     "Closed now": "Fechada agora",
-    "Opens tomorrow at 11 am. You can look at the menu, but orders start when the store opens.": "Abre amanhã às 11h. Dá para ver o cardápio, mas os pedidos começam quando a loja abrir.",
+    "Opens tomorrow at 7 am. You can look at the menu, but orders start when the café opens.": "Abre amanhã às 7h. Dá para ver o cardápio, mas os pedidos começam quando o café abrir.",
     "Search the menu": "Buscar no cardápio",
     "Categories": "Categorias",
-    "`Nothing for \"\u0001\"": ["Nada para \"", "\""],
-    "Try another word, such as burger or lemonade.": "Tente outra palavra, como hambúrguer ou limonada.",
+    "`Nothing for \"\u0001\"": [
+      "Nada para \"",
+      "\""
+    ],
+    "Try another word, such as tea or cake.": "Tente outra palavra, como chá ou bolo.",
     "Clear search": "Limpar busca",
     "Sold out": "Esgotado",
-    "`Add \u0001": ["Adicionar ", ""],
-    "Add": "Adicionar",
-    "`\u0001 \u0001 in the bag": ["", "", " na sacola"],
+    "`Add \u0001": [
+      "Adicionar ",
+      ""
+    ],
+    "`\u0001 \u0001 in the bag": [
+      "",
+      "",
+      " na sacola"
+    ],
     "item": "item",
     "items": "itens",
     "See bag": "Ver sacola"
@@ -5741,13 +5858,37 @@
     "Plan tomorrow": "Planejar amanhã",
     "Focus": "Foco",
     "1 session today": "1 sessão hoje",
-    "`\u0001 sessions today": ["", " sessões hoje"],
+    "`\u0001 sessions today": [
+      "",
+      " sessões hoje"
+    ],
     "Session": "Sessão",
     "Break": "Pausa",
     "Length": "Duração",
     "Skip to break": "Pular para a pausa",
     "Skip break": "Pular a pausa",
-    "Today": "Hoje"
+    "Today": "Hoje",
+    "Write the release notes": "Escrever as notas da versão",
+    "Mon": "Seg",
+    "Tue": "Ter",
+    "Wed": "Qua",
+    "Thu": "Qui",
+    "Fri": "Sex",
+    "Friday · Deep work": "Sexta · Trabalho focado",
+    "`Session \u0001 of \u0001": [
+      "Sessão ",
+      " de ",
+      ""
+    ],
+    "Tasks done today": "Tarefas feitas hoje",
+    "This week": "Esta semana",
+    "Minutes in focus this week": "Minutos em foco nesta semana",
+    "Minutes in focus on each day of this week": "Minutos em foco em cada dia desta semana",
+    "`\u0001 of \u0001": [
+      "",
+      " de ",
+      ""
+    ]
   },
   "src/blocks/FlightSearchBlock.tsx": {
     "Stops": "Paradas",
@@ -5878,9 +6019,6 @@
     "Check again": "Conferir de novo",
     "Dr. Clara Mendes will join soon": "A Dra. Clara Mendes já vai entrar",
     "Stay on this page. If the clinician is running late, you keep your place.": "Fique nesta página. Se a médica atrasar, você não perde o lugar.",
-    "Start the call (demo)": "Começar a chamada (demonstração)",
-    "Bring the connection back (demo)": "Voltar a conexão (demonstração)",
-    "Drop the connection (demo)": "Derrubar a conexão (demonstração)",
     "Consultation ended": "Consulta encerrada",
     "Summary": "Resumo",
     "Clinician": "Profissional",
@@ -5890,10 +6028,17 @@
     "Notes": "Anotações",
     "Sent to your email": "Enviadas para o seu e-mail",
     "Back to the start": "Voltar ao começo",
-    "Demo: what the browser answers": "Demonstração: o que o navegador responde",
-    "Allowed": "Permitido",
-    "Blocked": "Bloqueado",
-    "No camera": "Sem câmera"
+    "Family medicine · 12 years": "Medicina de família · 12 anos",
+    "Your appointment": "Sua consulta",
+    "When": "Quando",
+    "Today, 3:30 pm": "Hoje, 15h30",
+    "Up to 20 min": "Até 20 min",
+    "Reason": "Motivo",
+    "Blood pressure follow-up": "Retorno da pressão",
+    "Have at hand": "Tenha por perto",
+    "Your last blood pressure readings": "Suas últimas medidas de pressão",
+    "The names of the medicines you take": "O nome dos remédios que você toma",
+    "A quiet room with light in front of you": "Um lugar quieto, com luz de frente"
   },
   "src/components/Ticket/Ticket.stories.tsx": {
     "Vela Airways": "Vela Airways",
@@ -6119,7 +6264,9 @@
     "Car": "Carro",
     "Gray hatchback": "Hatch cinza",
     "Plate": "Placa",
-    "Price": "Preço"
+    "Price": "Preço",
+    "Harbor": "Porto",
+    "Acacia Street": "Rua das Acácias"
   },
   "src/blocks/ProductSearchBlock.tsx": {
     "Clay teapot": "Bule de barro",
@@ -6252,6 +6399,77 @@
     "Year": "Ano",
     "`Year \u0001": ["Ano ", ""],
     "A simulation, not an offer. The bank sets the final rate and adds insurance and fees to each payment.": "É uma simulação, não uma proposta. O banco define a taxa final e soma seguros e tarifas a cada parcela."
+  },
+  "src/blocks/WorkoutBlock.tsx": {
+    "Outdoor run": "Corrida ao ar livre",
+    "Easy 5 km": "5 km leve",
+    "`\u0001 of \u0001 km of the plan": ["", " de ", " km do plano"],
+    "Run": "Corrida",
+    "Run saved": "Corrida salva",
+    "Running": "Correndo",
+    "Paused": "Pausada",
+    "Ready": "Pronto",
+    "Distance": "Distância",
+    "Avg pace": "Ritmo médio",
+    "Last km": "Último km",
+    "Pause": "Pausar",
+    "Resume": "Retomar",
+    "Start": "Iniciar",
+    "Lap": "Volta",
+    "Finish": "Encerrar",
+    "`\u0001 s faster": ["", " s mais rápido"],
+    "`\u0001 s slower": ["", " s mais lento"],
+    "Same as average": "Igual à média",
+    "`\u0001 km in \u0001, \u0001 per kilometer. \u0001 of \u0001 km this week.": ["", " km em ", ", ", " por quilômetro. ", " de ", " km nesta semana."],
+    "Start another run": "Começar outra corrida",
+    "Finish after the first kilometer": "Encerre depois do primeiro quilômetro",
+    "Finish run": "Encerrar corrida",
+    "Target pace": "Ritmo alvo",
+    "Last km in zone": "Último km na faixa",
+    "Last km too fast": "Último km rápido demais",
+    "Last km too slow": "Último km lento demais",
+    "Easy means you can still talk. Hold back on the first kilometers.": "Leve é quando dá para conversar. Segure nos primeiros quilômetros.",
+    "Splits": "Parciais",
+    "Press Lap at each kilometer marker. Every kilometer shows up here with its pace.": "Aperte Volta a cada marco de quilômetro. Cada quilômetro aparece aqui com o ritmo.",
+    "`Km \u0001": ["Km ", ""],
+    ", fastest": ", o mais rápido",
+    "This week": "Nesta semana",
+    "` of \u0001 km": [" de ", " km"],
+    "`Weekly goal: \u0001 of \u0001 km": ["Meta da semana: ", " de ", " km"],
+    "Goal reached this week.": "Meta da semana batida.",
+    "`To go: \u0001 km": ["Falta: ", " km"]
+  },
+  "src/blocks/ActivityBlock.tsx": {
+    "You": "Você",
+    "`Route of \u0001 km: out along the river, up the park hill and back along the avenue": ["Percurso de ", " km: ida pela beira do rio, subida do morro do parque e volta pela avenida"],
+    "Park Hill": "Morro do Parque",
+    "Riverside": "Beira-rio",
+    "Rank": "Posição",
+    "Runner": "Corredor",
+    "Time": "Tempo",
+    "Route": "Percurso",
+    "Park Hill climb": "Subida do Morro do Parque",
+    "Sun, Jan 10 at 7:12 · Riverside and Park Hill": "Dom., 10 de jan. às 7:12 · Beira-rio e Morro do Parque",
+    "Sunday long run": "Longão de domingo",
+    "`Kudos · \u0001": ["Aplausos · ", ""],
+    "Distance": "Distância",
+    "Average pace": "Ritmo médio",
+    "Moving time": "Tempo em movimento",
+    "Elevation gain": "Ganho de altitude",
+    "Fastest km": "Km mais rápido",
+    "Splits": "Parciais",
+    "Pace and climb of each kilometer": "Ritmo e subida de cada quilômetro",
+    "Fastest": "Mais rápido",
+    "Elevation": "Altimetria",
+    "Altitude in meters at the end of each kilometer": "Altitude em metros no fim de cada quilômetro",
+    "`Km \u0001": ["Km ", ""],
+    "Park Hill climb · 1.2 km": "Subida do Morro do Parque · 1,2 km",
+    "`You placed \u0001 of \u0001 in \u0001.": ["Você ficou em ", "º de ", " em ", "."],
+    "Ranking": "Ranking",
+    "Everyone": "Todos",
+    "Following": "Quem você segue",
+    "Best times on the Park Hill climb": "Melhores tempos na subida do Morro do Parque",
+    "`Show all \u0001 km": ["Ver todos os ", " km"]
   },
   "src/components/LessonPath/LessonPath.stories.tsx": {
     "Ask for directions and read signs": "Pedir direções e ler placas",

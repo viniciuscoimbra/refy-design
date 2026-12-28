@@ -1,10 +1,9 @@
 .page {
+  container-type: inline-size;
   display: grid;
   gap: var(--space-6);
-  max-width: 880px;
   min-width: 0;
-  margin-inline: auto;
-  padding: var(--space-10) var(--space-6);
+  padding-block: var(--space-2) var(--space-10);
   color: var(--ink-1);
 }
 .header {
@@ -20,66 +19,130 @@
 }
 .title {
   margin: 0;
-  font-size: var(--text-h2);
-  font-weight: var(--weight-semi);
-  line-height: 1.2;
+  font: var(--weight-semi) var(--text-h2) / 1.2 var(--font-heading);
+  letter-spacing: var(--tracking-heading);
 }
-/* The group's eye button comes first and sits on the right, above the cards. The group's own CSS
-   aligns its children to the start; here every row takes the full width, so the activity list does
-   not shrink to its widest word and the eye lines up with the cards' right edge. Two classes, so the
+/* The group's eye button comes first; it sits in the balance card's corner. Two classes, so the
    rule wins whatever order the stylesheets load in. */
 .page .money {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
+  align-items: stretch;
   min-width: 0;
 }
 .page .money > :first-child {
-  align-self: flex-end;
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: end;
+  align-self: start;
+  margin: var(--space-4);
+  position: relative;
+  z-index: 1;
 }
-.cards {
+.hero,
+.bill,
+.spending,
+.activityCard {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: var(--space-4);
+  align-content: start;
+  gap: var(--space-2);
   min-width: 0;
 }
-.card {
-  min-width: 0;
+.hero {
+  grid-row: 1;
+  grid-column: 1;
+}
+.label {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+/* The balance is the screen's main number: heading size, above every other amount. */
+.page .balance {
+  --masked-value-size: clamp(var(--text-h3), 11cqi, var(--text-h1));
+  letter-spacing: var(--tracking-heading);
+}
+.hint {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
 }
 .shortcuts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 .notice {
   margin: 0;
   color: var(--ink-2);
   font-size: var(--text-sm);
 }
-.notice:empty {
-  display: none;
-}
-.activity {
-  display: grid;
+.cardHead,
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: var(--space-3);
   min-width: 0;
+}
+.cardNumber {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.limit {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
 }
 .sectionTitle {
   margin: 0;
   font-size: var(--text-lg);
   font-weight: var(--weight-semi);
 }
+.categories {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.categories > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+}
+.categories > li > :last-child {
+  grid-column: 1 / -1;
+}
+.category {
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+.activity {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
 .list {
   display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 .list > li {
   min-width: 0;
   border-bottom: 1px solid var(--line);
+}
+.list > li:last-child {
+  border-bottom: 0;
 }
 .amount {
   font-variant-numeric: tabular-nums;
@@ -87,17 +150,47 @@
   white-space: nowrap;
 }
 
-/* Phone: one column, shortcuts share the row. */
+/* Computer: balance and bill side by side on top, spending and activity below, as bank web apps lay
+   out the home. */
+@container (min-width: 760px) {
+  .page .money {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .hero,
+  .page .money > :first-child {
+    grid-column: 1 / span 7;
+  }
+  .bill {
+    grid-row: 1;
+    grid-column: 8 / -1;
+  }
+  .spending {
+    grid-column: 1 / span 5;
+  }
+  .activityCard {
+    grid-column: 6 / -1;
+  }
+}
+
+/* Phone: the four shortcuts form two even rows, so none is left alone on a line. */
 @media (max-width: 640px) {
   .page {
     gap: var(--space-5);
-    padding: var(--space-6) var(--space-4);
   }
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* Each shortcut grows from its own label, so a narrow phone wraps a button instead of cutting it. */
-  .shortcuts > * {
-    flex: 1 1 auto;
+  /* The amounts keep their card; the lists run to the page edge, so the phone keeps one 16 px margin. */
+  .page .hero,
+  .page .bill {
+    padding: var(--space-5) var(--space-4);
+  }
+  .page .spending,
+  .page .activityCard {
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
   }
 }

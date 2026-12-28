@@ -143,7 +143,7 @@ export function StoreBlock() {
         {count === 0 ? (
           <EmptyState
             title={ordered ? "Order placed" : "Empty bag"}
-            message={ordered ? "In this demo the order is not sent anywhere." : "Pick a product to start."}
+            message={ordered ? "Order placed. The receipt is on its way to your email." : "Pick a product to start."}
           />
         ) : (
           <ul className={styles.lines}>

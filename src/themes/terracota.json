@@ -151,7 +151,7 @@
       "--brand-on-primary": "#2a1205",
       "--brand-on-primary-container": "#ffffff",
       "--brand-glow": "0 0 8px rgba(240, 138, 93, 0.5)",
-      "--inverse-primary": "#b4471f",
+      "--inverse-primary": "#963a18",
       "--primary-fixed": "#f8e1d3",
       "--primary-fixed-dim": "#f5a17b",
       "--surface-tint": "#f08a5d",

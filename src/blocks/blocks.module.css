@@ -90,10 +90,12 @@
   max-width: 100%;
 }
 
-.access { width:100%; max-width:400px; margin:0 auto; display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--space-5); padding-block:var(--space-6); min-width:0; }
+.access { container-type:inline-size; width:100%; max-width:400px; margin:0 auto; display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--space-5); padding-block:var(--space-6); min-width:0; }
 .access h1 { font:var(--weight-semi) var(--text-h2)/1.2 var(--font-heading); margin:0 0 var(--space-2); color:var(--ink-1); text-wrap:balance; }
 .access .form { max-width:none; min-width:0; grid-template-columns:minmax(0, 1fr); }
 .access > p:last-child { line-height:1.6; }
+/* The six code cells span the form, as wide as the button under them. */
+.access .form { --otp-cell-width: calc((100cqi - 5 * var(--space-2)) / 6); }
 
 .chartHeader > :last-child { flex:0 1 200px; min-width:160px; max-width:100%; }
 .chartPanel > .controls { justify-content:flex-start; padding-block:4px 12px; border-bottom:1px solid var(--line); }
@@ -103,7 +105,8 @@
 .chartPanel { gap:var(--space-4); }
 @media(max-width:520px) { .chartHeader > :last-child { flex-basis:100%; } }
 
-.setup { display:grid; gap:24px; width:100%; max-width:640px; margin-inline:auto; min-width:0; }
+.setup { display:grid; gap:24px; width:100%; max-width:calc(640px + 2 * var(--space-6)); margin-inline:auto; min-width:0; box-sizing:border-box; padding:var(--space-6); }
+@media(max-width:720px) { .setup { padding:var(--space-6) var(--page-margin-phone, var(--space-4)); } }
 .flowHeading h1 { margin:0 0 12px; font:var(--weight-semi) var(--text-h3)/1.2 var(--font-heading); color:var(--ink-1); }
 .flowHeading p { margin:0; color:var(--ink-3); line-height:1.6; }
 .setup .form { max-width:none; }

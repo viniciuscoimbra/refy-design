@@ -29,6 +29,17 @@ export interface DeliveryEta {
 /** A point on the map as [longitude, latitude], in degrees. */
 export type DeliveryCoordinate = [number, number];
 
+/** Kind of a map area, which picks its fill: green for a park, blue for water, a darker block for a building. */
+export type DeliveryAreaKind = "park" | "water" | "building";
+
+/** An area drawn under the streets, such as a park or a lake. */
+export interface DeliveryArea {
+  /** Outline of the area, in order. The last point joins the first. */
+  shape: DeliveryCoordinate[];
+  /** What the area is. Default "building". */
+  kind?: DeliveryAreaKind;
+}
+
 /** What the map shows. Everything comes from props; the component never fetches tiles or routes. */
 export interface DeliveryMapData {
   /** Where the order goes. */
@@ -37,6 +48,10 @@ export interface DeliveryMapData {
   courier?: DeliveryCoordinate;
   /** Path from the store to the destination, drawn as a line. */
   route?: DeliveryCoordinate[];
+  /** Streets drawn under the route, each one a line of coordinates. They do not change the framing, which follows the route and the markers. */
+  streets?: DeliveryCoordinate[][];
+  /** Areas drawn under the streets, such as parks and water. They do not change the framing either. */
+  areas?: DeliveryArea[];
   /** Name of the destination read by screen readers, such as the street address. Default "Destination". */
   destinationLabel?: string;
   /** Name of the courier read by screen readers, such as their first name. Default "Courier". */

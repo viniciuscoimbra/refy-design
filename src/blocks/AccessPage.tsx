@@ -17,6 +17,8 @@ export function AccessPage({
 > = {}) {
   return (
     <div className={styles.page} data-layout={layout}>
+      {/* Centered: the form floats on a full photo, a different picture and composition from the split page. */}
+      {layout === "centered" && <img className={styles.backdrop} src={photos.homeQuiet} alt="" decoding="async" />}
       {layout === "split" && (
         <aside className={styles.introduction}>
           <span>Your workspace</span>

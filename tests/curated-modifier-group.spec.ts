@@ -143,20 +143,20 @@ async function openItem(page: Page, mode: "light" | "dark" = "light") {
 test("menu-item-01: obrigatórios primeiro, Adicionar sem acompanhamento rola até o grupo e o total soma extras × quantidade", async ({ page }) => {
   const { frame } = await openItem(page);
   const names = await frame.getByRole("group").evaluateAll((groups) => groups.filter((g) => !g.parentElement?.closest("fieldset")).map((g) => g.querySelector("legend")?.textContent));
-  expect(names).toEqual(["Doneness", "Side", "Extras", "Dipping sauces"]);
-  const add = frame.getByRole("button", { name: `Add · ${money(32.9)}` });
+  expect(names).toEqual(["Tea", "Served with", "Extras", "Sweeteners"]);
+  const add = frame.getByRole("button", { name: `Add · ${money(42)}` });
   await add.click();
-  const side = frame.getByRole("group", { name: "Side" });
-  await expect(side.getByText('Choose an option in "Side".')).toBeVisible();
-  await expect(frame.getByRole("radio", { name: "Fries" })).toBeFocused();
-  await frame.getByRole("radio", { name: "Fries" }).check();
-  await frame.getByRole("radio", { name: `Smoky sauce, + ${money(2)}` }).check();
-  await frame.getByRole("checkbox", { name: `Bacon, + ${money(5)}` }).check();
+  const served = frame.getByRole("group", { name: "Served with" });
+  await expect(served.getByText('Choose an option in "Served with".')).toBeVisible();
+  await expect(frame.getByRole("radio", { name: "Milk" })).toBeFocused();
+  await frame.getByRole("radio", { name: "Milk" }).check();
+  await frame.getByRole("radio", { name: `Oat milk, + ${money(2)}` }).check();
+  await frame.getByRole("checkbox", { name: /^Butter cookies/ }).check();
   await frame.getByRole("spinbutton", { name: "Quantity" }).fill("2");
   await frame.getByRole("spinbutton", { name: "Quantity" }).press("Tab");
-  const total = (32.9 + 2 + 5) * 2;
+  const total = (42 + 2 + 6) * 2;
   await frame.getByRole("button", { name: `Add · ${money(total)}` }).click();
-  await expect(frame.getByRole("status").filter({ hasText: "Added" })).toHaveText("Added to your bag: 2× Smash burger.");
+  await expect(frame.getByRole("status").filter({ hasText: "Added" })).toHaveText("Added to your bag: 2× Tea for two.");
 });
 
 test("menu-item-01: axe nos dois modos e celular sem rolagem de lado", async ({ page }) => {

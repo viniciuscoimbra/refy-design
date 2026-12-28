@@ -37,6 +37,25 @@ type Story = StoryObj<typeof DeliveryTracker>;
 
 export const Padrao: Story = { name: "Default" };
 
+// Streets and areas come from the app, like the route: the component draws them under it and keeps the framing.
+const streets: DeliveryMapData["streets"] = [
+  [[-46.675, -23.5524], [-46.6399, -23.5719]],
+  [[-46.6735, -23.5737], [-46.6358, -23.5503]],
+  [[-46.6742, -23.5473], [-46.6287, -23.5772]],
+  [[-46.6671, -23.5526], [-46.6294, -23.576]],
+  [[-46.6733, -23.5704], [-46.6414, -23.5506]],
+  [[-46.6642, -23.5724], [-46.6323, -23.5526]],
+  [[-46.6613, -23.5742], [-46.6294, -23.5544]],
+  [[-46.6655, -23.568], [-46.6336, -23.5482]],
+  [[-46.6722, -23.5495], [-46.6371, -23.569]],
+];
+const areas: DeliveryMapData["areas"] = [
+  { kind: "park", shape: [[-46.656, -23.559], [-46.6541, -23.56], [-46.6524, -23.5589], [-46.6543, -23.5579]] },
+  { kind: "water", shape: [[-46.6556, -23.5668], [-46.6536, -23.5676], [-46.6519, -23.5671], [-46.6522, -23.566], [-46.654, -23.5655]] },
+];
+/** Streets, a park and water under the route. The framing still follows the route and the markers. */
+export const ComRuas: Story = { name: "With streets and areas", args: { map: { ...map, streets, areas } } };
+
 const order = ["placed", "preparing", "out-for-delivery", "arriving", "delivered"];
 const clock = ["19:02", "19:06", "19:24", "19:38", "19:47"];
 const courierPath = [route[0], route[0], route[2], route[3], route[4]];

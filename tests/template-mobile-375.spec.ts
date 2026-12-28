@@ -102,6 +102,8 @@ const templates = [
   // Imóveis por indústria.
   "listing-01",
   "mortgage-01",
+  "workout-01",
+  "activity-01",
 ];
 
 for (const id of templates) {

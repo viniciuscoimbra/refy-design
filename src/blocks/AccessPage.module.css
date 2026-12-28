@@ -1,6 +1,7 @@
 .page {
   container-type: inline-size;
-  min-height: 620px;
+  /* A sign-in screen fills the window and keeps the form in the middle of it, as on any product. */
+  min-height: max(620px, 100dvh);
   background: var(--bg);
   color: var(--ink-1);
   display: grid;
@@ -13,6 +14,29 @@
 }
 .page[data-layout="split"] {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.page[data-layout="centered"] {
+  position: relative;
+  place-items: center;
+  padding: var(--space-10) var(--space-6);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page[data-layout="centered"] > .form {
+  position: relative;
+  width: min(100%, 480px);
+  box-sizing: border-box;
+  padding: var(--space-10);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+  box-shadow: var(--shadow-2);
 }
 .introduction {
   padding: var(--space-12);
@@ -52,8 +76,24 @@
   .introduction {
     display: none;
   }
+  /* Phone: the form starts at the top, as apps do; the middle of the window is only for the computer, over the photo. */
   .form {
-    padding: var(--space-6);
+    align-content: start;
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4));
+  }
+  /* Phone: the photo would only frame a card smaller than the screen; the form takes the page. */
+  .backdrop {
+    display: none;
+  }
+  .page[data-layout="centered"] {
+    place-items: stretch;
+    padding: 0;
+  }
+  .page[data-layout="centered"] > .form {
+    width: 100%;
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4));
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 
@@ -63,6 +103,7 @@
   }
   .form {
     grid-column: 1 / -1;
-    padding: var(--space-6);
+    align-content: start;
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4));
   }
 }

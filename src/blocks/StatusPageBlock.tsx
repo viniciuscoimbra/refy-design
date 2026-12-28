@@ -172,7 +172,7 @@ export function StatusPageBlock() {
         <div role="status" className={styles.status}>
           {subscribed && (
             <Callout tone="success" title="You're subscribed">
-              {`We'll write to ${subscribed} when something changes. In this demo nothing is sent.`}
+              {`We'll write to ${subscribed} when something changes.`}
             </Callout>
           )}
         </div>

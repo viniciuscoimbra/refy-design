@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
   Button,
   Input,
@@ -12,20 +13,29 @@ import {
   Textarea,
   WizardStepper,
   Badge,
+  BrandLogo,
 } from "../index";
+import { photos } from "./photos";
 import styles from "./blocks.module.css";
+import page from "./SetupBlock.module.css";
 export interface SetupConfiguration {
   name: string;
   description: string;
   access: "team" | "invite";
   notifications: boolean;
 }
+/**
+ * Guided setup in three steps. `layout="page"` puts it on a full page with the product beside it,
+ * as the template shows; the default is the bare flow, for a page that already has its frame.
+ */
 export function SetupBlock({
   onComplete,
   onConfigured,
+  layout = "inline",
 }: {
   onComplete?: (name: string) => void;
   onConfigured?: (configuration: SetupConfiguration) => void;
+  layout?: "inline" | "page";
 } = {}) {
   const [completed, setCompleted] = useState(false);
   const [step, setStep] = useState("space");
@@ -45,11 +55,31 @@ export function SetupBlock({
     { id: "preferences", label: "Preferences" },
     { id: "review", label: "Review" },
   ];
+  const frame = (flow: ReactNode) =>
+    layout === "page" ? (
+      <div className={page.page}>
+        <aside className={page.aside}>
+          <BrandLogo brand="refy" size="md" symbol />
+          <div>
+            <h2 className={page.pitch}>Everything your team builds, in one place.</h2>
+            <ul className={page.points}>
+              <li>Projects, references and deliveries side by side</li>
+              <li>Each person sees what changed since the last visit</li>
+              <li>Invite people now or after the setup</li>
+            </ul>
+          </div>
+          <img className={page.photo} src={photos.homeStudio} alt="Bright studio with a sofa, plants and a work table" />
+        </aside>
+        <main className={page.main}>{flow}</main>
+      </div>
+    ) : (
+      flow
+    );
   if (completed)
-    return (
+    return frame(
       <section className={styles.setup}>
         <Callout title="Space set up">
-          {name} is ready in this local demo.
+          {name} is ready. Invite your team from the settings.
         </Callout>
         <Button
           onClick={() => {
@@ -59,9 +89,9 @@ export function SetupBlock({
         >
           Review setup
         </Button>
-      </section>
+      </section>,
     );
-  return (
+  return frame(
     <section className={styles.setup} aria-label="Setup page">
       <WizardStepper
         label="Set up space"
@@ -76,9 +106,9 @@ export function SetupBlock({
       />
       <div className={styles.flowHeading}>
         <h1>A space for your team</h1>
-        <p>Three steps to start the demo.</p>
+        <p>Three steps and your team can start.</p>
       </div>
-      <Card>
+      <Card padding="lg">
         <CardHeader
           title={
             <span ref={heading} tabIndex={-1}>
@@ -177,8 +207,8 @@ export function SetupBlock({
                   </Badge>
                 </dd>
               </dl>
-              <Callout title="All set to try it">
-                Data stays in this local session.
+              <Callout title="Ready to create">
+                You can change any of this later in the settings.
               </Callout>
             </>
           )}
@@ -187,6 +217,6 @@ export function SetupBlock({
           </Button>
         </form>
       </Card>
-    </section>
+    </section>,
   );
 }

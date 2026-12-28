@@ -38,7 +38,10 @@ assert.throws(() => resolveToken('--a', { '--a': 'var(--b)', '--b': 'var(--a)' }
 assert.throws(() => cssValue({ $type: 'dimension', $value: { value: 1, unit: 'banana' } }));
 assert.throws(() => cssValue({ $type: 'unknown', $value: 'x' }), /não suportado/);
 
-const hooks = Object.keys(consumers).filter(name => !local.has(name) && !Object.hasOwn(themeValues('light'), name)).sort();
+// Theme hooks read by the templates, not by components: the editor keeps only listed names, so a
+// theme that sets the page edge would lose it on import without them.
+const templateHooks = ['--page-margin', '--page-margin-phone'];
+const hooks = [...new Set([...Object.keys(consumers).filter(name => !local.has(name) && !Object.hasOwn(themeValues('light'), name)), ...templateHooks])].sort();
 const hookJSON = JSON.stringify(hooks, null, 2) + '\n';
 if (process.argv.includes('--inventory')) writeFileSync('src/tokens/component-hooks.json', hookJSON);
 else assert.equal(readFileSync('src/tokens/component-hooks.json', 'utf8'), hookJSON, 'Hooks do editor desatualizados; execute node scripts/check-tokens.mjs --inventory');
