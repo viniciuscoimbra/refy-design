@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { BrandLogo } from "../BrandLogo";
 import type { BrandLogoBrand } from "../BrandLogo";
 import { Drawer } from "../Drawer";
@@ -54,13 +55,19 @@ export function AppShell({
   const shellRef = useRef<HTMLDivElement>(null);
   const [navigationOpen, setNavigationOpen] = useState(false);
   const mainId = `${useId()}-main`;
-  useEffect(() => {
+  // Celular ou computador se decide antes da pintura, na montagem e a cada mudança de largura. Com
+  // useEffect e setState comum, a largura nova pintava um quadro ainda com o menu lateral: a 375 px o
+  // conteúdo ficava com 119 px e a página rolava para o lado.
+  useLayoutEffect(() => {
     if (!responsiveSidebar && !bottomNav) return;
     const shell = shellRef.current;
     if (!shell) return;
-    const update = () => setMobile(shell.getBoundingClientRect().width <= 720);
-    update();
-    const observer = new ResizeObserver(update);
+    const isMobile = () => shell.getBoundingClientRect().width <= 720;
+    setMobile(isMobile());
+    const observer = new ResizeObserver(() => {
+      const next = isMobile();
+      flushSync(() => setMobile(next));
+    });
     observer.observe(shell);
     return () => observer.disconnect();
   }, [responsiveSidebar, Boolean(bottomNav)]);

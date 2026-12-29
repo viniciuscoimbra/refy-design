@@ -98,8 +98,14 @@ jobs:
       HOME: /root
     strategy:
       fail-fast: false
+      # O Chromium roda a suíte inteira em duas metades: sozinho ele passou de 28 min na 1.43.0
+      # para mais de 30 na 1.44.0 (o job foi cancelado em 1174 de 1267). Os testes são os mesmos.
       matrix:
-        project: [chromium, firefox, webkit]
+        include:
+          - { project: chromium, shard: 1/2 }
+          - { project: chromium, shard: 2/2 }
+          - { project: firefox, shard: 1/1 }
+          - { project: webkit, shard: 1/1 }
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
@@ -112,11 +118,11 @@ jobs:
       # Os specs da home do site (orçamento de JS, primeiro quadro da hero) leem dist-site. O passo
       # fica sem `if` porque a promoção só roda `- run:` e precisa do site antes do Playwright.
       - run: npm run build:site
-      - run: npx playwright test --project=${{ matrix.project }}
+      - run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: browser-evidence-${{ matrix.project }}
+          name: browser-evidence-${{ matrix.project }}-${{ strategy.job-index }}
           path: |
             playwright-report/
             test-results/
@@ -136,6 +142,11 @@ jobs:
       HOME: /root
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          # O npm pack roda o prepack, que confere o histórico da API contra cada tag de release.
+          # Sem as tags, o runner do Mac só passava quando um job check anterior as tinha deixado ali.
+          fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
@@ -168,10 +179,12 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
+      # Sem cache: npm: os dois runners deste Mac têm o mesmo ~/.npm, e dois jobs restaurando o
+      # cache ao mesmo tempo apagam arquivos um do outro (npm ci deu ENOENT na 1.44.0). O ~/.npm
+      # fica na máquina entre os jobs, então o cache do GitHub só repetia o que já está lá.
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
-          cache: npm
       - run: npm ci --no-audit --no-fund
       # Sem `--global`: instalar no Node do runner sujaria a máquina de quem o hospeda.
       - run: |
@@ -198,10 +211,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
+      # Sem cache: npm: os dois runners deste Mac têm o mesmo ~/.npm, e dois jobs restaurando o
+      # cache ao mesmo tempo apagam arquivos um do outro (npm ci deu ENOENT na 1.44.0). O ~/.npm
+      # fica na máquina entre os jobs, então o cache do GitHub só repetia o que já está lá.
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
-          cache: npm
       # O Mac de quem hospeda o runner pode ter qualquer porta ocupada (a 6006 tem um Storybook
       # ligado): cada job pede ao sistema uma porta livre para o Storybook dos testes.
       - run: echo "REFY_STORYBOOK_PORT=$(node -e "const s=require('net').createServer().listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})")" >> "$GITHUB_ENV"
@@ -241,10 +256,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          # O npm pack roda o prepack, que confere o histórico da API contra cada tag de release.
+          # Sem as tags, o runner do Mac só passava quando um job check anterior as tinha deixado ali.
+          fetch-depth: 0
+          fetch-tags: true
+      # Sem cache: npm: os dois runners deste Mac têm o mesmo ~/.npm, e dois jobs restaurando o
+      # cache ao mesmo tempo apagam arquivos um do outro (npm ci deu ENOENT na 1.44.0). O ~/.npm
+      # fica na máquina entre os jobs, então o cache do GitHub só repetia o que já está lá.
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
-          cache: npm
       # O Mac de quem hospeda o runner pode ter qualquer porta ocupada (a 6006 tem um Storybook
       # ligado): cada job pede ao sistema uma porta livre para o Storybook dos testes.
       - run: echo "REFY_STORYBOOK_PORT=$(node -e "const s=require('net').createServer().listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})")" >> "$GITHUB_ENV"

@@ -6,6 +6,17 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.44.1] - 2026-12-29
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
+
+1.44.0 did not reach npm: its Chromium run in the public CI went past the 30-minute job limit. 1.44.1 carries all of 1.44.0.
+
+### Fixed
+
+- The public CI runs the Chromium suite in two halves, with the same tests.
+- AppShell picks phone or computer before painting. At 375 px it used to show one frame with the side menu, and the page scrolled sideways.
+
 ## [1.44.0] - 2026-12-28
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
