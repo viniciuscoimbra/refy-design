@@ -17,7 +17,7 @@ for (const [path, pause, play] of [
 ] as const) {
   test(`Marquee em ${path}: o botão aparece no foco, pausa a faixa e volta a tocar`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.goto(new URL(path, site.url).href, { waitUntil: "networkidle" });
+    await page.goto(new URL(path, site.url).href);
     const strip = page.locator("[data-motion-marquee]").first();
     await strip.scrollIntoViewIfNeeded();
     const button = strip.getByRole("button", { name: pause });

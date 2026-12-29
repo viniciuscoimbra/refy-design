@@ -43,10 +43,11 @@ async function throttle(page: Page, hold: number) {
 
 async function leftovers(page: Page) {
   await expect(page.locator("#site-content h1")).toBeVisible({ timeout: 60_000 });
-  // O defeito não se corrigia sozinho: depois de a página aparecer, espera a rede parar.
-  await page.waitForLoadState("networkidle");
-  const text = await page.locator("body").innerText();
-  return text.split("\n").filter((line) => portuguese.test(line));
+  // O defeito não se corrigia sozinho: com a página na tela, o texto tem 20 s para sair do português.
+  // Antes esperava a rede parar, e no CI público uma carga nunca chegava lá: o teste ficava 15 min parado.
+  const lines = async () => (await page.locator("body").innerText()).split("\n").filter((line) => portuguese.test(line));
+  await expect.poll(lines, { timeout: 20_000 }).toEqual([]).catch(() => undefined);
+  return lines();
 }
 
 async function loads(browser: Browser, path: string, visits: number) {
@@ -72,7 +73,8 @@ async function loads(browser: Browser, path: string, visits: number) {
 
 for (const path of ["/es/plantillas", "/es/plantillas/categorias"]) {
   test(`${path} sai em espanhol nas 20 cargas, com rede e CPU limitadas`, async ({ browser }) => {
-    test.setTimeout(15 * 60_000);
+    // No CI público cada um leva perto de 2 min. Com 5 min, um teste travado reprova sozinho e não come o job.
+    test.setTimeout(5 * 60_000);
     const failures = await loads(browser, path, 10);
     expect(failures, `${failures.length} de 20 cargas com texto em português`).toEqual([]);
   });
@@ -80,7 +82,7 @@ for (const path of ["/es/plantillas", "/es/plantillas/categorias"]) {
 
 // O inglês, a página da indústria e a do template passam pelo mesmo carregamento: 10 cargas de cada.
 test("inglês, indústria e template saem no idioma do endereço, com rede e CPU limitadas", async ({ browser }) => {
-  test.setTimeout(15 * 60_000);
+  test.setTimeout(5 * 60_000);
   const failures: string[] = [];
   for (const path of ["/en/templates/categories", "/es/plantillas/categorias/social", "/es/plantillas/feed-de-fotos"]) {
     failures.push(...(await loads(browser, path, 5)).map((failure) => `${path}: ${failure}`));

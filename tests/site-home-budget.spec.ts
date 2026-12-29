@@ -16,7 +16,7 @@ let site: Awaited<ReturnType<typeof serveBuiltSite>>;
 test.beforeAll(async () => { site = await serveBuiltSite(); });
 test.afterAll(async () => { await site?.close(); });
 
-/** Caminho de cada .js que a página pediu ao próprio site, da abertura da home até a rede parar. */
+/** Caminho de cada .js que a página pediu ao próprio site, da abertura da home até o evento load e o título na tela. */
 async function homeScripts(page: Page) {
   const origin = new URL(site.url).origin;
   const scripts = new Set<string>();
@@ -25,7 +25,7 @@ async function homeScripts(page: Page) {
     const url = new URL(request.url());
     if (url.origin === origin && url.pathname.endsWith(".js")) scripts.add(url.pathname);
   });
-  await page.goto(site.url, { waitUntil: "networkidle" });
+  await page.goto(site.url);
   await expect(page.locator("#site-content h1")).toBeVisible();
   return [...scripts];
 }

@@ -6,6 +6,17 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.44.2] - 2026-12-29
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
+
+A 1.44.0 e a 1.44.1 não chegaram ao npm: no CI público, um teste do site esperava a rede parar e ficava 15 minutos parado. A 1.44.2 leva tudo o que estava na 1.44.1.
+
+### Corrigido
+
+- Os testes do site esperam o que a página mostra, e não a rede parar.
+- O histórico da API lê cada versão num lote só: uns 15 s em vez de 20 minutos, que tinham levado o job check além do limite.
+
 ## [1.44.1] - 2026-12-29
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.

@@ -8,7 +8,7 @@ test.beforeAll(async () => { site = await serveBuiltSite(); });
 test.afterAll(async () => { await site?.close(); });
 
 test("formulário: erro ao sair do campo, resumo com foco ao enviar, link leva ao campo", async ({ page }) => {
-  await page.goto(new URL("/docs/formularios", site.url).href, { waitUntil: "networkidle" });
+  await page.goto(new URL("/docs/formularios", site.url).href);
   const form = page.locator("#exemplo form");
   const email = form.getByRole("textbox", { name: "E-mail" });
   await email.fill("ana");

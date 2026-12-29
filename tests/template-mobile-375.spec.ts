@@ -21,7 +21,7 @@ test.afterAll(async () => { await site?.close(); });
 
 /** Abre a página do template e põe a prévia na largura de celular (375 px). */
 async function openMobile(page: Page, id: string): Promise<FrameLocator> {
-  await page.goto(new URL(`/templates/${id}`, site.url).href, { waitUntil: "networkidle" });
+  await page.goto(new URL(`/templates/${id}`, site.url).href);
   await page.getByRole("radiogroup", { name: `Viewport ${id}`, exact: true }).getByRole("radio", { name: "Celular", exact: true }).click();
   const iframe = page.locator("iframe").first();
   await expect.poll(() => iframe.evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(375);

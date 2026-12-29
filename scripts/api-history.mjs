@@ -59,19 +59,52 @@ function tagFor(version) {
   return null;
 }
 
+// Vários arquivos de uma tag num processo git só.
+function readBatch(specs) {
+  const out = execFileSync("git", ["cat-file", "--batch"], { cwd: root, input: specs.join("\n") + "\n", maxBuffer: 512 * 1024 * 1024, stdio: ["pipe", "pipe", "ignore"] });
+  const files = new Map();
+  let at = 0;
+  for (const spec of specs) {
+    const end = out.indexOf(10, at);
+    const header = out.toString("utf8", at, end);
+    at = end + 1;
+    if (header.endsWith(" missing") || header.endsWith(" ambiguous")) continue;
+    const size = Number(header.split(" ")[2]);
+    files.set(spec, out.toString("utf8", at, at + size));
+    at += size + 1;
+  }
+  return files;
+}
+
 // Leitura igual na árvore de trabalho e numa tag, para a versão atual e as publicadas passarem pelo mesmo código.
-const source = (tag) => ({
-  list: (dir) => (tag
-    ? git("ls-tree", "--name-only", `${tag}:${dir}`).split("\n").filter(Boolean)
-    : (existsSync(join(root, dir)) ? readdirSync(join(root, dir)) : [])),
-  read: (path) => {
-    try {
-      return tag ? git("show", `${tag}:${path}`) : readFileSync(join(root, path), "utf8");
-    } catch {
-      return null;
+// Numa tag, tudo o que o histórico lê vem de uma vez: uma listagem e um lote do git por versão. Um
+// processo git por arquivo, em 60 versões, levava uns 20 min no CI e passava do limite do job check.
+const tagRoots = [docsDir, "src/components", "packages/native", "packages/a2ui/package.json", "package.json"];
+const source = (tag) => {
+  let files = null;
+  const all = () => {
+    if (!files) {
+      const names = git("ls-tree", "-r", "--name-only", tag, "--", ...tagRoots).split("\n").filter(Boolean);
+      files = new Map([...readBatch(names.map((name) => `${tag}:${name}`))].map(([spec, text]) => [spec.slice(tag.length + 1), text]));
     }
-  },
-});
+    return files;
+  };
+  return {
+    list: (dir) => {
+      if (!tag) return existsSync(join(root, dir)) ? readdirSync(join(root, dir)) : [];
+      const prefix = `${dir}/`;
+      const names = new Set();
+      for (const path of all().keys()) if (path.startsWith(prefix)) names.add(path.slice(prefix.length).split("/")[0]);
+      return [...names];
+    },
+    read: (path) => {
+      if (!tag) {
+        try { return readFileSync(join(root, path), "utf8"); } catch { return null; }
+      }
+      return all().get(path) ?? null;
+    },
+  };
+};
 
 // Componentes do mobile: o mesmo critério de scripts/native-components.mjs (função ou constante
 // exportada com nome em maiúscula), seguindo os `export * from`.

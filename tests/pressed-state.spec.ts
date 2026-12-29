@@ -20,7 +20,7 @@ const cases: Array<[string, string, string]> = [
 for (const [slug, control, layer] of cases) {
   test(`${slug}: pressionar soma a camada da cor do conteúdo`, async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "forçar :active usa o protocolo do Chromium");
-    await page.goto(new URL(`/componentes/${slug}`, site.url).href, { waitUntil: "networkidle" });
+    await page.goto(new URL(`/componentes/${slug}`, site.url).href);
     const target = page.locator(`[class*="_previewContent_"] ${control}`).first();
     await target.scrollIntoViewIfNeeded();
     await target.evaluate((element) => element.setAttribute("data-pressed-probe", ""));

@@ -8,11 +8,11 @@ test.beforeAll(async () => { site = await serveBuiltSite(); });
 test.afterAll(async () => { await site?.close(); });
 
 test("ficha: Button estável, Chip beta com o que falta, em pt e en", async ({ page }) => {
-  await page.goto(new URL("/componentes/button", site.url).href, { waitUntil: "networkidle" });
+  await page.goto(new URL("/componentes/button", site.url).href);
   const header = page.locator("article header").first();
   await expect(header.getByText("Estável", { exact: true })).toBeVisible();
   await expect(header.getByText(/Falta para estável/)).toHaveCount(0);
-  await page.goto(new URL("/en/components/chip", site.url).href, { waitUntil: "networkidle" });
+  await page.goto(new URL("/en/components/chip", site.url).href);
   const chip = page.locator("article header").first();
   await expect(chip.getByText("Beta", { exact: true })).toBeVisible();
   // O que falta vem numa frase só. Na 1.44.0 o teste de interação do Chip passou a rodar o axe (templates de

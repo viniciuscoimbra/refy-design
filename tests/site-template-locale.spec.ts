@@ -22,7 +22,7 @@ const english = [
 
 /** Texto visível e rótulos acessíveis da prévia do template, que roda num iframe. */
 async function previewText(page: Page, path: string) {
-  await page.goto(new URL(path, site.url).href, { waitUntil: "networkidle" });
+  await page.goto(new URL(path, site.url).href);
   const frame = page.locator("iframe").first().contentFrame();
   await expect(frame.locator("[data-refy-scope]").first()).toBeVisible({ timeout: 15000 });
   const root = frame.locator("body");

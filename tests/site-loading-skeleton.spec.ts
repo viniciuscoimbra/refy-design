@@ -9,7 +9,8 @@ test.afterAll(async () => { await site?.close(); });
 
 for (const path of ["/componentes", "/templates", "/playground", "/docs/cor"]) {
   test(`${path}: enquanto baixa, mostra Skeleton e avisa o leitor de tela`, async ({ page }) => {
-    await page.goto(new URL("/docs/como-funciona", site.url).href, { waitUntil: "networkidle" });
+    await page.goto(new URL("/docs/como-funciona", site.url).href);
+    await expect(page.locator("#site-content h1")).toBeVisible();
     let release!: () => void;
     const held = new Promise<void>((resolve) => { release = resolve; });
     await page.route("**/assets/*.js", async (route) => { await held; await route.continue(); });
