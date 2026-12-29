@@ -10,6 +10,7 @@
   margin: 0;
   color: var(--ink-1);
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-sm);
   font-weight: var(--weight-semi);
   line-height: var(--leading-tight);
@@ -259,6 +260,7 @@
 }
 .donutValue {
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: 34px;
   font-weight: 700;
   letter-spacing: -0.02em;

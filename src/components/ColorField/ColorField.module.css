@@ -3,7 +3,8 @@
   width: 100%;
 }
 
-.hex {
+/* Só o valor digitado é código: a dica abaixo do campo continua na fonte do texto. */
+.hex input {
   font-family: var(--font-mono);
   text-transform: uppercase;
 }

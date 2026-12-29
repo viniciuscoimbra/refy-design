@@ -16,13 +16,25 @@
   gap: 2px;
 }
 
+/* The star path leaves 2.8 of 24 units free on each side. A read-only rating has no tap target
+   to keep, so it pulls the first point onto the text edge and closes the gap between stars. */
+.still {
+  gap: 0;
+  margin-inline-start: calc(var(--rating-star) * -2.8 / 24);
+}
+
 .star {
   display: block;
   width: var(--rating-star);
   height: var(--rating-star);
 }
+/* The empty star needs an edge of 3:1 against the surface (WCAG 1.4.11): the light fill alone
+   disappeared on --surface-2 and in dark mode. */
 .empty {
   fill: var(--surface-container-high, var(--line));
+  stroke: var(--outline);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
 }
 .full {
   fill: var(--weak);

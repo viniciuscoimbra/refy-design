@@ -1,0 +1,430 @@
+/* The container is the wrapper, so the page grid itself can change with the width. */
+.root {
+  container-type: inline-size;
+  min-block-size: 100%;
+}
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+  min-block-size: 100%;
+  padding-block-end: var(--space-10);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+}
+
+/* The search lives on the brand's own blue, edge to edge, in both modes. */
+.band {
+  background: light-dark(var(--primary), var(--primary-container));
+  color: light-dark(var(--on-primary), var(--on-primary-container));
+}
+.bandInner {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--page-margin-phone, var(--space-4)) var(--space-6);
+}
+.brand {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-brand, var(--font-heading));
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-heading);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+.lead {
+  margin: 0 0 var(--space-4);
+  max-inline-size: 60ch;
+  text-wrap: pretty;
+  opacity: 0.86;
+  font-size: var(--text-base);
+}
+
+/* The fields sit in one raised card on the page surface, so they keep their own contrast over
+   the blue. */
+/* On a phone dates and guests share a row, so the first deal shows sooner under the band. */
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--card-radius, var(--radius-lg));
+  background: var(--surface);
+  box-shadow: var(--shadow-md, 0 8px 24px rgb(0 0 0 / 0.12));
+  color: var(--ink-1);
+}
+.where {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+/* Dates and guests open pickers, so they are buttons dressed as the fields beside them, with the
+   same label and box tokens as Input. */
+.pick {
+  display: grid;
+  gap: var(--field-label-gap, 6px);
+  min-inline-size: 0;
+}
+.pickLabel {
+  color: var(--ink-3);
+  font-family: var(--field-label-font, var(--font-mono));
+  font-size: var(--field-label-size, var(--text-eyebrow));
+  font-weight: var(--field-label-weight, var(--weight-medium));
+  line-height: var(--leading-snug);
+  text-transform: var(--field-label-transform, uppercase);
+  letter-spacing: var(--field-label-tracking, 0.14em);
+}
+.pickBox {
+  block-size: var(--field-height, 38px);
+  padding: 0 var(--field-padding-inline, 12px);
+  overflow: hidden;
+  border: var(--field-border-width, 1px) solid var(--field-border, var(--outline));
+  border-radius: var(--field-radius, var(--radius-default));
+  background: var(--field-background, var(--surface));
+  color: var(--ink-1);
+  font-family: var(--field-font-family, var(--font-body));
+  font-size: var(--field-font-size, var(--text-sm));
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pickBox:hover {
+  border-color: var(--line-strong, var(--outline));
+}
+.pickBox:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--primary));
+  outline-offset: 2px;
+}
+.go {
+  grid-column: 1 / -1;
+  min-block-size: var(--field-height, 38px);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  padding-inline: var(--page-margin-phone, var(--space-4));
+}
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-heading);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+}
+.sectionNote {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.recent {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  max-inline-size: 520px;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius, var(--radius-lg));
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.recent:hover {
+  border-color: var(--line-strong);
+}
+.recent:focus-visible,
+.place:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--primary));
+  outline-offset: 2px;
+}
+/* The last search shows where, not a stay's photo: the same photo already leads the offers below. */
+.recentIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: calc(var(--card-radius, var(--radius-lg)) - 6px);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+.recentIcon svg {
+  inline-size: 28px;
+  block-size: 28px;
+}
+.recentText {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.recentText span {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.recentGo {
+  display: grid;
+  padding-inline: var(--space-2);
+  color: var(--ink-2);
+}
+.recentGo svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.stays {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* On phones a stay is one row, photo beside the facts, the way booking lists read. */
+.stay {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius, var(--radius-lg));
+  background: var(--surface);
+}
+.stayPhoto {
+  position: relative;
+}
+.stayPhoto img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 148px;
+  object-fit: cover;
+  border-radius: calc(var(--card-radius, var(--radius-lg)) - 6px);
+}
+.save {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline-end: var(--space-1);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  --button-ghost-foreground: var(--ink-1);
+}
+.save[data-on] svg {
+  fill: var(--critical, var(--primary));
+  stroke: var(--critical, var(--primary));
+}
+.stayBody {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  padding-block: var(--space-1);
+}
+.stayName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--weight-heading);
+  line-height: 1.25;
+}
+.stayPlace {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+}
+/* Five-point score with a star: the number reads first, the count of reviews beside it. */
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+}
+.star {
+  inline-size: 16px;
+  block-size: 16px;
+  fill: currentColor;
+  stroke: none;
+}
+.reviews {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+.cancel {
+  margin: 0;
+  color: var(--good-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-1) 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.price strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+}
+.was {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.per {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+.places {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.place {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--card-radius, var(--radius-lg));
+  background: var(--surface-container);
+  color: #fff;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.place img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+/* The wash stays dark through the whole text block, not only at the edge: a white beach under the
+   name measured 1.6:1 with a plain fade. */
+.placeText {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-8) var(--space-4) var(--space-4);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.68), rgb(0 0 0 / 0.62) 65%, transparent);
+}
+.placeText strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-heading);
+}
+.placeText span {
+  font-size: var(--text-sm);
+}
+
+@container (min-width: 640px) {
+  .bandInner,
+  .section {
+    padding-inline: var(--page-margin, var(--space-6));
+  }
+  .stays {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1000px) {
+  .bandInner,
+  .section {
+    box-sizing: content-box;
+    max-inline-size: 1280px;
+    margin-inline: auto;
+    inline-size: calc(100% - 2 * var(--page-margin, var(--space-6)));
+    padding-inline: 0;
+  }
+  .bandInner {
+    padding-block: var(--space-5) var(--space-10);
+  }
+  .title {
+    font-size: var(--text-display, var(--text-h1));
+  }
+  /* The search becomes one bar: place, dates, guests and the button side by side. */
+  .search {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .where,
+  .go {
+    grid-column: auto;
+  }
+  .go {
+    min-inline-size: 140px;
+  }
+  /* On a computer each stay is a card with the photo on top. */
+  .stays {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  /* Cards in a row share one height; the spare room goes to the text, not into the photo. */
+  .stay {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 0;
+    overflow: hidden;
+  }
+  /* Every photo gets the same frame, so the titles below line up across the row. */
+  .stayPhoto img {
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    min-block-size: 0;
+    border-radius: 0;
+  }
+  .save {
+    inset-block-start: var(--space-2);
+    inset-inline-end: var(--space-2);
+  }
+  /* The price sits on the card's floor, so a two-line name or a missing cancellation line
+     does not push one price below its neighbours. */
+  .stayBody {
+    grid-template-rows: auto auto auto auto 1fr;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+  .price {
+    grid-row: -2;
+    align-self: end;
+  }
+  .place img {
+    aspect-ratio: 21 / 9;
+  }
+}

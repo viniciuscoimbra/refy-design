@@ -105,3 +105,20 @@
 }
 .floating:hover:not(:disabled) { background: var(--icon-button-floating-background-hover, var(--surface)); }
 .floating:not(:disabled):active { background: color-mix(in srgb, var(--ink-1) 10%, var(--surface)); }
+
+/* Com dedo, a área de toque chega a 44 px sem mudar o desenho (WCAG 2.5.5). O :where deixa o
+   position de quem usa o botão (absoluto sobre uma foto, por exemplo) valer por cima deste. */
+@media (pointer: coarse) {
+  :where(.iconbtn) {
+    position: relative;
+  }
+  .iconbtn::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    inline-size: max(100%, 44px);
+    block-size: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}

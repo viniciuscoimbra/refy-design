@@ -6,6 +6,64 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.44.0] - 2026-12-28
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
+
+### Adicionado
+
+- Templates de banco: Fatura do cartão (`card-bill-01`), o valor da fatura em destaque com o fechamento e o vencimento, botões redondos para pagar, ver os dados e bloquear o cartão, o cartão desenhado com o limite usado e a fatura dividida por categoria, cada categoria abrindo as compras dela; pagar abre um painel com o total ou o mínimo, com os juros escritos. Investimentos (`investments-01`), o total investido com o ganho do período, o gráfico de 1 mês, 6 meses, 12 meses ou tudo, a divisão por tipo de investimento e cada investimento com o valor e o ganho; investir abre um painel com o destino e o valor, limitado ao saldo da conta.
+- Templates de delivery: Avaliar pedido (`order-rating-01`), estrelas para a comida com uma palavra para cada nota, motivos que trocam de lado em quatro estrelas, gostei ou não gostei em cada item com a foto, o entregador avaliado à parte porque a loja não escolhe quem entrega, uma observação opcional para a loja e o pedido ao lado com itens, taxa e total.
+- Templates de viagem: Anúncio da estadia (`stay-01`), fotos com a principal maior, o que a casa tem, a anfitriã, as datas num calendário de dois meses com as noites ocupadas fechadas, os hóspedes até o limite da casa e o preço aberto em noites, limpeza e serviço, com Reservar confirmando na hora; e Minhas viagens (`trips-01`), viagens próximas e passadas, a próxima em destaque com o que acontece em cada dia, a cancelada com o reembolso e a nota pedida só da estadia que não tem.
+- Template de trabalho: Ficha do cliente (`customer-01`), a pessoa com cargo, empresa e etapa do negócio, três números para o negócio aberto, o que já pagou e o último contato, contato e empresa ao lado, e o histórico em Atividade, Negócios e Notas, onde a nota salva entra no topo da atividade e é anunciada.
+- O Card lê `--card-backdrop`: um tema pode deixar os cartões foscos com `backdrop-filter`. O Glass usa isso, e um aparelho sem placa de vídeo vê painéis foscos em vez de brancos e opacos.
+- Templates dos temas Terracotta e Cobalt: Início da loja (`store-home-01`), uma loja de objetos feitos à mão com cinco categorias em fotos redondas, as peças novas da semana com quem fez cada uma e as promessas de entrega numa faixa; e Início da viagem (`travel-home-01`), a busca numa faixa azul, estadias com nota em estrela de 0 a 5, o preço antigo riscado e o cancelamento grátis, e dois destinos em fotos grandes.
+- Sete temas novos: Reserve (banco), Pace (esporte), Nocturne (música), Onyx (ferramenta de equipe), Recess (ensino), Newsprint (editorial) e Roast (café). Cada um é um arquivo em `src/themes`, com modo claro e escuro, fontes próprias e contraste conferido como os outros. As fontes (Plus Jakarta Sans, Figtree, Nunito, Nunito Sans, Playfair Display, Work Sans, Lora, Barlow e Barlow Condensed) vão hospedadas no pacote, sob a SIL Open Font License.
+- Templates que mostram cada tema novo no seu melhor: Conta (`account-home-01`), Semana da prova (`race-01`), Álbum (`album-01`), Minhas tarefas (`issues-01`), Exercício de lição (`lesson-01`), Capa de revista (`front-01`) e Início do café (`cafe-home-01`).
+- Galeria de temas no site em /temas, /en/themes e /es/temas: cada tema na sua tela, no modo original, claro ou escuro, com prévia no celular e um botão que baixa o arquivo do tema.
+- Uma página para cada tema em /temas/<nome> (/en/themes/<nome>, /es/temas/<nome>): o nome do tema, uma trilha de volta à galeria, a tela no computador e no celular lado a lado, o botão Baixar tema, um link que abre o tema no editor, os componentes da tela por átomo, molécula e organismo com link para a ficha de cada um, mais quatro telas do mesmo ramo já com o tema, e o tema anterior e o próximo. Cada cartão da galeria abre a página dele, e a seção de temas da home leva à galeria.
+
+### Alterado
+
+- Templates de educação refeitos como escola on-line, todos do mesmo curso de cerâmica com fotos reais: Meus cursos (`course-01`), a aula onde você parou em destaque com o progresso, os cursos em andamento e o catálogo por tema; Página do curso (`modules-01`), a capa com a apresentação, a nota, o que vai aprender, o conteúdo por módulo e a professora, com o preço e Comprar num cartão fixo ao lado na tela larga e no rodapé no celular; Área do aluno (`video-lesson-01`), o vídeo grande com os módulos e as aulas ao lado, a aula atual marcada, Concluir para ir à próxima e os materiais; e Teste do módulo (`quiz-01`), uma pergunta do curso por vez com a foto do passo e o porquê da resposta. A trilha de lições, com bolas e sem caminho desenhado entre elas, saiu da vitrine.
+- O menu do app de banco ganha Investir, comum aos templates de conta, Pix, fatura do cartão e investimentos.
+- Terracotta e Cobalt usam fotos próprias: as ofertas do Cobalt mostram uma cabana, um quarto de hotel, uma varanda sobre o mar e um loft de tijolo, e a página de produto mostra a luminária acesa numa sala. No celular, a quinta categoria aparece na borda, datas e hóspedes dividem a linha e a primeira oferta vem logo abaixo da busca.
+- No início da loja do Terracotta, Pôr na sacola fica na base de todo cartão, o coração de salvar sobre a foto volta a 32 px no Terracotta e no Cobalt, e a cerâmica, a manta de tricô e o caderno usam fotos com ambiente em vez de fundo branco.
+- Nocturne e Onyx usam tons de fundo próprios, o Onyx chama as iterações de Sprints e a tela do álbum tira o selo de faixa explícita. No celular, a prévia do Nocturne na galeria vai até a primeira faixa.
+- O Onyx marca o andamento com um ponto e a prioridade como P1 a P3, e o campo de busca deixa de mostrar o atalho de teclado. No celular, os contadores do perfil ficam numa linha própria, abaixo da foto e do nome.
+- Nocturne, Onyx, Roast e Recess usam cores próprias: nenhum repete o hex exato de uma marca conhecida. O Recess agora é laranja.
+- Terracotta e Cobalt leem texto a 13, 15, 16 e 18 px e deixam botões e campos com 44 px; títulos de seção ficam com entrelinha 1,15. O Terracotta tem seis fotos novas e o Cobalt mantém a faixa azul no modo escuro.
+- O Início da cafeteria mostra um cartão de selos até o próximo café grátis, o Exercício da lição conta o exercício (6/10) em vez de vidas, e o cartão de aluguel do painel do Glass mostra a tendência com o período.
+- A barra lateral do tema refy tem 224 px, e os rótulos da navegação e o nome da conta não são cortados.
+- Terracotta e Cobalt escrevem os rótulos de campo e os detalhes da interface na fonte do corpo, sem maiúsculas, e os campos do Cobalt têm 44 px de altura. Os dois temas voltam à galeria, cada um na sua tela.
+- O Glass põe manchas suaves de cor atrás de todos os cartões da tela de dados em bento, e o fosco mostra cor em vez de ler como branco. Os templates leem o fundo em `--bento-backdrop`.
+- Os cartões da galeria abrem o tema de qualquer ponto, com uma parada de Tab cada, e a caixa da prévia já nasce na altura final. O seletor de modo diz Do tema em vez de Original. Na galeria e na página de cada tema, o seletor Claro e Escuro tem 44 px de altura no celular, e a prévia do tema refy mostra três números em vez de um.
+- O editor de temas passou para /temas/criar (/en/themes/create, /es/temas/crear); o botão Criar tema da galeria abre ele.
+- O editor de temas tem o título Editor de tema, diz qual tema está aberto e mostra uma trilha de volta à galeria ou ao tema de onde se chegou.
+- Os temas Vidro, Terracota e Cobalto aparecem como Glass, Terracotta e Cobalt em todos os idiomas. Ids e nomes de arquivo continuam os mesmos.
+
+### Corrigido
+
+- Os gráficos leem a largura real antes da primeira pintura. Até então o mapa era enquadrado nos 520 px de partida, e os marcadores do `DeliveryTracker` apareciam por um instante fora do lugar.
+- O `refy_translate` não oferece mais um template para uma página só porque as duas têm a barra presa embaixo: o `StickyFooter` conta como moldura, como o cabeçalho e o rodapé. A página de venda de um curso cobria uma landing de bem-estar só por ter um `Accordion` e uma barra embaixo. Um template só vira ponto de partida com três peças em comum além da moldura.
+- `Segmented` traz para a vista a opção escolhida pelas setas quando o grupo rola de lado, em tela estreita ou com zoom alto. A opção ganhava o foco fora da área visível, e o anel de foco não aparecia.
+- `NavigationMenu` com `href` e `onNavigate` deixa Ctrl, Cmd, Shift e o botão do meio abrirem o link em outra aba. O clique ia sempre para `onNavigate`, e o item não abria em aba nova.
+- O `Calendar` mantém um dia alcançável pelo teclado depois de trocar o mês pelas setas do cabeçalho. O dia ativo ficava no mês que saiu da vista, e o Tab pulava o calendário.
+- O `ActivityItem` com autor começa a descrição e os detalhes onde o nome começa, depois da foto. Eles começavam sob a foto, uma coluna à esquerda do nome e da hora.
+- No modo escuro a cor de aviso (`--weak`) é âmbar, como no claro e no editorial. Ela apontava para `--tertiary-container`, um salmão que lia como erro: as estrelas do `Rating`, o `ProgressBar` de aviso, o `Callout` de aviso, o `StatusDot` e os gráficos pintavam o aviso com a cor de uma falha.
+- O `Rating` só de leitura põe a primeira estrela na margem do texto e deixa as estrelas juntas. Cada estrela guardava a folga do desenho, então a fileira começava uns 2 px para dentro e as estrelas ficavam a 5 px uma da outra. A nota agora mostra até duas casas: 4,95 aparecia como 5. A estrela vazia tem contorno de pelo menos 3:1 e não some mais em superfície tingida nem no modo escuro.
+- A legenda sobre a foto no `ImageGallery` `featured` é texto claro num véu escuro nos dois modos. No modo escuro o véu ficava claro e o texto escuro, e a legenda não se lia sobre a foto.
+- ImageGallery: no layout em destaque com duas fotos, a segunda ocupa a altura toda ao lado da primeira, sem deixar uma célula vazia.
+- O início do café termina onde o conteúdo termina: o botão flutuante da sacola não cria mais linhas vazias abaixo do cardápio.
+- Com ponteiro grosso, o Button tem 44 px de altura em todo tamanho, o IconButton ganha uma área de toque invisível de 44 px sem mudar o desenho, e a área de toque do ordenar da Table chega a 44 px.
+- O início do café não repete foto: a faixa do chá e o café coado têm fotos próprias, com fundo escuro.
+- As opções do Segmented têm 44 px de altura com ponteiro grosso, então cada uma é um alvo de toque inteiro no celular e no tablet; com mouse, vale a altura do tema.
+- A dica abaixo do ColorField sai na fonte do texto. Ela pegava as maiúsculas monoespaçadas do valor hexadecimal.
+- O `Video` escreve a legenda sobre a capa em texto claro num véu escuro nos dois modos, na fonte da página. No escuro o véu clareava, e o botão de tocar usava a fonte do navegador.
+- O `EntityCard` põe o preço no pé do corpo com a nota embaixo, e preços e botões se alinham numa fileira. Foto em pé não estica mais a caixa da foto além de 4:3.
+- No celular o `StickyFooter` começa na margem de página do tema, e o `Calendar` pode encolher até a largura da tela dentro de uma grade. Os dois empurravam a página para o lado a 320 px.
+- O `Accordion` `plain` pequeno mantém os títulos na margem da coluna. Eles ficavam 12 px para dentro.
+
 ## [1.43.0] - 2026-12-28
 
 Mobile: `@refy-design/mobile` vai a 1.27.0, com os consertos do `Combobox`, do `Drawer` e do `Avatar`.

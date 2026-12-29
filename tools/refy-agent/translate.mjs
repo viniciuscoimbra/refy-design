@@ -375,7 +375,9 @@ function treeOf(regions, template) {
 }
 
 // Moldura (cabeçalho, menu, seção, botão) aparece em quase toda tela; não prova que um template serve.
-const FRAME = new Set(["AppShell", "Sidebar", "Topbar", "SiteHeader", "SiteFooter", "Section", "SectionHeader", "Button", "PageHeader", "Card", "Callout", "Skeleton", "Toast"]);
+// StickyFooter também: é a barra de ação presa embaixo (aviso de cookies, Comprar), e com ela a página
+// de venda de um curso passava a "cobrir" uma landing só por dividir o Accordion (12/2026).
+const FRAME = new Set(["AppShell", "Sidebar", "Topbar", "SiteHeader", "SiteFooter", "Section", "SectionHeader", "Button", "PageHeader", "Card", "Callout", "Skeleton", "Toast", "StickyFooter"]);
 function withCoverage(templates, families) {
   const wanted = new Set(families.filter((f) => !FRAME.has(f)));
   return templates.map((t) => {
@@ -415,7 +417,9 @@ export function translateHtml(html, index, { url } = {}) {
   const templates = withCoverage(searchTemplates(index, query, { families: families.filter((f) => !FRAME.has(f)), limit: 5 }), families)
     .filter((t) => t.coverage >= 0.34)
     .slice(0, 3);
-  const best = templates.find((t) => t.coverage >= 0.5);
+  // Ponto de partida pede três peças em comum além da moldura: com duas (Rating e Accordion), a página de
+  // venda de um curso virava o começo da página de uma academia.
+  const best = templates.find((t) => t.coverage >= 0.5 && t.sharedFamilies.length >= 3);
   if (!templates.some((t) => t.coverage >= 0.34)) notes.push("No refy template covers this page as a whole: compose it region by region as below.");
   return result({ source: { url: url ?? null, title: title || null, context, blocks: blocks.length }, regions, templates, best, notes });
 }
@@ -490,7 +494,10 @@ export function translateDescription(description, index) {
     const headTerm = found.terms.map((t) => t.from).find((w) => !numeral.test(w));
     // Template por região exige o título casando: "abre o detalhe de cada carro" casava o template de
     // prioridades pelas palavras da descrição dele, e "download nas lojas" o de loja.
-    if (template?.titleHit && (!headTerm || [...(template.matched ?? [])].some((m) => normalize(m) === headTerm)) && (template.score >= 8 || (template.score >= 5 && (!top || top.score < template.score))))
+    // Num site, uma parte do meio é seção da página: tela de app com moldura própria (Topbar, AppShell,
+    // Sidebar) não cabe ali. "cursos" num site de escola é a vitrine dos cursos, não a área do aluno.
+    const appScreen = context === "site" && (template?.families ?? []).some((f) => /^(Topbar|AppShell|Sidebar)$/.test(f));
+    if (template?.titleHit && !appScreen && (!headTerm || [...(template.matched ?? [])].some((m) => normalize(m) === headTerm)) && (template.score >= 8 || (template.score >= 5 && (!top || top.score < template.score))))
       return { region: fragment, basis: "template", refy: template.families, decision: "template", template: template.id, reason: `Template "${template.title}" covers this as a whole screen. Read it with refy_template and adapt.`, alternatives: found.results.map((r) => r.id) };
     if (!top || top.score < 3)
       return { region: fragment, basis: "search", refy: top ? [top.id] : [], decision: "missing", reason: top ? `Nothing in refy matches this clearly; ${top.id} is the closest. Describe the need in other words (what the person does there) before calling it missing.` : "Nothing in refy matches this. Describe what the person does there in other words and search again; until then, compose it from Section, Card and Button.", gap: fragment };
@@ -638,11 +645,14 @@ function describeOption(option, others, index) {
   }
   return own ? { en: own.description, pt: own.locales?.pt?.description ?? own.description, es: own.locales?.es?.description ?? own.description } : { en: option, pt: option, es: option };
 }
+// Ficha cujo endereço não sai da regra de maiúsculas (src/pages/RefySitePage/SiteCatalog.tsx: familySlug).
+const FAMILY_SLUGS = { QRCode: "qr-code", Matrix2x2: "matrix-2x2" };
 // Prévia viva no site: a página do template ou a ficha do componente, onde a peça aparece funcionando.
 function previewOf(option, index) {
   const template = (index.templates?.entries ?? []).find((e) => e.template.id === option)?.template;
-  if (template) return template.url ?? `https://refy.design/templates/${option}`;
-  return `https://refy.design/componentes/${option.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
+  // A url do catálogo já traz o slug do template; sem ela, a lista, nunca o id (o endereço com id é 301).
+  if (template) return template.url ?? "https://refy.design/templates";
+  return `https://refy.design/componentes/${FAMILY_SLUGS[option] ?? option.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
 }
 export function questionFor(region, options, index) {
   if (!options?.length) return { kind: "open", ask: Object.fromEntries(Object.entries(ASK.open).map(([l, f]) => [l, f(region)])), how: "Ask in the person's own language. Then call refy_translate again with their answer added to the description of this part." };

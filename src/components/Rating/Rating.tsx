@@ -60,7 +60,8 @@ export function Rating({
   const value = clamp(valueProp ?? inner, max);
   const stars = Array.from({ length: max }, (_, i) => i + 1);
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  // Two decimals at most: with one, 4.95 showed as 5, a better rating than the one given.
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const shownValue = showValue ?? readOnly;
   const labelId = useId();
   // Rótulo visível em cima das estrelas: o mesmo texto que nomeia a nota para o leitor de tela.
@@ -87,7 +88,7 @@ export function Rating({
         className={cn(styles.rating, styles[size], outer.className)}
         {...(showLabel ? {} : rest)}
       >
-        <span className={styles.stars}>
+        <span className={cn(styles.stars, styles.still)}>
           {stars.map((n) => <Star key={n} fill={clamp(value - (n - 1), 1)} />)}
         </span>
         <span aria-hidden="true" className={styles.meta}>{extra}</span>

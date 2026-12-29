@@ -10,7 +10,7 @@
 }
 .title {
   margin: 0;
-  font: var(--weight-semi) var(--text-lg, 18px)/1.4 var(--font-heading);
+  font: var(--weight-heading) var(--text-lg, 18px)/1.4 var(--font-heading);
 }
 .body {
   display: flex;

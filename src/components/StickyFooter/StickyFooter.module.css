@@ -38,3 +38,12 @@
   gap: var(--space-2);
   flex-shrink: 0;
 }
+
+/* On a phone the bar starts at the page margin of the theme, like the content above it, and the gap
+   tightens so a quantity and a priced button fit side by side at 320 px. */
+@media (max-width: 480px) {
+  .footer {
+    gap: var(--space-2);
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+}

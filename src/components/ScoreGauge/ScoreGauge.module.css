@@ -55,6 +55,7 @@
 
 .value {
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-tight);

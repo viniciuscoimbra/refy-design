@@ -99,7 +99,8 @@ for (const theme of ["refy-site"])
               { message: `${id} sem rolagem lateral em 375 px` },
             )
             .toBe(true);
-          await expect(block).toContainText("375 px");
+          // A legenda deixou de dizer a largura (vitrine das categorias, 1.44.0); a largura real fica no iframe acima.
+          await expect(block).toContainText("prévia interativa");
           await width(page, "Tablet");
           await expect
             .poll(() =>
@@ -110,6 +111,14 @@ for (const theme of ["refy-site"])
             .toBe(768);
           await block
             .getByRole("radio", { name: "Código", exact: true })
+            .click();
+          // O código abre no arquivo da tela; page.tsx é o que a pessoa cola na rota.
+          await expect(block.locator("pre code")).not.toContainText(
+            "export default function Page",
+          );
+          await block
+            .getByRole("navigation", { name: `Arquivos ${id}` })
+            .getByRole("button", { name: "page.tsx", exact: true })
             .click();
           await expect(block.locator("pre code")).toContainText(
             "export default function Page",

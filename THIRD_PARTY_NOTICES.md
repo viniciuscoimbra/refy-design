@@ -26,6 +26,20 @@ Arquivos WOFF2 latinos e OFL obtidos em 22/10/2026 pela API CSS de Google Fonts 
 | DM Sans | [Google Fonts / DM](https://github.com/googlefonts/dm-fonts) | `dmsans-OFL.txt` |
 | Geist Mono | [Vercel](https://vercel.com/font) | `geistmono-OFL.txt` |
 
+## Fontes dos temas
+
+Arquivos WOFF2 latinos e OFL obtidos em 28/12/2026 dos pacotes Fontsource no npm (`@fontsource-variable/*` 6.0 e `@fontsource/barlow*` 6.0.1). As fontes não são modificadas. Barlow e Barlow Condensed têm pesos estáticos; as demais são variáveis.
+
+| Família | Origem e informações | Licença no pacote |
+|---|---|---|
+| Plus Jakarta Sans | [Tokotype](https://github.com/tokotype/PlusJakartaSans) | `plus-jakarta-sans-OFL.txt` |
+| Figtree | [Erik Kennedy](https://github.com/erikdkennedy/figtree) | `figtree-OFL.txt` |
+| Nunito e Nunito Sans | [Google Fonts](https://github.com/googlefonts/nunito) | `nunito-OFL.txt`, `nunito-sans-OFL.txt` |
+| Playfair Display | [Claus Eggers Sørensen](https://github.com/clauseggers/Playfair) | `playfair-display-OFL.txt` |
+| Work Sans | [Wei Huang](https://github.com/weiweihuanghuang/Work-Sans) | `work-sans-OFL.txt` |
+| Lora | [Cyreal](https://github.com/cyrealtype/Lora-Cyrillic) | `lora-OFL.txt` |
+| Barlow e Barlow Condensed | [Jeremy Tribby](https://github.com/jpt/barlow) | `barlow-OFL.txt`, `barlow-condensed-OFL.txt` |
+
 ## PrismJS 1.30.0 — licença redistribuída
 
 ```text

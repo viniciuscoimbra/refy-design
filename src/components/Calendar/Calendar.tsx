@@ -122,6 +122,10 @@ export function Calendar({
     (cells.find((cell) => !cell.classList.contains(styles.outside)) ?? cells[0])?.focus();
   }, [focused]);
 
+  // Trocar o mês pelos botões não move o dia ativo: se ele saiu da vista, o Tab entra pelo dia
+  // escolhido (quando está à vista) ou pelo dia 1, para o calendário nunca ficar sem dia focável.
+  const inView = (d: Date) => d >= view && d < addMonths(view, numberOfMonths);
+  const tabDay = inView(focused) ? focused : anchor && inView(anchor) ? anchor : view;
   const today = startOfDay(new Date());
   const minD = min ? startOfDay(min) : null;
   const maxD = max ? startOfDay(max) : null;
@@ -266,7 +270,7 @@ export function Calendar({
             const disabled = outOfRange(d);
             const off = !disabled && isOff(d);
             const isToday = sameDay(d, today);
-            const isFocused = sameDay(d, focused);
+            const isFocused = sameDay(d, tabDay);
             const { isSel, isStart, isEnd, inBand } = dayState(d);
             const info = dayInfo && !outside ? dayInfo(d) : undefined;
             return (

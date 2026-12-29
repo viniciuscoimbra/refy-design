@@ -5,7 +5,7 @@
   "fonts": "legible",
   "featured": 1,
   "tokens": {
-    "--sidebar-width-expanded": "168px",
+    "--sidebar-width-expanded": "224px",
     "--app-shell-body-padding": "8px 20px",
     "--table-cell-padding": "6px 10px",
     "--table-heading-padding": "6px 10px",

@@ -50,9 +50,10 @@
 }
 .title {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-h2);
-  font-weight: var(--weight-semi);
+  font-weight: var(--weight-heading);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -65,9 +66,10 @@
 }
 .activityTitle {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-md);
-  font-weight: var(--weight-semi);
+  font-weight: var(--weight-heading);
 }
 .side {
   grid-area: side;

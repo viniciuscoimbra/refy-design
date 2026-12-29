@@ -64,6 +64,7 @@
 /* ===== Cabeçalho de preço ===== */
 .name {
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h5);
   font-weight: var(--weight-semi);
   letter-spacing: -0.015em;
@@ -84,6 +85,7 @@
 }
 .price {
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h3);
   font-weight: var(--weight-semi);
   letter-spacing: -0.025em;

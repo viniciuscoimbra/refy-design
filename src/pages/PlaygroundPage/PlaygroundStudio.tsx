@@ -1,5 +1,6 @@
 import { tr } from "../RefySitePage/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
+import "../../stories/allSkins";
 import { Button, CodeBlock, Drawer, Input, Segmented, Select, SettingsSubnav, Switch, ThemeProvider } from "../../index";
 import type { RefyTheme, ThemeMode } from "../../lib/ThemeProvider";
 import type { FontSet } from "../../lib/fontSets";
@@ -16,6 +17,7 @@ import { typographyNames, typographyTheme } from "./typographySample";
 import { hasStory, jsxSample, loadComponentTokens, loadExampleCode, loadStudioSource, plainArgs } from "./studioSources";
 import type { StudioControl } from "./studioSources";
 import styles from "./PlaygroundStudio.module.css";
+import "../../stories/allSkins";
 
 /**
  * The Playground: one component working in a real viewport, a compact picker, and a panel that

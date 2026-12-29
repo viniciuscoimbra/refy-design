@@ -15,6 +15,7 @@
   border-bottom: 1px solid var(--line-soft);
   color: var(--ink-1);
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-sm);
   font-weight: var(--weight-semi);
 }
@@ -59,6 +60,7 @@
 .dayNumber {
   color: var(--ink-1);
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h4);
   font-weight: var(--weight-semi);
   font-variant-numeric: tabular-nums;

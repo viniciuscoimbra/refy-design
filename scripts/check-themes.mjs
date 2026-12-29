@@ -72,3 +72,11 @@ for (const file of files) {
     }
   }
 }
+
+// A home lê a posição no seletor só dos temas listados em src/stories/skins.ts; um tema com
+// `featured` fora daquela lista sumiria do seletor sem aviso.
+const skinsSource = readFileSync("src/stories/skins.ts", "utf8");
+for (const file of files) {
+  const theme = JSON.parse(readFileSync(`src/themes/${file}`, "utf8"));
+  if (theme.featured) assert(skinsSource.includes(`"../themes/${file}"`), `${file}: tema do seletor da home fora da lista featuredById de src/stories/skins.ts`);
+}

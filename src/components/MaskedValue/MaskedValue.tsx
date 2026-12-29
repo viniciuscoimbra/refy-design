@@ -32,6 +32,19 @@ export function useMaskedValueGroup() {
   return useContext(GroupContext);
 }
 
+/** Põe o símbolo da moeda num span próprio, sem mudar o texto: o tema pode reduzi-lo e afastá-lo. */
+function withSymbol(text: string, symbol?: string) {
+  const at = symbol ? text.indexOf(symbol) : -1;
+  if (!symbol || at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className={styles.symbol}>{symbol}</span>
+      {text.slice(at + symbol.length)}
+    </>
+  );
+}
+
 function EyeButton({ name, visible, onToggle, size }: { name: string; visible: boolean; onToggle: () => void; size: MaskedValueSize }) {
   return (
     <button type="button" className={cn(styles.eye, styles[`eye-${size}`])} aria-label={name} aria-pressed={visible} onClick={onToggle}>
@@ -109,16 +122,16 @@ const MaskedValueScoped = forwardRef<HTMLSpanElement, MaskedValueProps>(function
     <span ref={ref} className={cn(styles.root, styles[size], className)} data-visible={visible || undefined} {...rest}>
       <span className={styles.stack}>
         {visible ? (
-          <span className={styles.text}>{formatted.text}</span>
+          <span className={styles.text}>{withSymbol(formatted.text, formatted.symbol)}</span>
         ) : (
           <>
-            <span className={styles.text} aria-hidden="true" data-mask="">{formatted.mask}</span>
+            <span className={styles.text} aria-hidden="true" data-mask="">{withSymbol(formatted.mask, formatted.symbol)}</span>
             <span className={styles.srOnly}>{m.hidden}</span>
           </>
         )}
         {/* Reservam a largura do maior dos dois estados; nenhuma carrega o valor. */}
-        <span className={styles.ghost} aria-hidden="true">{formatted.ghost}</span>
-        <span className={styles.ghost} aria-hidden="true">{formatted.mask}</span>
+        <span className={styles.ghost} aria-hidden="true">{withSymbol(formatted.ghost, formatted.symbol)}</span>
+        <span className={styles.ghost} aria-hidden="true">{withSymbol(formatted.mask, formatted.symbol)}</span>
       </span>
       {showToggle && <EyeButton name={m.show(label)} visible={visible} onToggle={flip} size={size} />}
       {copyable && (

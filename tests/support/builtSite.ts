@@ -9,7 +9,7 @@ import type { PreviewServer } from "vite";
  */
 export const siteDist = resolve(process.env.REFY_SITE_DIST ?? "dist-site");
 
-export async function serveBuiltSite(): Promise<{ url: string; close: () => Promise<void> }> {
+export async function serveBuiltSite(options: { immutableAssets?: boolean } = {}): Promise<{ url: string; close: () => Promise<void> }> {
   if (!existsSync(resolve(siteDist, "index.html"))) throw new Error(`Falta ${siteDist}/index.html: rode npm run build:site antes.`);
   const server: PreviewServer = await preview({
     configFile: false,
@@ -18,6 +18,17 @@ export async function serveBuiltSite(): Promise<{ url: string; close: () => Prom
     appType: "spa",
     build: { outDir: siteDist },
     preview: { host: "127.0.0.1", port: 0 },
+    // Como no ar (_headers): /assets/* com cache imutável, e a recarga lê do cache sem perguntar ao
+    // servidor. Sem isso a recarga revalida cada pedaço e a ordem de chegada é sempre a da rede.
+    plugins: options.immutableAssets ? [{
+      name: "refy-immutable-assets",
+      configurePreviewServer(server) {
+        server.middlewares.use((request, response, next) => {
+          if (request.url?.startsWith("/assets/")) response.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          next();
+        });
+      },
+    }] : [],
   });
   const url = server.resolvedUrls?.local[0];
   if (!url) throw new Error("O servidor do site não informou o endereço.");

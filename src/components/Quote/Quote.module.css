@@ -25,6 +25,7 @@
 }
 .pull .text {
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h4);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-heading);

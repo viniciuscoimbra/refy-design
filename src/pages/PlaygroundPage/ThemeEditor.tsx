@@ -1,5 +1,6 @@
 import { currentLocale, htmlLang, tr } from "../RefySitePage/i18n";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import "../../stories/allSkins";
 import type { CSSProperties, RefObject } from "react";
 import {
   Button,
@@ -36,6 +37,7 @@ import foundation from "../../tokens/foundations.tokens.json";
 import { CONTRAST_PAIRS, contrast, contrastIssues, measurePairs, readableText } from "../../../tools/refy-agent/contrast.mjs";
 import { generateTheme } from "../../../tools/refy-agent/theme.mjs";
 import type { ContrastIssue } from "../../../tools/refy-agent/contrast.mjs";
+import "../../stories/allSkins";
 
 const palette = [
   ["--primary", "Ação principal"],

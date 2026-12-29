@@ -168,6 +168,7 @@
 .sidebar > strong {
   display: none;
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
 }
 .sideLinks {
   overflow-y: auto;
@@ -1284,8 +1285,11 @@
 }
 
 /* Landing: one section per argument, each with a live proof. */
+/* minmax(0, 1fr) aqui e no palco: com a coluna automática, o conteúdo mais largo (o Segmented dos
+   cinco temas, 360 px) alargava todas as seções, e a 320 px a home rolava de lado. */
 .landing {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 72px;
   margin: 88px auto 40px;
   max-width: 1416px;
@@ -2061,6 +2065,7 @@
 }
 .stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 .stageHead {
@@ -2070,10 +2075,13 @@
   justify-content: space-between;
   gap: 24px;
 }
+/* Contido na coluna, o Segmented dos temas rola por dentro (overflow do próprio Segmented). */
 .stageControls {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 .stageFrame {
   overflow: hidden;
@@ -2085,7 +2093,7 @@
 .liveTemplate {
   position: relative;
   width: 100%;
-  aspect-ratio: var(--live-width, 1280) / var(--live-height, 800);
+  aspect-ratio: var(--live-width, 1280) / var(--live-shown, var(--live-height, 800));
   overflow: hidden;
   background: var(--surface-2);
 }
@@ -2097,6 +2105,10 @@
   border: 0;
   transform: scale(var(--live-scale, 0));
   transform-origin: 0 0;
+}
+.liveTemplate:has(iframe:focus-visible) {
+  outline: 2px solid var(--focus-ring, var(--primary));
+  outline-offset: 2px;
 }
 .liveTemplate[aria-hidden="true"] iframe {
   pointer-events: none;
@@ -2157,9 +2169,18 @@
   display: grid;
   gap: 12px;
 }
-.templateGrid .liveTemplate {
+.templateThumb {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
   border: 1px solid var(--line);
   border-radius: var(--card-radius, var(--radius-lg));
+  background: var(--surface-2);
+}
+.templateImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+@media (max-width: 760px) {
+  /* No celular a prévia é a tela a 390 px, em 4:3: o topo dela, legível, sem a home crescer uma tela por cartão. */
+  .templateThumb { aspect-ratio: 4 / 3; }
 }
 .templateName {
   color: var(--ink-1);
@@ -2362,3 +2383,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Trilha do editor de tema: diz de onde se chegou e leva de volta à galeria ou ao tema. */
+/* Mesma margem da barra do editor logo abaixo (24px), para trilha e título começarem na mesma linha. */
+/* Novos na home: três cartões com prévia e o link para a lista inteira em /templates. */
+.freshTemplates { display: grid; gap: var(--space-5); justify-items: start; }
+.freshTemplates > ul { width: 100%; }
+.freshTemplates > h3 { margin: 0; }
+/* Link dentro de frase (rodapé): sublinhado, porque a cor sozinha não o separa do texto em volta. */
+.inlineLink { text-decoration: underline; text-underline-offset: 3px; }

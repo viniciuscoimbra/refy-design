@@ -194,7 +194,7 @@ O claro Refy usa fundo branco. Os novos controles de tipografia, forma e medidas
 ## Material vidro
 
 `"material": "glass"` no tema liga o vidro líquido em Button (menos ghost e field),
-Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast e Accordion; sem o campo, ou com `"solid"`, nada muda. O tema Vidro
+Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast e Accordion; sem o campo, ou com `"solid"`, nada muda. O tema Glass
 (`src/themes/vidro.json`) declara o campo e traz cores, raios, alturas e pesos
 medidos no Liquid Glass UI. O motor é o desse projeto (MIT, `src/material/liquidGlass/`),
 baixado por `import()` só quando um tema de vidro monta um desses componentes.
@@ -218,6 +218,10 @@ mudar de tamanho e quando o app chama a função de `useGlassBackdrop()`.
 CodeBlock aceita `language="tsx"`, `ts`, `js`, `json`, `css`, `html` e `bash`. Palavras-chave, strings, números, propriedades, funções, tags e comentários usam os tokens `--code-syntax-*` de claro/escuro. `--code-font-size` permite ajustar o tamanho. A cópia preserva o texto original; `children` e `secret` continuam suportados. Nenhum HTML do snippet é executado.
 
 A mesma configuração chega à documentação, exemplos, menus, modais e drawers. O editor tem uma superfície neutra para preservar sua própria leitura. Native selects também dependem do navegador/SO. Mapas, autenticação, áudio e integrações têm limites identificados nas páginas; os exemplos não executam serviços externos automaticamente.
+
+## Temas prontos e galeria
+
+Cada tema pronto é um arquivo em `src/themes/`, com `label` (o nome exibido, igual em pt, en e es), `tokens` e `modes.light`/`modes.dark`. A galeria do site (`/temas`, `/en/themes`, `/es/temas`) mostra cada um numa tela inteira, no modo em que ele nasceu, e o botão **Usar tema** baixa o JSON para passar ao `ThemeProvider`. O editor fica em `/temas/criar`. As fontes dos temas prontos (Plus Jakarta Sans, Figtree, Nunito, Nunito Sans, Playfair Display, Work Sans, Lora, Barlow e Barlow Condensed) vêm em `fonts.css`, hospedadas no pacote sob a SIL Open Font License. Todo arquivo novo passa por `node scripts/check-themes.mjs`: tokens reconhecidos, contraste AA de texto, estado e marca nos dois modos.
 
 ## Refy Site
 

@@ -19,7 +19,7 @@
 }
 .title {
   margin: 0;
-  font: var(--weight-semi) var(--text-h2) / 1.2 var(--font-heading);
+  font: var(--weight-heading) var(--text-h2) / 1.2 var(--font-heading);
   letter-spacing: var(--tracking-heading);
 }
 /* The group's eye button comes first; it sits in the balance card's corner. Two classes, so the
@@ -103,9 +103,10 @@
 }
 .sectionTitle {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-lg);
-  font-weight: var(--weight-semi);
+  font-weight: var(--weight-heading);
 }
 .categories {
   display: grid;

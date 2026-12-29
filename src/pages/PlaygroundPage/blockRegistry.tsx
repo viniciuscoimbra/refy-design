@@ -73,6 +73,33 @@ import { AccountSetupBlock } from "../../blocks/AccountSetupBlock";
 import accountSetup from "../../blocks/AccountSetupBlock.tsx?raw";
 import accountSetupCSS from "../../blocks/AccountSetupBlock.module.css?raw";
 import { BankBlock } from "../../blocks/BankBlock";
+import { AccountHomeBlock } from "../../blocks/AccountHomeBlock";
+import accountHome from "../../blocks/AccountHomeBlock.tsx?raw";
+import accountHomeCSS from "../../blocks/AccountHomeBlock.module.css?raw";
+import { IssuesBlock } from "../../blocks/IssuesBlock";
+import issuesSrc from "../../blocks/IssuesBlock.tsx?raw";
+import issuesCSS from "../../blocks/IssuesBlock.module.css?raw";
+import { LessonBlock } from "../../blocks/LessonBlock";
+import lessonSrc from "../../blocks/LessonBlock.tsx?raw";
+import lessonCSS from "../../blocks/LessonBlock.module.css?raw";
+import { FrontPageBlock } from "../../blocks/FrontPageBlock";
+import frontPageSrc from "../../blocks/FrontPageBlock.tsx?raw";
+import frontPageCSS from "../../blocks/FrontPageBlock.module.css?raw";
+import { CafeHomeBlock } from "../../blocks/CafeHomeBlock";
+import { StoreHomeBlock } from "../../blocks/StoreHomeBlock";
+import { TravelHomeBlock } from "../../blocks/TravelHomeBlock";
+import travelHomeSrc from "../../blocks/TravelHomeBlock.tsx?raw";
+import travelHomeCSS from "../../blocks/TravelHomeBlock.module.css?raw";
+import storeHomeSrc from "../../blocks/StoreHomeBlock.tsx?raw";
+import storeHomeCSS from "../../blocks/StoreHomeBlock.module.css?raw";
+import cafeHomeSrc from "../../blocks/CafeHomeBlock.tsx?raw";
+import cafeHomeCSS from "../../blocks/CafeHomeBlock.module.css?raw";
+import { AlbumBlock } from "../../blocks/AlbumBlock";
+import album from "../../blocks/AlbumBlock.tsx?raw";
+import albumCSS from "../../blocks/AlbumBlock.module.css?raw";
+import { RaceBlock } from "../../blocks/RaceBlock";
+import race from "../../blocks/RaceBlock.tsx?raw";
+import raceCSS from "../../blocks/RaceBlock.module.css?raw";
 import bank from "../../blocks/BankBlock.tsx?raw";
 import bankCSS from "../../blocks/BankBlock.module.css?raw";
 import bankShell from "../../blocks/BankShell.tsx?raw";
@@ -91,6 +118,12 @@ import pixCSS from "../../blocks/PixBlock.module.css?raw";
 import { PixReceiptBlock } from "../../blocks/PixReceiptBlock";
 import pixReceipt from "../../blocks/PixReceiptBlock.tsx?raw";
 import pixReceiptCSS from "../../blocks/PixReceiptBlock.module.css?raw";
+import { CardBillBlock } from "../../blocks/CardBillBlock";
+import cardBill from "../../blocks/CardBillBlock.tsx?raw";
+import cardBillCSS from "../../blocks/CardBillBlock.module.css?raw";
+import { InvestmentsBlock } from "../../blocks/InvestmentsBlock";
+import investments from "../../blocks/InvestmentsBlock.tsx?raw";
+import investmentsCSS from "../../blocks/InvestmentsBlock.module.css?raw";
 import { ContractBlock } from "../../blocks/ContractBlock";
 import contract from "../../blocks/ContractBlock.tsx?raw";
 import contractCSS from "../../blocks/ContractBlock.module.css?raw";
@@ -148,17 +181,32 @@ import rideTrackingCSS from "../../blocks/RideTrackingBlock.module.css?raw";
 import { RideRatingBlock } from "../../blocks/RideRatingBlock";
 import rideRating from "../../blocks/RideRatingBlock.tsx?raw";
 import rideRatingCSS from "../../blocks/RideRatingBlock.module.css?raw";
+import { OrderRatingBlock } from "../../blocks/OrderRatingBlock";
+import orderRating from "../../blocks/OrderRatingBlock.tsx?raw";
+import orderRatingCSS from "../../blocks/OrderRatingBlock.module.css?raw";
+import { StayBlock } from "../../blocks/StayBlock";
+import stay from "../../blocks/StayBlock.tsx?raw";
+import stayCSS from "../../blocks/StayBlock.module.css?raw";
+import { TripsBlock } from "../../blocks/TripsBlock";
+import trips from "../../blocks/TripsBlock.tsx?raw";
+import tripsCSS from "../../blocks/TripsBlock.module.css?raw";
+import { CustomerBlock } from "../../blocks/CustomerBlock";
+import customer from "../../blocks/CustomerBlock.tsx?raw";
+import customerCSS from "../../blocks/CustomerBlock.module.css?raw";
 import { RideHistoryBlock } from "../../blocks/RideHistoryBlock";
 import rideHistory from "../../blocks/RideHistoryBlock.tsx?raw";
 import rideHistoryCSS from "../../blocks/RideHistoryBlock.module.css?raw";
-import { CourseTrailBlock } from "../../blocks/CourseTrailBlock";
-import courseTrail from "../../blocks/CourseTrailBlock.tsx?raw";
+import { MyCoursesBlock } from "../../blocks/MyCoursesBlock";
+import myCourses from "../../blocks/MyCoursesBlock.tsx?raw";
+import { CoursePageBlock } from "../../blocks/CoursePageBlock";
+import coursePage from "../../blocks/CoursePageBlock.tsx?raw";
+import { ClassroomBlock } from "../../blocks/ClassroomBlock";
+import classroom from "../../blocks/ClassroomBlock.tsx?raw";
+import courseDataTS from "../../blocks/courseData.ts?raw";
+import eLearningCSS from "../../blocks/ELearningBlocks.module.css?raw";
+import schoolBarTSX from "../../blocks/SchoolBar.tsx?raw";
 import { QuizBlock } from "../../blocks/QuizBlock";
 import quiz from "../../blocks/QuizBlock.tsx?raw";
-import { CourseModulesBlock } from "../../blocks/CourseModulesBlock";
-import courseModules from "../../blocks/CourseModulesBlock.tsx?raw";
-import { VideoLessonBlock } from "../../blocks/VideoLessonBlock";
-import videoLesson from "../../blocks/VideoLessonBlock.tsx?raw";
 import educationCSS from "../../blocks/EducationBlocks.module.css?raw";
 import { ProductSearchBlock } from "../../blocks/ProductSearchBlock";
 import productSearch from "../../blocks/ProductSearchBlock.tsx?raw";
@@ -299,7 +347,7 @@ export const blockRegistry = [
     category: "media",
     featured: true,
     description:
-      tr("Capa, faixas que se reordenam e tocador fixo no rodapé, com curtir e volume."),
+      tr("Ouvir uma playlist: reordenar faixas, curtir, ajustar o volume e controlar o tocador fixo no rodapé."),
     composition: "SortableList · Button · IconButton · Slider · Badge",
     ...recipe(PlaylistBlock, "PlaylistBlock", {}, {
       "PlaylistBlock.tsx": playlist,
@@ -312,7 +360,7 @@ export const blockRegistry = [
     category: "discovery",
     featured: true,
     description:
-      tr("Um cartão por vez: arraste para a direita para marcar visita, para a esquerda para passar. As escolhas vão para as listas ao lado."),
+      tr("Escolher imóveis um cartão por vez: arrastar para a direita marca visita, para a esquerda passa."),
     composition: "SwipeDeck · PageHeader · Item · Badge · EmptyState",
     ...recipe(SwipeBlock, "SwipeBlock", {}, {
       "SwipeBlock.tsx": swipe,
@@ -325,7 +373,7 @@ export const blockRegistry = [
     category: "discovery",
     featured: true,
     description:
-      tr("Mapa real de bairros de Belo Horizonte. O raio sugere vizinhos, o toque no mapa decide quem entra, e a lista de imóveis responde na hora."),
+      tr("Buscar imóveis no mapa de bairros: o raio sugere vizinhos, o toque decide quem entra e a lista responde."),
     composition: "GeoAreaPicker · D3Chart (geo) · PropertyCard · Segmented · PageHeader",
     ...recipe(AreaSearchBlock, "AreaSearchBlock", {}, {
       "AreaSearchBlock.tsx": areaSearch,
@@ -338,7 +386,7 @@ export const blockRegistry = [
     title: tr("Roteiro de visitas"),
     category: "discovery",
     description:
-      tr("Cinco visitas do dia no mapa de bairros de Belo Horizonte. Escolher no mapa ou na lista destaca a parada nos dois, e cada visita feita muda a cor do bairro."),
+      tr("Seguir as visitas do dia no mapa: escolher uma parada no mapa ou na lista e marcar cada visita feita."),
     composition: "D3Chart (geo) · Item · Badge · ProgressBar · Segmented · Avatar · EmptyState · PageHeader",
     ...recipe(VisitRouteBlock, "VisitRouteBlock", {}, {
       "VisitRouteBlock.tsx": visitRoute,
@@ -352,7 +400,7 @@ export const blockRegistry = [
     category: "conversation",
     featured: true,
     description:
-      tr("A pessoa pede em texto livre e a lista ao lado responde. O que o assistente entendeu aparece em etiquetas, para corrigir sem recomeçar."),
+      tr("Pedir imóveis em texto livre e corrigir nas etiquetas o que o assistente entendeu, sem recomeçar."),
     composition: "IntentComposer · MessageScroller · Message · PropertyCard · Badge",
     ...recipe(AssistantSearchBlock, "AssistantSearchBlock", {}, {
       "AssistantSearchBlock.tsx": assistant,
@@ -364,7 +412,7 @@ export const blockRegistry = [
     title: tr("Caixa de atendimento"),
     category: "conversation",
     description:
-      tr("Lista de conversas, conversa aberta e resposta no mesmo lugar. Responder, resolver e reabrir funcionam; no celular, lista e conversa viram duas telas."),
+      tr("Atender clientes: abrir uma conversa da lista, responder, resolver e reabrir no mesmo lugar."),
     composition: "Item · Avatar · Badge · Segmented · MessageScroller · Message · IntentComposer · IconButton · EmptyState",
     ...recipe(InboxBlock, "InboxBlock", {}, {
       "InboxBlock.tsx": inbox,
@@ -376,7 +424,7 @@ export const blockRegistry = [
     title: tr("Agendar visita"),
     category: "discovery",
     description:
-      tr("A pessoa marca todos os horários em que pode ir, e o resumo ao lado agrupa por dia antes de enviar."),
+      tr("Marcar todos os horários em que pode visitar o imóvel e revisar o resumo por dia antes de enviar."),
     composition: "VisitSchedulePicker · PropertyMedia · Avatar · Callout · Button",
     ...recipe(VisitBlock, "VisitBlock", {}, {
       "VisitBlock.tsx": visit,
@@ -389,7 +437,7 @@ export const blockRegistry = [
     category: "store",
     featured: true,
     description:
-      tr("Vitrine com filtro por categoria e sacola lateral: quantidades, frete grátis a partir de R$ 300 e total."),
+      tr("Comprar numa loja: filtrar por categoria, pôr na sacola, mudar quantidades e ver frete e total."),
     composition: "PageHeader · Card · Drawer · Segmented · Button · IconButton · Badge · EmptyState",
     ...recipe(StoreBlock, "StoreBlock", {}, { "StoreBlock.tsx": store, "StoreBlock.module.css": storeCSS }),
   },
@@ -398,7 +446,7 @@ export const blockRegistry = [
     title: tr("Checkout"),
     category: "store",
     description:
-      tr("Pagamento de pedido como Stripe e Mercado Pago: resumo com quantidades, subtotal, frete e total, e escolha entre cartão e Pix com QR Code e copiar código. Pagar só habilita com o cartão completo; nada é cobrado nem enviado."),
+      tr("Pagar um pedido: conferir itens, frete e total e pagar com cartão ou Pix por QR Code."),
     composition: "PaymentCardInput · QRCode · NumberInput · Segmented · Button · PageHeader · Callout · ToastRegion",
     ...recipe(CheckoutBlock, "CheckoutBlock", {}, { "CheckoutBlock.tsx": checkout, "CheckoutBlock.module.css": checkoutCSS }),
   },
@@ -407,7 +455,7 @@ export const blockRegistry = [
     title: tr("Página de produto"),
     category: "store",
     description:
-      tr("Página de um produto como Amazon e Shopify: fotos, preço em oferta com contagem regressiva, acabamento com amostra de cor e tamanho com opção esgotada, antes e depois do dimmer, sacola, detalhes e avaliações."),
+      tr("Escolher um produto: ver as fotos, o preço em oferta, cor e tamanho, ler avaliações e pôr na sacola."),
     composition: "ImageGallery · VariantPicker · CompareSlider · Countdown · Rating · Tabs · Accordion · Button · Badge · Avatar · ToastRegion",
     ...recipe(ProductPageBlock, "ProductPageBlock", {}, { "ProductPageBlock.tsx": productPage, "ProductPageBlock.module.css": productPageCSS }),
   },
@@ -416,7 +464,7 @@ export const blockRegistry = [
     title: tr("Escolher assento"),
     category: "store",
     description:
-      tr("Escolha de assento de voo como nas companhias aéreas: mapa com fileiras de preços diferentes, ocupados e corredor, um assento por passageiro, resumo com o total e etapas da reserva. Continuar só habilita com todos os assentos escolhidos."),
+      tr("Escolher o assento de cada passageiro no mapa do avião, com o preço de cada fileira e o total."),
     composition: "SeatMap · WizardStepper · Button · PageHeader · Callout",
     ...recipe(SeatSelectBlock, "SeatSelectBlock", {}, { "SeatSelectBlock.tsx": seatSelect, "SeatSelectBlock.module.css": seatSelectCSS }),
   },
@@ -425,7 +473,7 @@ export const blockRegistry = [
     title: tr("Acompanhar pedido"),
     category: "store",
     description:
-      tr("Etapas da entrega no topo, histórico de cada parada e o que veio no pacote. Um toque liga o aviso de chegada."),
+      tr("Acompanhar um pedido: as etapas da entrega, cada parada, o que veio no pacote e o aviso de chegada."),
     composition: "WizardStepper · ActivityTimeline · Item · Callout · PageHeader",
     ...recipe(OrderBlock, "OrderBlock", {}, {
       "OrderBlock.tsx": order,
@@ -433,12 +481,21 @@ export const blockRegistry = [
     }),
   },
   {
+    id: "customer-01",
+    title: tr("Ficha do cliente"),
+    category: "productivity",
+    description:
+      tr("Ver a ficha de um cliente: o negócio aberto, o que já pagou, o contato e o histórico, e salvar uma nota."),
+    composition: "Tabs · ActivityTimeline · KeyValueList · Stat · Avatar · Badge · Item · Textarea · Button",
+    ...recipe(CustomerBlock, "CustomerBlock", {}, { "CustomerBlock.tsx": customer, "CustomerBlock.module.css": customerCSS }),
+  },
+  {
     id: "board-01",
     title: tr("Quadro de tarefas"),
     category: "productivity",
     featured: true,
     description:
-      tr("Etapas de um projeto em colunas. Arrastar muda a etapa, clicar abre os detalhes e o modal cria tarefa."),
+      tr("Mover tarefas entre as etapas de um projeto arrastando os cartões, abrir detalhes e criar tarefa."),
     composition: "KanbanBoard · PageHeader · Drawer · Modal · AvatarGroup · Segmented · Input · Select · Badge",
     ...recipe(TaskBoardBlock, "TaskBoardBlock", {}, { "TaskBoardBlock.tsx": taskBoard, "TaskBoardBlock.module.css": taskBoardCSS }),
   },
@@ -447,7 +504,7 @@ export const blockRegistry = [
     title: tr("Prioridades do trimestre"),
     category: "productivity",
     description:
-      tr("Ideias em impacto e esforço. Cada ponto abre o motivo, a confiança e quem puxa; o contador avisa quando o trimestre estoura."),
+      tr("Comparar ideias por impacto e esforço, abrir o motivo de cada uma e ver quando o trimestre estoura."),
     composition: "Matrix2x2 · ScoreGauge · Item · Avatar · Badge · Button",
     ...recipe(PrioritiesBlock, "PrioritiesBlock", {}, {
       "PrioritiesBlock.tsx": priorities,
@@ -460,7 +517,7 @@ export const blockRegistry = [
     category: "productivity",
     featured: false,
     description:
-      tr("Calendário do mês e compromissos do dia escolhido, com horas ocupadas e marcação de compromisso."),
+      tr("Escolher um dia no calendário do mês, ver os compromissos e as horas ocupadas e marcar um novo."),
     composition: "Calendar · PageHeader · Item · Modal · EmptyState · Segmented · Input · Badge",
     ...recipe(AgendaBlock, "AgendaBlock", {}, { "AgendaBlock.tsx": agenda, "AgendaBlock.module.css": agendaCSS }),
   },
@@ -470,7 +527,7 @@ export const blockRegistry = [
     category: "dashboards",
     featured: true,
     description:
-      tr("Página inicial de um produto: menu, topo, métricas, entregas e projetos da equipe. O menu abre as outras páginas."),
+      tr("Ver métricas, entregas e projetos da equipe na página inicial de um produto e navegar pelo menu."),
     composition: "AppShell · Sidebar · Topbar · PageHeader · StatGroup · AreaChart · Table",
     ...workspace("overview"),
   },
@@ -480,7 +537,7 @@ export const blockRegistry = [
     category: "navigation",
     featured: true,
     description:
-      tr("Menu lateral aberto com área de trabalho, conta e páginas reais. No celular, vira drawer."),
+      tr("Navegar por um produto com o menu lateral aberto: área de trabalho, conta e páginas. No celular, vira gaveta."),
     composition: "AppShell · Sidebar · Topbar · Drawer · Modal · Input",
     ...workspace("overview", "expanded"),
   },
@@ -490,7 +547,7 @@ export const blockRegistry = [
     category: "navigation",
     featured: false,
     description:
-      tr("O mesmo produto com o menu só em ícones. Um clique expande."),
+      tr("Navegar com o menu lateral só em ícones e expandir com um clique quando precisar dos nomes."),
     composition: "AppShell · Sidebar · Tooltip · Topbar · Modal",
     ...workspace("overview", "compact"),
   },
@@ -503,10 +560,10 @@ export const blockRegistry = [
       }[screen][layout],
       category: "access",
       featured: screen === "login" && layout === "split",
-      description:
-        layout === "split"
-          ? tr("Formulário e apresentação lado a lado. No celular, foco no formulário.")
-          : tr("Formulário centralizado com recuperação e verificação no mesmo fluxo."),
+      description: {
+        login: { centered: tr("Entrar com e-mail e senha num formulário centralizado, com recuperação e código no mesmo fluxo."), split: tr("Entrar com e-mail e senha ou uma conta externa, com o formulário ao lado da apresentação.") },
+        signup: { centered: tr("Criar uma conta num formulário centralizado, com a verificação por código no mesmo fluxo."), split: tr("Criar uma conta com o formulário ao lado da apresentação; no celular, só o formulário.") },
+      }[screen][layout],
       composition: "BrandLogo · Input · Checkbox · Button · Otp · Callout",
       ...recipe(
         AccessPage,
@@ -528,7 +585,7 @@ export const blockRegistry = [
     category: "access",
     featured: false,
     description:
-      tr("E-mail, código e redefinição de senha com validação demonstrativa."),
+      tr("Recuperar a senha: informar o e-mail, digitar o código recebido e definir uma senha nova."),
     composition: "Input · Otp · Callout · Button",
     ...recipe(AccessPage, "AccessPage", { screen: "recover" as const }, accessFiles),
   },
@@ -538,7 +595,7 @@ export const blockRegistry = [
     category: "access",
     featured: false,
     description:
-      tr("Código de seis dígitos, erro e reenvio local. Use 123456 para testar."),
+      tr("Confirmar o acesso com um código de seis dígitos, ver o erro e pedir um novo código."),
     composition: "Otp · Button · Callout",
     ...recipe(AccessPage, "AccessPage", { screen: "otp" as const }, accessFiles),
   },
@@ -548,7 +605,7 @@ export const blockRegistry = [
     category: "account",
     featured: false,
     description:
-      tr("Criação do espaço, preferências de acesso e revisão em três etapas."),
+      tr("Criar um espaço de trabalho em três etapas: nome, preferências de acesso e revisão."),
     composition: "WizardStepper · ChoiceCard · Input · Card · Checkbox",
     ...recipe(
       SetupBlock,
@@ -562,7 +619,7 @@ export const blockRegistry = [
     title: tr("Perfil e preferências"),
     category: "account",
     featured: false,
-    description: tr("Página de conta dentro do produto: perfil e avisos, salvos nesta sessão."),
+    description: tr("Editar o perfil e escolher quais avisos receber na página de conta de um produto."),
     composition: "AppShell · Sidebar · Tabs · SettingRow · Avatar · Input · Switch",
     ...workspace("settings"),
   },
@@ -572,7 +629,7 @@ export const blockRegistry = [
     category: "content",
     featured: false,
     description:
-      tr("Página de materiais dentro do produto: busca, filtro, leitura em drawer e criação em modal."),
+      tr("Buscar e filtrar materiais, ler um deles numa gaveta e criar um novo num modal."),
     composition: "AppShell · Sidebar · Input · Select · Item · Drawer · Modal",
     ...workspace("library"),
   },
@@ -582,7 +639,7 @@ export const blockRegistry = [
     category: "content",
     featured: false,
     description:
-      tr("Artigo de ajuda com sumário lateral que acompanha a leitura."),
+      tr("Ler um artigo de ajuda com o sumário ao lado, que marca a seção que está na tela."),
     composition: "Prose · TableOfContents",
     ...recipe(
       TextArticleBlock,
@@ -600,7 +657,7 @@ export const blockRegistry = [
     category: "dashboards",
     featured: false,
     description:
-      tr("Página de análise dentro do produto: período, tipo de gráfico, séries e tabela de dados."),
+      tr("Analisar a audiência: escolher o período, o tipo de gráfico e as séries, e ler a tabela de dados."),
     composition: "AppShell · Sidebar · AreaChart · Select · Segmented · Switch",
     ...workspace("analytics"),
   },
@@ -609,7 +666,7 @@ export const blockRegistry = [
     title: tr("Arquivos com pastas"),
     category: "productivity",
     description:
-      tr("Gerenciador de arquivos como Drive e GitHub: árvore de pastas à esquerda, tabela com caixas de seleção e barra de ações em massa quando há arquivos marcados. Excluir tira da lista; o resto só avisa."),
+      tr("Navegar por pastas, marcar arquivos na tabela e agir sobre vários de uma vez."),
     composition: "TreeView · Table · BulkActionBar · Checkbox · Breadcrumb · Button · EmptyState",
     ...recipe(FilesBlock, "FilesBlock", {}, { "FilesBlock.tsx": files, "FilesBlock.module.css": filesCSS }),
   },
@@ -618,7 +675,7 @@ export const blockRegistry = [
     title: tr("Roadmap"),
     category: "productivity",
     description:
-      tr("Roadmap de produto de um trimestre como Linear e Jira: Gantt por área com responsável, progresso, marcos e dependências, filtros por área e por situação, e gaveta com o detalhe do item aberto."),
+      tr("Acompanhar o trimestre no Gantt por área: responsáveis, marcos, dependências e o detalhe de cada item."),
     composition: "Gantt · Segmented · FilterBar · Drawer · Badge · ProgressBar · PageHeader · EmptyState",
     ...recipe(RoadmapBlock, "RoadmapBlock", {}, { "RoadmapBlock.tsx": roadmap, "RoadmapBlock.module.css": roadmapCSS }),
   },
@@ -627,7 +684,7 @@ export const blockRegistry = [
     title: tr("Discussão"),
     category: "productivity",
     description:
-      tr("Página de discussão de um repositório: título que se edita no lugar, estado aberto ou fechado, rótulos, comentários com respostas, edição, exclusão e reações, campo novo com @menções e coluna de participantes e avisos, que desce para baixo no celular."),
+      tr("Participar de uma discussão: comentar, responder, reagir, mencionar com @ e editar o título no lugar."),
     composition: "CommentThread · InlineEdit · Mentions · Reactions · EmojiPicker · AvatarGroup · Badge · Button",
     ...recipe(DiscussionBlock, "DiscussionBlock", {}, { "DiscussionBlock.tsx": discussion, "DiscussionBlock.module.css": discussionCSS }),
   },
@@ -636,7 +693,7 @@ export const blockRegistry = [
     title: tr("Documento"),
     category: "productivity",
     description:
-      tr("Página de documento como nos editores de equipe: título, barra com o estado Salvo e quem participa, texto com negrito, listas e links, \"/\" no começo da linha para títulos, listas e citações, e @ para mencionar pessoas."),
+      tr("Escrever um documento em equipe: formatar o texto, usar / para títulos e listas e @ para mencionar."),
     composition: "RichTextEditor · SlashMenu · Mentions · AvatarGroup · Badge · Button",
     ...recipe(DocumentBlock, "DocumentBlock", {}, { "DocumentBlock.tsx": documentBlock, "DocumentBlock.module.css": documentCSS }),
   },
@@ -645,7 +702,7 @@ export const blockRegistry = [
     title: tr("Configurar conta"),
     category: "account",
     description:
-      tr("Primeiros passos de uma conta nova: perfil, equipe, pagamento, domínio e convites, com progresso, a ação de cada passo e o próximo passo aberto ao concluir. A lista se recolhe ou se dispensa."),
+      tr("Completar os primeiros passos de uma conta nova: perfil, equipe, pagamento, domínio e convites."),
     composition: "SetupChecklist · ProgressBar · Card · Button",
     ...recipe(AccountSetupBlock, "AccountSetupBlock", {}, { "AccountSetupBlock.tsx": accountSetup, "AccountSetupBlock.module.css": accountSetupCSS }),
   },
@@ -654,25 +711,106 @@ export const blockRegistry = [
     title: tr("Banco"),
     category: "dashboards",
     description:
-      tr("Tela inicial de conta bancária: saldo e fatura do cartão que um só olho oculta junto com as movimentações, atalhos para transferir, pagar e cobrar, e lista de movimentações com valores no idioma da página e sinal de entrada ou saída."),
+      tr("Ver saldo, fatura e movimentações, ocultar os valores com um toque e transferir, pagar ou cobrar."),
     composition: "AppShell · MaskedValueGroup · MaskedValue · ProgressBar · ActivityItem · Card · Button",
     ...recipe(BankBlock, "BankBlock", {}, { "BankBlock.tsx": bank, "BankBlock.module.css": bankCSS, "BankShell.tsx": bankShell }),
+  },
+  {
+    id: "account-home-01",
+    title: tr("Conta"),
+    category: "dashboards",
+    description: tr("Ver o saldo da conta em número grande, agir com quatro botões e acompanhar a meta de economia."),
+    composition: "MaskedValueGroup · MaskedValue · IconButton · ActivityItem · ProgressBar · Avatar · Card",
+    ...recipe(AccountHomeBlock, "AccountHomeBlock", {}, { "AccountHomeBlock.tsx": accountHome, "AccountHomeBlock.module.css": accountHomeCSS, "BankShell.tsx": bankShell }),
+  },
+  {
+    id: "issues-01",
+    title: tr("Minhas tarefas"),
+    category: "productivity",
+    description: tr("Ver as tarefas do time agrupadas por status, buscar pela barra de comando e abrir uma ao lado."),
+    composition: "AppShell · Sidebar · Kbd · Segmented · Avatar · Button · IconButton",
+    ...recipe(IssuesBlock, "IssuesBlock", {}, { "IssuesBlock.tsx": issuesSrc, "IssuesBlock.module.css": issuesCSS }),
+  },
+  {
+    id: "lesson-01",
+    title: tr("Exercício de lição"),
+    category: "education",
+    description: tr("Ouvir uma frase, montar a resposta tocando nas palavras e saber na hora se acertou."),
+    composition: "ProgressBar · Avatar · Button · IconButton",
+    ...recipe(LessonBlock, "LessonBlock", {}, { "LessonBlock.tsx": lessonSrc, "LessonBlock.module.css": lessonCSS }),
+  },
+  {
+    id: "front-01",
+    title: tr("Capa de revista"),
+    category: "content",
+    description: tr("Ler a capa de uma revista: a matéria principal, as mais lidas numeradas e as últimas publicadas."),
+    composition: "Toast",
+    ...recipe(FrontPageBlock, "FrontPageBlock", {}, { "FrontPageBlock.tsx": frontPageSrc, "FrontPageBlock.module.css": frontPageCSS }),
+  },
+  {
+    id: "cafe-home-01",
+    title: tr("Início do café"),
+    category: "store",
+    description: tr("Pedir o café de sempre com um toque, ver o cartão de selos até o café grátis e escolher a loja de retirada."),
+    composition: "Button · IconButton",
+    ...recipe(CafeHomeBlock, "CafeHomeBlock", {}, { "CafeHomeBlock.tsx": cafeHomeSrc, "CafeHomeBlock.module.css": cafeHomeCSS }),
+  },
+  {
+    id: "store-home-01",
+    title: tr("Início da loja"),
+    category: "store",
+    description: tr("Ver a coleção da loja, entrar por categoria e pôr na sacola as peças novas da semana, cada uma com quem fez."),
+    composition: "Button · IconButton · Toast",
+    ...recipe(StoreHomeBlock, "StoreHomeBlock", {}, { "StoreHomeBlock.tsx": storeHomeSrc, "StoreHomeBlock.module.css": storeHomeCSS }),
+  },
+  {
+    id: "travel-home-01",
+    title: tr("Início da viagem"),
+    category: "store",
+    description: tr("Buscar hospedagem por lugar, datas e hóspedes, retomar a última busca e comparar estadias pela nota, pelo preço e pelo cancelamento."),
+    composition: "Input · Button · IconButton · Toast",
+    ...recipe(TravelHomeBlock, "TravelHomeBlock", {}, { "TravelHomeBlock.tsx": travelHomeSrc, "TravelHomeBlock.module.css": travelHomeCSS }),
+  },
+  {
+    id: "album-01",
+    title: tr("Álbum"),
+    category: "media",
+    description: tr("Abrir um álbum, tocar e ver a faixa atual marcada na lista e no player embaixo."),
+    composition: "IconButton · MiniPlayer",
+    ...recipe(AlbumBlock, "AlbumBlock", {}, { "AlbumBlock.tsx": album, "AlbumBlock.module.css": albumCSS }),
+  },
+  {
+    id: "race-01",
+    title: tr("Semana da prova"),
+    category: "dashboards",
+    description: tr("Ver quanto falta para a prova, o número de peito para levar e o treino que sobra na semana."),
+    composition: "Countdown · Button · Stat · ProgressBar · Item · Card",
+    ...recipe(RaceBlock, "RaceBlock", {}, { "RaceBlock.tsx": race, "RaceBlock.module.css": raceCSS }),
   },
   {
     id: "delivery-01",
     title: tr("Acompanhar entrega"),
     category: "store",
     description:
-      tr("Acompanhamento de pedido como nos apps de comida: mapa com entregador e destino, previsão de chegada, etapas com a atual destacada, contato do entregador e resumo do pedido com o total."),
+      tr("Acompanhar a entrega no mapa: o entregador, a previsão de chegada, a etapa atual e o pedido."),
     composition: "DeliveryTracker · D3Chart (geo) · Card · Avatar · Button",
     ...recipe(DeliveryBlock, "DeliveryBlock", {}, { "DeliveryBlock.tsx": delivery, "DeliveryBlock.module.css": deliveryCSS }),
+  },
+  {
+    id: "order-rating-01",
+    title: tr("Avaliar pedido"),
+    category: "store",
+    description:
+      tr("Avaliar a comida e cada item do pedido, avaliar o entregador à parte e deixar uma observação."),
+    composition: "Rating · ChipGroup · Chip · IconButton · Textarea · Avatar · Card · Badge · Button",
+    ...recipe(OrderRatingBlock, "OrderRatingBlock", {}, { "OrderRatingBlock.tsx": orderRating, "OrderRatingBlock.module.css": orderRatingCSS }),
   },
   {
     id: "menu-item-01",
     title: tr("Item com adicionais"),
     category: "store",
     description:
-      tr("Item de cardápio como nos apps de entrega: foto, descrição e preço, grupos de adicionais com os obrigatórios primeiro (o chá, o que acompanha com o tipo de leite dentro, extras até 3, adoçantes com 2 grátis), observação para a cozinha, quantidade e botão Adicionar com o total; ao tentar adicionar sem um obrigatório, rola até o grupo e mostra o erro."),
+      tr("Montar um item do cardápio: escolher os adicionais obrigatórios e extras, a quantidade e adicionar."),
     composition: "ModifierGroup · NumberInput · Textarea · StickyFooter · Callout · Skeleton · Button",
     ...recipe(MenuItemBlock, "MenuItemBlock", {}, { "MenuItemBlock.tsx": menuItem, "MenuItemBlock.module.css": menuItemCSS }),
   },
@@ -681,7 +819,7 @@ export const blockRegistry = [
     title: tr("Cardápio"),
     category: "store",
     description:
-      tr("Cardápio de loja como nos apps de entrega: capa com o estado da loja, busca, uma seção por categoria e a sacola no rodapé. No celular as categorias viram uma faixa que rola de lado e gruda no topo; na tela larga, um trilho ao lado. As duas acompanham a seção na tela. Categoria esgotada some; busca sem resultado, loja fechada e carregamento têm estado próprio."),
+      tr("Navegar pelo cardápio de uma loja por categoria, buscar um prato e ver a sacola no rodapé."),
     composition: "TableOfContents · Input · EmptyState · Callout · Badge · IconButton · Skeleton · StickyFooter · Button",
     ...recipe(MenuBlock, "MenuBlock", {}, { "MenuBlock.tsx": menuBlock, "MenuBlock.module.css": menuBlockCSS }),
   },
@@ -690,7 +828,7 @@ export const blockRegistry = [
     title: tr("Pix"),
     category: "account",
     description:
-      tr("Enviar um Pix como o Banco Central pede: um só campo para qualquer chave, quem recebe com nome completo, CPF mascarado e a chave, sem agência nem conta; valor, descrição e saldo; conferência com a opção de agendar; senha ou biometria. Os erros usam os textos do Banco Central, e o saldo insuficiente só aparece no fim."),
+      tr("Enviar um Pix: digitar a chave, conferir quem recebe, informar o valor e confirmar com senha."),
     composition: "AppShell · Input · PersonCell · NumberInput · MaskedValue · Textarea · KeyValueList · Segmented · Callout · Skeleton · Button",
     ...recipe(PixBlock, "PixBlock", {}, { "PixBlock.tsx": pix, "PixBlock.module.css": pixCSS, "BankShell.tsx": bankShell }),
   },
@@ -699,16 +837,34 @@ export const blockRegistry = [
     title: tr("Comprovante Pix"),
     category: "account",
     description:
-      tr("Comprovante de Pix: confirmado, agendado ou em análise, com quem pagou e quem recebeu (nome, CPF mascarado e instituição), valor, descrição, o identificador EndToEndID com botão de copiar e data e hora com segundos no horário de Brasília. Só o botão Compartilhar, sem anúncios nem links."),
+      tr("Conferir o comprovante de um Pix: quem pagou, quem recebeu, valor, identificador e hora, e compartilhar."),
     composition: "Card · KeyValueList · Button",
     ...recipe(PixReceiptBlock, "PixReceiptBlock", {}, { "PixReceiptBlock.tsx": pixReceipt, "PixReceiptBlock.module.css": pixReceiptCSS }),
+  },
+  {
+    id: "card-bill-01",
+    title: tr("Fatura do cartão"),
+    category: "account",
+    description:
+      tr("Ver a fatura do cartão por categoria, pagar o total ou o mínimo e bloquear o cartão."),
+    composition: "IconButton · ProgressBar · Button · ActivityItem · Drawer · ChoiceCard",
+    ...recipe(CardBillBlock, "CardBillBlock", {}, { "CardBillBlock.tsx": cardBill, "CardBillBlock.module.css": cardBillCSS, "BankShell.tsx": bankShell }),
+  },
+  {
+    id: "investments-01",
+    title: tr("Investimentos"),
+    category: "account",
+    description:
+      tr("Acompanhar a carteira: o rendimento por período, a divisão por tipo e cada investimento, e investir mais."),
+    composition: "IconButton · Segmented · Charts · Drawer · ChoiceCard · NumberInput · Button",
+    ...recipe(InvestmentsBlock, "InvestmentsBlock", {}, { "InvestmentsBlock.tsx": investments, "InvestmentsBlock.module.css": investmentsCSS, "BankShell.tsx": bankShell }),
   },
   {
     id: "contract-01",
     title: tr("Assinar contrato"),
     category: "account",
     description:
-      tr("Assinar um contrato de aluguel: o resumo com endereço, valor e início no topo, o texto inteiro numa caixa que rola, a confirmação de que leu e a assinatura desenhada ou digitada. O botão Assinar fica sempre ativo e diz o que falta; depois de assinar, aparece o recibo com data e hora."),
+      tr("Ler um contrato de aluguel, confirmar a leitura e assinar desenhando ou digitando o nome."),
     composition: "KeyValueList · Checkbox · SignaturePad · Callout · Button",
     ...recipe(ContractBlock, "ContractBlock", {}, { "ContractBlock.tsx": contract, "ContractBlock.module.css": contractCSS }),
   },
@@ -717,7 +873,7 @@ export const blockRegistry = [
     title: tr("Foco"),
     category: "productivity",
     description:
-      tr("Sessão de foco: escolha foco ou pausa e a duração, comece o timer e deixe a lista do dia ao lado. Quando o foco acaba, conta a sessão e sugere a pausa; quando a pausa acaba, volta ao foco. No celular a lista fica embaixo do timer."),
+      tr("Começar uma sessão de foco ou pausa com timer, com a lista de tarefas do dia ao lado."),
     composition: "Timer · Segmented · Badge · Checkbox · Button",
     ...recipe(FocusBlock, "FocusBlock", {}, { "FocusBlock.tsx": focus, "FocusBlock.module.css": focusCSS }),
   },
@@ -726,7 +882,7 @@ export const blockRegistry = [
     title: tr("Busca de voos"),
     category: "discovery",
     description:
-      tr("Busca de voos só de ida: pílulas de filtro para paradas, companhias, horário e bagagem, atalhos Melhores e Mais baratos ligados à ordem, calendário com a menor tarifa de cada dia e gráfico das duas semanas em volta. Cada voo mostra horários, duração, paradas e preço; o dia escolhido muda as tarifas."),
+      tr("Buscar voos de ida: filtrar paradas e bagagem, comparar a tarifa de cada dia e ordenar pelo melhor."),
     composition: "FilterBar · Segmented · Select · Calendar · LineChart · EntityCard · Drawer · Checkbox · EmptyState",
     ...recipe(FlightSearchBlock, "FlightSearchBlock", {}, { "FlightSearchBlock.tsx": flightSearch, "FlightSearchBlock.module.css": flightSearchCSS }),
   },
@@ -735,7 +891,7 @@ export const blockRegistry = [
     title: tr("Avaliações"),
     category: "store",
     description:
-      tr("Avaliações de um produto: média e total no topo, filtro por estrela e por compra verificada, ordem por mais recentes ou mais úteis. A contagem acompanha os filtros, e o estado vazio oferece limpar."),
+      tr("Ler as avaliações de um produto, filtrar por estrela ou compra verificada e ordenar."),
     composition: "Rating · FilterBar · Select · Badge · EmptyState · Button",
     ...recipe(ReviewsBlock, "ReviewsBlock", {}, { "ReviewsBlock.tsx": reviews, "ReviewsBlock.module.css": reviewsCSS }),
   },
@@ -744,7 +900,7 @@ export const blockRegistry = [
     title: tr("Teleconsulta"),
     category: "conversation",
     description:
-      tr("Teleconsulta por vídeo: a prévia pede acesso à câmera e ao microfone, a sala de espera mostra a própria imagem enquanto o profissional não entra, a chamada tem microfone, câmera e sair, e o fim mostra o resumo. Tem também o acesso bloqueado, com o passo para liberar no navegador, a falta de câmera e a conexão caindo."),
+      tr("Entrar numa teleconsulta: liberar câmera e microfone, esperar o profissional e falar por vídeo."),
     composition: "VideoCall · EmptyState · Callout · KeyValueList · Button",
     ...recipe(TelehealthBlock, "TelehealthBlock", {}, { "TelehealthBlock.tsx": telehealth, "TelehealthBlock.module.css": telehealthCSS }),
   },
@@ -753,7 +909,7 @@ export const blockRegistry = [
     title: tr("Cartão de embarque"),
     category: "account",
     description:
-      tr("Cartão de embarque de um voo: a companhia e o status em palavra, a rota com as horas no fuso de cada aeroporto, portão e assento em destaque, o selo de cadeira de rodas por último e o código para ler no portão. Embaixo, Adicionar à carteira, botão do próprio app, e Compartilhar."),
+      tr("Mostrar o cartão de embarque: rota, portão, assento e o código para ler no portão."),
     composition: "Ticket · QRCode · Badge · Button",
     ...recipe(BoardingPassBlock, "BoardingPassBlock", {}, { "BoardingPassBlock.tsx": boardingPass, "BoardingPassBlock.module.css": boardingPassCSS }),
   },
@@ -762,7 +918,7 @@ export const blockRegistry = [
     title: tr("Resultado de exame"),
     category: "dashboards",
     description:
-      tr("Resultado de exame como nos portais de paciente: a lista dos exames com o selo do status e, no exame escolhido, a faixa de referência, o histórico com a faixa normal de fundo, o comentário do médico e um link para saber mais. Exame ainda não liberado mostra a data prevista e nenhum valor; resultado crítico traz um aviso para procurar atendimento. Carregando e sem resultados têm estado próprio."),
+      tr("Ver o resultado de um exame com a faixa de referência, o histórico e o comentário do médico."),
     composition: "Item · Badge · ReferenceRange · D3Chart · Callout · EmptyState · Skeleton",
     ...recipe(LabResultsBlock, "LabResultsBlock", {}, { "LabResultsBlock.tsx": labResults, "LabResultsBlock.module.css": labResultsCSS }),
   },
@@ -771,7 +927,7 @@ export const blockRegistry = [
     title: tr("Encontrar médico"),
     category: "discovery",
     description:
-      tr("Busca de médico como nos apps de plano de saúde: a especialidade, filtros de plano, consulta por vídeo e esta semana, cada médico com a nota, onde atende e os próximos horários livres, e o horário escolhido ao lado da lista, ou como tela seguinte no celular, com quanto a consulta custa."),
+      tr("Encontrar um médico por especialidade e plano, comparar notas e horários e escolher um horário."),
     composition: "Combobox · ChipGroup · Card · Avatar · Badge · Chip · Segmented · KeyValueList · Callout · EmptyState",
     ...recipe(DoctorSearchBlock, "DoctorSearchBlock", {}, { "DoctorSearchBlock.tsx": doctorSearch, "DoctorSearchBlock.module.css": doctorSearchCSS }),
   },
@@ -780,7 +936,7 @@ export const blockRegistry = [
     title: tr("Remédios do dia"),
     category: "dashboards",
     description:
-      tr("Remédios do dia como nos apps de lembrete: as doses da manhã, da tarde e da noite com a dose e como tomar, tomar ou pular com um toque e desfazer, a dose atrasada marcada, o remédio que está acabando com o pedido de reposição e a semana em barras."),
+      tr("Marcar os remédios do dia como tomados ou pulados, ver a dose atrasada e pedir reposição."),
     composition: "Item · ProgressBar · Badge · Button · Card",
     ...recipe(MedicationsBlock, "MedicationsBlock", {}, { "MedicationsBlock.tsx": medications, "MedicationsBlock.module.css": medicationsCSS }),
   },
@@ -789,7 +945,7 @@ export const blockRegistry = [
     title: tr("Metas de saúde"),
     category: "dashboards",
     description:
-      tr("Metas de saúde como nos apps de acompanhamento: passos, água, sono e minutos ativos de hoje, cada um contra a sua meta, água contada com um toque, meta trocada no lugar com um controle deslizante, e os passos da semana em barras com a linha da meta e os dias seguidos."),
+      tr("Acompanhar passos, água, sono e minutos ativos contra a meta, contar água e ajustar cada meta."),
     composition: "Card · ProgressBar · Slider · Button · IconButton",
     ...recipe(HealthGoalsBlock, "HealthGoalsBlock", {}, { "HealthGoalsBlock.tsx": healthGoals, "HealthGoalsBlock.module.css": healthGoalsCSS }),
   },
@@ -798,7 +954,7 @@ export const blockRegistry = [
     title: tr("Feed de fotos"),
     category: "content",
     description:
-      tr("Feed social: posts com foto, curtir (também com dois cliques na foto), salvar e comentários abertos no próprio post, a troca entre Para você e Seguindo, e sugestões de quem seguir ao lado. No celular os posts encostam nas bordas da tela e as sugestões vêm depois deles."),
+      tr("Rolar um feed de fotos, curtir, salvar e comentar nos posts e descobrir quem seguir."),
     composition: "Card · Avatar · IconButton · CommentThread · Segmented · Button",
     ...recipe(FeedBlock, "FeedBlock", {}, { "FeedBlock.tsx": feed, "FeedBlock.module.css": feedCSS }),
   },
@@ -807,7 +963,7 @@ export const blockRegistry = [
     title: tr("Perfil com grade"),
     category: "content",
     description:
-      tr("Perfil público: foto, publicações, seguidores e seguindo, os botões de seguir e de mensagem, a bio com link e as fotos numa grade de três colunas em retrato, com a aba das fotos em que a pessoa foi marcada. Seguir soma um seguidor. No celular a foto fica ao lado dos números e os botões ocupam a largura."),
+      tr("Ver um perfil público com as fotos em grade, seguir a pessoa ou mandar mensagem."),
     composition: "Avatar · Stat · Tabs · Button",
     ...recipe(ProfileBlock, "ProfileBlock", {}, { "ProfileBlock.tsx": profile, "ProfileBlock.module.css": profileCSS }),
   },
@@ -816,7 +972,7 @@ export const blockRegistry = [
     title: tr("Notificações"),
     category: "content",
     description:
-      tr("Notificações de rede social: curtidas, comentários, menções e novos seguidores agrupados em hoje, nesta semana e antes, com filtro de menções e de atividade nos seus posts. As não lidas ficam marcadas até Marcar todas como lidas, e seguir de volta acontece na própria linha."),
+      tr("Ler as notificações agrupadas por data, filtrar menções, marcar como lidas e seguir de volta."),
     composition: "ActivityItem · Segmented · Button",
     ...recipe(NotificationsBlock, "NotificationsBlock", {}, { "NotificationsBlock.tsx": notifications, "NotificationsBlock.module.css": notificationsCSS }),
   },
@@ -825,7 +981,7 @@ export const blockRegistry = [
     title: tr("Semana"),
     category: "productivity",
     description:
-      tr("Agenda da semana como nos calendários de trabalho: mês e semana no topo com anterior, próxima e hoje, calendários para mostrar ou esconder, eventos lado a lado quando se sobrepõem, arrastar para mover e clicar num horário vazio para criar."),
+      tr("Ver a semana no calendário, mostrar ou esconder agendas, arrastar eventos e criar num horário vazio."),
     composition: "WeekCalendar · Checkbox · IconButton · Button",
     ...recipe(WeekBlock, "WeekBlock", {}, { "WeekBlock.tsx": week, "WeekBlock.module.css": weekCSS }),
   },
@@ -834,7 +990,7 @@ export const blockRegistry = [
     title: tr("Planilha"),
     category: "operations",
     description:
-      tr("Planilha de compras editável célula a célula: filtro por item ou fornecedor, adicionar linha, colunas de texto, preço em moeda do idioma da página, quantidade, estado numa lista, data e pago, com totais no rodapé."),
+      tr("Editar uma planilha de compras célula a célula, filtrar, adicionar linhas e ver os totais."),
     composition: "DataGrid · Input · Badge · Button",
     ...recipe(SpreadsheetBlock, "SpreadsheetBlock", {}, { "SpreadsheetBlock.tsx": spreadsheet, "SpreadsheetBlock.module.css": spreadsheetCSS }),
   },
@@ -843,7 +999,7 @@ export const blockRegistry = [
     title: tr("Deploy"),
     category: "operations",
     description:
-      tr("Página de um deploy como nas plataformas de hospedagem: estado Compilando ou Pronto, etapas com duração, log que chega linha a linha (de uma vez com movimento reduzido) e aba de variáveis de ambiente com valores ocultos."),
+      tr("Acompanhar um deploy: o estado, as etapas com duração, o log ao vivo e as variáveis de ambiente."),
     composition: "LogViewer · KeyValueEditor · Tabs · StatusDot · Badge · Button",
     ...recipe(DeployBlock, "DeployBlock", {}, { "DeployBlock.tsx": deploy, "DeployBlock.module.css": deployCSS }),
   },
@@ -852,7 +1008,7 @@ export const blockRegistry = [
     title: tr("Issue"),
     category: "productivity",
     description:
-      tr("Página de uma issue como nos rastreadores de tarefas: título, descrição em texto formatado com @menções, propriedades na lateral (estado, prioridade, responsável, prazo e etiquetas) com atalhos de teclado e comentários com respostas e reações. No celular, as propriedades sobem para o topo."),
+      tr("Trabalhar numa issue: descrever com @menções, mudar estado, prioridade e prazo e comentar."),
     composition: "PropertyPicker · RichTextEditor · CommentThread",
     ...recipe(IssueBlock, "IssueBlock", {}, { "IssueBlock.tsx": issue, "IssueBlock.module.css": issueCSS }),
   },
@@ -861,7 +1017,7 @@ export const blockRegistry = [
     title: tr("Chat de equipe"),
     category: "conversation",
     description:
-      tr("Chat de equipe com canais: lista com não lidas, canal aberto com quem está online, divisória de novas mensagens e campo com negrito, links e @menções. No celular, a lista de canais é a tela anterior, com botão de voltar."),
+      tr("Conversar com o time por canais: ver as não lidas, quem está online e escrever com formatação."),
     composition: "Message · MessageScroller · RichTextEditor · PresenceAvatars · Divider · Badge",
     ...recipe(TeamChatBlock, "TeamChatBlock", {}, { "TeamChatBlock.tsx": teamChat, "TeamChatBlock.module.css": teamChatCSS }),
   },
@@ -870,7 +1026,7 @@ export const blockRegistry = [
     title: tr("Pedir corrida"),
     category: "discovery",
     description:
-      tr("Pedir corrida sobre o mapa em tela cheia: o destino com a lista de lugares, as opções num painel que para em três alturas (resumo, lista e tudo) com a mais rápida marcada, a confirmação do embarque, a busca com cancelar, o aviso quando não há motorista e o motorista a caminho com carro e placa. O mapa atrás continua respondendo."),
+      tr("Pedir uma corrida no mapa: escolher o destino, comparar as opções, confirmar e ver o motorista chegar."),
     composition: "Drawer · ChoiceCard · Badge · Input · KeyValueList · Avatar · Skeleton · Spinner · Callout · Button",
     ...recipe(RideRequestBlock, "RideRequestBlock", {}, { "RideRequestBlock.tsx": rideRequest, "RideRequestBlock.module.css": rideRequestCSS }),
   },
@@ -879,7 +1035,7 @@ export const blockRegistry = [
     title: tr("Buscar endereço"),
     category: "discovery",
     description:
-      tr("Planejar a corrida: embarque e destino em dois campos de busca ligados, com lugares salvos, recentes e a distância de cada um, e o botão de trocar os dois. Escolhido o destino, a viagem mostra distância e tempo, e o mapa ao lado desenha a rota. No celular a busca ocupa a tela, e o mapa volta numa faixa no alto quando há destino."),
+      tr("Escolher embarque e destino entre lugares salvos e recentes e ver a rota, a distância e o tempo."),
     composition: "Combobox · Item · IconButton · Button",
     ...recipe(PlaceSearchBlock, "PlaceSearchBlock", {}, { "PlaceSearchBlock.tsx": placeSearch, "PlaceSearchBlock.module.css": placeSearchCSS }),
   },
@@ -888,7 +1044,7 @@ export const blockRegistry = [
     title: tr("Motorista a caminho"),
     category: "discovery",
     description:
-      tr("O motorista a caminho: o carro no mapa com os minutos até o embarque, quem vem, a nota, o carro e a placa em destaque, o código para dizer antes de entrar, mensagens prontas, a viagem e o cancelamento com a taxa dita antes. No celular o mapa abre a tela de ponta a ponta."),
+      tr("Acompanhar o motorista a caminho: minutos até o embarque, carro, placa e o código para entrar."),
     composition: "Card · Avatar · Badge · KeyValueList · Callout · Button",
     ...recipe(RideTrackingBlock, "RideTrackingBlock", {}, { "RideTrackingBlock.tsx": rideTracking, "RideTrackingBlock.module.css": rideTrackingCSS }),
   },
@@ -897,7 +1053,7 @@ export const blockRegistry = [
     title: tr("Avaliar e dar gorjeta"),
     category: "discovery",
     description:
-      tr("Fim da corrida: estrelas para o motorista com a palavra de cada nota, o que foi bom ou ruim (a lista troca de lado em quatro estrelas), gorjeta em valores prontos ou outro valor, o total que acompanha e o recibo ao lado com rota, horários e tarifa."),
+      tr("Avaliar o motorista com estrelas, escolher a gorjeta e conferir o recibo da corrida."),
     composition: "Rating · ChipGroup · Chip · NumberInput · Avatar · Card · Badge · Button",
     ...recipe(RideRatingBlock, "RideRatingBlock", {}, { "RideRatingBlock.tsx": rideRating, "RideRatingBlock.module.css": rideRatingCSS }),
   },
@@ -906,7 +1062,7 @@ export const blockRegistry = [
     title: tr("Histórico de viagens"),
     category: "discovery",
     description:
-      tr("Viagens passadas por mês, com o total gasto, o perfil pessoal ou de trabalho e as canceladas marcadas. A viagem escolhida abre ao lado na tela larga e como a tela seguinte no celular, com a rota, o motorista e a nota dada, a tarifa, o recibo por e-mail e pedir de novo."),
+      tr("Rever as viagens por mês, com o total gasto, e abrir uma para ver a rota, a tarifa e o recibo."),
     composition: "Item · Segmented · KeyValueList · Avatar · Badge · Button",
     ...recipe(RideHistoryBlock, "RideHistoryBlock", {}, { "RideHistoryBlock.tsx": rideHistory, "RideHistoryBlock.module.css": rideHistoryCSS }),
   },
@@ -915,7 +1071,7 @@ export const blockRegistry = [
     title: tr("Anúncio do imóvel"),
     category: "discovery",
     description:
-      tr("Anúncio de aluguel: fotos, o que decide (área, quartos, vaga, pets), o custo do mês aberto em aluguel, condomínio, IPTU e seguro com o total, a descrição e o prédio, e a visita marcada num painel lateral com dia e horário. Na tela larga o custo fica num cartão ao lado; no celular, o total e o botão da visita ficam no rodapé."),
+      tr("Avaliar um imóvel para alugar: fotos, quartos, o custo do mês somado e marcar a visita."),
     composition: "MediaGallery · PageHeader · KeyValueList · Badge · Card · StickyFooter · Drawer · Segmented · ChoiceCard · Callout · Button",
     ...recipe(ListingBlock, "ListingBlock", {}, { "ListingBlock.tsx": listing, "ListingBlock.module.css": listingCSS }),
   },
@@ -924,7 +1080,7 @@ export const blockRegistry = [
     title: tr("Simular financiamento"),
     category: "discovery",
     description:
-      tr("Simulação de financiamento imobiliário: preço do imóvel, entrada, prazo e juros ao ano, com parcelas que caem com o tempo ou iguais todo mês. Mostra a primeira e a última parcela, o valor financiado, o total de juros, o saldo devedor ano a ano e um aviso quando a primeira parcela passa de 30% da renda."),
+      tr("Simular um financiamento: preço, entrada, prazo e juros, com as parcelas e o saldo ano a ano."),
     composition: "NumberInput · Slider · Segmented · Stat · LineChart · Callout · Card · PageHeader",
     ...recipe(MortgageBlock, "MortgageBlock", {}, { "MortgageBlock.tsx": mortgage, "MortgageBlock.module.css": mortgageCSS }),
   },
@@ -933,7 +1089,7 @@ export const blockRegistry = [
     title: tr("Treino em andamento"),
     category: "dashboards",
     description:
-      tr("Corrida em andamento: um painel escuro com o tempo grande, distância, ritmo médio e do último quilômetro, e botões redondos de volta, pausa e encerrar; ao lado, o ritmo alvo, as parciais em barras e a meta da semana. Sem GPS: cada volta conta um quilômetro, como na pista ou na esteira."),
+      tr("Acompanhar uma corrida ao vivo: tempo, distância e ritmo, marcar volta, pausar e encerrar."),
     composition: "Timer · IconButton · Badge · ProgressBar · Callout · Card · Button",
     ...recipe(WorkoutBlock, "WorkoutBlock", {}, { "WorkoutBlock.tsx": workout, "WorkoutBlock.module.css": workoutCSS }),
   },
@@ -942,7 +1098,7 @@ export const blockRegistry = [
     title: tr("Atividade com mapa e parciais"),
     category: "dashboards",
     description:
-      tr("Corrida já gravada: o percurso no mapa com os quilômetros e a subida marcados, os três números que resumem a corrida, o ritmo de cada quilômetro em barras com o mais rápido em destaque, a altimetria e o ranking da subida entre todos ou só quem você segue. No celular o mapa abre a tela de ponta a ponta."),
+      tr("Rever uma corrida gravada: o percurso no mapa, o ritmo de cada quilômetro, a altimetria e o ranking."),
     composition: "Stat · Card · Table · LineChart · Segmented · Avatar · Button",
     ...recipe(ActivityBlock, "ActivityBlock", {}, { "ActivityBlock.tsx": activity, "ActivityBlock.module.css": activityCSS }),
   },
@@ -951,52 +1107,52 @@ export const blockRegistry = [
     title: tr("Busca com filtros"),
     category: "store",
     description:
-      tr("Resultado de busca de uma loja: pílulas para estoque, frete grátis, promoção, marca e preço, o painel com todos os filtros e o botão que diz quantos produtos sobram, a ordem por preço ou avaliação e a grade de produtos com selo de promoção e de esgotado. Sem contagem por opção de filtro."),
+      tr("Filtrar os resultados de uma loja por estoque, frete, marca e preço e ordenar a grade de produtos."),
     composition: "FilterBar · Checkbox · Range · Select · EntityCard · EmptyState · Button",
     ...recipe(ProductSearchBlock, "ProductSearchBlock", {}, { "ProductSearchBlock.tsx": productSearch, "ProductSearchBlock.module.css": productSearchCSS }),
   },
   {
     id: "course-01",
-    title: tr("Trilha de lições"),
+    title: tr("Meus cursos"),
     category: "education",
     description:
-      tr("Tela inicial de um curso: a barra com a porcentagem feita, o resumo da última atividade com as habilidades que subiram e a que caiu, e a trilha de unidades e passos com o passo atual marcado. Os estados carregando, vazio e concluído vêm da prop state."),
-    composition: "LessonPath · ProgressBar · Badge · Card · Callout · Skeleton · EmptyState · PageHeader",
-    ...recipe(CourseTrailBlock, "CourseTrailBlock", {}, { "CourseTrailBlock.tsx": courseTrail, "EducationBlocks.module.css": educationCSS }),
+      tr("Início de uma escola on-line para o aluno: a aula onde parou em destaque, com a foto, o tempo que falta e o progresso do curso, os cursos em andamento com quantas aulas faltam e o catálogo da escola filtrado por tema, com nota, aulas e preço. Os estados carregando e vazio vêm da prop state."),
+    composition: "Topbar · ProgressBar · Badge · Button · ChipGroup · EntityCard · Rating · EmptyState · Skeleton · PageHeader",
+    ...recipe(MyCoursesBlock, "MyCoursesBlock", {}, { "MyCoursesBlock.tsx": myCourses, "SchoolBar.tsx": schoolBarTSX, "courseData.ts": courseDataTS, "ELearningBlocks.module.css": eLearningCSS }),
   },
   {
     id: "quiz-01",
-    title: tr("Exercício com certo ou errado"),
+    title: tr("Teste do módulo"),
     category: "education",
     description:
-      tr("Um exercício por vez: a situação, a pergunta em destaque, a foto da cena quando há uma e as respostas em cartões grandes. Conferir marca a resposta certa e a escolhida, e a barra de baixo diz se acertou. No fim, quantas acertou."),
+      tr("Teste no fim de um módulo do curso: uma pergunta por vez, com a foto do passo de que ela fala e as respostas em cartões grandes. Conferir marca a resposta certa e a escolhida, e a barra de baixo diz se acertou e por quê. No fim, quantas acertou."),
     composition: "ChoiceCard · StickyFooter · Badge · ProgressBar · EmptyState · Button",
     ...recipe(QuizBlock, "QuizBlock", {}, { "QuizBlock.tsx": quiz, "EducationBlocks.module.css": educationCSS }),
   },
   {
     id: "modules-01",
-    title: tr("Módulos e aulas"),
+    title: tr("Página do curso"),
     category: "education",
     description:
-      tr("Curso dividido em módulos que abrem e fecham, cada um com o seu progresso e as aulas com duração e estado; abrir uma aula marca como feita e move o progresso do módulo e do curso."),
-    composition: "Accordion · ProgressBar · Item · Badge · PageHeader",
-    ...recipe(CourseModulesBlock, "CourseModulesBlock", {}, { "CourseModulesBlock.tsx": courseModules, "EducationBlocks.module.css": educationCSS }),
+      tr("Página de venda de um curso: a capa com o vídeo de apresentação, a nota e quantos alunos, o que vai aprender, o conteúdo por módulos com as aulas grátis marcadas e a professora. Na tela larga o preço e Comprar ficam numa caixa de compra fixa ao lado; no celular, no rodapé."),
+    composition: "Accordion · Rating · Avatar · Badge · Button · StickyFooter · PageHeader",
+    ...recipe(CoursePageBlock, "CoursePageBlock", {}, { "CoursePageBlock.tsx": coursePage, "courseData.ts": courseDataTS, "ELearningBlocks.module.css": eLearningCSS }),
   },
   {
     id: "video-lesson-01",
-    title: tr("Aula em vídeo"),
+    title: tr("Área do aluno"),
     category: "education",
     description:
-      tr("Aula com o vídeo, a lista de capítulos logo abaixo dele (ao lado, na tela larga), que acompanha a leitura e leva a cada trecho, e a transcrição dividida em capítulos."),
-    composition: "Video · Prose · TableOfContents · PageHeader",
-    ...recipe(VideoLessonBlock, "VideoLessonBlock", {}, { "VideoLessonBlock.tsx": videoLesson, "EducationBlocks.module.css": educationCSS }),
+      tr("Sala de aula do curso: o vídeo da aula em tamanho grande, a visão geral com a próxima aula e os materiais para baixar, e ao lado os módulos com as aulas, a atual marcada e as feitas com check. Concluir marca a aula e abre a próxima; o progresso do curso anda junto."),
+    composition: "Topbar · Video · Tabs · Prose · ProgressBar · Badge · Button",
+    ...recipe(ClassroomBlock, "ClassroomBlock", {}, { "ClassroomBlock.tsx": classroom, "SchoolBar.tsx": schoolBarTSX, "courseData.ts": courseDataTS, "ELearningBlocks.module.css": eLearningCSS }),
   },
   {
     id: "inspiration-01",
     title: tr("Mural de inspiração"),
     category: "discovery",
     description:
-      tr("Mural de fotos em colunas como Pinterest e Unsplash: alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim. Tab segue a ordem das fotos."),
+      tr("Explorar um mural de fotos em colunas, filtrar por tema, salvar com um toque e carregar mais."),
     composition: "Masonry · Segmented · IconButton · Avatar",
     ...recipe(InspirationBlock, "InspirationBlock", {}, { "InspirationBlock.tsx": inspiration, "InspirationBlock.module.css": inspirationCSS }),
   },
@@ -1005,7 +1161,7 @@ export const blockRegistry = [
     title: tr("Busca de estadia"),
     category: "discovery",
     description:
-      tr("Busca de hospedagem como Airbnb e Booking: pílulas de filtro com faixa de preço e gaveta de mais filtros, calendário com preço por noite, mapa com o preço de cada estadia e cartões com nota e total das noites escolhidas. Cartão e marcador se destacam juntos."),
+      tr("Buscar hospedagem por datas e preço, ver as estadias no mapa e comparar nota e total das noites."),
     composition: "FilterBar · Calendar · D3Chart (geo) · EntityCard · Range · Drawer · Segmented · Checkbox",
     ...recipe(StaySearchBlock, "StaySearchBlock", {}, {
       "StaySearchBlock.tsx": staySearch,
@@ -1014,11 +1170,29 @@ export const blockRegistry = [
     }),
   },
   {
+    id: "stay-01",
+    title: tr("Anúncio da estadia"),
+    category: "discovery",
+    description:
+      tr("Reservar uma estadia: ver as fotos e a casa, escolher as datas e os hóspedes e conferir o preço."),
+    composition: "ImageGallery · Calendar · GuestPicker · Rating · Avatar · Card · Callout · StickyFooter · Button",
+    ...recipe(StayBlock, "StayBlock", {}, { "StayBlock.tsx": stay, "StayBlock.module.css": stayCSS }),
+  },
+  {
+    id: "trips-01",
+    title: tr("Minhas viagens"),
+    category: "discovery",
+    description:
+      tr("Ver as próximas viagens e as passadas, com o roteiro de cada dia, e avaliar uma estadia."),
+    composition: "Segmented · Rating · Badge · Button",
+    ...recipe(TripsBlock, "TripsBlock", {}, { "TripsBlock.tsx": trips, "TripsBlock.module.css": tripsCSS }),
+  },
+  {
     id: "bento-01",
     title: tr("Home de dados em bento"),
     category: "dashboards",
     description:
-      tr("Página inicial de um site de dados em grade de 12 colunas: menu em pílula flutuante, destaque, número grande, três indicadores e análise. No Tema Vidro, os blocos e o menu ficam de vidro; no celular, uma coluna só."),
+      tr("Ver os números de um site de dados numa grade bento: destaque, número grande, indicadores e análise."),
     composition: "Card · Hero · Stat · Sparkline · Segmented · Button · Badge",
     ...recipe(BentoBlock, "BentoBlock", {}, {
       "BentoBlock.tsx": bento,
@@ -1030,7 +1204,7 @@ export const blockRegistry = [
     title: tr("Status do serviço"),
     category: "dashboards",
     description:
-      tr("Página de status como as do GitHub e da Atlassian: resumo no topo, disponibilidade de 90 dias por sistema (30 ou 60 no celular), incidente em andamento com as atualizações e inscrição por e-mail para avisos."),
+      tr("Ver se um serviço está no ar: disponibilidade de 90 dias por sistema, incidentes e aviso por e-mail."),
     composition: "UptimeBar · ActivityTimeline · Callout · PageHeader · Badge · Input · Button",
     ...recipe(StatusPageBlock, "StatusPageBlock", {}, { "StatusPageBlock.tsx": statusPage, "StatusPageBlock.module.css": statusPageCSS }),
   },
@@ -1039,8 +1213,8 @@ export const blockRegistry = [
     title: tr(presentation === "inline" ? "Perguntas sobre o projeto" : "Conversa em painel lateral"),
     category: "conversation",
     description: tr(presentation === "inline"
-      ? "Conversa ao lado do contexto do projeto. Envio pode ser cancelado, e um erro preserva o rascunho para tentar de novo."
-      : "A página do projeto continua visível; a conversa abre num painel lateral e devolve o foco ao botão quando fecha."),
+      ? "Conversar sobre um projeto com o contexto ao lado, cancelar um envio e manter o rascunho no erro."
+      : "Abrir uma conversa num painel lateral sem sair da página do projeto e voltar ao botão ao fechar."),
     composition: "Message · MessageScroller · IntentComposer · Callout · Item · Badge · Drawer",
     ...recipe(ConversationExample, "ConversationExample", { presentation }, {
       "ConversationExample.tsx": conversationExample.replace(/from ['"]\.\.\/blocks\/ConversationBlock['"]/g, "from './ConversationBlock'"),

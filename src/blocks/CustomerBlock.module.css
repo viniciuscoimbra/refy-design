@@ -1,0 +1,194 @@
+.page {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1120px;
+  margin-inline: auto;
+  min-width: 0;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.heading {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-1);
+}
+.stats {
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--line);
+}
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.aside {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.main {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.owner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.deals,
+.noteList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deals li + li,
+.noteList li + li {
+  border-block-start: 1px solid var(--line);
+}
+.amount {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+.notes {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+}
+.noteActions {
+  display: flex;
+  justify-content: flex-end;
+}
+.noteList li {
+  padding-block: var(--space-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.notice:empty {
+  position: absolute;
+}
+.notice {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+@container (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* On a phone the contact comes before the history: the phone number is what a CRM user looks for first. */
+  .aside {
+    order: 0;
+  }
+}
+@container (max-width: 520px) {
+  .page {
+    gap: var(--space-5);
+    padding-block-start: var(--space-5);
+  }
+  .actions {
+    inline-size: 100%;
+  }
+  /* The trail first, then the photo and the name side by side; the line under the name and the badges
+     take the whole width, so the name column is not squeezed to 240 px. */
+  .who {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+  .heading {
+    display: contents;
+  }
+  .who .eyebrow,
+  .who .heading > :not(.title) {
+    grid-column: 1 / -1;
+  }
+  .who .eyebrow {
+    grid-row: 1;
+  }
+  .avatar {
+    grid-row: 2;
+    grid-column: 1;
+    width: 56px;
+    height: 56px;
+  }
+  .who .title {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  /* Three amounts side by side on a phone: the number shrinks before a tile drops to its own row. */
+  .stats {
+    --stat-value-size: var(--text-h4);
+  }
+  .actions > * {
+    flex: 1;
+  }
+}
+
+/* The page is its own container, and a container query does not style the container itself: the
+   phone margin of the theme comes from the viewport. */
+@media (max-width: 520px) {
+  .page {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+}
+
+/* The email and phone are the row's action: on a touch screen the link fills the value cell and is
+   44 px tall, not just the 17 px of the text. */
+@media (pointer: coarse) {
+  .contactLink {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 44px;
+  }
+}

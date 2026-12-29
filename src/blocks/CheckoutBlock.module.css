@@ -25,9 +25,10 @@
 }
 .title {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-lg);
-  font-weight: var(--weight-semi);
+  font-weight: var(--weight-heading);
   color: var(--ink-1);
 }
 .muted {

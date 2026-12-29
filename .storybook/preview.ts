@@ -17,6 +17,7 @@ import {
   usePlaygroundConfig,
 } from "../src/pages/PlaygroundPage/themeConfig";
 import { skins } from "../src/stories/skins";
+import "../src/stories/allSkins";
 import { registerLocaleText } from "../src/pages/RefySitePage/i18n";
 import docsPt from "../src/pages/RefySitePage/locales/docs.pt.json";
 import demoPt from "../src/pages/RefySitePage/locales/demo.pt.json";

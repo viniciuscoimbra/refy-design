@@ -1,4 +1,6 @@
 .wrap {
+  /* As a grid or flex item it may shrink below the month width of the theme, down to the screen. */
+  min-width: 0;
   max-width: var(--calendar-max-width, 100%);
   flex-wrap: var(--calendar-wrap, wrap);
   display: inline-flex;

@@ -315,6 +315,16 @@
           "description": "Papel CSS --weight-semibold; origem Refy 0.4.0; escopo base; ativo, sem remoção prevista.",
           "deprecated": false
         },
+        "--weight-heading": {
+          "value": "var(--weight-semi)",
+          "description": "Peso dos títulos (h1, h2 e título de cartão). Segue --weight-semi até o tema separar título e ênfase do corpo; criado em 28/12/2026.",
+          "deprecated": false
+        },
+        "--word-spacing-heading": {
+          "value": "normal",
+          "description": "Espaço entre as palavras dos títulos. Fontes de título com espaço estreito pedem um pouco mais em tamanho grande; criado em 28/12/2026.",
+          "deprecated": false
+        },
         "--control-border-width": {
           "value": "1px",
           "description": "Skin: control-border-width. Override opcional por ThemeProvider; preserva o papel semântico de cor.",
@@ -3426,8 +3436,8 @@
           "deprecated": false
         },
         "--weak": {
-          "value": "var(--tertiary-container)",
-          "description": "Papel CSS --weak; origem Refy 0.4.0; escopo dark; ativo, sem remoção prevista.",
+          "value": "#fbbf24",
+          "description": "Papel CSS --weak; escopo dark; âmbar como no claro e no editorial, ajustado em 28/12/2026 (apontava para --tertiary-container, um salmão que lia como erro).",
           "deprecated": false
         },
         "--ok": {

@@ -327,7 +327,28 @@
       "code": "import { MaskedValue } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof MaskedValue>,\n    'value' | 'currency' | 'label' | 'mask' | 'copyable'\n  > = {\n    value: 'sk_test_51H8xY2',\n    currency: 'USD',\n    label: 'API key',\n    mask: 'sk_test_••••',\n    copyable: true,\n  };\n  return <MaskedValue {...args} />;\n}"
     }
   ],
-  "tokens": [],
+  "tokens": [
+    {
+      "name": "--masked-value-lg-font",
+      "fallback": "var(--font-body)"
+    },
+    {
+      "name": "--masked-value-lg-symbol-size",
+      "fallback": "var(--masked-value-symbol-size, 1em)"
+    },
+    {
+      "name": "--masked-value-lg-tracking",
+      "fallback": "normal"
+    },
+    {
+      "name": "--masked-value-symbol-gap",
+      "fallback": "0"
+    },
+    {
+      "name": "--masked-value-symbol-size",
+      "fallback": "1em"
+    }
+  ],
   "maturity": {
     "state": "experimental",
     "gaps": [

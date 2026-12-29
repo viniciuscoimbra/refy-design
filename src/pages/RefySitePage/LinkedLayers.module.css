@@ -1,0 +1,18 @@
+.layers { display: grid; gap: var(--space-3); }
+.layers h2 { margin: 0; font: 600 var(--text-h3, 22px)/1.2 var(--font-heading); color: var(--ink-1); }
+.layers dl { display: grid; gap: var(--space-3); margin: 0; }
+/* O rótulo da camada fica numa coluna fixa também no celular: os três se comportam igual. */
+.layers dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-3); align-items: baseline; }
+.layers dt { color: var(--ink-3); font-size: var(--text-sm, 14px); }
+.layers dd { margin: 0; }
+/* Alvo de 36 px de altura com 8 px entre os links: passa o mínimo de 24 px com espaçamento do WCAG 2.2 (2.5.8). */
+.layers ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.chip { display: inline-flex; align-items: center; min-block-size: 36px; padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-full, 999px); color: var(--ink-1); font-size: var(--text-sm, 14px); text-decoration: none; }
+.link:hover { border-color: var(--primary); color: var(--primary-ink, var(--primary)); }
+.link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.piece { color: var(--ink-3); }
+@media (max-width: 639px) {
+  .layers dl > div { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-2); }
+}
+
+@media (max-width: 640px) { .chip { min-block-size: 44px; } }

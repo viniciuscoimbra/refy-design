@@ -1,0 +1,11 @@
+{
+  "core": { "pt": "componentes-essenciais", "en": "core-components", "es": "componentes-esenciales" },
+  "media": { "pt": "midia-e-entretenimento", "en": "media-and-entertainment", "es": "medios-y-entretenimiento" },
+  "geolocation": { "pt": "mapas-e-geolocalizacao", "en": "maps-and-geolocation", "es": "mapas-y-geolocalizacion" },
+  "conversation": { "pt": "conversacao-e-ia", "en": "conversation-and-ai", "es": "conversacion-e-ia" },
+  "analytics": { "pt": "dados-e-analise", "en": "data-and-analytics", "es": "datos-y-analisis" },
+  "operations": { "pt": "trabalho-e-colaboracao", "en": "work-and-collaboration", "es": "trabajo-y-colaboracion" },
+  "commerce": { "pt": "comercio-e-assinaturas", "en": "commerce-and-subscriptions", "es": "comercio-y-suscripciones" },
+  "finance": { "pt": "financeiro-e-pagamentos", "en": "finance-and-payments", "es": "finanzas-y-pagos" },
+  "content": { "pt": "conteudo-e-aprendizagem", "en": "content-and-learning", "es": "contenido-y-aprendizaje" }
+}

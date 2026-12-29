@@ -6,6 +6,7 @@ import styles from "./RefySitePage.module.css";
 import type { Locale } from "./i18n";
 import { patternHeadings } from "./SitePatternsMeta";
 import type { PatternTopic } from "./SitePatternsMeta";
+import { linkFamilies } from "./FamilyLinks";
 
 type L3 = Record<Locale, string>;
 const l = (pt: string, en: string, es: string): L3 => ({ pt, en, es });
@@ -360,5 +361,5 @@ const pages: Record<PatternTopic, (locale: Locale) => ReactNode> = { formularios
 
 /** Corpo de uma página dos Padrões. */
 export function PatternBody({ topic, locale }: { topic: PatternTopic; locale: Locale }) {
-  return <>{pages[topic](locale)}</>;
+  return <>{linkFamilies(pages[topic](locale))}</>;
 }

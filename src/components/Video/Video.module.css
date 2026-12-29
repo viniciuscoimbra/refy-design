@@ -32,6 +32,7 @@ video.media {
   width: 100%;
   padding: 0;
   border: 0;
+  font: inherit;
   cursor: pointer;
   background: transparent;
 }
@@ -75,8 +76,10 @@ video.media {
   inset-inline-end: 0;
   bottom: 0;
   padding: var(--space-6) var(--space-4) var(--space-3);
-  background: linear-gradient(to top, color-mix(in srgb, var(--ink-1) 70%, transparent), transparent);
-  color: var(--bg);
+  /* Over a photo the veil is dark and the text light in every mode (--ink-1 and --bg swap in dark
+     mode), and it stays at 60% black under the line, so white text keeps 4.5:1 over a white frame. */
+  background: linear-gradient(to top, color-mix(in srgb, var(--legacy-black) 72%, transparent), color-mix(in srgb, var(--legacy-black) 60%, transparent) 72%, transparent);
+  color: var(--legacy-white);
   font-size: var(--text-sm);
   font-weight: var(--weight-semi);
   text-align: start;

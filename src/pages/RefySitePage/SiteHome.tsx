@@ -41,19 +41,37 @@ export const heroText = {
  * goes by message, like the gallery thumbnails, so a theme switch repaints it without a reload.
  * `interactive` leaves it usable; otherwise it is a picture for the eye and screen readers skip it.
  */
+// The lowest height near `target` (down to `min`, then up) that no line of text crosses.
+function cleanCut(doc: Document, target: number, min: number) {
+  const spans: Array<[number, number]> = [];
+  const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  const range = doc.createRange();
+  for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+    if (!node.textContent?.trim()) continue;
+    range.selectNodeContents(node);
+    for (const rect of Array.from(range.getClientRects())) if (rect.height) spans.push([rect.top, rect.bottom]);
+  }
+  const free = (y: number) => !spans.some(([top, bottom]) => top - 4 < y && y < bottom + 4);
+  for (let y = target; y >= min; y -= 2) if (free(y)) return y;
+  for (let y = target; y <= target + 160; y += 2) if (free(y)) return y;
+  return target;
+}
 export function LiveTemplate({ id, theme, mode, title, width: wide = 1280, height: tall = 800, interactive = false, phone }: {
   id: string; theme: RefyTheme; mode: string; title: string; width?: number; height?: number; interactive?: boolean;
-  /** Document size used when the box is narrower than 640 px: a desktop screen scaled to a phone is unreadable. */
-  phone?: { width: number; height: number };
+  /** Document size used when the box is narrower than 640 px: a desktop screen scaled to a phone is unreadable.
+   * With `cut` ([target, min]) the box shows only the top of the screen and ends in a gap between lines of text near `target`. */
+  phone?: { width: number; height: number; cut?: [number, number]; below?: number };
 }) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [boxWidth, setBoxWidth] = useState(0);
-  const narrow = !!phone && boxWidth > 0 && boxWidth < 640;
+  const narrow = !!phone && boxWidth > 0 && boxWidth < (phone.below ?? 640);
   const width = narrow ? phone!.width : wide;
   const height = narrow ? phone!.height : tall;
   const scale = boxWidth / width;
   const [visible, setVisible] = useState(false);
+  const [shown, setShown] = useState(0);
+  const cut = narrow ? phone!.cut : undefined;
   useEffect(() => {
     const element = box.current;
     if (!element) return;
@@ -78,7 +96,23 @@ export function LiveTemplate({ id, theme, mode, title, width: wide = 1280, heigh
     element.style.setProperty("--live-width", String(width));
     element.style.setProperty("--live-height", String(height));
     element.style.setProperty("--live-scale", String(scale || 0));
-  }, [width, height, scale]);
+    // Até o corte ser medido, a caixa usa a altura-alvo; com a tela inteira, a grade encolheria depois.
+    element.style.setProperty("--live-shown", String(cut ? shown || cut[0] : height));
+  }, [width, height, scale, cut, shown]);
+  // The cut is measured inside the frame (same origin) once the screen has settled: a fixed height
+  // would split a line of text in the languages whose sentences run longer.
+  useEffect(() => {
+    if (!cut || !visible) return;
+    let stop = false;
+    const measure = () => {
+      const doc = frame.current?.contentDocument;
+      if (stop) return;
+      if (!doc?.body || doc.readyState !== "complete" || !doc.querySelector("#root *")) return void window.setTimeout(measure, 300);
+      window.setTimeout(() => { if (!stop) doc.fonts.ready.then(() => !stop && setShown(cleanCut(doc, cut[0], cut[1]))); }, 1500);
+    };
+    measure();
+    return () => { stop = true; };
+  }, [cut?.[0], cut?.[1], visible, theme, mode, id]);
   useEffect(() => {
     const send = () => frame.current?.contentWindow?.postMessage({ type: "refy:block-theme", theme, mode }, window.location.origin);
     const ready = (event: MessageEvent) => {

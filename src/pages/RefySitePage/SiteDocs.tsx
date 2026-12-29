@@ -14,6 +14,7 @@ import { InstallCommand, NotInVersion, SinceBadge, VersionSelect, mobileSince, u
 import { versionsPolicy } from "./SiteVersions";
 import { cdnPage } from "./cdnPage.mjs";
 import { guidePages } from "./SiteGuides";
+import { FamilyLinked } from "./familyLinksHost";
 import { motionDocsMeta } from "./motionDocsMeta";
 import type { GuideTopic } from "./SiteGuides";
 import { foundationPages } from "./SiteFoundationsMeta";
@@ -43,7 +44,7 @@ export default function App() {
 
 const themeFile = `{
   "name": "cobalto",
-  "label": "Cobalto",
+  "label": "Cobalt",
   "tokens": {
     "--font-brand": "\\"Space Grotesk\\", system-ui, sans-serif",
     "--radius-md": "8px"
@@ -56,7 +57,7 @@ const themeFile = `{
 
 const glassFile = `{
   "name": "vidro",
-  "label": "Vidro",
+  "label": "Glass",
   "material": "glass",
   "tokens": { "--button-radius": "9999px", "--card-radius": "28px" }
 }`;
@@ -765,7 +766,7 @@ const pt: Record<BaseTopic, DocPage> = {
       </section>
       <section id="requisitos">
         <h2>Requisitos</h2>
-        <p><code>react</code> 19.1 ou mais, <code>react-native</code> 0.76 ou mais e <code>react-native-svg</code> 15 ou mais. O <code>@shopify/react-native-skia</code> é opcional: só o vidro de verdade do tema Vidro precisa dele.</p>
+        <p><code>react</code> 19.1 ou mais, <code>react-native</code> 0.76 ou mais e <code>react-native-svg</code> 15 ou mais. O <code>@shopify/react-native-skia</code> é opcional: só o vidro de verdade do tema Glass precisa dele.</p>
       </section>
       </>}
     />,
@@ -791,7 +792,7 @@ const pt: Record<BaseTopic, DocPage> = {
       </section>
       <section id="vidro">
         <h2>Vidro</h2>
-        <p><code>"material": "glass"</code> faz Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast e Accordion desenharem vidro líquido: dobram a página atrás deles, incham no toque, a seleção do Segmented viaja como lente e o botão do Switch se arrasta e o vidro do botão que abre um Menu ou um Popover cresce até virar o painel. Os campos (Input, Select, Multiselect, Combobox, PhoneInput e Textarea) e o Chip de filtro usam o mesmo vidro. O tema Vidro do refy já vem assim. O motor é o do Liquid Glass UI (MIT) e só é baixado quando um tema de vidro monta um desses componentes. Sem WebGL2 vale o CSS do tema.</p>
+        <p><code>"material": "glass"</code> faz Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast e Accordion desenharem vidro líquido: dobram a página atrás deles, incham no toque, a seleção do Segmented viaja como lente e o botão do Switch se arrasta e o vidro do botão que abre um Menu ou um Popover cresce até virar o painel. Os campos (Input, Select, Multiselect, Combobox, PhoneInput e Textarea) e o Chip de filtro usam o mesmo vidro. O tema Glass do refy já vem assim. O motor é o do Liquid Glass UI (MIT) e só é baixado quando um tema de vidro monta um desses componentes. Sem WebGL2 vale o CSS do tema.</p>
         <p>No Mobile o mesmo tema desenha vidro fosco. Para o vidro que dobra a tela, instale o <code>@shopify/react-native-skia</code> e envolva a tela em <code>GlassBackdrop</code>, de <code>@refy-design/mobile/glass</code>.</p>
         <CodeBlock label="vidro.json" language="json" code={glassFile} />
       </section>
@@ -858,7 +859,7 @@ const en: Record<BaseTopic, DocPage> = {
       </section>
       <section id="requisitos">
         <h2>Requirements</h2>
-        <p><code>react</code> 19.1 or later, <code>react-native</code> 0.76 or later and <code>react-native-svg</code> 15 or later. <code>@shopify/react-native-skia</code> is optional: only the real glass of the Vidro theme needs it.</p>
+        <p><code>react</code> 19.1 or later, <code>react-native</code> 0.76 or later and <code>react-native-svg</code> 15 or later. <code>@shopify/react-native-skia</code> is optional: only the real glass of the Glass theme needs it.</p>
       </section>
       </>}
     />,
@@ -884,7 +885,7 @@ const en: Record<BaseTopic, DocPage> = {
       </section>
       <section id="vidro">
         <h2>Glass</h2>
-        <p><code>"material": "glass"</code> makes Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast and Accordion draw liquid glass: they bend the page behind them, swell under a press, the Segmented selection travels as a lens and the Switch knob can be dragged and the glass of the button that opens a Menu or a Popover grows into the panel. The fields (Input, Select, Multiselect, Combobox, PhoneInput and Textarea) and the filter Chip use the same glass. refy's Vidro theme ships this way. The engine is Liquid Glass UI (MIT) and loads only when a glass theme mounts one of these components. Without WebGL2 the theme's CSS stays.</p>
+        <p><code>"material": "glass"</code> makes Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast and Accordion draw liquid glass: they bend the page behind them, swell under a press, the Segmented selection travels as a lens and the Switch knob can be dragged and the glass of the button that opens a Menu or a Popover grows into the panel. The fields (Input, Select, Multiselect, Combobox, PhoneInput and Textarea) and the filter Chip use the same glass. refy's Glass theme ships this way. The engine is Liquid Glass UI (MIT) and loads only when a glass theme mounts one of these components. Without WebGL2 the theme's CSS stays.</p>
         <p>On Mobile the same theme draws frosted glass. For glass that bends the screen, install <code>@shopify/react-native-skia</code> and wrap the screen in <code>GlassBackdrop</code>, from <code>@refy-design/mobile/glass</code>.</p>
         <CodeBlock label="glass.json" language="json" code={glassFile} />
       </section>
@@ -951,7 +952,7 @@ const es: Record<BaseTopic, DocPage> = {
       </section>
       <section id="requisitos">
         <h2>Requisitos</h2>
-        <p><code>react</code> 19.1 o superior, <code>react-native</code> 0.76 o superior y <code>react-native-svg</code> 15 o superior. <code>@shopify/react-native-skia</code> es opcional: solo el vidrio real del tema Vidro lo necesita.</p>
+        <p><code>react</code> 19.1 o superior, <code>react-native</code> 0.76 o superior y <code>react-native-svg</code> 15 o superior. <code>@shopify/react-native-skia</code> es opcional: solo el vidrio real del tema Glass lo necesita.</p>
       </section>
       </>}
     />,
@@ -977,7 +978,7 @@ const es: Record<BaseTopic, DocPage> = {
       </section>
       <section id="vidro">
         <h2>Vidrio</h2>
-        <p><code>"material": "glass"</code> hace que Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast y Accordion dibujen vidrio líquido: curvan la página detrás de ellos, se hinchan al tocarlos, la selección de Segmented viaja como una lente y el botón de Switch se arrastra y el vidrio del botón que abre un Menu o un Popover crece hasta volverse el panel. Los campos (Input, Select, Multiselect, Combobox, PhoneInput y Textarea) y el Chip de filtro usan el mismo vidrio. El tema Vidro de refy ya viene así. El motor es el de Liquid Glass UI (MIT) y solo se descarga cuando un tema de vidrio monta uno de estos componentes. Sin WebGL2 queda el CSS del tema.</p>
+        <p><code>"material": "glass"</code> hace que Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast y Accordion dibujen vidrio líquido: curvan la página detrás de ellos, se hinchan al tocarlos, la selección de Segmented viaja como una lente y el botón de Switch se arrastra y el vidrio del botón que abre un Menu o un Popover crece hasta volverse el panel. Los campos (Input, Select, Multiselect, Combobox, PhoneInput y Textarea) y el Chip de filtro usan el mismo vidrio. El tema Glass de refy ya viene así. El motor es el de Liquid Glass UI (MIT) y solo se descarga cuando un tema de vidrio monta uno de estos componentes. Sin WebGL2 queda el CSS del tema.</p>
         <p>En Mobile el mismo tema dibuja vidrio esmerilado. Para el vidrio que curva la pantalla, instala <code>@shopify/react-native-skia</code> y envuelve la pantalla en <code>GlassBackdrop</code>, de <code>@refy-design/mobile/glass</code>.</p>
         <CodeBlock label="vidrio.json" language="json" code={glassFile} />
       </section>
@@ -1105,7 +1106,7 @@ export function GuidePage({ title, navLabel, groups, activeHref, page, eyebrow, 
         </Heading>
         {versioned && <div className={styles.versionMobile}><VersionSelect compact /></div>}
         <NotInVersion since={since} />
-        <Prose measure="full" className={styles.docProse}>{page.body}</Prose>
+        <Prose measure="full" className={styles.docProse}><FamilyLinked>{page.body}</FamilyLinked></Prose>
         <nav className={styles.docPager} aria-label={text.pager}>
           {previous && <NavCard direction="back" eyebrow={text.previous} title={previous.label} href={localePath(locale, previous.href)} onClick={go(previous.href)} />}
           {next && <NavCard direction="forward" eyebrow={text.next} title={next.label} href={localePath(locale, next.href)} onClick={go(next.href)} className={styles.docPagerNext} />}

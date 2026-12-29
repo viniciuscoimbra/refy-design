@@ -21,7 +21,9 @@ import { downloadThemeFile } from "./themeFile";
 import { typographyNames, typographyTheme } from "./typographySample";
 import type { TypographySampleView } from "./typographySample";
 import { skins } from "../../stories/skins";
+import "../../stories/allSkins";
 import styles from "./Workbench.module.css";
+import "../../stories/allSkins";
 
 export type PlaygroundView =
   | "theme"
@@ -56,6 +58,7 @@ export function PlaygroundPage({
   onSelectionChange,
   onStartDefault,
   chromeMode = "light",
+  themeEditor = false,
 }: {
   config: PlaygroundConfig;
   onChange: (patch: Partial<PlaygroundConfig>) => void;
@@ -64,6 +67,8 @@ export function PlaygroundPage({
   selection?: Partial<PlaygroundSelection>;
   onSelectionChange?: (patch: Partial<PlaygroundSelection>) => void;
   onStartDefault?: () => void;
+  /** No editor de tema do site (/temas/criar) o título diz "Editor de tema" e o tema que está aberto. */
+  themeEditor?: boolean;
   /** Kept for existing callers: the theme picker is always shown now. */
   showPresets?: boolean;
   /** Color mode of the page around the preview (the site's mode on refy.design). */
@@ -126,8 +131,8 @@ export function PlaygroundPage({
       </ThemeProvider>
       <header className={styles.toolbar} aria-label={tr("Editor de tema")}>
         <div className={styles.heading}>
-          <strong>{tr("Playground")}</strong>
-          <span>{config.customTheme ? tr("Tema personalizado") : tr("Crie o tema do seu produto")}</span>
+          <strong>{themeEditor ? tr("Editor de tema") : tr("Playground")}</strong>
+          <span>{config.customTheme ? tr("Tema personalizado") : themeEditor ? `${tr("Tema aberto")}: ${skins[config.skin]?.label ?? config.skin}` : tr("Crie o tema do seu produto")}</span>
         </div>
         <div className={styles.toolbarControls}>
           <Select

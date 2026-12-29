@@ -2,6 +2,7 @@ import { loadFamilyText, tr } from "../RefySitePage/i18n";
 import { MobileDocumentation, MobileToc, PlatformToggle } from "./MobileDocumentation";
 import { syncPlatformUrl, usePlatform } from "../RefySitePage/platform";
 import { useEffect, useReducer, useState } from "react";
+import type { ReactNode } from "react";
 import {
   Badge,
   Button,
@@ -174,10 +175,13 @@ export function ComponentDocumentation({
   id,
   onCustomize,
   onSelect,
+  footer,
 }: {
   id: string;
   onCustomize?: () => void;
   onSelect?: (id: string) => void;
+  /** Fim da ficha no site (as telas que usam o componente); o Playground não passa. */
+  footer?: ReactNode;
 }) {
   const [loadedDoc, setDoc] = useState<ComponentDocument | undefined>(() =>
     cache.get(id),
@@ -512,6 +516,7 @@ export function ComponentDocumentation({
           )}
         </Section>
         </>)}
+        {footer}
       </article>
       <aside className={styles.toc}>
         {mobile ? <MobileToc id={id} /> : <TableOfContents key={id} items={sections} label={tr("Nesta página")} />}

@@ -312,10 +312,12 @@
   --type-navigation-line: 20px;
   --type-navigation-size: 14px;
   --weight-bold: 700;
+  --weight-heading: var(--weight-semi);
   --weight-medium: 500;
   --weight-regular: 400;
   --weight-semi: 600;
   --weight-semibold: var(--weight-semi);
+  --word-spacing-heading: normal;
   --z-dropdown: 1000;
   --z-modal: 1200;
   --z-overlay: 1100;
@@ -500,7 +502,7 @@
   --surface-variant: #394654;
   --tertiary: #ffb3af;
   --tertiary-container: #fc7c78;
-  --weak: var(--tertiary-container);
+  --weak: #fbbf24;
   --weak-ink: #ffd58a;
   --weak-soft: #443519;
   color-scheme: dark;
@@ -696,6 +698,7 @@
   --shadow-focus-ring-soft: 0 0 0 4px color-mix(in srgb, var(--primary) 8%, transparent);
   --text-md: var(--text-base);
   --timeline-line: var(--outline);
+  --weight-heading: var(--weight-semi);
   --weight-semibold: var(--weight-semi);
 }
 [data-refy-scope]:not([data-refy-root])[data-theme="light"] {
@@ -739,7 +742,6 @@
   --ok: var(--primary);
   --shadow-focus-ring: 0 0 0 3px color-mix(in srgb, var(--primary) 45%, transparent);
   --surface-2: var(--surface-container);
-  --weak: var(--tertiary-container);
 }
 
 [data-refy-scope]:not([data-refy-root])[data-theme="editorial"] {
@@ -880,6 +882,7 @@
   --tertiary-fixed-dim: #ffb3af;
   --text-md: var(--text-base);
   --timeline-line: var(--outline);
+  --weight-heading: var(--weight-semi);
   --weight-semibold: var(--weight-semi);
 }
 [data-refy-scope]:not([data-refy-root])[data-refy-mode-switch][data-theme="light"] {
@@ -1047,7 +1050,7 @@
   --surface-variant: #394654;
   --tertiary: #ffb3af;
   --tertiary-container: #fc7c78;
-  --weak: var(--tertiary-container);
+  --weak: #fbbf24;
   --weak-ink: #ffd58a;
   --weak-soft: #443519;
   color-scheme: dark;
@@ -1159,6 +1162,7 @@
   --badge-height: initial;
   --badge-padding-inline: initial;
   --badge-radius: initial;
+  --bento-backdrop: initial;
   --bottom-nav-action-radius: initial;
   --bottom-nav-action-size: initial;
   --bottom-nav-background: initial;
@@ -1235,6 +1239,7 @@
   --callout-success-border: initial;
   --callout-success-icon-background: initial;
   --callout-success-icon-color: initial;
+  --card-backdrop: initial;
   --card-description-gap: initial;
   --card-description-leading: initial;
   --card-description-size: initial;
@@ -1304,6 +1309,10 @@
   --control-shadow: initial;
   --control-transform-duration: initial;
   --control-transform-ease: initial;
+  --countdown-background: initial;
+  --countdown-border: initial;
+  --countdown-color: initial;
+  --countdown-label-color: initial;
   --coverflow-angle: initial;
   --coverflow-gap: initial;
   --coverflow-item-padding: initial;
@@ -1450,6 +1459,11 @@
   --log-viewer-border: initial;
   --log-viewer-font-size: initial;
   --log-viewer-radius: initial;
+  --masked-value-lg-font: initial;
+  --masked-value-lg-symbol-size: initial;
+  --masked-value-lg-tracking: initial;
+  --masked-value-symbol-gap: initial;
+  --masked-value-symbol-size: initial;
   --matrix-point-size: initial;
   --media-rail-badge-background: initial;
   --media-rail-badge-color: initial;
@@ -1527,6 +1541,10 @@
   --presence-ring-gap: initial;
   --presence-ring-surface: initial;
   --presence-ring-width: initial;
+  --progress-fill: initial;
+  --progress-height: initial;
+  --progress-label-color: initial;
+  --progress-track: initial;
   --property-picker-gap: initial;
   --property-picker-height: initial;
   --property-picker-radius: initial;

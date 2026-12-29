@@ -33,6 +33,7 @@
   margin: 0;
   color: var(--ink-1);
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h5);
 }
 .calendarWrap > p,

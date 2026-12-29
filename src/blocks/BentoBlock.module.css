@@ -1,4 +1,9 @@
 /* Bento home: a 12-column grid of tiles. Colors, radius and glass come from the theme. */
+/* O fundo da tela vem do tema: um tema de vidro precisa de algo atrás de todos os cartões, não só do herói. */
+.stage {
+  min-block-size: 100%;
+  background: var(--bento-backdrop, transparent);
+}
 .page {
   max-width: 1200px;
   margin-inline: auto;
@@ -75,8 +80,21 @@
   grid-column: span 4;
 }
 /* The sparkline keeps the size it was drawn at instead of stretching to the tile width. */
+.headChart {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.headNote {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+.headSpark {
+  width: 100%;
+  height: 120px;
+}
 .third .spark {
-  width: 160px;
+  width: 100%;
   height: 40px;
 }
 .editorial {
@@ -92,7 +110,7 @@
 }
 .article h2 {
   margin: 0;
-  font: var(--weight-semi) var(--text-h2) / 1.15 var(--font-heading);
+  font: var(--weight-heading) var(--text-h2) / 1.15 var(--font-heading);
   color: var(--ink-1);
 }
 .article p {

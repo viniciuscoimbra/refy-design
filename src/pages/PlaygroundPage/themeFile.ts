@@ -1,7 +1,9 @@
 import { skins } from "../../stories/skins";
+import "../../stories/allSkins";
 import type { ThemeFile } from "../../stories/skins";
 import { customTheme, resolveTheme } from "./themeConfig";
 import type { PlaygroundConfig } from "./themeConfig";
+import "../../stories/allSkins";
 
 /** The current Playground theme as a file in the shape of src/themes/*.json: drop it in that folder and it is a theme. */
 export function themeFile(config: PlaygroundConfig): ThemeFile {

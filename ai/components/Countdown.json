@@ -231,7 +231,24 @@
       "code": "import { Countdown } from '@refy-design/web';\nconst inFromNow = (ms: number) => new Date(Date.now() + ms);\nconst HOUR = 3600 * 1000;\nexport function Example() {\n  return (\n    <Countdown\n      to={inFromNow(6 * 24 * HOUR + 3 * HOUR + 20 * 60 * 1000)}\n      variant=\"boxes\"\n      format=\"dhm\"\n      label=\"Free trial ends in\"\n    />\n  );\n}"
     }
   ],
-  "tokens": [],
+  "tokens": [
+    {
+      "name": "--countdown-background",
+      "fallback": "var(--surface-2)"
+    },
+    {
+      "name": "--countdown-border",
+      "fallback": "var(--line)"
+    },
+    {
+      "name": "--countdown-color",
+      "fallback": "var(--ink-1)"
+    },
+    {
+      "name": "--countdown-label-color",
+      "fallback": "var(--ink-2)"
+    }
+  ],
   "maturity": {
     "state": "estavel"
   }

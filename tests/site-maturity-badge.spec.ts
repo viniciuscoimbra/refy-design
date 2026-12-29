@@ -15,6 +15,7 @@ test("ficha: Button estável, Chip beta com o que falta, em pt e en", async ({ p
   await page.goto(new URL("/en/components/chip", site.url).href, { waitUntil: "networkidle" });
   const chip = page.locator("article header").first();
   await expect(chip.getByText("Beta", { exact: true })).toBeVisible();
-  // O que falta vem numa frase só; desde o portão de IA (1.22.0) o Chip também espera o teste de IA.
-  await expect(chip.getByText(/^Missing for stable: the interaction test does not run axe/)).toBeVisible();
+  // O que falta vem numa frase só. Na 1.44.0 o teste de interação do Chip passou a rodar o axe (templates de
+  // banco e viagem); falta só o teste de IA no modelo forte.
+  await expect(chip.getByText(/^Missing for stable: no AI test on the strong model/i)).toBeVisible();
 });

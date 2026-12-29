@@ -151,6 +151,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h2);
   font-weight: var(--weight-semibold);
   line-height: 1.15;
@@ -185,6 +186,7 @@
 }
 .heading {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);

@@ -5,6 +5,10 @@
   min-width: 0;
   transition: box-shadow var(--duration-fast) var(--ease-out);
   background: var(--card-background, var(--surface));
+  /* Fosco só quando o tema pede: o vidro desenhado por WebGL zera isto ao ficar pronto, então vale
+     para o aparelho sem placa de vídeo, que de outro modo via um painel branco e opaco. */
+  -webkit-backdrop-filter: var(--card-backdrop, none);
+  backdrop-filter: var(--card-backdrop, none);
   border: var(--card-border-width, 1px) var(--control-border-style, solid)
     var(--border);
   border-radius: var(--card-radius, var(--radius-lg-token));
@@ -119,9 +123,10 @@
 }
 .title {
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--card-title-size, var(--text-h5));
   line-height: var(--card-title-leading, inherit);
-  font-weight: var(--card-title-weight, var(--weight-semi));
+  font-weight: var(--card-title-weight, var(--weight-heading));
   letter-spacing: -0.01em;
   color: var(--ink-1);
   margin: 0;

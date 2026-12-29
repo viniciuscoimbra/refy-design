@@ -1,0 +1,232 @@
+.page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100svh;
+  color: var(--ink-1);
+  font-family: var(--font-body);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+.progress {
+  flex: 1;
+  --progress-height: 16px;
+}
+.step {
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+  padding: var(--space-5) var(--space-4) var(--space-8);
+}
+.exercise {
+  display: grid;
+  gap: var(--space-6);
+}
+.prompt {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+}
+.speaker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+/* The sentence in a speech bubble with its tail toward the person. */
+.bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-2);
+  border: var(--surface-border-width, 1px) solid var(--line);
+  border-radius: var(--card-radius, var(--radius-lg));
+  font-size: var(--text-lg, 18px);
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -8px;
+  inset-block-start: calc(50% - 7px);
+  inline-size: 12px;
+  block-size: 12px;
+  border-inline-start: var(--surface-border-width, 1px) solid var(--line);
+  border-block-end: var(--surface-border-width, 1px) solid var(--line);
+  background: var(--bg);
+  rotate: 45deg;
+}
+
+/* The answer sits on ruled lines; the bank keeps the shape of each word that left it. */
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--space-2);
+  min-block-size: 124px;
+  padding-block: var(--space-2);
+  background: repeating-linear-gradient(to bottom, transparent 0 59px, var(--line) 59px calc(59px + var(--surface-border-width, 1px)));
+}
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.tile {
+  --button-height-md: 48px;
+  font-size: var(--text-base);
+}
+.slot {
+  display: inline-grid;
+  place-items: center;
+  block-size: var(--button-height-md, 44px);
+  padding-inline: var(--button-padding-md, 16px);
+  border-radius: var(--button-radius, var(--radius-md));
+  background: var(--surface-container-high, var(--surface-2));
+  color: transparent;
+  font-size: var(--text-base);
+  user-select: none;
+}
+
+.hints {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+.hintsTitle {
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-uppercase, 0.06em);
+  text-transform: var(--interface-label-transform, uppercase);
+}
+.hintList {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  margin: 0;
+}
+.hintList div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--surface-border-width, 1px) solid var(--line);
+  border-radius: var(--card-radius, var(--radius-lg));
+}
+.hintList dt {
+  font-weight: var(--weight-bold);
+}
+.hintList dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* The verdict fills the bottom bar with the color of the answer. */
+.footer {
+  position: sticky;
+  inset-block-end: 0;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-block-start: var(--surface-border-width, 1px) solid var(--line);
+  background: var(--bg);
+}
+.footer > button {
+  inline-size: 100%;
+}
+.verdict {
+  margin: 0;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-lg, 18px);
+}
+.verdict:empty {
+  display: none;
+}
+.page[data-result="right"] .footer {
+  border-color: transparent;
+  background: var(--good-soft);
+  color: var(--good-ink);
+}
+.page[data-result="wrong"] .footer {
+  border-color: transparent;
+  background: var(--critical-soft);
+  color: var(--critical-ink);
+  --button-primary-background: var(--critical);
+  --button-primary-foreground: var(--on-critical);
+  --button-primary-shadow: 0 4px 0 var(--critical-ink);
+}
+
+@container (min-width: 1000px) {
+  .top {
+    max-inline-size: 1040px;
+    inline-size: 100%;
+    margin-inline: auto;
+    padding-block-start: var(--space-8);
+  }
+  .body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: var(--space-10, 64px);
+    max-inline-size: 1040px;
+    inline-size: 100%;
+    margin-inline: auto;
+    align-content: center;
+    align-items: start;
+    padding-block: var(--space-8);
+  }
+  .prompt {
+    font-size: var(--text-h2);
+  }
+  .bank {
+    justify-content: flex-start;
+  }
+  .speaker {
+    --avatar-size-lg: 72px;
+    gap: var(--space-4);
+  }
+  .bubble {
+    padding: var(--space-4) var(--space-5) var(--space-4) var(--space-3);
+    font-size: var(--text-h5);
+  }
+  .tile,
+  .slot {
+    --button-height-md: 56px;
+    font-size: var(--text-lg, 18px);
+  }
+  .slot {
+    block-size: 56px;
+  }
+  .answer {
+    min-block-size: 140px;
+    background: repeating-linear-gradient(to bottom, transparent 0 67px, var(--line) 67px calc(67px + var(--surface-border-width, 1px)));
+  }
+  .footer {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: var(--space-6) max(var(--space-6), calc((100% - 1040px) / 2 + var(--space-4)));
+  }
+  .footer > button {
+    grid-column: 2;
+    inline-size: auto;
+    min-inline-size: 180px;
+  }
+}

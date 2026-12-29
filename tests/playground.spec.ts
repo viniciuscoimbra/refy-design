@@ -31,7 +31,7 @@ async function choose(
   }
   const names = {
     theme: /^\s*(Claro|Escuro|Sistema)$/,
-    skin: /^\s*(Refy|Refy original|Geométrico|Fluido|Terracota|Cobalto|Personalizado)$/,
+    skin: /^\s*(Refy|Refy original|Geométrico|Fluido|Terracotta|Cobalt|Glass|Personalizado)$/,
   };
   await page.getByRole("button", { name: names[type] }).click();
   await page.locator(`#list-item-${value}`).click();

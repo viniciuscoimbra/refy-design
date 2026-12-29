@@ -18,6 +18,7 @@ import { skins } from "./skins";
 import { fontSets, type FontSet } from "../lib/fontSets";
 import type { ThemeMode } from "../index";
 import styles from "./VisualSystem.module.css";
+import "./allSkins";
 function Settings({ mode, fonts }: { mode: ThemeMode; fonts: FontSet }) {
   const [name, setName] = useState("Ana Silva");
   const [email, setEmail] = useState("ana@example.com");

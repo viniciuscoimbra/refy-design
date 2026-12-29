@@ -98,6 +98,12 @@ for (const [path, expected] of [
   ["templates/feed-01", ["Início", "Para você", "Seguindo", "Litoral de Lisboa", "1.204 curtidas", "Maré baixa na volta do litoral.", "Ver 2 comentários", "Sugestões para você", "Seguida por Clara"]],
   ["templates/profile-01", ["Publicações", "Seguidores", "Seguindo", "12.480", "Seguir", "Mensagem", "Fotógrafa em Lisboa.", "Marcações"]],
   ["templates/notifications-01", ["Notificações", "Marcar todas como lidas", "Menções", "Meus posts", "Hoje", "Nesta semana", "curtiu sua foto.", "Que praia é essa?", "Seguir de volta", "2 sem"]],
+  ["templates/card-bill-01", ["Fatura de dezembro", "Vence em", "Pagar", "Dados", "Bloquear", "Crédito", "do limite usado", "Limite disponível", "Para onde foi", "Mercado", "compras", "Mercado Verde", "Empório Lima"]],
+  ["templates/investments-01", ["Total investido", "em 6 meses", "Investir", "Esconder", "Rendimento", "Tudo", "Onde está seu dinheiro", "Renda fixa", "Seus investimentos", "Tesouro Direto"]],
+  ["templates/order-rating-01", ["Como foi o seu pedido?", "A comida", "Escolha de 1 a 5 estrelas", "Chá para dois", "Café coado", "Entrega do Bruno", "Observação para a loja", "Enviar avaliação", "Itens", "Entrega"]],
+  ["templates/stay-01", ["Casa inteira · Itapoã", "Cobertura com terraço de frente para o mar", "6 hóspedes · 3 quartos · 2 banheiros", "Anfitriã: Clara", "Sobre o lugar", "O que o lugar tem", "5 noites em Itapoã", "noite", "Datas", "Reservar", "Limpeza", "Serviço"]],
+  ["templates/trips-01", ["Viagens", "Próximas (2)", "Passadas (3)", "Em 45 dias", "Voo 4721, São Paulo para Salvador", "Entrada a partir das 15h", "Saída até as 11h", "Mandar mensagem à Clara", "Ver reserva", "Depois", "Chalé ao lado do parque", "Confirmada"]],
+  ["templates/customer-01", ["Clientes", "Responsável por compras na Padaria Fermento · São Paulo", "Em negociação", "Escrever nota", "Negócio aberto", "Pago até hoje", "Último contato", "Atividade", "Negócios", "Notas", "ligou para a Ana, 12 min", "Contato", "Dono da conta", "Empresa"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

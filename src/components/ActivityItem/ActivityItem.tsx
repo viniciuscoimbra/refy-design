@@ -42,6 +42,6 @@ export function ActivityItem({ title, actor, timestamp, description, badge, stat
       {status}{metadata}
     </div>}
   </>;
-  const classes = cn(styles.root, density === "compact" ? styles.compact : styles.feed, badge?.tone && styles[badge.tone], className);
+  const classes = cn(styles.root, density === "compact" ? styles.compact : styles.feed, actor && styles.withActor, badge?.tone && styles[badge.tone], className);
   return density === "compact" ? <article className={classes}>{body}</article> : <Card padding="none" className={classes}>{body}</Card>;
 }

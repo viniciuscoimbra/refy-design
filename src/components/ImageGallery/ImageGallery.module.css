@@ -79,14 +79,27 @@
   height: 100%;
   aspect-ratio: auto;
 }
+/* With only two photos, the second one takes the whole height beside the first; as a square it
+   left an empty cell under it. */
+.featured .item:nth-child(2):last-child {
+  grid-row: span 2;
+}
+.featured .item:nth-child(2):last-child .open,
+.featured .item:nth-child(2):last-child .frame {
+  height: 100%;
+  aspect-ratio: auto;
+}
 .featured .caption {
   position: absolute;
   inset: auto 0 0;
   padding: var(--space-5) var(--space-2) var(--space-2);
   overflow: hidden;
   border-radius: 0 0 var(--radius-md) var(--radius-md);
-  background: linear-gradient(to top, color-mix(in srgb, var(--ink-1) 65%, transparent), transparent);
-  color: var(--bg);
+  /* Over a photo the veil is dark and the text light in every mode: --ink-1 and --bg swap in dark
+     mode and left dark text on a light veil. It stays at 62% black up to the top of the text and only
+     fades above it, so white text keeps 4.5:1 even over a white wall. */
+  background: linear-gradient(to top, color-mix(in srgb, var(--legacy-black) 72%, transparent), color-mix(in srgb, var(--legacy-black) 62%, transparent) 75%, transparent);
+  color: var(--legacy-white);
   font-size: var(--text-2xs);
   font-weight: var(--weight-semi);
   line-height: var(--leading-snug);

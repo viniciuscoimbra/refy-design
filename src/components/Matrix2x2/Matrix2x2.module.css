@@ -52,6 +52,7 @@
 .qlab b {
   display: block;
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: 15px;
   letter-spacing: -0.02em;
   margin-bottom: 2px;

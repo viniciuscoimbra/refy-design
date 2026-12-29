@@ -1,5 +1,5 @@
-import { currentLocale } from "../RefySitePage/i18n";
-import { useEffect, useRef, useState } from "react";
+import { currentLocale, tr } from "../RefySitePage/i18n";
+import { useEffect, useRef } from "react";
 import type { RefyTheme, ThemeMode } from "../../lib/ThemeProvider";
 import styles from "./BlocksPreview.module.css";
 
@@ -20,17 +20,6 @@ export function BlockViewport({
   revision: number;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [actualWidth, setActualWidth] = useState(0);
-  useEffect(() => {
-    const element = frame.current;
-    if (!element) return;
-    const measure = () =>
-      setActualWidth(Math.round(element.getBoundingClientRect().width));
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    measure();
-    return () => observer.disconnect();
-  }, [revision]);
   useEffect(() => {
     const send = () =>
       frame.current?.contentWindow?.postMessage(
@@ -65,9 +54,7 @@ export function BlockViewport({
         src={`/block-preview.html?refy-block=${id}&lang=${currentLocale()}`}
         loading="eager"
       />
-      <div className={styles.viewportLabel} aria-live="polite">
-        {actualWidth} px · viewport real · prévia interativa
-      </div>
+      <div className={styles.viewportLabel}>{tr("prévia interativa: clique e role")}</div>
     </div>
   );
 }

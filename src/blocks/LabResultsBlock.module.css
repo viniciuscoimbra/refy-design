@@ -14,16 +14,18 @@
 }
 .title {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-h2);
-  font-weight: var(--weight-semi);
+  font-weight: var(--weight-heading);
   line-height: var(--leading-tight);
 }
 .subtitle {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-lg);
-  font-weight: var(--weight-semi);
+  font-weight: var(--weight-heading);
 }
 .meta {
   margin: 0;

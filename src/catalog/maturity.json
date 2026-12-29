@@ -90,13 +90,19 @@
         "tests/curated-score-gauge.spec.ts:11",
         "tests/curated-stack.spec.ts:48",
         "tests/curated-ticket.spec.ts:85",
+        "tests/template-bank.spec.ts:22",
+        "tests/template-bank.spec.ts:60",
+        "tests/template-delivery.spec.ts:21",
         "tests/template-document-bank.spec.ts:280",
         "tests/template-flights-reviews.spec.ts:119",
-        "tests/template-product-status.spec.ts:202",
+        "tests/template-product-status.spec.ts:203",
         "tests/template-product-status.spec.ts:74",
         "tests/template-social.spec.ts:22",
         "tests/template-social.spec.ts:68",
-        "tests/template-social.spec.ts:81"
+        "tests/template-social.spec.ts:81",
+        "tests/template-travel.spec.ts:22",
+        "tests/template-travel.spec.ts:61",
+        "tests/template-work.spec.ts:21"
       ]
     },
     "IconButton": {
@@ -168,14 +174,13 @@
       "evidence": [
         "tests/curated-stack.spec.ts:21",
         "tests/curated-timer-date-signature.spec.ts:159",
-        "tests/template-product-status.spec.ts:202"
+        "tests/template-product-status.spec.ts:203"
       ]
     },
     "Textarea": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -238,12 +243,14 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
+        "tests/template-bank.spec.ts:60",
         "tests/template-checkout.spec.ts:75",
         "tests/template-flights-reviews.spec.ts:43",
         "tests/template-flights-reviews.spec.ts:81",
         "tests/template-roadmap-seat.spec.ts:44",
         "tests/template-social.spec.ts:22",
-        "tests/template-social.spec.ts:81"
+        "tests/template-social.spec.ts:81",
+        "tests/template-travel.spec.ts:61"
       ]
     },
     "ToggleGroup": {
@@ -306,6 +313,7 @@
       "since": "1.19.0",
       "evidence": [
         "tests/curated-components.spec.ts:19",
+        "tests/template-bank.spec.ts:60",
         "tests/template-checkout.spec.ts:23"
       ]
     },
@@ -631,7 +639,7 @@
       "since": "1.19.0",
       "evidence": [
         "tests/curated-countdown-uptime.spec.ts:126",
-        "tests/template-product-status.spec.ts:164"
+        "tests/template-product-status.spec.ts:165"
       ]
     },
     "DataGrid": {
@@ -708,7 +716,8 @@
       "evidence": [
         "tests/curated-week-guest.spec.ts:113",
         "tests/curated-week-guest.spec.ts:149",
-        "tests/curated-week-guest.spec.ts:67"
+        "tests/curated-week-guest.spec.ts:67",
+        "tests/template-travel.spec.ts:22"
       ]
     },
     "WeekCalendar": {
@@ -799,7 +808,8 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/template-product-status.spec.ts:109"
+        "tests/template-product-status.spec.ts:109",
+        "tests/template-travel.spec.ts:22"
       ]
     },
     "Video": {
@@ -861,7 +871,6 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -896,7 +905,8 @@
         "tests/direction-rtl.spec.ts:67",
         "tests/template-product-status.spec.ts:109",
         "tests/template-social.spec.ts:68",
-        "tests/template-week-sheet-deploy.spec.ts:315"
+        "tests/template-week-sheet-deploy.spec.ts:315",
+        "tests/template-work.spec.ts:21"
       ]
     },
     "NavCard": {
@@ -977,14 +987,14 @@
         "tests/curated-reference-range.spec.ts:19",
         "tests/curated-stack.spec.ts:73",
         "tests/curated-ticket.spec.ts:22",
-        "tests/template-issue-chat.spec.ts:152"
+        "tests/template-issue-chat.spec.ts:152",
+        "tests/template-travel.spec.ts:61"
       ]
     },
     "Chip": {
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -1022,7 +1032,6 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "O teste de interação não roda o axe",
         "Sem teste de IA no modelo forte"
       ]
     },
@@ -1114,6 +1123,8 @@
         "tests/drawer-detents.spec.ts:72",
         "tests/drawer-detents.spec.ts:86",
         "tests/playground.spec.ts:262",
+        "tests/template-bank.spec.ts:22",
+        "tests/template-bank.spec.ts:60",
         "tests/template-flights-reviews.spec.ts:119",
         "tests/template-roadmap-seat.spec.ts:76"
       ]
@@ -1158,6 +1169,7 @@
       "state": "estavel",
       "since": "1.30.0",
       "evidence": [
+        "tests/template-bank.spec.ts:60",
         "tests/template-flights-reviews.spec.ts:119",
         "tests/template-lab-results.spec.ts:32"
       ]
@@ -1215,7 +1227,7 @@
       "state": "estavel",
       "since": "1.19.0",
       "evidence": [
-        "tests/template-product-status.spec.ts:190",
+        "tests/template-product-status.spec.ts:191",
         "tests/timelines.spec.ts:27"
       ]
     },
@@ -1381,7 +1393,7 @@
       "state": "experimental",
       "since": "1.19.0",
       "gaps": [
-        "Sem teste de interação marcado"
+        "O teste de interação não roda o axe"
       ]
     },
     "SectionHeader": {

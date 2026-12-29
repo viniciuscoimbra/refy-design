@@ -55,6 +55,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h3);
   font-weight: var(--weight-semibold);
 }
@@ -111,6 +112,7 @@
 }
 .value {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h3);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
@@ -182,6 +184,7 @@
 }
 .cardTitle {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
@@ -247,6 +250,7 @@
 .weekValue {
   color: var(--ink-1);
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h4);
   font-weight: var(--weight-bold);
 }

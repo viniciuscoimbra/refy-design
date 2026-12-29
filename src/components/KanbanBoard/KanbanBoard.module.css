@@ -5,7 +5,7 @@
 .columnHeader { display: flex; align-items: flex-start; gap: var(--space-2); padding-bottom: var(--space-4); }
 .columnHeader > :first-child { padding-top: var(--space-2); }
 .columnTitle { flex: 1; min-width: 0; }
-.columnHeader h2 { margin: 0; color: var(--ink-1); font: var(--weight-semi) var(--text-sm)/var(--leading-normal) var(--font-heading); overflow-wrap: anywhere; }
+.columnHeader h2 { margin: 0; color: var(--ink-1); font: var(--weight-heading) var(--text-sm)/var(--leading-normal) var(--font-heading); overflow-wrap: anywhere; }
 .columnHeader p { margin: var(--space-1) 0 0; color: var(--ink-3); font-size: var(--text-xs); line-height: var(--leading-normal); overflow-wrap: anywhere; }
 .items { display: grid; gap: var(--space-3); }
 .card { cursor: grab; user-select: none; transition: opacity var(--motion-feedback-duration) var(--motion-ease-enter), box-shadow var(--motion-feedback-duration) var(--motion-ease-enter); }

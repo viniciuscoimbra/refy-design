@@ -25,9 +25,9 @@ async function chooseTerracotaAtHome(page: Page) {
   await open(page, "/");
   const themes = page.getByRole("radiogroup", { name: "Tema do site" });
   // O seletor só habilita depois que as fontes dos temas chegam.
-  await expect(themes.getByRole("radio", { name: "Terracota" })).toBeEnabled({ timeout: 30000 });
-  await themes.getByRole("radio", { name: "Terracota" }).click();
-  await expect(themes.getByRole("radio", { name: "Terracota" })).toBeChecked();
+  await expect(themes.getByRole("radio", { name: "Terracotta" })).toBeEnabled({ timeout: 30000 });
+  await themes.getByRole("radio", { name: "Terracotta" }).click();
+  await expect(themes.getByRole("radio", { name: "Terracotta" })).toBeChecked();
 }
 
 test("#10: o Playground abre com o tema escolhido na home e o mantém ao recarregar", async ({ page }) => {
@@ -47,7 +47,9 @@ test("#10: o Playground abre com o tema escolhido na home e o mantém ao recarre
 
 test("#10: o seletor Tema da prévia mostra o tema escolhido na home", async ({ page }) => {
   await chooseTerracotaAtHome(page);
+  // Desde a galeria (/temas), o editor com a prévia fica em /temas/criar, atrás do botão Criar tema.
   await page.getByRole("navigation").getByRole("link", { name: "Temas", exact: true }).first().click();
+  await page.getByRole("button", { name: "Criar tema", exact: true }).click();
   const select = page.getByLabel("Tema da prévia");
   await expect(select).toHaveValue("terracota", { timeout: 30000 });
   await page.reload();
@@ -58,7 +60,9 @@ test("#10: trocar a prévia em Temas não muda o tema do site, e o reload volta 
   await chooseTerracotaAtHome(page);
   const cta = page.getByRole("banner").getByRole("link", { name: "Playground", exact: true });
   const site = await primary(cta);
+  // Desde a galeria (/temas), o editor com a prévia fica em /temas/criar, atrás do botão Criar tema.
   await page.getByRole("navigation").getByRole("link", { name: "Temas", exact: true }).first().click();
+  await page.getByRole("button", { name: "Criar tema", exact: true }).click();
   const select = page.getByLabel("Tema da prévia");
   await expect(select).toHaveValue("terracota", { timeout: 30000 });
   const frame = page.frameLocator('[data-testid="playground-frame"]').getByTestId("playground");
@@ -76,7 +80,7 @@ test("#10: trocar a prévia em Temas não muda o tema do site, e o reload volta 
 });
 
 test("#8: ação principal amarela com texto branco avisa o contraste ao lado do campo e sugere texto preto", async ({ page }) => {
-  await open(page, "/temas");
+  await open(page, "/temas/criar");
   await page.getByRole("button", { name: "Personalizar tema" }).click();
   const editor = page.getByRole("dialog", { name: "Personalizar tema" });
   await editor.getByLabel("Editar cores do modo").selectOption("dark");

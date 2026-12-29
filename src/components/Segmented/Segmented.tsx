@@ -91,6 +91,31 @@ export function Segmented({
     return () => observer.disconnect();
   }, [sliding, current, options]);
 
+  // Quando o grupo rola de lado (tela estreita, zoom alto), o foco sozinho não
+  // basta: a troca de opção muda a largura dos botões depois (o tema da home
+  // troca a fonte), e a opção focada sai da vista com o anel. Reposiciona
+  // sempre que a seleção ou a largura mudam, só com o foco dentro do grupo.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof ResizeObserver === "undefined") return;
+    const reveal = () => {
+      if (root.scrollWidth <= root.clientWidth) return;
+      if (!root.contains(document.activeElement)) return;
+      const active = root.querySelector<HTMLElement>('[aria-checked="true"]');
+      if (!active) return;
+      const left = active.offsetLeft - root.clientLeft;
+      const right = left + active.offsetWidth;
+      if (left < root.scrollLeft) root.scrollLeft = left;
+      else if (right > root.scrollLeft + root.clientWidth)
+        root.scrollLeft = right - root.clientWidth;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(root);
+    root.querySelectorAll("button").forEach((b) => observer.observe(b));
+    return () => observer.disconnect();
+  }, [current, options]);
+
   function select(next: string) {
     if (value === undefined) setInternal(next);
     onChange?.(next);
@@ -109,11 +134,10 @@ export function Segmented({
       ];
     if (next) {
       select(next.value);
-      (
-        e.currentTarget.querySelector(
-          `[data-value="${next.value}"]`,
-        ) as HTMLElement
-      )?.focus();
+      const button = e.currentTarget.querySelector<HTMLElement>(
+        `[data-value="${next.value}"]`,
+      );
+      button?.focus();
     }
   }
 

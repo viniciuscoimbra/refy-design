@@ -1,0 +1,267 @@
+.page {
+  container-type: inline-size;
+  min-width: 0;
+  padding-block: var(--space-4) var(--space-10);
+  color: var(--ink-1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+/* The total leads, centered, as bank apps put the balance: amount, gain in the period, round actions. */
+.summary {
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  /* The page title of the bank screens: a quiet line above the amount, as the apps do. It is the h1,
+     so it takes the theme heading font (template-heading-font), small and regular. */
+  font-family: var(--font-heading);
+  font-weight: var(--weight-regular);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.big {
+  font-family: var(--font-heading);
+  font-size: clamp(var(--text-h1), 15cqi, var(--text-display));
+  font-weight: var(--weight-semi);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: proportional-nums;
+  overflow-wrap: anywhere;
+}
+/* The currency sign is smaller than the number: the eye reads the amount first. */
+.sign {
+  margin-inline-end: 0.05em;
+  font-size: 0.46em;
+  font-weight: var(--weight-medium);
+}
+.gain {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+/* Gain in the theme's own green for good news: the olive --ok-ink sat beside the brand green and
+   read as a second product. */
+.gain[data-direction="up"],
+.rowGain[data-direction="up"] {
+  color: var(--good-ink, var(--ok-ink));
+}
+.gain[data-direction="down"],
+.rowGain[data-direction="down"] {
+  color: var(--danger);
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+.action {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-1);
+}
+.actions .action > button {
+  inline-size: var(--space-12, 48px);
+  block-size: var(--space-12, 48px);
+  border-radius: 999px;
+}
+/* The status line keeps its height empty, so the sections below do not jump when a message shows. */
+.notice {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.chartBox,
+.mix,
+.holdings {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+}
+.hiddenChart {
+  display: grid;
+  place-items: center;
+  min-block-size: 180px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* One bar split by kind of investment, in shades of the brand, with the legend under it. */
+.share {
+  display: flex;
+  gap: 2px;
+  block-size: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.share span {
+  min-inline-size: 4px;
+}
+.share span:nth-child(1),
+.legend [data-tint="0"] .swatch {
+  background: var(--chart-primary, var(--primary));
+}
+.share span:nth-child(2),
+.legend [data-tint="1"] .swatch {
+  background: color-mix(in srgb, var(--chart-primary, var(--primary)) 60%, var(--surface-2));
+}
+.share span:nth-child(3),
+.legend [data-tint="2"] .swatch {
+  background: color-mix(in srgb, var(--chart-primary, var(--primary)) 30%, var(--surface-2));
+}
+.legend,
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legend {
+  gap: var(--space-2);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.legendName {
+  color: var(--ink-2);
+}
+.legendShare {
+  margin-inline-start: auto;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.swatch {
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 999px;
+}
+
+.list {
+  gap: var(--space-1);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 56px;
+  padding-block: var(--space-2);
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+.icon svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.rowText,
+.rowFigures {
+  display: grid;
+  min-width: 0;
+}
+.rowText {
+  flex: 1;
+}
+.rowName {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+.rowMeta {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.rowFigures {
+  justify-items: end;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.rowValue {
+  font-weight: var(--weight-medium);
+}
+.rowGain {
+  font-size: var(--text-sm);
+}
+
+.investBody {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Computer: the total and the mix on the left, the chart and the list on the right. */
+@container (min-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    /* Each column runs on its own: the mix starts right under the total, not under the chart. */
+    grid-template-areas: "summary chart" "mix chart" "mix holdings";
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-8);
+    row-gap: var(--space-5);
+    align-items: start;
+  }
+  .summary {
+    grid-area: summary;
+    padding-block-start: var(--space-8);
+  }
+  .chartBox {
+    grid-area: chart;
+  }
+  .mix {
+    grid-area: mix;
+  }
+  .holdings {
+    grid-area: holdings;
+  }
+}

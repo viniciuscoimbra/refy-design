@@ -116,6 +116,15 @@ const templates = [
   "feed-01",
   "profile-01",
   "notifications-01",
+  // Banco por indústria.
+  "card-bill-01",
+  "investments-01",
+  // Delivery por indústria.
+  "order-rating-01",
+  // Viagem por indústria.
+  "stay-01",
+  "trips-01",
+  "customer-01",
 ];
 
 for (const id of templates) {

@@ -1,6 +1,6 @@
 {
   "name": "terracota",
-  "label": "Terracota",
+  "label": "Terracotta",
   "description": "Densidade de produto, raio de 8 px, serifa nos títulos e terracota.",
   "fonts": "editorial",
   "featured": 3,
@@ -20,9 +20,9 @@
     "--control-radius": "6px",
     "--control-group-radius": "8px",
     "--chip-radius": "6px",
-    "--button-height-md": "36px",
-    "--button-height-sm": "30px",
-    "--field-height": "36px",
+    "--button-height-md": "44px",
+    "--button-height-sm": "36px",
+    "--field-height": "44px",
     "--card-padding": "20px",
     "--on-primary-container": "#ffffff",
     "--button-primary-shadow": "none",
@@ -47,7 +47,19 @@
     "--section-columns": "1.85fr 0.95fr 0.9fr",
     "--section-order-1": "1",
     "--section-order-2": "0",
-    "--section-order-3": "2"
+    "--section-order-3": "2",
+    "--field-label-font": "var(--font-body)",
+    "--field-label-size": "var(--text-sm)",
+    "--field-label-weight": "500",
+    "--field-label-transform": "none",
+    "--field-label-tracking": "0",
+    "--interface-detail-font": "var(--font-body)",
+    "--text-xs": "13px",
+    "--text-sm": "15px",
+    "--text-base": "16px",
+    "--text-lg": "18px",
+    "--icon-button-sm": "32px",
+    "--icon-button-md": "44px"
   },
   "modes": {
     "light": {

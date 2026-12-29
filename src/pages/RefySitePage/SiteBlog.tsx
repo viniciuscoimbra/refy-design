@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CodeBlock, NavCard, Prose, SettingsSubnav } from "../../index";
 import type { SettingsSubnavLinkProps } from "../../index";
 import { Heading, SideNav, Toc } from "./SiteCatalog";
+import { linkFamilies } from "./FamilyLinks";
 import styles from "./RefySitePage.module.css";
 import { htmlLang, localePath, useSiteLocale } from "./i18n";
 import type { Locale } from "./i18n";
@@ -1303,7 +1304,7 @@ export function BlogPage({ topic, onLink }: { topic?: BlogTopic; onLink: (href: 
           <>
             <Heading eyebrow={text.title} title={page.label} description={page.description} />
             <p className={`${styles.releaseMeta} ${styles.blogByline}`}>{text.by} {blogAuthor} · <time dateTime={page.published}>{blogDate(locale, page.published)}</time></p>
-            <Prose measure="full" className={styles.docProse}>{page.body}</Prose>
+            <Prose measure="full" className={styles.docProse}>{linkFamilies(page.body)}</Prose>
             <nav className={styles.docPager} aria-label={text.pager}>
               {previous && <NavCard direction="back" eyebrow={text.previous} title={posts[previous].label} href={localePath(locale, blogHref(previous))} onClick={go(blogHref(previous))} />}
               {next && <NavCard direction="forward" eyebrow={text.next} title={posts[next].label} href={localePath(locale, blogHref(next))} onClick={go(blogHref(next))} className={styles.docPagerNext} />}

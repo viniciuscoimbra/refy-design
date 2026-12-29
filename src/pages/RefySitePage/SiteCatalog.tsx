@@ -91,7 +91,10 @@ export const levelIcons: Record<string, ReactNode> = {
 };
 // Endereço público de cada família; o site liga a barra de endereço, o Playground só usa o clique.
 // Nome com hífen entre as palavras (VisitSchedulePicker vira visit-schedule-picker), igual nos três idiomas.
-export const familySlug = (id: string) => id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+// Sigla e número não se separam pela regra de maiúsculas (QRCode virava qrcode); o endereço segue o
+// termo que se busca. O nome colado continua abrindo a ficha (familyFromHref) e responde 301 no build.
+const slugExceptions: Record<string, string> = { QRCode: "qr-code", Matrix2x2: "matrix-2x2" };
+export const familySlug = (id: string) => slugExceptions[id] ?? id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 export const familyHref = (id: string) => `/componentes/${familySlug(id)}`;
 const familyFromHref = (href: string) => {
   const slug = href.split("/").pop() ?? "";

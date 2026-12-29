@@ -31,6 +31,7 @@
 .title {
   margin: 0;
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: 18px;
   font-weight: var(--weight-semi);
   color: var(--ink-1, var(--on-surface));

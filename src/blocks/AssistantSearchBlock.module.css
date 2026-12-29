@@ -14,7 +14,7 @@
 }
 .head h1 {
   margin: 0;
-  font: var(--weight-semi) var(--text-h2) / 1.2 var(--font-heading);
+  font: var(--weight-heading) var(--text-h2) / 1.2 var(--font-heading);
   color: var(--ink-1);
 }
 .head p {
@@ -38,11 +38,11 @@
 .understood h2,
 .count {
   margin: 0;
-  font: var(--weight-semi) var(--text-sm) / 1.3 var(--font-heading);
+  font: var(--weight-heading) var(--text-sm) / 1.3 var(--font-heading);
   color: var(--ink-2);
 }
 .count {
-  font: var(--weight-semi) var(--text-h4) / 1.3 var(--font-heading);
+  font: var(--weight-heading) var(--text-h4) / 1.3 var(--font-heading);
   color: var(--ink-1);
 }
 .chips {
@@ -65,7 +65,7 @@
 }
 .price {
   color: var(--ink-1);
-  font: var(--weight-semi) var(--text-md) / 1.2 var(--font-heading);
+  font: var(--weight-heading) var(--text-md) / 1.2 var(--font-heading);
   white-space: nowrap;
 }
 @media (max-width: 900px) {

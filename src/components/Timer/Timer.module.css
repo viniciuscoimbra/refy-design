@@ -15,6 +15,7 @@
 }
 .time {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--timer-size);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;

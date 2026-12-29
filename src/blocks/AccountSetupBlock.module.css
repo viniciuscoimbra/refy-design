@@ -19,9 +19,10 @@
 }
 .title {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-h1);
-  font-weight: var(--weight-semi);
+  font-weight: var(--weight-heading);
   line-height: 1.2;
 }
 .lead {
@@ -60,9 +61,10 @@
 }
 .tipTitle {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   margin: 0;
   font-size: var(--text-md);
-  font-weight: var(--weight-semi);
+  font-weight: var(--weight-heading);
 }
 
 /* Phone and narrow tablet: one column, help below the steps. */

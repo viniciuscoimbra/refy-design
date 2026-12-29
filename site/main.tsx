@@ -2,6 +2,7 @@
 import { siteLocale } from "./locale";
 import { registerLocaleChunks } from "./localeChunks";
 import { canonicalPath, loadReferenceText, loadSiteText, pageHasOwnText } from "../src/pages/RefySitePage/i18n";
+import { loadSkin, skinLoaded } from "../src/stories/skins";
 import "../src/tokens/tokens.css";
 import "../src/styles/fonts.css";
 import "../src/styles/global.css";
@@ -24,4 +25,10 @@ registerLocaleChunks();
 // o dicionário, e não depois que o app monta, o que custava uma ida e volta inteira antes do LCP.
 const path = canonicalPath(location.pathname);
 if (path !== "/" && !pageHasOwnText(path)) loadReferenceText(siteLocale).catch(() => undefined);
-loadSiteText(siteLocale).then(() => import("./app")).then(({ mount }) => mount());
+// O tema guardado (ou o pedido pela moldura) pode ser um dos que não vêm na primeira carga: nesse caso
+// o arquivo desse tema chega antes da página, e a primeira pintura já sai nele.
+const wanted = (() => {
+  try { return new URLSearchParams(location.search).get("refySkin") ?? localStorage.getItem("refy:skin"); } catch { return null; }
+})();
+const allThemes = wanted && !skinLoaded(wanted) ? loadSkin(wanted).catch(() => undefined) : undefined;
+Promise.all([loadSiteText(siteLocale), allThemes]).then(() => import("./app")).then(({ mount }) => mount());

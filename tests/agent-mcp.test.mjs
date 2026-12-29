@@ -204,6 +204,8 @@ test("tema gerado passa no contrato do MCP e no check-themes do repositório", (
     mkdirSync(join(work, "src"), { recursive: true });
     cpSync("src/tokens", join(work, "src/tokens"), { recursive: true });
     cpSync("src/themes", join(work, "src/themes"), { recursive: true });
+    // check-themes confere a lista dos temas do seletor da home em src/stories/skins.ts.
+    cpSync("src/stories/skins.ts", join(work, "src/stories/skins.ts"));
     for (const [i, primary] of seeds.entries()) {
       const { theme, validation } = generateTheme({ name: `gerado-${i}`, label: `Gerado ${i}`, primary, radius: i % 2 ? "round" : "sharp", density: i % 3 ? "compact" : "comfortable", fontBody: "Inter" }, { catalog, foundations });
       assert.deepEqual(validation.errors, [], primary);

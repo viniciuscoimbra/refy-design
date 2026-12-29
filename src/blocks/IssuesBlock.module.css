@@ -1,0 +1,316 @@
+/* The container is the wrapper, so the page grid itself can change with the width. */
+.root {
+  container-type: inline-size;
+  min-block-size: 100%;
+}
+.page {
+  display: grid;
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+.main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-3) 0 var(--space-8);
+  min-inline-size: 0;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-1);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-display, var(--tracking-heading));
+}
+
+/* The command bar: a quiet field that answers the keyboard. */
+.command {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  block-size: 40px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius, var(--radius-md));
+  background: var(--surface);
+  color: var(--ink-3);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.command svg {
+  inline-size: 16px;
+  block-size: 16px;
+}
+.command span {
+  flex: 1;
+}
+.command:hover {
+  border-color: var(--outline);
+}
+.command:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.group {
+  display: grid;
+  gap: var(--space-1);
+}
+.groupTitle {
+  display: flex;
+  font-family: var(--font-heading);
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.count {
+  color: var(--ink-3);
+  font-weight: var(--weight-regular);
+}
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* One line per issue: priority, id, status, title, label, person. */
+.row {
+  display: grid;
+  grid-template-columns: 16px 58px 14px minmax(0, 1fr) auto;
+  align-items: start;
+  grid-template-areas: "prio id ring title who" ". . . label label";
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+  inline-size: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.row > .priority {
+  grid-area: prio;
+}
+.row > .id {
+  grid-area: id;
+}
+.row > .ring {
+  grid-area: ring;
+}
+.row > .rowTitle {
+  grid-area: title;
+}
+.row > .label {
+  grid-area: label;
+  justify-self: start;
+}
+.row > :last-child {
+  grid-area: who;
+}
+.row:hover {
+  background: color-mix(in srgb, var(--ink-1) 5%, transparent);
+}
+.row[aria-current] {
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.row:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.id {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+/* Two lines on a phone, one on a wide list: a cut title hides the words that tell issues apart. */
+.rowTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: var(--weight-medium);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.label::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.ring {
+  inline-size: 14px;
+  block-size: 14px;
+  flex: none;
+  color: var(--ink-3);
+}
+.ring[data-status="progress"] {
+  color: var(--primary);
+}
+.ring[data-status="review"] {
+  color: var(--good);
+}
+.priority {
+  min-inline-size: 16px;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 16px;
+  color: var(--ink-2);
+}
+/* Text, not a mark: on the selected row's tint the plain red fell under 4.5:1. */
+.priority[data-urgent] {
+  color: var(--critical-ink, var(--critical));
+  font-weight: var(--weight-medium);
+}
+.notice:empty {
+  display: none;
+}
+.notice {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* On a phone the selected issue opens as its own screen in the app, so the side panel waits for room. */
+.peek {
+  display: none;
+}
+.peekHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.peekTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.25;
+}
+.props {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--space-3) var(--space-3);
+  margin: 0;
+}
+.props dt {
+  color: var(--ink-3);
+}
+.props dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+.keys {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.row > .priority,
+.row > .ring,
+.row > .id {
+  margin-block-start: 2px;
+}
+.description {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.activity {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--line);
+}
+.activityTitle {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.events {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.events li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2);
+  align-items: start;
+}
+.events p {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.events strong {
+  color: var(--ink-1);
+  font-weight: var(--weight-medium);
+}
+.when {
+  color: var(--ink-3);
+}
+@container (min-width: 640px) {
+  .rowTitle {
+    -webkit-line-clamp: 1;
+  }
+  .row {
+    align-items: center;
+    grid-template-columns: 16px 64px 14px minmax(0, 1fr) auto auto;
+    align-items: center;
+    grid-template-areas: "prio id ring title label who";
+  }
+}
+@container (min-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    min-block-size: 100svh;
+  }
+  .main {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+  .peek {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border-inline-start: 1px solid var(--line);
+    background: var(--surface);
+  }
+}

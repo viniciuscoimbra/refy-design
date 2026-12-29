@@ -271,6 +271,10 @@
   ],
   "tokens": [
     {
+      "name": "--card-backdrop",
+      "fallback": "none"
+    },
+    {
       "name": "--card-background",
       "fallback": "var(--surface)"
     },
@@ -356,7 +360,7 @@
     },
     {
       "name": "--card-title-weight",
-      "fallback": "var(--weight-semi)"
+      "fallback": "var(--weight-heading)"
     },
     {
       "name": "--card-title-white-space",

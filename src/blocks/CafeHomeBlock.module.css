@@ -1,0 +1,351 @@
+/* The container is the wrapper, so the page grid itself can change with the width. */
+.root {
+  container-type: inline-size;
+  min-block-size: 100%;
+}
+.page {
+  position: relative;
+  display: grid;
+  grid-template-areas: "hero" "rewards" "again" "store" "season" "notice" "fab";
+  align-content: start;
+  gap: var(--space-6);
+  min-block-size: 100%;
+  padding: var(--space-6) var(--space-4);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+}
+.hero {
+  grid-area: hero;
+  display: grid;
+  gap: var(--space-1);
+}
+.hello {
+  margin: 0;
+  color: var(--ink-2);
+  font-weight: var(--weight-medium);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
+}
+
+/* Rewards live on the house's darkest green in both modes; the stars are the one gold thing. */
+.rewards {
+  grid-area: rewards;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--card-radius, var(--radius-lg));
+  background: light-dark(var(--inverse-surface), var(--surface-container-high));
+  color: light-dark(var(--inverse-on-surface), var(--ink-1));
+  /* Gold is the theme's second chart color, lifted on the dark card in light mode. */
+  --reward-gold: light-dark(color-mix(in srgb, var(--chart-secondary) 55%, #fff), var(--chart-secondary));
+  --progress-track: color-mix(in srgb, currentColor 22%, transparent);
+  --progress-fill: var(--reward-gold);
+  --progress-label-color: currentColor;
+}
+.rewardsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  --button-ghost-foreground: currentColor;
+}
+.rewardsTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-uppercase, 0.08em);
+  text-transform: uppercase;
+}
+.stars {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+.starCount {
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: var(--weight-heading);
+  line-height: 1;
+}
+.of {
+  font-size: var(--text-base);
+}
+/* Ten cups, stamped as you buy: the card a coffee shop hands across the counter, not a points balance. */
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stamp {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 9999px;
+}
+.stamp[data-on] {
+  border-style: solid;
+  border-color: transparent;
+  background: var(--reward-gold);
+  color: light-dark(var(--inverse-surface), var(--surface));
+}
+.stamp svg {
+  inline-size: 62%;
+  block-size: 62%;
+}
+.left {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+}
+.again {
+  grid-area: again;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+.drinks {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.drink,
+.storeCard {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--card-radius, var(--radius-lg));
+  background: var(--card-background, var(--surface));
+  box-shadow: var(--elev-1);
+}
+.drink img,
+.storeCard img {
+  inline-size: 72px;
+  block-size: 72px;
+  object-fit: cover;
+  border-radius: calc(var(--card-radius, 12px) - 4px);
+}
+.drinkText {
+  display: grid;
+  gap: 2px;
+}
+.drinkName {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+}
+.drinkDetail {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.price {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+.store {
+  grid-area: store;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+.storeName {
+  margin: 0;
+  font-weight: var(--weight-bold);
+}
+.pin {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary-ink, var(--primary));
+}
+.pin svg {
+  inline-size: 26px;
+  block-size: 26px;
+}
+.storeCard {
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+}
+
+/* The house's dark green band, as the café's menu shows the season. */
+.season {
+  grid-area: season;
+  display: grid;
+  overflow: hidden;
+  margin-inline: calc(var(--space-4) * -1);
+  background: light-dark(var(--inverse-surface), var(--surface-container-high));
+  color: light-dark(var(--inverse-on-surface), var(--ink-1));
+  --button-secondary-foreground: currentColor;
+  --button-secondary-border: color-mix(in srgb, currentColor 50%, transparent);
+  --button-secondary-background: transparent;
+}
+.seasonPhoto {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.seasonText {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+}
+.seasonKicker {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-uppercase, 0.08em);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.seasonTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-heading);
+  line-height: 1.1;
+}
+.seasonList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.seasonList li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.seasonList p {
+  margin: 0;
+}
+.seasonDetail {
+  margin: 0;
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+.notice {
+  grid-area: notice;
+  margin: 0;
+  color: var(--ink-2);
+}
+.notice:empty {
+  display: none;
+}
+
+/* The round bag button floats over the screen, the one lifted thing. */
+.fab {
+  --icon-button-lg: 56px;
+  --icon-button-icon-lg: 24px;
+  position: sticky;
+  inset-block-end: var(--space-5);
+  justify-self: end;
+  grid-area: fab;
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.14), 0 8px 12px rgb(0 0 0 / 0.14);
+}
+.bag {
+  position: relative;
+  display: inline-grid;
+}
+.bagCount {
+  position: absolute;
+  inset: -6px -8px auto auto;
+  display: grid;
+  place-items: center;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding-inline: 4px;
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink-1);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+}
+
+@container (min-width: 1000px) {
+  .page {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas: "hero rewards" "again store" "again season" "notice notice" "fab fab";
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: var(--space-10, 48px);
+    row-gap: var(--space-8);
+    padding: var(--space-10, 64px) var(--space-10, 64px) 120px;
+  }
+  .hero {
+    align-self: end;
+  }
+  .title {
+    font-size: clamp(var(--text-h1), 4cqi, 56px);
+  }
+  .drinks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .drink {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .drink img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .drink > button {
+    justify-self: start;
+  }
+  .fab {
+    grid-column: 2;
+  }
+  .season {
+    grid-template-columns: 38% minmax(0, 1fr);
+    align-self: start;
+    margin-inline: 0;
+    border-radius: var(--card-radius, var(--radius-lg));
+  }
+  .seasonPhoto {
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+  .seasonText {
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+  .seasonTitle {
+    font-size: var(--text-h3);
+  }
+  .seasonList li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: var(--space-2);
+  }
+  .seasonList li > button {
+    display: none;
+  }
+}

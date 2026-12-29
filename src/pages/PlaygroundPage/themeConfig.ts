@@ -10,10 +10,17 @@ import { skins } from "../../stories/skins";
 import meta from "../../tokens/foundations.meta.json";
 import componentHooks from "../../tokens/component-hooks.json";
 
-// Each theme file names the font set it was designed with.
-export const presetFonts: Record<string, FontSet> = Object.fromEntries(
-  Object.entries(skins).map(([id, skin]) => [id, skin.fonts]),
-);
+// Each theme file names the font set it was designed with. A lookup, not a copy: themes outside the
+// first page register later (allSkins.ts) and must show up here too.
+export const presetFonts: Record<string, FontSet> = new Proxy({} as Record<string, FontSet>, {
+  get: (_, id) => (typeof id === "string" ? skins[id]?.fonts : undefined),
+  has: (_, id) => typeof id === "string" && Object.prototype.hasOwnProperty.call(skins, id),
+  ownKeys: () => Object.keys(skins),
+  getOwnPropertyDescriptor: (_, id) =>
+    typeof id === "string" && Object.prototype.hasOwnProperty.call(skins, id)
+      ? { value: skins[id].fonts, enumerable: true, configurable: true }
+      : undefined,
+});
 export type Skin = string;
 export interface PlaygroundConfig {
   theme: ThemeMode;
@@ -53,6 +60,7 @@ export function tokenProperty(name: string): string {
   if (/border-style/.test(name)) return "border-style";
   if (/border-width/.test(name)) return "border-width";
   if (/tracking/.test(name)) return "letter-spacing";
+  if (/word-spacing/.test(name)) return "word-spacing";
   if (/pressed-transform|enter-transform/.test(name)) return "transform";
   if (/transform$/.test(name)) return "text-transform";
   if (/opacity/.test(name)) return "opacity";
@@ -237,6 +245,8 @@ export function parseTheme(json: string): RefyTheme {
   const theme = {
     name: value.name.slice(0, 100),
     ...(typeof value.label === "string" && value.label.trim() ? { label: value.label.slice(0, 100) } : {}),
+    // Sem o material, o Vidro baixado da galeria voltava liso ao ser importado.
+    ...(value.material === "glass" || value.material === "solid" ? { material: value.material as "glass" | "solid" } : {}),
     tokens: check(value.tokens ?? {}),
     modes: Object.fromEntries(
       Object.entries(value.modes ?? {}).map(([mode, tokens]) => [
@@ -299,23 +309,30 @@ export function usePreviewConfig(skin: Skin | undefined, mode: ThemeMode) {
   return [config, setConfig] as const;
 }
 export function resolveTheme(config: PlaygroundConfig): RefyTheme {
-  const base = skins[config.skin]?.theme;
+  // Tema cujo arquivo ainda está chegando (skins.ts) veste o Refy até chegar.
+  const base = skins[config.skin]?.theme ?? skins["refy-site"].theme;
   const custom = customTheme(config);
   return {
     name: config.customTheme ? custom.name : (base?.name ?? config.skin),
     // Sem o material, escolher o Vidro no site e no Playground trocava as cores e deixava tudo liso.
-    ...(base?.material ? { material: base.material } : {}),
+    ...(custom.material ?? base?.material ? { material: custom.material ?? base?.material } : {}),
     tokens: {
       ...base?.tokens,
       // A theme file's own fonts win while the user keeps the theme's preset font set.
       ...(base?.tokens?.["--font-heading"] && config.fonts === presetFonts[config.skin] ? {} : fontSets[config.fonts].tokens),
       ...custom.tokens,
     },
+    // O token que o tema importado define na raiz (como --elev-1: none) vale nos dois modos: o modo
+    // da base não pode trazê-lo de volta.
     modes: {
-      light: { ...base?.modes?.light, ...custom.modes?.light },
-      dark: { ...base?.modes?.dark, ...custom.modes?.dark },
+      light: { ...withoutKeys(base?.modes?.light, custom.tokens), ...custom.modes?.light },
+      dark: { ...withoutKeys(base?.modes?.dark, custom.tokens), ...custom.modes?.dark },
     },
   };
+}
+function withoutKeys(tokens: ThemeTokens | undefined, drop: ThemeTokens | undefined): ThemeTokens {
+  if (!tokens || !drop) return tokens ?? {};
+  return Object.fromEntries(Object.entries(tokens).filter(([key]) => !(key in drop))) as ThemeTokens;
 }
 export function readConfig(): PlaygroundConfig {
   try {

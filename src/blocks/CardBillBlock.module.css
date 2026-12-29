@@ -1,0 +1,332 @@
+.page {
+  container-type: inline-size;
+  min-width: 0;
+  padding-block: var(--space-4) var(--space-10);
+  color: var(--ink-1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  min-width: 0;
+}
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The bill leads, centered, as bank apps put the balance: amount, due date, round actions, card. */
+.summary {
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  /* The page title of the bank screens: a quiet line above the amount, as the apps do. It is the h1,
+     so it takes the theme heading font (template-heading-font), small and regular. */
+  font-family: var(--font-heading);
+  font-weight: var(--weight-regular);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+/* Proportional figures: the amount does not tick, and tabular ones leave gaps around the 1 and the comma. */
+.big {
+  font-family: var(--font-heading);
+  font-size: clamp(var(--text-h1), 15cqi, var(--text-display));
+  font-weight: var(--weight-semi);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: proportional-nums;
+  overflow-wrap: anywhere;
+}
+/* The currency sign is smaller than the number: the eye reads the amount first. */
+.sign {
+  margin-inline-end: 0.05em;
+  font-size: 0.46em;
+  font-weight: var(--weight-medium);
+}
+.due {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+.action {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-1);
+}
+.actions .action > button {
+  inline-size: var(--space-12, 48px);
+  block-size: var(--space-12, 48px);
+  border-radius: 999px;
+}
+/* The status line keeps its height empty, so the card below does not jump when a message shows. */
+.notice {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+/* The card itself: the brand gradient under a dark veil, so the white text passes 4.5:1 in every theme (at 38% it fell to 4:1 on Newsprint dark). */
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  aspect-ratio: 1.586;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(color-mix(in srgb, var(--legacy-black) 50%, transparent), color-mix(in srgb, var(--legacy-black) 50%, transparent)), var(--brand-gradient);
+  box-shadow: var(--elev-3);
+  color: var(--legacy-white);
+  text-align: start;
+  transition: filter 200ms ease;
+}
+.card[data-frozen] {
+  filter: grayscale(1) brightness(0.9);
+}
+.cardTop,
+.cardBottom {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+.cardTop span:first-child {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semi);
+}
+/* The chip with its contact pads: two lines across and two down, on a light metal plate. */
+.chip {
+  align-self: center;
+  inline-size: 42px;
+  block-size: 32px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 31%, rgb(255 255 255 / 0.55) 31% 35%, transparent 35% 65%, rgb(255 255 255 / 0.55) 65% 69%, transparent 69%),
+    linear-gradient(transparent 33%, rgb(255 255 255 / 0.55) 33% 38%, transparent 38% 62%, rgb(255 255 255 / 0.55) 62% 67%, transparent 67%),
+    linear-gradient(135deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.16));
+}
+.cardNumber {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+.limit {
+  display: grid;
+  gap: var(--space-2);
+  inline-size: 100%;
+  max-inline-size: 420px;
+  margin-top: var(--space-3);
+  text-align: start;
+}
+.limit p {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+/* The two lists sit on a soft surface, like the statement of the bank home. */
+.breakdown,
+.purchases {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+}
+.sectionAmount {
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One bar split by category, in shades of the brand; the picked category stays full, the rest fade. */
+.share {
+  display: flex;
+  gap: 2px;
+  block-size: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.share span {
+  min-inline-size: 4px;
+}
+.share span:nth-child(1),
+.category[data-tint="0"] .swatch {
+  background: var(--chart-primary, var(--primary));
+}
+.share span:nth-child(2),
+.category[data-tint="1"] .swatch {
+  background: color-mix(in srgb, var(--chart-primary, var(--primary)) 72%, var(--surface-2));
+}
+.share span:nth-child(3),
+.category[data-tint="2"] .swatch {
+  background: color-mix(in srgb, var(--chart-primary, var(--primary)) 50%, var(--surface-2));
+}
+.share span:nth-child(4),
+.category[data-tint="3"] .swatch {
+  background: color-mix(in srgb, var(--chart-primary, var(--primary)) 34%, var(--surface-2));
+}
+.share span:nth-child(5),
+.category[data-tint="4"] .swatch {
+  background: color-mix(in srgb, var(--chart-primary, var(--primary)) 28%, var(--surface-2));
+}
+
+.categories,
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.categories {
+  gap: var(--space-1);
+  margin-inline: calc(var(--space-3) * -1);
+}
+.breakdown .category {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 56px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--ink-1);
+  text-align: start;
+  white-space: normal;
+}
+.breakdown .category > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.breakdown .category[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+.icon svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.categoryText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.categoryName {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+.categoryMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+.swatch {
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 999px;
+}
+.categoryAmount {
+  margin-inline-start: auto;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.payBody {
+  display: grid;
+  gap: var(--space-4);
+}
+.payHint {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Computer: the card and the bill on the left, the categories and the purchases on the right. */
+@container (min-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "summary breakdown" "summary purchases";
+    column-gap: var(--space-8);
+    row-gap: var(--space-5);
+    align-items: start;
+  }
+  .summary {
+    grid-area: summary;
+    position: sticky;
+    top: var(--space-6);
+  }
+  .breakdown {
+    grid-area: breakdown;
+  }
+  .purchases {
+    grid-area: purchases;
+    align-self: start;
+  }
+}
+
+/* The date sits under the place at every width, as in a bank statement; the amount keeps one column. */
+.purchases .figure {
+  display: inline-block;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

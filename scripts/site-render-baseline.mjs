@@ -62,9 +62,9 @@ async function settle(page) {
 }
 
 const shotPages = {
-  pt: { home: "/", ficha: "/componentes/button", temas: "/temas", playground: "/playground" },
-  en: { home: "/en", ficha: "/en/components/button", temas: "/en/themes", playground: "/en/playground" },
-  es: { home: "/es", ficha: "/es/componentes/button", temas: "/es/temas", playground: "/es/playground" },
+  pt: { home: "/", ficha: "/componentes/button", temas: "/temas/criar", playground: "/playground" },
+  en: { home: "/en", ficha: "/en/components/button", temas: "/en/themes/create", playground: "/en/playground" },
+  es: { home: "/es", ficha: "/es/componentes/button", temas: "/es/temas/crear", playground: "/es/playground" },
 };
 const menuWalks = {
   pt: ["Componentes", "Docs", "Templates", "Temas"],

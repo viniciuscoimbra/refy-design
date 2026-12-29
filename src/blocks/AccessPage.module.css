@@ -58,7 +58,7 @@
   font-weight: var(--weight-semi);
 }
 .introduction h2 {
-  font: var(--weight-semi) var(--text-h1)/1.1 var(--font-heading);
+  font: var(--weight-heading) var(--text-h1)/1.1 var(--font-heading);
   letter-spacing: var(--tracking-heading);
   max-width: 12ch;
   margin: 0 0 var(--space-4);

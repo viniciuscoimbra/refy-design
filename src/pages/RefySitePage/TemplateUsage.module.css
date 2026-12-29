@@ -1,0 +1,4 @@
+.link { color: var(--primary); text-underline-offset: 3px; }
+.usage { display: grid; gap: var(--space-3); margin-top: var(--space-12); }
+.usageList { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; }
+.usageIndustry { display: block; color: var(--ink-3); font-size: var(--text-sm); }

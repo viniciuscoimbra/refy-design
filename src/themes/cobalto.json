@@ -1,6 +1,6 @@
 {
   "name": "cobalto",
-  "label": "Cobalto",
+  "label": "Cobalt",
   "description": "Superfícies neutras, sombra em camadas, botões em pílula e cobalto.",
   "fonts": "grotesk",
   "featured": 4,
@@ -21,9 +21,9 @@
     "--control-group-radius": "9999px",
     "--chip-radius": "9999px",
     "--button-radius": "9999px",
-    "--button-height-md": "36px",
-    "--button-height-sm": "28px",
-    "--field-height": "36px",
+    "--button-height-md": "44px",
+    "--button-height-sm": "36px",
+    "--field-height": "44px",
     "--card-padding": "24px",
     "--on-primary-container": "#ffffff",
     "--button-primary-shadow": "0 2px 3px -1px #0000001a, 0 1px 0 #191c2105, 0 0 0 1px #191c2114",
@@ -48,7 +48,19 @@
     "--section-columns": "1.58fr 1fr 0.8fr",
     "--section-order-1": "2",
     "--section-order-2": "0",
-    "--section-order-3": "1"
+    "--section-order-3": "1",
+    "--field-label-font": "var(--font-body)",
+    "--field-label-size": "var(--text-sm)",
+    "--field-label-weight": "600",
+    "--field-label-transform": "none",
+    "--field-label-tracking": "0",
+    "--interface-detail-font": "var(--font-body)",
+    "--text-xs": "13px",
+    "--text-sm": "15px",
+    "--text-base": "16px",
+    "--text-lg": "18px",
+    "--icon-button-sm": "32px",
+    "--icon-button-md": "44px"
   },
   "modes": {
     "light": {

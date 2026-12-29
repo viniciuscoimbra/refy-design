@@ -54,6 +54,10 @@
 }
 .small .panelInner { padding: var(--accordion-sm-content-padding, 0 var(--space-3) var(--space-2)); }
 .small .panelInner p { font-size: var(--accordion-sm-content-size, var(--text-xs)); }
+/* Plain keeps the text on the edge of the column in the small size too: the size padding came later
+   with the same weight and put the titles 12 px inside the margin. */
+.plain.small .trigger,
+.plain.small .panelInner { padding-inline: 0; }
 .trigger {
   width: 100%;
   display: flex;

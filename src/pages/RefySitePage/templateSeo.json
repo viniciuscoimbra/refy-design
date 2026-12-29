@@ -1,0 +1,802 @@
+{
+  "playlist-01": {
+    "term": { "pt": "player de música", "en": "music player", "es": "reproductor de música" },
+    "description": {
+      "pt": "Template de playlist e player de música em React: capa, faixas que se reordenam, tocador fixo no rodapé, curtir e volume.",
+      "en": "React music player and playlist template: a cover, tracks you can reorder, a player fixed to the bottom, a like button and volume.",
+      "es": "Plantilla de lista de reproducción en React: portada, pistas que se reordenan, reproductor fijo abajo, me gusta y volumen."
+    }
+  },
+  "swipe-01": {
+    "term": { "pt": "swipe de cartões", "en": "swipe cards", "es": "tarjetas deslizables" },
+    "description": {
+      "pt": "Template de swipe de cartões em React: um cartão por vez, arraste para a direita para escolher e para a esquerda para passar, com as escolhas em listas ao lado.",
+      "en": "React swipe cards template: one card at a time, swipe right to pick and left to pass, and the choices go to lists beside the deck.",
+      "es": "Plantilla de tarjetas deslizables en React: una tarjeta por vez, desliza a la derecha para elegir y a la izquierda para pasar, con las elecciones en listas."
+    }
+  },
+  "area-01": {
+    "term": { "pt": "busca de imóveis no mapa", "en": "map property search", "es": "búsqueda de inmuebles en mapa" },
+    "description": {
+      "pt": "Template de busca de imóveis no mapa em React: escolha bairros num mapa real, o raio sugere vizinhos e a lista de imóveis responde na hora.",
+      "en": "React map property search template: pick neighborhoods on a real map, the radius suggests nearby ones and the property list updates at once.",
+      "es": "Plantilla de búsqueda de inmuebles en mapa en React: elige barrios en un mapa real, el radio sugiere vecinos y la lista de inmuebles responde al instante."
+    }
+  },
+  "route-01": {
+    "term": { "pt": "roteiro no mapa", "en": "route map", "es": "ruta en mapa" },
+    "description": {
+      "pt": "Template de roteiro de visitas no mapa em React: as paradas do dia no mapa e na lista, destaque ligado entre os dois e cada visita feita muda a cor do bairro.",
+      "en": "React visit route map template: the day's stops on the map and in a list, selection linked between both, and each finished visit changes the area color.",
+      "es": "Plantilla de ruta de visitas en mapa en React: las paradas del día en el mapa y en la lista, selección enlazada entre ambos y cada visita hecha cambia el color."
+    }
+  },
+  "assistant-01": {
+    "term": { "pt": "busca por conversa", "en": "conversational search", "es": "búsqueda conversacional" },
+    "description": {
+      "pt": "Template de assistente de busca em React: a pessoa pede em texto livre, a lista ao lado responde e o entendido vira etiqueta para corrigir sem recomeçar.",
+      "en": "React search assistant template: people ask in plain text, the list beside it answers, and what was understood shows as tags to fix without starting over.",
+      "es": "Plantilla de asistente de búsqueda en React: la persona pide en texto libre, la lista responde y lo entendido aparece en etiquetas para corregir sin empezar."
+    }
+  },
+  "inbox-01": {
+    "term": { "pt": "atendimento ao cliente", "en": "support inbox", "es": "atención al cliente" },
+    "description": {
+      "pt": "Template de atendimento ao cliente em React: lista de conversas, conversa aberta e resposta juntas, com resolver e reabrir. No celular, são duas telas.",
+      "en": "React support inbox template: conversation list, open thread and reply in one place, with resolve and reopen. On a phone, list and thread become two screens.",
+      "es": "Plantilla de atención al cliente en React: lista de conversaciones, chat abierto y respuesta juntos, con resolver y reabrir. En el móvil, dos pantallas."
+    }
+  },
+  "visit-01": {
+    "term": { "pt": "agendamento", "en": "scheduling", "es": "agenda de citas" },
+    "description": {
+      "pt": "Template de agendamento de visita em React: a pessoa marca todos os horários em que pode ir e o resumo ao lado agrupa por dia antes de enviar.",
+      "en": "React visit scheduling template: people mark every time slot they can make, and the summary beside it groups them by day before sending.",
+      "es": "Plantilla de agenda de visitas en React: la persona marca todos los horarios en que puede ir y el resumen al lado los agrupa por día antes de enviar."
+    }
+  },
+  "store-01": {
+    "term": { "pt": "loja virtual", "en": "online store", "es": "tienda online" },
+    "description": {
+      "pt": "Template de loja virtual em React: vitrine com filtro por categoria e sacola lateral com quantidades, frete grátis a partir de um valor e total.",
+      "en": "React online store template: product grid with a category filter and a side bag with quantities, free shipping above an amount and the total.",
+      "es": "Plantilla de tienda online en React: escaparate con filtro por categoría y bolsa lateral con cantidades, envío gratis desde un monto y total."
+    }
+  },
+  "checkout-01": {
+    "term": { "pt": "checkout", "en": "checkout page", "es": "checkout" },
+    "description": {
+      "pt": "Template de checkout em React: resumo do pedido com subtotal, frete e total, e pagamento com cartão ou Pix por QR Code e código para copiar.",
+      "en": "React checkout page template: order summary with subtotal, shipping and total, and payment by card or Pix with a QR code and a code to copy.",
+      "es": "Plantilla de checkout en React: resumen del pedido con subtotal, envío y total, y pago con tarjeta o Pix por código QR y código para copiar."
+    }
+  },
+  "product-page-01": {
+    "term": { "pt": "página de produto", "en": "product page", "es": "página de producto" },
+    "description": {
+      "pt": "Template de página de produto em React: galeria de fotos, preço em oferta com contagem regressiva, variantes de cor e tamanho, sacola, detalhes e avaliações.",
+      "en": "React product page template: photo gallery, sale price with a countdown, color and size variants with sold-out options, bag, details and reviews.",
+      "es": "Plantilla de página de producto en React: galería de fotos, precio en oferta con cuenta regresiva, variantes de color y talla, bolsa, detalles y opiniones."
+    }
+  },
+  "seat-select-01": {
+    "term": { "pt": "mapa de assentos", "en": "seat map", "es": "mapa de asientos" },
+    "description": {
+      "pt": "Template de escolha de assento em React: mapa de assentos de voo com fileiras de preços diferentes, ocupados e corredor, um assento por passageiro e o total.",
+      "en": "React seat selection template: flight seat map with rows at different prices, taken seats and aisle, one seat per passenger and the total.",
+      "es": "Plantilla de selección de asientos en React: mapa de asientos de vuelo con filas de distintos precios, ocupados y pasillo, un asiento por pasajero y el total."
+    }
+  },
+  "order-01": {
+    "term": { "pt": "rastreio de pedido", "en": "order tracking", "es": "seguimiento de pedido" },
+    "description": {
+      "pt": "Template de rastreio de pedido em React: etapas da entrega no topo, histórico de cada parada, o que veio no pacote e aviso de chegada com um toque.",
+      "en": "React order tracking template: delivery steps at the top, the history of each stop, what came in the package and an arrival alert with one tap.",
+      "es": "Plantilla de seguimiento de pedido en React: etapas de la entrega arriba, historial de cada parada, lo que trae el paquete y aviso de llegada con un toque."
+    }
+  },
+  "board-01": {
+    "term": { "pt": "quadro kanban", "en": "kanban board", "es": "tablero kanban" },
+    "description": {
+      "pt": "Template de quadro kanban em React: etapas do projeto em colunas, arrastar muda a etapa, clicar abre os detalhes e um modal cria tarefa.",
+      "en": "React kanban board template: project stages in columns, drag to change the stage, click to open details and a modal to create a task.",
+      "es": "Plantilla de tablero kanban en React: etapas del proyecto en columnas, arrastrar cambia la etapa, clic abre los detalles y un modal crea la tarea."
+    }
+  },
+  "priorities-01": {
+    "term": { "pt": "matriz de impacto e esforço", "en": "impact effort matrix", "es": "matriz de impacto y esfuerzo" },
+    "description": {
+      "pt": "Template de matriz de prioridades em React: ideias em impacto e esforço, cada ponto com motivo, confiança e responsável, e o limite do trimestre.",
+      "en": "React priority matrix template: ideas on impact and effort, each point with reason, confidence and owner, and a counter that warns when the quarter is full.",
+      "es": "Plantilla de matriz de prioridades en React: ideas por impacto y esfuerzo, cada punto con motivo, confianza y responsable, y un contador de capacidad."
+    }
+  },
+  "agenda-01": {
+    "term": { "pt": "agenda com calendário", "en": "calendar planner", "es": "agenda con calendario" },
+    "description": {
+      "pt": "Template de agenda do dia em React: calendário do mês e compromissos do dia escolhido, com horas ocupadas e criação de compromisso num modal.",
+      "en": "React day planner template: month calendar and the chosen day's appointments, with busy hours and a modal to add a new appointment.",
+      "es": "Plantilla de agenda diaria en React: calendario del mes y citas del día elegido, con horas ocupadas y un modal para crear una cita nueva."
+    }
+  },
+  "dashboard-01": {
+    "term": { "pt": "dashboard", "en": "dashboard", "es": "dashboard" },
+    "description": {
+      "pt": "Template de dashboard em React: menu lateral, topo, métricas, gráfico de entregas e tabela de projetos da equipe, com o menu abrindo as outras páginas.",
+      "en": "React dashboard template: sidebar, top bar, metrics, a delivery chart and the team's project table, with the menu opening the other pages.",
+      "es": "Plantilla de dashboard en React: menú lateral, barra superior, métricas, gráfico de entregas y tabla de proyectos, con el menú abriendo las otras páginas."
+    }
+  },
+  "sidebar-01": {
+    "term": { "pt": "menu lateral", "en": "sidebar", "es": "menú lateral" },
+    "description": {
+      "pt": "Template de menu lateral expandido em React: sidebar aberta com área de trabalho, conta e páginas reais, que vira drawer no celular.",
+      "en": "React expanded sidebar template: an open side menu with workspace, account and real pages, turning into a drawer on a phone.",
+      "es": "Plantilla de menú lateral expandido en React: barra lateral abierta con espacio de trabajo, cuenta y páginas reales, que en el móvil se vuelve un drawer."
+    }
+  },
+  "sidebar-02": {
+    "term": { "pt": "menu lateral", "en": "sidebar", "es": "menú lateral" },
+    "description": {
+      "pt": "Template de menu lateral compacto em React: o mesmo app com a sidebar só em ícones, dicas ao passar o mouse e um clique para expandir.",
+      "en": "React compact sidebar template: the same app with an icon-only side menu, tooltips on hover and one click to expand it to full names.",
+      "es": "Plantilla de menú lateral compacto en React: la misma app con la barra lateral solo en íconos, ayudas al pasar el mouse y un clic para expandirla."
+    }
+  },
+  "login-01": {
+    "term": { "pt": "página de login", "en": "login page", "es": "inicio de sesión" },
+    "description": {
+      "pt": "Template de página de login em React com formulário centralizado, recuperação de senha e verificação por código no mesmo fluxo.",
+      "en": "React login page template with a centered email and password form, password recovery and code verification in the same flow.",
+      "es": "Plantilla de inicio de sesión en React con formulario centrado, recuperación de contraseña y verificación por código en el mismo flujo."
+    }
+  },
+  "login-02": {
+    "term": { "pt": "página de login", "en": "login page", "es": "inicio de sesión" },
+    "description": {
+      "pt": "Template de página de login em React em duas colunas: formulário e apresentação lado a lado, com login social. No celular, o formulário ocupa a tela.",
+      "en": "Two-column React login page template: form and presentation side by side, with social sign-in buttons. On a phone the form takes the whole screen.",
+      "es": "Plantilla de inicio de sesión en React en dos columnas: formulario y presentación lado a lado, con acceso social. En el móvil, el formulario ocupa la pantalla."
+    }
+  },
+  "signup-01": {
+    "term": { "pt": "página de cadastro", "en": "sign-up page", "es": "registro de usuario" },
+    "description": {
+      "pt": "Template de página de cadastro em React com formulário centralizado de nome, e-mail e senha e verificação por código no mesmo fluxo.",
+      "en": "React sign-up page template with a centered name, email and password form and verification by a six-digit code in the same flow.",
+      "es": "Plantilla de registro de usuario en React con formulario centrado de nombre, correo y contraseña y verificación por código en el mismo flujo."
+    }
+  },
+  "signup-02": {
+    "term": { "pt": "página de cadastro", "en": "sign-up page", "es": "registro de usuario" },
+    "description": {
+      "pt": "Template de página de cadastro em React em duas colunas: formulário e apresentação lado a lado. No celular, o foco fica no formulário.",
+      "en": "Two-column React sign-up page template: the form and the presentation side by side. On a phone the screen keeps only the form.",
+      "es": "Plantilla de registro de usuario en React en dos columnas: formulario y presentación lado a lado. En el móvil, el foco queda en el formulario."
+    }
+  },
+  "recover-01": {
+    "term": { "pt": "recuperação de senha", "en": "forgot password", "es": "recuperar contraseña" },
+    "description": {
+      "pt": "Template de recuperação de senha em React: e-mail, código de verificação e nova senha em etapas, com validação em cada passo.",
+      "en": "React forgot password template: email, verification code and a new password in three steps, with validation at each step.",
+      "es": "Plantilla para recuperar contraseña en React: correo, código de verificación y nueva contraseña en etapas, con validación en cada paso."
+    }
+  },
+  "verify-01": {
+    "term": { "pt": "código de verificação", "en": "OTP verification", "es": "código de verificación" },
+    "description": {
+      "pt": "Template de verificação por código em React: campo de seis dígitos (OTP), mensagem de erro quando o código não confere e reenvio.",
+      "en": "React OTP verification template: a six-digit code field, an error message when the code does not match and a resend button.",
+      "es": "Plantilla de verificación por código en React: campo de seis dígitos (OTP), mensaje de error cuando el código no coincide y reenvío."
+    }
+  },
+  "setup-01": {
+    "term": { "pt": "onboarding em etapas", "en": "onboarding wizard", "es": "asistente de configuración" },
+    "description": {
+      "pt": "Template de onboarding em etapas em React: criação do espaço, preferências de acesso e revisão em três passos, com indicador de progresso.",
+      "en": "React onboarding wizard template: create the workspace, set access preferences and review in three steps, with a progress stepper.",
+      "es": "Plantilla de asistente de configuración en React: creación del espacio, preferencias de acceso y revisión en tres pasos, con indicador de progreso."
+    }
+  },
+  "settings-01": {
+    "term": { "pt": "configurações de conta", "en": "account settings", "es": "configuración de cuenta" },
+    "description": {
+      "pt": "Template de configurações de conta em React: página de perfil e avisos dentro do app, com abas, foto, campos e chaves liga e desliga.",
+      "en": "React account settings template: profile and notification page inside the app, with tabs, photo, fields and on/off switches.",
+      "es": "Plantilla de configuración de cuenta en React: página de perfil y avisos dentro de la app, con pestañas, foto, campos e interruptores."
+    }
+  },
+  "library-01": {
+    "term": { "pt": "biblioteca de conteúdo", "en": "content library", "es": "biblioteca de contenido" },
+    "description": {
+      "pt": "Template de biblioteca de materiais em React: busca, filtro, leitura num painel lateral e criação de material num modal, dentro do app.",
+      "en": "React content library template: search, filter, reading in a side drawer and creating new material in a modal, inside the app.",
+      "es": "Plantilla de biblioteca de materiales en React: búsqueda, filtro, lectura en un panel lateral y creación de material en un modal, dentro de la app."
+    }
+  },
+  "article-01": {
+    "term": { "pt": "artigo de ajuda", "en": "help article", "es": "artículo de ayuda" },
+    "description": {
+      "pt": "Template de artigo de ajuda em React com sumário lateral que acompanha a leitura e leva a cada seção. Bom para central de ajuda e documentação.",
+      "en": "React help article template with a side table of contents that follows the reading and jumps to each section. Fits help centers and documentation.",
+      "es": "Plantilla de artículo de ayuda en React con índice lateral que sigue la lectura y lleva a cada sección. Sirve para centros de ayuda y documentación."
+    }
+  },
+  "charts-01": {
+    "term": { "pt": "dashboard de analytics", "en": "analytics dashboard", "es": "panel de analítica" },
+    "description": {
+      "pt": "Template de dashboard de analytics em React: análise de audiência com período, tipo de gráfico, séries e tabela de dados, dentro do app.",
+      "en": "React analytics dashboard template: audience analysis with the period, chart type, series to show and a data table, inside the app.",
+      "es": "Plantilla de panel de analítica en React: análisis de audiencia con período, tipo de gráfico, series y tabla de datos, dentro de la app."
+    }
+  },
+  "files-01": {
+    "term": { "pt": "gerenciador de arquivos", "en": "file manager", "es": "gestor de archivos" },
+    "description": {
+      "pt": "Template de gerenciador de arquivos em React: árvore de pastas, tabela com caixas de seleção e barra de ações em massa para os arquivos marcados.",
+      "en": "React file manager template: a folder tree, a table with checkboxes and a bulk action bar that appears when files are selected.",
+      "es": "Plantilla de gestor de archivos en React: árbol de carpetas, tabla con casillas de selección y barra de acciones masivas para los archivos marcados."
+    }
+  },
+  "roadmap-01": {
+    "term": { "pt": "roadmap de produto", "en": "product roadmap", "es": "hoja de ruta de producto" },
+    "description": {
+      "pt": "Template de roadmap de produto em React: Gantt por área com responsável, progresso, marcos e dependências, filtros e o detalhe de cada item num painel.",
+      "en": "React product roadmap template: Gantt by team with owner, progress, milestones and dependencies, filters and each item's detail in a side drawer.",
+      "es": "Plantilla de hoja de ruta de producto en React: Gantt por área con responsable, progreso, hitos y dependencias, filtros y el detalle de cada ítem."
+    }
+  },
+  "discussion-01": {
+    "term": { "pt": "comentários", "en": "discussion thread", "es": "hilo de discusión" },
+    "description": {
+      "pt": "Template de página de discussão em React: título editável, estado aberto ou fechado, rótulos, comentários com respostas, reações e @menções.",
+      "en": "React discussion thread template: editable title, open or closed state, labels, comments with replies, reactions and @mentions.",
+      "es": "Plantilla de hilo de discusión en React: título editable, estado abierto o cerrado, etiquetas, comentarios con respuestas, reacciones y @menciones."
+    }
+  },
+  "document-01": {
+    "term": { "pt": "editor de texto", "en": "rich text editor", "es": "editor de texto" },
+    "description": {
+      "pt": "Template de editor de documentos em React: texto com negrito, listas e links, comando \"/\" para títulos e citações, @menções e o estado Salvo no topo.",
+      "en": "React document editor template: text with bold, lists and links, a \"/\" command for headings and quotes, @mentions and a Saved state at the top.",
+      "es": "Plantilla de editor de documentos en React: texto con negrita, listas y enlaces, comando \"/\" para títulos y citas, @menciones y el estado Guardado."
+    }
+  },
+  "account-setup-01": {
+    "term": { "pt": "checklist de onboarding", "en": "onboarding checklist", "es": "checklist de bienvenida" },
+    "description": {
+      "pt": "Template de checklist de onboarding em React: perfil, equipe, pagamento, domínio e convites, com progresso e a ação de cada passo. A lista se recolhe.",
+      "en": "React onboarding checklist template: profile, team, payment, domain and invites, with progress and each step's action. The list collapses or dismisses.",
+      "es": "Plantilla de checklist de bienvenida en React: perfil, equipo, pago, dominio e invitaciones, con progreso y la acción de cada paso. La lista se recoge."
+    }
+  },
+  "bank-01": {
+    "term": { "pt": "app bancário", "en": "banking app", "es": "app bancaria" },
+    "description": {
+      "pt": "Template de app de banco em React: saldo e fatura que se ocultam com um toque, atalhos para transferir, pagar e cobrar, e a lista de movimentações.",
+      "en": "React banking app template: balance and card bill you hide with one tap, shortcuts to transfer, pay and request, and the list of transactions.",
+      "es": "Plantilla de app bancaria en React: saldo y factura que se ocultan con un toque, atajos para transferir, pagar y cobrar, y la lista de movimientos."
+    }
+  },
+  "delivery-01": {
+    "term": { "pt": "rastreio de entrega", "en": "delivery tracking", "es": "seguimiento de entrega" },
+    "description": {
+      "pt": "Template de rastreio de entrega em React: mapa com entregador e destino, previsão de chegada, etapas do pedido, contato do entregador e resumo com o total.",
+      "en": "React delivery tracking template: map with courier and destination, arrival estimate, order steps, courier contact and an order summary with the total.",
+      "es": "Plantilla de seguimiento de entrega en React: mapa con repartidor y destino, hora estimada, etapas del pedido, contacto del repartidor y resumen con el total."
+    }
+  },
+  "menu-item-01": {
+    "term": { "pt": "app de delivery", "en": "food delivery app", "es": "app de delivery" },
+    "description": {
+      "pt": "Template de item com adicionais em React: foto, preço, grupos de opções obrigatórias e extras, observação, quantidade e botão Adicionar com o total.",
+      "en": "React menu item with add-ons template: photo, price, required and optional option groups, a note for the kitchen, quantity and an Add button with the total.",
+      "es": "Plantilla de producto con adicionales en React: foto, precio, grupos de opciones obligatorias y extras, nota para la cocina, cantidad y botón con el total."
+    }
+  },
+  "menu-01": {
+    "term": { "pt": "cardápio digital", "en": "digital menu", "es": "menú digital" },
+    "description": {
+      "pt": "Template de cardápio digital em React: capa com o estado da loja, busca, uma seção por categoria com navegação que acompanha a rolagem e sacola no rodapé.",
+      "en": "React digital menu template: cover with the store status, search, one section per category with navigation that follows the scroll and a bag at the bottom.",
+      "es": "Plantilla de menú digital en React: portada con el estado de la tienda, búsqueda, una sección por categoría con navegación que sigue el scroll y bolsa abajo."
+    }
+  },
+  "pix-01": {
+    "term": { "pt": "Pix", "en": "Pix payment", "es": "Pix" },
+    "description": {
+      "pt": "Template de transferência Pix em React: um campo para qualquer chave, quem recebe com CPF mascarado, valor, conferência, agendamento e erros do Bacen.",
+      "en": "React Pix transfer template: one field for any key, the payee with masked tax ID, amount, review, scheduling and error messages in the central bank wording.",
+      "es": "Plantilla de transferencia Pix en React: un campo para cualquier clave, quien recibe con documento enmascarado, monto, revisión, programación y errores."
+    }
+  },
+  "pix-receipt-01": {
+    "term": { "pt": "comprovante", "en": "payment receipt", "es": "comprobante" },
+    "description": {
+      "pt": "Template de comprovante Pix em React: confirmado, agendado ou em análise, com pagador, recebedor, valor, ID EndToEnd para copiar e data com segundos.",
+      "en": "React Pix receipt template: confirmed, scheduled or under review, with payer, payee, amount, an EndToEnd ID to copy and the date with seconds.",
+      "es": "Plantilla de comprobante Pix en React: confirmado, programado o en análisis, con pagador, receptor, monto, ID EndToEnd para copiar y fecha con segundos."
+    }
+  },
+  "contract-01": {
+    "term": { "pt": "assinatura digital", "en": "e-signature", "es": "firma electrónica" },
+    "description": {
+      "pt": "Template de assinatura de contrato em React: resumo do aluguel, texto completo que rola, confirmação de leitura e assinatura desenhada ou digitada, com recibo.",
+      "en": "React contract signing template: lease summary, the full text in a scrolling box, read confirmation and a drawn or typed signature, then a receipt.",
+      "es": "Plantilla de firma de contrato en React: resumen del alquiler, texto completo que se desplaza, confirmación de lectura y firma dibujada o escrita, con recibo."
+    }
+  },
+  "focus-01": {
+    "term": { "pt": "timer pomodoro", "en": "pomodoro timer", "es": "temporizador pomodoro" },
+    "description": {
+      "pt": "Template de timer pomodoro em React: escolha foco ou pausa e a duração, conte as sessões e mantenha a lista de tarefas do dia ao lado do timer.",
+      "en": "React pomodoro timer template: pick focus or break and the length, count sessions and keep the day's task list beside the timer.",
+      "es": "Plantilla de temporizador pomodoro en React: elige foco o pausa y la duración, cuenta las sesiones y deja la lista de tareas del día junto al temporizador."
+    }
+  },
+  "flight-search-01": {
+    "term": { "pt": "busca de voos", "en": "flight search", "es": "búsqueda de vuelos" },
+    "description": {
+      "pt": "Template de busca de voos em React: filtros de paradas, companhias, horário e bagagem, calendário com a menor tarifa por dia, gráfico de preços e lista de voos.",
+      "en": "React flight search template: filters for stops, airlines, time and bags, a calendar with the lowest fare per day, a price chart and the list of flights.",
+      "es": "Plantilla de búsqueda de vuelos en React: filtros de escalas, aerolíneas, horario y equipaje, calendario con la tarifa más baja por día y lista de vuelos."
+    }
+  },
+  "reviews-01": {
+    "term": { "pt": "avaliações", "en": "product reviews", "es": "opiniones" },
+    "description": {
+      "pt": "Template de avaliações de produto em React: média e total no topo, filtro por estrela e compra verificada, ordem por recentes ou úteis e estado vazio.",
+      "en": "React product reviews template: average and total at the top, filters by star and verified purchase, sort by newest or most helpful, and an empty state.",
+      "es": "Plantilla de opiniones de producto en React: promedio y total arriba, filtro por estrellas y compra verificada, orden por recientes o útiles y estado vacío."
+    }
+  },
+  "telehealth-01": {
+    "term": { "pt": "telemedicina", "en": "telehealth", "es": "telemedicina" },
+    "description": {
+      "pt": "Template de teleconsulta em React: prévia com acesso à câmera e ao microfone, sala de espera, chamada de vídeo com controles e resumo ao final da consulta.",
+      "en": "React telehealth template: preview asking for camera and microphone, waiting room, video call with controls and a summary at the end of the visit.",
+      "es": "Plantilla de teleconsulta en React: vista previa con acceso a cámara y micrófono, sala de espera, videollamada con controles y resumen al final de la consulta."
+    }
+  },
+  "boarding-pass-01": {
+    "term": { "pt": "cartão de embarque", "en": "boarding pass", "es": "tarjeta de embarque" },
+    "description": {
+      "pt": "Template de cartão de embarque em React: companhia e status, rota com horários no fuso de cada aeroporto, portão e assento em destaque e QR Code para o portão.",
+      "en": "React boarding pass template: airline and status, route with times in each airport's time zone, gate and seat up front and a QR code to scan at the gate.",
+      "es": "Plantilla de tarjeta de embarque en React: aerolínea y estado, ruta con horarios en la zona de cada aeropuerto, puerta y asiento destacados y código QR."
+    }
+  },
+  "lab-results-01": {
+    "term": { "pt": "portal do paciente", "en": "patient portal", "es": "portal del paciente" },
+    "description": {
+      "pt": "Template de resultado de exames em React: lista com o status de cada exame, faixa de referência, histórico em gráfico e comentário do médico.",
+      "en": "React lab results template: list with each test's status, reference range, history chart and the doctor's comment, plus pending and critical states.",
+      "es": "Plantilla de resultados de laboratorio en React: lista con el estado de cada examen, rango de referencia, historial en gráfico y comentario del médico."
+    }
+  },
+  "doctor-search-01": {
+    "term": { "pt": "agendamento médico", "en": "doctor booking", "es": "cita médica" },
+    "description": {
+      "pt": "Template de busca de médico em React: especialidade, filtros de plano e vídeo, nota, local, horários livres e o resumo da consulta antes de agendar.",
+      "en": "React find a doctor template: specialty, plan and video filters, rating, location, free time slots and the visit summary before you book.",
+      "es": "Plantilla de búsqueda de médico en React: especialidad, filtros de seguro y video, nota, lugar, horarios libres y el resumen de la cita antes de agendar."
+    }
+  },
+  "medications-01": {
+    "term": { "pt": "lembrete de remédios", "en": "medication reminder", "es": "recordatorio de medicamentos" },
+    "description": {
+      "pt": "Template de lembrete de remédios em React: doses da manhã, tarde e noite, tomar ou pular com um toque, dose atrasada, reposição e a semana em barras.",
+      "en": "React medication reminder template: morning, afternoon and night doses, take or skip with one tap, late doses, refill request and the week in bars.",
+      "es": "Plantilla de recordatorio de medicamentos en React: dosis de mañana, tarde y noche, tomar u omitir con un toque, dosis atrasada, reposición y la semana."
+    }
+  },
+  "health-goals-01": {
+    "term": { "pt": "app de saúde", "en": "health tracker", "es": "app de salud" },
+    "description": {
+      "pt": "Template de metas de saúde em React: passos, água, sono e minutos ativos contra a meta, água contada com um toque e os passos da semana em barras.",
+      "en": "React health goals tracker template: steps, water, sleep and active minutes against each goal, water logged with one tap and the week's steps in bars.",
+      "es": "Plantilla de metas de salud en React: pasos, agua, sueño y minutos activos frente a la meta, agua contada con un toque y los pasos de la semana en barras."
+    }
+  },
+  "feed-01": {
+    "term": { "pt": "rede social", "en": "social media feed", "es": "red social" },
+    "description": {
+      "pt": "Template de feed de fotos em React para rede social: posts com curtir, salvar e comentar, abas Para você e Seguindo, e sugestões de quem seguir ao lado.",
+      "en": "React photo feed template for a social app: posts with like, save and comments, For you and Following tabs, and suggestions of who to follow on the side.",
+      "es": "Plantilla de feed de fotos en React para red social: publicaciones con me gusta, guardar y comentar, pestañas Para ti y Siguiendo, y a quién seguir."
+    }
+  },
+  "profile-01": {
+    "term": { "pt": "perfil de rede social", "en": "social profile", "es": "perfil de red social" },
+    "description": {
+      "pt": "Template de perfil de usuário em React: foto, publicações, seguidores e seguindo, botões de seguir e mensagem, bio com link e grade de fotos em três colunas.",
+      "en": "React user profile template: photo, posts, followers and following, follow and message buttons, a bio with a link and a three-column photo grid.",
+      "es": "Plantilla de perfil de usuario en React: foto, publicaciones, seguidores y seguidos, botones de seguir y mensaje, biografía con enlace y cuadrícula de fotos."
+    }
+  },
+  "notifications-01": {
+    "term": { "pt": "central de notificações", "en": "notification center", "es": "centro de notificaciones" },
+    "description": {
+      "pt": "Template de central de notificações em React: curtidas, comentários, menções e seguidores agrupados por data, filtros, não lidas e seguir de volta na linha.",
+      "en": "React notification center template: likes, comments, mentions and followers grouped by date, filters, unread markers and follow back on the row itself.",
+      "es": "Plantilla de centro de notificaciones en React: me gusta, comentarios, menciones y seguidores agrupados por fecha, filtros, no leídas y seguir en la fila."
+    }
+  },
+  "week-01": {
+    "term": { "pt": "calendário semanal", "en": "weekly calendar", "es": "calendario semanal" },
+    "description": {
+      "pt": "Template de calendário semanal em React: navegação por semana, calendários para mostrar ou esconder, eventos sobrepostos lado a lado, arrastar e criar evento.",
+      "en": "React weekly calendar template: week navigation, calendars to show or hide, overlapping events side by side, drag to move and click an empty slot to create.",
+      "es": "Plantilla de calendario semanal en React: navegación por semana, calendarios para mostrar u ocultar, eventos superpuestos lado a lado, arrastrar y crear."
+    }
+  },
+  "spreadsheet-01": {
+    "term": { "pt": "tabela editável", "en": "data grid", "es": "tabla editable" },
+    "description": {
+      "pt": "Template de planilha editável em React: edição célula a célula, filtro, nova linha, colunas de texto, moeda, quantidade, status, data e totais no rodapé.",
+      "en": "React editable spreadsheet template: cell-by-cell editing, filter, add row, text, currency, quantity, status, date and paid columns, with totals at the bottom.",
+      "es": "Plantilla de hoja de cálculo editable en React: edición celda a celda, filtro, nueva fila, columnas de texto, moneda, cantidad, estado, fecha y totales."
+    }
+  },
+  "deploy-01": {
+    "term": { "pt": "log de deploy", "en": "deployment log", "es": "registro de despliegue" },
+    "description": {
+      "pt": "Template de página de deploy em React: estado Compilando ou Pronto, etapas com duração, log que chega linha a linha e variáveis de ambiente com valores ocultos.",
+      "en": "React deployment logs template: Building or Ready state, steps with duration, a log that streams line by line and environment variables with hidden values.",
+      "es": "Plantilla de página de despliegue en React: estado Compilando o Listo, etapas con duración, registro que llega línea a línea y variables de entorno ocultas."
+    }
+  },
+  "issue-01": {
+    "term": { "pt": "gestão de tarefas", "en": "issue tracker", "es": "gestión de incidencias" },
+    "description": {
+      "pt": "Template de issue em React: título, descrição com texto formatado e @menções, estado, prioridade, responsável, prazo e etiquetas com atalhos, e comentários.",
+      "en": "React issue tracker template: title, rich text description with @mentions, status, priority, assignee, due date and labels with shortcuts, and comments.",
+      "es": "Plantilla de incidencia en React: título, descripción con texto enriquecido y @menciones, estado, prioridad, responsable, plazo y etiquetas, y comentarios."
+    }
+  },
+  "team-chat-01": {
+    "term": { "pt": "chat de equipe", "en": "team chat", "es": "chat de equipo" },
+    "description": {
+      "pt": "Template de chat de equipe em React: canais com não lidas, quem está online, divisória de novas mensagens e campo com negrito, links e @menções.",
+      "en": "React team chat template: channels with unread counts, who is online, a new messages divider and a composer with bold, links and @mentions.",
+      "es": "Plantilla de chat de equipo en React: canales con no leídos, quién está en línea, separador de mensajes nuevos y campo con negrita, enlaces y @menciones."
+    }
+  },
+  "ride-01": {
+    "term": { "pt": "app de transporte", "en": "ride-hailing app", "es": "app de transporte" },
+    "description": {
+      "pt": "Template de pedir corrida em React: mapa em tela cheia, destino, opções num painel com três alturas, confirmação do embarque, busca e motorista a caminho.",
+      "en": "React ride request template: full-screen map, destination, options in a sheet with three heights, pickup confirmation, search and the driver on the way.",
+      "es": "Plantilla para pedir viaje en React: mapa a pantalla completa, destino, opciones en un panel con tres alturas, confirmación, búsqueda y conductor en camino."
+    }
+  },
+  "place-search-01": {
+    "term": { "pt": "autocomplete de endereço", "en": "address autocomplete", "es": "autocompletar dirección" },
+    "description": {
+      "pt": "Template de busca de endereço em React: embarque e destino em campos ligados, lugares salvos e recentes com distância, trocar os dois e a rota no mapa.",
+      "en": "React address search template: pickup and destination in linked fields, saved and recent places with distance, a swap button and the route on a map.",
+      "es": "Plantilla de búsqueda de dirección en React: origen y destino en campos enlazados, lugares guardados y recientes con distancia, intercambiar y ruta en mapa."
+    }
+  },
+  "ride-tracking-01": {
+    "term": { "pt": "rastreio de motorista", "en": "driver tracking", "es": "seguimiento del conductor" },
+    "description": {
+      "pt": "Template de motorista a caminho em React: carro no mapa com os minutos até o embarque, nota, placa em destaque, código de segurança e cancelamento com taxa.",
+      "en": "React driver tracking template: car on the map with minutes to pickup, rating, plate up front, a safety code, quick messages and cancel with the fee shown.",
+      "es": "Plantilla de conductor en camino en React: auto en el mapa con los minutos hasta la recogida, nota, placa destacada, código de seguridad y cancelación."
+    }
+  },
+  "ride-rating-01": {
+    "term": { "pt": "avaliação com estrelas", "en": "star rating", "es": "valoración con estrellas" },
+    "description": {
+      "pt": "Template de avaliação e gorjeta em React: estrelas com a palavra de cada nota, o que foi bom ou ruim, gorjeta em valores prontos e o recibo da corrida.",
+      "en": "React rating and tip template: stars with a word for each score, what went well or not, preset tip amounts or your own, and the ride receipt beside it.",
+      "es": "Plantilla de valoración y propina en React: estrellas con la palabra de cada nota, qué estuvo bien o mal, propina en montos listos y el recibo del viaje."
+    }
+  },
+  "ride-history-01": {
+    "term": { "pt": "histórico de viagens", "en": "trip history", "es": "historial de viajes" },
+    "description": {
+      "pt": "Template de histórico de viagens em React: viagens por mês com o total gasto, perfil pessoal ou de trabalho, canceladas marcadas e o detalhe com recibo.",
+      "en": "React trip history template: rides by month with total spent, personal or work profile, canceled trips marked and the detail with receipt and ride again.",
+      "es": "Plantilla de historial de viajes en React: viajes por mes con el total gastado, perfil personal o de trabajo, cancelados marcados y el detalle con recibo."
+    }
+  },
+  "listing-01": {
+    "term": { "pt": "site de imobiliária", "en": "real estate", "es": "inmobiliaria" },
+    "description": {
+      "pt": "Template de anúncio de imóvel em React: fotos, área, quartos, vaga e pets, custo do mês detalhado com o total, descrição e visita marcada num painel lateral.",
+      "en": "React property listing template: photos, area, bedrooms, parking and pets, the monthly cost broken down with the total, description and booking a visit.",
+      "es": "Plantilla de anuncio de inmueble en React: fotos, área, cuartos, cochera y mascotas, costo del mes detallado con el total, descripción y agendar visita."
+    }
+  },
+  "mortgage-01": {
+    "term": { "pt": "simulador de financiamento", "en": "mortgage calculator", "es": "simulador de hipoteca" },
+    "description": {
+      "pt": "Template de simulador de financiamento imobiliário em React: preço, entrada, prazo e juros, primeira e última parcela, total de juros e saldo ano a ano.",
+      "en": "React mortgage calculator template: price, down payment, term and rate, first and last payment, total interest, balance by year and an income warning.",
+      "es": "Plantilla de simulador de hipoteca en React: precio, entrada, plazo e interés, primera y última cuota, total de intereses y saldo año a año en gráfico."
+    }
+  },
+  "workout-01": {
+    "term": { "pt": "app de corrida", "en": "running app", "es": "app de running" },
+    "description": {
+      "pt": "Template de treino de corrida em React: tempo grande, distância, ritmo médio e do último quilômetro, botões de volta, pausa e encerrar, e parciais em barras.",
+      "en": "React running workout tracker template: big timer, distance, average and last-kilometer pace, lap, pause and finish buttons, and splits in bars.",
+      "es": "Plantilla de entrenamiento de carrera en React: tiempo grande, distancia, ritmo medio y del último kilómetro, botones de vuelta, pausa y fin, y parciales."
+    }
+  },
+  "activity-01": {
+    "term": { "pt": "app fitness", "en": "fitness app", "es": "app fitness" },
+    "description": {
+      "pt": "Template de atividade de corrida em React: percurso no mapa, números do resumo, ritmo por quilômetro em barras, altimetria e ranking da subida.",
+      "en": "React run activity summary template: route on the map, summary numbers, pace per kilometer in bars, elevation and the climb leaderboard.",
+      "es": "Plantilla de actividad de carrera en React: recorrido en el mapa, números del resumen, ritmo por kilómetro en barras, altimetría y ranking de la subida."
+    }
+  },
+  "product-search-01": {
+    "term": { "pt": "e-commerce com filtros", "en": "ecommerce filters", "es": "filtros de ecommerce" },
+    "description": {
+      "pt": "Template de busca de produtos com filtros em React: estoque, frete grátis, promoção, marca e preço, ordenação e grade de produtos com selo de esgotado.",
+      "en": "React product search with filters template: stock, free shipping, sale, brand and price, sorting and a product grid with sale and sold-out badges.",
+      "es": "Plantilla de búsqueda de productos con filtros en React: stock, envío gratis, oferta, marca y precio, orden y cuadrícula de productos con sello de agotado."
+    }
+  },
+  "course-01": {
+    "term": { "pt": "plataforma de cursos", "en": "e-learning", "es": "plataforma de cursos" },
+    "description": {
+      "pt": "Template da página Meus cursos em React: os cursos em que a pessoa está inscrita, com o progresso de cada um e o botão para continuar de onde parou.",
+      "en": "React My courses page template: the courses a student is enrolled in, with the progress of each one and a button to pick up where they left off.",
+      "es": "Plantilla de la página Mis cursos en React: los cursos en los que la persona está inscrita, con el progreso de cada uno y el botón para seguir."
+    }
+  },
+  "quiz-01": {
+    "term": { "pt": "quiz", "en": "quiz", "es": "cuestionario" },
+    "description": {
+      "pt": "Template de teste do módulo em React: uma pergunta por vez, respostas em cartões grandes, conferir mostra a certa e a escolhida, e o placar no fim.",
+      "en": "React module quiz template: one question at a time, answers on large cards, checking marks the right and the chosen one, and a score at the end.",
+      "es": "Plantilla de prueba del módulo en React: una pregunta por vez, respuestas en tarjetas grandes, revisar marca la correcta y la elegida, y el resultado."
+    }
+  },
+  "modules-01": {
+    "term": { "pt": "curso online", "en": "online course", "es": "curso online" },
+    "description": {
+      "pt": "Template de página de venda de curso em React: vídeo de apresentação, nota, o que vai aprender, módulos com aulas grátis, a professora e o preço.",
+      "en": "React course sales page template: a trailer, the rating, what you will learn, modules with free lessons, the teacher and the price.",
+      "es": "Plantilla de página de venta de curso en React: video de presentación, nota, qué vas a aprender, módulos con clases gratis, la profesora y el precio."
+    }
+  },
+  "video-lesson-01": {
+    "term": { "pt": "videoaula", "en": "video lesson", "es": "clase en video" },
+    "description": {
+      "pt": "Template de área do aluno em React: a aula em vídeo grande, a próxima aula e os materiais, e os módulos com a aula atual e as concluídas.",
+      "en": "React student area template: a large video lesson, the next lesson and the materials, and the modules with the current and finished lessons.",
+      "es": "Plantilla de área del estudiante en React: la clase en video grande, la próxima clase y los materiales, y los módulos con la clase actual y las hechas."
+    }
+  },
+  "inspiration-01": {
+    "term": { "pt": "galeria de fotos", "en": "photo gallery", "es": "galería de fotos" },
+    "description": {
+      "pt": "Template de galeria masonry em React: mural de fotos em colunas com alturas diferentes, filtro por tema, salvar com um toque e carregar mais no fim.",
+      "en": "React masonry gallery template: a photo wall in columns with different heights, theme filter, save with one tap and load more at the end.",
+      "es": "Plantilla de galería masonry en React: muro de fotos en columnas con alturas distintas, filtro por tema, guardar con un toque y cargar más al final."
+    }
+  },
+  "stay-search-01": {
+    "term": { "pt": "reserva de hospedagem", "en": "vacation rental", "es": "reserva de alojamiento" },
+    "description": {
+      "pt": "Template de busca de hospedagem em React: filtros com faixa de preço, calendário com preço por noite, mapa com o preço de cada estadia e cartões com nota.",
+      "en": "React vacation rental search template: filters with a price range, a calendar with nightly prices, a map with each stay's price and cards with rating.",
+      "es": "Plantilla de búsqueda de alojamiento en React: filtros con rango de precio, calendario con precio por noche, mapa con el precio de cada estancia y tarjetas."
+    }
+  },
+  "bento-01": {
+    "term": { "pt": "bento grid", "en": "bento grid", "es": "bento grid" },
+    "description": {
+      "pt": "Template de bento grid em React: home de dados em grade de 12 colunas com menu flutuante, destaque, número grande, indicadores e análise. Uma coluna no celular.",
+      "en": "React bento grid template: a data home page on a 12-column grid with floating menu, highlight, big number, indicators and analysis. One column on a phone.",
+      "es": "Plantilla de bento grid en React: inicio de datos en cuadrícula de 12 columnas con menú flotante, destacado, número grande, indicadores y análisis."
+    }
+  },
+  "status-page-01": {
+    "term": { "pt": "página de status", "en": "status page", "es": "página de estado" },
+    "description": {
+      "pt": "Template de página de status em React: resumo no topo, disponibilidade de 90 dias por sistema, incidente em andamento com atualizações e inscrição por e-mail.",
+      "en": "React status page template: summary at the top, 90-day uptime per system, the ongoing incident with its updates and email sign-up for alerts.",
+      "es": "Plantilla de página de estado en React: resumen arriba, disponibilidad de 90 días por sistema, incidente en curso con actualizaciones y aviso por correo."
+    }
+  },
+  "conversation-01": {
+    "term": { "pt": "interface de chat", "en": "chat UI", "es": "interfaz de chat" },
+    "description": {
+      "pt": "Template de chat em React ao lado do contexto do projeto: envio que pode ser cancelado e erro que preserva o rascunho para tentar de novo.",
+      "en": "React chat UI template beside the project context: sending you can cancel and errors that keep the draft so you can try again.",
+      "es": "Plantilla de interfaz de chat en React junto al contexto del proyecto: envío que se puede cancelar y error que guarda el borrador para intentar de nuevo."
+    }
+  },
+  "conversation-02": {
+    "term": { "pt": "interface de chat", "en": "chat UI", "es": "interfaz de chat" },
+    "description": {
+      "pt": "Template de chat em painel lateral em React: a página continua visível, a conversa abre ao lado e o foco volta ao botão quando o painel fecha.",
+      "en": "React chat side panel template: the page stays visible, the conversation opens in a side drawer and focus returns to the button when it closes.",
+      "es": "Plantilla de chat en panel lateral en React: la página sigue visible, la conversación se abre al lado y el foco vuelve al botón cuando el panel se cierra."
+    }
+  },
+  "card-bill-01": {
+    "term": { "pt": "fatura de cartão", "en": "credit card statement", "es": "resumen de tarjeta" },
+    "description": {
+      "pt": "Template de fatura do cartão de crédito em React: valor e vencimento, botões para pagar e bloquear o cartão e os gastos da fatura separados por categoria.",
+      "en": "React credit card statement template: amount due and due date, buttons to pay and lock the card, and the statement spending split by category.",
+      "es": "Plantilla de resumen de tarjeta de crédito en React: monto y vencimiento, botones para pagar y bloquear la tarjeta y los gastos separados por categoría."
+    }
+  },
+  "investments-01": {
+    "term": { "pt": "carteira de investimentos", "en": "investment portfolio", "es": "cartera de inversiones" },
+    "description": {
+      "pt": "Template de carteira de investimentos em React: total investido, rendimento do período e gráfico de evolução em 1, 6 ou 12 meses, pronto para app de banco.",
+      "en": "React investment portfolio template: total invested, return for the period and a growth chart over 1, 6 or 12 months, ready for a banking app.",
+      "es": "Plantilla de cartera de inversiones en React: total invertido, rendimiento del período y gráfico de evolución a 1, 6 o 12 meses, lista para app de banco."
+    }
+  },
+  "order-rating-01": {
+    "term": { "pt": "avaliação de pedido", "en": "order rating", "es": "calificación de pedido" },
+    "description": {
+      "pt": "Template de avaliação de pedido de delivery em React: estrelas para a comida, o que foi bom ou ruim, gostei ou não em cada item e a nota do entregador.",
+      "en": "React food delivery order rating template: stars for the food, what went well or wrong, thumbs up or down per item and a rating for the courier.",
+      "es": "Plantilla de calificación de pedido de delivery en React: estrellas para la comida, qué estuvo bien o mal, me gusta por ítem y la nota del repartidor."
+    }
+  },
+  "stay-01": {
+    "term": { "pt": "aluguel de temporada", "en": "vacation rental", "es": "alquiler vacacional" },
+    "description": {
+      "pt": "Template de anúncio de aluguel de temporada em React: fotos, anfitriã, datas num calendário de dois meses, hóspedes e o preço aberto por noite.",
+      "en": "React vacation rental listing template: photos, host, dates on a two-month calendar, guests and the price broken into nights and fees.",
+      "es": "Plantilla de anuncio de alquiler vacacional en React: fotos, anfitriona, fechas en un calendario de dos meses, huéspedes y el precio por noche."
+    }
+  },
+  "trips-01": {
+    "term": { "pt": "app de viagem", "en": "travel app", "es": "app de viajes" },
+    "description": {
+      "pt": "Template de minhas viagens em React: viagens próximas e passadas, a próxima em destaque e o roteiro do que acontece em cada dia, para app de viagem.",
+      "en": "React my trips template: upcoming and past trips, the next one highlighted and a day by day itinerary of what happens, for a travel app.",
+      "es": "Plantilla de mis viajes en React: viajes próximos y pasados, el próximo destacado y el itinerario de lo que pasa cada día, para una app de viajes."
+    }
+  },
+  "customer-01": {
+    "term": { "pt": "ficha de cliente CRM", "en": "CRM customer profile", "es": "ficha de cliente CRM" },
+    "description": {
+      "pt": "Template de ficha de cliente para CRM em React: negócio aberto, dados de contato e histórico em abas, para o time de vendas acompanhar cada conta.",
+      "en": "React CRM customer profile template: open deal, contact details and history in tabs, so the sales team can follow each account in one place.",
+      "es": "Plantilla de ficha de cliente para CRM en React: negocio abierto, datos de contacto e historial en pestañas, para que ventas siga cada cuenta."
+    }
+  },
+  "store-home-01": {
+    "term": { "pt": "loja virtual", "en": "online store", "es": "tienda online" },
+    "description": {
+      "pt": "Template de início de loja virtual em React: foto da coleção, corredores de categorias, peças novas e promessas de entrega, para loja de produtos feitos à mão.",
+      "en": "React online store homepage template: collection hero photo, category aisles, new arrivals and delivery promises, for a handmade goods shop.",
+      "es": "Plantilla de inicio de tienda online en React: foto de la colección, pasillos de categorías, novedades y promesas de envío, para tienda de artesanía."
+    }
+  },
+  "travel-home-01": {
+    "term": { "pt": "app de reservas de viagem", "en": "travel booking app", "es": "app de reservas de viaje" },
+    "description": {
+      "pt": "Template de início de app de reservas de viagem em React: busca, viagem em planejamento e estadias com nota e preço riscado para comparar ofertas.",
+      "en": "React travel booking app homepage template: search, the trip being planned and stays with ratings and struck through prices to compare deals.",
+      "es": "Plantilla de inicio de app de reservas de viaje en React: búsqueda, el viaje en planificación y estadías con nota y precio tachado para comparar."
+    }
+  },
+  "delivery-home-01": {
+    "term": { "pt": "app de delivery", "en": "food delivery app", "es": "app de delivery" },
+    "description": {
+      "pt": "Template de início de app de delivery de comida em React: endereço, busca, categorias com foto, filtros rápidos e lojas perto com nota, tempo e taxa.",
+      "en": "React food delivery app home template: address, search, photo categories, quick filters and nearby restaurants with rating, time and fee.",
+      "es": "Plantilla de inicio de app de delivery de comida en React: dirección, búsqueda, categorías con foto, filtros rápidos y locales cerca con nota y tiempo."
+    }
+  },
+  "streaming-home-01": {
+    "term": { "pt": "app de streaming", "en": "streaming app", "es": "app de streaming" },
+    "description": {
+      "pt": "Template de início de app de streaming de vídeo em React, no escuro: destaque com assistir e minha lista, continuar assistindo e trilhos de cartazes.",
+      "en": "React video streaming app home template in dark mode: featured title with play and my list, continue watching and rows of posters by genre.",
+      "es": "Plantilla de inicio de app de streaming de video en React, en oscuro: destacado con ver y mi lista, seguir viendo y filas de carteles por género."
+    }
+  },
+  "title-01": {
+    "term": { "pt": "página de série", "en": "TV series page", "es": "página de serie" },
+    "description": {
+      "pt": "Template de página de série com episódios em React: capa, continuar de onde parou, seletor de temporada e episódios com duração e quanto foi visto.",
+      "en": "React TV series page template with episodes: cover art, resume where you left off, season picker and episodes with duration and watch progress.",
+      "es": "Plantilla de página de serie con episodios en React: portada, seguir donde lo dejaste, selector de temporada y episodios con duración y progreso."
+    }
+  },
+  "player-01": {
+    "term": { "pt": "player de vídeo", "en": "video player", "es": "reproductor de video" },
+    "description": {
+      "pt": "Template de player de vídeo em React para app de streaming: o episódio tocando, o resumo e a fila do que vem a seguir, que troca o vídeo com um toque.",
+      "en": "React video player template for a streaming app: the episode playing, its summary and an up next queue that switches the video with one tap.",
+      "es": "Plantilla de reproductor de video en React para app de streaming: el episodio, el resumen y la cola de lo que sigue, que cambia el video con un toque."
+    }
+  },
+  "profiles-01": {
+    "term": { "pt": "perfis de streaming", "en": "streaming profiles", "es": "perfiles de streaming" },
+    "description": {
+      "pt": "Template de escolha de perfil em React para app de streaming: quem está assistindo, perfil infantil, adicionar perfil e o modo de gerenciar perfis.",
+      "en": "React profile picker template for a streaming app: who is watching, a kids profile, add profile and a mode to manage the existing profiles.",
+      "es": "Plantilla de selección de perfil en React para app de streaming: quién está viendo, perfil infantil, agregar perfil y el modo de gestionar perfiles."
+    }
+  },
+  "stories-01": {
+    "term": { "pt": "stories", "en": "stories viewer", "es": "historias" },
+    "description": {
+      "pt": "Template de stories em React: fotos em quadro vertical, uma barra por story, tocar dos lados para voltar e avançar, pausar, curtir e responder.",
+      "en": "React stories viewer template: vertical photos, one progress bar per story, tap the sides to go back or forward, pause, like and reply.",
+      "es": "Plantilla de historias en React: fotos en formato vertical, una barra por historia, tocar los lados para volver o avanzar, pausar, dar me gusta y responder."
+    }
+  },
+  "challenge-01": {
+    "term": { "pt": "ranking de desafio", "en": "challenge leaderboard", "es": "ranking de desafío" },
+    "description": {
+      "pt": "Template de ranking de desafio de corrida em React: pódio dos três primeiros, lista com a sua posição marcada e troca entre distância e dias ativos.",
+      "en": "React running challenge leaderboard template: podium for the top three, a list with your own row highlighted and a switch between distance and active days.",
+      "es": "Plantilla de ranking de desafío de carrera en React: podio de los tres primeros, lista con tu posición marcada y cambio entre distancia y días activos."
+    }
+  },
+  "account-home-01": {
+    "term": { "pt": "conta digital", "en": "neobank app", "es": "cuenta digital" },
+    "description": {
+      "pt": "Template de conta digital em React: o saldo em número grande, quatro ações redondas, as movimentações de hoje e a meta de economia com foto.",
+      "en": "React neobank app template: the balance as one big number, four round actions, today's transactions and a savings goal with a photo.",
+      "es": "Plantilla de cuenta digital en React: el saldo en un número grande, cuatro acciones redondas, los movimientos de hoy y la meta de ahorro con foto."
+    }
+  },
+  "race-01": {
+    "term": { "pt": "contagem regressiva de prova", "en": "race countdown", "es": "cuenta regresiva de carrera" },
+    "description": {
+      "pt": "Template de semana da prova de corrida em React: o nome da prova em destaque, quanto falta para a largada, o número de peito e o treino que sobra.",
+      "en": "React race countdown template for race week: the race name up front, the time left to the start, the bib number and the training still to do.",
+      "es": "Plantilla de semana de carrera en React: el nombre de la carrera destacado, cuánto falta para la salida, el dorsal y el entrenamiento que queda."
+    }
+  },
+  "album-01": {
+    "term": { "pt": "app de música", "en": "music app", "es": "app de música" },
+    "description": {
+      "pt": "Template de álbum de app de música em React: a capa dá a cor da tela, um botão de tocar, a lista de faixas e o player embaixo com a faixa atual.",
+      "en": "React music app album template: the cover sets the screen color, one play button, the track list and a player below with the current track.",
+      "es": "Plantilla de álbum de app de música en React: la portada da el color de la pantalla, un botón de reproducir, las pistas y el reproductor abajo."
+    }
+  },
+  "issues-01": {
+    "term": { "pt": "lista de tarefas", "en": "task list", "es": "lista de tareas" },
+    "description": {
+      "pt": "Template de lista de tarefas de time de software em React: linhas agrupadas por status, barra de comando e a tarefa escolhida aberta ao lado.",
+      "en": "React task list template for a software team: rows grouped by status, a command bar and the chosen task open beside the list on a computer.",
+      "es": "Plantilla de lista de tareas de un equipo de software en React: filas agrupadas por estado, barra de comandos y la tarea elegida abierta al lado."
+    }
+  },
+  "lesson-01": {
+    "term": { "pt": "app de idiomas", "en": "language learning app", "es": "app de idiomas" },
+    "description": {
+      "pt": "Template de exercício de app de idiomas em React: a frase dita por uma pessoa, a resposta montada tocando nas palavras e o resultado embaixo.",
+      "en": "React language learning app exercise template: a sentence spoken by a person, the answer built by tapping words and the result in a bottom bar.",
+      "es": "Plantilla de ejercicio de app de idiomas en React: la frase dicha por una persona, la respuesta armada tocando palabras y el resultado abajo."
+    }
+  },
+  "front-01": {
+    "term": { "pt": "revista digital", "en": "online magazine", "es": "revista digital" },
+    "description": {
+      "pt": "Template de capa de revista digital em React: cabeçalho com a data, a matéria principal em tamanho de capa, as mais lidas numeradas e as últimas.",
+      "en": "React online magazine homepage template: a masthead with the date, the lead story at cover size, the most read stories numbered and the latest.",
+      "es": "Plantilla de portada de revista digital en React: cabecera con la fecha, la nota principal a tamaño de portada, las más leídas y las últimas."
+    }
+  },
+  "cafe-home-01": {
+    "term": { "pt": "app de cafeteria", "en": "coffee shop app", "es": "app de cafetería" },
+    "description": {
+      "pt": "Template de app de cafeteria em React: o cartão de selos até o próximo café grátis, o pedido de sempre a um toque, a loja de retirada e a sacola.",
+      "en": "React coffee shop app template: the stamp card toward the next free coffee, the usual order one tap away, the pickup store and a floating bag button.",
+      "es": "Plantilla de app de cafetería en React: la tarjeta de sellos hasta el próximo café gratis, el pedido de siempre a un toque, la tienda y la bolsa."
+    }
+  }
+}

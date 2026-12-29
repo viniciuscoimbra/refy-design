@@ -195,6 +195,7 @@ for (const { entry, file } of docs) {
   for (const member of JSON.parse(read(file)).api ?? []) if (!memberFamily.has(member.name)) memberFamily.set(member.name, entry.id);
 }
 const templateSources = await loadTemplates(root);
+const templateSlugs = JSON.parse(read("src/pages/RefySitePage/templateSlugs.json"));
 catalog.templates = templateSources.map((template) => {
   const families = [...new Set(template.composition.map((name) => memberFamily.get(name.replace(/\s*\(.*\)$/, ""))).filter(Boolean))];
   return {
@@ -209,7 +210,13 @@ catalog.templates = templateSources.map((template) => {
       pt: { title: template.title, description: template.description },
       es: { title: spanish[template.title] ?? english[template.title] ?? template.title, description: spanish[template.description] ?? english[template.description] ?? template.description },
     },
-    url: `https://refy.design/templates/${template.id}`,
+    // Endereço da página no site, com o slug de cada idioma (o id fica só como nome no pacote).
+    url: `https://refy.design/templates/${templateSlugs[template.id]?.pt ?? template.id}`,
+    urls: {
+      pt: `https://refy.design/templates/${templateSlugs[template.id]?.pt ?? template.id}`,
+      en: `https://refy.design/en/templates/${templateSlugs[template.id]?.en ?? template.id}`,
+      es: `https://refy.design/es/plantillas/${templateSlugs[template.id]?.es ?? template.id}`,
+    },
     document: `templates/${template.id}.json`,
   };
 });

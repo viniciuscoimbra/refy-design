@@ -1,13 +1,14 @@
 .root {
-  --countdown-ink: var(--ink-1);
-  --countdown-box: var(--surface-2);
-  --countdown-line: var(--line);
+  /* The hooks let a dark panel (a hero, a scoreboard) repaint the countdown without a tone. */
+  --countdown-ink: var(--countdown-color, var(--ink-1));
+  --countdown-box: var(--countdown-background, var(--surface-2));
+  --countdown-line: var(--countdown-border, var(--line));
   --countdown-size: var(--text-md);
   display: inline-flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: var(--space-2);
-  color: var(--ink-2);
+  color: var(--countdown-label-color, var(--ink-2));
   font-family: var(--font-body);
   font-size: var(--countdown-size);
   line-height: var(--leading-snug, 1.3);
@@ -41,7 +42,7 @@
 }
 
 .label {
-  color: var(--ink-2);
+  color: var(--countdown-label-color, var(--ink-2));
 }
 .visual {
   display: inline-flex;
@@ -85,6 +86,7 @@
 }
 .digits {
   font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: 1.6em;
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
@@ -99,7 +101,7 @@
   /* Largura do rótulo mais longo do idioma, medida em em e não no texto: a caixa não muda quando a
      fonte do tema chega e troca a de reserva (0,7em por letra cobre a reserva mais larga medida). */
   min-width: calc(var(--unit-chars, 0) * 0.7em);
-  color: var(--ink-2);
+  color: var(--countdown-label-color, var(--ink-2));
   font-size: var(--text-xs);
   line-height: 1.2;
 }

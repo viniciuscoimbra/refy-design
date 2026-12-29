@@ -27,7 +27,7 @@
 }
 .heroText h1 {
   margin: 0;
-  font: var(--weight-semi) clamp(36px, 6vw, 72px) / 1.05 var(--font-heading);
+  font: var(--weight-heading) clamp(36px, 6vw, 72px) / 1.05 var(--font-heading);
   letter-spacing: -0.02em;
 }
 .heroText p {

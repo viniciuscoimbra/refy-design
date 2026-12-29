@@ -21,6 +21,19 @@
 .lg {
   --masked-value-size: var(--text-h3);
   --masked-value-weight: var(--weight-semi);
+  /* O saldo principal é o número da tela: o tema pode dar a ele a fonte e o espaçamento do título. */
+  font-family: var(--masked-value-lg-font, var(--font-body));
+  letter-spacing: var(--masked-value-lg-tracking, normal);
+}
+
+/* Símbolo da moeda: igual ao número por padrão; o tema pode diminuí-lo e dar respiro ("R$" pequeno
+   ao lado do saldo grande). A margem entra além do espaço que o idioma já põe. */
+.symbol {
+  font-size: var(--masked-value-symbol-size, 1em);
+  margin-inline: var(--masked-value-symbol-gap, 0);
+}
+.lg .symbol {
+  font-size: var(--masked-value-lg-symbol-size, var(--masked-value-symbol-size, 1em));
 }
 
 /* Valor (ou máscara) e as duas sombras na mesma célula: a largura é a do maior dos dois estados. */

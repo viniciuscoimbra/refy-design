@@ -1,0 +1,138 @@
+{
+  "industries": {
+    "social": {
+      "pt": "social",
+      "en": "social",
+      "es": "social"
+    },
+    "mobilidade": {
+      "pt": "mobilidade",
+      "en": "mobility",
+      "es": "movilidad"
+    },
+    "saude": {
+      "pt": "saude",
+      "en": "healthcare",
+      "es": "salud"
+    },
+    "financas": {
+      "pt": "financas",
+      "en": "finance",
+      "es": "finanzas"
+    },
+    "imoveis": {
+      "pt": "imoveis",
+      "en": "real-estate",
+      "es": "inmobiliaria"
+    },
+    "viagem": {
+      "pt": "viagem",
+      "en": "travel",
+      "es": "viajes"
+    },
+    "fitness": {
+      "pt": "fitness",
+      "en": "fitness",
+      "es": "fitness"
+    },
+    "delivery-e-restaurantes": {
+      "pt": "delivery-e-restaurantes",
+      "en": "food-and-delivery",
+      "es": "comida-y-delivery"
+    },
+    "e-commerce": {
+      "pt": "e-commerce",
+      "en": "ecommerce",
+      "es": "ecommerce"
+    },
+    "educacao": {
+      "pt": "educacao",
+      "en": "education",
+      "es": "educacion"
+    },
+    "midia-e-streaming": {
+      "pt": "midia-e-streaming",
+      "en": "media-and-streaming",
+      "es": "medios-y-streaming"
+    },
+    "produtividade": {
+      "pt": "produtividade",
+      "en": "productivity",
+      "es": "productividad"
+    },
+    "saas-e-dados": {
+      "pt": "saas-e-dados",
+      "en": "saas-and-data",
+      "es": "saas-y-datos"
+    },
+    "conteudo-e-editorial": {
+      "pt": "conteudo-e-editorial",
+      "en": "publishing",
+      "es": "contenido-y-editorial"
+    },
+    "conta-e-acesso": {
+      "pt": "conta-e-acesso",
+      "en": "account-and-sign-in",
+      "es": "cuenta-y-acceso"
+    }
+  },
+  "fresh": {
+    "from": "2026-12-28",
+    "ids": [
+      "customer-01",
+      "account-home-01",
+      "issues-01",
+      "lesson-01",
+      "front-01",
+      "cafe-home-01",
+      "store-home-01",
+      "travel-home-01",
+      "album-01",
+      "race-01",
+      "order-rating-01",
+      "card-bill-01",
+      "investments-01",
+      "stay-01",
+      "trips-01",
+      "doctor-search-01",
+      "medications-01",
+      "health-goals-01",
+      "feed-01",
+      "profile-01",
+      "notifications-01",
+      "place-search-01",
+      "ride-tracking-01",
+      "ride-rating-01",
+      "ride-history-01",
+      "workout-01",
+      "activity-01"
+    ],
+    "first": [
+      {
+        "id": "customer-01",
+        "title": {
+          "pt": "Ficha do cliente",
+          "en": "Customer record",
+          "es": "Ficha del cliente"
+        }
+      },
+      {
+        "id": "account-home-01",
+        "title": {
+          "pt": "Conta",
+          "en": "Account",
+          "es": "Cuenta"
+        }
+      },
+      {
+        "id": "issues-01",
+        "title": {
+          "pt": "Minhas tarefas",
+          "en": "My tasks",
+          "es": "Mis tareas"
+        }
+      }
+    ]
+  },
+  "hidden": {}
+}

@@ -1,0 +1,1485 @@
+{
+  "templates": {
+    "playlist-01": {
+      "title": {
+        "pt": "Playlist",
+        "en": "Playlist",
+        "es": "Playlist"
+      },
+      "families": [
+        "SortableList",
+        "Button",
+        "IconButton",
+        "Slider",
+        "Badge"
+      ],
+      "since": "1.18.0"
+    },
+    "swipe-01": {
+      "title": {
+        "pt": "Escolha por cartões",
+        "en": "Pick by cards",
+        "es": "Elección por tarjetas"
+      },
+      "families": [
+        "SwipeDeck",
+        "PageHeader",
+        "Item",
+        "Badge",
+        "EmptyState"
+      ]
+    },
+    "area-01": {
+      "title": {
+        "pt": "Busca por região",
+        "en": "Search by area",
+        "es": "Búsqueda por zona"
+      },
+      "families": [
+        "GeoAreaPicker",
+        "Charts",
+        "PropertyCard",
+        "Segmented",
+        "PageHeader"
+      ]
+    },
+    "route-01": {
+      "title": {
+        "pt": "Roteiro de visitas",
+        "en": "Visit route",
+        "es": "Ruta de visitas"
+      },
+      "families": [
+        "Charts",
+        "Item",
+        "Badge",
+        "ProgressBar",
+        "Segmented",
+        "Avatar",
+        "EmptyState",
+        "PageHeader"
+      ],
+      "since": "1.10.0"
+    },
+    "assistant-01": {
+      "title": {
+        "pt": "Assistente de busca",
+        "en": "Search assistant",
+        "es": "Asistente de búsqueda"
+      },
+      "families": [
+        "IntentComposer",
+        "MessageScroller",
+        "Message",
+        "PropertyCard",
+        "Badge"
+      ]
+    },
+    "inbox-01": {
+      "title": {
+        "pt": "Caixa de atendimento",
+        "en": "Support inbox",
+        "es": "Bandeja de atención"
+      },
+      "families": [
+        "Item",
+        "Avatar",
+        "Badge",
+        "Segmented",
+        "MessageScroller",
+        "Message",
+        "IntentComposer",
+        "IconButton",
+        "EmptyState"
+      ],
+      "since": "1.10.0"
+    },
+    "visit-01": {
+      "title": {
+        "pt": "Agendar visita",
+        "en": "Book a visit",
+        "es": "Agendar visita"
+      },
+      "families": [
+        "VisitSchedulePicker",
+        "PropertyMedia",
+        "Avatar",
+        "Callout",
+        "Button"
+      ]
+    },
+    "store-01": {
+      "title": {
+        "pt": "Loja com sacola",
+        "en": "Store with bag",
+        "es": "Tienda con bolsa"
+      },
+      "families": [
+        "PageHeader",
+        "Card",
+        "Drawer",
+        "Segmented",
+        "Button",
+        "IconButton",
+        "Badge",
+        "EmptyState"
+      ]
+    },
+    "checkout-01": {
+      "title": {
+        "pt": "Checkout",
+        "en": "Checkout",
+        "es": "Finalizar compra"
+      },
+      "families": [
+        "PaymentCardInput",
+        "QRCode",
+        "NumberInput",
+        "Segmented",
+        "Button",
+        "PageHeader",
+        "Callout",
+        "Toast"
+      ],
+      "since": "1.16.0"
+    },
+    "product-page-01": {
+      "title": {
+        "pt": "Página de produto",
+        "en": "Product page",
+        "es": "Página de producto"
+      },
+      "families": [
+        "ImageGallery",
+        "VariantPicker",
+        "CompareSlider",
+        "Countdown",
+        "Rating",
+        "Tabs",
+        "Accordion",
+        "Button",
+        "Badge",
+        "Avatar",
+        "Toast"
+      ],
+      "since": "1.17.0"
+    },
+    "seat-select-01": {
+      "title": {
+        "pt": "Escolher assento",
+        "en": "Choose seats",
+        "es": "Elegir asiento"
+      },
+      "families": [
+        "SeatMap",
+        "WizardStepper",
+        "Button",
+        "PageHeader",
+        "Callout"
+      ],
+      "since": "1.17.0"
+    },
+    "order-01": {
+      "title": {
+        "pt": "Acompanhar pedido",
+        "en": "Track order",
+        "es": "Seguir pedido"
+      },
+      "families": [
+        "WizardStepper",
+        "EventTimeline",
+        "Item",
+        "Callout",
+        "PageHeader"
+      ]
+    },
+    "customer-01": {
+      "title": {
+        "pt": "Ficha do cliente",
+        "en": "Customer record",
+        "es": "Ficha del cliente"
+      },
+      "families": [
+        "Tabs",
+        "EventTimeline",
+        "KeyValueList",
+        "Stat",
+        "Avatar",
+        "Badge",
+        "Item",
+        "Textarea",
+        "Button"
+      ],
+      "since": "1.44.0"
+    },
+    "board-01": {
+      "title": {
+        "pt": "Quadro de tarefas",
+        "en": "Task board",
+        "es": "Tablero de tareas"
+      },
+      "families": [
+        "KanbanBoard",
+        "PageHeader",
+        "Drawer",
+        "Modal",
+        "AvatarGroup",
+        "Segmented",
+        "Input",
+        "Select",
+        "Badge"
+      ]
+    },
+    "priorities-01": {
+      "title": {
+        "pt": "Prioridades do trimestre",
+        "en": "Quarter priorities",
+        "es": "Prioridades del trimestre"
+      },
+      "families": [
+        "Matrix2x2",
+        "ScoreGauge",
+        "Item",
+        "Avatar",
+        "Badge",
+        "Button"
+      ]
+    },
+    "agenda-01": {
+      "title": {
+        "pt": "Agenda do dia",
+        "en": "Day planner",
+        "es": "Agenda del día"
+      },
+      "families": [
+        "Calendar",
+        "PageHeader",
+        "Item",
+        "Modal",
+        "EmptyState",
+        "Segmented",
+        "Input",
+        "Badge"
+      ]
+    },
+    "dashboard-01": {
+      "title": {
+        "pt": "Painel de projetos",
+        "en": "Projects dashboard",
+        "es": "Panel de proyectos"
+      },
+      "families": [
+        "AppShell",
+        "Sidebar",
+        "Topbar",
+        "PageHeader",
+        "Stat",
+        "Charts",
+        "Table"
+      ]
+    },
+    "sidebar-01": {
+      "title": {
+        "pt": "Menu lateral expandido",
+        "en": "Expanded side menu",
+        "es": "Menú lateral expandido"
+      },
+      "families": [
+        "AppShell",
+        "Sidebar",
+        "Topbar",
+        "Drawer",
+        "Modal",
+        "Input"
+      ]
+    },
+    "sidebar-02": {
+      "title": {
+        "pt": "Menu lateral compacto",
+        "en": "Compact side menu",
+        "es": "Menú lateral compacto"
+      },
+      "families": [
+        "AppShell",
+        "Sidebar",
+        "Tooltip",
+        "Topbar",
+        "Modal"
+      ]
+    },
+    "login-01": {
+      "title": {
+        "pt": "Entrada centralizada",
+        "en": "Centered sign-in",
+        "es": "Acceso centrado"
+      },
+      "families": [
+        "BrandLogo",
+        "Input",
+        "Checkbox",
+        "Button",
+        "Otp",
+        "Callout"
+      ]
+    },
+    "login-02": {
+      "title": {
+        "pt": "Entrada em duas colunas",
+        "en": "Two-column sign-in",
+        "es": "Acceso en dos columnas"
+      },
+      "families": [
+        "BrandLogo",
+        "Input",
+        "Checkbox",
+        "Button",
+        "Otp",
+        "Callout"
+      ]
+    },
+    "signup-01": {
+      "title": {
+        "pt": "Cadastro centralizado",
+        "en": "Centered sign-up",
+        "es": "Registro centrado"
+      },
+      "families": [
+        "BrandLogo",
+        "Input",
+        "Checkbox",
+        "Button",
+        "Otp",
+        "Callout"
+      ]
+    },
+    "signup-02": {
+      "title": {
+        "pt": "Cadastro em duas colunas",
+        "en": "Two-column sign-up",
+        "es": "Registro en dos columnas"
+      },
+      "families": [
+        "BrandLogo",
+        "Input",
+        "Checkbox",
+        "Button",
+        "Otp",
+        "Callout"
+      ]
+    },
+    "recover-01": {
+      "title": {
+        "pt": "Recuperação de acesso",
+        "en": "Account recovery",
+        "es": "Recuperación de acceso"
+      },
+      "families": [
+        "Input",
+        "Otp",
+        "Callout",
+        "Button"
+      ]
+    },
+    "verify-01": {
+      "title": {
+        "pt": "Verificação por código",
+        "en": "Code verification",
+        "es": "Verificación por código"
+      },
+      "families": [
+        "Otp",
+        "Button",
+        "Callout"
+      ]
+    },
+    "setup-01": {
+      "title": {
+        "pt": "Configuração guiada",
+        "en": "Guided setup",
+        "es": "Configuración guiada"
+      },
+      "families": [
+        "WizardStepper",
+        "ChoiceCard",
+        "Input",
+        "Card",
+        "Checkbox"
+      ]
+    },
+    "settings-01": {
+      "title": {
+        "pt": "Perfil e preferências",
+        "en": "Profile and preferences",
+        "es": "Perfil y preferencias"
+      },
+      "families": [
+        "AppShell",
+        "Sidebar",
+        "Tabs",
+        "SettingRow",
+        "Avatar",
+        "Input",
+        "Switch"
+      ]
+    },
+    "library-01": {
+      "title": {
+        "pt": "Biblioteca de materiais",
+        "en": "Materials library",
+        "es": "Biblioteca de materiales"
+      },
+      "families": [
+        "AppShell",
+        "Sidebar",
+        "Input",
+        "Select",
+        "Item",
+        "Drawer",
+        "Modal"
+      ]
+    },
+    "article-01": {
+      "title": {
+        "pt": "Artigo com sumário",
+        "en": "Article with table of contents",
+        "es": "Artículo con índice"
+      },
+      "families": [
+        "Prose",
+        "TableOfContents"
+      ]
+    },
+    "charts-01": {
+      "title": {
+        "pt": "Análise de audiência",
+        "en": "Audience analytics",
+        "es": "Análisis de audiencia"
+      },
+      "families": [
+        "AppShell",
+        "Sidebar",
+        "Charts",
+        "Select",
+        "Segmented",
+        "Switch"
+      ]
+    },
+    "files-01": {
+      "title": {
+        "pt": "Arquivos com pastas",
+        "en": "Files with folders",
+        "es": "Archivos con carpetas"
+      },
+      "families": [
+        "TreeView",
+        "Table",
+        "BulkActionBar",
+        "Checkbox",
+        "Breadcrumb",
+        "Button",
+        "EmptyState"
+      ],
+      "since": "1.15.0"
+    },
+    "roadmap-01": {
+      "title": {
+        "pt": "Roadmap",
+        "en": "Roadmap",
+        "es": "Hoja de ruta"
+      },
+      "families": [
+        "Gantt",
+        "Segmented",
+        "FilterBar",
+        "Drawer",
+        "Badge",
+        "ProgressBar",
+        "PageHeader",
+        "EmptyState"
+      ],
+      "since": "1.17.0"
+    },
+    "discussion-01": {
+      "title": {
+        "pt": "Discussão",
+        "en": "Discussion",
+        "es": "Discusión"
+      },
+      "families": [
+        "CommentThread",
+        "InlineEdit",
+        "Mentions",
+        "Reactions",
+        "EmojiPicker",
+        "AvatarGroup",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.18.0"
+    },
+    "document-01": {
+      "title": {
+        "pt": "Documento",
+        "en": "Document",
+        "es": "Documento"
+      },
+      "families": [
+        "RichTextEditor",
+        "SlashMenu",
+        "Mentions",
+        "AvatarGroup",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.19.0"
+    },
+    "account-setup-01": {
+      "title": {
+        "pt": "Configurar conta",
+        "en": "Account setup",
+        "es": "Configurar cuenta"
+      },
+      "families": [
+        "SetupChecklist",
+        "ProgressBar",
+        "Card",
+        "Button"
+      ],
+      "since": "1.19.0"
+    },
+    "bank-01": {
+      "title": {
+        "pt": "Banco",
+        "en": "Bank",
+        "es": "Banco"
+      },
+      "families": [
+        "AppShell",
+        "MaskedValue",
+        "ProgressBar",
+        "ActivityItem",
+        "Card",
+        "Button"
+      ],
+      "since": "1.19.0"
+    },
+    "account-home-01": {
+      "title": {
+        "pt": "Conta",
+        "en": "Account",
+        "es": "Cuenta"
+      },
+      "families": [
+        "MaskedValue",
+        "IconButton",
+        "ActivityItem",
+        "ProgressBar",
+        "Avatar",
+        "Card"
+      ],
+      "since": "1.44.0"
+    },
+    "issues-01": {
+      "title": {
+        "pt": "Minhas tarefas",
+        "en": "My tasks",
+        "es": "Mis tareas"
+      },
+      "families": [
+        "AppShell",
+        "Sidebar",
+        "Kbd",
+        "Segmented",
+        "Avatar",
+        "Button",
+        "IconButton"
+      ],
+      "since": "1.44.0"
+    },
+    "lesson-01": {
+      "title": {
+        "pt": "Exercício de lição",
+        "en": "Lesson exercise",
+        "es": "Ejercicio de lección"
+      },
+      "families": [
+        "ProgressBar",
+        "Avatar",
+        "Button",
+        "IconButton"
+      ],
+      "since": "1.44.0"
+    },
+    "front-01": {
+      "title": {
+        "pt": "Capa de revista",
+        "en": "Magazine front page",
+        "es": "Portada de revista"
+      },
+      "families": [
+        "Toast"
+      ],
+      "since": "1.44.0"
+    },
+    "cafe-home-01": {
+      "title": {
+        "pt": "Início do café",
+        "en": "Café home",
+        "es": "Inicio de la cafetería"
+      },
+      "families": [
+        "Button",
+        "IconButton"
+      ],
+      "since": "1.44.0"
+    },
+    "store-home-01": {
+      "title": {
+        "pt": "Início da loja",
+        "en": "Store home",
+        "es": "Inicio de la tienda"
+      },
+      "families": [
+        "Button",
+        "IconButton",
+        "Toast"
+      ],
+      "since": "1.44.0"
+    },
+    "travel-home-01": {
+      "title": {
+        "pt": "Início da viagem",
+        "en": "Travel home",
+        "es": "Inicio del viaje"
+      },
+      "families": [
+        "Input",
+        "Button",
+        "IconButton",
+        "Toast"
+      ],
+      "since": "1.44.0"
+    },
+    "album-01": {
+      "title": {
+        "pt": "Álbum",
+        "en": "Album",
+        "es": "Álbum"
+      },
+      "families": [
+        "IconButton",
+        "MiniPlayer"
+      ],
+      "since": "1.44.0"
+    },
+    "race-01": {
+      "title": {
+        "pt": "Semana da prova",
+        "en": "Race week",
+        "es": "Semana de la carrera"
+      },
+      "families": [
+        "Countdown",
+        "Button",
+        "Stat",
+        "ProgressBar",
+        "Item",
+        "Card"
+      ],
+      "since": "1.44.0"
+    },
+    "delivery-01": {
+      "title": {
+        "pt": "Acompanhar entrega",
+        "en": "Delivery tracking",
+        "es": "Seguir entrega"
+      },
+      "families": [
+        "DeliveryTracker",
+        "Charts",
+        "Card",
+        "Avatar",
+        "Button"
+      ],
+      "since": "1.19.0"
+    },
+    "order-rating-01": {
+      "title": {
+        "pt": "Avaliar pedido",
+        "en": "Rate the order",
+        "es": "Valorar el pedido"
+      },
+      "families": [
+        "Rating",
+        "Chip",
+        "IconButton",
+        "Textarea",
+        "Avatar",
+        "Card",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.44.0"
+    },
+    "menu-item-01": {
+      "title": {
+        "pt": "Item com adicionais",
+        "en": "Menu item with add-ons",
+        "es": "Producto con adicionales"
+      },
+      "families": [
+        "ModifierGroup",
+        "NumberInput",
+        "Textarea",
+        "StickyFooter",
+        "Callout",
+        "Skeleton",
+        "Button"
+      ],
+      "since": "1.23.0"
+    },
+    "menu-01": {
+      "title": {
+        "pt": "Cardápio",
+        "en": "Store menu",
+        "es": "Menú de la tienda"
+      },
+      "families": [
+        "TableOfContents",
+        "Input",
+        "EmptyState",
+        "Callout",
+        "Badge",
+        "IconButton",
+        "Skeleton",
+        "StickyFooter",
+        "Button"
+      ],
+      "since": "1.23.0"
+    },
+    "pix-01": {
+      "title": {
+        "pt": "Pix",
+        "en": "Pix",
+        "es": "Pix"
+      },
+      "families": [
+        "AppShell",
+        "Input",
+        "PersonCell",
+        "NumberInput",
+        "MaskedValue",
+        "Textarea",
+        "KeyValueList",
+        "Segmented",
+        "Callout",
+        "Skeleton",
+        "Button"
+      ],
+      "since": "1.23.0"
+    },
+    "pix-receipt-01": {
+      "title": {
+        "pt": "Comprovante Pix",
+        "en": "Pix receipt",
+        "es": "Comprobante Pix"
+      },
+      "families": [
+        "Card",
+        "KeyValueList",
+        "Button"
+      ],
+      "since": "1.23.0"
+    },
+    "card-bill-01": {
+      "title": {
+        "pt": "Fatura do cartão",
+        "en": "Card bill",
+        "es": "Factura de la tarjeta"
+      },
+      "families": [
+        "IconButton",
+        "ProgressBar",
+        "Button",
+        "ActivityItem",
+        "Drawer",
+        "ChoiceCard"
+      ],
+      "since": "1.44.0"
+    },
+    "investments-01": {
+      "title": {
+        "pt": "Investimentos",
+        "en": "Investments",
+        "es": "Inversiones"
+      },
+      "families": [
+        "IconButton",
+        "Segmented",
+        "Charts",
+        "Drawer",
+        "ChoiceCard",
+        "NumberInput",
+        "Button"
+      ],
+      "since": "1.44.0"
+    },
+    "contract-01": {
+      "title": {
+        "pt": "Assinar contrato",
+        "en": "Sign lease",
+        "es": "Firmar contrato"
+      },
+      "families": [
+        "KeyValueList",
+        "Checkbox",
+        "SignaturePad",
+        "Callout",
+        "Button"
+      ],
+      "since": "1.28.0"
+    },
+    "focus-01": {
+      "title": {
+        "pt": "Foco",
+        "en": "Focus",
+        "es": "Foco"
+      },
+      "families": [
+        "Timer",
+        "Segmented",
+        "Badge",
+        "Checkbox",
+        "Button"
+      ],
+      "since": "1.28.0"
+    },
+    "flight-search-01": {
+      "title": {
+        "pt": "Busca de voos",
+        "en": "Flight search",
+        "es": "Búsqueda de vuelos"
+      },
+      "families": [
+        "FilterBar",
+        "Segmented",
+        "Select",
+        "Calendar",
+        "Charts",
+        "EntityCard",
+        "Drawer",
+        "Checkbox",
+        "EmptyState"
+      ]
+    },
+    "reviews-01": {
+      "title": {
+        "pt": "Avaliações",
+        "en": "Reviews",
+        "es": "Opiniones"
+      },
+      "families": [
+        "Rating",
+        "FilterBar",
+        "Select",
+        "Badge",
+        "EmptyState",
+        "Button"
+      ]
+    },
+    "telehealth-01": {
+      "title": {
+        "pt": "Teleconsulta",
+        "en": "Telehealth",
+        "es": "Teleconsulta"
+      },
+      "families": [
+        "VideoCall",
+        "EmptyState",
+        "Callout",
+        "KeyValueList",
+        "Button"
+      ]
+    },
+    "boarding-pass-01": {
+      "title": {
+        "pt": "Cartão de embarque",
+        "en": "Boarding pass",
+        "es": "Tarjeta de embarque"
+      },
+      "families": [
+        "Ticket",
+        "QRCode",
+        "Badge",
+        "Button"
+      ]
+    },
+    "lab-results-01": {
+      "title": {
+        "pt": "Resultado de exame",
+        "en": "Lab results",
+        "es": "Resultado de examen"
+      },
+      "families": [
+        "Item",
+        "Badge",
+        "ReferenceRange",
+        "Charts",
+        "Callout",
+        "EmptyState",
+        "Skeleton"
+      ]
+    },
+    "doctor-search-01": {
+      "title": {
+        "pt": "Encontrar médico",
+        "en": "Find a doctor",
+        "es": "Encontrar médico"
+      },
+      "families": [
+        "Combobox",
+        "Chip",
+        "Card",
+        "Avatar",
+        "Badge",
+        "Segmented",
+        "KeyValueList",
+        "Callout",
+        "EmptyState"
+      ],
+      "since": "1.43.0"
+    },
+    "medications-01": {
+      "title": {
+        "pt": "Remédios do dia",
+        "en": "Today's medicines",
+        "es": "Medicamentos del día"
+      },
+      "families": [
+        "Item",
+        "ProgressBar",
+        "Badge",
+        "Button",
+        "Card"
+      ],
+      "since": "1.43.0"
+    },
+    "health-goals-01": {
+      "title": {
+        "pt": "Metas de saúde",
+        "en": "Health goals",
+        "es": "Metas de salud"
+      },
+      "families": [
+        "Card",
+        "ProgressBar",
+        "Slider",
+        "Button",
+        "IconButton"
+      ],
+      "since": "1.43.0"
+    },
+    "feed-01": {
+      "title": {
+        "pt": "Feed de fotos",
+        "en": "Photo feed",
+        "es": "Feed de fotos"
+      },
+      "families": [
+        "Card",
+        "Avatar",
+        "IconButton",
+        "CommentThread",
+        "Segmented",
+        "Button"
+      ],
+      "since": "1.43.0"
+    },
+    "profile-01": {
+      "title": {
+        "pt": "Perfil com grade",
+        "en": "Profile with grid",
+        "es": "Perfil con cuadrícula"
+      },
+      "families": [
+        "Avatar",
+        "Stat",
+        "Tabs",
+        "Button"
+      ],
+      "since": "1.43.0"
+    },
+    "notifications-01": {
+      "title": {
+        "pt": "Notificações",
+        "en": "Notifications",
+        "es": "Notificaciones"
+      },
+      "families": [
+        "ActivityItem",
+        "Segmented",
+        "Button"
+      ],
+      "since": "1.43.0"
+    },
+    "week-01": {
+      "title": {
+        "pt": "Semana",
+        "en": "Week",
+        "es": "Semana"
+      },
+      "families": [
+        "WeekCalendar",
+        "Checkbox",
+        "IconButton",
+        "Button"
+      ],
+      "since": "1.20.0"
+    },
+    "spreadsheet-01": {
+      "title": {
+        "pt": "Planilha",
+        "en": "Spreadsheet",
+        "es": "Hoja de cálculo"
+      },
+      "families": [
+        "DataGrid",
+        "Input",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.20.0"
+    },
+    "deploy-01": {
+      "title": {
+        "pt": "Deploy",
+        "en": "Deploy",
+        "es": "Despliegue"
+      },
+      "families": [
+        "LogViewer",
+        "KeyValueEditor",
+        "Tabs",
+        "StatusDot",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.20.0"
+    },
+    "issue-01": {
+      "title": {
+        "pt": "Issue",
+        "en": "Issue",
+        "es": "Issue"
+      },
+      "families": [
+        "PropertyPicker",
+        "RichTextEditor",
+        "CommentThread"
+      ],
+      "since": "1.20.0"
+    },
+    "team-chat-01": {
+      "title": {
+        "pt": "Chat de equipe",
+        "en": "Team chat",
+        "es": "Chat de equipo"
+      },
+      "families": [
+        "Message",
+        "MessageScroller",
+        "RichTextEditor",
+        "PresenceAvatars",
+        "Divider",
+        "Badge"
+      ],
+      "since": "1.20.0"
+    },
+    "ride-01": {
+      "title": {
+        "pt": "Pedir corrida",
+        "en": "Ride request",
+        "es": "Pedir viaje"
+      },
+      "families": [
+        "Drawer",
+        "ChoiceCard",
+        "Badge",
+        "Input",
+        "KeyValueList",
+        "Avatar",
+        "Skeleton",
+        "Spinner",
+        "Callout",
+        "Button"
+      ],
+      "since": "1.38.0"
+    },
+    "place-search-01": {
+      "title": {
+        "pt": "Buscar endereço",
+        "en": "Address search",
+        "es": "Buscar dirección"
+      },
+      "families": [
+        "Combobox",
+        "Item",
+        "IconButton",
+        "Button"
+      ],
+      "since": "1.43.0"
+    },
+    "ride-tracking-01": {
+      "title": {
+        "pt": "Motorista a caminho",
+        "en": "Driver on the way",
+        "es": "Conductor en camino"
+      },
+      "families": [
+        "Card",
+        "Avatar",
+        "Badge",
+        "KeyValueList",
+        "Callout",
+        "Button"
+      ],
+      "since": "1.43.0"
+    },
+    "ride-rating-01": {
+      "title": {
+        "pt": "Avaliar e dar gorjeta",
+        "en": "Rate and tip",
+        "es": "Valorar y dejar propina"
+      },
+      "families": [
+        "Rating",
+        "Chip",
+        "NumberInput",
+        "Avatar",
+        "Card",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.43.0"
+    },
+    "ride-history-01": {
+      "title": {
+        "pt": "Histórico de viagens",
+        "en": "Ride history",
+        "es": "Historial de viajes"
+      },
+      "families": [
+        "Item",
+        "Segmented",
+        "KeyValueList",
+        "Avatar",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.43.0"
+    },
+    "listing-01": {
+      "title": {
+        "pt": "Anúncio do imóvel",
+        "en": "Property listing",
+        "es": "Anuncio de inmueble"
+      },
+      "families": [
+        "PropertyMedia",
+        "PageHeader",
+        "KeyValueList",
+        "Badge",
+        "Card",
+        "StickyFooter",
+        "Drawer",
+        "Segmented",
+        "ChoiceCard",
+        "Callout",
+        "Button"
+      ],
+      "since": "1.39.0"
+    },
+    "mortgage-01": {
+      "title": {
+        "pt": "Simular financiamento",
+        "en": "Mortgage simulator",
+        "es": "Simular hipoteca"
+      },
+      "families": [
+        "NumberInput",
+        "Slider",
+        "Segmented",
+        "Stat",
+        "Charts",
+        "Callout",
+        "Card",
+        "PageHeader"
+      ],
+      "since": "1.39.0"
+    },
+    "workout-01": {
+      "title": {
+        "pt": "Treino em andamento",
+        "en": "Workout in progress",
+        "es": "Entrenamiento en curso"
+      },
+      "families": [
+        "Timer",
+        "IconButton",
+        "Badge",
+        "ProgressBar",
+        "Callout",
+        "Card",
+        "Button"
+      ],
+      "since": "1.42.0"
+    },
+    "activity-01": {
+      "title": {
+        "pt": "Atividade com mapa e parciais",
+        "en": "Activity with map and splits",
+        "es": "Actividad con mapa y parciales"
+      },
+      "families": [
+        "Stat",
+        "Card",
+        "Table",
+        "Charts",
+        "Segmented",
+        "Avatar",
+        "Button"
+      ],
+      "since": "1.42.0"
+    },
+    "product-search-01": {
+      "title": {
+        "pt": "Busca com filtros",
+        "en": "Search with filters",
+        "es": "Búsqueda con filtros"
+      },
+      "families": [
+        "FilterBar",
+        "Checkbox",
+        "Range",
+        "Select",
+        "EntityCard",
+        "EmptyState",
+        "Button"
+      ],
+      "since": "1.38.0"
+    },
+    "course-01": {
+      "title": {
+        "pt": "Meus cursos",
+        "en": "My courses",
+        "es": "Mis cursos"
+      },
+      "families": [
+        "Topbar",
+        "ProgressBar",
+        "Badge",
+        "Button",
+        "Chip",
+        "EntityCard",
+        "Rating",
+        "EmptyState",
+        "Skeleton",
+        "PageHeader"
+      ],
+      "since": "1.41.0"
+    },
+    "quiz-01": {
+      "title": {
+        "pt": "Teste do módulo",
+        "en": "Module quiz",
+        "es": "Prueba del módulo"
+      },
+      "families": [
+        "ChoiceCard",
+        "StickyFooter",
+        "Badge",
+        "ProgressBar",
+        "EmptyState",
+        "Button"
+      ],
+      "since": "1.41.0"
+    },
+    "modules-01": {
+      "title": {
+        "pt": "Página do curso",
+        "en": "Course page",
+        "es": "Página del curso"
+      },
+      "families": [
+        "Accordion",
+        "Rating",
+        "Avatar",
+        "Badge",
+        "Button",
+        "StickyFooter",
+        "PageHeader"
+      ],
+      "since": "1.41.0"
+    },
+    "video-lesson-01": {
+      "title": {
+        "pt": "Área do aluno",
+        "en": "Student area",
+        "es": "Área del estudiante"
+      },
+      "families": [
+        "Topbar",
+        "Video",
+        "Tabs",
+        "Prose",
+        "ProgressBar",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.41.0"
+    },
+    "inspiration-01": {
+      "title": {
+        "pt": "Mural de inspiração",
+        "en": "Inspiration wall",
+        "es": "Muro de inspiración"
+      },
+      "families": [
+        "Masonry",
+        "Segmented",
+        "IconButton",
+        "Avatar"
+      ],
+      "since": "1.15.0"
+    },
+    "stay-search-01": {
+      "title": {
+        "pt": "Busca de estadia",
+        "en": "Stay search",
+        "es": "Búsqueda de alojamiento"
+      },
+      "families": [
+        "FilterBar",
+        "Calendar",
+        "Charts",
+        "EntityCard",
+        "Range",
+        "Drawer",
+        "Segmented",
+        "Checkbox"
+      ],
+      "since": "1.16.0"
+    },
+    "stay-01": {
+      "title": {
+        "pt": "Anúncio da estadia",
+        "en": "Stay listing",
+        "es": "Anuncio de la estancia"
+      },
+      "families": [
+        "ImageGallery",
+        "Calendar",
+        "GuestPicker",
+        "Rating",
+        "Avatar",
+        "Card",
+        "Callout",
+        "StickyFooter",
+        "Button"
+      ],
+      "since": "1.44.0"
+    },
+    "trips-01": {
+      "title": {
+        "pt": "Minhas viagens",
+        "en": "My trips",
+        "es": "Mis viajes"
+      },
+      "families": [
+        "Segmented",
+        "Rating",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.44.0"
+    },
+    "bento-01": {
+      "title": {
+        "pt": "Home de dados em bento",
+        "en": "Bento data home",
+        "es": "Inicio de datos en bento"
+      },
+      "families": [
+        "Card",
+        "Hero",
+        "Stat",
+        "Charts",
+        "Segmented",
+        "Button",
+        "Badge"
+      ],
+      "since": "1.14.0"
+    },
+    "status-page-01": {
+      "title": {
+        "pt": "Status do serviço",
+        "en": "Service status",
+        "es": "Estado del servicio"
+      },
+      "families": [
+        "UptimeBar",
+        "EventTimeline",
+        "Callout",
+        "PageHeader",
+        "Badge",
+        "Input",
+        "Button"
+      ],
+      "since": "1.17.0"
+    },
+    "conversation-01": {
+      "title": {
+        "pt": "Perguntas sobre o projeto",
+        "en": "Questions about the project",
+        "es": "Preguntas sobre el proyecto"
+      },
+      "families": [
+        "Message",
+        "MessageScroller",
+        "IntentComposer",
+        "Callout",
+        "Item",
+        "Badge",
+        "Drawer"
+      ]
+    },
+    "conversation-02": {
+      "title": {
+        "pt": "Conversa em painel lateral",
+        "en": "Conversation in a side panel",
+        "es": "Conversación en panel lateral"
+      },
+      "families": [
+        "Message",
+        "MessageScroller",
+        "IntentComposer",
+        "Callout",
+        "Item",
+        "Badge",
+        "Drawer"
+      ]
+    }
+  },
+  "members": {
+    "ActivityTimeline": "EventTimeline",
+    "AreaChart": "Charts",
+    "ChipGroup": "Chip",
+    "D3Chart": "Charts",
+    "LineChart": "Charts",
+    "MaskedValueGroup": "MaskedValue",
+    "MediaGallery": "PropertyMedia",
+    "Sparkline": "Charts",
+    "StatGroup": "Stat",
+    "ToastRegion": "Toast"
+  }
+}

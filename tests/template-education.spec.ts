@@ -3,8 +3,8 @@ import { showPreview } from "./support/preview";
 test.use({ screenshot: "off", trace: "off" });
 const story = "/iframe.html?id=fundamentos-playground--blocks&viewMode=story&globals=theme:refy;mode:light";
 
-// Lote 4 por indústria, educação: trilha do curso, exercício com certo ou errado, curso com módulos e
-// aula em vídeo. O texto do template fica em inglês na vitrine; o dos componentes segue o português.
+// Educação como escola online: meus cursos, teste do módulo, página do curso e área do aluno, todos
+// do mesmo curso de cerâmica. O texto do template fica em inglês na vitrine; o dos componentes segue o português.
 // A lista de templates só aparece na largura de mesa; o celular é a largura da prévia, 375 px.
 async function openTemplate(page: Page, id: string, phone = false) {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -26,91 +26,111 @@ async function openTemplate(page: Page, id: string, phone = false) {
   return frame;
 }
 
-// interação: LessonPath, ProgressBar, Badge, Skeleton, EmptyState, Callout
-test("course-01: trilha com o passo atual, resumo da atividade e os estados carregando, vazio e concluído", async ({ page }) => {
+// interação: ProgressBar, Badge, Button, Chip, EntityCard, Rating, Skeleton, EmptyState, PageHeader
+test("course-01: continuar de onde parou, cursos em andamento, catálogo filtrado por tema e os estados carregando e vazio", async ({ page }) => {
   test.setTimeout(90000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const frame = await openTemplate(page, "course-01");
-  await expect(frame.getByRole("progressbar", { name: "Course progress" })).toHaveAttribute("aria-valuenow", "30");
-  await expect(frame.getByText("2 skills went up")).toBeVisible();
-  const path = frame.getByRole("navigation", { name: "Trilha do curso" });
-  await expect(path.getByRole("button", { name: /Paying$/ })).toHaveAttribute("aria-current", "step");
-  // Reabrir um passo concluído o torna o atual.
-  await path.getByRole("button", { name: /Greetings$/ }).click();
-  await expect(path.getByRole("button", { name: /Greetings$/ })).toHaveAttribute("aria-current", "step");
-  // A tela do template não tem controle de demonstração: os estados vêm da prop, nas histórias.
+  await expect(frame.getByRole("heading", { level: 1, name: "My courses" })).toBeVisible();
+  await expect(frame.getByText("Continue where you stopped")).toBeVisible();
+  await expect(frame.getByRole("heading", { name: "Opening and pulling the walls" })).toBeVisible();
+  await expect(frame.getByRole("progressbar", { name: "Course progress" })).toHaveAttribute("aria-valuenow", "29");
+  await frame.getByRole("button", { name: "Resume lesson" }).click();
+  await expect(frame.getByRole("status")).toContainText("Opening and pulling the walls");
+  // O tema filtra o catálogo; um tema sem curso novo mostra o estado vazio com saída.
+  const catalog = frame.getByRole("region", { name: "Explore the school" });
+  await expect(catalog.getByRole("button", { name: "See course" })).toHaveCount(4);
+  await frame.getByRole("radio", { name: "Cooking" }).click();
+  await expect(catalog.getByText("Nothing new in this topic")).toBeVisible();
+  await catalog.getByRole("button", { name: "See all topics" }).click();
+  await expect(catalog.getByRole("button", { name: "See course" })).toHaveCount(4);
   await expect(frame.getByRole("radiogroup", { name: "Preview" })).toHaveCount(0);
   const state = (id: string) => `/iframe.html?id=verification-education-states--${id}&viewMode=story&globals=theme:refy;mode:light`;
   await page.goto(state("carregando"));
   await expect(page.locator("[aria-busy=true]")).toBeVisible();
   await page.goto(state("sem-curso"));
   await expect(page.getByRole("heading", { name: "No course yet" })).toBeVisible();
-  await page.goto(state("concluido"));
-  await expect(page.getByRole("progressbar", { name: "Course progress" })).toHaveAttribute("aria-valuenow", "100");
-  await expect(page.getByText("Course complete")).toBeVisible();
-  // No curso concluído os passos reabrem para revisar.
-  // Fora da vitrine em português, a trilha usa o nome padrão do componente, em inglês.
-  await page.getByRole("navigation", { name: "Course path" }).getByRole("button", { name: /Greetings$/ }).click();
-  await expect(page.getByRole("status")).toHaveText("Reviewing: Greetings");
   expect(errors).toEqual([]);
 });
 
 // interação: ChoiceCard, StickyFooter, Badge, Button
-test("quiz-01: conferir espera a resposta, as opções marcam a certa e a escolhida, a barra diz certo ou errado e o fim conta os acertos", async ({ page }) => {
+test("quiz-01: conferir espera a resposta, as opções marcam a certa e a escolhida, a barra diz certo ou errado com o porquê e o fim conta os acertos", async ({ page }) => {
   test.setTimeout(90000);
   const frame = await openTemplate(page, "quiz-01", true);
   const check = frame.getByRole("button", { name: "Check" });
   await expect(check).toBeDisabled();
-  await expect(frame.getByRole("heading", { level: 2, name: "How do you ask for the bill?" })).toBeVisible();
-  // A foto da cena fica entre a pergunta e as respostas, com o crédito; a pergunta sem foto não deixa vão.
-  await expect(frame.getByRole("img", { name: "A white mug on a café table" })).toBeVisible();
-  await expect(frame.getByText("Photo: NordWood Themes, Unsplash")).toBeVisible();
+  await expect(frame.getByText("Ceramics from scratch · Module 2 quiz")).toBeVisible();
+  await expect(frame.getByRole("heading", { level: 2, name: "What is missing?" })).toBeVisible();
+  await expect(frame.getByRole("img", { name: "A hand pressing clay flat on a turning wheel" })).toBeVisible();
   const answers = frame.getByRole("radiogroup", { name: "Choose an answer" });
-  await answers.getByRole("radio", { name: /The bill, please/ }).click();
+  await answers.getByRole("radio", { name: /Centering the clay/ }).click();
   await check.click();
-  await expect(frame.getByRole("status").getByText("Right")).toBeVisible();
-  await expect(answers.getByRole("radio", { name: /The bill, please/ })).toContainText("Right answer");
+  await expect(frame.getByRole("status").getByText("Right", { exact: true })).toBeVisible();
+  await expect(frame.getByRole("status")).toContainText("Press it into a cone");
+  await expect(answers.getByRole("radio", { name: /Centering the clay/ })).toContainText("Right answer");
   // Depois de conferir, a escolha não muda.
-  await answers.getByRole("radio", { name: /Good morning/ }).click();
-  await expect(answers.getByRole("radio", { name: /The bill, please/ })).toHaveAttribute("aria-checked", "true");
+  await answers.getByRole("radio", { name: /A faster wheel/ }).click();
+  await expect(answers.getByRole("radio", { name: /Centering the clay/ })).toHaveAttribute("aria-checked", "true");
   await frame.getByRole("button", { name: "Continue" }).click();
-  await expect(frame.getByRole("img", { name: "A white mug on a café table" })).toHaveCount(0);
-  const gap = await frame.locator("h2").evaluate((h) => {
-    const group = document.querySelector('[role="radiogroup"]')!.getBoundingClientRect();
-    return group.top - h.getBoundingClientRect().bottom;
-  });
-  expect(gap).toBeLessThan(64);
-  await answers.getByRole("radio", { name: /Menu/ }).click();
+  await answers.getByRole("radio", { name: /As thin as a coin/ }).click();
   await frame.getByRole("button", { name: "Check" }).click();
-  await expect(frame.getByRole("status").getByText("Answer: Latte")).toBeVisible();
-  await expect(answers.getByRole("radio", { name: /Menu/ })).toContainText("Your answer");
-  await expect(answers.getByRole("radio", { name: /Latte/ })).toContainText("Right answer");
+  await expect(frame.getByRole("status")).toContainText("Thinner than a finger");
+  await expect(answers.getByRole("radio", { name: /As thin as a coin/ })).toContainText("Your answer");
+  await expect(answers.getByRole("radio", { name: /About a little finger/ })).toContainText("Right answer");
   await frame.getByRole("button", { name: "Continue" }).click();
-  await answers.getByRole("radio", { name: /Hello/ }).click();
+  await answers.getByRole("radio", { name: /Trim the foot ring/ }).click();
   await frame.getByRole("button", { name: "Check" }).click();
   await frame.getByRole("button", { name: "Continue" }).click();
   await expect(frame.getByText("You got 2 of 3 right.")).toBeVisible();
+  // O fim diz o que errou, onde rever e leva ao próximo módulo.
+  await expect(frame.getByRole("heading", { level: 2, name: "Module 2 quiz done" })).toBeVisible();
+  await expect(frame.getByText("Answer: About a little finger")).toBeVisible();
+  await expect(frame.getByRole("button", { name: "Review the lesson “Opening and pulling the walls”" })).toBeVisible();
+  await expect(frame.getByRole("button", { name: "Go to module 3" })).toBeVisible();
+  await frame.getByRole("button", { name: "Do it again" }).click();
+  await expect(frame.getByRole("heading", { level: 2, name: "What is missing?" })).toBeVisible();
 });
 
-// interação: Accordion, Item, ProgressBar
-test("modules-01: abrir uma aula marca como feita e move o progresso do módulo e do curso", async ({ page }) => {
+// interação: Accordion, Rating, Avatar, Badge, Button, StickyFooter
+test("modules-01: página do curso com conteúdo por módulo, compra ao lado na mesa e no rodapé no celular", async ({ page }) => {
   test.setTimeout(90000);
   const frame = await openTemplate(page, "modules-01");
-  await expect(frame.getByText("4 of 8 lessons done")).toBeVisible();
-  await expect(frame.getByRole("progressbar", { name: "Course progress" })).toHaveAttribute("aria-valuenow", "50");
-  await frame.getByText("Rows and columns").click();
-  await expect(frame.getByText("5 of 8 lessons done")).toBeVisible();
-  await expect(frame.getByRole("button", { name: /Module 2: Layout 2 of 3 done/ })).toBeVisible();
+  await expect(frame.getByRole("heading", { level: 1, name: "Ceramics from scratch" })).toBeVisible();
+  await expect(frame.getByText("4 modules · 14 lessons · 3 h 30 min")).toBeVisible();
+  // O conteúdo abre por módulo, com as aulas e a duração.
+  await frame.getByRole("button", { name: /At the wheel/ }).click();
+  await expect(frame.getByText("Opening and pulling the walls")).toBeVisible();
+  // Na mesa a compra fica ao lado do conteúdo; o rodapé de compra só aparece no celular.
+  const buy = frame.getByRole("complementary", { name: "Buy the course" });
+  const side = await buy.evaluate((el) => el.getBoundingClientRect().left > document.querySelector("h1")!.getBoundingClientRect().right);
+  expect(side).toBe(true);
+  await buy.getByRole("button", { name: "Buy course" }).click();
+  await expect(buy.getByRole("button", { name: "In your courses" })).toBeVisible();
+  await expect(frame.getByRole("status")).toHaveText("Course added to My courses");
+  const phone = await openTemplate(page, "modules-01", true);
+  await expect(phone.getByRole("complementary", { name: "Buy the course" })).toBeHidden();
+  await expect(phone.getByRole("button", { name: "Buy course" })).toBeVisible();
 });
 
-// interação: Video, TableOfContents, Prose
-test("video-lesson-01: vídeo, transcrição em capítulos e a lista leva a cada um; sem rolagem lateral no celular", async ({ page }) => {
-  test.setTimeout(90000);
+// interação: Video, Tabs, ProgressBar, Badge, Button, Prose
+test("video-lesson-01: player, aula atual marcada na lista, concluir leva à próxima, materiais; sem rolagem lateral no celular", async ({ page }) => {
+  test.setTimeout(120000);
   const frame = await openTemplate(page, "video-lesson-01");
-  const toc = frame.getByRole("navigation", { name: "Chapters" });
-  await toc.getByRole("link", { name: "Motion with care" }).click();
-  await expect(frame.getByRole("heading", { name: "Motion with care" })).toBeInViewport();
+  const list = frame.getByRole("complementary", { name: "Course content" });
+  await expect(list.locator("[aria-current=step]")).toContainText("Opening and pulling the walls");
+  await expect(frame.getByRole("progressbar").first()).toHaveAttribute("aria-valuenow", "29");
+  await frame.getByRole("button", { name: "Finish and go to next" }).click();
+  await expect(frame.getByRole("heading", { level: 1, name: "A cylinder that stands" })).toBeVisible();
+  // A descrição é a da aula aberta, não a da anterior.
+  await expect(frame.getByText("A cylinder with straight walls of even thickness")).toBeVisible();
+  await expect(list.locator("[aria-current=step]")).toContainText("A cylinder that stands");
+  await expect(list.getByRole("button", { name: /Opening and pulling the walls\s*, done/ })).toBeVisible();
+  await frame.getByRole("tab", { name: "Materials (2)" }).click();
+  await expect(frame.getByText("Wall thickness guide")).toBeVisible();
+  // Uma aula da lista abre no player.
+  await list.getByRole("button", { name: /Glazes without fear/ }).click();
+  await expect(frame.getByRole("heading", { level: 1, name: "Glazes without fear" })).toBeVisible();
   for (const id of ["video-lesson-01", "course-01", "quiz-01", "modules-01"]) {
     const narrow = await openTemplate(page, id, true);
     const overflow = await narrow.locator("html").evaluate((el) => el.scrollWidth - el.clientWidth);

@@ -9,6 +9,8 @@ export interface MaskedFormat {
   mask: string;
   /** Mesma largura do valor sem carregar o valor: algarismos (e, num texto, letras) viram "0"; com dígitos tabulares a largura do número é a mesma. */
   ghost: string;
+  /** O símbolo da moeda como o Intl escreveu ("R$", "$", "€"), para a tela poder desenhá-lo à parte. */
+  symbol?: string;
 }
 
 /**
@@ -49,5 +51,6 @@ export function formatMaskedValue(
   // Só algarismos e sinal guardam segredo: viram "0" (tão ou mais largo que o sinal, em dígitos
   // tabulares), e o símbolo da moeda fica, para a largura bater com a do valor.
   const ghost = parts.map((part) => (part.type === "minusSign" || part.type === "plusSign" ? "0" : part.value.replace(/\p{Nd}/gu, "0"))).join("");
-  return { text, mask: mask ?? built.trim(), ghost };
+  const symbol = parts.find((part) => part.type === "currency")?.value;
+  return { text, mask: mask ?? built.trim(), ghost, symbol };
 }

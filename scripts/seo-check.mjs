@@ -4,6 +4,9 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { INDEXNOW_KEY, SITE } from "./seo-config.mjs";
+import { checkCollectionSlugs, checkTemplateSlugs, collectionRouteWithId, readCollectionIds, readCollectionSlugs, readTemplateIds, readTemplateSeo, readTemplateSlugs } from "./template-slugs-check.mjs";
+import { checkHiddenTemplates, checkTemplateIndustries, checkLinkGraph } from "./site-links-check.mjs";
+import { checkTemplateIndex } from "./template-index.mjs";
 
 const out = resolve(process.argv[2] ?? "dist-site");
 const LANG = { "": "pt-BR", en: "en", es: "es" };
@@ -18,6 +21,14 @@ const errors = [], warnings = [];
 const fail = (file, message) => errors.push(`${file}: ${message}`);
 const warn = (file, message) => warnings.push(`${file}: ${message}`);
 const pages = new Map(); // url -> { file, alternates }
+const outgoing = new Map(); // rota -> links internos da página
+const links = []; // [arquivo, href interno]
+const templateIds = readTemplateIds();
+const idSet = new Set(templateIds);
+const collectionIds = readCollectionIds();
+// Página de template e ficha de componente: endereço do item, fora a lista e as coleções.
+const isTemplatePage = (route) => /^(?:\/(?:en|es))?\/(?:templates|plantillas)\/[^/]+$/.test(route);
+const isFamilyPage = (route) => /^(?:\/(?:en|es))?\/(?:componentes|components)\/[^/]+$/.test(route);
 const titles = new Map();
 const attr = (html, re) => re.exec(html)?.[1];
 
@@ -37,6 +48,26 @@ for (const path of files) {
   if (!title) fail(file, "sem <title>");
   else if (/[—–]/.test(title)) fail(file, `título com travessão: ${title}`);
   else titles.set(`${lang} ${title}`, [...(titles.get(`${lang} ${title}`) ?? []), file]);
+  // Endereço que termina em código interno (-01) ou carrega o id do template não é endereço de busca.
+  const last = route.split("/").pop();
+  if (/-\d\d$/.test(last) || idSet.has(last)) fail(file, `endereço indexável com código interno: ${route}`);
+  if (collectionRouteWithId(route, collectionIds)) fail(file, `endereço de coleção com o id em inglês, sem o slug do idioma: ${route}`);
+  const shown = (description ?? "").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  if ((isTemplatePage(route) || isFamilyPage(route)) && description && (shown.length < 70 || shown.length > 160)) fail(file, `descrição com ${shown.length} caracteres (template e ficha: 70 a 160): ${shown}`);
+  const own = [];
+  for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) { const to = href.replace(/\/+$/, "") || "/"; links.push([file, to]); own.push(to); }
+  outgoing.set(route, own);
+  // Trilha em forma única: Templates / Categorias / Indústria / Tela no template e Templates / Categorias /
+  // Indústria na página da indústria, no HTML estático e no BreadcrumbList.
+  const industryPage = /\/(?:categorias|categories)\/[^/]+$/.test(route);
+  if ((isTemplatePage(route) && !/\/(?:categorias|categories)(?:\/|$)/.test(route)) || industryPage) {
+    const nav = /<nav aria-label="(?:Trilha|Breadcrumb|Ruta)"><ol>([\s\S]*?)<\/ol><\/nav>/.exec(html)?.[1] ?? "";
+    const steps = [...nav.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
+    const levels = industryPage ? 3 : 4;
+    if (steps.length !== levels - 1 || !/\/(?:templates|plantillas)$/.test(steps[0]) || !/\/(?:categorias|categories)$/.test(steps[1]) || (!industryPage && !/\/(?:categorias|categories)\/[^/]+$/.test(steps[2]))) fail(file, industryPage ? "trilha fora da forma Templates / Categorias / Indústria no HTML estático" : "trilha fora da forma Templates / Categorias / Indústria / Tela no HTML estático");
+    const crumbs = /"@type":"BreadcrumbList","itemListElement":(\[[\s\S]*?\])\}/.exec(html)?.[1];
+    if (!crumbs || (crumbs.match(/"ListItem"/g) ?? []).length !== levels) fail(file, `BreadcrumbList sem os ${levels} níveis da trilha`);
+  }
   if (!description) fail(file, "sem meta description");
   else if (description.length < 25) fail(file, `descrição com ${description.length} caracteres: ${description}`);
   else if (description.length < 50 || description.length > 200) warn(file, `descrição com ${description.length} caracteres (o Google mostra de 50 a ~160)`);
@@ -70,13 +101,41 @@ const robots = readFileSync(join(out, "robots.txt"), "utf8");
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail("robots.txt", "não aponta o sitemap");
 if (/Disallow:\s*\/\s*$/m.test(robots)) fail("robots.txt", "bloqueia o site inteiro");
 for (const name of ["og.png", "llms.txt", "_headers", `${INDEXNOW_KEY}.txt`]) if (!existsSync(join(out, name))) fail(name, "não existe no build");
-// Todo 301 cai numa página que existe, e nenhum 301 tira do ar uma página do sitemap.
+// Todo 301 (e o 302 de template fora da vitrine) cai numa página que existe, e nenhum tira do ar uma página do sitemap.
 const redirectLines = readFileSync(join(out, "_redirects"), "utf8").split("\n").filter(Boolean).map((line) => line.split(/\s+/));
+// Limite do Cloudflare Pages: 2.000 regras fixas e 100 com * ou :placeholder; o que passa é ignorado em silêncio.
+const dynamicRules = redirectLines.filter(([from]) => from.includes("*") || from.includes(":")).length;
+if (redirectLines.length - dynamicRules > 2000) fail("_redirects", `${redirectLines.length - dynamicRules} regras fixas; o Cloudflare Pages lê só 2.000`);
+if (dynamicRules > 100) fail("_redirects", `${dynamicRules} regras dinâmicas; o Cloudflare Pages lê só 100`);
+const redirectFrom = new Map(redirectLines.filter(([from]) => !from.includes("*")).map(([from, to]) => [from, to]));
+const exists = (to) => (to.endsWith(".md") ? existsSync(join(out, to)) : pages.has(SITE + to));
 for (const [from, to] of redirectLines) {
+  if (to.includes(":splat")) {
+    fail("_redirects", `${from} vai para ${to}: o destino com :splat não é conferível e pode virar corrente; gere uma linha por endereço`);
+    continue;
+  }
+  if (!exists(to)) fail("_redirects", `${from} vai para ${to}, que não existe no build`);
+  if (redirectFrom.has(to)) fail("_redirects", `corrente: ${from} → ${to} → ${redirectFrom.get(to)}; aponte direto para o destino final`);
   if (from.includes("*")) continue;
-  if (!pages.has(SITE + to)) fail("_redirects", `${from} vai para ${to}, que não existe no build`);
   if (pages.has(SITE + from)) fail("_redirects", `${from} é página do sitemap e está sendo redirecionada`);
 }
+// Link interno para endereço que redireciona custa um 301 a cada clique e a cada robô.
+const linked = new Map();
+for (const [file, href] of links) if (redirectFrom.has(href) && !linked.has(href)) linked.set(href, file);
+for (const [href, file] of linked) fail(file, `link interno para ${href}, que redireciona para ${redirectFrom.get(href)}`);
+// Link interno quebrado, página órfã e página a mais de 3 cliques da home (site-links-check.mjs).
+const routes = new Set([...pages.keys()].map((url) => url.slice(SITE.length) || "/"));
+for (const problem of checkLinkGraph({ routes, outgoing, redirects: redirectFrom, fileExists: (path) => existsSync(join(out, decodeURIComponent(path))) })) fail(problem.file ?? "links", problem.message);
+// Todo template do catálogo tem indústria, e o índice leve do site bate com o catálogo e o CHANGELOG.
+for (const problem of checkTemplateIndustries(templateIds)) fail("templateIndustries.json", problem);
+// Template fora da vitrine: sem página, sitemap nem llms.txt, e o endereço com 302 para a indústria.
+for (const problem of checkHiddenTemplates({ slugs: readTemplateSlugs(), redirects: redirectLines, routes, llms: readFileSync(join(out, "llms.txt"), "utf8") })) fail("templateIndustries.json", problem);
+for (const problem of checkTemplateIndex()) fail("templateIndex.json", problem);
+// O mapa de endereços dos templates: slug nos três idiomas, sem colisão, sem número e na língua de cada idioma.
+for (const problem of checkTemplateSlugs(readTemplateSlugs(), templateIds, readTemplateSeo())) fail("templateSlugs.json", problem);
+// O mapa de endereços das coleções, com as mesmas regras, e nenhum link interno para o endereço com o id.
+for (const problem of checkCollectionSlugs(readCollectionSlugs(), collectionIds)) fail("collectionSlugs.json", problem);
+for (const [file, href] of links) if (collectionRouteWithId(href, collectionIds)) fail(file, `link interno para coleção pelo id: ${href}`);
 
 if (warnings.length) console.warn(`seo-check: ${warnings.length} aviso(s), sem reprovar\n${warnings.join("\n")}`);
 if (errors.length) {

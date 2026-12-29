@@ -208,3 +208,17 @@ a.btn {
   box-shadow: none;
   scale: none;
 }
+
+/* Com dedo, todo tamanho tem 44 px de altura (WCAG 2.5.5). O overflow do botão recortaria uma
+   área de toque invisível por fora, por isso a altura cresce. */
+@media (pointer: coarse) {
+  .sm {
+    height: max(var(--button-height-sm, 28px), 44px);
+  }
+  .md {
+    height: max(var(--button-height-md, 34px), 44px);
+  }
+  .lg {
+    height: max(var(--button-height-lg, 40px), 44px);
+  }
+}

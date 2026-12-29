@@ -1,5 +1,6 @@
 import { tr } from "../RefySitePage/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
+import "../../stories/allSkins";
 import type { CSSProperties } from "react";
 import { Button, ColorField, Input, Select } from "../../index";
 import { fontSets } from "../../lib/fontSets";

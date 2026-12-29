@@ -41,6 +41,11 @@
 .stars > div {
   --rating-star: 2.5rem;
 }
+/* The star drawing starts 2.8/24 inside its box, plus the 2 px around each star: pulled back so the
+   first point lines up with the text, without shrinking the tap area. */
+.stars [role="radiogroup"] {
+  margin-inline-start: calc(-2px - var(--rating-star) * 2.8 / 24);
+}
 .word {
   margin: 0;
   min-height: 1.5em;

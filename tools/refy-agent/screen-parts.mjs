@@ -52,11 +52,14 @@ export function imageOf(piece, index) {
   return template ? `https://refy.design/previews/templates/${piece}.webp` : `https://refy.design/previews/${piece.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}.webp`;
 }
 
+// Ficha cujo endereço não sai da regra de maiúsculas (src/pages/RefySitePage/SiteCatalog.tsx: familySlug).
+const FAMILY_SLUGS = { QRCode: "qr-code", Matrix2x2: "matrix-2x2" };
 function previewOf(piece, index) {
   if (!piece) return undefined;
   const template = (index?.templates?.entries ?? []).find((e) => e.template.id === piece)?.template;
-  if (template) return template.url ?? `https://refy.design/templates/${piece}`;
-  return `https://refy.design/componentes/${piece.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
+  // A url do catálogo já traz o slug do template; sem ela, a lista, nunca o id (o endereço com id é 301).
+  if (template) return template.url ?? "https://refy.design/templates";
+  return `https://refy.design/componentes/${FAMILY_SLUGS[piece] ?? piece.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
 }
 
 /** Regiões (da regra ou da montagem) → partes em palavras da pessoa, na ordem da tela. */

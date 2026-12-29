@@ -12,7 +12,7 @@
   gap: var(--space-4);
 }
 .header h2 {
-  font: var(--weight-semi) var(--text-h3) / 1.3 var(--font-heading);
+  font: var(--weight-heading) var(--text-h3) / 1.3 var(--font-heading);
   color: var(--ink-1);
   margin: 0;
 }
@@ -54,7 +54,7 @@
 }
 .chartHeader h3 {
   margin: 0;
-  font: var(--weight-semi) var(--text-h4) / 1.4 var(--font-heading);
+  font: var(--weight-heading) var(--text-h4) / 1.4 var(--font-heading);
   color: var(--ink-1);
 }
 .chartHeader p {
@@ -144,5 +144,5 @@
   .libraryControls { grid-template-columns:minmax(0, 1fr); }
   .itemActions > :first-child { display:none; }
   .settingsCard { padding:var(--space-4); }
-  .workspace { padding:var(--space-5) var(--space-4) var(--space-8); }
+  .workspace { padding:var(--space-5) 0 var(--space-8); }
 }

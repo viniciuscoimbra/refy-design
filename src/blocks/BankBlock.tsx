@@ -44,6 +44,14 @@ const spent = spending.reduce((sum, row) => sum + row.amount, 0);
 
 const signed = { signDisplay: "exceptZero" } as const;
 
+// One whole sentence per menu item, so each language translates it as a sentence.
+const opensHere: Record<string, string> = {
+  pix: "Pix opens here in your app.",
+  card: "Your card opens here in your app.",
+  invest: "Your investments open here in your app.",
+  statement: "Your full statement opens here in your app.",
+};
+
 export function BankBlock() {
   const currency = useCurrency();
   const locale = useLocale();
@@ -54,7 +62,7 @@ export function BankBlock() {
   const used = Math.round((CARD_BILL / CARD_LIMIT) * 100);
 
   return (
-    <BankShell active="home" onNavigate={(section) => section !== "home" && setNotice(`${section === "pix" ? "Pix" : section === "card" ? "Card" : "Statement"} opens here in your app.`)}>
+    <BankShell active="home" onNavigate={(section) => section !== "home" && setNotice(opensHere[section])}>
       <div className={styles.page}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>Checking account · Branch 0001</p>

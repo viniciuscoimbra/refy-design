@@ -91,6 +91,8 @@ test("Refy Site exporta e reimporta configuração completa sem depender do nome
   await page.goto(
     "/iframe.html?id=refy-site--temas&viewMode=story&globals=theme:refy-site;mode:light",
   );
+  // Temas abre a galeria (1.44.0); o editor fica em Criar tema.
+  await page.getByRole("button", { name: "Criar tema", exact: true }).click();
   await page.getByRole("button", { name: "Personalizar tema", exact: true }).first().click();
   const editor = page.getByRole("dialog", { name: "Personalizar tema", exact: true });
   await editor.getByRole("tab", { name: "Exportar", exact: true }).click();

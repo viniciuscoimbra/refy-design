@@ -1,5 +1,6 @@
 import { tr } from "./i18n";
 import { useState } from "react";
+import "../../stories/allSkins";
 import { Button, CodeBlock, Prose, Segmented, Select, SettingsSubnav, ThemeProvider } from "../../index";
 import { fontSets, type FontSet } from "../../lib/fontSets";
 import { resolveTheme, type PlaygroundConfig } from "../PlaygroundPage/themeConfig";

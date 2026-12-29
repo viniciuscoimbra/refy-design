@@ -31,8 +31,7 @@ const sizes: VariantOption[] = [
 
 const gallery = [
   { src: photos.shopLamp, alt: "Lume table lamp lit, with a wooden base and a linen shade", caption: "Natural oak, lit" },
-  { src: photos.homeStudio, alt: "Bright living room with a gray sofa and a large plant", caption: "In the living room" },
-  { src: photos.homeQuiet, alt: "Quiet room with large windows facing the trees", caption: "In the reading corner" },
+  { src: photos.lampLiving, alt: "The lamp lit between two armchairs, with sun through the blinds on the wall", caption: "In the living room" },
 ];
 
 const reviews = [

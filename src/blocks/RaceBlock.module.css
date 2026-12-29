@@ -1,0 +1,278 @@
+.page {
+  /* The race panel stays dark in both modes: the inverse surface in light, the raised surface in dark. */
+  --panel: light-dark(var(--inverse-surface), var(--surface));
+  --on-panel: light-dark(var(--inverse-on-surface), var(--ink-1));
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-8);
+  padding-block-end: var(--space-8);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+}
+
+/* A thin dark strip for the one thing that is urgent this week. */
+.strip {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--panel);
+  color: var(--on-panel);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+/* The race name is the screen: it sits on the darkest surface, or on the photo with a scrim. */
+.hero {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: var(--space-6);
+  margin-block-start: calc(var(--space-8) * -1);
+  padding: var(--space-8) var(--space-4) var(--space-6);
+  background: var(--panel);
+  color: var(--on-panel);
+  overflow: hidden;
+  isolation: isolate;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* On a tall phone the runner sits up and to the right, clear of the date line. */
+  object-position: 30% 85%;
+}
+@container (min-width: 900px) {
+  .photo {
+    object-position: 50% 50%;
+  }
+}
+.hero[data-photo] {
+  min-block-size: min(78svh, 620px);
+}
+.hero[data-photo]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, color-mix(in srgb, #000 72%, transparent), transparent 70%);
+}
+.heroText {
+  display: grid;
+  gap: var(--space-3);
+}
+.when,
+.where {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+.title {
+  margin: 0;
+  max-inline-size: 9ch;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: clamp(64px, 24cqi, var(--hero-title-size, 160px));
+  font-weight: var(--hero-title-weight, var(--weight-bold));
+  line-height: var(--hero-title-leading, 1);
+  letter-spacing: var(--hero-title-tracking, var(--tracking-display));
+  text-transform: var(--hero-title-case, none);
+}
+.heroSide {
+  display: grid;
+  gap: var(--space-5);
+}
+.heroSide {
+  --countdown-color: var(--on-panel);
+  --countdown-label-color: var(--on-panel);
+  --countdown-background: transparent;
+  --countdown-border: color-mix(in srgb, var(--on-panel) 40%, transparent);
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+/* On the dark hero the main pill turns light and the second one keeps a light outline. */
+.heroActions > :first-child {
+  --button-primary-background: var(--on-panel);
+  --button-primary-foreground: var(--panel);
+  --button-primary-background-hover: color-mix(in srgb, var(--on-panel) 82%, var(--panel));
+}
+.heroActions > :last-child {
+  --button-secondary-foreground: var(--on-panel);
+  --button-secondary-border: color-mix(in srgb, var(--on-panel) 45%, transparent);
+  --button-secondary-background: transparent;
+}
+
+.body {
+  display: grid;
+  grid-template-areas: "bib" "goal" "week";
+  gap: var(--space-8);
+  padding-inline: var(--space-4);
+}
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+  text-transform: var(--hero-title-case, none);
+}
+
+.bibArea {
+  grid-area: bib;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+/* A paper bib: four pin holes, the race on top, the number as large as it fits. */
+.bib {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--space-8) var(--space-5) var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-1);
+}
+.pins {
+  position: absolute;
+  inset: 14px 14px auto;
+  block-size: 10px;
+}
+.pins::before,
+.pins::after,
+.bib::before,
+.bib::after {
+  content: "";
+  position: absolute;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.pins::before {
+  inset-inline-start: 0;
+}
+.pins::after {
+  inset-inline-end: 0;
+}
+.bib::before,
+.bib::after {
+  inset-block-end: 14px;
+}
+.bib::before {
+  inset-inline-start: 14px;
+}
+.bib::after {
+  inset-inline-end: 14px;
+}
+.bibRace,
+.bibWave {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--ink-2);
+}
+.bibNumber {
+  font-family: var(--font-heading);
+  font-size: clamp(88px, 30cqi, 168px);
+  font-weight: var(--hero-title-weight, var(--weight-bold));
+  line-height: var(--hero-title-leading, 1);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-display);
+}
+.bibName {
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-heading);
+  text-transform: var(--hero-title-case, none);
+}
+
+.goal {
+  grid-area: goal;
+  display: grid;
+  gap: var(--space-5);
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.progress {
+  display: grid;
+}
+
+.week {
+  grid-area: week;
+}
+.week > * + * {
+  margin-block-start: var(--space-3);
+}
+.list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.day {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--surface-container-high);
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.day[data-done] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.day svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+.notice:empty {
+  display: none;
+}
+.notice {
+  margin: 0;
+  padding-inline: var(--space-4);
+  color: var(--ink-2);
+}
+
+@container (min-width: 900px) {
+  .strip {
+    font-size: var(--text-sm);
+  }
+  .hero {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+    padding: var(--space-10, 80px) var(--space-10, 48px) var(--space-8);
+  }
+  .title {
+    font-size: clamp(96px, 12cqi, 180px);
+  }
+  .heroSide {
+    justify-items: start;
+  }
+  .body {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: "bib goal week";
+    align-items: start;
+    padding-inline: var(--space-10, 48px);
+  }
+  .bibNumber {
+    font-size: clamp(88px, 8cqi, 140px);
+  }
+}

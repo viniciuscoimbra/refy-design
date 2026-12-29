@@ -17,6 +17,7 @@
 }
 .h1 {
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-weight: var(--weight-bold);
   font-size: 28px;
   letter-spacing: -0.02em;
@@ -56,6 +57,7 @@
 }
 .kpiValue {
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: 30px;
   font-weight: var(--weight-semi);
   letter-spacing: -0.025em;

@@ -16,7 +16,7 @@
 .pitch {
   max-width: 16ch;
   margin: 0 0 var(--space-5);
-  font: var(--weight-semi) var(--text-h2) / 1.15 var(--font-heading);
+  font: var(--weight-heading) var(--text-h2) / 1.15 var(--font-heading);
   letter-spacing: var(--tracking-heading);
   text-wrap: balance;
 }

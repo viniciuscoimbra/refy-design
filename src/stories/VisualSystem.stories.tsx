@@ -22,6 +22,7 @@ import { TypographySample } from "./TypographySample";
 import type { ThemeMode } from "../index";
 import { skins } from "./skins";
 import styles from "./VisualSystem.module.css";
+import "./allSkins";
 
 function Intro({
   title,

@@ -57,7 +57,8 @@ export function NavigationMenu({
             aria-current={activeId === item.id ? 'page' : undefined}
             className={styles.link}
             onClick={(event) => {
-              if (onNavigate) {
+              // Ctrl, Cmd, Shift ou o botão do meio abrem o endereço em outra aba, como num link comum.
+              if (onNavigate && !(event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)) {
                 event.preventDefault();
                 onNavigate(item.id);
               }

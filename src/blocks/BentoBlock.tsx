@@ -6,8 +6,8 @@ import styles from "./BentoBlock.module.css";
 
 // Sample numbers for a rent market home. Replace them with your own data source.
 const headline = {
-  month: { amount: 2850, change: "+1.8%", trend: "up", comparison: "vs. last month" },
-  year: { amount: 2710, change: "+6.4%", trend: "up", comparison: "vs. last year" },
+  month: { amount: 2850, change: "+1.8%", trend: "up", comparison: "vs. last month", chartLabel: "Median rent, last twelve months", series: [2610, 2620, 2655, 2640, 2690, 2710, 2730, 2725, 2760, 2790, 2800, 2850] },
+  year: { amount: 2710, change: "+6.4%", trend: "up", comparison: "vs. last year", chartLabel: "Median rent, last six years", series: [2140, 2260, 2380, 2450, 2550, 2710] },
 } as const;
 type Period = keyof typeof headline;
 
@@ -47,6 +47,7 @@ export function BentoBlock() {
     return () => window.removeEventListener("hashchange", follow);
   }, []);
   return (
+    <div className={styles.stage}>
     <div className={styles.page}>
       <header className={styles.bar}>
         <Card padding="sm" elevation={2} className={styles.pill}>
@@ -56,7 +57,6 @@ export function BentoBlock() {
               <Button
                 key={section.id}
                 href={`#${section.id}`}
-                size="sm"
                 variant={section.id === active ? "primary" : "ghost"}
                 aria-current={section.id === active ? "location" : undefined}
                 onClick={() => setActive(section.id)}
@@ -96,6 +96,10 @@ export function BentoBlock() {
               ]}
             />
           </div>
+          <figure className={styles.headChart}>
+            <Sparkline data={[...current.series]} tone="bad" width={320} height={120} label={current.chartLabel} className={styles.headSpark} />
+            <figcaption className={styles.headNote}>{current.chartLabel}</figcaption>
+          </figure>
           <Stat
             size="lg"
             label="Median rent, two-bedroom"
@@ -112,7 +116,7 @@ export function BentoBlock() {
               value={"money" in item ? money(item.figure) : item.figure}
               unit={item.unit}
               description={item.description}
-              chart={<Sparkline data={[...item.trend]} tone={item.tone} width={160} height={40} label={item.chartLabel} className={styles.spark} />}
+              chart={<Sparkline data={[...item.trend]} tone={item.tone} width={320} height={40} label={item.chartLabel} className={styles.spark} />}
             />
           </Card>
         ))}
@@ -130,6 +134,7 @@ export function BentoBlock() {
           </section>
         </Card>
       </main>
+    </div>
     </div>
   );
 }

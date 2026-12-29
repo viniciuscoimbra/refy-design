@@ -1,0 +1,232 @@
+.page {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 560px) 340px;
+  justify-content: center;
+  align-items: start;
+  gap: var(--space-10);
+  min-width: 0;
+  padding: var(--space-10) var(--page-margin, var(--space-6));
+  color: var(--ink-1);
+}
+.main {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.header {
+  display: grid;
+  gap: var(--space-2);
+}
+.eyebrow {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.title {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.15;
+}
+.block {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.block + .block {
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--line);
+}
+/* A section reads as a section: one step above the item names, which are semibold at body size. */
+.sectionTitle {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semi);
+}
+.stars {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+/* The stars are the question of the screen: big enough to tap with a thumb. */
+.stars > div {
+  --rating-star: 2.5rem;
+}
+/* The star drawing starts 2.8/24 inside its box, plus the 2 px around each star: pulled back so the
+   first point lines up with the text, without shrinking the tap area. */
+.stars [role="radiogroup"] {
+  margin-inline-start: calc(-2px - var(--rating-star) * 2.8 / 24);
+}
+/* Before a rating it is only a hint, so it stays quiet; the chosen word ("Good") carries weight. */
+.word {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--ink-2);
+  font-weight: var(--weight-regular);
+}
+.word[data-chosen] {
+  color: var(--ink-1);
+  font-weight: var(--weight-semi);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.items {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item,
+.courier {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+.item {
+  padding-block: var(--space-3);
+}
+.item + .item {
+  border-block-start: 1px solid var(--line);
+}
+.photo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background: var(--surface-2);
+}
+.itemText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.itemName {
+  font-weight: var(--weight-semi);
+}
+.thumbs {
+  display: flex;
+  gap: var(--space-2);
+}
+.thumbs svg {
+  width: 20px;
+  height: 20px;
+}
+/* A pressed thumb has to read as chosen without color alone: it fills, as in the delivery apps. */
+.thumbs [aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.send {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.done {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.lead {
+  margin: 0;
+  max-width: 38ch;
+  font-size: var(--text-md);
+}
+.aside {
+  position: sticky;
+  top: var(--space-6);
+  min-width: 0;
+}
+.order {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.store {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+.storeMark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+  color: var(--primary-ink);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semi);
+}
+.storeName {
+  margin: 0;
+  font-weight: var(--weight-semi);
+}
+.lines {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+.lines li {
+  display: grid;
+  grid-template-columns: 2.5ch minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+.qty {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+.fare {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--line);
+}
+.fare div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.fare dt {
+  color: var(--ink-2);
+}
+.fare dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.fare .total {
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--line);
+  font-weight: var(--weight-semi);
+}
+.fare .total dt {
+  color: var(--ink-1);
+}
+/* Phone: the rating opens first, as the screen the app shows when the order arrives; the order follows. */
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding: var(--space-8) var(--page-margin-phone, var(--space-4));
+  }
+  .aside {
+    position: static;
+  }
+}

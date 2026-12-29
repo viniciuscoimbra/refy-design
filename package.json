@@ -1,12 +1,13 @@
 {
   "name": "@refy-design/web",
-  "version": "1.43.0",
+  "version": "1.44.0",
   "description": "refy: React design system for web and React Native. One theme file restyles every component; MCP server and agent catalog included.",
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": [
     "**/*.css",
-    "src/stories/BlockFrame.tsx"
+    "src/stories/BlockFrame.tsx",
+    "src/stories/allSkins.ts"
   ],
   "exports": {
     ".": {

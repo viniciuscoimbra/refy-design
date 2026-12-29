@@ -6,6 +6,7 @@ import sample from "./SiteFoundations.module.css";
 import type { Locale } from "./i18n";
 import { foundationHeadings } from "./SiteFoundationsMeta";
 import type { FoundationTopic } from "./SiteFoundationsMeta";
+import { linkFamilies } from "./FamilyLinks";
 
 // Fundamentos: a camada que Material, Carbon, Polaris, Fluent, Spectrum, Atlassian, Primer e Ant abrem
 // antes dos componentes. Toda amostra desenha com var(--token), então a página segue o tema e o modo
@@ -935,5 +936,5 @@ const pages: Record<FoundationTopic, (locale: Locale) => ReactNode> = {
 
 /** Corpo de uma página dos Fundamentos. Rótulo, descrição e sumário ficam em SiteFoundationsMeta. */
 export function FoundationBody({ topic, locale }: { topic: FoundationTopic; locale: Locale }) {
-  return <>{pages[topic](locale)}</>;
+  return <>{linkFamilies(pages[topic](locale))}</>;
 }

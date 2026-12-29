@@ -1,0 +1,471 @@
+{
+  "industries": [
+    {
+      "key": "social",
+      "slug": {
+        "pt": "social",
+        "en": "social",
+        "es": "social"
+      },
+      "name": {
+        "pt": "Social",
+        "en": "Social",
+        "es": "Social"
+      },
+      "titleName": {
+        "pt": "rede social",
+        "es": "redes sociales"
+      },
+      "description": {
+        "pt": "Templates de rede social em React: feed de fotos com curtir e comentar, perfil com grade, notificações agrupadas e mural de fotos em colunas.",
+        "en": "Social app templates in React: a photo feed with likes and comments, a profile with a grid, grouped notifications and a photo wall in columns.",
+        "es": "Plantillas de red social en React: feed de fotos con me gusta y comentarios, perfil con cuadrícula, notificaciones agrupadas y muro de fotos."
+      },
+      "summary": {
+        "pt": "Feed de fotos, perfil com grade, notificações agrupadas e mural de inspiração.",
+        "en": "Photo feed, profile with a grid, grouped notifications and an inspiration wall.",
+        "es": "Feed de fotos, perfil con cuadrícula, notificaciones agrupadas y muro de inspiración."
+      },
+      "cover": "inspiration-01"
+    },
+    {
+      "key": "mobilidade",
+      "slug": {
+        "pt": "mobilidade",
+        "en": "mobility",
+        "es": "movilidad"
+      },
+      "name": {
+        "pt": "Mobilidade",
+        "en": "Mobility",
+        "es": "Movilidad"
+      },
+      "description": {
+        "pt": "Templates de app de transporte em React: pedir corrida no mapa, buscar endereço, motorista a caminho, avaliar com gorjeta e histórico de corridas.",
+        "en": "Ride app templates in React: request a ride on the map, search an address, follow the driver, rate with a tip and see the history of rides.",
+        "es": "Plantillas de app de transporte en React: pedir un viaje en el mapa, buscar dirección, conductor en camino, calificar con propina e historial."
+      },
+      "summary": {
+        "pt": "Pedir corrida, buscar endereço, seguir o motorista, avaliar e ver o histórico.",
+        "en": "Request a ride, search an address, follow the driver, rate it and see past rides.",
+        "es": "Pedir un viaje, buscar dirección, seguir al conductor, calificar y ver el historial."
+      },
+      "cover": "ride-tracking-01"
+    },
+    {
+      "key": "saude",
+      "slug": {
+        "pt": "saude",
+        "en": "healthcare",
+        "es": "salud"
+      },
+      "name": {
+        "pt": "Saúde",
+        "en": "Healthcare",
+        "es": "Salud"
+      },
+      "description": {
+        "pt": "Templates de saúde em React: encontrar médico e marcar consulta, teleconsulta, resultado de exames, remédios do dia e metas de passos, água e sono.",
+        "en": "Healthcare templates in React: find a doctor and book a visit, telehealth, lab results, today's medicines and goals for steps, water and sleep.",
+        "es": "Plantillas de salud en React: buscar médico y reservar cita, teleconsulta, resultados de análisis, medicinas del día y metas de pasos y sueño."
+      },
+      "summary": {
+        "pt": "Achar médico, teleconsulta, resultado de exame, remédios do dia e metas de saúde.",
+        "en": "Find a doctor, telehealth, lab results, today's medicines and health goals.",
+        "es": "Buscar médico, teleconsulta, resultados de análisis, medicinas del día y metas."
+      },
+      "cover": "doctor-search-01"
+    },
+    {
+      "key": "financas",
+      "slug": {
+        "pt": "financas",
+        "en": "finance",
+        "es": "finanzas"
+      },
+      "name": {
+        "pt": "Finanças",
+        "en": "Finance",
+        "es": "Finanzas"
+      },
+      "description": {
+        "pt": "Templates de banco e pagamento em React: conta com saldo e extrato, envio de Pix com revisão e comprovante com o código da transação para copiar.",
+        "en": "Banking and payment templates in React: an account with balance and statement, a Pix transfer with a review step and a receipt with its code.",
+        "es": "Plantillas de banco y pagos en React: cuenta con saldo y movimientos, envío de Pix con revisión y comprobante con el código para copiar."
+      },
+      "summary": {
+        "pt": "Saldo e extrato, fatura do cartão, investimentos, transferência e comprovante.",
+        "en": "Balance and statement, card bill, investments, a transfer and its receipt.",
+        "es": "Saldo y movimientos, factura de la tarjeta, inversiones, transferencia y comprobante."
+      },
+      "cover": "bank-01"
+    },
+    {
+      "key": "imoveis",
+      "slug": {
+        "pt": "imoveis",
+        "en": "real-estate",
+        "es": "inmobiliaria"
+      },
+      "name": {
+        "pt": "Imóveis",
+        "en": "Real estate",
+        "es": "Inmobiliaria"
+      },
+      "description": {
+        "pt": "Templates de imobiliária em React: busca no mapa por bairro, anúncio com custo do mês, agendar visita, roteiro, simulador de financiamento e contrato.",
+        "en": "Real estate templates in React: map search by neighborhood, a listing with the monthly cost, visit booking, a visit route, a mortgage simulator and a lease.",
+        "es": "Plantillas inmobiliarias en React: búsqueda por barrio en el mapa, anuncio con costo mensual, agendar visita, ruta, simulador de hipoteca y contrato."
+      },
+      "summary": {
+        "pt": "Busca no mapa, anúncio, visita agendada, simulação de financiamento e contrato.",
+        "en": "Map search, a listing, visit booking, a mortgage simulator and the lease.",
+        "es": "Búsqueda en el mapa, anuncio, visita agendada, simulador de hipoteca y contrato."
+      },
+      "cover": "listing-01"
+    },
+    {
+      "key": "viagem",
+      "slug": {
+        "pt": "viagem",
+        "en": "travel",
+        "es": "viajes"
+      },
+      "name": {
+        "pt": "Viagem",
+        "en": "Travel",
+        "es": "Viajes"
+      },
+      "description": {
+        "pt": "Templates de viagem em React: busca de voo com tarifa por dia, escolha de assento, cartão de embarque e busca de estadia com mapa e preço por noite.",
+        "en": "Travel templates in React: flight search with fares by day, seat selection, a boarding pass and a stay search with a map and the price per night.",
+        "es": "Plantillas de viajes en React: búsqueda de vuelos con tarifa por día, elección de asiento, tarjeta de embarque y búsqueda de estancia con mapa."
+      },
+      "summary": {
+        "pt": "Busca de voo, assento, cartão de embarque, estadia com mapa e as suas viagens.",
+        "en": "Flight search, seats, a boarding pass, stays on a map and your trips.",
+        "es": "Búsqueda de vuelos, asiento, tarjeta de embarque, estancias en el mapa y tus viajes."
+      },
+      "cover": "stay-search-01"
+    },
+    {
+      "key": "fitness",
+      "slug": {
+        "pt": "fitness",
+        "en": "fitness",
+        "es": "fitness"
+      },
+      "name": {
+        "pt": "Fitness",
+        "en": "Fitness",
+        "es": "Fitness"
+      },
+      "description": {
+        "pt": "Templates de app de corrida em React: treino em andamento com cronômetro e volta por quilômetro, e atividade com mapa, ritmo, subida e ranking.",
+        "en": "Running app templates in React: a workout in progress with a stopwatch and a lap per kilometer, and an activity with map, pace, climb and ranking.",
+        "es": "Plantillas de app de running en React: entrenamiento en curso con cronómetro y vuelta por kilómetro, y actividad con mapa, ritmo y ranking."
+      },
+      "summary": {
+        "pt": "Treino com cronômetro, atividade com mapa e parciais e a semana da prova.",
+        "en": "A workout with a stopwatch, an activity with map and splits, and race week.",
+        "es": "Entrenamiento con cronómetro, actividad con mapa y parciales y la semana de la carrera."
+      },
+      "cover": "activity-01"
+    },
+    {
+      "key": "delivery-e-restaurantes",
+      "slug": {
+        "pt": "delivery-e-restaurantes",
+        "en": "food-and-delivery",
+        "es": "comida-y-delivery"
+      },
+      "name": {
+        "pt": "Delivery e restaurantes",
+        "en": "Restaurants and delivery",
+        "es": "Restaurantes y delivery"
+      },
+      "description": {
+        "pt": "Templates de delivery em React: cardápio da loja com sacola, item com adicionais e total, e acompanhamento da entrega com o entregador no mapa.",
+        "en": "Food delivery templates in React: a store menu with a bag, an item with add-ons and its total, and delivery tracking with the courier on the map.",
+        "es": "Plantillas de delivery en React: menú de la tienda con bolsa, producto con extras y total, y seguimiento del pedido con el repartidor en el mapa."
+      },
+      "summary": {
+        "pt": "Cardápio, item com adicionais, entrega no mapa e avaliação do pedido.",
+        "en": "A menu, an item with add-ons, delivery on the map and an order rating.",
+        "es": "Menú, producto con extras, entrega en el mapa y calificación del pedido."
+      },
+      "cover": "menu-01"
+    },
+    {
+      "key": "e-commerce",
+      "slug": {
+        "pt": "e-commerce",
+        "en": "ecommerce",
+        "es": "ecommerce"
+      },
+      "name": {
+        "pt": "E-commerce",
+        "en": "E-commerce",
+        "es": "E-commerce"
+      },
+      "description": {
+        "pt": "Templates de loja virtual em React: vitrine com sacola, busca com filtros, página de produto, avaliações, checkout com Pix ou cartão e rastreio.",
+        "en": "Online store templates in React: a storefront with a bag, search with filters, a product page, reviews, a checkout and order tracking.",
+        "es": "Plantillas de tienda online en React: escaparate con bolsa, búsqueda con filtros, página de producto, reseñas, checkout y seguimiento del pedido."
+      },
+      "summary": {
+        "pt": "Vitrine com sacola, busca com filtros, produto, avaliações, checkout e rastreio.",
+        "en": "A storefront with a bag, filtered search, product, reviews, checkout and tracking.",
+        "es": "Escaparate con bolsa, búsqueda con filtros, producto, reseñas, checkout y seguimiento."
+      },
+      "cover": "product-page-01"
+    },
+    {
+      "key": "educacao",
+      "slug": {
+        "pt": "educacao",
+        "en": "education",
+        "es": "educacion"
+      },
+      "name": {
+        "pt": "Educação",
+        "en": "Education",
+        "es": "Educación"
+      },
+      "description": {
+        "pt": "Templates de escola on-line em React: meus cursos, página de venda do curso, área do aluno com a aula em vídeo, teste do módulo e exercício.",
+        "en": "Online school templates in React: my courses, a course sales page, a student area with the video lesson, a module quiz and an exercise.",
+        "es": "Plantillas de escuela online en React: mis cursos, página de venta del curso, área del estudiante con la clase en video y prueba del módulo."
+      },
+      "summary": {
+        "pt": "Página do curso, área do aluno com vídeo, teste do módulo e exercício de lição.",
+        "en": "A course page, a student area with video, a module quiz and a lesson exercise.",
+        "es": "Página del curso, área del estudiante con video, prueba del módulo y ejercicio."
+      },
+      "cover": "video-lesson-01"
+    },
+    {
+      "key": "midia-e-streaming",
+      "slug": {
+        "pt": "midia-e-streaming",
+        "en": "media-and-streaming",
+        "es": "medios-y-streaming"
+      },
+      "name": {
+        "pt": "Mídia e streaming",
+        "en": "Media and streaming",
+        "es": "Medios y streaming"
+      },
+      "description": {
+        "pt": "Templates de música e vídeo em React: playlist com faixas que se reordenam, tocador fixo no rodapé, curtir e volume, pronta para trocar o tema.",
+        "en": "Music and video templates in React: a playlist with tracks you can reorder, a player fixed to the bottom, like and volume, ready for your theme.",
+        "es": "Plantillas de música y video en React: playlist con canciones que se reordenan, reproductor fijo abajo, me gusta y volumen, lista para tu tema."
+      },
+      "summary": {
+        "pt": "Playlist com faixas que se reordenam e álbum com tocador fixo no rodapé.",
+        "en": "A playlist with tracks you can reorder and an album with a player at the bottom.",
+        "es": "Playlist con canciones que se reordenan y álbum con reproductor fijo abajo."
+      },
+      "cover": "album-01"
+    },
+    {
+      "key": "produtividade",
+      "slug": {
+        "pt": "produtividade",
+        "en": "productivity",
+        "es": "productividad"
+      },
+      "name": {
+        "pt": "Produtividade",
+        "en": "Productivity",
+        "es": "Productividad"
+      },
+      "description": {
+        "pt": "Templates de trabalho em equipe em React: quadro kanban, agenda do dia e da semana, arquivos, documento, planilha, prioridades, roadmap e chat.",
+        "en": "Team work templates in React: a kanban board, day and week planners, files, a document, a spreadsheet, priorities, a roadmap and a team chat.",
+        "es": "Plantillas de trabajo en equipo en React: tablero kanban, agenda del día y de la semana, archivos, documento, hoja de cálculo, roadmap y chat."
+      },
+      "summary": {
+        "pt": "Quadro de tarefas, agenda, arquivos, documento, planilha, roadmap e chat da equipe.",
+        "en": "A task board, planners, files, a document, a spreadsheet, a roadmap and team chat.",
+        "es": "Tablero de tareas, agenda, archivos, documento, hoja de cálculo, roadmap y chat."
+      },
+      "cover": "board-01"
+    },
+    {
+      "key": "saas-e-dados",
+      "slug": {
+        "pt": "saas-e-dados",
+        "en": "saas-and-data",
+        "es": "saas-y-datos"
+      },
+      "name": {
+        "pt": "SaaS e dados",
+        "en": "SaaS and data",
+        "es": "SaaS y datos"
+      },
+      "description": {
+        "pt": "Templates de SaaS em React: painel com indicadores, analytics, menu lateral, deploy, issue, página de status, atendimento e chat com o contexto.",
+        "en": "SaaS templates in React: a dashboard with metrics, analytics, a side menu, deploys, an issue, a status page, a support inbox and a chat with context.",
+        "es": "Plantillas de SaaS en React: panel con indicadores, analítica, menú lateral, despliegue, issue, página de estado, atención al cliente y chat."
+      },
+      "summary": {
+        "pt": "Painel, análise, menu lateral, deploy, issue, status, atendimento e chat com contexto.",
+        "en": "Dashboard, analytics, side menu, deploys, issues, status, support and a chat with context.",
+        "es": "Panel, analítica, menú lateral, despliegue, issue, estado, atención y chat con contexto."
+      },
+      "cover": "dashboard-01"
+    },
+    {
+      "key": "conteudo-e-editorial",
+      "slug": {
+        "pt": "conteudo-e-editorial",
+        "en": "publishing",
+        "es": "contenido-y-editorial"
+      },
+      "name": {
+        "pt": "Conteúdo e editorial",
+        "en": "Content and publishing",
+        "es": "Contenido y editorial"
+      },
+      "description": {
+        "pt": "Templates de conteúdo em React: artigo com sumário que acompanha a leitura e biblioteca de materiais com busca, filtro e leitura num painel lateral.",
+        "en": "Publishing templates in React: an article with a table of contents that follows the reading and a materials library with search, filter and a side panel.",
+        "es": "Plantillas de contenido en React: artículo con índice que sigue la lectura y biblioteca de materiales con búsqueda, filtro y lectura en un panel lateral."
+      },
+      "summary": {
+        "pt": "Capa de revista, artigo com sumário e biblioteca de materiais com busca.",
+        "en": "A magazine front, an article with a table of contents and a searchable library.",
+        "es": "Portada de revista, artículo con índice y biblioteca de materiales con búsqueda."
+      },
+      "cover": "front-01"
+    },
+    {
+      "key": "conta-e-acesso",
+      "slug": {
+        "pt": "conta-e-acesso",
+        "en": "account-and-sign-in",
+        "es": "cuenta-y-acceso"
+      },
+      "name": {
+        "pt": "Conta e acesso",
+        "en": "Account and sign-in",
+        "es": "Cuenta y acceso"
+      },
+      "description": {
+        "pt": "Templates de login e conta em React: entrada e cadastro em uma ou duas colunas, recuperar acesso, código de verificação, onboarding e preferências.",
+        "en": "Sign-in and account templates in React: login and sign-up in one or two columns, account recovery, a verification code, onboarding and settings.",
+        "es": "Plantillas de acceso y cuenta en React: inicio de sesión y registro en una o dos columnas, recuperar acceso, código de verificación y preferencias."
+      },
+      "summary": {
+        "pt": "Entrada, cadastro, recuperar acesso, código de verificação, onboarding e preferências.",
+        "en": "Login, sign-up, account recovery, a verification code, onboarding and settings.",
+        "es": "Acceso, registro, recuperar la cuenta, código de verificación, onboarding y ajustes."
+      },
+      "cover": "login-02"
+    }
+  ],
+  "hidden": {},
+  "templates": {
+    "account-home-01": "financas",
+    "account-setup-01": "conta-e-acesso",
+    "activity-01": "fitness",
+    "agenda-01": "produtividade",
+    "album-01": "midia-e-streaming",
+    "area-01": "imoveis",
+    "article-01": "conteudo-e-editorial",
+    "assistant-01": "imoveis",
+    "bank-01": "financas",
+    "bento-01": "saas-e-dados",
+    "board-01": "produtividade",
+    "boarding-pass-01": "viagem",
+    "cafe-home-01": "delivery-e-restaurantes",
+    "card-bill-01": "financas",
+    "challenge-01": "fitness",
+    "charts-01": "saas-e-dados",
+    "checkout-01": "e-commerce",
+    "contract-01": "imoveis",
+    "conversation-01": "saas-e-dados",
+    "conversation-02": "saas-e-dados",
+    "course-01": "educacao",
+    "customer-01": "saas-e-dados",
+    "dashboard-01": "saas-e-dados",
+    "delivery-01": "delivery-e-restaurantes",
+    "delivery-home-01": "delivery-e-restaurantes",
+    "deploy-01": "saas-e-dados",
+    "discussion-01": "saas-e-dados",
+    "doctor-search-01": "saude",
+    "document-01": "produtividade",
+    "feed-01": "social",
+    "files-01": "produtividade",
+    "flight-search-01": "viagem",
+    "focus-01": "produtividade",
+    "front-01": "conteudo-e-editorial",
+    "health-goals-01": "saude",
+    "inbox-01": "saas-e-dados",
+    "inspiration-01": "social",
+    "investments-01": "financas",
+    "issue-01": "saas-e-dados",
+    "issues-01": "produtividade",
+    "lab-results-01": "saude",
+    "lesson-01": "educacao",
+    "library-01": "conteudo-e-editorial",
+    "listing-01": "imoveis",
+    "login-01": "conta-e-acesso",
+    "login-02": "conta-e-acesso",
+    "medications-01": "saude",
+    "menu-01": "delivery-e-restaurantes",
+    "menu-item-01": "delivery-e-restaurantes",
+    "modules-01": "educacao",
+    "mortgage-01": "imoveis",
+    "notifications-01": "social",
+    "order-01": "e-commerce",
+    "order-rating-01": "delivery-e-restaurantes",
+    "pix-01": "financas",
+    "pix-receipt-01": "financas",
+    "place-search-01": "mobilidade",
+    "player-01": "midia-e-streaming",
+    "playlist-01": "midia-e-streaming",
+    "priorities-01": "produtividade",
+    "product-page-01": "e-commerce",
+    "product-search-01": "e-commerce",
+    "profile-01": "social",
+    "profiles-01": "midia-e-streaming",
+    "quiz-01": "educacao",
+    "race-01": "fitness",
+    "recover-01": "conta-e-acesso",
+    "reviews-01": "e-commerce",
+    "ride-01": "mobilidade",
+    "ride-history-01": "mobilidade",
+    "ride-rating-01": "mobilidade",
+    "ride-tracking-01": "mobilidade",
+    "roadmap-01": "produtividade",
+    "route-01": "imoveis",
+    "seat-select-01": "viagem",
+    "settings-01": "conta-e-acesso",
+    "setup-01": "conta-e-acesso",
+    "sidebar-01": "saas-e-dados",
+    "sidebar-02": "saas-e-dados",
+    "signup-01": "conta-e-acesso",
+    "signup-02": "conta-e-acesso",
+    "spreadsheet-01": "produtividade",
+    "status-page-01": "saas-e-dados",
+    "stay-01": "viagem",
+    "stay-search-01": "viagem",
+    "store-01": "e-commerce",
+    "store-home-01": "e-commerce",
+    "stories-01": "social",
+    "streaming-home-01": "midia-e-streaming",
+    "swipe-01": "imoveis",
+    "team-chat-01": "produtividade",
+    "telehealth-01": "saude",
+    "title-01": "midia-e-streaming",
+    "travel-home-01": "viagem",
+    "trips-01": "viagem",
+    "verify-01": "conta-e-acesso",
+    "video-lesson-01": "educacao",
+    "visit-01": "imoveis",
+    "week-01": "produtividade",
+    "workout-01": "fitness"
+  }
+}

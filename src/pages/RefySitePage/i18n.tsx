@@ -7,6 +7,9 @@ import type { RefyMessages } from "../../lib/locale";
 import type { ReactNode } from "react";
 import styles from "./RefySitePage.module.css";
 import { whenSettled } from "./whenSettled";
+import { templateIdFromSlug, templateSlug } from "./templateSlugs";
+import { categoriesPath, industryFromSlug, industrySlug } from "./templateRoutes";
+import { collectionIdFromSlug, collectionSlug } from "./collectionSlugs";
 
 export type Locale = "pt" | "en" | "es";
 export const locales: Locale[] = ["pt", "en", "es"];
@@ -25,10 +28,11 @@ export function stripLocale(pathname: string): string {
 }
 // Cada idioma tem o endereço na própria língua (pedido de 09/11: a busca em português é a prioridade).
 // O caminho canônico, usado pelo roteador e pelo build, é o português; aqui ficam só os trechos que
-// mudam. Nome de componente e de template é nome de código e fica igual nos três idiomas.
+// mudam. Nome de componente é nome de código e fica igual nos três idiomas; o template tem slug
+// próprio em cada idioma (templateSlugs.ts).
 const slugs: Record<Exclude<Locale, "pt">, Record<string, string>> = {
   en: {
-    componentes: "components", colecoes: "collections", temas: "themes", tipografia: "typography", "para-ias": "for-ai",
+    componentes: "components", colecoes: "collections", temas: "themes", criar: "create", tipografia: "typography", "para-ias": "for-ai",
     contribuir: "contributing", "quem-mantem": "maintainer", "primeiros-passos": "getting-started", instalacao: "installation",
     "tema-por-arquivo": "theming", "sem-bundler": "no-bundler", icones: "icons", compatibilidade: "compatibility", versoes: "releases",
     "quando-usar": "when-to-use", "como-funciona": "how-it-works", "tela-de-entrada": "sign-in-screen", "tema-da-marca": "brand-theme",
@@ -42,7 +46,7 @@ const slugs: Record<Exclude<Locale, "pt">, Record<string, string>> = {
     "refy-x-outros-design-systems-agenticos": "refy-vs-other-agentic-design-systems",
   },
   es: {
-    colecoes: "colecciones", templates: "plantillas", "quem-mantem": "quien-lo-mantiene", "primeiros-passos": "primeros-pasos", instalacao: "instalacion",
+    colecoes: "colecciones", criar: "crear", templates: "plantillas", "quem-mantem": "quien-lo-mantiene", "primeiros-passos": "primeros-pasos", instalacao: "instalacion",
     "tema-por-arquivo": "tema-por-archivo", "sem-bundler": "sin-bundler", icones: "iconos", compatibilidade: "compatibilidad", versoes: "versiones",
     "quando-usar": "cuando-usar", "como-funciona": "como-funciona", "tela-de-entrada": "pantalla-de-acceso", "tema-da-marca": "tema-de-marca",
     "feito-com-refy": "hecho-con-refy",
@@ -58,17 +62,52 @@ const unslugs = Object.fromEntries(
   Object.entries(slugs).map(([locale, map]) => [locale, Object.fromEntries(Object.entries(map).map(([pt, other]) => [other, pt]))]),
 ) as Record<Exclude<Locale, "pt">, Record<string, string>>;
 const mapSegments = (path: string, map: Record<string, string>) => path.split("/").map((part) => map[part] ?? part).join("/");
+const templateRoute = /^\/templates\/([^/]+)$/;
+// Categorias e indústria: /templates/categorias/saude, /en/templates/categories/healthcare,
+// /es/plantillas/categorias/salud. O slug da indústria tem nome próprio em cada idioma.
+const categoriesRoute = /^\/(?:templates|plantillas)\/(?:categorias|categories)(?:\/([^/]+))?$/;
+// Coleção: /componentes/colecoes/financeiro-e-pagamentos, /en/components/collections/finance-and-payments.
+const collectionRoute = /^\/(?:componentes|components)\/(?:colecoes|collections|colecciones)\/([^/]+)$/;
 /** Caminho em português de qualquer endereço do site: `/en/for-ai/mcp` vira `/para-ias/mcp`. */
 export function canonicalPath(pathname: string): string {
   const from = localeFromPath(pathname);
   const bare = stripLocale(pathname);
-  return from && from !== "pt" ? mapSegments(bare, unslugs[from]) : bare;
+  const categories = categoriesRoute.exec(bare.replace(/\/+$/, ""));
+  if (categories) {
+    const key = categories[1] && industryFromSlug(from ?? "pt", categories[1]);
+    return `/templates/categorias${categories[1] ? `/${key ?? categories[1]}` : ""}`;
+  }
+  const collection = collectionRoute.exec(bare.replace(/\/+$/, ""));
+  if (collection) {
+    const id = collectionIdFromSlug(from ?? "pt", collection[1]);
+    return `/componentes/colecoes/${id ? collectionSlug("pt", id) : collection[1]}`;
+  }
+  const mapped = from && from !== "pt" ? mapSegments(bare, unslugs[from]) : bare;
+  // O slug do template sai do trecho original, sem passar pelo mapa de trechos das outras páginas.
+  const template = templateRoute.exec(mapped);
+  if (template) {
+    const id = templateIdFromSlug(from ?? "pt", bare.split("/")[2]);
+    if (id) return `/templates/${templateSlug("pt", id)}`;
+  }
+  return mapped;
 }
 /** Endereço da mesma página em outro idioma: `localePath("en", "/para-ias/mcp")` é `/en/for-ai/mcp`. */
 export function localePath(locale: Locale, path: string): string {
   const canonical = canonicalPath(path);
   if (locale === "pt") return canonical;
-  const local = mapSegments(canonical, slugs[locale]);
+  const categories = categoriesRoute.exec(canonical);
+  if (categories) {
+    return `${categoriesPath(locale)}${categories[1] ? `/${industrySlug(locale, categories[1]) ?? categories[1]}` : ""}`;
+  }
+  const collection = collectionRoute.exec(canonical);
+  if (collection) {
+    const id = collectionIdFromSlug("pt", collection[1]);
+    return `/${locale}${mapSegments("/componentes/colecoes", slugs[locale])}/${id ? collectionSlug(locale, id) : collection[1]}`;
+  }
+  const template = templateRoute.exec(canonical);
+  const local = template
+    ? `${mapSegments("/templates", slugs[locale])}/${templateSlug(locale, templateIdFromSlug("pt", template[1]) ?? template[1])}`
+    : mapSegments(canonical, slugs[locale]);
   return `/${locale}${local === "/" ? "" : local}`;
 }
 // Robô de busca e navegador de teste não são redirecionados: o Google renderiza sem idioma
@@ -226,12 +265,17 @@ export function registerLocaleLoaders(next: LocaleLoaders) {
   loaders.site = next.site;
   loaders.reference = next.reference;
 }
-/** Texto do próprio site (menus, home, rodapé). Em português não há o que baixar. */
+const siteDone = new Set<Locale>();
+/**
+ * Texto do próprio site (menus, home, rodapé). Em português não há o que baixar. A parte de referência
+ * também escreve em `dictionaries` e pode chegar antes (o HTML a pede junto): por isso o texto do site
+ * tem a própria marca, em vez de valer "o dicionário existe".
+ */
 export async function loadSiteText(locale: Locale): Promise<void> {
-  await loadComponentMessages(locale);
-  if (locale === "pt" || dictionaries[locale]) return;
-  const load = loaders.site[locale];
-  if (load) dictionaries[locale] ??= { ...(await load()).default };
+  const [, site] = await Promise.all([loadComponentMessages(locale), siteDone.has(locale) ? undefined : loaders.site[locale as "en"]?.()]);
+  if (!site) return;
+  siteDone.add(locale);
+  dictionaries[locale as "en"] = { ...site.default, ...dictionaries[locale as "en"] };
 }
 const referenceLoads = new Map<Locale, Promise<void>>();
 const referenceDone = new Set<Locale>();

@@ -1,5 +1,6 @@
 // Páginas do catálogo, da família e da coleção, usadas pelo site e pelo Playground. O site as
 // carrega só quando a pessoa abre uma delas: a home não mostra nenhuma.
+import { collectionPath } from "./collectionSlugs";
 import { collectionDefinitions, collectionLabels, matchesCollection, matchesCollectionSearch } from "../PlaygroundPage/collections";
 import { Suspense, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -33,7 +34,8 @@ import { usage as accordionUsage } from "../PlaygroundPage/documentation/Accordi
 import styles from "./RefySitePage.module.css";
 import type { SitePage } from "./RefySitePage";
 import type { ComponentAreaId } from "../PlaygroundPage/catalog";
-import { useTr } from "./i18n";
+import { useSiteLocale, useTr } from "./i18n";
+import { TemplateUsage } from "./TemplateUsage";
 import { searchFamilies, useFamilySearch } from "./familySearch";
 import { ComponentNav, Heading, SideNav, Toc, ana, areaIcons, leo, levelIcons, levelSingular, levels, lia, people, purposeLabels, rui, stroke } from "./SiteCatalog";
 import { describeFamily as describe } from "./familyDescriptions";
@@ -371,8 +373,11 @@ export function AccordionPage({
   select,
   component,
   onCustomize,
+  onLink,
   embedded = false,
 }: {
+  /** Link interno com o caminho em português; liga "Aparece nas telas" ao roteador do site. */
+  onLink?: (href: string) => void;
   /** Absent where there is no site to navigate (the Playground): the install link is hidden. */
   navigate?: (page: SitePage) => void;
   select: (id: string) => void;
@@ -381,6 +386,7 @@ export function AccordionPage({
   embedded?: boolean;
 }) {
   const tr = useTr();
+  const { locale } = useSiteLocale();
   const [copyState, setCopyState] = useState("");
   const accordionCode = accordionCodeFor(tr);
   const Root = embedded ? "div" : "main";
@@ -388,7 +394,7 @@ export function AccordionPage({
     <Root id={embedded ? undefined : "site-content"} className={styles.docGrid}>
       <ComponentNav selected={component} onSelect={select} />
       {component !== "Accordion" ? (
-        <ComponentDocumentation id={component} onCustomize={onCustomize} onSelect={select} />
+        <ComponentDocumentation id={component} onCustomize={onCustomize} onSelect={select} footer={navigate && <TemplateUsage family={component} locale={locale} onLink={onLink} />} />
       ) : (
         <>
           <article className={styles.article}>
@@ -443,6 +449,7 @@ export function AccordionPage({
               <h2>{tr("Teclado")}</h2>
               <p>{tr("Tab percorre os títulos. Enter ou Espaço expande e recolhe a seção em foco.")}</p>
             </section>
+            {navigate && <TemplateUsage family="Accordion" locale={locale} onLink={onLink} />}
           </article>
           <Toc
             items={([
@@ -464,7 +471,7 @@ export function AccordionPage({
 
 // Página de coleção: explica o domínio de produto que a coleção atende e mostra as famílias dela,
 // separadas por camada. Camada, finalidade e coleção são os três eixos do catálogo.
-export const collectionHref = (id: string) => `/componentes/colecoes/${id}`;
+export const collectionHref = collectionPath;
 export function CollectionPage({ id, select, openCollection, openCharts, onCatalog }: { id: string; select: (id: string) => void; openCollection: (id: string) => void; openCharts: () => void; onCatalog: () => void }) {
   const collection = collectionDefinitions.find((item) => item.id === id) ?? collectionDefinitions[0];
   const members = componentCatalog.filter((item) => matchesCollection(item.id, collection.id));

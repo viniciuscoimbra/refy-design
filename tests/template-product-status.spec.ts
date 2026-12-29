@@ -119,7 +119,8 @@ test("product-page-01: divisória do dimmer pelo teclado, galeria abre a foto e 
   await expect(slider).toHaveAttribute("aria-valuenow", "0");
 
   const gallery = frame.getByRole("group", { name: "Lume table lamp photos" });
-  await expect(gallery.getByRole("button")).toHaveCount(3);
+  // Duas fotos desde o refino de Terracotta e Cobalt (1.44.0): a terceira repetia outra tela.
+  await expect(gallery.getByRole("button")).toHaveCount(2);
   await gallery.getByRole("button").first().click();
   const viewer = frame.getByRole("dialog");
   await expect(viewer.getByRole("img", { name: "Lume table lamp lit, with a wooden base and a linen shade" })).toBeVisible();

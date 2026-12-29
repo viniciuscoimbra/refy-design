@@ -102,6 +102,7 @@
   margin: 0;
   color: var(--ink-1);
   font-family: var(--font-heading, inherit);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h2);
   font-weight: var(--weight-semibold);
   line-height: 1.2;
@@ -149,8 +150,9 @@
 .quizFooter[data-result="right"] .result strong {
   color: var(--good-ink);
 }
+/* The soft red of the panel needs the ink shade: --danger on it read 4.28:1 at 17 px. */
 .quizFooter[data-result="wrong"] .result strong {
-  color: var(--danger);
+  color: var(--critical-ink, var(--danger));
 }
 
 /* Modules: the count under the module name, lessons as rows split by a line. */
@@ -231,13 +233,13 @@
   }
   /* With a photo, the photo takes the free height between the question and the answers, so the
      answers sit low, where the thumb is, and no empty gap is left. */
-  .quizMain[data-photo] {
-    grid-template-rows: auto minmax(120px, 1fr) auto;
-    align-content: stretch;
-  }
+  /* The photo keeps its own shape on a phone: sized by the free height, it shrank when the result
+     bar opened after Check and the page jumped. */
   .quizMain[data-photo] .scene {
-    aspect-ratio: auto;
-    min-block-size: 140px;
+    aspect-ratio: 16 / 9;
+  }
+  .quiz {
+    padding-block-end: var(--space-10);
   }
   .quizFooter {
     padding-inline: var(--page-margin-phone, var(--space-4));
@@ -283,5 +285,110 @@
   }
   .coursePath {
     grid-area: path;
+  }
+}
+
+/* The course and the module the quiz belongs to, above the progress. */
+.quizTop {
+  display: grid;
+  gap: var(--space-2);
+}
+.quizCourse {
+  margin: 0;
+  color: var(--ink-3, var(--ink-2));
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+}
+
+.quizTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (max-width: 720px) {
+  /* After Check, the reason and Continue stack: side by side the reason was squeezed into a narrow column. */
+  .quizFooter[data-result] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .quizFooter[data-result] > * {
+    margin-inline-start: 0;
+  }
+  .quizFooter[data-result] button {
+    inline-size: 100%;
+    min-block-size: 48px;
+  }
+}
+
+/* Leave is the only way out of the quiz: default size, never a fixed width, so "Salir de la prueba" fits. */
+.leave {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* End of the quiz: the missed questions with the lesson to review, then the next module. */
+.quizDone {
+  display: grid;
+  /* One column that never grows past the page: a long lesson name in a link widened it at 390 px. */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4);
+  justify-items: start;
+}
+.quizDone > .prompt + .situation {
+  margin-block-start: calc(var(--space-2) * -1);
+}
+.review {
+  display: grid;
+  gap: var(--space-3);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review li {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  padding: var(--space-4);
+  border: var(--surface-border-width, 1px) solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.reviewQuestion {
+  color: var(--ink-1);
+  font-weight: var(--weight-semi);
+}
+.reviewAnswer {
+  color: var(--ink-2);
+}
+.reviewLink {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
+#quiz-done-title:focus {
+  outline: none;
+}
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 720px) {
+  .leave {
+    min-block-size: 44px;
+  }
+  .doneActions {
+    inline-size: 100%;
+    flex-direction: column;
+  }
+  .doneActions > * {
+    inline-size: 100%;
+  }
+  .doneAction {
+    min-block-size: 44px;
   }
 }

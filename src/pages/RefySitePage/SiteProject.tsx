@@ -8,6 +8,7 @@ import { htmlLang, useSiteLocale } from "./i18n";
 import type { Locale } from "./i18n";
 import versions from "../../catalog/versions.json";
 import { upgradeKind } from "./releases.mjs";
+import { FamilyLinked } from "./familyLinksHost";
 import type { ChangeKind } from "./releases.mjs";
 import viniciusPhoto from "./assets/avatars/vinicius.jpg";
 
@@ -40,17 +41,13 @@ function useReleaseNotes() {
 }
 
 // O CHANGELOG usa só `código` e [texto](url).
-function Inline({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/).map((part, index) => {
-        if (part.startsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>;
-        const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-        return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
-      })}
-    </>
-  );
-}
+// Função e não componente: o link de componente (familyCitations.mjs) só enxerga o <code> que está na árvore.
+const inline = (text: string) =>
+  text.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/).map((part, index) => {
+    if (part.startsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>;
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
+  });
 
 const contributionFile = `{
   "component": "Segmented",
@@ -451,7 +448,7 @@ function ReleasesBody({ locale }: { locale: Locale }) {
   if (!loaded) return null;
   const { releases, note } = loaded;
   return (
-    <>
+    <FamilyLinked>
       {releases.length === 0 && <p>{text.empty}</p>}
       {releases.map((release, index) => {
         const previous = releases[index + 1]?.version;
@@ -468,12 +465,12 @@ function ReleasesBody({ locale }: { locale: Locale }) {
           <p className={styles.releaseMeta}>
             <Badge tone={upgrade === "major" ? "danger" : "neutral"}>{text.upgrade[upgrade](previous ?? "")}</Badge>
           </p>
-          {release.summary && <p><Inline text={note(locale, release.summary)} /></p>}
+          {release.summary && <p>{inline(note(locale, release.summary))}</p>}
           {release.groups.map((group, groupIndex) => (
             <div key={groupIndex}>
               {group.kind && <h3 className={styles.releaseKind}>{group.kind === "deprecated" || group.kind === "removed" ? <Badge tone={group.kind === "removed" ? "danger" : "warn"}>{text.kinds[group.kind]}</Badge> : text.kinds[group.kind]}</h3>}
               <ul className={styles.projectList}>
-                {group.changes.map((change) => <li key={change}><Inline text={note(locale, change)} /></li>)}
+                {group.changes.map((change) => <li key={change}>{inline(note(locale, change))}</li>)}
               </ul>
             </div>
           ))}
@@ -492,7 +489,7 @@ function ReleasesBody({ locale }: { locale: Locale }) {
         <h2>{text.semverTitle}</h2>
         {text.semver}
       </section>
-    </>
+    </FamilyLinked>
   );
 }
 

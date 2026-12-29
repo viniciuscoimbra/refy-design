@@ -467,6 +467,13 @@
   height: max(100%, 24px);
   transform: translate(-50%, -50%);
 }
+/* Com dedo, a mesma camada chega a 44 px (WCAG 2.5.5). */
+@media (pointer: coarse) {
+  .sortBtn::after {
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+  }
+}
 
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .facetBtn:not(:disabled, [aria-disabled="true"]):active, .sortBtn:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }

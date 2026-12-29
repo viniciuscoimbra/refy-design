@@ -107,6 +107,7 @@
   flex: 1;
   margin: 0;
   font-family: var(--font-headline);
+  word-spacing: var(--word-spacing-heading, normal);
   font-size: var(--text-h5);
   font-weight: var(--weight-bold);
   letter-spacing: -0.01em;

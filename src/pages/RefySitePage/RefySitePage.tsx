@@ -44,17 +44,21 @@ import {
 } from "../PlaygroundPage/themeConfig";
 import type { PlaygroundConfig, Skin } from "../PlaygroundPage/themeConfig";
 import type { PlaygroundSelection } from "../PlaygroundPage/PlaygroundPage";
-import { skins } from "../../stories/skins";
+import { loadSkin, skins, useSkin } from "../../stories/skins";
 import { fontSets } from "../../lib/fontSets";
 import styles from "./RefySitePage.module.css";
 import { SiteThemeContext } from "./platform";
 import { SiteLocaleProvider, canonicalPath, flags, htmlLang, localeNames, localePath, locales, pageHasOwnText, prefetchReferenceText, stripLocale, useReferenceText, useSiteLocale, useText, useTr } from "./i18n";
+import { templateIdFromSlug, templatePath } from "./templateSlugs";
+import { collectionIdFromSlug, collectionPath } from "./collectionSlugs";
+import { freshTemplates, hasIndustry, hiddenTemplateIndustry } from "./templateRoutes";
 import type { Locale } from "./i18n";
 import { homeSeo } from "./seo";
 import { installCommands, packageName, packagePublished, packageVersion } from "./packageRelease";
 import { GridLoading, TextPageLoading, WorkspaceLoading } from "./SiteLoading";
 import { DocsPage, agentPrompt, docGroupLabel, docTopics, localizedDocPages, siteNavGroups } from "./SiteDocs";
 import { HeroWords, LiveTemplate, heroText, playWords } from "./SiteHome";
+import { TemplatePicture, longDay } from "./TemplatePicture";
 import type { DocTopic } from "./SiteDocs";
 import { ProjectPage, projectDescription, projectGroupLabel, projectLabel } from "./SiteProject";
 import { StoreButtons, agenticSeo, aiHref, aiNavLinks, aiPageMeta, aiTopics, storeLinks } from "./SiteAiMeta";
@@ -70,6 +74,7 @@ import {
   familySlug,
 } from "./SiteCatalog";
 import { collectionDefinitions } from "../PlaygroundPage/collections";
+import { themeIdBySlug, themeName } from "./themeRoutes";
 import { searchCommands, useFamilySearch } from "./familySearch";
 import { whenSettled } from "./whenSettled";
 
@@ -82,6 +87,7 @@ export type SitePage =
   | "blocks"
   | "charts"
   | "themes"
+  | "themeEditor"
   | "ai"
   | "playground"
   | "typography"
@@ -107,6 +113,7 @@ const pagePaths: Record<SitePage, string> = {
   blocks: "/templates",
   charts: "/componentes/charts",
   themes: "/temas",
+  themeEditor: "/temas/criar",
   typography: "/temas/tipografia",
   ai: "/para-ias",
   playground: "/playground",
@@ -123,6 +130,7 @@ const pageTitles: Record<SitePage, Record<Locale, string>> = {
   blocks: { pt: "Templates · refy", en: "Templates · refy", es: "Plantillas · refy" },
   charts: { pt: "Gráficos D3 · refy", en: "D3 charts · refy", es: "Gráficos D3 · refy" },
   themes: { pt: "Temas · refy", en: "Themes · refy", es: "Temas · refy" },
+  themeEditor: { pt: "Criar tema · refy", en: "Create a theme · refy", es: "Crear tema · refy" },
   typography: { pt: "Tipografia · refy", en: "Typography · refy", es: "Tipografía · refy" },
   ai: { pt: "Para IAs · refy", en: "For AI · refy", es: "Para IAs · refy" },
   playground: { pt: "Playground · refy", en: "Playground · refy", es: "Playground · refy" },
@@ -139,8 +147,8 @@ const cta = {
   install: { pt: "Instalar no projeto", en: "Install in your project", es: "Instalar en el proyecto" },
   command: { pt: "Instalar", en: "Install", es: "Instalar" },
 };
-const pathFor = (page: SitePage, component: string, template: string, doc: DocTopic = "primeiros-passos", collection = "core", ai?: AiTopic, post?: BlogTopic) =>
-  page === "blog" ? blogHref(post) : page === "collection" ? `/componentes/colecoes/${collection}` : page === "accordion" ? `/componentes/${familySlug(component)}` : page === "blocks" ? (template ? `/templates/${template}` : "/templates") : page === "docs" ? `/docs/${doc}` : page === "ai" ? aiHref(ai) : pagePaths[page];
+const pathFor = (page: SitePage, component: string, template: string, doc: DocTopic = "primeiros-passos", collection = "core", ai?: AiTopic, post?: BlogTopic, theme?: string) =>
+  page === "themes" && theme ? `/temas/${theme}` : page === "blog" ? blogHref(post) : page === "collection" ? collectionPath(collection) : page === "accordion" ? `/componentes/${familySlug(component)}` : page === "blocks" ? (!template ? "/templates" : template.startsWith("categorias") ? `/templates/${template}` : templatePath(template)) : page === "docs" ? `/docs/${doc}` : page === "ai" ? aiHref(ai) : pagePaths[page];
 // Endereços antigos continuam abrindo a página certa (o build também gera 301 para cada um).
 // Mapa de 09/11: MCP mora em Para IAs, Mobile entrou na Instalação, Releases virou Versões das Docs
 // e a página Gráficos D3 deu lugar à ficha Charts, que já tem os 30 tipos de gráfico.
@@ -149,7 +157,7 @@ const legacyPaths: Record<string, string> = {
   "/docs/celular": "/docs/instalacao", "/docs/mobile": "/docs/instalacao", "/docs/primeira-tela": "/docs/primeiros-passos",
   "/docs/comecar": "/docs/primeiros-passos", "/docs/mcp": "/para-ias/mcp", "/releases": "/docs/versoes",
 };
-export interface SiteRoute { page: SitePage; component?: string; template?: string; doc?: DocTopic; collection?: string; ai?: AiTopic; post?: BlogTopic }
+export interface SiteRoute { page: SitePage; component?: string; template?: string; doc?: DocTopic; collection?: string; ai?: AiTopic; post?: BlogTopic; theme?: string }
 /** Lê qualquer endereço do site (em qualquer idioma, novo ou antigo) e devolve a página. */
 export function routeFromLocation(pathname: string): SiteRoute | null {
   const trim = (path: string) => path.replace(/\/+$/, "") || "/";
@@ -163,9 +171,23 @@ export function routeFromLocation(pathname: string): SiteRoute | null {
   const blog = /^\/blog(?:\/([^/]+))?$/.exec(path);
   if (blog) return { page: "blog", post: blogTopics.find((topic) => topic === blog[1]) };
   const group = /^\/componentes\/colecoes\/([^/]+)$/.exec(path);
-  if (group) return collectionDefinitions.some((item) => item.id === group[1]) ? { page: "collection", collection: group[1] } : { page: "components" };
+  if (group) {
+    const id = collectionIdFromSlug("pt", group[1]);
+    return id && collectionDefinitions.some((item) => item.id === id) ? { page: "collection", collection: id } : { page: "components" };
+  }
+  // Categorias e indústria chegam aqui já no caminho em português (canonicalPath).
+  const categories = /^\/templates\/categorias(?:\/([^/]+))?$/.exec(path);
+  if (categories) return { page: "blocks", template: categories[1] && hasIndustry(categories[1]) ? `categorias/${categories[1]}` : "categorias" };
+  // /temas/<nome>: a página de um tema. Nome desconhecido abre a galeria.
+  const theme = /^\/temas\/([^/]+)$/.exec(path);
+  if (theme && theme[1] !== "criar" && theme[1] !== "tipografia") return { page: "themes", theme: themeIdBySlug(theme[1]) ? theme[1] : undefined };
   const template = /^\/templates(?:\/([^/]+))?$/.exec(path);
-  if (template) return { page: "blocks", template: template[1] };
+  if (template) {
+    const id = template[1] && (templateIdFromSlug("pt", template[1]) ?? template[1]);
+    // Template fora da vitrine abre a página da indústria dele, como o 302 do build.
+    const hiddenIn = id ? hiddenTemplateIndustry(id) : undefined;
+    return { page: "blocks", template: hiddenIn ? `categorias/${hiddenIn}` : id };
+  }
   const family = /^\/componentes\/([^/]+)$/.exec(path);
   if (family) {
     const slug = decodeURIComponent(family[1]).toLowerCase();
@@ -191,11 +213,14 @@ const destinationLabels: Array<[SitePage, Record<Locale, string>]> = [
 const BlocksPreview = lazy(() =>
   Promise.all([import("../PlaygroundPage/BlocksPreview"), import("../PlaygroundPage/blockRegistry")]).then(([module, { blockRegistry }]) => ({
     default: (props: Parameters<typeof module.BlocksPreview>[0]) => (
-      <module.BlocksPreview {...props} selectedId={props.selectedId === "" || blockRegistry.some((item) => item.id === props.selectedId) ? props.selectedId : undefined} />
+      <module.BlocksPreview {...props} selectedId={props.selectedId === "" || props.selectedId?.startsWith("categorias") || blockRegistry.some((item) => item.id === props.selectedId) ? props.selectedId : undefined} />
     ),
   })),
 );
 const D3ChartCatalog = lazy(() => import("../PlaygroundPage/D3ChartCatalog").then((module) => ({ default: module.D3ChartCatalog })));
+const ThemesGallery = lazy(() => import("./SiteThemes").then((module) => ({ default: module.ThemesGallery })));
+const ThemePage = lazy(() => import("./SiteThemes").then((module) => ({ default: module.ThemePage })));
+const EditorTrail = lazy(() => import("./SiteThemes").then((module) => ({ default: module.EditorTrail })));
 const SiteTypography = lazy(() => import("./SiteTypography").then((module) => ({ default: module.SiteTypography })));
 const ThemeEditor = lazy(() => import("../PlaygroundPage/ThemeEditor").then((module) => ({ default: module.ThemeEditor })));
 const CreationPlayground = lazy(() => import("../PlaygroundPage/PlaygroundPage").then((module) => ({ default: module.StandalonePlayground })));
@@ -280,14 +305,14 @@ function Home({
     const prefetch = embedded ? () => undefined : prefetchReferenceText(locale);
     return () => { entrance(); words(); prefetch(); };
   }, []);
-  // Preload every featured theme's faces; the switcher is enabled only after every face is ready,
-  // so the first switch never snapshots a fallback font. The faces of the other themes wait for the
+  // Preload every featured theme's file and faces; the switcher is enabled only after every face is
+  // ready, so the first switch never snapshots a fallback font nor waits for the theme file. The faces of the other themes wait for the
   // first gesture or a settled page: on a phone they took the bandwidth of the fonts on screen.
   const [fontsReady, setFontsReady] = useState(false);
   useEffect(() => {
     let alive = true;
     const cancel = whenSettled(() => {
-      void Promise.all(heroSkins.map((id) => loadThemeFonts(themeFonts(id), undefined, 3000)))
+      void Promise.all(heroSkins.map((id) => loadSkin(id).then(() => loadThemeFonts(themeFonts(id), undefined, 3000))))
         .then(() => document.fonts?.ready)
         .then(() => { if (alive) setFontsReady(true); });
     });
@@ -508,6 +533,7 @@ const landingCopy = {
     theme: { pt: "Tema do site", en: "Site theme", es: "Tema del sitio" },
     frame: { pt: "Template do refy, interativo", en: "refy template, interactive", es: "Plantilla de refy, interactiva" },
     open: { pt: "Abrir este template", en: "Open this template", es: "Abrir esta plantilla" },
+    gallery: { pt: "Ver todos os temas", en: "See all themes", es: "Ver todos los temas" },
     own: { pt: "Criar o tema da sua marca", en: "Make your brand theme", es: "Crear el tema de tu marca" },
   },
   agent: {
@@ -526,6 +552,9 @@ const landingCopy = {
     title: { pt: "Telas inteiras, prontas para mexer.", en: "Whole screens, ready to change.", es: "Pantallas enteras, listas para cambiar." },
     text: { pt: "Templates por finalidade, montados só com componentes do refy: mapa, conversa, loja, agenda, painel. Abra um, troque o tema e copie o código.", en: "Templates by purpose, built only from refy components: map, chat, store, calendar, dashboard. Open one, switch the theme and copy the code.", es: "Plantillas por finalidad, hechas solo con componentes de refy: mapa, conversación, tienda, agenda, panel. Abre una, cambia el tema y copia el código." },
     all: { pt: "Ver todos os templates", en: "See all templates", es: "Ver todas las plantillas" },
+    categories: { pt: "Ver por categoria", en: "Browse by category", es: "Ver por categoría" },
+    fresh: { pt: "Novos desde {data}", en: "New since {data}", es: "Nuevas desde el {data}" },
+    freshAll: { pt: "Ver os {n} novos", en: "See all {n} new screens", es: "Ver las {n} nuevas" },
   },
   closing: {
     title: { pt: "Comece pelo seu projeto.", en: "Start from your project.", es: "Empieza por tu proyecto." },
@@ -579,6 +608,9 @@ function LandingSections({ navigate, onLink, config, skins: themeIds, fontsReady
   // A new src reloads the frame; the URL keeps the first theme and messages carry the rest.
   const [frames] = useState(() => ({ browser: liveHome(1280, config), phone: liveHome(390, config) }));
   const shown = homeTemplates.map(([id, title]) => ({ id, title: tr(title) }));
+  const { locale } = useSiteLocale();
+  // As telas da versão mais nova que trouxe tela; a lista sai de templateRoutes.json, sem o registro.
+  const fresh = freshTemplates;
   return (
     <div className={styles.landing}>
       <section className={styles.stage} aria-labelledby="landing-stage">
@@ -607,7 +639,8 @@ function LandingSections({ navigate, onLink, config, skins: themeIds, fontsReady
           <LiveTemplate id={stage} theme={theme} mode={config.theme} title={t(c.stage.frame)} width={1280} height={760} phone={{ width: 390, height: 720 }} interactive />
         </div>
         <div className={styles.landingLinks}>
-          <SiteLink href={`/templates/${stage}`} onLink={onLink}>{t(c.stage.open)}</SiteLink>
+          <SiteLink href={templatePath(stage)} onLink={onLink}>{t(c.stage.open)}</SiteLink>
+          <SiteLink href="/temas" onLink={onLink}>{t(c.stage.gallery)}</SiteLink>
           <SiteLink href="/docs/tema-da-marca" onLink={onLink}>{t(c.stage.own)}</SiteLink>
         </div>
       </section>
@@ -629,16 +662,33 @@ function LandingSections({ navigate, onLink, config, skins: themeIds, fontsReady
           <h2 id="landing-templates">{t(c.templates.title)}</h2>
           <p>{t(c.templates.text)}</p>
         </div>
+        {/* Prévias paradas, no idioma da página e de celular no celular: a tela viva fica no palco acima
+            e na página de cada template. */}
         <ul className={styles.templateGrid}>
           {shown.map((block) => (
             <li key={block.id}>
-              <LiveTemplate id={block.id} theme={theme} mode={config.theme} title={block.title} width={1440} height={900} />
-              <SiteLink href={`/templates/${block.id}`} onLink={onLink} className={styles.templateName}>{block.title}</SiteLink>
+              <TemplatePicture id={block.id} className={styles.templateThumb} imageClassName={styles.templateImage} />
+              <SiteLink href={templatePath(block.id)} onLink={onLink} className={styles.templateName}>{block.title}</SiteLink>
             </li>
           ))}
         </ul>
+        {fresh && (
+          <section className={styles.freshTemplates} aria-labelledby="landing-fresh">
+            <h3 id="landing-fresh">{t(c.templates.fresh).replace("{data}", longDay(fresh.from))}</h3>
+            <ul className={styles.templateGrid}>
+              {fresh.first.map(({ id, title }) => (
+                <li key={id}>
+                  <TemplatePicture id={id} className={styles.templateThumb} imageClassName={styles.templateImage} />
+                  <SiteLink href={templatePath(id)} onLink={onLink} className={styles.templateName}>{title[locale]}</SiteLink>
+                </li>
+              ))}
+            </ul>
+            <a className={styles.landingLink} href={localePath(locale, pagePaths.blocks) + "#novos"} onClick={(event) => { event.preventDefault(); navigate("blocks"); history.replaceState(history.state, "", "#novos"); }}>{t(c.templates.freshAll).replace("{n}", String(fresh.ids.length))}</a>
+          </section>
+        )}
         <div className={styles.landingLinks}>
-          <Button onClick={() => navigate("blocks")}>{t(c.templates.all)}</Button>
+          <Button href={localePath(locale, pagePaths.blocks)} onClick={(event) => { event.preventDefault(); navigate("blocks"); }}>{t(c.templates.all)}</Button>
+          <Button href={localePath(locale, "/templates/categorias")} onClick={(event) => { event.preventDefault(); onLink("/templates/categorias"); }}>{t(c.templates.categories)}</Button>
         </div>
       </section>
       <LandingSection id="landing-extensible" reverse
@@ -882,6 +932,10 @@ function SiteShell({
   const [doc, setDoc] = useState<DocTopic>(startRoute?.doc ?? "primeiros-passos");
   const [aiTopic, setAiTopic] = useState<AiTopic | undefined>(startRoute?.ai);
   const [post, setPost] = useState<BlogTopic | undefined>(startRoute?.post);
+  const [themeId, setThemeId] = useState<string | undefined>(startRoute?.theme);
+  // O tema com que o editor abre quando se chega pela página de um tema (/temas/criar?tema=reserve).
+  const [editorFrom, setEditorFrom] = useState<string | undefined>(() =>
+    routing && typeof window !== "undefined" ? themeIdBySlug(new URLSearchParams(window.location.search).get("tema") ?? "") && new URLSearchParams(window.location.search).get("tema")! : undefined);
   const [collection, setCollection] = useState(startRoute?.collection ?? "core");
   const [localConfig, setConfig] = useState<PlaygroundConfig>({
     ...defaultConfig,
@@ -889,6 +943,8 @@ function SiteShell({
     skin: initialPage === "playground" ? defaultConfig.skin : "refy-site",
   });
   const config = configuration ?? localConfig;
+  // O tema escolhido fora do seletor da home chega por demanda; até lá vale o Refy.
+  useSkin(config.skin);
   const [search, setSearch] = useState(initialSearchOpen);
   const rankFamilies = useFamilySearch(search);
   const [menu, setMenu] = useState(initialMenuOpen);
@@ -953,8 +1009,10 @@ function SiteShell({
     window.parent.postMessage({ type: frameReadyMessage }, window.location.origin);
     return () => window.removeEventListener("message", onMessage);
   }, []);
-  const navigate = (next: SitePage, family = component, templateId = next === "blocks" ? "" : template, topic: DocTopic = "primeiros-passos", group = collection, ai?: AiTopic, article?: BlogTopic) => {
+  const navigate = (next: SitePage, family = component, templateId = next === "blocks" ? "" : template, topic: DocTopic = "primeiros-passos", group = collection, ai?: AiTopic, article?: BlogTopic, theme?: string, from?: string) => {
     setPage(next);
+    if (next === "themes") setThemeId(theme);
+    if (next === "themeEditor") setEditorFrom(from);
     // Docs sem página escolhida abre em Primeiros passos; Para IAs sem página abre a visão geral.
     if (next === "docs") setDoc(topic);
     if (next === "ai") setAiTopic(ai);
@@ -962,8 +1020,8 @@ function SiteShell({
     if (next === "blocks") setTemplate(templateId);
     setMenu(false);
     if (routing) {
-      const path = localePath(locale, pathFor(next, family, templateId, topic, group, ai, article));
-      if (path !== window.location.pathname) window.history.pushState({ page: next, component: family }, "", path);
+      const path = localePath(locale, pathFor(next, family, templateId, topic, group, ai, article, theme)) + (next === "themeEditor" && from ? `?tema=${from}` : "");
+      if (path !== window.location.pathname + window.location.search) window.history.pushState({ page: next, component: family }, "", path);
     }
     window.scrollTo({ top: 0, left: 0 });
   };
@@ -981,12 +1039,14 @@ function SiteShell({
   };
   /** Abre a página de qualquer link interno (caminho em português, novo ou antigo). */
   const go = (href: string) => {
-    const route = routeFromLocation(href.split("#")[0]);
+    const [address, query = ""] = href.split("#")[0].split("?");
+    const route = routeFromLocation(address);
     if (!route) return;
+    if (route.page === "themeEditor") { const from = new URLSearchParams(query).get("tema") ?? ""; return navigate("themeEditor", component, template, undefined, collection, undefined, undefined, undefined, themeIdBySlug(from) ? from : undefined); }
     if (route.page === "accordion" && route.component) return select(route.component);
     if (route.page === "collection" && route.collection) return openCollection(route.collection);
     if (route.page === "blocks" && route.template) { setPage("blocks"); return selectTemplate(route.template); }
-    navigate(route.page, component, route.page === "blocks" ? "" : template, route.doc, collection, route.ai, route.post);
+    navigate(route.page, component, route.page === "blocks" ? "" : template, route.doc, collection, route.ai, route.post, route.theme);
   };
   const selectTemplate = (id: string) => {
     setTemplate(id);
@@ -1024,7 +1084,7 @@ function SiteShell({
   // sem criar entrada no histórico; o build também responde 301 para eles.
   useEffect(() => {
     if (!routing || !startRoute) return;
-    const current = localePath(locale, pathFor(startRoute.page, startRoute.component ?? component, startRoute.template ?? "", startRoute.doc, startRoute.collection, startRoute.ai, startRoute.post));
+    const current = localePath(locale, pathFor(startRoute.page, startRoute.component ?? component, startRoute.template ?? "", startRoute.doc, startRoute.collection, startRoute.ai, startRoute.post, startRoute.theme));
     if (current !== window.location.pathname.replace(/\/+$/, "") && window.location.pathname !== "/") window.history.replaceState(window.history.state, "", current + window.location.search + window.location.hash);
   }, []);
   useEffect(() => {
@@ -1037,6 +1097,8 @@ function SiteShell({
       if (route.doc) setDoc(route.doc);
       if (route.page === "ai") setAiTopic(route.ai);
       if (route.page === "blog") setPost(route.post);
+      if (route.page === "themes") setThemeId(route.theme);
+      if (route.page === "themeEditor") { const from = new URLSearchParams(window.location.search).get("tema") ?? ""; setEditorFrom(themeIdBySlug(from) ? from : undefined); }
       if (route.collection) setCollection(route.collection);
       setMenu(false);
     };
@@ -1045,15 +1107,13 @@ function SiteShell({
   }, [routing]);
   useEffect(() => {
     if (!routing) return;
+    // Categorias, indústria e tela: o título vem da própria vitrine (BlocksPreview), que já tem os dados.
     if (page === "blocks") {
-      let current = true;
-      import("../PlaygroundPage/blockRegistry").then(({ blockRegistry }) => {
-        if (current) document.title = `${tr(blockRegistry.find((item) => item.id === template)?.title ?? "Templates")} · refy`;
-      });
-      return () => { current = false; };
+      if (!template) document.title = t(pageTitles.blocks);
+      return;
     }
-    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? `${docPages[doc].label} · refy` : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "")} · refy` : t(pageTitles[page]);
-  }, [routing, page, component, template, doc, collection, aiTopic, post, locale]);
+    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? `${docPages[doc].label} · refy` : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "")} · refy` : page === "themes" && themeId ? `${themeName(themeIdBySlug(themeId)!)} · ${t(pageTitles.themes)}` : t(pageTitles[page]);
+  }, [routing, page, component, template, doc, collection, aiTopic, post, locale, themeId]);
   useEffect(() => {
     if (initialMode !== undefined) update({ theme: initialMode });
   }, [initialMode]);
@@ -1091,8 +1151,8 @@ function SiteShell({
     {id:"agent-recipes", label:t({ pt: "Receitas de composição", en: "Composition recipes", es: "Recetas de composición" }), description:t({ pt: "Padrões e exemplos práticos", en: "Patterns and practical examples", es: "Patrones y ejemplos prácticos" }), group:t({ pt: "Para IAs", en: "For AI", es: "Para IAs" }), icon:Icons.projects, keywords:"composição agente composition agent", onSelect:() => navigate("ai")},
   ];
   const navigation = <NavigationMenu
-    items={destinations.map(([id,label]) => ({id,label}))}
-    activeId={page === "accordion" || page === "charts" || page === "collection" ? "components" : page === "typography" ? "themes" : page}
+    items={destinations.map(([id,label]) => ({id,label,href:localePath(locale, pagePaths[id])}))}
+    activeId={page === "accordion" || page === "charts" || page === "collection" ? "components" : page === "typography" || page === "themeEditor" ? "themes" : page}
     onNavigate={id => navigate(id as SitePage)}
   />;
   return (
@@ -1171,16 +1231,15 @@ function SiteShell({
               navigate={navigate}
               select={select}
               component={component}
+              onLink={go}
               onCustomize={() => openComponent(component)}
             />
           )}
         </Suspense>
         {shownPage === "blocks" && (
-          <div id="site-content">
-            <Suspense fallback={<GridLoading cards={4} height={280} page={false} />}>
-              <BlocksPreview theme={theme} mode={config.theme} label="Templates" selectedId={template} onSelect={selectTemplate} />
-            </Suspense>
-          </div>
+          <Suspense fallback={<GridLoading cards={4} height={280} page={false} />}>
+            <BlocksPreview theme={theme} mode={config.theme} label="Templates" selectedId={template} onSelect={selectTemplate} onLink={go} />
+          </Suspense>
         )}
         {shownPage === "playground" && (
           <div id="site-content">
@@ -1203,9 +1262,15 @@ function SiteShell({
         )}
         {shownPage === "ai" && (aiTopic ? <Suspense fallback={<TextPageLoading />}><AiGuidePage key={aiTopic} topic={aiTopic} onLink={go} /></Suspense> : <AIPage navigate={navigate} go={go} config={config} />)}
         {shownPage === "themes" && (
+          <Suspense fallback={<GridLoading cards={6} height={420} />}>
+            {themeId ? <ThemePage key={themeId} slug={themeId} onLink={go} /> : <ThemesGallery onLink={go} />}
+          </Suspense>
+        )}
+        {shownPage === "themeEditor" && (
           <div id="site-content">
             <Suspense fallback={<WorkspaceLoading page={false} />}>
-              <CreationPlayground chromeMode={config.theme} skin={config.skin} initialView="theme" />
+              <EditorTrail from={editorFrom} onLink={go} />
+              <CreationPlayground chromeMode={config.theme} skin={editorFrom ? themeIdBySlug(editorFrom)! : config.skin} initialView="theme" themeEditor />
             </Suspense>
           </div>
         )}
@@ -1218,7 +1283,7 @@ function SiteShell({
         )}
         {shownPage === "typography" && (
           <Suspense fallback={<WorkspaceLoading />}>
-            <SiteTypography config={config} update={update} onBack={() => navigate("themes")} />
+            <SiteTypography config={config} update={update} onBack={() => navigate("themeEditor")} />
           </Suspense>
         )}
       </div>
@@ -1268,8 +1333,8 @@ function SiteShell({
           <LanguageControl side="top" />
           <ModeControl mode={config.theme} onChange={theme => update({theme})} />
         </>}
-        credits={<>{t({ pt: "Mantido por", en: "Maintained by", es: "Mantenido por" })} <a href="https://github.com/viniciuscoimbra" target="_blank" rel="noreferrer">Vinícius Coimbra</a> {t({ pt: "e", en: "and", es: "y" })} {githubEnabled ? <a href={`${githubUrl}/graphs/contributors`} target="_blank" rel="noreferrer">{t({ pt: "contribuidores", en: "contributors", es: "contribuidores" })}</a> : t({ pt: "contribuidores", en: "contributors", es: "contribuidores" })}.</>}
-        legal={<>© 2026 refy · {t({ pt: "Licença Apache 2.0", en: "Apache License 2.0", es: "Licencia Apache 2.0" })} · <a href="https://refy.design">refy.design</a></>}
+        credits={<>{t({ pt: "Mantido por", en: "Maintained by", es: "Mantenido por" })} <a className={styles.inlineLink} href="https://github.com/viniciuscoimbra" target="_blank" rel="noreferrer">Vinícius Coimbra</a> {t({ pt: "e", en: "and", es: "y" })} {githubEnabled ? <a className={styles.inlineLink} href={`${githubUrl}/graphs/contributors`} target="_blank" rel="noreferrer">{t({ pt: "contribuidores", en: "contributors", es: "contribuidores" })}</a> : t({ pt: "contribuidores", en: "contributors", es: "contribuidores" })}.</>}
+        legal={<>© 2026 refy · {t({ pt: "Licença Apache 2.0", en: "Apache License 2.0", es: "Licencia Apache 2.0" })} · <a className={styles.inlineLink} href="https://refy.design">refy.design</a></>}
       />
       <Command
         width={760}
@@ -1290,7 +1355,7 @@ function SiteShell({
         ]} /><LanguageControl side="top" /></div>}
       >
         <div className={styles.mobileNavigation}>
-          <SettingsSubnav label={t({ pt: "Navegação principal", en: "Main navigation", es: "Navegación principal" })} activeHref={localePath(locale, pagePaths[page === "accordion" || page === "charts" || page === "collection" ? "components" : page === "typography" ? "themes" : page])} items={
+          <SettingsSubnav label={t({ pt: "Navegação principal", en: "Main navigation", es: "Navegación principal" })} activeHref={localePath(locale, pagePaths[page === "accordion" || page === "charts" || page === "collection" ? "components" : page === "typography" || page === "themeEditor" ? "themes" : page])} items={
             [...destinations, ["playground", "Playground"] as [SitePage, string], ["contribute", projectLabel(locale, "contribuir")] as [SitePage, string]].map(([id, label], index) => ({ href: localePath(locale, pagePaths[id]), label, icon: [Icons.code, Icons.projects, Icons.dashboard, Icons.monitor, Icons.code, Icons.settings, Icons.projects][index] }))
           } renderLink={(item,props) => <a {...props} onClick={event => {event.preventDefault();go(item.href);}} />} />
           <ComponentNav mobile selected={component} onSelect={select} />

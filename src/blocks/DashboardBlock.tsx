@@ -21,7 +21,7 @@ export interface DashboardProject {
 export const dashboardProjects: DashboardProject[] = [
   { id: "aurora", name: "Aurora project", state: "In progress", owner: "Ana Lima", due: "Nov 14" },
   { id: "horizonte", name: "Horizon project", state: "In review", owner: "Bruno Reis", due: "Nov 9" },
-  { id: "origin", name: "Origin project", state: "Planned", owner: "Clara Dias", due: "Dec 2" },
+  { id: "origin", name: "Origin project", state: "Completed", owner: "Clara Dias", due: "Dec 2" },
   { id: "tide", name: "Tide project", state: "In progress", owner: "Clara Dias", due: "Nov 21" },
 ];
 const monthDelta = "+1 this month";
