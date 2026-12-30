@@ -4,6 +4,18 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.45.1] - 2026-12-30
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
+
+### Fixed
+
+- Component pages in Portuguese and Spanish no longer show sentences in English: 155 phrases (newer prop descriptions, example names and descriptions, deprecation notes and AI test prompts) and 54 texts inside the examples gained their translation. Up to 1.43.0, 51 of the 195 pages had sentences in English.
+- A test fails when a phrase of a component page has no Portuguese or Spanish translation, and `node scripts/ficha-locale.mjs --render <url>` opens every page in both languages and fails on English in the visible text, examples included. Against refy.design at 1.43.0 it found 166 sentences; against this version, none.
+- The `DeviceFrame` examples load the home page of the app that shows them (`src="/"`), which exists on the site, in Storybook and in any project that copies the code. They pointed to a Storybook address, so the frame on refy.design loaded a page that does not exist, and the copied code carried that address.
+- On the English and Spanish component pages, the home inside the `DeviceFrame` example is in the language of the page. It used to show the Portuguese home.
+- `node scripts/lojas.mjs` also checks the version pinned in the public local plugin: when that version is not on npm, the local server does not start, and the row says to publish it or move the pin back.
+
 ## [1.45.0] - 2026-12-30
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.

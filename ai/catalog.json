@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.45.0",
-  "sourceSha256": "1651e9c05b67521070da6f980036ff6faeed52a2123dc87f2e28a9f6e2aec49a",
+  "packageVersion": "1.45.1",
+  "sourceSha256": "8db4c6f9fe6473645f6914aa2270a268b41e8578628e9c32b70bbe038cf9aa9a",
   "collections": [
     {
       "id": "core",
@@ -14521,7 +14521,7 @@
           ]
         },
         "es": {
-          "description": "Riel horizontal de tarjetas de medios (medio cuadrado, título, línea de apoyo y detalle) que se desplaza de lado, con el borde de salida difuminado.",
+          "description": "Riel horizontal de tarjetas con imagen (imagen cuadrada, título, línea de apoyo y detalle) que se desplaza de lado, con el borde de salida difuminado.",
           "alternatives": [
             "Elegir uno entre varios, con flechas y puntos: Carousel.",
             "Fotos de una misma cosa: ImageGallery.",

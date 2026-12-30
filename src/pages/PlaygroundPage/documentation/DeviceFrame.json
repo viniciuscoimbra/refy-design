@@ -142,13 +142,13 @@
       "id": "Playground",
       "label": "Playground",
       "description": "",
-      "code": "import { DeviceFrame } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst page =\n  'iframe.html?id=components-molecules-sectionheader--playground&viewMode=story';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeviceFrame>,\n    'variant' | 'src' | 'frameTitle' | 'address' | 'caption'\n  > = {\n    variant: 'browser',\n    src: page,\n    frameTitle: 'Browser example',\n    address: 'refy.design',\n    caption: 'Browser, 1280 px',\n  };\n  return (\n    <div style={{ maxWidth: 640 }}>\n      <DeviceFrame {...args} />\n    </div>\n  );\n}"
+      "code": "import { DeviceFrame } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst page = '/';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeviceFrame>,\n    'variant' | 'src' | 'frameTitle' | 'address' | 'caption'\n  > = {\n    variant: 'browser',\n    src: page,\n    frameTitle: 'Browser example',\n    address: 'refy.design',\n    caption: 'Browser, 1280 px',\n  };\n  return (\n    <div style={{ maxWidth: 640 }}>\n      <DeviceFrame {...args} />\n    </div>\n  );\n}"
     },
     {
       "id": "Celular",
       "label": "Phone",
       "description": "",
-      "code": "import { DeviceFrame } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst page =\n  'iframe.html?id=components-molecules-sectionheader--playground&viewMode=story';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeviceFrame>,\n    'variant' | 'src' | 'frameTitle' | 'caption'\n  > = {\n    variant: 'phone',\n    src: page,\n    frameTitle: 'Phone example',\n    caption: 'Phone, 390 px',\n  };\n  return (\n    <div style={{ maxWidth: 220 }}>\n      <DeviceFrame {...args} />\n    </div>\n  );\n}"
+      "code": "import { DeviceFrame } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nconst page = '/';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof DeviceFrame>,\n    'variant' | 'src' | 'frameTitle' | 'caption'\n  > = {\n    variant: 'phone',\n    src: page,\n    frameTitle: 'Phone example',\n    caption: 'Phone, 390 px',\n  };\n  return (\n    <div style={{ maxWidth: 220 }}>\n      <DeviceFrame {...args} />\n    </div>\n  );\n}"
     }
   ],
   "tokens": [

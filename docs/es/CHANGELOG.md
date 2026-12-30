@@ -4,6 +4,18 @@
 
 Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
+## [1.45.1] - 2026-12-30
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
+
+### Corregido
+
+- Las páginas de componente en portugués y español ya no muestran frases en inglés: 155 frases (descripciones de props más nuevas, nombres y descripciones de ejemplo, avisos de prop obsoleta y pedidos de la prueba con IA) y 54 textos dentro de los ejemplos recibieron su traducción. Hasta la 1.43.0, 51 de las 195 páginas tenían frases en inglés.
+- Una prueba falla cuando una frase de la página de componente no tiene traducción al portugués o al español, y `node scripts/ficha-locale.mjs --render <url>` abre todas las páginas en los dos idiomas y falla con inglés en el texto de la pantalla, ejemplos incluidos. Contra refy.design en la 1.43.0 encontró 166 frases; contra esta versión, ninguna.
+- Los ejemplos de `DeviceFrame` cargan la página de inicio de la app que los muestra (`src="/"`), que existe en el sitio, en Storybook y en cualquier proyecto que copie el código. Apuntaban a una dirección de Storybook: en refy.design el marco abría una página que no existe, y el código copiado llevaba esa dirección.
+- En las páginas de componente en inglés y español, la home dentro del ejemplo del `DeviceFrame` sale en el idioma de la página. Antes mostraba la home en portugués.
+- `node scripts/lojas.mjs` también revisa la versión fijada en el plugin local público: cuando no está en npm, el servidor local no arranca, y la fila dice que hay que publicarla o volver el pin atrás.
+
 ## [1.45.0] - 2026-12-30
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.

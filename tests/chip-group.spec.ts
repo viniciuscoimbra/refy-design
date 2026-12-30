@@ -27,12 +27,12 @@ test("CHIPG-01: seleção única tem uma parada de Tab e setas movem foco e sele
   const one = group.getByRole("radio", { name: "1+" });
   await expect(one).toBeFocused();
   await expect(one).toHaveAttribute("aria-checked", "true");
-  await expect(page.getByText("Selected: 1")).toBeVisible();
+  await expect(page.getByText("Selection: 1+")).toBeVisible();
   // 3+ está desabilitado: de 2+ a seta pula para 4+.
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
   await expect(group.getByRole("radio", { name: "4+" })).toBeFocused();
-  await expect(page.getByText("Selected: 4")).toBeVisible();
+  await expect(page.getByText("Selection: 4+")).toBeVisible();
   // Fim da lista volta ao primeiro; Home e End vão às pontas; ArrowLeft volta.
   await page.keyboard.press("ArrowRight");
   await expect(group.getByRole("radio", { name: "Any" })).toBeFocused();
@@ -59,7 +59,7 @@ test("CHIPG-02: seleção múltipla alterna com Space e Enter e Tab passa por ca
   await balcony.focus();
   await page.keyboard.press("Space");
   await expect(balcony).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("Selected: pool, balcony")).toBeVisible();
+  await expect(page.getByText("Selection: Balcony, Pool")).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(group.getByRole("button", { name: /Pool/ })).toBeFocused();
   await page.keyboard.press("Tab");

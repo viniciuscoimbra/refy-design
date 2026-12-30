@@ -114,6 +114,13 @@ export function localePath(locale: Locale, path: string): string {
 // escolhido (navigator em inglês) e, antes, indexava o texto em inglês no endereço em português.
 const robot = () => navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent);
 
+function deviceFrameParentLocale(): Locale | null {
+  try {
+    if (window.self === window.top || !window.frameElement?.hasAttribute("data-refy-device-frame")) return null;
+    return localeFromPath(window.parent.location.pathname) ?? "pt";
+  } catch { return null; }
+}
+
 export function detectLocale(): Locale {
   if (typeof window === "undefined") return "pt";
   // ?lang= vale para a prévia de template no iframe, que tem endereço próprio.
@@ -121,6 +128,13 @@ export function detectLocale(): Locale {
   if (locales.includes(asked as Locale)) return asked as Locale;
   const fromPath = localeFromPath(window.location.pathname);
   if (fromPath) return fromPath;
+  // Quadro de dispositivo (DeviceFrame) com a página na raiz: segue o idioma da página que o mostra,
+  // para a ficha em inglês não mostrar a home em português dentro do quadro.
+  const parentLocale = deviceFrameParentLocale();
+  if (parentLocale && parentLocale !== "pt") {
+    window.location.replace(localePath(parentLocale, window.location.pathname) + window.location.search + window.location.hash);
+    return parentLocale;
+  }
   if (window.self !== window.top || robot()) return "pt";
   let wanted: Locale | null = null;
   try {

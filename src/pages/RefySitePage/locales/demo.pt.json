@@ -2405,7 +2405,11 @@
     "Team · Pro": "Equipe · Pro",
     "Team · Starter": "Equipe · Inicial",
     "Three time slots were sent for confirmation.": "Três horários foram enviados para confirmação.",
-    "Work": "Trabalho"
+    "Work": "Trabalho",
+    "Home": "Início",
+    "Orders": "Pedidos",
+    "Profile": "Perfil",
+    "`Content of the \u0001 tab.": ["Conteúdo da aba ", "."]
   },
   "src/components/ApprovalWorkbench/ApprovalWorkbench.stories.tsx": {
     "0 of 3 reviewed": "0 de 3 avaliados",
@@ -2419,7 +2423,10 @@
     "Loading": "Carregando",
     "Professional license": "Registro profissional",
     "Review complete": "Análise concluída",
-    "Under review": "Em análise"
+    "Under review": "Em análise",
+    "Approved by Ana": "Aprovado por Ana",
+    "Proof of address is blurred": "O comprovante de endereço está borrado",
+    "Check the number against the public registry.": "Confira o número no registro público."
   },
   "src/components/AspectRatio/AspectRatio.stories.tsx": {
     "Interactive": "Interativo"
@@ -2623,7 +2630,9 @@
     "› separator": "Separador ›"
   },
   "src/components/Bubble/Bubble.stories.tsx": {
-    "Interactive": "Interativo"
+    "Interactive": "Interativo",
+    "Is the bike still available? I can pick it up this afternoon near the station.": "A bicicleta ainda está à venda? Posso buscar hoje à tarde perto da estação.",
+    "Yes, it is. I am home after 3 pm.": "Está, sim. Fico em casa depois das 15h."
   },
   "src/components/BulkActionBar/BulkActionBar.stories.tsx": {
     "Archive": "Arquivar",
@@ -2670,13 +2679,18 @@
     "Run all": "Rodar todos",
     "Secondary": "Secundário",
     "Secondary action done.": "Ação secundária executada.",
-    "Spin and shrink aliases use one line; the button and its text stay stable": "Aliases de giro e encolhimento usam uma linha; o botão e seu texto permanecem estáveis",
     "Subtle action done.": "Ação discreta executada.",
     "Try again": "Tentar novamente",
     "View details": "Ver detalhes",
     "Warning action done in this example.": "Ação de atenção executada neste exemplo.",
     "With icon": "Com Icone",
-    "none": "nenhuma"
+    "none": "nenhuma",
+    "See all": "Ver todos",
+    "Ghost": "Fantasma",
+    "Danger": "Perigo",
+    "Sell item": "Vender item",
+    "Log in": "Entrar",
+    "Spin and shrink aliases use one line; the button and its text stay stable.": "Os aliases spin e shrink usam uma linha só; o botão e o texto ficam estáveis."
   },
   "src/components/ButtonGroup/ButtonGroup.stories.tsx": {
     "Client actions": "Ações do cliente",
@@ -2914,7 +2928,10 @@
     "Runs new analyses.": "Roda novas análises.",
     "Views and changes the plan.": "Vê e altera plano.",
     "With destructive tag": "Com tag destrutiva",
-    "destructive": "destrutivo"
+    "destructive": "destrutivo",
+    "Select all": "Selecionar todos",
+    "I accept the terms of use": "Aceito os termos de uso",
+    "Accept the terms to continue.": "Aceite os termos para continuar."
   },
   "src/components/Chip/Chip.stories.tsx": {
     "30 days": "30 dias",
@@ -2949,7 +2966,20 @@
     "`Remove \u0001": [
       "Remover ",
       ""
-    ]
+    ],
+    "Period · single selection": "Período · escolha única",
+    "Any": "Qualquer",
+    "Selection:": "Seleção:",
+    "Bedrooms": "Quartos",
+    "Amenities": "Comodidades",
+    "None": "Nenhuma",
+    "Balcony": "Varanda",
+    "Pool": "Piscina",
+    "Garage": "Garagem",
+    "Pets allowed": "Aceita pets",
+    "Minimum number of parking spaces included in the price": "Número mínimo de vagas de garagem incluídas no preço",
+    "Houses": "Casas",
+    "Apartments": "Apartamentos"
   },
   "src/components/ChoiceCard/ChoiceCard.stories.tsx": {
     "100 credits": "100 créditos",
@@ -3186,7 +3216,11 @@
     "Transfer the workspaces you admin before deleting the account.": "Transfira os workspaces dos quais você é admin antes de excluir a conta.",
     "With title and several rows": "Com título e várias linhas",
     "open Modal": "abrir Modal",
-    "open confirmation Modal": "abrir Modal de confirmação"
+    "open confirmation Modal": "abrir Modal de confirmação",
+    "Archive project": "Arquivar projeto",
+    "The project leaves the list. You can bring it back from Archived.": "O projeto sai da lista. Você pode trazê-lo de volta em Arquivados.",
+    "Delete project": "Excluir projeto",
+    "Deletes the project and its files. This cannot be undone.": "Exclui o projeto e os arquivos dele. Não dá para desfazer."
   },
   "src/components/DatePicker/DatePicker.stories.tsx": {
     "Disabled": "Desabilitado",
@@ -3503,7 +3537,10 @@
     "Build extensible UIs with native AI.": "Construa UI extensíveis e com IA nativa.",
     "Open in Playground →": "Abrir no Playground →",
     "Read the docs": "Ler a documentação",
-    "Your design, your way": "Seu design, do seu jeito"
+    "Your design, your way": "Seu design, do seu jeito",
+    "Find what you need nearby": "Encontre o que precisa perto de você",
+    "Buy and sell with people around you. Every listing shows the seller, the distance and the price before you open it.": "Compre e venda com gente perto de você. Cada anúncio mostra quem vende, a distância e o preço antes de você abrir.",
+    "Start selling": "Começar a vender"
   },
   "src/components/HoverCard/HoverCard.stories.tsx": {
     "12 tasks · 142 keywords in the top 10 · 23k backlinks": "12 tarefas · 142 keywords no top 10 · 23k backlinks",
@@ -3751,7 +3788,9 @@
     "Interactive": "Interativo"
   },
   "src/components/Message/Message.stories.tsx": {
-    "Interactive": "Interativo"
+    "Interactive": "Interativo",
+    "The new plan is live.": "O plano novo está no ar.",
+    "Great, thanks!": "Ótimo, obrigado!"
   },
   "src/components/MessageScroller/MessageScroller.stories.tsx": {
     "Interactive": "Interativo"
@@ -4073,7 +4112,17 @@
     "Upgrade to Agency": "Atualizar para Agency",
     "Your plan": "Seu plano",
     "custom billing and cycle": "faturamento e ciclo customizados",
-    "per month": "por mês"
+    "per month": "por mês",
+    "For one seller testing the market.": "Para quem vende sozinho e está testando o mercado.",
+    "Chat with buyers": "Conversa com compradores",
+    "Start free": "Começar grátis",
+    "For shops with weekly listings.": "Para lojas que anunciam toda semana.",
+    "Unlimited listings": "Anúncios ilimitados",
+    "Featured placement": "Posição em destaque",
+    "Sales report": "Relatório de vendas",
+    "Choose Pro": "Escolher Pro",
+    "For teams with several stores.": "Para equipes com várias lojas.",
+    "Everything in Pro": "Tudo do Pro"
   },
   "src/components/Popover/Popover.stories.tsx": {
     "Diagnosis": "Diagnóstico",
@@ -4094,7 +4143,9 @@
     "Finish simulated lookup": "Concluir consulta simulada",
     "Pending lookup": "Consulta Pendente",
     "Sample Street": "Rua de exemplo",
-    "With error": "Com erro"
+    "With error": "Com erro",
+    "Delivery postal code": "CEP de entrega",
+    "We fill in the address for you.": "Preenchemos o endereço para você."
   },
   "src/components/ProgressBar/ProgressBar.stories.tsx": {
     "5 of 20 active projects": "5 de 20 projetos ativos",
@@ -4151,7 +4202,12 @@
     "Interactive": "Interativo"
   },
   "src/components/Questionnaire/Questionnaire.stories.tsx": {
-    "Interactive": "Interativo"
+    "Interactive": "Interativo",
+    "What do you want to fix first?": "O que você quer resolver primeiro?",
+    "Speed": "Velocidade",
+    "Cost": "Custo",
+    "How many people use it?": "Quantas pessoas usam?",
+    "Anything else?": "Mais alguma coisa?"
   },
   "src/components/Quote/Quote.stories.tsx": {
     "Customer since 2021": "Cliente desde 2021",
@@ -5108,6 +5164,11 @@
     "Connections": "Conexões",
     "Controlled": "Controlado",
     "Current section:": "Seção atual:",
+    "Categories": "Categorias",
+    "Burgers": "Hambúrgueres",
+    "Sides": "Acompanhamentos",
+    "Desserts": "Sobremesas",
+    "Drinks": "Bebidas",
     "Custom label": "Rótulo customizado",
     "Delete account": "Excluir conta",
     "Every device with an open session on this account, with browser, approximate IP and last access. End sessions you do not recognize right away, then change your password.": "Todos os dispositivos com sessão aberta nesta conta, com navegador, IP aproximado e último acesso. Encerre sessões que você não reconhece imediatamente e troque a senha em seguida.",
@@ -5130,7 +5191,9 @@
     "`Content of the \u0001 section.": [
       "Conteúdo da seção ",
       "."
-    ]
+    ],
+    "Most ordered": "Mais pedidos",
+    "Dishes of this category.": "Pratos desta categoria."
   },
   "src/components/Tabs/Tabs.stories.tsx": {
     "14 issues mapped.": "14 issues mapeadas.",

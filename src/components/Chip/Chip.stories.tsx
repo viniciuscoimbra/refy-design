@@ -219,8 +219,17 @@ export const Desabilitado: Story = { name: "Disabled",
   ),
 };
 
+const roomOptions = [
+  { value: "any", label: "Any" },
+  { value: "1", label: "1+" },
+  { value: "2", label: "2+" },
+  { value: "3", label: "3+", disabled: true },
+  { value: "4", label: "4+" },
+];
+
 function RoomsFilter() {
   const [rooms, setRooms] = useState("any");
+  const chosen = roomOptions.find((option) => option.value === rooms);
   return (
     <div style={{ display: "grid", gap: 8, maxWidth: 420 }}>
       <ChipGroup
@@ -229,15 +238,13 @@ function RoomsFilter() {
         value={rooms}
         onChange={(next) => setRooms(next as string)}
       >
-        <Chip value="any">Any</Chip>
-        <Chip value="1">1+</Chip>
-        <Chip value="2">2+</Chip>
-        <Chip value="3" disabled>
-          3+
-        </Chip>
-        <Chip value="4">4+</Chip>
+        {roomOptions.map((option) => (
+          <Chip key={option.value} value={option.value} disabled={option.disabled}>
+            {option.label}
+          </Chip>
+        ))}
       </ChipGroup>
-      <span style={{ color: "var(--ink-3)" }}>Selected: {rooms}</span>
+      <span style={{ color: "var(--ink-3)" }}>Selection: {chosen?.label}</span>
     </div>
   );
 }
@@ -251,8 +258,16 @@ export const GrupoSelecaoUnica: Story = {
   render: () => <RoomsFilter />,
 };
 
+const amenityOptions = [
+  { value: "balcony", label: "Balcony", count: 42 },
+  { value: "pool", label: "Pool", count: 18 },
+  { value: "garage", label: "Garage", count: 65 },
+  { value: "pets", label: "Pets allowed", count: 31 },
+];
+
 function AmenitiesFilter() {
   const [amenities, setAmenities] = useState<string[]>(["pool"]);
+  const chosen = amenityOptions.filter((option) => amenities.includes(option.value)).map((option) => option.label);
   return (
     <div style={{ display: "grid", gap: 8, maxWidth: 420 }}>
       <ChipGroup
@@ -261,21 +276,14 @@ function AmenitiesFilter() {
         value={amenities}
         onChange={(next) => setAmenities(next as string[])}
       >
-        <Chip value="balcony" count={42}>
-          Balcony
-        </Chip>
-        <Chip value="pool" count={18}>
-          Pool
-        </Chip>
-        <Chip value="garage" count={65}>
-          Garage
-        </Chip>
-        <Chip value="pets" count={31}>
-          Pets allowed
-        </Chip>
+        {amenityOptions.map((option) => (
+          <Chip key={option.value} value={option.value} count={option.count}>
+            {option.label}
+          </Chip>
+        ))}
       </ChipGroup>
       <span style={{ color: "var(--ink-3)" }}>
-        Selected: {amenities.join(", ") || "none"}
+        Selection: {chosen.join(", ") || "None"}
       </span>
     </div>
   );

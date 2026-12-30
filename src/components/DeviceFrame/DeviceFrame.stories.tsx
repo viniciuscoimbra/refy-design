@@ -29,7 +29,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const page = "iframe.html?id=components-molecules-sectionheader--playground&viewMode=story";
+// The home of the app that renders the example: it exists in Storybook, on refy.design and in any project
+// that copies this code. A Storybook iframe URL only existed inside Storybook and gave 404 on the site.
+const page = "/";
 export const Playground: Story = {
   args: { variant: "browser", src: page, frameTitle: "Browser example", address: "refy.design", caption: "Browser, 1280 px" },
   render: (args) => <div style={{ maxWidth: 640 }}><DeviceFrame {...args} /></div>,

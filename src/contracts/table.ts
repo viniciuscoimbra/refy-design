@@ -21,7 +21,7 @@ export interface TablePagination {
   onPageChange?: (page: number) => void;
 }
 
-/** Tom de uma linha inteira: os mesmos nomes do `Badge`. */
+/** Tone of a whole row: the same names as `Badge`. */
 export type TableRowTone = "success" | "info" | "warn" | "danger";
 
 /** Props for the Table component, sem `columns` (tipo da coluna muda em `width`). */

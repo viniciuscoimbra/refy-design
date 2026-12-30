@@ -208,14 +208,16 @@ export const BarraInferiorNoCelular: Story = {
   name: "Bottom bar on mobile",
   render: () => {
     const [tab, setTab] = useState("home");
+    const tabs = [{ id: "home", label: "Home", icon: Icons.dashboard }, { id: "orders", label: "Orders", icon: Icons.projects }, { id: "profile", label: "Profile", icon: Icons.settings }];
+    const current = tabs.find((item) => item.id === tab) ?? tabs[0];
     return (
       <Card padding="none" style={{ width: "min(100%, 390px)", height: 560, overflow: "auto" }}>
         <AppShell
           sidebar={sidebar}
-          topbar={{ composition: "plain", crumbs: [{ label: "Home" }] }}
-          bottomNav={<BottomNav value={tab} onSelect={setTab} items={[{ id: "home", label: "Home", icon: Icons.dashboard }, { id: "orders", label: "Orders", icon: Icons.projects }, { id: "profile", label: "Profile", icon: Icons.settings }]} />}
+          topbar={{ composition: "plain", crumbs: [{ label: current.label }] }}
+          bottomNav={<BottomNav value={tab} onSelect={setTab} items={tabs} />}
         >
-          <Card>Content of the {tab} tab.</Card>
+          <Card>{`Content of the ${current.label} tab.`}</Card>
         </AppShell>
       </Card>
     );
