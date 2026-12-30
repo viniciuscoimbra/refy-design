@@ -54,6 +54,24 @@ export function AppShell({
   const [mobile, setMobile] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
   const [navigationOpen, setNavigationOpen] = useState(false);
+  // In the phone drawer the main action closes the drawer first, as the menu items do: what it opens
+  // (a window, a page) would otherwise sit behind the drawer, and the drawer stayed over the result.
+  // The action waits until the drawer has left and given the focus back to the menu button, so a window
+  // it opens returns the focus there when it closes.
+  const drawerCta = sidebar.cta && {
+    ...sidebar.cta,
+    onClick: () => {
+      setNavigationOpen(false);
+      const run = sidebar.cta?.onClick;
+      if (!run) return;
+      let frames = 0;
+      const wait = () => {
+        if (document.querySelector(`.${styles.navigationDrawer}`) && frames++ < 90) window.requestAnimationFrame(wait);
+        else window.requestAnimationFrame(() => run());
+      };
+      window.requestAnimationFrame(wait);
+    },
+  };
   const mainId = `${useId()}-main`;
   // Celular ou computador se decide antes da pintura, na montagem e a cada mudança de largura. Com
   // useEffect e setState comum, a largura nova pintava um quadro ainda com o menu lateral: a 375 px o
@@ -78,7 +96,7 @@ export function AppShell({
   return (
     <div ref={shellRef} className={cn(styles.shell, className)} data-theme={theme} data-refy-app-shell="">
       <a className={styles.skip} href={`#${mainId}`} onClick={(event) => { event.preventDefault(); document.getElementById(mainId)?.focus(); }}>{m.skipToContent}</a>
-      {hideSidebar ? null : drawerNavigation ? <Drawer open={navigationOpen} onOpenChange={setNavigationOpen} side="left" title={navigationBrand} className={styles.navigationDrawer}><div className={styles.mobileNavigation}><Sidebar {...sidebar} showHeader={false} mode="expanded" onModeChange={()=>setNavigationOpen(false)} onNavigate={item=>{sidebar.onNavigate?.(item);setNavigationOpen(false);}}/></div></Drawer> : <Sidebar {...sidebar} />}
+      {hideSidebar ? null : drawerNavigation ? <Drawer open={navigationOpen} onOpenChange={setNavigationOpen} side="left" title={navigationBrand} className={styles.navigationDrawer}><div className={styles.mobileNavigation}><Sidebar {...sidebar} cta={drawerCta} showHeader={false} mode="expanded" onModeChange={()=>setNavigationOpen(false)} onNavigate={item=>{sidebar.onNavigate?.(item);setNavigationOpen(false);}}/></div></Drawer> : <Sidebar {...sidebar} />}
       <div className={styles.main}>
         <Topbar {...topbar} leading={drawerNavigation ? <><IconButton aria-label={navigationLabel} variant="ghost" aria-expanded={navigationOpen} icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>} onClick={()=>setNavigationOpen(true)}/>{topbar.leading}</> : topbar.leading} />
         <main id={mainId} tabIndex={-1} className={styles.body}>

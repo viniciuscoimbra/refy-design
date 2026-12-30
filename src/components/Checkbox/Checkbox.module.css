@@ -21,7 +21,8 @@
   margin-top: 1px;
   display: grid;
   place-items: center;
-  border: var(--control-border-width, 1.5px) solid var(--line, var(--surface-container-high));
+  /* Borda de controle com 3:1 sobre a superfície (WCAG 1.4.11), a mesma dos campos; --line dava 1,3:1. */
+  border: var(--control-border-width, 1.5px) solid var(--outline, var(--ink-3));
   border-radius: var(--checkbox-radius, var(--radius-sm));
   background: var(--surface, var(--surface-container-low));
   transition: background var(--duration-fast) var(--ease-out),
@@ -32,7 +33,7 @@
 
 /* microinterações: borda reage no hover, caixa "aperta" no press */
 .row:not(.disabled):hover .input:not(:checked):not(:disabled) + .box {
-  border-color: var(--ink-3);
+  border-color: var(--ink-2);
 }
 .row:not(.disabled):hover .input:checked:not(:disabled) + .box {
   background: color-mix(in srgb, var(--ink-1) 10%, var(--primary));

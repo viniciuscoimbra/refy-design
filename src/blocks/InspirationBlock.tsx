@@ -38,11 +38,13 @@ const pool: Omit<Pin, "id">[] = [
   { title: "Smoke over a green wall", src: photos.coverPlaylist, ratio: "2 / 3", topic: "places", author: "Bruno", avatar: photos.personBruno },
 ];
 const PAGE = 10;
+// Load more stops at the end of the pool: before, it went around and showed the same photos again,
+// each copy with its own saved state.
 const batch = (from: number, count: number): Pin[] =>
-  Array.from({ length: count }, (_, i) => ({ ...pool[(from + i) % pool.length], id: `pin-${from + i}` }));
+  pool.slice(from, from + count).map((pin, i) => ({ ...pin, id: `pin-${from + i}` }));
 
 export function InspirationBlock() {
-  const [pins, setPins] = useState(() => batch(0, PAGE + 2));
+  const [pins, setPins] = useState(() => batch(0, PAGE));
   const [topic, setTopic] = useState<"all" | Topic>("all");
   const [saved, setSaved] = useState<string[]>(["pin-2"]);
   const [loading, setLoading] = useState(false);
@@ -68,9 +70,10 @@ export function InspirationBlock() {
       </header>
       <Masonry
         label="Inspiration"
-        minColumnWidth={200}
+        // Two columns from 300 px: with 200 a phone showed one photo per row, 6,000 px for the page.
+        minColumnWidth={132}
         maxColumns={5}
-        hasMore={pins.length < 40}
+        hasMore={pins.length < pool.length}
         loading={loading}
         onLoadMore={() => {
           setLoading(true);
@@ -89,7 +92,7 @@ export function InspirationBlock() {
                 <IconButton
                   className={styles.save}
                   variant="solid"
-                  size="sm"
+                  size="lg"
                   aria-label={isSaved ? `Remove from saved: ${pin.title}` : `Save: ${pin.title}`}
                   aria-pressed={isSaved}
                   icon={heart(isSaved)}

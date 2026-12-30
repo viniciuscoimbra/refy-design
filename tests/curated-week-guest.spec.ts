@@ -232,14 +232,16 @@ for (const mode of ["light", "dark"]) {
 }
 
 // interação: WeekCalendar
-test("WeekCalendar: sobrepostos lado a lado, linha agora no dia de hoje, arrastar move e a borda estende", async ({ page }) => {
+test("WeekCalendar: sobrepostos em cascata, linha agora no dia de hoje, arrastar move e a borda estende", async ({ page }) => {
   await story(page, "components-organisms-weekcalendar--padrao");
   const calendar = page.getByRole("group", { name: "Team calendar" });
   const log = page.getByTestId("week-calendar-log");
-  // Entrevista (10–11) e planejamento (10:30–12) dividem a quarta em duas colunas sem se cobrir.
+  // Entrevista (10–11) e planejamento (10:30–12) em cascata: o planejamento recua 24 px e fica por cima,
+  // abaixo do título da entrevista; os dois quase na largura do dia.
   const interview = await box(calendar.getByRole("button", { name: /^Interview\s*,/ }));
   const planning = await box(calendar.getByRole("button", { name: /^Sprint planning\s*,/ }));
-  expect(interview.x + interview.width).toBeLessThanOrEqual(planning.x + 1);
+  expect(Math.abs(planning.x - interview.x - 24)).toBeLessThan(2);
+  expect(planning.y).toBeGreaterThan(interview.y + 20);
   expect(Math.abs(interview.width - planning.width)).toBeLessThan(2);
   // Linha "agora" às 10:40: no meio da entrevista, na coluna da quarta.
   const now = await box(calendar.locator("[title^='Now']"));

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { DrawerDetent } from "../index";
 import { Avatar, Badge, Button, Callout, ChoiceCard, ChoiceCardGroup, Drawer, Input, KeyValueList, Skeleton, Spinner, useCurrency, useLocale } from "../index";
 import styles from "./RideRequestBlock.module.css";
@@ -25,18 +25,23 @@ const rides: Ride[] = [
 ];
 const fastestRide = rides.reduce((best, ride) => (ride.eta < best.eta ? ride : best));
 const fastest = fastestRide.id;
+// Each place has its own spot on the drawing and its own route from the pickup: the map is what the
+// person checks against the address before paying.
 const places = [
-  { id: "office", name: "Office", address: "410 Linden Avenue" },
-  { id: "station", name: "Central Station", address: "2 Harbor Square" },
-  { id: "park", name: "North Park", address: "77 Birch Road" },
+  { id: "office", name: "Office", address: "410 Linden Avenue", route: "M150 258C134 260 122 262 116 262V94H70", dest: [62, 86] },
+  { id: "station", name: "Central Station", address: "2 Harbor Square", route: "M150 258C190 250 230 236 248 230V318h82", dest: [322, 310] },
+  { id: "park", name: "North Park", address: "77 Birch Road", route: "M150 258C190 250 230 236 248 230V94h60", dest: [300, 86] },
 ];
+type Place = (typeof places)[number];
 const PICKUP = "120 Acacia Street";
 
-function MapDrawing({ label, route }: { label: string; route: boolean }) {
+function MapDrawing({ label, place, wide }: { label: string; place: Place | null; wide: boolean }) {
   // The sheet covers the lower half on a phone, so the pickup, the cars and the route live in the top
   // 400 units of the drawing; the river and the rest of the city fill what a wide screen shows below.
   return (
-    <svg className={styles.map} viewBox="0 0 390 800" preserveAspectRatio="xMidYMin slice" role="img" aria-label={label}>
+    // On a wide screen the panel sits on the left and the map fits the pickup and every destination
+    // whole (meet): a cropped frame left a destination behind the panel or past the edge.
+    <svg className={styles.map} viewBox={wide ? "40 60 310 290" : "0 0 390 800"} preserveAspectRatio={wide ? "xMidYMid meet" : "xMidYMin slice"} role="img" aria-label={label}>
       <rect width="390" height="800" className={styles.ground} />
       <path
         className={styles.blocks}
@@ -56,11 +61,11 @@ function MapDrawing({ label, route }: { label: string; route: boolean }) {
         <rect x="242" y="300" width="12" height="20" rx="4" />
         <rect x="320" y="216" width="20" height="12" rx="4" transform="rotate(-6 330 222)" />
       </g>
-      {route && (
+      {place && (
         <>
-          <path className={styles.routeHalo} d="M150 258C190 250 230 236 248 230V94h60" />
-          <path className={styles.route} d="M150 258C190 250 230 236 248 230V94h60" />
-          <rect className={styles.destination} x="300" y="86" width="16" height="16" rx="3" />
+          <path className={styles.routeHalo} d={place.route} />
+          <path className={styles.route} d={place.route} />
+          <rect className={styles.destination} x={place.dest[0]} y={place.dest[1]} width="16" height="16" rx="3" />
         </>
       )}
       <circle className={styles.pickupHalo} cx="150" cy="258" r="24" />
@@ -75,11 +80,36 @@ export function RideRequestBlock() {
   const money = useMemo(() => new Intl.NumberFormat(locale, { style: "currency", currency }), [locale, currency]);
   const [step, setStep] = useState<Step>("where");
   const [query, setQuery] = useState("");
-  const [destination, setDestination] = useState<(typeof places)[number] | null>(null);
+  const [destination, setDestination] = useState<Place | null>(null);
   const [rideId, setRideId] = useState(fastest);
   const [detent, setDetent] = useState<DrawerDetent>("medium");
   const [loading, setLoading] = useState(false);
   const ride = rides.find((item) => item.id === rideId) ?? rides[0];
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const query = window.matchMedia("(min-width: 900px)");
+    const sync = () => setWide(query.matches);
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
+  // Each step change moves focus to the panel title and says the result: the button that had focus
+  // leaves the screen with the step, and the end of the search was silent.
+  const screen = useRef<HTMLDivElement>(null);
+  const [said, setSaid] = useState("");
+  const firstStep = useRef(true);
+  useEffect(() => {
+    if (firstStep.current) {
+      firstStep.current = false;
+      return;
+    }
+    const heading = screen.current?.querySelector<HTMLElement>("h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }, [step]);
 
   // The options load for a moment after the destination is set: the Skeleton keeps the rows' size.
   useEffect(() => {
@@ -91,13 +121,19 @@ export function RideRequestBlock() {
   // Searching ends with a driver, or with none for the kind of car that has none nearby.
   useEffect(() => {
     if (step !== "searching") return;
-    const timer = window.setTimeout(() => setStep(ride.noDrivers ? "none" : "driver"), 1600);
+    // The result opens at the middle height: at the lowest one, the way out (or the plate) was below the edge.
+    const timer = window.setTimeout(() => {
+      setStep(ride.noDrivers ? "none" : "driver");
+      setDetent("medium");
+      setSaid(ride.noDrivers ? `No ${ride.name} cars nearby. Try ${fastestRide.name} or wait a few minutes.` : `Marta arrives in ${ride.eta} min, gray hatchback RFY 2C35`);
+    }, 1600);
     return () => window.clearTimeout(timer);
   }, [step, ride.noDrivers]);
 
   const go = (next: Step, height: DrawerDetent = "medium") => {
     setStep(next);
     setDetent(height);
+    if (next !== "none" && next !== "driver") setSaid("");
   };
   const matches = places.filter((place) => `${place.name} ${place.address}`.toLowerCase().includes(query.trim().toLowerCase()));
   const title = {
@@ -105,22 +141,33 @@ export function RideRequestBlock() {
     options: "Choose a ride",
     pickup: "Confirm pickup",
     searching: "Finding a driver",
-    none: "No drivers nearby",
+    none: `No ${ride.name} nearby`,
     driver: "Your driver is on the way",
   }[step];
 
   const footer =
     step === "options" ? (
-      <Button block disabled={loading} onClick={() => go("pickup")}>
+      <Button block variant="primary" disabled={loading} onClick={() => go("pickup")}>
         Choose {ride.name}
       </Button>
     ) : step === "pickup" ? (
-      <Button block onClick={() => go("searching", "peek")}>
+      <Button block variant="primary" onClick={() => go("searching", "peek")}>
         Confirm pickup
       </Button>
     ) : step === "searching" ? (
       <Button block variant="secondary" onClick={() => go("options")}>
         Cancel search
+      </Button>
+    ) : step === "none" ? (
+      <Button
+        block
+        variant="primary"
+        onClick={() => {
+          setRideId(fastest);
+          go("options");
+        }}
+      >
+        Try {fastestRide.name}
       </Button>
     ) : step === "driver" ? (
       <Button block variant="secondary" onClick={() => go("where")}>
@@ -129,22 +176,28 @@ export function RideRequestBlock() {
     ) : undefined;
 
   return (
-    <div className={styles.screen}>
-      <MapDrawing label={destination ? `Map: pickup at ${PICKUP}, destination ${destination.address}` : `Map: pickup at ${PICKUP}`} route={Boolean(destination) && step !== "where"} />
+    <div ref={screen} className={styles.screen} data-wide={wide || undefined}>
+      <MapDrawing
+        label={destination ? `Map: pickup at ${PICKUP}, destination ${destination.address}, 3 cars nearby` : `Map: pickup at ${PICKUP}, 3 cars nearby`}
+        place={step !== "where" ? destination : null}
+        wide={wide}
+      />
       <Drawer
         open
         onOpenChange={() => {}}
-        side="bottom"
+        side={wide ? "left" : "bottom"}
+        width={wide ? 400 : undefined}
         modal={false}
         hideClose
         title={title}
-        detents={["peek", "medium", "large"]}
+        detents={wide ? undefined : ["peek", "medium", "large"]}
         detent={detent}
         onDetentChange={setDetent}
         dismissible={false}
         footer={footer}
       >
-        {step !== "where" && step !== "driver" && (
+        <p className={styles.said} role="status">{said}</p>
+        {step !== "where" && step !== "driver" && step !== "searching" && (
           <Button size="sm" variant="ghost" className={styles.back} onClick={() => go(step === "options" ? "where" : "options")}>
             Back
           </Button>
@@ -170,7 +223,7 @@ export function RideRequestBlock() {
                 </li>
               ))}
             </ul>
-            {matches.length === 0 && <p className={styles.muted}>No place matches “{query}”.</p>}
+            <p className={styles.muted} role="status">{matches.length === 0 ? `No place matches “${query}”.` : ""}</p>
           </div>
         )}
 
@@ -188,7 +241,8 @@ export function RideRequestBlock() {
                   key={item.id}
                   value={item.id}
                   title={item.name}
-                  description={`${item.seats} seats · ${item.eta} min away`}
+                  // A kind with no car nearby says so in the list, instead of promising a car minutes away.
+                  description={item.noDrivers ? `${item.seats} seats · no cars right now` : `${item.seats} seats · ${item.eta} min away`}
                   meta={
                     <span className={styles.meta}>
                       {item.id === fastest && <Badge tone="success">Fastest</Badge>}
@@ -204,7 +258,7 @@ export function RideRequestBlock() {
           <KeyValueList
             items={[
               { id: "from", label: "Pickup", value: PICKUP, hint: "Wait at the main entrance" },
-              { id: "to", label: "Destination", value: destination?.address },
+              { id: "to", label: "Destination", value: destination ? `${destination.name} · ${destination.address}` : undefined },
               { id: "ride", label: "Ride", value: `${ride.name} · ${money.format(ride.price)}` },
             ]}
           />
@@ -218,22 +272,8 @@ export function RideRequestBlock() {
         )}
 
         {step === "none" && (
-          <Callout
-            tone="warn"
-            title={`No ${ride.name} cars nearby`}
-            action={
-              <Button
-                size="sm"
-                onClick={() => {
-                  setRideId(fastest);
-                  go("options");
-                }}
-              >
-                Try {fastestRide.name}
-              </Button>
-            }
-          >
-            Try another kind of car or wait a few minutes.
+          <Callout tone="warn" title={`No ${ride.name} cars nearby`}>
+            Try {fastestRide.name} or wait a few minutes.
           </Callout>
         )}
 

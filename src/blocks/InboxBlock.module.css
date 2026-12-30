@@ -10,11 +10,14 @@
 }
 .inbox {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   min-width: 0;
 }
+/* Tema de fonte larga não cabe título e selo numa linha a 320 px: o selo desce em vez de alargar a página. */
 .inboxHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);

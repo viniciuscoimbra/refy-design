@@ -230,10 +230,17 @@ export function Table<Row>({
   // o contêiner só entra na ordem de foco quando a tabela é mais larga que ele.
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
+  const [clipped, setClipped] = useState(false);
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
-    const measure = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
+    // Tabela só para leitor de tela (recorte de 1 px) "rola" sem ninguém ver. Sem tabindex o Chrome ainda põe
+    // um contêiner que rola no Tab, com foco invisível; por isso, recortada, ela deixa de rolar.
+    const measure = () => {
+      const hidden = el.clientWidth <= 1 || el.getBoundingClientRect().width <= 1;
+      setClipped(hidden);
+      setScrolls(!hidden && el.scrollWidth > el.clientWidth + 1);
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -359,6 +366,7 @@ export function Table<Row>({
       <div
         ref={scrollerRef}
         className={styles.scroller}
+        data-clipped={clipped || undefined}
         aria-busy={loading || undefined}
         tabIndex={scrolls ? 0 : undefined}
         role={scrolls ? "region" : undefined}

@@ -134,7 +134,9 @@ for (const mode of ['light']) for (const font of ['humanist', 'plex', 'studio'])
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => innerWidth)).toBe(width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      const overflow = await scheduler.evaluate(el => { const box = el.getBoundingClientRect(); return [...el.querySelectorAll<HTMLElement>('button,fieldset,aside')].filter(node => { const r = node.getBoundingClientRect(); return r.width > 0 && (r.left < box.left - 1 || r.right > box.right + 1 || node.scrollWidth > node.clientWidth + 2); }).map(el => el.textContent); });
+      const overflow = await scheduler.evaluate(el => { const box = el.getBoundingClientRect(); return [...el.querySelectorAll<HTMLElement>('button,fieldset,aside')].filter(node => { const r = node.getBoundingClientRect(); return r.width > 0 && (r.left < box.left - 1 || r.right > box.right + 1 || (node.textContent ?? '').trim() !== '' && node.scrollWidth > node.clientWidth + 2); }).map(el => el.textContent); });
+      // Seta só com ícone não tem texto para cortar: no toque, a área de 44 px (::after) passa da seta de
+      // 30 px e conta no scrollWidth sem esconder nada.
       expect(overflow).toEqual([]);
     }
     const slot = scheduler.getByRole('button', { name: '08:00', exact: true });
@@ -145,7 +147,8 @@ for (const mode of ['light']) for (const font of ['humanist', 'plex', 'studio'])
     await expect(scheduler.locator('aside')).toContainText('11h');
     await scheduler.getByRole('radio', { name: /23/ }).tap();
     await expect(slot).toHaveAttribute('aria-pressed', 'true');
-    await scheduler.getByRole('gridcell', { name: '25', exact: true }).tap();
+    // O dia tem a data por extenso no nome ("Saturday, July 25, 2026"; com horários, a contagem antes).
+    await scheduler.getByRole('gridcell', { name: /July 25, 2026/ }).tap();
     await expect(scheduler.getByRole('radio', { name: /25/ })).toBeChecked();
     await scheduler.getByRole('button', { name: '12:00', exact: true }).tap();
     await expect(scheduler.locator('aside')).toContainText('12h');

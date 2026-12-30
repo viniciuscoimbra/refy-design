@@ -26,6 +26,7 @@ How to use:
 - While the action runs, set `loading` (or `status="loading"`): the button shows progress and ignores new clicks. Use `status="success"` or `"error"` to show the result in the button itself.
 - Use `block` in narrow columns and on mobile, where the button takes the full width.
 - For a text link such as "See all" at the end of a header, use `variant="link"` with `href`.
+- Stacked `variant="link"` buttons need at least 16 px between them: on a phone each link answers 13 px above and below its text, and a smaller gap hands part of one link's taps to the next.
 
 Choose something else:
 
@@ -440,6 +441,7 @@ How to use:
 - Use `removable` with `onRemove` for a choice that can be taken out, and update your list in it. A click anywhere on the chip removes it, so name it with `aria-label`, such as "Remove Design".
 - When only one chip of the row can be on, put the row in `ChipGroup` with `mode="single"` and a `label`: the group gives the arrow keys and one Tab stop.
 - For a row of independent filters with a name, use `ChipGroup` with `mode="multiple"`. Give each chip a `value`.
+- Loose chips that wrap, outside a `ChipGroup`, need at least 14 px between lines (`row-gap`): on a phone each chip answers in 44 px, and a smaller gap hands part of one chip's taps to the one below. `ChipGroup` already gives that gap.
 
 Choose something else:
 
@@ -3763,7 +3765,7 @@ Choose something else:
 
 How to use:
 
-- Use it to see and rearrange a week of meetings, shifts or bookings: pass `events` with `start` and `end` and set the hours shown with `startHour` and `endHour`. Events that overlap share the day side by side.
+- Use it to see and rearrange a week of meetings, shifts or bookings: pass `events` with `start` and `end` and set the hours shown with `startHour` and `endHour`. Events that overlap cascade: each one sits a little to the right of the one before, so every title stays in view.
 - Moving needs `onEventChange`: drag an event to another day or hour, or drag its bottom edge to change the end, in steps of `step` minutes. Update `events` there; otherwise the event goes back. `locked` events can be opened but not moved.
 - `onEventSelect` opens an event on click or Enter, and `onSlotSelect` gets the hour of an empty cell that was clicked, to create an event there.
 - Pass `weekStart` to choose the week and `now` to fix the "now" line; without `now` it follows the device clock, and `null` hides it. Days and hours follow the page locale.

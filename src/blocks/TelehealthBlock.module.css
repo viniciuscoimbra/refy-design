@@ -82,7 +82,7 @@
   font-size: var(--text-lg);
 }
 .subtitle:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--primary));
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
   outline-offset: 2px;
 }
 .actions {
@@ -107,4 +107,17 @@
   .title {
     font-size: var(--text-h3);
   }
+}
+
+/* Before access is given the preview shows only initials: on a phone it is short, so Allow stays in view. */
+.preview {
+  --video-call-aspect-ratio-narrow: 4 / 3;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

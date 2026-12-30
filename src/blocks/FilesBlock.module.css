@@ -51,7 +51,14 @@
   color: var(--ink-3);
   font-size: var(--text-sm);
 }
-.notice:empty { display: none; }
+.noticeRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+.noticeRow:has(> .notice:empty) { display: block; block-size: 0; overflow: hidden; }
+/* A célula inteira da seleção marca a linha: a caixa sozinha era um alvo de 24 x 19 px. */
+.pick { min-block-size: 44px; min-inline-size: 44px; align-items: center; justify-content: center; margin-block: calc(-1 * var(--space-3)); }
+.nameText { display: grid; gap: 2px; min-width: 0; }
+.meta { color: var(--ink-3); font-size: var(--text-xs); font-weight: var(--weight-regular, 400); }
+.folders summary { cursor: pointer; min-block-size: 44px; display: flex; align-items: center; padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-default); color: var(--ink-1); font-weight: var(--weight-semi); }
+.folders[open] summary { margin-block-end: var(--space-2); }
 .table {
   min-width: 0;
   border-radius: var(--radius-default);

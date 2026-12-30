@@ -140,12 +140,29 @@ export function TableOfContents({
       sections.forEach((s) => observer.observe(s));
     }
     connect();
+    // At the very top the first section is the current one, and at the very end the last: a short last
+    // section never reaches the reading line, so clicking it marked the one before, and the mark stayed
+    // put when the page went back to the top.
+    const scroller = root ?? document.scrollingElement ?? document.documentElement;
+    const target: Element | Window = root ?? window;
+    function edges() {
+      const { scrollTop, scrollHeight, clientHeight } = scroller;
+      if (scrollHeight <= clientHeight + 1) return;
+      const id = scrollTop <= 1 ? sections[0].id : scrollTop + clientHeight >= scrollHeight - 2 ? sections[sections.length - 1].id : null;
+      if (!id) return;
+      setInternal((prev) => {
+        if (prev !== id) changeRef.current?.(id);
+        return id;
+      });
+    }
+    target.addEventListener("scroll", edges, { passive: true });
     const resize = new ResizeObserver(connect);
     if (root) resize.observe(root);
     window.addEventListener("resize", connect);
     return () => {
       observer.disconnect();
       resize.disconnect();
+      target.removeEventListener("scroll", edges);
       window.removeEventListener("resize", connect);
     };
   }, [ids, controlled, scrollSpy, rootMargin, root]);

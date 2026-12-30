@@ -117,3 +117,24 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.scrollHint {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+/* No celular, uma sombra na borda direita diz que há colunas além da tela. */
+.gridFrame {
+  position: relative;
+  min-width: 0;
+}
+.gridFrame[data-narrow]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 24px;
+  pointer-events: none;
+  background: linear-gradient(to left, color-mix(in srgb, var(--ink-1) 12%, transparent), transparent);
+  border-start-end-radius: var(--radius-default);
+  border-end-end-radius: var(--radius-default);
+}

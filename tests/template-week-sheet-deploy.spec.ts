@@ -69,49 +69,55 @@ async function phoneProblems(frame: FrameLocator) {
 // ---------------------------------------------------------------- week-01
 
 // interação: WeekCalendar
-test("week-01: semana no idioma da página, anterior e próxima, Hoje, filtros e eventos sobrepostos lado a lado", async ({ page }) => {
+test("week-01: três dias no idioma da página, anteriores e próximos, Hoje, filtros e eventos sobrepostos em cascata", async ({ page }) => {
   test.setTimeout(90000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  // A prévia do Storybook tem 1042 px: abaixo de 1280 px a grade mostra três dias a partir de hoje.
+  // A semana inteira, a 1440 px, fica nas fotos da crítica e no teste do componente.
   const { frame } = await openTemplate(page, "week-01");
   await expect(frame.getByRole("heading", { level: 1, name: "Janeiro de 2027" })).toBeVisible();
-  const range = frame.getByText("11 de jan. – 17 de jan.", { exact: true });
+  const range = frame.getByText("13 de jan. – 15 de jan.", { exact: true });
   await expect(range).toBeVisible();
   const week = frame.getByRole("navigation", { name: "Week" });
   const today = week.getByRole("button", { name: "Today" });
   await expect(today).toBeDisabled();
 
-  // Interview e Planning se sobrepõem na quarta: ficam lado a lado, sem cobrir um ao outro.
+  // Interview e Planning se sobrepõem na quarta: em cascata, o segundo recua e o título do primeiro fica à vista.
   const calendar = frame.getByRole("group", { name: "Week calendar" });
   const interview = await calendar.getByRole("button", { name: /^Interview\b/ }).boundingBox();
   const planning = await calendar.getByRole("button", { name: /^Planning\b/ }).boundingBox();
   expect(interview!.y + interview!.height).toBeGreaterThan(planning!.y);
-  expect(interview!.x + interview!.width).toBeLessThanOrEqual(planning!.x + 1);
+  expect(planning!.x - interview!.x).toBeGreaterThanOrEqual(20);
+  expect(planning!.y).toBeGreaterThan(interview!.y + 20);
+  expect(planning!.width).toBeGreaterThan(100);
+  // Sem rolagem de lado: os três dias cabem.
+  expect(await calendar.evaluate((el) => [...el.querySelectorAll("*")].some((n) => n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).overflowX === "auto"))).toBe(false);
 
-  // Próxima semana e de volta.
-  await week.getByRole("button", { name: "Next week" }).click();
-  await expect(frame.getByText("18 de jan. – 24 de jan.", { exact: true })).toBeVisible();
+  // Próximos dias e de volta; Hoje leva o foco às datas.
+  await week.getByRole("button", { name: "Next days" }).click();
+  await expect(frame.getByText("16 de jan. – 18 de jan.", { exact: true })).toBeVisible();
   await expect(today).toBeEnabled();
-  await week.getByRole("button", { name: "Previous week" }).click();
-  await week.getByRole("button", { name: "Previous week" }).click();
-  await expect(frame.getByText("4 de jan. – 10 de jan.", { exact: true })).toBeVisible();
+  await week.getByRole("button", { name: "Previous days" }).click();
+  await week.getByRole("button", { name: "Previous days" }).click();
+  await expect(frame.getByText("10 de jan. – 12 de jan.", { exact: true })).toBeVisible();
   await today.click();
   await expect(range).toBeVisible();
   await expect(today).toBeDisabled();
+  await expect(range).toBeFocused();
 
   // Desmarcar um calendário esconde os eventos dele.
   const filters = frame.getByRole("complementary", { name: "Calendars" });
   const personal = filters.getByRole("checkbox", { name: "Personal" });
-  await expect(calendar.getByRole("button", { name: /^Gym\b/ })).toHaveCount(1);
+  await expect(calendar.getByRole("button", { name: /^Dentist\b/ })).toHaveCount(1);
   // Pelo teclado: Espaço no checkbox em foco.
   await personal.focus();
   await page.keyboard.press(" ");
   await expect(personal).not.toBeChecked();
-  await expect(calendar.getByRole("button", { name: /^Gym\b/ })).toHaveCount(0);
-  await expect(calendar.getByRole("button", { name: /^Lunch with Ana\b/ })).toHaveCount(0);
+  await expect(calendar.getByRole("button", { name: /^Dentist\b/ })).toHaveCount(0);
   await filters.getByText("Personal", { exact: true }).click();
   await expect(personal).toBeChecked();
-  await expect(calendar.getByRole("button", { name: /^Gym\b/ })).toHaveCount(1);
+  await expect(calendar.getByRole("button", { name: /^Dentist\b/ })).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
@@ -120,16 +126,16 @@ test("week-01: teclado move um evento, o travado não sai do lugar e clicar num 
   test.setTimeout(90000);
   const { frame } = await openTemplate(page, "week-01");
   const calendar = frame.getByRole("group", { name: "Week calendar" });
-  const gym = calendar.getByRole("button", { name: /^Gym\b/ });
-  await expect(gym).toHaveAccessibleName(/18:00 – 19:00/);
-  await gym.focus();
+  const dentist = calendar.getByRole("button", { name: /^Dentist\b/ });
+  await expect(dentist).toHaveAccessibleName(/16:00 – 17:00/);
+  await dentist.focus();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(gym).toHaveAccessibleName(/18:15 – 19:15/);
+  await expect(dentist).toHaveAccessibleName(/16:15 – 17:15/);
   // A mudança fica na semana: ir e voltar não desfaz.
-  await frame.getByRole("button", { name: "Next week" }).click();
+  await frame.getByRole("button", { name: "Next days" }).click();
   await frame.getByRole("button", { name: "Today" }).click();
-  await expect(calendar.getByRole("button", { name: /^Gym\b/ })).toHaveAccessibleName(/18:15 – 19:15/);
+  await expect(calendar.getByRole("button", { name: /^Dentist\b/ })).toHaveAccessibleName(/16:15 – 17:15/);
 
   const release = calendar.getByRole("button", { name: /^Release\b/ });
   await expect(release).toHaveAccessibleName(/travado/);
@@ -139,19 +145,20 @@ test("week-01: teclado move um evento, o travado não sai do lugar e clicar num 
   await expect(release).toHaveAccessibleName(/15:00 – 17:00/);
   await expect(frame.getByRole("status").filter({ hasText: /^Release, / })).toBeVisible();
 
-  // Segunda às 8h está livre: clicar cria "New event" e a região de status diz qual.
+  // Quarta (hoje) às 8h está livre: clicar cria "New event" e a região de status diz qual.
   await calendar.getByRole("grid", { name: "Horários" }).getByRole("gridcell").first().click();
   await expect(calendar.getByRole("button", { name: /^New event\b/ })).toHaveCount(1);
-  await expect(frame.getByRole("status").filter({ hasText: /^New event, segunda-feira/ })).toBeVisible();
+  await expect(frame.getByRole("status").filter({ hasText: /^New event, quarta-feira/ })).toBeVisible();
 });
 
-test("week-01 cabe em 375 px: sem rolagem lateral nem texto cortado; os filtros somem", async ({ page }) => {
+test("week-01 cabe em 375 px: sem rolagem lateral nem texto cortado; os filtros dobram num botão", async ({ page }) => {
   test.setTimeout(90000);
   const { block, frame } = await openTemplate(page, "week-01");
   await toPhone(page, block);
   await expect(frame.getByRole("complementary", { name: "Calendars" })).toBeHidden();
+  await expect(frame.getByText("Calendars · 3 of 3")).toBeVisible();
   await expect.poll(() => phoneProblems(frame)).toEqual({ overflow: 0, cut: [] });
-  await expect(frame.getByRole("button", { name: "Next week" })).toBeVisible();
+  await expect(frame.getByRole("button", { name: "Next day" })).toBeVisible();
 });
 
 for (const mode of ["light", "dark"] as const) {

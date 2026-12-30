@@ -12,8 +12,14 @@
   gap: var(--space-8);
   align-items: start;
 }
-.matrix { display: grid; gap: var(--space-6); min-width: 0; }
-.aside { position: sticky; top: var(--space-6); display: grid; gap: var(--space-4); min-width: 0; }
+.matrix { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); min-width: 0; }
+.aside { position: sticky; top: var(--space-6); display: grid; gap: var(--space-4); min-width: 0; grid-column: 2; grid-row: 1 / span 2; }
+/* A lista vem depois do detalhe no DOM: no celular o detalhe abre logo abaixo da matriz (antes ficava 1479 px abaixo,
+   depois das sete ideias); no computador a lista volta para baixo da matriz e o detalhe segue fixo ao lado. */
+.picked { grid-column: 1; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.over { margin: 0; color: var(--critical-ink, var(--critical)); font-size: var(--text-sm); font-weight: var(--weight-semi); }
+.over:empty { margin-block-end: calc(-1 * var(--space-6)); }
 .detail {
   display: grid;
   gap: var(--space-4);
@@ -49,5 +55,6 @@
 @media (max-width: 900px) {
   .page { padding: var(--space-5) var(--page-margin-phone, var(--space-4)); }
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .aside { position: static; }
+  .aside { position: static; grid-column: auto; grid-row: auto; }
+  .picked { grid-column: auto; }
 }

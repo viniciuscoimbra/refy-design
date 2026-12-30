@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, Button, DataGrid, Input, useCurrency, useLocale } from "../index";
 import type { DataGridColumn } from "../index";
 import styles from "./SpreadsheetBlock.module.css";
@@ -25,9 +25,11 @@ const start: Order[] = [
   { id: "o6", item: "Whiteboard", supplier: "Lume Design", price: 310, quantity: 2, stage: "draft", arrives: null, paid: false },
 ];
 
-const columnsIn = (currency: string): DataGridColumn<Order>[] => [
-  { key: "item", header: "Item", required: true, width: 200 },
-  { key: "supplier", header: "Supplier", width: 150 },
+// On a phone the first two columns are narrower, so the price column shows its edge past the frame:
+// at full width the supplier column ended exactly at the screen edge and nothing looked cut.
+const columnsIn = (currency: string, narrow: boolean): DataGridColumn<Order>[] => [
+  { key: "item", header: "Item", required: true, width: narrow ? 150 : 200 },
+  { key: "supplier", header: "Supplier", width: narrow ? 120 : 150 },
   {
     key: "price",
     header: "Unit price",
@@ -70,7 +72,16 @@ const searchIcon = (
 export function SpreadsheetBlock() {
   const locale = useLocale();
   const currency = useCurrency();
-  const columns = useMemo(() => columnsIn(currency), [currency]);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const query = window.matchMedia("(max-width: 640px)");
+    const sync = () => setNarrow(query.matches);
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
+  const columns = useMemo(() => columnsIn(currency, narrow), [currency, narrow]);
   const [rows, setRows] = useState(start);
   const [query, setQuery] = useState("");
   const [note, setNote] = useState("");
@@ -117,6 +128,9 @@ export function SpreadsheetBlock() {
 
       <main className={styles.main}>
         {shown.length ? (
+          <>
+          {narrow && <p className={styles.scrollHint}>Swipe the table sideways for price, quantity, status and paid.</p>}
+          <div className={styles.gridFrame} data-narrow={narrow || undefined}>
           <DataGrid
             label="Office purchases"
             columns={columns}
@@ -129,6 +143,8 @@ export function SpreadsheetBlock() {
               setRows((list) => list.map((row) => changed.get(row.id) ?? row));
             }}
           />
+          </div>
+          </>
         ) : (
           <p className={styles.empty}>No rows match the filter.</p>
         )}

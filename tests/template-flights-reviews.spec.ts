@@ -51,9 +51,9 @@ test("flight-search-01: Melhores, Mais baratos e a ordem do Select põem um voo 
   // Melhores: tarifa + 1 real por minuto + 80 por parada. Na quarta, 10/02, o voo das 13:25 ganha.
   await expect(quick.getByRole("radio", { name: "Best" })).toBeChecked();
   expect((await flightOrder(frame))[0]).toBe("f3");
-  await expect(frame.locator('[data-flight="f3"]').getByText("Best", { exact: true })).toBeVisible();
-  await expect(frame.locator('[data-flight="f2"]').getByText("Cheapest", { exact: true })).toBeVisible();
-  await expect(frame.locator('[data-flight="f4"]').getByText("Fastest", { exact: true })).toBeVisible();
+  await expect(frame.locator('[data-flight="f3"]').getByText("Best option", { exact: true })).toBeVisible();
+  await expect(frame.locator('[data-flight="f2"]').getByText("Cheapest fare", { exact: true })).toBeVisible();
+  await expect(frame.locator('[data-flight="f4"]').getByText("Fastest flight", { exact: true })).toBeVisible();
 
   await quick.getByRole("radio", { name: "Cheapest" }).click();
   await expect(sort).toHaveValue("price");
@@ -139,9 +139,23 @@ test("flight-search-01: o dia escolhido no calendário muda as tarifas, e o grá
   await expect(priceOf(frame, "f3")).toHaveText(/R\$\s500/);
   await expect(frame.getByRole("button", { name: /^Fly on/ })).toHaveCount(0);
 
-  await frame.locator('[data-flight="f4"]').getByRole("button", { name: "Pick flight" }).click();
-  await expect(frame.getByRole("status").filter({ hasText: "Picked: Halden Air" })).toContainText(/R\$\s610/);
-  await expect(frame.locator('[data-flight="f4"]').getByRole("button", { name: "Picked" })).toBeVisible();
+  // O nome do botão leva o voo; escolher mantém o foco nele e mostra a barra para seguir.
+  const pick = frame.locator('[data-flight="f4"] button[aria-pressed]');
+  await expect(pick).toHaveAccessibleName(/^Pick flight Halden Air, .*R\$\s610$/);
+  await pick.focus();
+  await page.keyboard.press("Enter");
+  await expect(pick).toHaveAttribute("aria-pressed", "true");
+  // O nome começa pelo texto visível também depois da escolha.
+  await expect(pick).toHaveAccessibleName(/^Picked Halden Air, /);
+  await expect(pick).toBeFocused();
+  await expect(frame.getByRole("status").filter({ hasText: "Halden Air" })).toContainText(/R\$\s610/);
+  // A resposta do Continuar aparece na própria barra, que fica na tela, e o foco fica no botão.
+  const go = frame.getByRole("button", { name: "Continue" });
+  await go.focus();
+  await page.keyboard.press("Enter");
+  const next = frame.getByRole("status").filter({ hasText: "Next: passenger details" });
+  await expect(next).toBeVisible();
+  await expect(frame.getByRole("button", { name: "Change flight" })).toBeFocused();
 });
 
 // interação: FilterBar, Select, EmptyState
@@ -153,17 +167,21 @@ test("reviews-01: média e total fixos, filtros por estrela e compra verificada,
   await expect(frame.getByText("3,5", { exact: true })).toBeVisible();
   await expect(frame.getByText("Average of 10 reviews")).toBeVisible();
   await expect(frame.getByRole("heading", { name: "10 reviews" })).toBeVisible();
-  // Sem barras por estrela: só a média e o total.
-  await expect(frame.getByRole("progressbar")).toHaveCount(0);
+  // Barras por estrela com a contagem: 3, 3, 1, 2 e 1.
+  const stars = frame.getByRole("list", { name: "Reviews by star" });
+  await expect(stars.getByRole("button", { name: /^5 stars ?3 reviews$/ })).toBeVisible();
+  await expect(stars.getByRole("button", { name: /^3 stars ?1 review$/ })).toBeVisible();
 
   expect((await reviewOrder(frame))[0]).toBe("r1");
   await frame.getByRole("combobox", { name: "Sort by" }).selectOption("helpful");
   expect(await reviewOrder(frame)).toEqual(["r2", "r6", "r7", "r4", "r3", "r5", "r10", "r1", "r8", "r9"]);
 
+  await expect(frame.getByRole("status").filter({ hasText: "Sorted by most helpful." })).toHaveCount(1);
   const bar = frame.getByRole("group", { name: "Filter reviews" });
-  await bar.getByRole("button", { name: "5 stars" }).click();
+  await stars.getByRole("button", { name: /^5 stars/ }).click();
+  await expect(stars.getByRole("button", { name: /^5 stars/ })).toHaveAttribute("aria-pressed", "true");
   await expect(frame.getByRole("heading", { name: "3 of 10 reviews" })).toBeVisible();
-  await bar.getByRole("button", { name: "2 stars" }).click();
+  await stars.getByRole("button", { name: /^2 stars/ }).click();
   await expect(frame.getByRole("heading", { name: "5 of 10 reviews" })).toBeVisible();
   await bar.getByRole("button", { name: "Verified purchase" }).click();
   await expect(frame.getByRole("heading", { name: "4 of 10 reviews" })).toBeVisible();
@@ -171,9 +189,9 @@ test("reviews-01: média e total fixos, filtros por estrela e compra verificada,
   // A média e o total do topo não mudam com o filtro.
   await expect(frame.getByText("Average of 10 reviews")).toBeVisible();
 
-  await bar.getByRole("button", { name: "5 stars" }).click();
-  await bar.getByRole("button", { name: "2 stars" }).click();
-  await bar.getByRole("button", { name: "1 star" }).click();
+  await stars.getByRole("button", { name: /^5 stars/ }).click();
+  await stars.getByRole("button", { name: /^2 stars/ }).click();
+  await stars.getByRole("button", { name: /^1 star/ }).click();
   await expect(frame.getByRole("heading", { name: "0 of 10 reviews" })).toBeVisible();
   await expect(frame.getByText("No reviews match these filters")).toBeVisible();
   await frame.getByRole("button", { name: "Clear filters" }).click();
@@ -194,7 +212,7 @@ for (const mode of ["light", "dark"] as const) {
         await expect(frame.getByRole("dialog", { name: "Departure date" })).toBeVisible();
         expect(await axeViolations(inner), "calendário aberto").toEqual([]);
       } else {
-        await frame.getByRole("group", { name: "Filter reviews" }).getByRole("button", { name: "1 star" }).click();
+        await frame.getByRole("list", { name: "Reviews by star" }).getByRole("button", { name: /^1 star/ }).click();
         await frame.getByRole("group", { name: "Filter reviews" }).getByRole("button", { name: "Verified purchase" }).click();
         await expect(frame.getByText("No reviews match these filters")).toBeVisible();
         expect(await axeViolations(inner), "estado vazio").toEqual([]);

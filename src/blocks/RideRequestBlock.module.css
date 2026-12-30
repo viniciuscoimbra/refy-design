@@ -142,3 +142,17 @@
   display: grid;
   gap: 2px;
 }
+/* Resultado de cada etapa para o leitor de tela; o painel já mostra o mesmo texto. */
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Em tela larga (900 px ou mais) o painel fica à esquerda e o mapa ocupa só o que sobra ao lado dele. */
+.screen[data-wide] .map {
+  inset-inline-start: 400px;
+  width: calc(100% - 400px);
+}

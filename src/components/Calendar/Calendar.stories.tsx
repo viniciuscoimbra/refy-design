@@ -92,6 +92,12 @@ export const MinLimit: Story = {
   args: { mode: "single", min: new Date() },
 };
 
+/** Minimum two days ahead, as in a booking: the calendar opens on the first day that can be picked. */
+export const MinAhead: Story = {
+  name: "Minimum two days ahead",
+  args: { mode: "single", min: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 2) },
+};
+
 /** Week starting on Monday. */
 export const WeekStartsMonday: Story = {
   name: "Week starts Monday",

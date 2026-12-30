@@ -224,6 +224,10 @@
     "name": "DeliveryBlock",
     "props": {}
   },
+  "delivery-home-01": {
+    "name": "DeliveryHomeBlock",
+    "props": {}
+  },
   "order-rating-01": {
     "name": "OrderRatingBlock",
     "props": {}
@@ -304,6 +308,10 @@
     "name": "NotificationsBlock",
     "props": {}
   },
+  "stories-01": {
+    "name": "StoriesBlock",
+    "props": {}
+  },
   "week-01": {
     "name": "WeekBlock",
     "props": {}
@@ -356,6 +364,10 @@
     "name": "WorkoutBlock",
     "props": {}
   },
+  "challenge-01": {
+    "name": "ChallengeBlock",
+    "props": {}
+  },
   "activity-01": {
     "name": "ActivityBlock",
     "props": {}
@@ -378,6 +390,22 @@
   },
   "video-lesson-01": {
     "name": "ClassroomBlock",
+    "props": {}
+  },
+  "streaming-home-01": {
+    "name": "StreamingHomeBlock",
+    "props": {}
+  },
+  "title-01": {
+    "name": "TitleDetailBlock",
+    "props": {}
+  },
+  "player-01": {
+    "name": "VideoPlayerBlock",
+    "props": {}
+  },
+  "profiles-01": {
+    "name": "ProfilePickerBlock",
     "props": {}
   },
   "inspiration-01": {

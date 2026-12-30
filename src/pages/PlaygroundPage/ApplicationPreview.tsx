@@ -678,9 +678,9 @@ export function ApplicationPreview({
                           title: status,
                           color:
                             status === "Concluído"
-                              ? "var(--success)"
+                              ? "var(--good)"
                               : status === "Em revisão"
-                                ? "var(--warn)"
+                                ? "var(--weak)"
                                 : status === "Em andamento"
                                   ? "var(--info)"
                                   : "var(--outline)",

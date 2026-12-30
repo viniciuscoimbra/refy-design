@@ -71,17 +71,17 @@
   border-top: var(--composer-divider-width, 1px) solid var(--line-soft);
   background: var(--surface);
 }
+/* The examples wrap instead of scrolling: in a strip with no scrollbar the last one slid under the
+   send button and looked covered. */
 .examples {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   flex: 1;
   gap: var(--space-2);
   min-width: 0;
-  overflow-x: auto;
   padding-block: 4px;
-  scrollbar-width: none;
 }
-.examples::-webkit-scrollbar { display: none; }
 .examples > span {
   flex: none;
   color: var(--ink-3);
@@ -122,8 +122,19 @@
   grid-column: 1 / -1;
 }
 @media (max-width: 620px) {
+  /* No celular os exemplos quebram em linhas acima do botão: numa faixa que rola, o primeiro cortava no
+     meio da palavra e o segundo ficava fora da tela, sem sinal de que havia mais. */
   .footer {
     align-items: flex-end;
+    flex-wrap: wrap;
+  }
+  .examples {
+    flex-basis: 100%;
+  }
+  .examples > button {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-inline-size: 100%;
   }
   .examples > span {
     display: none;

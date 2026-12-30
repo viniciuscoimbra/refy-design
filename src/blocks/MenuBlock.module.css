@@ -126,10 +126,20 @@
 }
 .dishes[data-cards] .dish {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto 1fr;
+  align-items: stretch;
   gap: var(--space-3);
   padding: 0;
   border: 0;
+}
+/* Cards in a row share the height, and the price sits at the foot of each, on one line across the row. */
+.dishes[data-cards] .dishText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.dishes[data-cards] .dishPrice {
+  margin-block-start: auto;
 }
 /* The add button floats on the photo, as in delivery apps, so the name and price get the card's width. */
 .media {

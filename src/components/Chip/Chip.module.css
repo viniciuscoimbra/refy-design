@@ -206,3 +206,26 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* With a finger, the chip answers in a 44 px tall area without changing how it looks (WCAG 2.5.5).
+   The label already cuts itself with an ellipsis, so the chip can stop clipping here and let the
+   invisible area reach past its edge. */
+@media (pointer: coarse) {
+  .chip {
+    position: relative;
+    overflow: visible;
+  }
+  /* Chips that wrap to a second line get 14 px between lines, so the 44 px areas meet without one
+     row taking the other's taps. */
+  .options {
+    row-gap: max(var(--space-2), 14px);
+  }
+  .chip::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    block-size: max(100%, 44px);
+    transform: translateY(-50%);
+  }
+}

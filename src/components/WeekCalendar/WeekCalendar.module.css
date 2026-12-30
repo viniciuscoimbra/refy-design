@@ -163,8 +163,11 @@
   --wc-tone-soft: var(--primary-soft, var(--surface-2));
   position: absolute;
   top: calc(var(--wc-top) * var(--wc-hour) + 1px);
-  left: calc((var(--wc-day) + var(--wc-column) / var(--wc-columns)) * 100% / var(--wc-days) + 2px);
-  width: calc(100% / var(--wc-days) / var(--wc-columns) - 4px);
+  /* Eventos na mesma hora em cascata, como nas agendas de celular: cada um recua 24 px e ocupa o resto
+     do dia, com o seguinte por cima e um contorno da cor do fundo. Lado a lado em colunas iguais, duas
+     reuniões ficavam com 75 px a 1440 px e cortavam título e hora. */
+  left: calc(var(--wc-day) * 100% / var(--wc-days) + var(--wc-column) * 24px + 2px);
+  width: calc(100% / var(--wc-days) - (var(--wc-columns) - 1) * 24px - 4px);
   height: calc(var(--wc-height) * var(--wc-hour) - 2px);
   min-height: 24px;
   display: flex;
@@ -173,6 +176,7 @@
   gap: 1px;
   padding: 2px var(--space-2) 2px calc(var(--space-2) + 2px);
   overflow: hidden;
+  container: wc-event / inline-size;
   border: 0;
   border-inline-start: 3px solid var(--wc-tone);
   border-radius: var(--week-calendar-event-radius, var(--radius-sm));
@@ -216,9 +220,17 @@
 }
 
 .title {
+  /* Até duas linhas, quebrando só entre palavras. */
+  display: -webkit-box;
   max-width: 100%;
   overflow: hidden;
   font-weight: var(--weight-semi);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.short .title {
+  display: block;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -240,6 +252,27 @@
 }
 .short .detail {
   display: none;
+}
+/* Coluna estreita (celular, eventos em cascata): a hora quebra entre palavras em vez de sair cortada
+   em "9:00 – 9:3…", e o evento curto mostra só o título. O nome acessível do botão leva a hora. */
+@container wc-event (max-width: 150px) {
+  .time {
+    text-overflow: clip;
+    white-space: normal;
+  }
+  /* Fora da vista, mas no nome do botão: display none tirava a hora do que o leitor de tela lê. */
+  .short .time {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* Evento em cascata: contorno da cor do fundo separa a borda de quem fica por baixo. */
+.split {
+  box-shadow: 0 0 0 1px var(--week-calendar-background, var(--surface));
 }
 
 .handle {
@@ -269,8 +302,8 @@
 }
 
 .now {
+  /* Sob os eventos (vem antes deles na camada): a linha riscava o título da reunião de agora. */
   position: absolute;
-  z-index: 4;
   top: calc(var(--wc-top) * var(--wc-hour));
   left: calc(var(--wc-day) * 100% / var(--wc-days));
   width: calc(100% / var(--wc-days));

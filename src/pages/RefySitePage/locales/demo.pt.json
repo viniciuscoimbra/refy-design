@@ -36,7 +36,13 @@
     "Who's staying": "Quem vai ficar",
     "Travelers": "Viajantes",
     "Ages 2 to 11": "De 2 a 11 anos",
-    "`Adults \u0001 · children \u0001 · infants \u0001 · pets \u0001": ["Adultos ", " · crianças ", " · bebês ", " · pets ", ""],
+    "`Adults \u0001 · children \u0001 · infants \u0001 · pets \u0001": [
+      "Adultos ",
+      " · crianças ",
+      " · bebês ",
+      " · pets ",
+      ""
+    ],
     "Default": "Padrão",
     "Up to 6 guests": "Até 6 hóspedes",
     "Adults and children only": "Só adultos e crianças",
@@ -71,9 +77,18 @@
     "Customer demo": "Demonstração para cliente",
     "Team calendar": "Calendário da equipe",
     "Drag an event, or focus it and use the arrow keys": "Arraste um evento, ou ponha o foco nele e use as setas",
-    "`Changed: \u0001": ["Alterado: ", ""],
-    "`Opened: \u0001": ["Aberto: ", ""],
-    "`New event at \u0001": ["Novo evento às ", ""],
+    "`Changed: \u0001": [
+      "Alterado: ",
+      ""
+    ],
+    "`Opened: \u0001": [
+      "Aberto: ",
+      ""
+    ],
+    "`New event at \u0001": [
+      "Novo evento às ",
+      ""
+    ],
     "Default": "Padrão",
     "Read only": "Somente leitura",
     "Work days, 30-minute steps": "Dias úteis, passos de 30 minutos",
@@ -155,23 +170,16 @@
     "Ask about the project": "Pergunte sobre o projeto",
     "Assistant": "Assistente",
     "Aurora project": "Projeto Aurora",
-    "Clara Dias. The review is set for Thursday.": "Clara Dias. A revisão está marcada para quinta.",
     "Client delivery": "Entrega ao cliente",
     "Content guide": "Guia de conteúdo",
     "Content guide review": "Revisão do Guia de conteúdo",
     "Deadlines": "Prazos",
-    "Delivery is still on November 12. The deadline has not changed.": "A entrega continua para 12 de novembro. Nada mudou no prazo.",
     "Delivery materials": "Materiais da entrega",
-    "Delivery on November 12. Two materials still in review.": "Entrega em 12 de novembro. Dois materiais ainda em revisão.",
     "Done": "Pronto",
     "In review · Bruno": "Em revisão · Bruno",
     "In review · Clara": "Em revisão · Clara",
     "Message sent.": "Mensagem enviada.",
     "Missing": "Falta",
-    "Noted. I left the request on the Content guide and told Clara.": "Anotado. Deixei o pedido no Guia de conteúdo e avisei a Clara.",
-    "Nov 10": "10 nov.",
-    "Nov 12": "12 nov.",
-    "Nov 7": "7 nov.",
     "Open conversation": "Abrir conversa",
     "Review checklist": "Checklist de revisão",
     "Sending cancelled. Draft kept.": "Envio cancelado. Rascunho preservado.",
@@ -182,7 +190,24 @@
     "Visual references": "Referências visuais",
     "Which materials still need review for the Aurora project delivery?": "Quais materiais faltam revisar para a entrega do Projeto Aurora?",
     "Who has the checklist?": "Quem está com o checklist?",
-    "You": "Você"
+    "You": "Você",
+    "The Review checklist has 12 items; 4 are left, all about accessibility. Clara reviews it on January 19.": "O Checklist de revisão tem 12 itens; faltam 4, todos de acessibilidade. A Clara revisa em 19 de janeiro.",
+    "The Content guide is with Bruno, in review. His review is due January 12.": "O Guia de conteúdo está com o Bruno, em revisão. A revisão dele vence em 12 de janeiro.",
+    "Delivery is still on January 22. The deadline has not changed.": "A entrega continua em 22 de janeiro. O prazo não mudou.",
+    "Bruno has the Content guide, Clara the Review checklist and Ana the client delivery.": "O Bruno está com o Guia de conteúdo, a Clara com o Checklist de revisão e a Ana com a entrega ao cliente.",
+    "I did not find that in the project. Ask about a material, a deadline or who owns it.": "Não achei isso no projeto. Pergunte sobre um material, um prazo ou quem cuida dele.",
+    "Jan 12": "12 de jan.",
+    "Jan 19": "19 de jan.",
+    "Jan 22": "22 de jan.",
+    "Delivery on January 22. Two materials still in review.": "Entrega em 22 de janeiro. Dois materiais ainda em revisão.",
+    "Clara Dias. She reviews it on January 19.": "Clara Dias. Ela revisa em 19 de janeiro.",
+    "Clara Dias. The review is set for Thursday.": "Clara Dias. A revisão está marcada para quinta.",
+    "Delivery is still on November 12. The deadline has not changed.": "A entrega continua para 12 de novembro. Nada mudou no prazo.",
+    "Delivery on November 12. Two materials still in review.": "Entrega em 12 de novembro. Dois materiais ainda em revisão.",
+    "Noted. I left the request on the Content guide and told Clara.": "Anotado. Deixei o pedido no Guia de conteúdo e avisei a Clara.",
+    "Nov 10": "10 nov.",
+    "Nov 12": "12 nov.",
+    "Nov 7": "7 nov."
   },
   "src/_demo/FoundationExamples.tsx": {
     "12 pages · updated today": "12 páginas · atualizado hoje",
@@ -765,7 +790,6 @@
     "Penthouse with terrace": "Cobertura com terraço",
     "Pets allowed": "Aceita pet",
     "Rent": "Alugar",
-    "Say what you are looking for in your own words. The list beside it changes with each answer.": "Diga o que procura do seu jeito. A lista ao lado muda a cada resposta.",
     "Searching homes…": "Procurando imóveis…",
     "Send request": "Enviar pedido",
     "Subway": "Metrô",
@@ -810,9 +834,71 @@
     "home": "imóvel",
     "homes": "imóveis",
     "option": "opção",
-    "options": "opções"
+    "options": "opções",
+    "Say what you are looking for in your own words. The homes found change with each answer.": "Diga o que você procura com as suas palavras. Os imóveis encontrados mudam a cada resposta.",
+    "`\u0001 \u0001, from \u0001": [
+      "",
+      " ",
+      ", a partir de ",
+      ""
+    ],
+    "No home yet": "Nenhum imóvel ainda",
+    "See the homes": "Ver os imóveis",
+    "`Remove \u0001": [
+      "Tirar ",
+      ""
+    ],
+    "`Removed: \u0001.": [
+      "Tirei: ",
+      "."
+    ],
+    "`\u0001 \u0001 \u0001.": [
+      "",
+      " ",
+      " ",
+      "."
+    ],
+    "`Remove from your list: \u0001": [
+      "Tirar da sua lista: ",
+      ""
+    ],
+    "`Save: \u0001": [
+      "Salvar: ",
+      ""
+    ],
+    "`\u0001/mo": [
+      "",
+      "/mês"
+    ],
+    "`Without “\u0001”. \u0001": [
+      "Sem “",
+      "”. ",
+      ""
+    ],
+    "`Saved to your list: \u0001.": [
+      "Salvo na sua lista: ",
+      "."
+    ],
+    "`Removed from your list: \u0001.": [
+      "Tirado da sua lista: ",
+      "."
+    ],
+    "Say what you are looking for in your own words. The list beside it changes with each answer.": "Diga o que procura do seu jeito. A lista ao lado muda a cada resposta."
   },
   "src/blocks/BentoBlock.tsx": {
+    "Asking rents and time to rent in six neighborhoods, updated each month.": "Aluguel pedido e tempo para alugar em seis bairros, atualizados todo mês.",
+    "`\u0001 in 12 months · \u0001 days to rent": [
+      "",
+      " em 12 meses · ",
+      " dias para alugar"
+    ],
+    "Median asking rent of two-bedroom homes listed on rental sites in Belo Horizonte in December 2026. Vacancy counts homes empty for 30 days or more. Updated December 28, 2026.": "Aluguel mediano pedido nos anúncios de dois quartos em sites de aluguel de Belo Horizonte em dezembro de 2026. A vacância conta imóveis vazios há 30 dias ou mais. Atualizado em 28 de dezembro de 2026.",
+    "Rent in Belo Horizonte, neighborhood by neighborhood": "Aluguel em Belo Horizonte, bairro a bairro",
+    "In 12 months": "Em 12 meses",
+    "Median rent": "Aluguel mediano",
+    "Neighborhood": "Bairro",
+    "Median rent of a two-bedroom home by neighborhood, December 2026": "Aluguel mediano de um apartamento de dois quartos por bairro, dezembro de 2026",
+    "Rent in each neighborhood": "Aluguel em cada bairro",
     "Median rent, last six years": "Aluguel mediano, últimos seis anos",
     "Median rent, last twelve months": "Aluguel mediano, últimos doze meses",
     "+1.8%": "+1,8%",
@@ -821,11 +907,8 @@
     "6.2": "6,2",
     "About this data": "Sobre estes dados",
     "Analysis": "Análise",
-    "Asking rents, vacancy and time to rent for every neighborhood, updated each month.": "Aluguel anunciado, vacância e tempo para alugar em cada bairro, atualizados todo mês.",
     "Days to rent": "Dias para alugar",
     "Days to rent, last six months": "Dias para alugar, últimos seis meses",
-    "Every number on this page is example data for the template. Connect your own source to show real values, and keep the period, the unit and the date next to each figure.": "Todos os números desta página são dados de exemplo do template. Ligue a sua fonte para mostrar valores reais e mantenha o período, a unidade e a data ao lado de cada número.",
-    "Example data": "Dados de exemplo",
     "Homes listed and empty for 30 days or more.": "Imóveis anunciados e vazios há 30 dias ou mais.",
     "How we measure": "Como medimos",
     "Main": "Principal",
@@ -842,17 +925,18 @@
     "Price per m², last six months": "Preço por m², últimos seis meses",
     "Rent Atlas": "Rent Atlas",
     "Rent in Belo Horizonte": "Aluguel em Belo Horizonte",
-    "Rent in Belo Horizonte, block by block": "Aluguel em Belo Horizonte, quadra a quadra",
     "See neighborhoods": "Ver bairros",
     "Vacancy": "Vacância",
     "Vacancy, last six months": "Vacância, últimos seis meses",
-    "Median rent, last twelve months": "Aluguel mediano, últimos doze meses",
-    "Median rent, last six years": "Aluguel mediano, últimos seis anos",
     "Why rents rose faster in the north zone": "Por que o aluguel subiu mais rápido na zona norte",
     "Year": "Ano",
     "days": "dias",
     "vs. last month": "em relação ao mês passado",
-    "vs. last year": "em relação ao ano passado"
+    "vs. last year": "em relação ao ano passado",
+    "Asking rents, vacancy and time to rent for every neighborhood, updated each month.": "Aluguel anunciado, vacância e tempo para alugar em cada bairro, atualizados todo mês.",
+    "Every number on this page is example data for the template. Connect your own source to show real values, and keep the period, the unit and the date next to each figure.": "Todos os números desta página são dados de exemplo do template. Ligue a sua fonte para mostrar valores reais e mantenha o período, a unidade e a data ao lado de cada número.",
+    "Example data": "Dados de exemplo",
+    "Rent in Belo Horizonte, block by block": "Aluguel em Belo Horizonte, quadra a quadra"
   },
   "src/blocks/ChartExplorer.tsx": {
     "Activity distribution": "Distribuição de atividade",
@@ -874,7 +958,6 @@
     "Library activity": "Atividade da biblioteca",
     "Line": "Linha",
     "Linear": "Linear",
-    "Lookups:": "Consultas:",
     "May": "Mai",
     "No data for this period.": "Sem dados para este período.",
     "Oct": "Out",
@@ -888,8 +971,26 @@
     "Views and downloads": "Consultas e downloads",
     "Views and downloads over the period.": "Consultas e downloads ao longo do período.",
     "Views per month": "Consultas por mês",
-    "Views trend": "Tendência de consultas",
-    "no data": "sem dados"
+    "no data": "sem dados",
+    "` views in \u0001": [
+      " visualizações em ",
+      ""
+    ],
+    "`\u0001 \u0001% since \u0001": [
+      "",
+      " ",
+      "% desde ",
+      ""
+    ],
+    "Up": "Alta de",
+    "Down": "Queda de",
+    "`Views from \u0001 to \u0001": [
+      "Visualizações de ",
+      " a ",
+      ""
+    ],
+    "Lookups:": "Consultas:",
+    "Views trend": "Tendência de consultas"
   },
   "src/blocks/ConversationBlock.tsx": {
     "Cancel sending": "Cancelar envio",
@@ -904,25 +1005,45 @@
     "Write a message…": "Escreva uma mensagem…"
   },
   "src/blocks/DashboardBlock.tsx": {
+    "`\u0001 created.": [
+      "",
+      " criado."
+    ],
+    "Undo": "Desfazer",
+    "`\u0001 is no longer marked done.": [
+      "",
+      " voltou a ficar em aberto."
+    ],
+    "`\u0001 marked done.": [
+      "",
+      " concluído."
+    ],
+    "`Mark done: \u0001": [
+      "Concluir: ",
+      ""
+    ],
+    "Mark done": "Concluir",
+    "Action": "Ação",
+    "Dec": "Dez",
+    "Nov": "Nov",
+    "Jul": "Jul",
+    "Jan 15": "15 jan.",
+    "Dec 18": "18 dez.",
+    "Jan 5": "5 jan.",
+    "Jan 8": "8 jan.",
     "+1 this month": "+1 este mês",
     "Active projects": "Projetos ativos",
     "Aug": "Ago",
     "Aurora project": "Projeto Aurora",
     "Awaiting approval": "Aguardando aprovação",
-    "Complete": "Completo",
     "Completed": "Concluída",
-    "Dec 2": "2 dez.",
     "Deliveries completed per month": "Entregas concluídas por mês",
     "Delivery": "Entrega",
     "Horizon project": "Projeto Horizonte",
     "In progress": "Em andamento",
     "In review": "Em revisão",
-    "May": "Mai",
     "No date": "Sem data",
     "No owner": "Sem responsável",
-    "Nov 14": "14 nov.",
-    "Nov 21": "21 nov.",
-    "Nov 9": "9 nov.",
     "Oct": "Out",
     "Origin project": "Projeto Origem",
     "Overview": "Visão geral",
@@ -937,12 +1058,21 @@
     "The team's projects, materials and activity.": "Projetos, materiais e atividades da equipe.",
     "This quarter": "Neste trimestre",
     "Tide project": "Projeto Maré",
+    "Complete": "Completo",
+    "Dec 2": "2 dez.",
+    "May": "Mai",
+    "Nov 14": "14 nov.",
+    "Nov 21": "21 nov.",
+    "Nov 9": "9 nov.",
     "`Complete \u0001": [
       "Concluir ",
       ""
     ]
   },
   "src/blocks/ProductPageBlock.tsx": {
+    "Bright living room with a gray sofa and a large plant": "Sala clara com sofá cinza e uma planta grande",
+    "Quiet room with large windows facing the trees": "Sala silenciosa com janelas grandes voltadas para as árvores",
+    "In the reading corner": "No canto de leitura",
     "Natural oak": "Carvalho natural",
     "Walnut": "Nogueira",
     "Black ash": "Freixo preto",
@@ -961,7 +1091,10 @@
     "Lighting · Table lamps": "Iluminação · Luminárias de mesa",
     "Bag is empty": "Sacola vazia",
     "1 item in the bag": "1 item na sacola",
-    "`\u0001 items in the bag": ["", " itens na sacola"],
+    "`\u0001 items in the bag": [
+      "",
+      " itens na sacola"
+    ],
     "Lume table lamp photos": "Fotos da luminária de mesa Lume",
     "See the dimmer": "Veja o dimmer",
     "Drag the divider, or use the arrow keys, to compare the lowest and the highest setting.": "Arraste a divisória, ou use as setas, para comparar a luz mais baixa com a mais alta.",
@@ -976,10 +1109,16 @@
     "20% off": "20% de desconto",
     "Summer sale ends in": "A promoção de verão termina em",
     "Summer sale ended": "A promoção de verão acabou",
-    "`Or 6 interest-free payments of \u0001.": ["Ou 6x sem juros de ", "."],
+    "`Or 6 interest-free payments of \u0001.": [
+      "Ou 6x sem juros de ",
+      "."
+    ],
     "Finish": "Acabamento",
     "Size": "Tamanho",
-    "`Add to bag · \u0001": ["Adicionar à sacola · ", ""],
+    "`Add to bag · \u0001": [
+      "Adicionar à sacola · ",
+      ""
+    ],
     "Free shipping. Delivery in 3 to 6 business days.": "Frete grátis. Entrega em 3 a 6 dias úteis.",
     "Shipping and returns": "Entrega e devolução",
     "Ships from São Paulo in 1 business day. Return it within 30 days of delivery, with free pickup.": "Sai de São Paulo em 1 dia útil. Devolução em até 30 dias após a entrega, com coleta grátis.",
@@ -998,7 +1137,10 @@
     "Weight": "Peso",
     "2.1 kg (medium)": "2,1 kg (média)",
     "Reviews": "Avaliações",
-    "`Rating from \u0001": ["Nota de ", ""]
+    "`Rating from \u0001": [
+      "Nota de ",
+      ""
+    ]
   },
   "src/blocks/StatusPageBlock.tsx": {
     "Slow responses for 25 minutes": "Respostas lentas por 25 minutos",
@@ -1047,6 +1189,9 @@
     ]
   },
   "src/blocks/RoadmapBlock.tsx": {
+    "It does not wait on any item.": "Não depende de nenhum item.",
+    "Quarter plan": "Plano do trimestre",
+    "Product team · roadmap": "Time de produto · roadmap",
     "Design": "Design",
     "Engineering": "Engenharia",
     "Growth": "Crescimento",
@@ -1073,16 +1218,24 @@
     "At risk": "Em risco",
     "Late": "Atrasado",
     "Done": "Concluído",
-    "Product team · first quarter": "Time de produto · primeiro trimestre",
     "Roadmap": "Roadmap",
-    "`Updated \u0001. Open an item to see its owner, progress and what it waits on.": ["Atualizado em ", ". Abra um item para ver responsável, progresso e do que ele depende."],
+    "`Updated \u0001. Open an item to see its owner, progress and what it waits on.": [
+      "Atualizado em ",
+      ". Abra um item para ver responsável, progresso e do que ele depende."
+    ],
     "Area": "Área",
     "All": "Todas",
     "Filter by status": "Filtrar por situação",
     "1 item": "1 item",
-    "`\u0001 items": ["", " itens"],
+    "`\u0001 items": [
+      "",
+      " itens"
+    ],
     "1 needs attention": "1 pede atenção",
-    "`\u0001 need attention": ["", " pedem atenção"],
+    "`\u0001 need attention": [
+      "",
+      " pedem atenção"
+    ],
     "No items match these filters": "Nenhum item com esses filtros",
     "Try another area or turn off a status.": "Escolha outra área ou desligue uma situação.",
     "Clear filters": "Limpar filtros",
@@ -1092,9 +1245,10 @@
     "Dates": "Datas",
     "Progress": "Progresso",
     "Waits on": "Depende de",
-    "Nothing. It can start any time.": "Nada. Pode começar quando quiser.",
     "Unblocks": "Libera",
-    "No other item waits on this one.": "Nenhum outro item depende deste."
+    "No other item waits on this one.": "Nenhum outro item depende deste.",
+    "Product team · first quarter": "Time de produto · primeiro trimestre",
+    "Nothing. It can start any time.": "Nada. Pode começar quando quiser."
   },
   "src/blocks/DocumentBlock.tsx": {
     "Design": "Design",
@@ -1145,6 +1299,21 @@
     "Type / at the start of a line for a heading, list or quote, and @ to mention a teammate.": "Digite / no começo da linha para um título, lista ou citação, e @ para mencionar alguém do time."
   },
   "src/blocks/WeekBlock.tsx": {
+    "`\u0001, \u0001 · \u0001": [
+      "",
+      ", ",
+      " · ",
+      ""
+    ],
+    "Next days": "Próximos dias",
+    "Previous days": "Dias anteriores",
+    "Next day": "Próximo dia",
+    "Previous day": "Dia anterior",
+    "`Calendars · \u0001 of \u0001": [
+      "Calendários · ",
+      " de ",
+      ""
+    ],
     "Work": "Trabalho",
     "Team": "Time",
     "Personal": "Pessoal",
@@ -1178,6 +1347,7 @@
     ]
   },
   "src/blocks/SpreadsheetBlock.tsx": {
+    "Swipe the table sideways for price, quantity, status and paid.": "Arraste a tabela para o lado para ver preço, quantidade, situação e pago.",
     "Office chair": "Cadeira de escritório",
     "Standing desk": "Mesa regulável",
     "Monitor 27\"": "Monitor 27\"",
@@ -1487,9 +1657,17 @@
     "Travelers": "Passageiros",
     "Seats": "Assentos",
     "Review": "Revisão",
-    "`Flight \u0001": ["Voo ", ""],
+    "`Flight \u0001": [
+      "Voo ",
+      ""
+    ],
     "Choose seats": "Escolher assentos",
-    "`\u0001 to \u0001 · \u0001": ["", " para ", " · ", ""],
+    "`\u0001 to \u0001 · \u0001": [
+      "",
+      " para ",
+      " · ",
+      ""
+    ],
     "Booking steps": "Etapas da reserva",
     "From": "Origem",
     "To": "Destino",
@@ -1498,18 +1676,31 @@
     "Adult · 1 carry-on bag": "Adulto · 1 bagagem de mão",
     "Pick a seat for each traveler": "Escolha um assento para cada passageiro",
     "Pick the traveler, then a seat. Use the arrow keys to move between seats and Enter to pick one.": "Escolha o passageiro e depois o assento. Use as setas para andar entre os assentos e Enter para escolher.",
-    "`Seats for \u0001 travelers": ["Assentos para ", " passageiros"],
+    "`Seats for \u0001 travelers": [
+      "Assentos para ",
+      " passageiros"
+    ],
     "Seats held": "Assentos reservados",
-    "`Your seats are held for 15 minutes. \u0001 is added to the fare.": ["Seus assentos ficam reservados por 15 minutos. ", " entra no valor da passagem."],
+    "`Your seats are held for 15 minutes. \u0001 is added to the fare.": [
+      "Seus assentos ficam reservados por 15 minutos. ",
+      " entra no valor da passagem."
+    ],
     "Demo": "Demonstração",
     "Nothing was booked or charged.": "Nada foi reservado nem cobrado.",
     "Your seats": "Seus assentos",
-    "`Seat \u0001 · \u0001": ["Assento ", " · ", ""],
+    "`Seat \u0001 · \u0001": [
+      "Assento ",
+      " · ",
+      ""
+    ],
     "No seat yet": "Sem assento ainda",
     "Total for seats": "Total dos assentos",
     "Every traveler has a seat.": "Todos os passageiros têm assento.",
     "Pick 1 more seat to continue.": "Escolha mais 1 assento para continuar.",
-    "`Pick \u0001 more seats to continue.": ["Escolha mais ", " assentos para continuar."],
+    "`Pick \u0001 more seats to continue.": [
+      "Escolha mais ",
+      " assentos para continuar."
+    ],
     "Back": "Voltar",
     "Continue": "Continuar"
   },
@@ -1586,6 +1777,42 @@
     ]
   },
   "src/blocks/FilesBlock.tsx": {
+    "`\u0001 · \u0001 · \u0001": [
+      "",
+      " · ",
+      " · ",
+      ""
+    ],
+    "`Folder: \u0001": [
+      "Pasta: ",
+      ""
+    ],
+    "Undo": "Desfazer",
+    "Just now": "Agora",
+    "You": "Você",
+    "`\u0001 files restored.": [
+      "",
+      " arquivos restaurados."
+    ],
+    "1 file restored.": "1 arquivo restaurado.",
+    "`\u0001 files uploaded.": [
+      "",
+      " arquivos enviados."
+    ],
+    "`\u0001 uploaded.": [
+      "",
+      " enviado."
+    ],
+    "`\u0001 files": [
+      "",
+      " arquivos"
+    ],
+    "1 file": "1 arquivo",
+    "`\u0001, \u0001": [
+      "",
+      ", ",
+      ""
+    ],
     "My files": "Meus arquivos",
     "Projects": "Projetos",
     "Spring launch": "Lançamento de primavera",
@@ -1631,10 +1858,10 @@
     "Owner": "Dono",
     "Modified": "Alterado",
     "Size": "Tamanho",
-    "1 file moved to the trash.": "1 arquivo foi para a lixeira.",
-    "`\u0001 files moved to the trash.": [
+    "1 file moved to the trash. Undo is available.": "1 arquivo foi para a lixeira. Dá para desfazer.",
+    "`\u0001 files moved to the trash. Undo is available.": [
       "",
-      " arquivos foram para a lixeira."
+      " arquivos foram para a lixeira. Dá para desfazer."
     ],
     "Downloading 1 file.": "Baixando 1 arquivo.",
     "`Downloading \u0001 files.": [
@@ -1658,6 +1885,11 @@
     "`Select \u0001": [
       "Selecionar ",
       ""
+    ],
+    "1 file moved to the trash.": "1 arquivo foi para a lixeira.",
+    "`\u0001 files moved to the trash.": [
+      "",
+      " arquivos foram para a lixeira."
     ]
   },
   "src/blocks/InboxBlock.tsx": {
@@ -1994,6 +2226,11 @@
     "tracks ·": "faixas ·"
   },
   "src/blocks/PrioritiesBlock.tsx": {
+    "`\u0001 \u0001 over the quarter. Take an idea out to fit in 12.": [
+      "",
+      " ",
+      " além do trimestre. Tire uma ideia para caber em 12."
+    ],
     "A third of cancellations happen on a declined card.": "Um terço dos cancelamentos acontece no cartão recusado.",
     "Add to the quarter": "Colocar no trimestre",
     "All ideas, in order": "Todas as ideias, em ordem",
@@ -2244,6 +2481,7 @@
     "Write the title and description for each page.": "Escrever título e descrição de cada página."
   },
   "src/blocks/TextArticleBlock.tsx": {
+    "On this page": "Nesta página",
     ", the theme follows the device preference. Use": ", o tema segue a preferência do aparelho. Use",
     "Apply the theme": "Aplicar o tema",
     "Before publishing, check both modes. A color that works in light mode can lose contrast in dark mode.": "Antes de publicar, confira os dois modos. Uma cor que funciona no claro pode perder contraste no escuro.",
@@ -2262,14 +2500,14 @@
     "to lock a mode. Switching keeps what the person was doing: filled fields and open tabs stay the same.": "para fixar um modo. A troca preserva o que a pessoa estava fazendo: campos preenchidos e abas abertas continuam iguais."
   },
   "src/blocks/VisitBlock.tsx": {
+    "Bright living room with a gray sofa, rug and floor lamp": "Sala clara com sofá cinza, tapete e luminária de pé",
     "/mo": "/mês",
     "Ana will pick one and let you know. You can change them until she confirms.": "A Ana vai escolher um deles e te avisar. Você pode mudar até ela confirmar.",
     "Back-facing, no noise": "Fundos, sem barulho",
-    "Bright bedroom with rug and lamp": "Quarto claro com tapete e luminária",
     "Building front with balconies and plants": "Fachada do prédio com varandas e plantas",
     "Change times": "Mudar horários",
     "Living room with a large window onto the trees": "Sala de estar com janela grande para as árvores",
-    "Mark at least one time on the calendar.": "Marque pelo menos um horário no calendário.",
+    "Mark at least one time to send.": "Marque pelo menos um horário para enviar.",
     "Mark every time you can go. Ana, who manages this home, picks one and confirms by message.": "Marque todos os horários em que você pode ir. A Ana, que cuida deste imóvel, escolhe um e confirma por mensagem.",
     "Pets allowed": "Aceita pet",
     "Rua Cardoso de Almeida, Perdizes · 2 bedrooms · 72 m²": "Rua Cardoso de Almeida, Perdizes · 2 quartos · 72 m²",
@@ -2279,16 +2517,42 @@
     "Usually replies in about 2 hours": "Responde em cerca de 2 horas",
     "When can you visit?": "Quando você pode visitar?",
     "Your times": "Seus horários",
+    "`\u0001 \u0001 on \u0001 \u0001. The more options, the faster she confirms.": [
+      "",
+      " ",
+      " em ",
+      " ",
+      ". Quanto mais opções, mais rápido ela confirma."
+    ],
+    "time slot": "horário",
+    "time slots": "horários",
+    "day": "dia",
+    "days": "dias",
+    "Bright bedroom with rug and lamp": "Quarto claro com tapete e luminária",
+    "Mark at least one time on the calendar.": "Marque pelo menos um horário no calendário.",
     "`\u0001 time slots on \u0001 \u0001. The more options, the faster she confirms.": [
       "",
       " horários em ",
       " ",
       ". Quanto mais opções, mais rápido ela confirma."
-    ],
-    "day": "dia",
-    "days": "dias"
+    ]
   },
   "src/blocks/VisitRouteBlock.tsx": {
+    "`Stop \u0001 is back on the route": [
+      "A parada ",
+      " voltou para o roteiro"
+    ],
+    "`Stop \u0001 marked as visited. Route complete": [
+      "Parada ",
+      " marcada como visitada. Roteiro completo"
+    ],
+    "`Stop \u0001 marked as visited. Next: \u0001, \u0001": [
+      "Parada ",
+      " marcada como visitada. Próxima: ",
+      ", ",
+      ""
+    ],
+    "Undo": "Desfazer",
     "All": "Todas",
     "Back-facing, no noise": "Fundos, sem barulho",
     "Balcony with plants": "Varanda com plantas",
@@ -2409,7 +2673,10 @@
     "Home": "Início",
     "Orders": "Pedidos",
     "Profile": "Perfil",
-    "`Content of the \u0001 tab.": ["Conteúdo da aba ", "."]
+    "`Content of the \u0001 tab.": [
+      "Conteúdo da aba ",
+      "."
+    ]
   },
   "src/components/ApprovalWorkbench/ApprovalWorkbench.stories.tsx": {
     "0 of 3 reviewed": "0 de 3 avaliados",
@@ -2679,6 +2946,7 @@
     "Run all": "Rodar todos",
     "Secondary": "Secundário",
     "Secondary action done.": "Ação secundária executada.",
+    "Spin and shrink aliases use one line; the button and its text stay stable": "Aliases de giro e encolhimento usam uma linha; o botão e seu texto permanecem estáveis",
     "Subtle action done.": "Ação discreta executada.",
     "Try again": "Tentar novamente",
     "View details": "Ver detalhes",
@@ -2708,6 +2976,7 @@
     "Wide": "Amplo"
   },
   "src/components/Calendar/Calendar.stories.tsx": {
+    "Minimum two days ahead": "Mínimo daqui a dois dias",
     "Compact month label": "Rótulo compacto do mês",
     "Range · 1 month": "Range · 1 mês",
     "Range · round trip": "Range · ida e volta",
@@ -5164,11 +5433,6 @@
     "Connections": "Conexões",
     "Controlled": "Controlado",
     "Current section:": "Seção atual:",
-    "Categories": "Categorias",
-    "Burgers": "Hambúrgueres",
-    "Sides": "Acompanhamentos",
-    "Desserts": "Sobremesas",
-    "Drinks": "Bebidas",
     "Custom label": "Rótulo customizado",
     "Delete account": "Excluir conta",
     "Every device with an open session on this account, with browser, approximate IP and last access. End sessions you do not recognize right away, then change your password.": "Todos os dispositivos com sessão aberta nesta conta, com navegador, IP aproximado e último acesso. Encerre sessões que você não reconhece imediatamente e troque a senha em seguida.",
@@ -5192,6 +5456,11 @@
       "Conteúdo da seção ",
       "."
     ],
+    "Categories": "Categorias",
+    "Burgers": "Hambúrgueres",
+    "Sides": "Acompanhamentos",
+    "Desserts": "Sobremesas",
+    "Drinks": "Bebidas",
     "Most ordered": "Mais pedidos",
     "Dishes of this category.": "Pratos desta categoria."
   },
@@ -5546,6 +5815,7 @@
     "Phone": "Celular"
   },
   "src/blocks/MenuItemBlock.tsx": {
+    "Choose up to 4, at most 2 of each · 2 free": "Escolha até 4, no máximo 2 de cada · 2 grátis",
     "Extras": "Adicionais",
     "Butter cookies": "Biscoitos amanteigados",
     "Six, baked here": "Seis, feitos aqui",
@@ -5620,9 +5890,16 @@
     "Fries": "Batata frita",
     "Sauce for the fries": "Molho da batata",
     "Mayo": "Maionese",
-    "`Choose an option in \"\u0001\".": ["Escolha uma opção em \"", "\"."],
+    "`Choose an option in \"\u0001\".": [
+      "Escolha uma opção em \"",
+      "\"."
+    ],
     "Add": "Adicionar",
-    "`Extras \u0001 · \u0001": ["Adicionais ", " · ", ""],
+    "`Extras \u0001 · \u0001": [
+      "Adicionais ",
+      " · ",
+      ""
+    ],
     "missing a choice": "falta uma escolha",
     "ready": "pronto",
     "Choose an option in \"Doneness\".": "Escolha uma opção em \"Ponto da carne\".",
@@ -5742,7 +6019,10 @@
     "ID copied.": "ID copiado.",
     "Could not copy. Select the ID and copy it by hand.": "Não deu para copiar. Selecione o ID e copie à mão.",
     "Sharing opens the system sheet in your app.": "Compartilhar abre a folha do sistema no seu app.",
-    "`Scheduled for \u0001": ["Agendado para ", ""],
+    "`Scheduled for \u0001": [
+      "Agendado para ",
+      ""
+    ],
     "Brasília time": "Horário de Brasília",
     "We need 30 more minutes to finish this Pix, for your security. If it is not finished, the money goes back to your account.": "Precisamos de 30 minutos adicionais para concluir este Pix, para a sua segurança. Se ele não for concluído, o dinheiro volta para a sua conta.",
     "To": "Para",
@@ -5923,6 +6203,20 @@
     "Draw your signature or type your name in the box above.": "Desenhe sua assinatura ou digite seu nome na caixa acima."
   },
   "src/blocks/FocusBlock.tsx": {
+    "`Focus session of \u0001 min ready.": [
+      "Sessão de foco de ",
+      " min pronta."
+    ],
+    "`Break of \u0001 min ready.": [
+      "Pausa de ",
+      " min pronta."
+    ],
+    "`\u0001 min of focus counted.": [
+      "",
+      " min de foco contados."
+    ],
+    "Pause the timer to change the session.": "Pause o cronômetro pra trocar a sessão.",
+    "Tuesday · Deep work": "Terça · Trabalho profundo",
     "Review the onboarding copy": "Revisar o texto do onboarding",
     "Answer the design feedback": "Responder o feedback de design",
     "Plan tomorrow": "Planejar amanhã",
@@ -5941,10 +6235,6 @@
     "Write the release notes": "Escrever as notas da versão",
     "Mon": "Seg",
     "Tue": "Ter",
-    "Wed": "Qua",
-    "Thu": "Qui",
-    "Fri": "Sex",
-    "Friday · Deep work": "Sexta · Trabalho focado",
     "`Session \u0001 of \u0001": [
       "Sessão ",
       " de ",
@@ -5958,9 +6248,35 @@
       "",
       " de ",
       ""
-    ]
+    ],
+    "Wed": "Qua",
+    "Thu": "Qui",
+    "Fri": "Sex",
+    "Friday · Deep work": "Sexta · Trabalho focado"
   },
   "src/blocks/FlightSearchBlock.tsx": {
+    "`Next: passenger details for the \u0001 \u0001 flight open in your app.": [
+      "Próximo passo: os dados do passageiro do voo das ",
+      " da ",
+      " abrem no seu app."
+    ],
+    "Continue": "Continuar",
+    "`Pick flight \u0001, \u0001, \u0001": [
+      "Escolher voo ",
+      ", ",
+      ", ",
+      ""
+    ],
+    "`Picked \u0001, \u0001, \u0001": [
+      "Escolhido ",
+      ", ",
+      ", ",
+      ""
+    ],
+    "Change flight": "Trocar voo",
+    "Fastest flight": "Voo mais rápido",
+    "Cheapest fare": "Tarifa mais barata",
+    "Best option": "Melhor opção",
     "Stops": "Paradas",
     "Any": "Qualquer",
     "Nonstop": "Direto",
@@ -6000,20 +6316,65 @@
     "Departure date": "Data de ida",
     "The fare under each day is the lowest among the flights that match the filters.": "A tarifa embaixo de cada dia é a menor entre os voos que passam nos filtros.",
     "1 flight": "1 voo",
-    "`\u0001, cheapest day": ["", ", dia mais barato"],
-    "`\u0001, lowest fare": ["", ", menor tarifa"],
-    "`1 stop in \u0001": ["1 parada em ", ""],
-    "`2 stops in \u0001": ["2 paradas em ", ""],
-    "`\u0001 airlines": ["", " companhias"],
-    "`\u0001 flights": ["", " voos"],
-    "`Departure: \u0001": ["Ida: ", ""],
-    "`Picked: \u0001, \u0001, \u0001": ["Escolhido: ", ", ", ", ", ""],
-    "`Lowest fare of each day from \u0001 to \u0001": ["Menor tarifa de cada dia, de ", " a ", ""],
-    "`Cheapest in these two weeks: \u0001, \u0001": ["Mais barato nestas duas semanas: ", ", ", ""],
-    "`Fly on \u0001": ["Voar em ", ""],
-    "`Show \u0001": ["Ver ", ""]
+    "`\u0001, cheapest day": [
+      "",
+      ", dia mais barato"
+    ],
+    "`\u0001, lowest fare": [
+      "",
+      ", menor tarifa"
+    ],
+    "`1 stop in \u0001": [
+      "1 parada em ",
+      ""
+    ],
+    "`2 stops in \u0001": [
+      "2 paradas em ",
+      ""
+    ],
+    "`\u0001 airlines": [
+      "",
+      " companhias"
+    ],
+    "`\u0001 flights": [
+      "",
+      " voos"
+    ],
+    "`Departure: \u0001": [
+      "Ida: ",
+      ""
+    ],
+    "`Lowest fare of each day from \u0001 to \u0001": [
+      "Menor tarifa de cada dia, de ",
+      " a ",
+      ""
+    ],
+    "`Cheapest in these two weeks: \u0001, \u0001": [
+      "Mais barato nestas duas semanas: ",
+      ", ",
+      ""
+    ],
+    "`Fly on \u0001": [
+      "Voar em ",
+      ""
+    ],
+    "`Show \u0001": [
+      "Ver ",
+      ""
+    ],
+    "`Picked: \u0001, \u0001, \u0001": [
+      "Escolhido: ",
+      ", ",
+      ", ",
+      ""
+    ]
   },
   "src/blocks/ReviewsBlock.tsx": {
+    " review": " avaliação",
+    " reviews": " avaliações",
+    "Sorted by most recent.": "Ordenado por mais recentes.",
+    "Sorted by most helpful.": "Ordenado por mais úteis.",
+    "Reviews by star": "Avaliações por estrela",
     "Warm light, easy on the eyes": "Luz quente, não cansa a vista",
     "I read at night and the warm setting is perfect. The arm stays where I leave it.": "Leio à noite e a luz quente é perfeita. O braço fica onde eu deixo.",
     "Good lamp, short cable": "Boa luminária, cabo curto",
@@ -6048,12 +6409,31 @@
     "1 star": "1 estrela",
     "1 review": "1 avaliação",
     "1 person found this helpful": "1 pessoa achou útil",
-    "`\u0001 stars": ["", " estrelas"],
-    "`\u0001 reviews": ["", " avaliações"],
-    "`\u0001 of \u0001 reviews": ["", " de ", " avaliações"],
-    "`Average of \u0001 reviews": ["Média de ", " avaliações"],
-    "`Rating from \u0001": ["Nota de ", ""],
-    "`\u0001 people found this helpful": ["", " pessoas acharam útil"]
+    "`\u0001 stars": [
+      "",
+      " estrelas"
+    ],
+    "`\u0001 reviews": [
+      "",
+      " avaliações"
+    ],
+    "`\u0001 of \u0001 reviews": [
+      "",
+      " de ",
+      " avaliações"
+    ],
+    "`Average of \u0001 reviews": [
+      "Média de ",
+      " avaliações"
+    ],
+    "`Rating from \u0001": [
+      "Nota de ",
+      ""
+    ],
+    "`\u0001 people found this helpful": [
+      "",
+      " pessoas acharam útil"
+    ]
   },
   "src/components/VideoCall/VideoCall.stories.tsx": {
     "Dr. Clara Mendes": "Dra. Clara Mendes",
@@ -6073,6 +6453,21 @@
     "MediaStream, camera off": "MediaStream, câmera desligada"
   },
   "src/blocks/TelehealthBlock.tsx": {
+    "`\u0001 min": [
+      "",
+      " min"
+    ],
+    "Under 1 min": "Menos de 1 min",
+    "Dr. Clara Mendes stays in the room, and you can join again.": "A Dra. Clara Mendes fica na sala, e você pode entrar de novo.",
+    "Back to the call": "Voltar à chamada",
+    "Leave": "Sair",
+    "Leave the consultation?": "Sair da consulta?",
+    "Join the call again": "Entrar de novo na chamada",
+    "Dr. Clara Mendes is still in the room. Join again to go on with the consultation.": "A Dra. Clara Mendes continua na sala. Entre de novo pra seguir com a consulta.",
+    "You left the call": "Você saiu da chamada",
+    "Dr. Clara Mendes ended the consultation.": "A Dra. Clara Mendes encerrou a consulta.",
+    "Dr. Clara Mendes joined the call.": "A Dra. Clara Mendes entrou na chamada.",
+    "You are in the waiting area.": "Você está na sala de espera.",
     "Dr. Clara Mendes": "Dra. Clara Mendes",
     "Video consultation · Today, 3:30 pm": "Teleconsulta · Hoje, 15h30",
     "Dr. Clara Mendes, family medicine": "Dra. Clara Mendes, medicina de família",
@@ -6221,11 +6616,20 @@
     "Your doctor reviews this result before it shows here. Expected by": "O médico revisa este resultado antes de ele aparecer aqui. Previsão:",
     "Critical result": "Resultado crítico",
     "Your care team has been told. If you feel unwell, with weakness or a racing heart, seek care now.": "Sua equipe de saúde já foi avisada. Se sentir fraqueza ou o coração acelerado, procure atendimento agora.",
-    "`\u0001 history": ["Histórico de ", ""],
-    "`\u0001 over the last results, with the normal range shaded": ["", ": últimos resultados, com a faixa normal sombreada"],
+    "`\u0001 history": [
+      "Histórico de ",
+      ""
+    ],
+    "`\u0001 over the last results, with the normal range shaded": [
+      "",
+      ": últimos resultados, com a faixa normal sombreada"
+    ],
     "Shaded area: normal range,": "Área sombreada: faixa normal,",
     "to": "a",
-    "`Note from \u0001": ["Comentário da ", ""],
+    "`Note from \u0001": [
+      "Comentário da ",
+      ""
+    ],
     "Learn more about this test": "Saiba mais sobre este exame"
   },
   "src/components/Money/Money.stories.tsx": {
@@ -6291,6 +6695,37 @@
     "Wool blanket": "Manta de lã"
   },
   "src/blocks/RideRequestBlock.tsx": {
+    "`No \u0001 cars nearby. Try \u0001 or wait a few minutes.": [
+      "Nenhum carro ",
+      " por perto. Tente o ",
+      " ou espere alguns minutos."
+    ],
+    "or wait a few minutes.": "ou espere alguns minutos.",
+    "`No place matches “\u0001”.": [
+      "Nenhum lugar com “",
+      "”."
+    ],
+    "`Marta arrives in \u0001 min, gray hatchback RFY 2C35": [
+      "Marta chega em ",
+      " min, hatch cinza RFY 2C35"
+    ],
+    "`Map: pickup at \u0001, 3 cars nearby": [
+      "Mapa: embarque na ",
+      ", 3 carros por perto"
+    ],
+    "`Map: pickup at \u0001, destination \u0001, 3 cars nearby": [
+      "Mapa: embarque na ",
+      ", destino ",
+      ", 3 carros por perto"
+    ],
+    "`\u0001 seats · no cars right now": [
+      "",
+      " lugares · sem carros agora"
+    ],
+    "`No \u0001 nearby": [
+      "Sem ",
+      " por perto"
+    ],
     "Economy": "Econômico",
     "Comfort": "Conforto",
     "XL": "XL",
@@ -6305,62 +6740,87 @@
     "Choose a ride": "Escolha a corrida",
     "Confirm pickup": "Confirmar embarque",
     "Finding a driver": "Procurando motorista",
-    "No drivers nearby": "Sem motorista por perto",
     "Your driver is on the way": "Seu motorista está a caminho",
     "Choose": "Escolher",
     "Cancel search": "Cancelar a busca",
     "Cancel ride": "Cancelar a corrida",
     "Back": "Voltar",
-    "`Map: pickup at \u0001, destination \u0001": ["Mapa: embarque na ", ", destino ", ""],
-    "`Map: pickup at \u0001": ["Mapa: embarque na ", ""],
     "Destination": "Destino",
     "Search a place": "Busque um lugar",
     "Places": "Lugares",
-    "No place matches “": "Nenhum lugar com “",
-    "”.": "”.",
     "Loading rides": "Carregando as corridas",
-    "`Rides to \u0001": ["Corridas para ", ""],
-    "`\u0001 seats · \u0001 min away": ["", " lugares · a ", " min"],
+    "`Rides to \u0001": [
+      "Corridas para ",
+      ""
+    ],
+    "`\u0001 seats · \u0001 min away": [
+      "",
+      " lugares · a ",
+      " min"
+    ],
     "Fastest": "Mais rápido",
     "Pickup": "Embarque",
     "Wait at the main entrance": "Espere na entrada principal",
     "Ride": "Corrida",
-    "`\u0001 · \u0001": ["", " · ", ""],
-    "`Looking for a \u0001 car near \u0001": ["Procurando carro ", " perto da ", ""],
-    "`No \u0001 cars nearby": ["Nenhum carro ", " por perto"],
+    "`\u0001 · \u0001": [
+      "",
+      " · ",
+      ""
+    ],
+    "`Looking for a \u0001 car near \u0001": [
+      "Procurando carro ",
+      " perto da ",
+      ""
+    ],
+    "`No \u0001 cars nearby": [
+      "Nenhum carro ",
+      " por perto"
+    ],
     "Try": "Tentar",
-    "Try another kind of car or wait a few minutes.": "Tente outro tipo de carro ou espere alguns minutos.",
     "Arrives in": "Chega em",
     "Car": "Carro",
     "Gray hatchback": "Hatch cinza",
     "Plate": "Placa",
     "Price": "Preço",
     "Harbor": "Porto",
-    "Acacia Street": "Rua das Acácias"
+    "Acacia Street": "Rua das Acácias",
+    "No drivers nearby": "Sem motorista por perto",
+    "`Map: pickup at \u0001, destination \u0001": [
+      "Mapa: embarque na ",
+      ", destino ",
+      ""
+    ],
+    "`Map: pickup at \u0001": [
+      "Mapa: embarque na ",
+      ""
+    ],
+    "No place matches “": "Nenhum lugar com “",
+    "”.": "”.",
+    "Try another kind of car or wait a few minutes.": "Tente outro tipo de carro ou espere alguns minutos."
   },
   "src/blocks/ProductSearchBlock.tsx": {
-    "Clay teapot": "Bule de barro",
-    "Brown clay teapot": "Bule de barro marrom",
+    "`Shipping from \u0001": [
+      "Frete a partir de ",
+      ""
+    ],
+    "Notify me": "Avise-me",
+    "We will let you know": "Vamos avisar você",
     "Dot grid notebook": "Caderno pontilhado",
-    "Notebook with a plain cover": "Caderno de capa lisa",
     "Stoneware mug": "Caneca de grés",
     "White stoneware mug": "Caneca de grés branca",
     "Desk lamp": "Luminária de mesa",
-    "Desk lamp with a round shade": "Luminária de mesa com cúpula redonda",
-    "Wool blanket, sand": "Manta de lã, areia",
-    "Folded wool blanket": "Manta de lã dobrada",
     "Ceramic vase": "Vaso de cerâmica",
-    "Tall ceramic vase": "Vaso alto de cerâmica",
-    "Wool blanket, moss": "Manta de lã, musgo",
-    "Reading lamp": "Luminária de leitura",
-    "Reading lamp with a round shade": "Luminária de leitura com cúpula redonda",
     "Lined notebook": "Caderno pautado",
     "Brand": "Marca",
     "Price": "Preço",
     "In stock": "Em estoque",
     "Free shipping": "Frete grátis",
     "On sale": "Em promoção",
-    "`\u0001 – \u0001": ["", " – ", ""],
+    "`\u0001 – \u0001": [
+      "",
+      " – ",
+      ""
+    ],
     "Home · Kitchen and living": "Casa · Cozinha e sala",
     "Home goods": "Casa e decoração",
     "Sort by": "Ordenar por",
@@ -6371,14 +6831,58 @@
     "Filter products": "Filtrar produtos",
     "Availability": "Disponibilidade",
     "1 product": "1 produto",
-    "`\u0001 products": ["", " produtos"],
+    "`\u0001 products": [
+      "",
+      " produtos"
+    ],
     "No products match these filters": "Nenhum produto com esses filtros",
     "Turn off a filter or widen the price.": "Desligue um filtro ou aumente a faixa de preço.",
     "Clear filters": "Limpar filtros",
-    "`Was \u0001": ["Antes ", ""],
+    "`Was \u0001": [
+      "Antes ",
+      ""
+    ],
     "Out of stock": "Esgotado",
     "In cart": "No carrinho",
-    "Add to cart": "Adicionar ao carrinho"
+    "Add to cart": "Adicionar ao carrinho",
+    "Cast-iron teapot": "Bule de ferro fundido",
+    "Black cast-iron teapot on a wooden table": "Bule preto de ferro fundido sobre mesa de madeira",
+    "Spiral notepad with a plain cover": "Bloco espiral de capa lisa",
+    "Table lamp with a wooden base and a white shade": "Luminária de mesa com base de madeira e cúpula branca",
+    "Knit blanket, cream": "Manta de tricô, creme",
+    "Cream knit blanket": "Manta de tricô creme",
+    "Round terracotta vase with dried leaves": "Vaso redondo de terracota com folhas secas",
+    "Wool throw, rust": "Manta de lã, ferrugem",
+    "Rust wool throw over an orange sofa": "Manta de lã cor de ferrugem sobre um sofá laranja",
+    "Glazed mug": "Caneca esmaltada",
+    "Green and cream glazed mug": "Caneca esmaltada verde e creme",
+    "Open notebook with a pen": "Caderno aberto com caneta",
+    "Rating": "Avaliação",
+    "Cast iron with an enamel inside; keeps tea hot for an hour.": "Ferro fundido esmaltado por dentro; mantém o chá quente por uma hora.",
+    "Spiral binding, 120 dot grid pages of 90 g paper.": "Espiral, 120 páginas pontilhadas de papel 90 g.",
+    "Stoneware fired at 1,200 °C; goes in the dishwasher.": "Grés queimado a 1.200 °C; vai à lava-louças.",
+    "Oak base and a linen shade; warm 2,700 K bulb included.": "Base de carvalho e cúpula de linho; lâmpada quente de 2.700 K inclusa.",
+    "Cotton knit, washable at 30 °C.": "Tricô de algodão, lavável a 30 °C.",
+    "Terracotta with a matte finish; holds water.": "Terracota com acabamento fosco; segura água.",
+    "Merino wool with fringed ends.": "Lã merino com franjas nas pontas.",
+    "Hand-glazed stoneware; each one has its own drip.": "Grés esmaltado à mão; cada uma tem o seu escorrido.",
+    "Lay-flat binding, 160 lined pages.": "Abre plano, 160 páginas pautadas.",
+    "42 cm tall": "42 cm de altura",
+    "18 cm tall": "18 cm de altura",
+    "Add": "Adicionar",
+    "Notified": "Vamos avisar",
+    "Size": "Tamanho",
+    "0.9 L": "0,9 L",
+    "Clay teapot": "Bule de barro",
+    "Brown clay teapot": "Bule de barro marrom",
+    "Notebook with a plain cover": "Caderno de capa lisa",
+    "Desk lamp with a round shade": "Luminária de mesa com cúpula redonda",
+    "Wool blanket, sand": "Manta de lã, areia",
+    "Folded wool blanket": "Manta de lã dobrada",
+    "Tall ceramic vase": "Vaso alto de cerâmica",
+    "Wool blanket, moss": "Manta de lã, musgo",
+    "Reading lamp": "Luminária de leitura",
+    "Reading lamp with a round shade": "Luminária de leitura com cúpula redonda"
   },
   "src/blocks/ListingBlock.tsx": {
     "Living room with large windows facing the trees": "Sala com janelas grandes de frente para as árvores",
@@ -6417,7 +6921,10 @@
     "Pets allowed": "Aceita pets",
     "Near the subway": "Perto do metrô",
     "Visit scheduled": "Visita agendada",
-    "`\u0001. The agent confirms by message the day before.": ["", ". O corretor confirma por mensagem na véspera."],
+    "`\u0001. The agent confirms by message the day before.": [
+      "",
+      ". O corretor confirma por mensagem na véspera."
+    ],
     "The apartment": "O apartamento",
     "About": "Sobre",
     "Back-facing unit on the 6th floor, so the street noise stays out. The living room opens to a balcony that gets the morning sun, and both bedrooms have built-in wardrobes. Two blocks from the subway and five minutes on foot from the park.": "Apartamento de fundos no 6º andar, longe do barulho da rua. A sala abre para uma varanda com sol da manhã, e os dois quartos têm armários embutidos. A duas quadras do metrô e a cinco minutos a pé do parque.",
@@ -6427,8 +6934,15 @@
     "Monthly cost and visit": "Custo do mês e visita",
     "Total per month": "Total por mês",
     "Visits last 30 minutes, with the agent. No fee to visit.": "A visita dura 30 minutos, com o corretor. Visitar não tem custo.",
-    "`\u0001 per month": ["", " por mês"],
-    "`Confirm \u0001, \u0001": ["Confirmar ", ", ", ""],
+    "`\u0001 per month": [
+      "",
+      " por mês"
+    ],
+    "`Confirm \u0001, \u0001": [
+      "Confirmar ",
+      ", ",
+      ""
+    ],
     "Choose a time": "Escolha um horário",
     "Day": "Dia",
     "Time": "Horário",
@@ -6441,10 +6955,16 @@
     "Move the values and see the payments, the interest and how the balance goes down.": "Mude os valores e veja as parcelas, os juros e como o saldo cai.",
     "Home price": "Preço do imóvel",
     "Enter the price of the home": "Informe o preço do imóvel",
-    "`Up to \u0001": ["Até ", ""],
+    "`Up to \u0001": [
+      "Até ",
+      ""
+    ],
     "Down payment": "Entrada",
     "Term": "Prazo",
-    "`\u0001 years": ["", " anos"],
+    "`\u0001 years": [
+      "",
+      " anos"
+    ],
     "5 years": "5 anos",
     "35 years": "35 anos",
     "Yearly interest rate": "Juros ao ano",
@@ -6452,28 +6972,58 @@
     "Decreasing": "Decrescentes",
     "Fixed": "Fixas",
     "Monthly household income": "Renda familiar por mês",
-    "`The first payment can take up to \u0001 of it": ["A primeira parcela pode usar até ", "", " dela"],
+    "`The first payment can take up to \u0001 of it": [
+      "A primeira parcela pode usar até ",
+      "",
+      " dela"
+    ],
     "First payment": "Primeira parcela",
-    "`\u0001 of your income": ["", " da sua renda"],
+    "`\u0001 of your income": [
+      "",
+      " da sua renda"
+    ],
     "Last payment": "Última parcela",
     "Same as the first": "Igual à primeira",
-    "`In \u0001 years": ["Em ", " anos"],
+    "`In \u0001 years": [
+      "Em ",
+      " anos"
+    ],
     "Loan": "Valor financiado",
-    "`Price minus \u0001 down": ["Preço menos ", " de entrada"],
+    "`Price minus \u0001 down": [
+      "Preço menos ",
+      " de entrada"
+    ],
     "Total interest": "Total de juros",
-    "`Over \u0001 payments": ["Em ", " parcelas"],
-    "`The first payment takes more than \u0001 of your income": ["A primeira parcela usa mais de ", "", " da sua renda"],
-    "`Try a longer term or a larger down payment. Income needed: \u0001.": ["Tente um prazo maior ou uma entrada maior. Renda necessária: ", "."],
+    "`Over \u0001 payments": [
+      "Em ",
+      " parcelas"
+    ],
+    "`The first payment takes more than \u0001 of your income": [
+      "A primeira parcela usa mais de ",
+      "",
+      " da sua renda"
+    ],
+    "`Try a longer term or a larger down payment. Income needed: \u0001.": [
+      "Tente um prazo maior ou uma entrada maior. Renda necessária: ",
+      "."
+    ],
     "Balance owed by year": "Saldo devedor por ano",
     "Balance owed at the start of each year": "Saldo devedor no começo de cada ano",
     "Year": "Ano",
-    "`Year \u0001": ["Ano ", ""],
+    "`Year \u0001": [
+      "Ano ",
+      ""
+    ],
     "A simulation, not an offer. The bank sets the final rate and adds insurance and fees to each payment.": "É uma simulação, não uma proposta. O banco define a taxa final e soma seguros e tarifas a cada parcela."
   },
   "src/blocks/WorkoutBlock.tsx": {
     "Outdoor run": "Corrida ao ar livre",
     "Easy 5 km": "5 km leve",
-    "`\u0001 of \u0001 km of the plan": ["", " de ", " km do plano"],
+    "`\u0001 of \u0001 km of the plan": [
+      "",
+      " de ",
+      " km do plano"
+    ],
     "Run": "Corrida",
     "Run saved": "Corrida salva",
     "Running": "Correndo",
@@ -6487,10 +7037,23 @@
     "Start": "Iniciar",
     "Lap": "Volta",
     "Finish": "Encerrar",
-    "`\u0001 s faster": ["", " s mais rápido"],
-    "`\u0001 s slower": ["", " s mais lento"],
+    "`\u0001 s faster": [
+      "",
+      " s mais rápido"
+    ],
+    "`\u0001 s slower": [
+      "",
+      " s mais lento"
+    ],
     "Same as average": "Igual à média",
-    "`\u0001 km in \u0001, \u0001 per kilometer. \u0001 of \u0001 km this week.": ["", " km em ", ", ", " por quilômetro. ", " de ", " km nesta semana."],
+    "`\u0001 km in \u0001, \u0001 per kilometer. \u0001 of \u0001 km this week.": [
+      "",
+      " km em ",
+      ", ",
+      " por quilômetro. ",
+      " de ",
+      " km nesta semana."
+    ],
     "Start another run": "Começar outra corrida",
     "Finish after the first kilometer": "Encerre depois do primeiro quilômetro",
     "Finish run": "Encerrar corrida",
@@ -6501,17 +7064,33 @@
     "Easy means you can still talk. Hold back on the first kilometers.": "Leve é quando dá para conversar. Segure nos primeiros quilômetros.",
     "Splits": "Parciais",
     "Press Lap at each kilometer marker. Every kilometer shows up here with its pace.": "Aperte Volta a cada marco de quilômetro. Cada quilômetro aparece aqui com o ritmo.",
-    "`Km \u0001": ["Km ", ""],
+    "`Km \u0001": [
+      "Km ",
+      ""
+    ],
     ", fastest": ", o mais rápido",
     "This week": "Nesta semana",
-    "` of \u0001 km": [" de ", " km"],
-    "`Weekly goal: \u0001 of \u0001 km": ["Meta da semana: ", " de ", " km"],
+    "` of \u0001 km": [
+      " de ",
+      " km"
+    ],
+    "`Weekly goal: \u0001 of \u0001 km": [
+      "Meta da semana: ",
+      " de ",
+      " km"
+    ],
     "Goal reached this week.": "Meta da semana batida.",
-    "`To go: \u0001 km": ["Falta: ", " km"]
+    "`To go: \u0001 km": [
+      "Falta: ",
+      " km"
+    ]
   },
   "src/blocks/ActivityBlock.tsx": {
     "You": "Você",
-    "`Route of \u0001 km: out along the river, up the park hill and back along the avenue": ["Percurso de ", " km: ida pela beira do rio, subida do morro do parque e volta pela avenida"],
+    "`Route of \u0001 km: out along the river, up the park hill and back along the avenue": [
+      "Percurso de ",
+      " km: ida pela beira do rio, subida do morro do parque e volta pela avenida"
+    ],
     "Park Hill": "Morro do Parque",
     "Riverside": "Beira-rio",
     "Rank": "Posição",
@@ -6521,7 +7100,10 @@
     "Park Hill climb": "Subida do Morro do Parque",
     "Sun, Jan 10 at 7:12 · Riverside and Park Hill": "Dom., 10 de jan. às 7:12 · Beira-rio e Morro do Parque",
     "Sunday long run": "Longão de domingo",
-    "`Kudos · \u0001": ["Aplausos · ", ""],
+    "`Kudos · \u0001": [
+      "Aplausos · ",
+      ""
+    ],
     "Distance": "Distância",
     "Average pace": "Ritmo médio",
     "Moving time": "Tempo em movimento",
@@ -6532,14 +7114,25 @@
     "Fastest": "Mais rápido",
     "Elevation": "Altimetria",
     "Altitude in meters at the end of each kilometer": "Altitude em metros no fim de cada quilômetro",
-    "`Km \u0001": ["Km ", ""],
+    "`Km \u0001": [
+      "Km ",
+      ""
+    ],
     "Park Hill climb · 1.2 km": "Subida do Morro do Parque · 1,2 km",
-    "`You placed \u0001 of \u0001 in \u0001.": ["Você ficou em ", "º de ", " em ", "."],
+    "`You placed \u0001 of \u0001 in \u0001.": [
+      "Você ficou em ",
+      "º de ",
+      " em ",
+      "."
+    ],
     "Ranking": "Ranking",
     "Everyone": "Todos",
     "Following": "Quem você segue",
     "Best times on the Park Hill climb": "Melhores tempos na subida do Morro do Parque",
-    "`Show all \u0001 km": ["Ver todos os ", " km"]
+    "`Show all \u0001 km": [
+      "Ver todos os ",
+      " km"
+    ]
   },
   "src/components/LessonPath/LessonPath.stories.tsx": {
     "Ask for directions and read signs": "Pedir direções e ler placas",
@@ -6563,13 +7156,43 @@
     "Unit test": "Teste da unidade"
   },
   "src/blocks/QuizBlock.tsx": {
-    "`\u0001 of \u0001 questions": ["", " de ", " perguntas"],
-    "`Review the lesson “\u0001”": ["Rever a aula “", "”"],
+    "A white mug on a café table": "Uma caneca branca na mesa de um café",
+    "Photo: NordWood Themes, Unsplash": "Foto: NordWood Themes, Unsplash",
+    "At a café, you want to pay.": "Num café, você quer pagar.",
+    "You read the board behind the counter.": "Você lê o quadro atrás do balcão.",
+    "You walk into a shop in the morning.": "Você entra numa loja de manhã.",
+    "Exercise done": "Exercício feito",
+    "Exercise progress": "Progresso do exercício",
+    "Good morning": "Bom dia",
+    "Hello": "Olá",
+    "How do you ask for the bill?": "Como se pede a conta?",
+    "Latte": "Latte",
+    "Menu": "Cardápio",
+    "Receipt": "Recibo",
+    "See you later": "Até mais",
+    "Thank you": "Obrigado",
+    "The bill, please": "A conta, por favor",
+    "Well done.": "Muito bem.",
+    "What do you say when you arrive?": "O que se diz ao chegar?",
+    "Where is the station?": "Onde fica a estação?",
+    "Which word means a cup of coffee with milk?": "Que palavra quer dizer café com leite?",
+    "`\u0001 of \u0001 questions": [
+      "",
+      " de ",
+      " perguntas"
+    ],
+    "`Review the lesson “\u0001”": [
+      "Rever a aula “",
+      "”"
+    ],
     "Leather hard: when to trim": "Ponto de couro: quando tornear",
     "Opening and pulling the walls": "Abrir e subir as paredes",
     "Centering": "Centralizar",
     "Go to module 3": "Ir para o módulo 3",
-    "`Answer: \u0001": ["Resposta: ", ""],
+    "`Answer: \u0001": [
+      "Resposta: ",
+      ""
+    ],
     "Module 2 quiz done": "Teste do módulo 2 concluído",
     "Leave quiz": "Sair do teste",
     "The clay wobbles under your hands as the wheel turns.": "O barro balança nas suas mãos enquanto o torno gira.",
@@ -6593,10 +7216,18 @@
     "Glaze it": "Esmaltar",
     "Put it in the kiln": "Levar ao forno",
     "Leather hard is the moment to trim: soft enough to cut, firm enough to hold its shape.": "O ponto de couro é a hora de tornear: mole para cortar, firme para manter a forma.",
-    "`You got \u0001 of \u0001 right.": ["Você acertou ", " de ", "."],
+    "`You got \u0001 of \u0001 right.": [
+      "Você acertou ",
+      " de ",
+      "."
+    ],
     "Do it again": "Fazer de novo",
     "Ceramics from scratch · Module 2 quiz": "Cerâmica do zero · Teste do módulo 2",
-    "`Question \u0001 of \u0001": ["Pergunta ", " de ", ""],
+    "`Question \u0001 of \u0001": [
+      "Pergunta ",
+      " de ",
+      ""
+    ],
     "Choose an answer": "Escolha uma resposta",
     "Right answer": "Resposta certa",
     "Your answer": "Sua resposta",
@@ -6606,6 +7237,36 @@
     "Check": "Conferir"
   },
   "src/blocks/PlaceSearchBlock.tsx": {
+    "To change the trip, cancel the request.": "Pra mudar o trajeto, cancele o pedido.",
+    "Cancel request": "Cancelar pedido",
+    "Request canceled. Choose a ride again.": "Pedido cancelado. Escolha a corrida de novo.",
+    "`\u0001 requested to \u0001, \u0001.": [
+      "",
+      " pedido para ",
+      ", ",
+      "."
+    ],
+    "`Looking for a driver · \u0001 · \u0001": [
+      "Procurando motorista · ",
+      " · ",
+      ""
+    ],
+    "Comfort": "Conforto",
+    "Economy": "Econômico",
+    "`Request \u0001": [
+      "Pedir ",
+      ""
+    ],
+    "`\u0001 seats · \u0001 min away": [
+      "",
+      " lugares · a ",
+      " min"
+    ],
+    "`Rides to \u0001": [
+      "Corridas até ",
+      ""
+    ],
+    "See ride options": "Ver opções de corrida",
     "Acacia Street": "Rua das Acácias",
     "Maple Avenue": "Avenida dos Bordos",
     "Pier Street": "Rua do Píer",
@@ -6630,9 +7291,19 @@
     "Saved": "Salvos",
     "Recent": "Recentes",
     "Places": "Lugares",
-    "`Map: route from \u0001 to \u0001": ["Mapa: rota de ", " até ", ""],
-    "`Map: you are at \u0001": ["Mapa: você está na ", ""],
-    "`\u0001 km": ["", " km"],
+    "`Map: route from \u0001 to \u0001": [
+      "Mapa: rota de ",
+      " até ",
+      ""
+    ],
+    "`Map: you are at \u0001": [
+      "Mapa: você está na ",
+      ""
+    ],
+    "`\u0001 km": [
+      "",
+      " km"
+    ],
     "Plan your ride": "Planeje a corrida",
     "Pickup": "Embarque",
     "Destination": "Destino",
@@ -6640,10 +7311,17 @@
     "No place with that name nearby": "Nenhum lugar com esse nome por perto",
     "Swap pickup and destination": "Trocar embarque e destino",
     "Trip": "Viagem",
-    "`\u0001 · about \u0001 min": ["", " · cerca de ", " min"],
+    "`\u0001 · about \u0001 min": [
+      "",
+      " · cerca de ",
+      " min"
+    ],
     "Change destination": "Trocar o destino",
     "Confirm destination": "Confirmar destino",
-    "`Destination set: \u0001": ["Destino definido: ", ""],
+    "`Destination set: \u0001": [
+      "Destino definido: ",
+      ""
+    ],
     "Saved places": "Lugares salvos"
   },
   "src/blocks/RideTrackingBlock.tsx": {
@@ -6662,8 +7340,15 @@
     "I'm on my way": "Estou indo",
     "I'm at the main entrance": "Estou na entrada principal",
     "I'll be there in 2 minutes": "Chego em 2 minutos",
-    "`Map: the car is \u0001 minutes from the pickup at \u0001": ["Mapa: o carro está a ", " minutos do embarque na ", ""],
-    "`\u0001 min": ["", " min"],
+    "`Map: the car is \u0001 minutes from the pickup at \u0001": [
+      "Mapa: o carro está a ",
+      " minutos do embarque na ",
+      ""
+    ],
+    "`\u0001 min": [
+      "",
+      " min"
+    ],
     "Cancelled": "Cancelada",
     "Ride cancelled": "Corrida cancelada",
     "No fee: you cancelled before Marta reached the pickup.": "Sem taxa: você cancelou antes de a Marta chegar ao embarque.",
@@ -6672,17 +7357,32 @@
     "Charged": "Cobrado",
     "Request this ride again": "Pedir esta corrida de novo",
     "On the way": "A caminho",
-    "`Marta arrives in \u0001 min": ["A Marta chega em ", " min"],
-    "`Pickup at \u0001, main entrance": ["Embarque na ", ", entrada principal"],
+    "`Marta arrives in \u0001 min": [
+      "A Marta chega em ",
+      " min"
+    ],
+    "`Pickup at \u0001, main entrance": [
+      "Embarque na ",
+      ", entrada principal"
+    ],
     "Gray hatchback": "Hatch cinza",
     "Your code": "Seu código",
     "Say it to Marta before you get in.": "Diga à Marta antes de entrar.",
-    "`Code \u0001": ["Código ", ""],
+    "`Code \u0001": [
+      "Código ",
+      ""
+    ],
     "Message Marta": "Mensagem para a Marta",
-    "`Sent to Marta: “\u0001”": ["Enviado à Marta: “", "”"],
+    "`Sent to Marta: “\u0001”": [
+      "Enviado à Marta: “",
+      "”"
+    ],
     "Trip": "Viagem",
     "Ride": "Corrida",
-    "`Economy · \u0001": ["Econômico · ", ""],
+    "`Economy · \u0001": [
+      "Econômico · ",
+      ""
+    ],
     "Payment": "Pagamento",
     "Card ending in 4242": "Cartão final 4242",
     "Cancel this ride?": "Cancelar esta corrida?",
@@ -6729,9 +7429,19 @@
     "How was your ride?": "Como foi a corrida?",
     "Sent": "Enviada",
     "1 star": "1 estrela",
-    "`\u0001 stars": ["", " estrelas"],
-    "`\u0001 and a tip of \u0001. All of the tip goes to Marta today.": ["", " e gorjeta de ", ". A gorjeta vai inteira para a Marta hoje."],
-    "`\u0001. You can add a tip for up to 30 days.": ["", ". Você pode dar gorjeta em até 30 dias."],
+    "`\u0001 stars": [
+      "",
+      " estrelas"
+    ],
+    "`\u0001 and a tip of \u0001. All of the tip goes to Marta today.": [
+      "",
+      " e gorjeta de ",
+      ". A gorjeta vai inteira para a Marta hoje."
+    ],
+    "`\u0001. You can add a tip for up to 30 days.": [
+      "",
+      ". Você pode dar gorjeta em até 30 dias."
+    ],
     "Change the rating": "Mudar a avaliação",
     "Stars for Marta": "Estrelas para a Marta",
     "Tap the stars": "Toque nas estrelas",
@@ -6775,21 +7485,44 @@
     "Personal": "Pessoal",
     "Business": "Trabalho",
     "1 ride": "1 corrida",
-    "`\u0001 rides": ["", " corridas"],
-    "`\u0001 · \u0001": ["", " · ", ""],
+    "`\u0001 rides": [
+      "",
+      " corridas"
+    ],
+    "`\u0001 · \u0001": [
+      "",
+      " · ",
+      ""
+    ],
     "Cancelled": "Cancelada",
     "All rides": "Todas as corridas",
     "Cancelled by you · no fee": "Cancelada por você · sem taxa",
-    "`You gave \u0001 stars": ["Você deu ", " estrelas"],
+    "`You gave \u0001 stars": [
+      "Você deu ",
+      " estrelas"
+    ],
     "Pickup": "Embarque",
     "Drop-off": "Desembarque",
     "Trip": "Viagem",
-    "`\u0001 km · \u0001 min": ["", " km · ", " min"],
+    "`\u0001 km · \u0001 min": [
+      "",
+      " km · ",
+      " min"
+    ],
     "Paid": "Pago",
-    "`\u0001 · card ending in 4242": ["", " · cartão final 4242"],
-    "`Receipt for \u0001 sent to your email.": ["Recibo de ", " enviado ao seu e-mail."],
+    "`\u0001 · card ending in 4242": [
+      "",
+      " · cartão final 4242"
+    ],
+    "`Receipt for \u0001 sent to your email.": [
+      "Recibo de ",
+      " enviado ao seu e-mail."
+    ],
     "Email the receipt": "Receber o recibo por e-mail",
-    "`New ride to \u0001: confirm the pickup to request it.": ["Nova corrida para ", ": confirme o embarque para pedir."],
+    "`New ride to \u0001: confirm the pickup to request it.": [
+      "Nova corrida para ",
+      ": confirme o embarque para pedir."
+    ],
     "Ride there again": "Ir de novo"
   },
   "src/blocks/MedicationsBlock.tsx": {
@@ -6811,21 +7544,47 @@
     "Fri": "sex",
     "Sat": "sáb",
     "Sun": "dom",
-    "`\u0001 marked as taken at \u0001": ["", " marcado como tomado às ", ""],
-    "`\u0001 skipped. Your doctor sees skipped doses in the report.": ["", " pulado. Seu médico vê as doses puladas no relatório."],
-    "`\u0001 is back on the list": ["", " voltou para a lista"],
+    "`\u0001 marked as taken at \u0001": [
+      "",
+      " marcado como tomado às ",
+      ""
+    ],
+    "`\u0001 skipped. Your doctor sees skipped doses in the report.": [
+      "",
+      " pulado. Seu médico vê as doses puladas no relatório."
+    ],
+    "`\u0001 is back on the list": [
+      "",
+      " voltou para a lista"
+    ],
     "Monday, December 28": "Segunda-feira, 28 de dezembro",
     "Today's medicines": "Remédios de hoje",
-    "`\u0001 of \u0001 doses taken": ["", " de ", " doses tomadas"],
+    "`\u0001 of \u0001 doses taken": [
+      "",
+      " de ",
+      " doses tomadas"
+    ],
     "Doses of the day": "Doses do dia",
     "Late": "Atrasada",
     "Taken at": "Tomado às",
     "Skipped": "Pulado",
-    "`Skip \u0001, \u0001": ["Pular ", ", ", ""],
+    "`Skip \u0001, \u0001": [
+      "Pular ",
+      ", ",
+      ""
+    ],
     "Skip": "Pular",
-    "`Take \u0001, \u0001": ["Tomar ", ", ", ""],
+    "`Take \u0001, \u0001": [
+      "Tomar ",
+      ", ",
+      ""
+    ],
     "Take": "Tomar",
-    "`Undo \u0001, \u0001": ["Desfazer ", ", ", ""],
+    "`Undo \u0001, \u0001": [
+      "Desfazer ",
+      ", ",
+      ""
+    ],
     "Undo": "Desfazer",
     "Refill soon": "Hora de repor",
     "4 tablets left, about 2 days": "Restam 4 comprimidos, cerca de 2 dias",
@@ -6870,7 +7629,10 @@
     "Video visit": "Consulta por vídeo",
     "This week": "Esta semana",
     "1 doctor": "1 médico",
-    "`\u0001 doctors": ["", " médicos"],
+    "`\u0001 doctors": [
+      "",
+      " médicos"
+    ],
     "No doctor with these filters": "Nenhum médico com esses filtros",
     "Take out a filter to see more doctors.": "Tire um filtro para ver mais médicos.",
     "Clear filters": "Limpar filtros",
@@ -6878,11 +7640,14 @@
     "reviews)": "avaliações)",
     "per visit": "por consulta",
     "Also by video": "Também por vídeo",
-    "`Free times with \u0001": ["Horários livres com ", ""],
+    "`Free times with \u0001": [
+      "Horários livres com ",
+      ""
+    ],
     "Booking": "Agendamento",
     "Pick a time": "Escolha um horário",
     "The times under each doctor are free now. Choose one to see the details before you book.": "Os horários embaixo de cada médico estão livres agora. Escolha um para ver os detalhes antes de agendar.",
-    "\u2039 All doctors": "‹ Todos os médicos",
+    "‹ All doctors": "‹ Todos os médicos",
     "Visit": "Consulta",
     "In person": "Presencial",
     "Video": "Vídeo",
@@ -6899,7 +7664,12 @@
     "Arrive 10 minutes early with your plan card and an ID.": "Chegue 10 minutos antes com a carteirinha do plano e um documento."
   },
   "src/blocks/HealthGoalsBlock.tsx": {
-    "`\u0001: \u0001 of \u0001": ["", ": ", " de ", ""],
+    "`\u0001: \u0001 of \u0001": [
+      "",
+      ": ",
+      " de ",
+      ""
+    ],
     "Steps": "Passos",
     "Water": "Água",
     "Sleep": "Sono",
@@ -6912,30 +7682,62 @@
     "Sat": "sáb",
     "Sun": "dom",
     "1 glass": "1 copo",
-    "`\u0001 glasses": ["", " copos"],
+    "`\u0001 glasses": [
+      "",
+      " copos"
+    ],
     "Monday, December 28": "Segunda-feira, 28 de dezembro",
     "Your goals": "Suas metas",
     "of": "de",
     "reached today": "alcançadas hoje",
-    "`Change the \u0001 goal": ["Mudar a meta de ", ""],
+    "`Change the \u0001 goal": [
+      "Mudar a meta de ",
+      ""
+    ],
     "Change goal": "Mudar meta",
     "Goal reached": "Meta alcançada",
     "Closest to done": "Mais perto de fechar",
-    "`Last night, \u0001 short": ["Ontem à noite, faltaram ", ""],
-    "`\u0001 to go, about a \u0001-minute walk": ["Faltam ", ", cerca de ", " minutos de caminhada"],
-    "`\u0001 to go": ["Faltam ", ""],
-    "`\u0001 min to go": ["Faltam ", " min"],
+    "`Last night, \u0001 short": [
+      "Ontem à noite, faltaram ",
+      ""
+    ],
+    "`\u0001 to go, about a \u0001-minute walk": [
+      "Faltam ",
+      ", cerca de ",
+      " minutos de caminhada"
+    ],
+    "`\u0001 to go": [
+      "Faltam ",
+      ""
+    ],
+    "`\u0001 min to go": [
+      "Faltam ",
+      " min"
+    ],
     "Take out a glass": "Tirar um copo",
     "Water goal reached": "Meta de água alcançada",
-    "`\u0001 glasses today": ["", " copos hoje"],
+    "`\u0001 glasses today": [
+      "",
+      " copos hoje"
+    ],
     "Add a glass": "Mais um copo",
-    "`\u0001 goal": ["Meta de ", ""],
+    "`\u0001 goal": [
+      "Meta de ",
+      ""
+    ],
     "Cancel": "Cancelar",
-    "`New \u0001 goal: \u0001": ["Nova meta de ", ": ", ""],
+    "`New \u0001 goal: \u0001": [
+      "Nova meta de ",
+      ": ",
+      ""
+    ],
     "Save": "Salvar",
     "Steps this week": "Passos da semana",
     "1 day in a row at the goal": "1 dia seguido na meta",
-    "`\u0001 days in a row at the goal": ["", " dias seguidos na meta"],
+    "`\u0001 days in a row at the goal": [
+      "",
+      " dias seguidos na meta"
+    ],
     "Goal": "Meta",
     "Steps each day": "Passos de cada dia",
     "steps": "passos"
@@ -6959,17 +7761,32 @@
     "Like": "Curtir",
     "Comment": "Comentar",
     "Save": "Salvar",
-    "`\u0001 likes": ["", " curtidas"],
+    "`\u0001 likes": [
+      "",
+      " curtidas"
+    ],
     "View 1 comment": "Ver 1 comentário",
-    "`View \u0001 comments": ["Ver ", " comentários"],
-    "`Comments on the post by \u0001": ["Comentários no post de ", ""],
+    "`View \u0001 comments": [
+      "Ver ",
+      " comentários"
+    ],
+    "`Comments on the post by \u0001": [
+      "Comentários no post de ",
+      ""
+    ],
     "Home": "Início",
     "Posts to show": "Posts que aparecem",
     "For you": "Para você",
     "Following": "Seguindo",
     "Suggested for you": "Sugestões para você",
-    "`Following \u0001": ["Seguindo ", ""],
-    "`Follow \u0001": ["Seguir ", ""],
+    "`Following \u0001": [
+      "Seguindo ",
+      ""
+    ],
+    "`Follow \u0001": [
+      "Seguir ",
+      ""
+    ],
     "Follow": "Seguir",
     "2 h": "2 h",
     "5 h": "5 h",
@@ -7021,8 +7838,14 @@
     "Mentions": "Menções",
     "My posts": "Meus posts",
     "Unread": "Não lida",
-    "`Following \u0001": ["Seguindo ", ""],
-    "`Follow \u0001 back": ["Seguir ", " de volta"],
+    "`Following \u0001": [
+      "Seguindo ",
+      ""
+    ],
+    "`Follow \u0001 back": [
+      "Seguir ",
+      " de volta"
+    ],
     "Following": "Seguindo",
     "Follow back": "Seguir de volta",
     "Nothing here yet.": "Nada por aqui ainda.",
@@ -7053,10 +7876,21 @@
     "Other": "Outros",
     "Corner Bakery": "Padaria da Esquina",
     "Leaf Bookstore": "Livraria Folha",
-    "`Payment of \u0001 scheduled for \u0001.": ["Pagamento de ", " agendado para ", "."],
+    "`Payment of \u0001 scheduled for \u0001.": [
+      "Pagamento de ",
+      " agendado para ",
+      "."
+    ],
     "December bill · closes on": "Fatura de dezembro · fecha em",
-    "`Due on \u0001": ["Vence em ", ""],
-    "`\u0001 scheduled for \u0001": ["", " agendado para ", ""],
+    "`Due on \u0001": [
+      "Vence em ",
+      ""
+    ],
+    "`\u0001 scheduled for \u0001": [
+      "",
+      " agendado para ",
+      ""
+    ],
     "Pay bill": "Pagar fatura",
     "Pay": "Pagar",
     "Show card details": "Ver dados do cartão",
@@ -7072,14 +7906,30 @@
     "Card number": "Número do cartão",
     "Card ending in": "Cartão com final",
     "Exp 08/31 · CVV 418": "Validade 08/31 · CVV 418",
-    "`\u0001% of the limit used": ["", "% do limite usado"],
+    "`\u0001% of the limit used": [
+      "",
+      "% do limite usado"
+    ],
     "Available limit": "Limite disponível",
     "Where it went": "Para onde foi",
-    "`\u0001% · \u0001": ["", "% · ", ""],
+    "`\u0001% · \u0001": [
+      "",
+      "% · ",
+      ""
+    ],
     "1 purchase": "1 compra",
-    "`\u0001 purchases": ["", " compras"],
-    "`Pay \u0001": ["Pagar ", ""],
-    "`From your checking account, on \u0001.": ["Da conta corrente, em ", "."],
+    "`\u0001 purchases": [
+      "",
+      " compras"
+    ],
+    "`Pay \u0001": [
+      "Pagar ",
+      ""
+    ],
+    "`From your checking account, on \u0001.": [
+      "Da conta corrente, em ",
+      "."
+    ],
     "How much": "Quanto",
     "Full bill": "Fatura inteira",
     "No interest": "Sem juros",
@@ -7087,8 +7937,13 @@
     "The rest goes to next month, with 9.9% interest a month": "O resto vai para o mês seguinte, com juros de 9,9% ao mês"
   },
   "src/blocks/InvestmentsBlock.tsx": {
+    "Invested · earns every business day": "Investido · rende todo dia útil",
+    "Earnings in the period": "Rendimento no período",
     "More than you have in your account": "Mais do que você tem na conta",
-    "`Invested in \u0001. It starts earning on the next business day.": ["Investido em ", ". Começa a render no próximo dia útil."],
+    "`Invested in \u0001. It starts earning on the next business day.": [
+      "Investido em ",
+      ". Começa a render no próximo dia útil."
+    ],
     "Your balance is hidden. Tap Show to see it.": "Seu saldo está escondido. Toque em Mostrar para ver.",
     "Show amounts": "Mostrar valores",
     "Aurora CDB": "CDB Aurora",
@@ -7126,11 +7981,24 @@
     "Dec 2026": "dez 2026",
     "Amount hidden": "Valor escondido",
     "hidden": "escondido",
-    "`Invest at least \u0001": ["Invista pelo menos ", ""],
-    "`You have \u0001 in your account": ["Você tem ", " na conta"],
-    "`\u0001 invested in \u0001. It starts earning on the next business day.": ["", " investidos em ", ". Começa a render no próximo dia útil."],
+    "`Invest at least \u0001": [
+      "Invista pelo menos ",
+      ""
+    ],
+    "`You have \u0001 in your account": [
+      "Você tem ",
+      " na conta"
+    ],
+    "`\u0001 invested in \u0001. It starts earning on the next business day.": [
+      "",
+      " investidos em ",
+      ". Começa a render no próximo dia útil."
+    ],
     "Total invested": "Total investido",
-    "`Earnings hidden · \u0001": ["Rendimento escondido · ", ""],
+    "`Earnings hidden · \u0001": [
+      "Rendimento escondido · ",
+      ""
+    ],
     "Invest": "Investir",
     "Hide amounts": "Esconder valores",
     "Show": "Mostrar",
@@ -7139,15 +8007,26 @@
     "Period": "Período",
     "Amounts hidden. Tap Show to see the chart.": "Valores escondidos. Toque em Mostrar para ver o gráfico.",
     "earnings in the period": "rendimento no período",
-    "`Earnings \u0001, from zero to \u0001": ["Rendimento ", ", de zero a ", ""],
+    "`Earnings \u0001, from zero to \u0001": [
+      "Rendimento ",
+      ", de zero a ",
+      ""
+    ],
     "Where your money is": "Onde está seu dinheiro",
     "Your investments": "Seus investimentos",
-    "`Invest \u0001": ["Investir ", ""],
+    "`Invest \u0001": [
+      "Investir ",
+      ""
+    ],
     "Where to": "Onde investir",
     "Amount": "Valor",
-    "`Available in your account: \u0001": ["Disponível na conta: ", ""]
+    "`Available in your account: \u0001": [
+      "Disponível na conta: ",
+      ""
+    ]
   },
   "src/blocks/OrderRatingBlock.tsx": {
+    "Tap the stars": "Toque nas estrelas",
     "Tea for two": "Chá para dois",
     "Green tea": "Chá verde",
     "Filter coffee": "Café coado",
@@ -7172,20 +8051,33 @@
     "Wrong address": "Endereço errado",
     "Package opened": "Pacote aberto",
     "1 star": "1 estrela",
-    "`\u0001 stars": ["", " estrelas"],
+    "`\u0001 stars": [
+      "",
+      " estrelas"
+    ],
     "1 item liked": "1 item curtido",
-    "`\u0001 items liked": ["", " itens curtidos"],
-    "Order 4821 \u00b7 delivered at 6:42 pm": "Pedido 4821 · entregue às 18:42",
+    "`\u0001 items liked": [
+      "",
+      " itens curtidos"
+    ],
+    "Order 4821 · delivered at 6:42 pm": "Pedido 4821 · entregue às 18:42",
     "Items": "Itens",
     "Delivery": "Entrega",
     "Total": "Total",
-    "Paid with Pix \u00b7 1.8 km \u00b7 26 min": "Pago com Pix · 1,8 km · 26 min",
-    "Casa Bosque \u00b7 today": "Casa Bosque · hoje",
+    "Paid with Pix · 1.8 km · 26 min": "Pago com Pix · 1,8 km · 26 min",
+    "Casa Bosque · today": "Casa Bosque · hoje",
     "Thanks for rating your order": "Obrigado por avaliar o pedido",
     "How was your order?": "Como foi o seu pedido?",
     "Sent": "Enviada",
-    "`\u0001 for Casa Bosque, \u0001.": ["", " para a Casa Bosque, ", "."],
-    "`\u0001 for Casa Bosque.": ["", " para a Casa Bosque."],
+    "`\u0001 for Casa Bosque, \u0001.": [
+      "",
+      " para a Casa Bosque, ",
+      "."
+    ],
+    "`\u0001 for Casa Bosque.": [
+      "",
+      " para a Casa Bosque."
+    ],
     "The store reads the note; Bruno sees only the thumb you gave him.": "A loja lê a observação; o Bruno vê só o polegar que você deu.",
     "Change the rating": "Mudar a avaliação",
     "The food": "A comida",
@@ -7194,11 +8086,21 @@
     "What was good?": "O que foi bom?",
     "What went wrong?": "O que deu errado?",
     "Each item": "Cada item",
-    "`\u0001 \u00d7 \u0001": ["", " × ", ""],
-    "`Liked \u0001": ["Gostei: ", ""],
-    "`Did not like \u0001": ["Não gostei: ", ""],
+    "`\u0001 × \u0001": [
+      "",
+      " × ",
+      ""
+    ],
+    "`Liked \u0001": [
+      "Gostei: ",
+      ""
+    ],
+    "`Did not like \u0001": [
+      "Não gostei: ",
+      ""
+    ],
     "Delivery by Bruno": "Entrega do Bruno",
-    "Motorcycle \u00b7 arrived 4 min early": "Moto · chegou 4 min antes",
+    "Motorcycle · arrived 4 min early": "Moto · chegou 4 min antes",
     "Good delivery": "Entrega boa",
     "Bad delivery": "Entrega ruim",
     "What did Bruno do well?": "O que o Bruno fez bem?",
@@ -7211,6 +8113,8 @@
     "Order": "Pedido"
   },
   "src/blocks/StayBlock.tsx": {
+    "Living room with large windows facing the trees": "Sala com janelas grandes de frente para as árvores",
+    "Top floor of a three-story building on the hill, with the whole terrace to yourself. The living room and the main bedroom open to the terrace, and the two other bedrooms face the trees at the back. The beach is ten minutes on foot.": "Último andar de um prédio de três andares no morro, com o terraço inteiro só para você. A sala e o quarto principal abrem para o terraço, e os outros dois quartos dão para as árvores nos fundos. A praia fica a dez minutos a pé.",
     "Terrace with a view over the rooftops to the sea": "Terraço com vista dos telhados até o mar",
     "Sea-view terrace": "Terraço com vista para o mar",
     "Bright living room with a gray sofa, plants and a large window": "Sala clara com sofá cinza, plantas e uma janela grande",
@@ -7236,9 +8140,15 @@
     "October 2026": "Outubro de 2026",
     "Spotless and quiet. The beach is a ten-minute walk downhill.": "Impecável e silencioso. A praia fica a dez minutos a pé, ladeira abaixo.",
     "1 night": "1 noite",
-    "`\u0001 nights": ["", " noites"],
+    "`\u0001 nights": [
+      "",
+      " noites"
+    ],
     "1 guest": "1 hóspede",
-    "`\u0001 guests": ["", " hóspedes"],
+    "`\u0001 guests": [
+      "",
+      " hóspedes"
+    ],
     "Reserved": "Reservado",
     "Reserve": "Reservar",
     "Entire home · Itapoã": "Casa inteira · Itapoã",
@@ -7255,25 +8165,47 @@
     "Top floor of a three-story building from the 1920s, on the hill, with the whole terrace to yourself. The living room and the main bedroom open to the terrace, and the two other bedrooms face the trees at the back. The beach is ten minutes on foot.": "Último andar de um prédio de três andares dos anos 1920, no morro, com o terraço inteiro só para você. A sala e o quarto principal abrem para o terraço, e os outros dois quartos dão para as árvores nos fundos. A praia fica a dez minutos a pé.",
     "What the place has": "O que o lugar tem",
     "4.95 · 64 reviews": "4,95 · 64 avaliações",
-    "`\u0001 in Itapoã": ["", " em Itapoã"],
+    "`\u0001 in Itapoã": [
+      "",
+      " em Itapoã"
+    ],
     "Choose your dates": "Escolha as datas",
     "Pick the check-in day, then the check-out day.": "Escolha o dia de entrada e depois o de saída.",
     "Booking": "Reserva",
     "night": "noite",
     "Dates": "Datas",
     "Add dates": "Escolha as datas",
-    "`\u0001. Clara sends the door code the day before.": ["", ". A Clara manda o código da porta na véspera."],
+    "`\u0001. Clara sends the door code the day before.": [
+      "",
+      ". A Clara manda o código da porta na véspera."
+    ],
     "Confirmed at once. Full refund if you cancel up to 7 days before.": "Confirmada na hora. Reembolso total se você cancelar até 7 dias antes.",
     "Choose the dates to see the total.": "Escolha as datas para ver o total.",
-    "`\u0001 × \u0001": ["", " × ", ""],
+    "`\u0001 × \u0001": [
+      "",
+      " × ",
+      ""
+    ],
     "Cleaning": "Limpeza",
     "Service": "Serviço",
     "Total": "Total",
-    "`\u0001 night": ["", " noite"],
-    "`\u0001 · \u0001": ["", " · ", ""],
-    "`\u0001, \u0001": ["", ", ", ""]
+    "`\u0001 night": [
+      "",
+      " noite"
+    ],
+    "`\u0001 · \u0001": [
+      "",
+      " · ",
+      ""
+    ],
+    "`\u0001, \u0001": [
+      "",
+      ", ",
+      ""
+    ]
   },
   "src/blocks/TripsBlock.tsx": {
+    "Flight 4721, São Paulo to Itapoã": "Voo 4721, São Paulo para Itapoã",
     "Send rating": "Enviar nota",
     "Your chat with Clara opens in Messages.": "A conversa com a Clara abre em Mensagens.",
     "The booking opens with the address, the door code and the receipt.": "A reserva abre com o endereço, o código da porta e o recibo.",
@@ -7286,14 +8218,24 @@
     "Studio with a bed, a table and a large window": "Estúdio com cama, mesa e uma janela grande",
     "Quiet room facing the trees": "Quarto tranquilo de frente para as árvores",
     "Living room with a window onto trees": "Sala com janela para as árvores",
-    "`1 star for \u0001. The host sees it with your review.": ["1 estrela para ", ". A anfitriã vê junto com a sua avaliação."],
-    "`\u0001 stars for \u0001. The host sees it with your review.": ["", " estrelas para ", ". A anfitriã vê junto com a sua avaliação."],
+    "`1 star for \u0001. The host sees it with your review.": [
+      "1 estrela para ",
+      ". A anfitriã vê junto com a sua avaliação."
+    ],
+    "`\u0001 stars for \u0001. The host sees it with your review.": [
+      "",
+      " estrelas para ",
+      ". A anfitriã vê junto com a sua avaliação."
+    ],
     "Trips": "Viagens",
     "Upcoming (2)": "Próximas (2)",
     "Past (3)": "Passadas (3)",
     "Terrace with a view over the rooftops to the sea": "Terraço com vista dos telhados até o mar",
     "In 45 days": "Em 45 dias",
-    "`\u0001 · Penthouse with a sea-view terrace · 3 guests": ["", " · Cobertura com terraço de frente para o mar · 3 hóspedes"],
+    "`\u0001 · Penthouse with a sea-view terrace · 3 guests": [
+      "",
+      " · Cobertura com terraço de frente para o mar · 3 hóspedes"
+    ],
     "Flight 4721, São Paulo to Salvador": "Voo 4721, São Paulo para Salvador",
     "Leaves 7:40 am · seat 14C · boarding pass the day before": "Sai às 7h40 · assento 14C · cartão de embarque na véspera",
     "Check-in from 3 pm": "Entrada a partir das 15h",
@@ -7303,25 +8245,43 @@
     "Message Clara": "Mandar mensagem à Clara",
     "See booking": "Ver reserva",
     "Later": "Depois",
-    "`\u0001 · \u0001": ["", " · ", ""],
+    "`\u0001 · \u0001": [
+      "",
+      " · ",
+      ""
+    ],
     "Confirmed": "Confirmada",
     "Past trips": "Viagens passadas",
-    "`Refunded \u0001": ["Reembolso de ", ""],
+    "`Refunded \u0001": [
+      "Reembolso de ",
+      ""
+    ],
     "You gave 1 star": "Você deu 1 estrela",
-    "`You gave \u0001 stars": ["Você deu ", " estrelas"],
+    "`You gave \u0001 stars": [
+      "Você deu ",
+      " estrelas"
+    ],
     "Not rated yet": "Ainda sem nota",
     "Cancelled": "Cancelada",
     "Rate the stay": "Dar nota à estadia",
-    "`Stars for \u0001": ["Estrelas para ", ""],
+    "`Stars for \u0001": [
+      "Estrelas para ",
+      ""
+    ],
     "Not now": "Agora não"
   },
   "src/blocks/CustomerBlock.tsx": {
+    "Call, 12 min": "Ligação, 12 min",
+    "Deal moved to Negotiating": "Negócio passou para Em negociação",
+    "Proposal sent; next step is the price for two stores.": "Proposta enviada; o próximo passo é o preço para duas lojas.",
+    "Proposal sent": "Proposta enviada",
+    "Demo with Ana and the head baker": "Demonstração com a Ana e o padeiro-chefe",
     "called Ana, 12 min": "ligou para a Ana, 12 min",
     "Ana wants to start in February, after the holiday menu. She asked for the price of a second store.": "A Ana quer começar em fevereiro, depois do cardápio de fim de ano. Pediu o preço para uma segunda loja.",
     "moved the deal to Negotiating": "passou o negócio para Em negociação",
     "Waiting for Ana to read the proposal.": "Esperando a Ana ler a proposta.",
     "sent the proposal": "enviou a proposta",
-    "Annual plan, 1 store, R$ 18,400. Opened twice by Ana.": "Plano anual, 1 loja, R$ 18.400. Aberta duas vezes pela Ana.",
+    "Annual plan for 1 store. Opened twice by Ana.": "Plano anual para 1 loja. Ana abriu duas vezes.",
     "gave a demo to Ana and the head baker": "fez a demonstração para a Ana e o padeiro-chefe",
     "Showed the stock count by batch. They count flour by hand every Monday today.": "Mostramos a contagem de estoque por lote. Hoje eles contam a farinha à mão toda segunda.",
     "Came from the website form": "Veio do formulário do site",
@@ -7364,7 +8324,8 @@
     "Website form": "Formulário do site",
     "Customer history": "Histórico do cliente",
     "Deals": "Negócios",
-    "Notes": "Notas"
+    "Notes": "Notas",
+    "Annual plan, 1 store, R$ 18,400. Opened twice by Ana.": "Plano anual, 1 loja, R$ 18.400. Aberta duas vezes pela Ana."
   },
   "src/blocks/AccountHomeBlock.tsx": {
     "Pix opens here in your app.": "O Pix abre aqui no seu app.",
@@ -7566,6 +8527,15 @@
     ]
   },
   "src/blocks/LessonBlock.tsx": {
+    "`\u0001, wrong place": [
+      "",
+      " fora do lugar"
+    ],
+    "Try again": "Tentar de novo",
+    "`Not quite. Answer: \u0001": [
+      "Quase. Resposta: ",
+      ""
+    ],
     "Leave the lesson": "Sair da lição",
     "Leaving the lesson asks first in your app.": "Sair da lição pergunta antes no seu app.",
     "Lesson progress": "Progresso da lição",
@@ -7577,7 +8547,6 @@
     "Words": "Palavras",
     "Words in this sentence": "Palavras desta frase",
     "Nicely done!": "Muito bem!",
-    "Not quite. Tap the words again.": "Quase. Toque nas palavras de novo.",
     "Continue": "Continuar",
     "Check": "Conferir",
     "A": "Uma",
@@ -7588,7 +8557,8 @@
     "window": "janela",
     "three": "três",
     "the": "a",
-    "for two": "para dois"
+    "for two": "para dois",
+    "Not quite. Tap the words again.": "Quase. Toque nas palavras de novo."
   },
   "src/blocks/FrontPageBlock.tsx": {
     "Monday, December 28": "Segunda, 28 de dezembro",
@@ -7629,14 +8599,30 @@
     ]
   },
   "src/blocks/CafeHomeBlock.tsx": {
-    "`\u0001 coffees to a free one": ["", " cafés para ganhar um"],
-    "`of \u0001 stamps": ["de ", " selos"],
+    "Spiced · oat milk · 300 ml": "Com especiarias · leite de aveia · 300 ml",
+    "Chai latte": "Chai latte",
+    "`\u0001 items": [
+      "",
+      " itens"
+    ],
+    "1 item": "1 item",
+    "`View bag · \u0001 · \u0001": [
+      "Ver sacola · ",
+      " · ",
+      ""
+    ],
+    "Added ✓": "Adicionado ✓",
+    "`\u0001 coffees to a free one": [
+      "",
+      " cafés para ganhar um"
+    ],
+    "`of \u0001 stamps": [
+      "de ",
+      " selos"
+    ],
     "Stamp card": "Cartão fidelidade",
     "Good afternoon, Clara": "Boa tarde, Clara",
     "Your usual is a tap away": "O de sempre está a um toque",
-    "Stamp card": "Cartão fidelidade",
-    "`of \u0001 stamps": ["de ", " selos"],
-    "`\u0001 coffees to a free one": ["", " cafés para ganhar um"],
     "Rewards": "Recompensas",
     "Details": "Detalhes",
     "Your rewards open here in your app.": "Suas recompensas abrem aqui no seu app.",
@@ -7651,7 +8637,6 @@
     "Open until 8 pm · ready in about 8 min": "Aberta até 20h · pronto em uns 8 min",
     "Change": "Trocar",
     "Other shops open here in your app.": "Outras lojas abrem aqui no seu app.",
-    "Bag": "Sacola",
     "Your bag opens here in your app.": "Sua sacola abre aqui no seu app.",
     "`\u0001 stars to a free drink": [
       "",
@@ -7661,18 +8646,19 @@
       "",
       " está na sua sacola."
     ],
-    "`Bag, \u0001 items": [
-      "Sacola, ",
-      " itens"
-    ],
     "Iced black tea": "Chá preto gelado",
     "Lemon peel · 400 ml": "Casca de limão · 400 ml",
     "Green tea with mint": "Chá verde com hortelã",
     "Hot · 300 ml": "Quente · 300 ml",
-    "Black tea · pot and two cups": "Chá preto · bule e duas xícaras",
     "A tea table with small white cups and a clay teapot": "Uma mesa de chá com xícaras brancas pequenas e um bule de barro",
     "On the menu": "No cardápio",
-    "Tea season": "Estação do chá"
+    "Tea season": "Estação do chá",
+    "Bag": "Sacola",
+    "`Bag, \u0001 items": [
+      "Sacola, ",
+      " itens"
+    ],
+    "Black tea · pot and two cups": "Chá preto · bule e duas xícaras"
   },
   "src/blocks/courseData.ts": {
     "The firing curve hour by hour, and opening the kiln only when it is below 100 °C.": "A curva da queima hora a hora, e abrir o forno só abaixo de 100 °C.",
@@ -7736,13 +8722,26 @@
     "Courses you join show up here, with the lesson where you stopped.": "Os cursos em que você entrar aparecem aqui, com a aula onde você parou.",
     "Explore courses": "Ver cursos",
     "Continue where you stopped": "Continue de onde parou",
-    "`Module 2 · Lesson \u0001 of \u0001 · \u0001 min left": ["Módulo 2 · Aula ", " de ", " · faltam ", " min"],
+    "`Module 2 · Lesson \u0001 of \u0001 · \u0001 min left": [
+      "Módulo 2 · Aula ",
+      " de ",
+      " · faltam ",
+      " min"
+    ],
     "Course progress": "Progresso do curso",
     "Resume lesson": "Continuar aula",
     "Course page": "Página do curso",
     "In progress": "Em andamento",
-    "`\u0001 progress": ["Progresso de ", ""],
-    "`\u0001 of \u0001 lessons · \u0001%": ["", " de ", " aulas · ", "%"],
+    "`\u0001 progress": [
+      "Progresso de ",
+      ""
+    ],
+    "`\u0001 of \u0001 lessons · \u0001%": [
+      "",
+      " de ",
+      " aulas · ",
+      "%"
+    ],
     "Explore the school": "Explore a escola",
     "Topic": "Tema",
     "All": "Todos",
@@ -7753,51 +8752,103 @@
     "Nothing new in this topic": "Nada novo neste tema",
     "You already joined every course here.": "Você já entrou em todos os cursos daqui.",
     "See all topics": "Ver todos os temas",
-    "`\u0001 lessons · \u0001": ["", " aulas · ", ""],
+    "`\u0001 lessons · \u0001": [
+      "",
+      " aulas · ",
+      ""
+    ],
     "See course": "Ver curso",
-    "`Opening \u0001": ["Abrindo ", ""]
+    "`Opening \u0001": [
+      "Abrindo ",
+      ""
+    ]
   },
   "src/blocks/CoursePageBlock.tsx": {
-    "`or 6 × \u0001": ["ou 6 × ", ""],
+    "`or 6 × \u0001": [
+      "ou 6 × ",
+      ""
+    ],
     "with no interest · 7 days to ask for your money back": "sem juros · 7 dias para pedir seu dinheiro de volta",
     "In your courses": "Nos seus cursos",
     "Buy course": "Comprar curso",
     "Crafts · Ceramics": "Artesanato · Cerâmica",
     "Course rating": "Nota do curso",
-    "`\u0001 students · Updated \u0001": ["", " alunos · Atualizado em ", ""],
+    "`\u0001 students · Updated \u0001": [
+      "",
+      " alunos · Atualizado em ",
+      ""
+    ],
     "Course trailer": "Apresentação do curso",
     "Watch the trailer · 2 min": "Ver a apresentação · 2 min",
     "What you will learn": "O que você vai aprender",
     "Course content": "Conteúdo do curso",
-    "`\u0001 modules · \u0001 lessons · \u0001": ["", " módulos · ", " aulas · ", ""],
-    "`\u0001 lessons · \u0001": ["", " aulas · ", ""],
+    "`\u0001 modules · \u0001 lessons · \u0001": [
+      "",
+      " módulos · ",
+      " aulas · ",
+      ""
+    ],
+    "`\u0001 lessons · \u0001": [
+      "",
+      " aulas · ",
+      ""
+    ],
     "Watch free": "Assistir grátis",
     "Your teacher": "Sua professora",
-    "`\u0001 students · \u0001 courses": ["", " alunos · ", " cursos"],
+    "`\u0001 students · \u0001 courses": [
+      "",
+      " alunos · ",
+      " cursos"
+    ],
     "Helena teaches from her studio in Cunha, where she fires twice a month. Every lesson was filmed at her wheel, from above and from the side, so you see both hands.": "Helena dá aula do ateliê dela em Cunha, onde queima duas vezes por mês. Cada aula foi filmada no torno dela, de cima e de lado, para você ver as duas mãos.",
     "Buy the course": "Comprar o curso",
-    "`Was \u0001": ["De ", ""],
-    "`\u0001% off": ["", "% de desconto"],
+    "`Was \u0001": [
+      "De ",
+      ""
+    ],
+    "`\u0001% off": [
+      "",
+      "% de desconto"
+    ],
     "Or 6 payments of": "Ou 6x de",
     "with no interest": "sem juros",
     "7 days to ask for your money back": "7 dias para pedir seu dinheiro de volta",
     "Course added to My courses": "Curso adicionado a Meus cursos",
-    "`Playing: \u0001": ["Tocando: ", ""]
+    "`Playing: \u0001": [
+      "Tocando: ",
+      ""
+    ]
   },
   "src/blocks/ClassroomBlock.tsx": {
-    "`Resume from \u0001:00 · \u0001:00": ["Continuar de ", ":00 · ", ":00"],
+    "`Resume from \u0001:00 · \u0001:00": [
+      "Continuar de ",
+      ":00 · ",
+      ":00"
+    ],
     "Back to course page": "Voltar à página do curso",
     "Wall thickness guide": "Guia de espessura da parede",
     "Clay and water ratios": "Proporção de barro e água",
-    "`\u0001 · Lesson \u0001 of \u0001": ["", " · Aula ", " de ", ""],
+    "`\u0001 · Lesson \u0001 of \u0001": [
+      "",
+      " · Aula ",
+      " de ",
+      ""
+    ],
     "Finish and go to next": "Concluir e ir para a próxima",
     "Finish the course": "Concluir o curso",
     "Overview": "Visão geral",
     "Next lesson": "Próxima aula",
-    "`Materials (\u0001)": ["Materiais (", ")"],
+    "`Materials (\u0001)": [
+      "Materiais (",
+      ")"
+    ],
     "Download": "Baixar",
     "Course content": "Conteúdo do curso",
-    "`\u0001 of \u0001 lessons": ["", " de ", " aulas"],
+    "`\u0001 of \u0001 lessons": [
+      "",
+      " de ",
+      " aulas"
+    ],
     "Now": "Agora",
     ", done": ", concluída"
   },
@@ -7880,6 +8931,10 @@
     "Highlands": "Serra",
     "126 stays · from": "126 estadias · a partir de",
     "Old Town": "Centro Histórico",
+    "`Stays in \u0001 open here.": [
+      "Estadias em ",
+      " abrem aqui."
+    ],
     "Type where you are going.": "Digite para onde você vai.",
     "Find a place to stay": "Encontre onde ficar",
     "Homes, rooms and hotels, with the total price before you book.": "Casas, quartos e hotéis, com o preço total antes de reservar.",
@@ -7914,10 +8969,466 @@
     "Free cancellation": "Cancelamento grátis",
     "per night": "por noite",
     "Where people are going": "Para onde as pessoas estão indo",
-    "`\u0001: the stay opens here.": ["", ": a estadia abre aqui."],
-    "`Results for \u0001 open here.": ["Os resultados para ", " abrem aqui."],
-    "`\u0001 is in the search. Now just search.": ["", " está na busca. Agora é só buscar."],
+    "`\u0001: the stay opens here.": [
+      "",
+      ": a estadia abre aqui."
+    ],
+    "`Results for \u0001 open here.": [
+      "Os resultados para ",
+      " abrem aqui."
+    ],
+    "`\u0001 is in the search. Now just search.": [
+      "",
+      " está na busca. Agora é só buscar."
+    ],
     "for 3 nights": "por 3 noites",
     "Before:": "Antes:"
+  },
+  "src/blocks/CourseTrailBlock.tsx": {
+    "Reviewing:": "Revisando:",
+    "1 went down": "1 caiu",
+    "2 skills went up": "2 habilidades subiram",
+    "Ask for directions and read signs": "Pedir direções e ler placas",
+    "At the counter": "No balcão",
+    "Browse courses": "Ver cursos",
+    "Course": "Curso",
+    "Course complete": "Curso concluído",
+    "Course progress": "Progresso do curso",
+    "Empty": "Vazio",
+    "Every unit is done. Steps stay open for review.": "Todas as unidades estão feitas. Os passos continuam abertos para revisar.",
+    "Finished": "Concluído",
+    "Greet, ask for the menu and pay": "Cumprimentar, pedir o cardápio e pagar",
+    "Greetings": "Saudações",
+    "Guidebook": "Guia",
+    "Last activity: Review": "Última atividade: Revisão",
+    "Left and right": "Esquerda e direita",
+    "Loading": "Carregando",
+    "Loading the course": "Carregando o curso",
+    "Lost in town": "Perdido na cidade",
+    "No course yet": "Nenhum curso ainda",
+    "Paying": "Pagar",
+    "Pick a course to see your path here.": "Escolha um curso para ver a sua trilha aqui.",
+    "Practice, 12 of 14 right": "Prática, 12 de 14 certas",
+    "Preview": "Ver estado",
+    "Review": "Revisão",
+    "Spanish for travel": "Espanhol para viajar",
+    "Street signs": "Placas de rua",
+    "The menu": "O cardápio",
+    "Unit 1: Order at a café": "Unidade 1: Pedir num café",
+    "Unit 2: Find your way": "Unidade 2: Achar o caminho",
+    "Unit test": "Teste da unidade",
+    "Your course": "Seu curso"
+  },
+  "src/blocks/CourseModulesBlock.tsx": {
+    "`\u0001 of \u0001 done": [
+      "",
+      " de ",
+      " feitas"
+    ],
+    "`\u0001 of \u0001 lessons done": [
+      "",
+      " de ",
+      " aulas feitas"
+    ],
+    "`\u0001 · \u0001 of \u0001": [
+      "",
+      " · ",
+      " de ",
+      ""
+    ],
+    "`\u0001 progress": [
+      "Progresso de ",
+      ""
+    ],
+    "Boxes and space": "Caixas e espaço",
+    "Build a web page": "Monte uma página web",
+    "Course": "Curso",
+    "Course progress": "Progresso do curso",
+    "Done": "Feita",
+    "Errors that help": "Erros que ajudam",
+    "Fields and labels": "Campos e rótulos",
+    "Module 1: Getting started": "Módulo 1: Primeiros passos",
+    "Module 2: Layout": "Módulo 2: Layout",
+    "Module 3: Forms": "Módulo 3: Formulários",
+    "Rows and columns": "Linhas e colunas",
+    "Setting up": "Preparando",
+    "Small screens": "Telas pequenas",
+    "To do": "A fazer",
+    "Welcome": "Boas-vindas",
+    "Your first page": "Sua primeira página"
+  },
+  "src/blocks/VideoLessonBlock.tsx": {
+    "A theme starts from a few colors with names: the surface, the text and the brand. Each component reads the name, never the raw value.": "Um tema parte de poucas cores com nome: a superfície, o texto e a marca. Cada componente lê o nome, nunca o valor solto.",
+    "Chapters": "Capítulos",
+    "Checking contrast": "Conferir o contraste",
+    "Colors that work in any theme": "Cores que funcionam em qualquer tema",
+    "Lesson 4 of 9": "Aula 4 de 9",
+    "Motion with care": "Movimento com cuidado",
+    "Short moves help people follow a change. People who ask for less motion get the change without the move.": "Movimentos curtos ajudam a acompanhar uma mudança. Quem pede menos movimento recebe a mudança sem o movimento.",
+    "Six minutes, with transcript.": "Seis minutos, com transcrição.",
+    "Text needs enough contrast with what is behind it. Check every pair in light and dark before you publish.": "O texto precisa de contraste com o que está atrás. Confira cada par no claro e no escuro antes de publicar.",
+    "Transcript": "Transcrição",
+    "What a theme color is": "O que é uma cor do tema"
+  },
+  "src/blocks/StreamingHomeBlock.tsx": {
+    "Who is watching? opens here.": "Quem está assistindo? abre aqui.",
+    "Search opens here.": "A busca abre aqui.",
+    "`Opening: \u0001": [
+      "Abrindo: ",
+      ""
+    ],
+    "`Film · 2025 · \u0001 min left of 1 h 52 min": [
+      "Filme · 2025 · faltam ",
+      " min de 1 h 52 min"
+    ],
+    "Continue": "Continuar",
+    "Profile: Ana. Switch profile": "Perfil: Ana. Trocar de perfil",
+    "Search": "Buscar",
+    "Cove": "Cove",
+    "Film of the week": "Filme da semana",
+    "Film · 2025 · 1 h 52 min": "Filme · 2025 · 1 h 52 min",
+    "The keeper of the last lighthouse on the coast stays on through the winter the town was told to leave.": "O guardião do último farol da costa fica durante o inverno em que a cidade recebeu ordem de sair.",
+    "The far coast": "A costa distante",
+    "Keeper": "O faroleiro",
+    "Open all night": "Aberto a noite toda",
+    "Thin air": "Ar rarefeito",
+    "Service": "Serviço",
+    "Wet neon": "Neon molhado",
+    "Below": "Lá embaixo",
+    "Encore": "Bis",
+    "The cabin": "A cabana",
+    "Index": "Índice",
+    "Last departure": "Última partida",
+    "Back alley": "Beco dos fundos",
+    "Series": "Série",
+    "Film": "Filme",
+    "Documentary": "Documentário",
+    "`\u0001 min left": [
+      "Faltam ",
+      " min"
+    ],
+    "Loading the home": "Carregando o início",
+    "Nothing to watch yet": "Nada para assistir ainda",
+    "Pick a few titles you like and the home fills with rows made for you.": "Escolha alguns títulos de que gosta e o início se enche de trilhos feitos para você.",
+    "Pick titles": "Escolher títulos",
+    "Play": "Assistir",
+    "In my list": "Na minha lista",
+    "My list": "Minha lista",
+    "Show": "Mostrar",
+    "All": "Tudo",
+    "Films": "Filmes",
+    "Documentaries": "Documentários",
+    "Opening:": "Abrindo:",
+    "Continue watching": "Continuar assistindo",
+    "Trending now": "Em alta",
+    "No titles of this kind yet.": "Ainda não há títulos deste tipo.",
+    "No saved titles of this kind.": "Nenhum título salvo deste tipo.",
+    "Titles you save show up here.": "Os títulos que você salvar aparecem aqui."
+  },
+  "src/blocks/TitleDetailBlock.tsx": {
+    "Back to the home.": "De volta ao início.",
+    "Back to the home": "Voltar ao início",
+    "` · \u0001% watched": [
+      " · ",
+      "% visto"
+    ],
+    " · Watched": " · Visto",
+    "`\u0001 min": [
+      "",
+      " min"
+    ],
+    "Two boats": "Dois barcos",
+    "Lia comes back to the village the week her father's boat goes up for sale.": "Lia volta para a vila na semana em que o barco do pai é posto à venda.",
+    "Fog": "Neblina",
+    "The lighthouse goes dark and nobody in town says who turned it off.": "O farol apaga e ninguém na vila diz quem desligou.",
+    "The steps": "A escadaria",
+    "Elias climbs to the old town to ask for a loan he knows he will not get.": "Elias sobe até a cidade velha para pedir um empréstimo que sabe que não vai conseguir.",
+    "Nets": "Redes",
+    "One night of fishing that pays for the whole month, or for nothing.": "Uma noite de pesca que paga o mês inteiro, ou nada.",
+    "Open sea": "Mar aberto",
+    "The first trip out after the storm, with half the crew.": "A primeira saída depois da tempestade, com metade da tripulação.",
+    "Low tide": "Maré baixa",
+    "Lia finds what the sea left on the beach and keeps it to herself.": "Lia acha o que o mar deixou na praia e não conta a ninguém.",
+    "Series · 2026 · 2 seasons": "Série · 2026 · 2 temporadas",
+    "The far coast": "A costa distante",
+    "A fisher's daughter comes back to run her father's boat in a village that is selling its boats. Drama, with captions in three languages.": "A filha de um pescador volta para tocar o barco do pai numa vila que está vendendo os seus barcos. Drama, com legendas em três línguas.",
+    "`S1:E3, \u0001, from minute 22": [
+      "T1:E3, ",
+      ", a partir do minuto 22"
+    ],
+    "Resume S1:E3": "Continuar T1:E3",
+    "Play": "Assistir",
+    "In my list": "Na minha lista",
+    "My list": "Minha lista",
+    "`33 min left in \u0001": [
+      "Faltam 33 min de ",
+      ""
+    ],
+    "Playing": "Assistindo",
+    "Episodes": "Episódios",
+    "Season": "Temporada",
+    "Season 1": "Temporada 1",
+    "Season 2": "Temporada 2",
+    "`Season \u0001 episodes": [
+      "Episódios da temporada ",
+      ""
+    ],
+    "`S\u0001:E\u0001, \u0001": [
+      "T",
+      ":E",
+      ", ",
+      ""
+    ],
+    "`Play episode \u0001, \u0001": [
+      "Assistir ao episódio ",
+      ", ",
+      ""
+    ],
+    "`\u0001. \u0001": [
+      "",
+      ". ",
+      ""
+    ],
+    "Watched": "Visto",
+    "`\u0001% watched": [
+      "",
+      "% visto"
+    ],
+    "Details": "Detalhes",
+    "Created by": "Criação",
+    "Iris Duarte": "Iris Duarte",
+    "Audio": "Áudio",
+    "Portuguese, English, Spanish": "Português, inglês, espanhol",
+    "Captions": "Legendas",
+    "Portuguese, English, Spanish, audio description in English": "Português, inglês, espanhol, audiodescrição em inglês"
+  },
+  "src/blocks/VideoPlayerBlock.tsx": {
+    "Preview over. This is the last episode for now.": "Fim da prévia. Este é o último episódio por enquanto.",
+    "`Go to \u0001": [
+      "Ir para ",
+      ""
+    ],
+    "`Preview over. Next: \u0001, \u0001": [
+      "Fim da prévia. Próximo: ",
+      ", ",
+      ""
+    ],
+    "Back to The far coast.": "De volta a A costa distante.",
+    "Back to The far coast": "Voltar para A costa distante",
+    "`\u0001 · \u0001 min · Captions in three languages": [
+      "",
+      " · ",
+      " min · Legendas em três idiomas"
+    ],
+    "The far coast": "A costa distante",
+    "`10-second preview of \u0001": [
+      "Prévia de 10 segundos de ",
+      ""
+    ],
+    "S1:E3": "T1:E3",
+    "S1:E4": "T1:E4",
+    "S2:E1": "T2:E1",
+    "S2:E2": "T2:E2",
+    "The steps": "A escadaria",
+    "Elias climbs to the old town to ask for a loan he knows he will not get.": "Elias sobe até a cidade velha para pedir um empréstimo que sabe que não vai conseguir.",
+    "Nets": "Redes",
+    "One night of fishing that pays for the whole month, or for nothing.": "Uma noite de pesca que paga o mês inteiro, ou nada.",
+    "Open sea": "Mar aberto",
+    "The first trip out after the storm, with half the crew.": "A primeira saída depois da tempestade, com metade da tripulação.",
+    "Low tide": "Maré baixa",
+    "Lia finds what the sea left on the beach and keeps it to herself.": "Lia acha o que o mar deixou na praia e não conta a ninguém.",
+    "`The far coast, \u0001: \u0001": [
+      "A costa distante, ",
+      ": ",
+      ""
+    ],
+    "`The far coast · \u0001": [
+      "A costa distante · ",
+      ""
+    ],
+    "`\u0001 min · Captions in three languages": [
+      "",
+      " min · Legendas em três línguas"
+    ],
+    "Up next": "A seguir",
+    "`Play \u0001, \u0001": [
+      "Assistir a ",
+      ", ",
+      ""
+    ],
+    "`\u0001 · \u0001 min": [
+      "",
+      " · ",
+      " min"
+    ],
+    "This is the last episode for now.": "Por enquanto, este é o último episódio."
+  },
+  "src/blocks/ProfilePickerBlock.tsx": {
+    "Dora": "Dora",
+    "Rafael": "Rafael",
+    "Lia": "Lia",
+    "Kids": "Crianças",
+    "Manage profiles": "Gerenciar perfis",
+    "Who is watching?": "Quem está assistindo?",
+    "`Edit \u0001": [
+      "Editar ",
+      ""
+    ],
+    "For kids": "Infantil",
+    "Add profile": "Adicionar perfil",
+    "New profile: choose a name and a picture.": "Perfil novo: escolha um nome e uma foto.",
+    "`Editing \u0001.": [
+      "Editando ",
+      "."
+    ],
+    "`Loading \u0001's home.": [
+      "Carregando o início de ",
+      "."
+    ],
+    "Done": "Pronto"
+  },
+  "src/blocks/DeliveryHomeBlock.tsx": {
+    "Your bag is empty. Pick a store to start.": "Sua sacola está vazia. Escolha uma loja para começar.",
+    "Your saved addresses open here.": "Seus endereços salvos abrem aqui.",
+    "Pizza": "Pizza",
+    "Burgers": "Hambúrguer",
+    "Japanese": "Japonesa",
+    "Healthy": "Saudável",
+    "Sweets": "Doces",
+    "Grocery": "Mercado",
+    "20% off the second pizza": "20% off na segunda pizza",
+    "Açaí and bowls": "Açaí e bowls",
+    "Bakery": "Padaria",
+    "6 am": "6h",
+    "Free delivery": "Entrega grátis",
+    "Under 30 min": "Até 30 min",
+    "Rated 4.7+": "Nota 4,7+",
+    "Delivering to Rua Harmonia, 120. Change address": "Entregando em Rua Harmonia, 120. Trocar endereço",
+    "Delivering to": "Entregar em",
+    "Bag, empty": "Sacola, vazia",
+    "Search stores and dishes": "Buscar lojas e pratos",
+    "Categories": "Categorias",
+    "Filters": "Filtros",
+    "Stores near you": "Lojas perto de você",
+    "1 store": "1 loja",
+    "`\u0001 stores": [
+      "",
+      " lojas"
+    ],
+    "`Opening \u0001": [
+      "Abrindo ",
+      ""
+    ],
+    "No store with these filters": "Nenhuma loja com esses filtros",
+    "Take out a filter or pick another category.": "Tire um filtro ou escolha outra categoria.",
+    "Clear filters": "Limpar filtros",
+    "`Save \u0001": [
+      "Salvar ",
+      ""
+    ],
+    "`Closed · opens at \u0001": [
+      "Fechada · abre às ",
+      ""
+    ],
+    "`Delivery \u0001": [
+      "Entrega ",
+      ""
+    ]
+  },
+  "src/blocks/StoriesBlock.tsx": {
+    "Open again": "Abrir de novo",
+    "The feed opens here, under the stories row.": "O feed abre aqui, embaixo da fila de stories.",
+    "Stories closed": "Stories fechados",
+    "Close stories": "Fechar stories",
+    "People walking into the sea at sunrise": "Pessoas entrando no mar ao nascer do sol",
+    "First swim of the year": "Primeiro mergulho do ano",
+    "A cup of coffee steaming on a café table": "Uma xícara de café soltando vapor na mesa de um café",
+    "Breakfast by the window": "Café da manhã na janela",
+    "A hiker with a red backpack facing a snowy peak": "Uma pessoa de mochila vermelha diante de um pico nevado",
+    "Made it to the top": "Cheguei lá em cima",
+    "Lights over a night market, out of focus": "Luzes sobre uma feira à noite, fora de foco",
+    "Night market on the way home": "Feira da noite no caminho de casa",
+    "`Sent to Lia: \u0001": [
+      "Enviado para Lia: ",
+      ""
+    ],
+    "Previous story": "Story anterior",
+    "Lia's stories": "Stories da Lia",
+    "You saw all of Lia's stories": "Você viu todos os stories da Lia",
+    "New ones show up here for 24 hours.": "Os novos ficam aqui por 24 horas.",
+    "Watch again": "Ver de novo",
+    "`Story \u0001 of \u0001": [
+      "Story ",
+      " de ",
+      ""
+    ],
+    "Play": "Continuar",
+    "Pause": "Pausar",
+    "Next story": "Próximo story",
+    "Reply to Lia": "Responder para Lia",
+    "Like": "Curtir",
+    "Send reply": "Enviar resposta"
+  },
+  "src/blocks/ChallengeBlock.tsx": {
+    "1 active day": "1 dia ativo",
+    "`\u0001 active days": [
+      "",
+      " dias ativos"
+    ],
+    "1st": "1º",
+    "2nd": "2º",
+    "3rd": "3º",
+    "4th": "4º",
+    "5th": "5º",
+    "6th": "6º",
+    "`Cheer for \u0001 taken back": [
+      "Aplauso para ",
+      " desfeito"
+    ],
+    "`You cheered \u0001": [
+      "Você aplaudiu ",
+      ""
+    ],
+    "`Cheer \u0001": [
+      "Aplaudir ",
+      ""
+    ],
+    "December challenge": "Desafio de dezembro",
+    "100 km in December": "100 km em dezembro",
+    "`\u0001 days left · 6 people": [
+      "Faltam ",
+      " dias · 6 pessoas"
+    ],
+    "`You are \u0001 in distance": [
+      "Você está em ",
+      " em distância"
+    ],
+    "`You are \u0001 in active days": [
+      "Você está em ",
+      " em dias ativos"
+    ],
+    "`\u0001 active days so far": [
+      "",
+      " dias ativos até agora"
+    ],
+    "`\u0001 of \u0001 km": [
+      "",
+      " de ",
+      " km"
+    ],
+    "`\u0001 to go, about \u0001 a day until the 31st.": [
+      "Faltam ",
+      ", uns ",
+      " por dia até o dia 31."
+    ],
+    "Goal reached.": "Meta batida.",
+    "Ranking": "Ranking",
+    "Rank by": "Ordenar por",
+    "Distance": "Distância",
+    "Active days": "Dias ativos",
+    "Top three": "Os três primeiros",
+    "You": "Você",
+    "Goal reached": "Meta batida",
+    "Everyone else": "Os outros"
   }
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Breadcrumb, BulkActionBar, Button, Checkbox, EmptyState, Table, TreeView, useLocale } from "../index";
 import type { TreeNode } from "../index";
 import styles from "./FilesBlock.module.css";
@@ -102,8 +102,38 @@ const folderPath = (id: string): string[] => {
   return walk(folders, []) ?? [];
 };
 
+const kindOf = (name: string): FileRow["kind"] => {
+  const ext = name.split(".").pop()?.toLowerCase() ?? "";
+  if (ext === "pdf") return "pdf";
+  if (["xls", "xlsx", "csv", "numbers"].includes(ext)) return "sheet";
+  if (["png", "jpg", "jpeg", "gif", "webp", "heic", "zip"].includes(ext)) return "image";
+  if (["fig", "sketch", "psd"].includes(ext)) return "design";
+  return "doc";
+};
+
 export function FilesBlock() {
   const locale = useLocale();
+  // Below 760 px each file is one list line (name, then owner, date and size) and the folders fold
+  // into a picker: the table cut the size column and the tree pushed the files to the lower half.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const query = window.matchMedia("(max-width: 760px)");
+    const sync = () => setNarrow(query.matches);
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
+  const picker = useRef<HTMLInputElement>(null);
+  // Delete can be undone for 8 s: it used to remove the files with no way back.
+  const [trash, setTrash] = useState<{ folder: string; rows: FileRow[] } | null>(null);
+  // Undo stays until the next action (another action, an upload or another folder): a fixed 8 s took
+  // it away from someone still reading the notice or moving to the button.
+  const undoRef = useRef<HTMLButtonElement>(null);
+  const [trashFocus, setTrashFocus] = useState(0);
+  useEffect(() => {
+    if (trashFocus) undoRef.current?.focus();
+  }, [trashFocus]);
   const [folder, setFolder] = useState("launch");
   const [files, setFiles] = useState(initialFiles);
   const [selected, setSelected] = useState<string[]>([]);
@@ -117,14 +147,42 @@ export function FilesBlock() {
     if (!files[id]) return;
     setFolder(id);
     setSelected([]);
-    setNotice("");
+    setTrash(null);
+    const name = folderPath(id).slice(-1)[0];
+    const count = files[id].length;
+    setNotice(`${name}, ${count === 1 ? "1 file" : `${count} files`}`);
+  };
+  const upload = (list: FileList | null) => {
+    if (!list || list.length === 0) return;
+    const added: FileRow[] = Array.from(list).map((file, index) => ({
+      id: `u${Date.now()}-${index}`,
+      name: file.name,
+      kind: kindOf(file.name),
+      owner: "You",
+      modified: "Just now",
+      size: Math.max(1, Math.round(file.size / 1000)),
+    }));
+    setFiles((map) => ({ ...map, [folder]: [...added, ...(map[folder] ?? [])] }));
+    setTrash(null);
+    setNotice(added.length === 1 ? `${added[0].name} uploaded.` : `${added.length} files uploaded.`);
+    if (picker.current) picker.current.value = "";
+  };
+  const undoDelete = () => {
+    if (!trash) return;
+    setFiles((map) => ({ ...map, [trash.folder]: [...trash.rows, ...(map[trash.folder] ?? [])] }));
+    setNotice(trash.rows.length === 1 ? "1 file restored." : `${trash.rows.length} files restored.`);
+    setTrash(null);
+    tableRef.current?.focus();
   };
   const act = (action: string) => {
     const count = selected.length;
     const one = count === 1;
+    setTrash(null);
     if (action === "delete") {
       setFiles((map) => ({ ...map, [folder]: rows.filter((row) => !selected.includes(row.id)) }));
-      setNotice(one ? "1 file moved to the trash." : `${count} files moved to the trash.`);
+      setTrash({ folder, rows: rows.filter((row) => selected.includes(row.id)) });
+      setTrashFocus((n) => n + 1);
+      setNotice(one ? "1 file moved to the trash. Undo is available." : `${count} files moved to the trash. Undo is available.`);
     } else if (action === "download") {
       setNotice(one ? "Downloading 1 file." : `Downloading ${count} files.`);
     } else if (action === "move") {
@@ -137,18 +195,22 @@ export function FilesBlock() {
   return (
     <div className={styles.page}>
       <aside className={styles.side}>
-        <Button variant="primary" block leadingIcon={uploadIcon}>New upload</Button>
-        <TreeView
-          label="Folders"
-          items={folders}
-          defaultExpanded={["drive", "projects"]}
-          selected={folder}
-          onSelect={open}
-        />
-        <p className={styles.quota}>
-          <span>6.4 GB of 15 GB used</span>
-          <span className={styles.bar}><span style={{ width: "43%" }} /></span>
-        </p>
+        <Button variant="primary" block leadingIcon={uploadIcon} onClick={() => picker.current?.click()}>New upload</Button>
+        <input ref={picker} type="file" multiple hidden onChange={(event) => upload(event.currentTarget.files)} />
+        {narrow ? (
+          <details className={styles.folders}>
+            <summary>{`Folder: ${path[path.length - 1]}`}</summary>
+            <TreeView label="Folders" items={folders} defaultExpanded={["drive", "projects"]} selected={folder} onSelect={open} />
+          </details>
+        ) : (
+          <TreeView label="Folders" items={folders} defaultExpanded={["drive", "projects"]} selected={folder} onSelect={open} />
+        )}
+        {!narrow && (
+          <p className={styles.quota}>
+            <span>6.4 GB of 15 GB used</span>
+            <span className={styles.bar}><span style={{ width: "43%" }} /></span>
+          </p>
+        )}
       </aside>
       <main className={styles.main}>
         <header className={styles.head}>
@@ -170,7 +232,14 @@ export function FilesBlock() {
             { id: "delete", label: "Delete", icon: trashIcon, tone: "danger" },
           ]}
         />
-        <p className={styles.notice} role="status">{notice}</p>
+        <div className={styles.noticeRow}>
+          <p className={styles.notice} role="status">{notice}</p>
+          {trash && (
+            <Button ref={undoRef} variant="secondary" className={styles.undo} onClick={undoDelete}>
+              Undo
+            </Button>
+          )}
+        </div>
         <div ref={tableRef} tabIndex={-1} className={styles.table}>
           {rows.length === 0 ? (
             <EmptyState title="This folder is empty" message="Files you upload here show up in this list." />
@@ -183,8 +252,8 @@ export function FilesBlock() {
                 {
                   key: "pick",
                   width: "44px",
-                  header: <Checkbox aria-label="Select all files" checked={all} onChange={() => setSelected(all ? [] : rows.map((row) => row.id))} />,
-                  cell: (row) => <Checkbox aria-label={`Select ${row.name}`} checked={selected.includes(row.id)} onChange={() => toggle(row.id)} />,
+                  header: <Checkbox className={styles.pick} aria-label="Select all files" checked={all} onChange={() => setSelected(all ? [] : rows.map((row) => row.id))} />,
+                  cell: (row) => <Checkbox className={styles.pick} aria-label={`Select ${row.name}`} checked={selected.includes(row.id)} onChange={() => toggle(row.id)} />,
                 },
                 {
                   key: "name",
@@ -194,13 +263,20 @@ export function FilesBlock() {
                   cell: (row) => (
                     <span className={styles.name}>
                       <span className={styles.kind} data-kind={row.kind} aria-hidden="true">{kindLabel[row.kind].slice(0, 1)}</span>
-                      {row.name}
+                      <span className={styles.nameText}>
+                        {row.name}
+                        {narrow && <span className={styles.meta}>{`${row.owner} · ${formatModified(row.modified, locale)} · ${formatSize(row.size, locale)}`}</span>}
+                      </span>
                     </span>
                   ),
                 },
-                { key: "owner", header: "Owner", cell: (row) => row.owner },
-                { key: "modified", header: "Modified", cell: (row) => formatModified(row.modified, locale) },
-                { key: "size", header: "Size", align: "num", cell: (row) => formatSize(row.size, locale) },
+                ...(narrow
+                  ? []
+                  : [
+                      { key: "owner", header: "Owner", cell: (row: FileRow) => row.owner },
+                      { key: "modified", header: "Modified", cell: (row: FileRow) => formatModified(row.modified, locale) },
+                      { key: "size", header: "Size", align: "num" as const, cell: (row: FileRow) => formatSize(row.size, locale) },
+                    ]),
               ]}
             />
           )}

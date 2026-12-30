@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Button, Callout, ModifierGroup, NumberInput, Skeleton, StickyFooter, Textarea, modifiersPrice, requiredFirst, useCurrency, useLocale, validateModifiers } from "../index";
 import type { ModifierGroupData, ModifierValue } from "../index";
 import { photos } from "./photos";
@@ -56,12 +56,13 @@ const groups: ModifierGroupData[] = requiredFirst([
         ],
       },
       { id: "lemon", label: "Lemon slices", price: 0 },
-      { id: "plain", label: "Nothing, just the tea", price: 0 },
+      { id: "plain", label: "Nothing, just the tea" },
     ],
   },
   {
     id: "sweeteners",
     label: "Sweeteners",
+    description: "Choose up to 4, at most 2 of each · 2 free",
     max: 4,
     freeCount: 2,
     options: [
@@ -81,6 +82,8 @@ export function MenuItemBlock({ state = "ready" }: MenuItemBlockProps) {
   const currency = useCurrency();
   const locale = useLocale();
   const money = new Intl.NumberFormat(locale, { style: "currency", currency });
+  // Os adicionais saem na mesma moeda do preço: sem isso o grupo usava BRL e o total somava moedas diferentes.
+  const formatOptions = useMemo<Intl.NumberFormatOptions>(() => ({ style: "currency", currency }), [currency]);
   const [value, setValue] = useState<ModifierValue>({ black: 1 });
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState("");
@@ -152,7 +155,7 @@ export function MenuItemBlock({ state = "ready" }: MenuItemBlockProps) {
           ) : (
             <div ref={list} className={styles.groups}>
               {groups.map((group) => (
-                <ModifierGroup key={group.id} {...group} value={value} onChange={setValue} error={errors[group.id]} groupErrors={errors} />
+                <ModifierGroup key={group.id} {...group} formatOptions={formatOptions} value={value} onChange={setValue} error={errors[group.id]} groupErrors={errors} />
               ))}
 
               <Textarea label="Notes for the kitchen" placeholder="Weaker tea, milk on the side…" maxLength={140} value={note} onChange={(event) => setNote(event.target.value)} />

@@ -1,7 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ComboboxOption } from "../index";
-import { Button, Combobox, IconButton, Item, useLocale } from "../index";
+import { Button, ChoiceCard, ChoiceCardGroup, Combobox, IconButton, Item, useCurrency, useLocale } from "../index";
 import styles from "./PlaceSearchBlock.module.css";
 
 // Plan a ride: pickup and destination as two linked search fields, saved places and recent trips
@@ -27,6 +27,11 @@ const places: Place[] = [
   { id: "library", name: "City Library", address: "300 Maple Avenue", kind: "place", x: 470, y: 260 },
   { id: "ferry", name: "Ferry Terminal", address: "1 Quay Road", kind: "place", x: 770, y: 60 },
 ];
+// Prices grow with the distance; in the app they come from the ride service.
+const rideOptions = [
+  { id: "economy", name: "Economy", seats: 4, eta: 3, base: 6, perKm: 2.1 },
+  { id: "comfort", name: "Comfort", seats: 4, eta: 6, base: 9, perKm: 2.9 },
+];
 const saved = places.filter((place) => place.kind === "home" || place.kind === "work");
 const recent = places.filter((place) => place.kind === "recent");
 // Distance along the streets of the drawing (150 units per kilometer) and about 3.8 minutes per
@@ -46,22 +51,25 @@ const PIN = "M12 2.5a7 7 0 0 1 7 7c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 7-7Zm0 4.5a
 const SWAP = "M7 3.5 2.5 8H6v8h2V8h3.5L7 3.5Zm10 17 4.5-4.5H18V8h-2v8h-3.5l4.5 4.5Z";
 const iconFor = (kind: Place["kind"]) => (kind === "home" ? HOME : kind === "work" ? WORK : kind === "recent" ? CLOCK : PIN);
 
-const optionOf = (place: Place, kmText: (km: number) => string): ComboboxOption => ({
+// Distances count from the pickup chosen: after a swap they kept measuring from the current location.
+const optionOf = (place: Place, kmText: (km: number) => string, from: Place): ComboboxOption => ({
   value: place.id,
   label: place.name,
   description: place.address,
-  meta: place.id === HERE.id ? undefined : kmText(kmBetween(HERE, place)),
+  meta: place.id === HERE.id || place.id === from.id ? undefined : kmText(kmBetween(from, place)),
   group: place.id === HERE.id ? undefined : place.kind === "home" || place.kind === "work" ? "Saved" : place.kind === "recent" ? "Recent" : "Places",
 });
 const find = (id: string | null) => (id === HERE.id ? HERE : places.find((place) => place.id === id) ?? null);
 
 // A phone shows only the stretch between pickup and destination, so the names on the map keep a
 // size that reads; the computer shows the whole drawing.
+// The frame takes every point of the route, the avenue at y = 240 included: with only the two ends,
+// a route through the avenue left the frame at the top.
 function frameOf(pickup: Place, destination: Place) {
   const left = Math.min(pickup.x, destination.x) - 90;
   const right = Math.max(pickup.x, destination.x) + 90;
-  const top = Math.min(pickup.y, destination.y) - 60;
-  const bottom = Math.max(pickup.y, destination.y) + 50;
+  const top = Math.min(pickup.y, destination.y, 240) - 60;
+  const bottom = Math.max(pickup.y, destination.y, 240) + 50;
   const width = Math.max(right - left, (bottom - top) * 1.8, 440);
   const height = width / 1.8;
   return `${(left + right - width) / 2} ${(top + bottom - height) / 2} ${width} ${height}`;
@@ -121,6 +129,26 @@ export function PlaceSearchBlock() {
   const [pickupId, setPickupId] = useState<string>(HERE.id);
   const [destinationId, setDestinationId] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState(false);
+  const [notice, setNotice] = useState("");
+  const destinationField = useRef<HTMLDivElement>(null);
+  const currency = useCurrency();
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency });
+  // After the destination is set, the ride options come right here: before, the button only said that
+  // they open in the app. The focus follows each step, since the button that had it goes away.
+  const [showRides, setShowRides] = useState(false);
+  const [rideId, setRideId] = useState("economy");
+  const tripRef = useRef<HTMLElement>(null);
+  // After Request the card becomes the request itself: before, the options stayed open and a second
+  // Enter asked for the same ride again.
+  const [requested, setRequested] = useState(false);
+  const [focusStep, setFocusStep] = useState<"see" | "rides" | "requested" | null>(null);
+  useEffect(() => {
+    if (!focusStep) return;
+    const selector = { see: "[data-step=see]", rides: "[aria-checked=true]", requested: "[data-step=requested]" }[focusStep];
+    const target = tripRef.current?.querySelector<HTMLElement>(selector);
+    target?.focus();
+    setFocusStep(null);
+  }, [focusStep]);
   const pickup = find(pickupId) ?? HERE;
   const destination = find(destinationId);
   const distance = destination ? kmBetween(pickup, destination) : 0;
@@ -128,6 +156,14 @@ export function PlaceSearchBlock() {
   const choose = (id: string | null) => {
     setDestinationId(id);
     setConfirmed(false);
+    setShowRides(false);
+    setRequested(false);
+    setNotice("");
+  };
+  // Change destination empties the field and puts the focus in it: before, it only undid the confirmation.
+  const changeDestination = () => {
+    choose(null);
+    window.requestAnimationFrame(() => destinationField.current?.querySelector("input")?.focus());
   };
   // Swapping keeps the trip: the destination becomes the pickup and the other way round.
   const swap = () => {
@@ -135,6 +171,9 @@ export function PlaceSearchBlock() {
     setPickupId(destination.id);
     setDestinationId(pickup.id);
     setConfirmed(false);
+    setShowRides(false);
+    setRequested(false);
+    setNotice("");
   };
   const list = (title: string, items: Place[]) => (
     <section className={styles.group} aria-label={title}>
@@ -147,7 +186,7 @@ export function PlaceSearchBlock() {
               title={place.name}
               description={place.address}
               media={<span className={styles.badge}>{icon(iconFor(place.kind))}</span>}
-              actions={<span className={styles.km}>{kmText(kmBetween(HERE, place))}</span>}
+              actions={place.id === pickup.id ? undefined : <span className={styles.km}>{kmText(kmBetween(pickup, place))}</span>}
               selected={destinationId === place.id}
               onClick={() => choose(place.id)}
             />
@@ -168,47 +207,135 @@ export function PlaceSearchBlock() {
           <div className={styles.fields}>
             <Combobox
               label="Pickup"
+              disabled={requested}
+              aria-describedby={requested ? "trip-locked" : undefined}
               icon={<span className={styles.from} />}
-              options={[HERE, ...places].map((place) => optionOf(place, kmText))}
+              options={[HERE, ...places].map((place) => optionOf(place, kmText, HERE))}
               value={pickupId}
               onChange={(option) => {
                 setPickupId(option?.value ?? HERE.id);
                 setConfirmed(false);
+                setShowRides(false);
+                setRequested(false);
+                setNotice("");
               }}
             />
+            <div ref={destinationField} className={styles.field}>
             <Combobox
               label="Destination"
+              disabled={requested}
+              aria-describedby={requested ? "trip-locked" : undefined}
               icon={<span className={styles.to} />}
               placeholder="Where to?"
-              options={[HERE, ...places].filter((place) => place.id !== pickupId).map((place) => optionOf(place, kmText))}
+              options={[HERE, ...places].filter((place) => place.id !== pickupId).map((place) => optionOf(place, kmText, pickup))}
               value={destinationId}
               onChange={(option) => choose(option?.value ?? null)}
               emptyMessage="No place with that name nearby"
               clearable
             />
+            </div>
           </div>
-          <IconButton className={styles.swap} variant="outline" size="sm" icon={icon(SWAP)} aria-label="Swap pickup and destination" disabled={!destination} onClick={swap} />
+          <IconButton className={styles.swap} variant="outline" size="sm" icon={icon(SWAP)} aria-label="Swap pickup and destination" disabled={!destination || requested} onClick={swap} />
         </div>
+        {requested && (
+          <p id="trip-locked" className={styles.lockNote}>
+            To change the trip, cancel the request.
+          </p>
+        )}
 
         {destination ? (
-          <section className={styles.trip} aria-label="Trip">
+          <section ref={tripRef} className={styles.trip} aria-label="Trip">
             <div className={styles.tripText}>
               <p className={styles.tripTitle}>{destination.name}</p>
               <p className={styles.muted}>
                 {`${kmText(distance)} · about ${minutesFor(distance)} min`}
               </p>
             </div>
-            <Button block variant={confirmed ? "secondary" : "primary"} onClick={() => setConfirmed(!confirmed)}>
-              {confirmed ? "Change destination" : "Confirm destination"}
-            </Button>
+            {confirmed && requested ? (
+              <div className={styles.tripActions}>
+                <p className={styles.tripTitle} data-step="requested" tabIndex={-1}>
+                  {`Looking for a driver · ${rideOptions.find((ride) => ride.id === rideId)!.name} · ${money.format(rideOptions.find((ride) => ride.id === rideId)!.base + rideOptions.find((ride) => ride.id === rideId)!.perKm * distance)}`}
+                </p>
+                <Button
+                  block
+                  variant="secondary"
+                  onClick={() => {
+                    setRequested(false);
+                    setNotice("Request canceled. Choose a ride again.");
+                    setFocusStep("rides");
+                  }}
+                >
+                  Cancel request
+                </Button>
+              </div>
+            ) : confirmed && showRides ? (
+              <div className={styles.tripActions}>
+                <ChoiceCardGroup label={`Rides to ${destination.name}`} value={rideId} onChange={(value) => setRideId(String(value))} columns={1}>
+                  {rideOptions.map((ride) => (
+                    <ChoiceCard
+                      key={ride.id}
+                      value={ride.id}
+                      title={ride.name}
+                      description={`${ride.seats} seats · ${ride.eta} min away`}
+                      meta={<strong>{money.format(ride.base + ride.perKm * distance)}</strong>}
+                    />
+                  ))}
+                </ChoiceCardGroup>
+                <Button
+                  block
+                  variant="primary"
+                  onClick={() => {
+                    setRequested(true);
+                    setNotice(`${rideOptions.find((ride) => ride.id === rideId)!.name} requested to ${destination.name}, ${destination.address}.`);
+                    setFocusStep("requested");
+                  }}
+                >
+                  {`Request ${rideOptions.find((ride) => ride.id === rideId)!.name}`}
+                </Button>
+                <Button block variant="secondary" onClick={changeDestination}>
+                  Change destination
+                </Button>
+              </div>
+            ) : confirmed ? (
+              <div className={styles.tripActions}>
+                <Button
+                  block
+                  variant="primary"
+                  data-step="see"
+                  onClick={() => {
+                    setShowRides(true);
+                    setFocusStep("rides");
+                  }}
+                >
+                  See ride options
+                </Button>
+                <Button block variant="secondary" onClick={changeDestination}>
+                  Change destination
+                </Button>
+              </div>
+            ) : (
+              <Button
+                block
+                variant="primary"
+                onClick={() => {
+                  setConfirmed(true);
+                  setNotice(`Destination set: ${destination.address}`);
+                  setFocusStep("see");
+                }}
+              >
+                Confirm destination
+              </Button>
+            )}
           </section>
         ) : null}
         <p className={styles.notice} role="status">
-          {destination && confirmed ? `Destination set: ${destination.address}` : ""}
+          {notice}
         </p>
 
-        {list("Saved places", saved)}
-        {list("Recent", recent)}
+        {/* While a ride is requested, only Cancel request changes the trip: the fields, the swap and the
+            lists used to drop the request without a word. */}
+        {!requested && list("Saved places", saved)}
+        {!requested && list("Recent", recent)}
       </div>
 
       <div className={styles.mapArea}>

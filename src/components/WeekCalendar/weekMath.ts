@@ -52,8 +52,9 @@ export interface PlacedItem extends DayItem {
 }
 
 /**
- * Eventos que se cruzam ficam lado a lado, como nas agendas de calendário: cada grupo de eventos
- * ligados por sobreposição divide a largura do dia em colunas, e cada evento pega a primeira livre.
+ * Eventos que se cruzam ficam em cascata, como nas agendas de calendário: cada grupo de eventos
+ * ligados por sobreposição ganha colunas, cada evento pega a primeira livre, e a coluna diz quanto
+ * ele recua na cascata.
  */
 export function layoutDay(items: DayItem[]): PlacedItem[] {
   const sorted = [...items].sort((a, b) => a.start - b.start || b.end - a.end || a.id.localeCompare(b.id));

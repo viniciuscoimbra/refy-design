@@ -1,5 +1,5 @@
 "use client";
-import { isValidElement, useState } from "react";
+import { isValidElement, useRef, useState } from "react";
 import type { SVGProps } from "react";
 import { Avatar, Badge, Button, D3Chart, EmptyState, Item, PageHeader, ProgressBar, Segmented } from "../index";
 import { neighborhoodFeatureCollection } from "./neighborhoods.geojson";
@@ -54,7 +54,51 @@ export function VisitRouteBlock() {
   const statusOf = (stop: Stop) => (visited.includes(stop.id) ? "visited" : stop.id === nextId ? "next" : "later");
   const selected = stops.find((stop) => stop.id === selectedId)!;
   const shown = stops.filter((stop) => filter === "all" || (filter === "done" ? visited.includes(stop.id) : !visited.includes(stop.id)));
-  const toggleVisited = (id: string) => setVisited((rows) => (rows.includes(id) ? rows.filter((row) => row !== id) : [...rows, id]));
+  const [announce, setAnnounce] = useState("");
+  const [lastMarked, setLastMarked] = useState<string | null>(null);
+  // Logo depois de marcar, o botão (agora da próxima parada) continua sob o dedo: trava por 600 ms para
+  // um toque duplo não marcar duas paradas.
+  const [locked, setLocked] = useState(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
+  const reveal = () => requestAnimationFrame(() => {
+    titleRef.current?.focus({ preventScroll: true });
+    doneRef.current?.scrollIntoView({ block: "nearest" });
+  });
+  // Marcar a visita leva à próxima parada e diz o progresso: o gesto seguinte do corretor é ir para a próxima.
+  // O foco vai ao título da próxima, não fica no botão: no mesmo lugar ele passaria a marcar a parada seguinte,
+  // e um toque duplo marcava duas. O "Desfazer" ao lado do aviso devolve a última marcada sem procurá-la.
+  const toggleVisited = (id: string) => {
+    if (visited.includes(id)) {
+      setVisited(visited.filter((row) => row !== id));
+      setAnnounce("");
+      setLastMarked(null);
+      return;
+    }
+    const rows = [...visited, id];
+    const marked = stops.find((stop) => stop.id === id)!;
+    setVisited(rows);
+    setLastMarked(id);
+    const next = stops.find((stop) => !rows.includes(stop.id));
+    if (next) {
+      setSelectedId(next.id);
+      setLocked(true);
+      window.setTimeout(() => setLocked(false), 600);
+      setAnnounce(`Stop ${marked.order} marked as visited. Next: ${next.title}, ${next.time}`);
+      reveal();
+    } else {
+      setAnnounce(`Stop ${marked.order} marked as visited. Route complete`);
+    }
+  };
+  const undoLast = () => {
+    if (!lastMarked) return;
+    const undone = stops.find((stop) => stop.id === lastMarked)!;
+    setVisited((rows) => rows.filter((row) => row !== lastMarked));
+    setSelectedId(lastMarked);
+    setLastMarked(null);
+    setAnnounce(`Stop ${undone.order} is back on the route`);
+    reveal();
+  };
   const progress = Math.round((visited.length / stops.length) * 100);
 
   const map = (
@@ -77,6 +121,13 @@ export function VisitRouteBlock() {
       onSelect={(datum) => setSelectedId(stops.find((stop) => stop.area === datum.id)!.id)}
       renderOverlay={({ scene }) => (
         <g className={styles.overlay} aria-hidden="true">
+          <polyline
+            className={styles.path}
+            points={stops
+              .map((stop) => scene.marks.find((mark) => mark.id === stop.area))
+              .map((mark) => `${mark?.x ?? 0},${mark?.y ?? 0}`)
+              .join(" ")}
+          />
           {scene.marks.map((mark) => {
             const stop = stops.find((row) => row.area === mark.id)!;
             if (stop.id !== selectedId || !isValidElement<SVGProps<SVGPathElement>>(mark.element)) return null;
@@ -87,7 +138,7 @@ export function VisitRouteBlock() {
             return (
               <g key={mark.id} className={styles.pin} transform={`translate(${mark.x ?? 0} ${mark.y ?? 0})`} data-status={statusOf(stop)} data-on={stop.id === selectedId || undefined}>
                 <circle r={13} />
-                <text>{stop.order}</text>
+                <text>{statusOf(stop) === "visited" && stop.id !== selectedId ? "✓" : stop.order}</text>
               </g>
             );
           })}
@@ -125,7 +176,7 @@ export function VisitRouteBlock() {
           <img src={selected.photo} alt={selected.alt} />
           <div className={styles.detailBody}>
             <Badge tone={statusTone[statusOf(selected)]}>{statusLabel[statusOf(selected)]}</Badge>
-            <h2>
+            <h2 ref={titleRef} tabIndex={-1}>
               {selected.order}. {selected.title}
             </h2>
             <p>
@@ -137,10 +188,19 @@ export function VisitRouteBlock() {
                 {selected.time} with {selected.contact}
               </span>
             </p>
-            <Button variant={visited.includes(selected.id) ? "secondary" : "primary"} onClick={() => toggleVisited(selected.id)}>
-              {visited.includes(selected.id) ? "Undo visit" : "Mark as visited"}
-            </Button>
           </div>
+          {/* O aviso vem antes do botão: abaixo dele ficava fora da tela do celular. */}
+          <div ref={doneRef} className={styles.done}>
+            <p role="status">{announce}</p>
+            {lastMarked && announce && (
+              <Button className={styles.undo} variant="link" size="sm" onClick={undoLast}>
+                Undo
+              </Button>
+            )}
+          </div>
+          <Button className={styles.mark} variant={visited.includes(selected.id) ? "secondary" : "primary"} aria-disabled={locked || undefined} onClick={() => !locked && toggleVisited(selected.id)}>
+            {visited.includes(selected.id) ? "Undo visit" : "Mark as visited"}
+          </Button>
         </article>
         <aside className={styles.aside} aria-label="Stops">
           <div className={styles.progress}>

@@ -49,16 +49,18 @@ test("contract-01: Assinar diz o que falta e, com leitura e assinatura, mostra o
 });
 
 // interação: Segmented, Timer, Button
-test("focus-01: pular conta a sessão e troca para a pausa; pular a pausa volta ao foco", async ({ page }) => {
+test("focus-01: pular sem o timer correr não conta sessão e troca para a pausa; pular a pausa volta ao foco", async ({ page }) => {
   test.setTimeout(90000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const frame = await openTemplate(page, "focus-01");
-  await expect(frame.getByText("0 sessions today")).toBeVisible();
+  // Duas sessões já foram feitas hoje; pular sem o timer correr não soma uma terceira.
+  await expect(frame.getByText("2 sessions today")).toBeVisible();
   await expect(frame.getByRole("radio", { name: "25 min" })).toBeChecked();
 
   await frame.getByRole("button", { name: "Skip to break" }).click();
-  await expect(frame.getByText("1 session today")).toBeVisible();
+  await expect(frame.getByText("2 sessions today")).toBeVisible();
+  await expect(frame.getByRole("status").filter({ hasText: "Break of 5 min ready." })).toHaveCount(1);
   await expect(frame.getByRole("radio", { name: "Break" })).toBeChecked();
   await expect(frame.getByRole("radio", { name: "5 min" })).toBeChecked();
   await expect(frame.getByRole("radio", { name: "10 min" })).toBeVisible();
@@ -66,7 +68,7 @@ test("focus-01: pular conta a sessão e troca para a pausa; pular a pausa volta 
   await frame.getByRole("button", { name: "Skip break" }).click();
   await expect(frame.getByRole("radio", { name: "Focus" })).toBeChecked();
   await expect(frame.getByRole("radio", { name: "25 min" })).toBeChecked();
-  await expect(frame.getByText("1 session today")).toBeVisible();
+  await expect(frame.getByText("2 sessions today")).toBeVisible();
   expect(errors).toEqual([]);
 });
 

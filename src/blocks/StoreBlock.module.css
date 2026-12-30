@@ -28,10 +28,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-8) var(--space-6);
 }
+/* Each card takes three rows of the grid as a subgrid, so the photo, the name with the price and the
+   button line up across the row even when one name runs to two lines. */
 .product {
   display: grid;
-  grid-template-rows: auto auto 1fr;
-  gap: var(--space-4);
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-4);
   min-width: 0;
 }
 .media {
@@ -142,6 +145,7 @@
   }
   .productRow {
     display: grid;
+    grid-template-rows: 1fr auto;
     gap: var(--space-1);
   }
   .shipping {

@@ -82,7 +82,7 @@ function Overview({
             ["Superfície", "--surface"],
             ["Texto", "--ink-1"],
             ["Informação", "--info"],
-            ["Atenção", "--warn"],
+            ["Atenção", "--weak"],
             ["Erro", "--critical"],
           ].map(([label, token]) => (
             <div key={token}>

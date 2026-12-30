@@ -55,7 +55,7 @@ function EditableWeek(props: Partial<ComponentProps<typeof WeekCalendar>>) {
   );
 }
 
-/** A work week with overlapping events side by side, the "now" line on Wednesday and drag to move or resize. */
+/** A work week with overlapping events in cascade, the "now" line on Wednesday and drag to move or resize. */
 export const Padrao: Story = { name: "Default", render: () => <EditableWeek /> };
 
 /** Read only: without `onEventChange`, events open but do not move. */

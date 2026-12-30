@@ -1,0 +1,497 @@
+/* Media templates: dark, like the apps people watch at night. Each block opens a dark theme scope
+   (ThemeProvider mode="dark"), so every color below is a token of that scope. */
+.app {
+  position: relative;
+  min-block-size: 100dvh;
+  background: var(--bg);
+  color: var(--ink-1);
+}
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+  inline-size: min(100%, 1280px);
+  min-inline-size: 0;
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-margin, var(--space-6)) var(--space-10);
+}
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+.meta {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-base);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.rowTitle {
+  margin: 0;
+  color: var(--ink-1);
+  font-family: var(--font-heading, inherit);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold, 600);
+}
+.poster {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Hero: the key art fills the top edge to edge and fades into the page; the text sits on the fade.
+   On a wide screen the art takes the right side, so a small file does not blow up across the screen. */
+/* App frame: over the top of the art, on a short dark fade so the name and the tools read on any photo. */
+.appBar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--page-margin, var(--space-6));
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--bg) 80%, transparent), transparent);
+}
+.appName {
+  font-family: var(--font-heading, inherit);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semi);
+  letter-spacing: -0.01em;
+}
+.appTools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.appProfile {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.appProfile:focus-visible {
+  outline: 2px solid var(--focus, var(--primary));
+  outline-offset: 2px;
+}
+.playerBar {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2) var(--page-margin, var(--space-6)) 0;
+}
+.nextCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-block-size: min(78dvh, 560px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.heroImage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+/* Each key art says where its subject is, so the narrow crop keeps the lighthouse and the coast in
+   view; the coast also drops its washed-out sky on a phone by anchoring a taller image to the bottom. */
+.heroKeeper {
+  object-position: 74% 50%;
+}
+.heroCoast {
+  object-position: 16% 100%;
+}
+@media (max-width: 899px) {
+  .heroCoast {
+    inset-block-start: auto;
+    block-size: 135%;
+  }
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, var(--bg) 24%, color-mix(in oklab, var(--bg) 86%, transparent) 54%, color-mix(in oklab, var(--bg) 52%, transparent) 76%, transparent 96%);
+}
+.heroBody {
+  display: grid;
+  gap: var(--space-4);
+  inline-size: min(100%, 1280px);
+  margin-inline: auto;
+  padding: var(--space-10) var(--page-margin, var(--space-6)) var(--space-6);
+}
+.heroBody > * {
+  max-inline-size: 560px;
+}
+.heroBody > .heroTitle {
+  max-inline-size: 760px;
+}
+.heroTitle {
+  margin: 0;
+  color: var(--ink-1);
+  font-family: var(--font-heading, inherit);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-bold, 700);
+  line-height: 1.05;
+}
+.hero .meta {
+  color: var(--ink-1);
+}
+.heroText {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: var(--text-h5);
+  line-height: 1.5;
+}
+@media (min-width: 900px) {
+  .hero {
+    min-block-size: 520px;
+  }
+  /* The art fades into the page on its start edge by a mask, so no seam shows where it begins. */
+  .heroImage {
+    inset-inline-start: auto;
+    inline-size: min(72%, 1040px);
+    -webkit-mask-image: linear-gradient(to right, transparent, color-mix(in srgb, var(--ink-1) 20%, transparent) 30%, color-mix(in srgb, var(--ink-1) 70%, transparent) 55%, var(--ink-1) 80%);
+    mask-image: linear-gradient(to right, transparent, color-mix(in srgb, var(--ink-1) 20%, transparent) 30%, color-mix(in srgb, var(--ink-1) 70%, transparent) 55%, var(--ink-1) 80%);
+  }
+  .heroImage:dir(rtl) {
+    -webkit-mask-image: linear-gradient(to left, transparent, color-mix(in srgb, var(--ink-1) 20%, transparent) 30%, color-mix(in srgb, var(--ink-1) 70%, transparent) 55%, var(--ink-1) 80%);
+    mask-image: linear-gradient(to left, transparent, color-mix(in srgb, var(--ink-1) 20%, transparent) 30%, color-mix(in srgb, var(--ink-1) 70%, transparent) 55%, var(--ink-1) 80%);
+  }
+  .hero::before {
+    background: linear-gradient(to top, var(--bg) 0, transparent 35%);
+  }
+  .heroTitle {
+    font-size: var(--text-display);
+  }
+}
+
+/* Rails: continue watching in wide frames with the bar of what was seen; the others as posters. */
+.wide {
+  --media-rail-aspect: 16 / 9;
+  --media-rail-item-width: 240px;
+}
+.tall {
+  --media-rail-aspect: 2 / 3;
+  --media-rail-item-width: 150px;
+}
+.still {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.seen {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  block-size: 4px;
+  background: var(--primary);
+}
+
+/* Episodes: a wide frame that plays, the name and the time, and the summary under it on a phone. */
+.season {
+  inline-size: min(100%, 240px);
+}
+.episodes {
+  max-inline-size: 960px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+}
+.episode {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-areas: "thumb head" "text text";
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+}
+.episodeThumb {
+  grid-area: thumb;
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.episodeThumb img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.episodeThumb:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: var(--control-focus-offset, 2px);
+}
+.thumbProgress {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  block-size: 4px;
+  background: var(--primary);
+}
+.watchedMark {
+  vertical-align: -3px;
+  margin-inline-end: var(--space-1);
+  color: var(--good-ink, var(--primary-ink));
+}
+.playMark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--bg) 60%, transparent);
+  color: var(--ink-1);
+}
+.episodeHead {
+  grid-area: head;
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+.episodeHead strong {
+  font-size: var(--text-h5);
+  font-weight: var(--weight-semibold, 600);
+}
+.episodeText {
+  grid-area: text;
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+@media (min-width: 720px) {
+  .episode {
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-areas: "thumb head" "thumb text";
+    align-items: start;
+  }
+  .episodeHead {
+    align-self: end;
+  }
+}
+.details {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+.details dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-h5);
+}
+
+/* Player: the video in front; on a wide screen what comes next stays beside it. */
+.player {
+  display: grid;
+  gap: var(--space-8);
+  inline-size: min(100%, 1280px);
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-margin, var(--space-6)) var(--space-10);
+}
+.playerMain {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+.playerHead {
+  margin-block-end: 0;
+}
+.nextItem {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-areas: "thumb head";
+  gap: var(--space-4);
+  align-items: center;
+}
+@media (min-width: 1000px) {
+  .player {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+}
+
+/* Profiles: large faces in the middle of the screen. */
+.profiles {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-8);
+  min-block-size: 100dvh;
+  padding: var(--space-8) var(--page-margin, var(--space-6));
+  text-align: center;
+}
+.profilesTitle {
+  margin: 0;
+  color: var(--ink-1);
+  font-family: var(--font-heading, inherit);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semibold, 600);
+}
+.profileGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 96px));
+  justify-content: center;
+  gap: var(--space-6) var(--space-5);
+}
+.profile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2);
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.profile:hover,
+.profile:focus-visible {
+  color: var(--ink-1);
+}
+.profile:focus-visible {
+  outline: none;
+}
+.faceFrame {
+  position: relative;
+  display: block;
+  inline-size: min(96px, 100%);
+  border-radius: var(--radius-lg);
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color var(--motion-duration-fast, 120ms);
+}
+.profile:hover .faceFrame,
+.profile:focus-visible .faceFrame {
+  outline-color: var(--ink-1);
+}
+.face[data-refy-avatar] {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-h2);
+}
+.kidsArt {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  background: var(--good);
+  color: var(--bg);
+}
+.kidsArt svg {
+  inline-size: 58%;
+  block-size: 58%;
+}
+.editMark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--bg) 55%, transparent);
+  color: var(--ink-1);
+}
+.editMark svg {
+  inline-size: 32px;
+  block-size: 32px;
+}
+.profileName {
+  font-size: var(--text-h5);
+  font-weight: var(--weight-medium, 500);
+}
+.addAvatar {
+  display: grid;
+  place-items: center;
+  inline-size: min(96px, 100%);
+  aspect-ratio: 1;
+  border: 2px dashed var(--line-strong, var(--ink-3));
+  border-radius: var(--radius-lg);
+  color: var(--ink-2);
+}
+.addAvatar svg {
+  inline-size: 40px;
+  block-size: 40px;
+}
+@media (min-width: 720px) {
+  .profileGrid {
+    grid-template-columns: repeat(4, 160px);
+  }
+  .faceFrame,
+  .addAvatar {
+    inline-size: 144px;
+  }
+  .profilesTitle {
+    font-size: var(--text-h1);
+  }
+}
+
+@media (max-width: 480px) {
+  .page,
+  .player {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+    padding-block-start: 0;
+  }
+  /* On a phone the video runs edge to edge, as in the apps: the page margin stays for the text. */
+  .player .video {
+    margin-inline: calc(var(--page-margin-phone, var(--space-4)) * -1);
+    border-radius: 0;
+  }
+  .heroBody {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+  .heroTitle {
+    font-size: var(--text-h2);
+  }
+  .episode,
+  .nextItem {
+    grid-template-columns: 136px minmax(0, 1fr);
+  }
+}

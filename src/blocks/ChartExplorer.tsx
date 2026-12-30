@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AreaChart,
   BarChart,
@@ -34,10 +34,22 @@ export function ChartExplorer() {
     [period, setPeriod] = useState("all"),
     [curve, setCurve] = useState<"smooth" | "linear" | "step">("smooth"),
     [stacked, setStacked] = useState(false);
+  // Below 480 px twelve month names touched or overlapped on the x axis: every other one is shown,
+  // and each point still says its month.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const query = window.matchMedia("(max-width: 480px)");
+    const update = () => setNarrow(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const count = period === "quarter" ? 3 : period === "semester" ? 6 : 12;
   const data = visits.slice(-count),
     secondary = downloads.slice(-count),
-    ticks = labels.slice(-count);
+    ticks = labels.slice(-count),
+    axis = narrow && count > 6 ? ticks.map((label, index) => (index % 2 === 0 ? label : "")) : ticks;
   // With no data the chart gives way to the empty state; the app reaches it when the account has no visits yet.
   const empty = data.length === 0;
   const series = [
@@ -80,7 +92,7 @@ export function ChartExplorer() {
             showTitle={false}
             label="Library activity"
             series={series}
-            xLabels={ticks}
+            xLabels={axis}
             pointLabels={ticks}
             curve={curve}
             stacked={stacked}
@@ -92,7 +104,7 @@ export function ChartExplorer() {
             showTitle={false}
             label="Library activity"
             series={series}
-            xLabels={ticks}
+            xLabels={axis}
             pointLabels={ticks}
             curve={curve}
             area={false}
@@ -131,15 +143,21 @@ export function ChartExplorer() {
             />
           )
         ) : (
-          <div>
-            <Sparkline
-              label="Views trend"
-              data={data}
-              width={220}
-              height={64}
-            />
+          <div className={styles.trend}>
+            {/* The trend says the number it shows: before, a bare line and a raw list of values. */}
+            <p className={styles.trendValue}>
+              <strong>{(data[data.length - 1] ?? 0).toLocaleString(locale)}</strong>
+              {` views in ${ticks[ticks.length - 1]}`}
+            </p>
             <p className={styles.meta}>
-              Lookups: {data.join(", ") || "no data"}
+              {data.length > 1
+                ? `${data[data.length - 1] >= data[0] ? "Up" : "Down"} ${Math.abs(Math.round(((data[data.length - 1] - data[0]) / data[0]) * 100))}% since ${ticks[0]}`
+                : "No data for this period."}
+            </p>
+            <Sparkline label={`Views from ${ticks[0]} to ${ticks[ticks.length - 1]}`} data={data} width={320} height={80} />
+            <p className={styles.trendEnds} aria-hidden="true">
+              <span>{ticks[0]}</span>
+              <span>{ticks[ticks.length - 1]}</span>
             </p>
           </div>
         )}

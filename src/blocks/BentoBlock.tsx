@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Badge, Button, Card, Hero, Segmented, Sparkline, Stat, useCurrency, useLocale } from "../index";
+import { Button, Card, Hero, Segmented, Sparkline, Stat, Table, useLocale } from "../index";
 import { photos } from "./photos";
 import styles from "./BentoBlock.module.css";
 
-// Sample numbers for a rent market home. Replace them with your own data source.
+// Numbers for a rent market home; in the app they come from your data source. Rent is in reais in
+// every language, because the city is in Brazil: the page used to show dollars in English and euros
+// in Spanish.
 const headline = {
   month: { amount: 2850, change: "+1.8%", trend: "up", comparison: "vs. last month", chartLabel: "Median rent, last twelve months", series: [2610, 2620, 2655, 2640, 2690, 2710, 2730, 2725, 2760, 2790, 2800, 2850] },
   year: { amount: 2710, change: "+6.4%", trend: "up", comparison: "vs. last year", chartLabel: "Median rent, last six years", series: [2140, 2260, 2380, 2450, 2550, 2710] },
@@ -17,10 +19,20 @@ const indicators = [
   { label: "Price per m²", chartLabel: "Price per m², last six months", figure: 38, money: true, unit: "/m²", description: "Median asking rent divided by usable area.", trend: [34, 35, 35, 36, 37, 38], tone: "bad" },
 ] as const;
 
+// The north zone (Pampulha) leads, as the analysis below says.
+const neighborhoods = [
+  { id: "pampulha", name: "Pampulha", rent: 2300, change: 0.098, days: 15 },
+  { id: "santa-tereza", name: "Santa Tereza", rent: 2450, change: 0.072, days: 18 },
+  { id: "savassi", name: "Savassi", rent: 3900, change: 0.061, days: 19 },
+  { id: "funcionarios", name: "Funcionários", rent: 3650, change: 0.055, days: 21 },
+  { id: "lourdes", name: "Lourdes", rent: 4200, change: 0.048, days: 22 },
+  { id: "buritis", name: "Buritis", rent: 2600, change: 0.034, days: 27 },
+];
+
 const analysis =
   "New bus lines cut the trip downtown, and two-bedroom listings near the stations now rent in under three weeks. Supply did not keep up: fewer homes came on the market than a year before, so asking prices moved first where the commute got shorter.";
 const dataNote =
-  "Every number on this page is example data for the template. Connect your own source to show real values, and keep the period, the unit and the date next to each figure.";
+  "Median asking rent of two-bedroom homes listed on rental sites in Belo Horizonte in December 2026. Vacancy counts homes empty for 30 days or more. Updated December 28, 2026.";
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -30,9 +42,20 @@ const sections = [
 
 export function BentoBlock() {
   const locale = useLocale();
-  const currency = useCurrency();
-  const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
+  const percent = (value: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1, signDisplay: "always" }).format(value);
+  const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(value);
   const [period, setPeriod] = useState<Period>("month");
+  // Below 600 px each neighborhood is one row: name and rent, with the change and the days under the
+  // name. Four columns hid the change, the number the analysis below rests on.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const query = window.matchMedia("(max-width: 600px)");
+    const sync = () => setNarrow(query.matches);
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
   const current = headline[period];
   // The pill marks the section the reader went to, by click or by the address (back and forward too).
   const [active, setActive] = useState("overview");
@@ -72,8 +95,8 @@ export function BentoBlock() {
           <img className={styles.photo} src={photos.homeBalcony} alt="" />
           <Card padding="md" elevation={2} className={styles.heroCard}>
             <Hero
-              title="Rent in Belo Horizonte, block by block"
-              lead="Asking rents, vacancy and time to rent for every neighborhood, updated each month."
+              title="Rent in Belo Horizonte, neighborhood by neighborhood"
+              lead="Asking rents and time to rent in six neighborhoods, updated each month."
               actions={
                 <>
                   <Button variant="primary" href="#neighborhoods">See neighborhoods</Button>
@@ -85,7 +108,6 @@ export function BentoBlock() {
         </section>
         <Card padding="md" elevation={1} className={`${styles.tile} ${styles.headline}`} data-testid="bento-headline">
           <div className={styles.tileHead}>
-            <Badge tone="neutral">Example data</Badge>
             <Segmented
               label="Period"
               value={period}
@@ -120,8 +142,42 @@ export function BentoBlock() {
             />
           </Card>
         ))}
+        <Card padding="md" elevation={1} className={`${styles.tile} ${styles.areas}`} data-testid="bento-neighborhoods">
+          <section id="neighborhoods" className={styles.article} aria-labelledby="bento-neighborhoods-title">
+            <p className={styles.kicker}>Neighborhoods</p>
+            <h2 id="bento-neighborhoods-title">Rent in each neighborhood</h2>
+            <Table
+              className={styles.areaTable}
+              caption="Median rent of a two-bedroom home by neighborhood, December 2026"
+              rows={neighborhoods}
+              rowKey={(row) => row.id}
+              columns={
+                narrow
+                  ? [
+                      {
+                        key: "name",
+                        header: "Neighborhood",
+                        cell: (row) => (
+                          <span className={styles.areaCell}>
+                            {row.name}
+                            <span className={styles.areaMeta}>{`${percent(row.change)} in 12 months · ${row.days} days to rent`}</span>
+                          </span>
+                        ),
+                      },
+                      { key: "rent", header: "Median rent", align: "num", cell: (row) => money(row.rent) },
+                    ]
+                  : [
+                      { key: "name", header: "Neighborhood", cell: (row) => row.name },
+                      { key: "rent", header: "Median rent", align: "num", cell: (row) => money(row.rent) },
+                      { key: "change", header: "In 12 months", align: "num", cell: (row) => percent(row.change) },
+                      { key: "days", header: "Days to rent", align: "num", cell: (row) => row.days },
+                    ]
+              }
+            />
+          </section>
+        </Card>
         <Card padding="md" elevation={1} className={`${styles.tile} ${styles.editorial}`} data-testid="bento-editorial">
-          <article id="neighborhoods" className={styles.article}>
+          <article className={styles.article}>
             <p className={styles.kicker}>Analysis</p>
             <h2>Why rents rose faster in the north zone</h2>
             <p>{analysis}</p>

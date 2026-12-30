@@ -60,7 +60,7 @@
     "--button-danger-border-hover": "color-mix(in srgb, var(--critical) 88%, black)",
     "--button-primary-shadow": "none",
     "--button-secondary-border": "var(--line)",
-    "--field-border": "var(--line)",
+    "--field-border": "var(--outline)",
     "--brand-logo-font": "var(--font-brand)",
     "--brand-logo-gap": "6px",
     "--brand-dot-background": "var(--brand-primary-container)",

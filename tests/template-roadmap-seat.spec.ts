@@ -48,12 +48,12 @@ test("roadmap-01: filtros por área e situação mudam o Gantt e a contagem", as
   const { frame } = await openBlock(page, "roadmap-01");
   const grid = frame.getByRole("treegrid", { name: "Product roadmap" });
   await expect(grid).toBeVisible();
-  // "Hoje" fixo em 17/02/2027, dentro do trimestre.
+  // "Hoje" fixo em 29/12/2026, dentro do trimestre de novembro a janeiro.
   await expect(grid.getByText("Hoje", { exact: true })).toBeVisible();
   await expect(frame.getByText("9 items · 2 need attention")).toBeVisible();
   // Nome completo da linha vem do Gantt em pt-BR, com responsável e dependência.
-  await expect(grid.getByRole("row", { name: /^Onboarding build, 8 de fevereiro a 12 de março, 20% concluído, atrasado, responsável Eva Torres, depois de New onboarding flow$/ })).toBeVisible();
-  await expect(grid.getByRole("row", { name: /^Beta invites, marco, 15 de março, planejado/ })).toBeVisible();
+  await expect(grid.getByRole("row", { name: /^Onboarding build, 9 de dezembro de 2026 a 10 de janeiro de 2027, 20% concluído, atrasado, responsável Eva Torres, depois de New onboarding flow$/ })).toBeVisible();
+  await expect(grid.getByRole("row", { name: /^Beta invites, marco, 13 de janeiro, planejado/ })).toBeVisible();
 
   await frame.getByRole("radiogroup", { name: "Area" }).getByRole("radio", { name: "Engineering" }).click();
   await expect(frame.getByText("3 items · 1 needs attention")).toBeVisible();
@@ -73,7 +73,7 @@ test("roadmap-01: filtros por área e situação mudam o Gantt e a contagem", as
 });
 
 // interação: Gantt, Drawer
-test("roadmap-01: Enter abre o detalhe na gaveta, dependência navega e Esc devolve o foco à linha", async ({ page }) => {
+test("roadmap-01: Enter abre o detalhe na gaveta, dependência navega e Esc devolve o foco à linha do item mostrado", async ({ page }) => {
   test.setTimeout(90000);
   const { frame } = await openBlock(page, "roadmap-01");
   const grid = frame.getByRole("treegrid", { name: "Product roadmap" });
@@ -84,61 +84,43 @@ test("roadmap-01: Enter abre o detalhe na gaveta, dependência navega e Esc devo
   await expect(drawer).toBeVisible();
   await expect(drawer.getByText("Eva Torres")).toBeVisible();
   // Datas pelo idioma da página (pt-BR), sem formato fixo em inglês.
-  await expect(drawer.getByText(/^8 de fev\.? – 12 de mar\.?$/)).toBeVisible();
+  await expect(drawer.getByText(/^9 de dez\.? – 10 de jan\.?$/)).toBeVisible();
   await expect(drawer.getByRole("progressbar", { name: "Progress" })).toHaveAttribute("aria-valuenow", "20");
   await expect(drawer.getByText("20%")).toBeVisible();
   await expect(drawer.getByRole("button", { name: "Beta invites" })).toBeVisible();
-  await drawer.getByRole("button", { name: "New onboarding flow" }).click();
-  await expect(frame.getByRole("dialog", { name: "New onboarding flow" })).toBeVisible();
+  await drawer.getByRole("button", { name: "New onboarding flow" }).focus();
+  await page.keyboard.press("Enter");
+  const next = frame.getByRole("dialog", { name: "New onboarding flow" });
+  await expect(next).toBeVisible();
+  // O link sai com o item antigo: o foco vai ao título da gaveta, que já diz o item novo.
+  await expect(next.getByRole("heading", { name: "New onboarding flow" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(frame.getByRole("dialog")).toHaveCount(0);
-  await expect(row).toBeFocused();
+  // O foco volta à linha do item que a gaveta mostrava por último, e não à área.
+  await expect(grid.getByRole("row", { name: /^New onboarding flow,/ })).toBeFocused();
 });
 
-test("roadmap-01 cabe no celular sem rolagem lateral, com a gaveta aberta", async ({ page }) => {
+// interação: Drawer
+test("roadmap-01 no celular vira lista por área, cabe sem rolagem lateral e Esc devolve o foco ao item", async ({ page }) => {
   test.setTimeout(90000);
   const { block, frame } = await openBlock(page, "roadmap-01");
   await toPhone(page, block);
   const overflow = () => frame.locator("html").evaluate((el) => el.scrollWidth - el.clientWidth);
+  // Abaixo de 600 px o Gantt mostrava um mês de três: a lista mostra os nove itens com datas e situação.
+  await expect(frame.getByRole("treegrid")).toHaveCount(0);
+  await expect(frame.locator("[data-item]")).toHaveCount(9);
+  await expect(frame.getByRole("region", { name: "Engineering" }).locator("[data-item]")).toHaveCount(3);
   expect(await overflow(), "lista").toBeLessThanOrEqual(0);
-  await frame.getByRole("treegrid", { name: "Product roadmap" }).getByRole("row", { name: /^Billing service,/ }).click();
+  const billing = frame.locator('[data-item="billing"]');
+  await expect(billing).toContainText("Billing service");
+  await expect(billing).toContainText("On track");
+  await billing.focus();
+  await page.keyboard.press("Enter");
   await expect(frame.getByRole("dialog", { name: "Billing service" })).toBeVisible();
   expect(await overflow(), "gaveta").toBeLessThanOrEqual(0);
-});
-
-test("roadmap-01 em 375px: nome das linhas inteiro e nenhum rótulo de mês cortado na borda", async ({ page }) => {
-  test.setTimeout(90000);
-  const { block, frame } = await openBlock(page, "roadmap-01");
-  await toPhone(page, block);
-  const grid = frame.getByRole("treegrid", { name: "Product roadmap" });
-  await expect(grid).toBeVisible();
-  for (const label of await grid.getByRole("rowheader").locator("span[class*='label']").all()) {
-    const box = await label.evaluate((el) => ({ text: el.textContent, sw: el.scrollWidth, cw: el.clientWidth, sh: el.scrollHeight, ch: el.clientHeight }));
-    expect(box.sw, box.text!).toBeLessThanOrEqual(box.cw);
-    expect(box.sh, box.text!).toBeLessThanOrEqual(box.ch);
-  }
-  const labelsFit = () =>
-    grid.evaluate((g) => {
-      const view = g.parentElement!.getBoundingClientRect();
-      const name = g.querySelector("[role='columnheader']")!.getBoundingClientRect();
-      const bad: string[] = [];
-      let shown = 0;
-      for (const unit of g.querySelectorAll<HTMLElement>("[data-unit-start]")) {
-        const text = unit.firstElementChild as HTMLElement;
-        if (getComputedStyle(text).visibility === "hidden") continue;
-        const t = text.getBoundingClientRect();
-        if (t.right <= name.right || t.left >= view.right) continue;
-        shown++;
-        if (t.left < name.right - 0.5 || t.right > view.right + 0.5) bad.push(`${text.textContent} [${Math.round(t.left)}, ${Math.round(t.right)}]`);
-      }
-      return { bad, shown };
-    });
-  const scroller = grid.locator("..");
-  for (const at of [0, 0.15, 0.5, 1]) {
-    await scroller.evaluate((el, f) => { el.scrollLeft = (el.scrollWidth - el.clientWidth) * f; el.dispatchEvent(new Event("scroll")); }, at);
-    await expect.poll(async () => (await labelsFit()).bad, `rolagem ${at}`).toEqual([]);
-    expect((await labelsFit()).shown, `rolagem ${at}`).toBeGreaterThan(0);
-  }
+  await page.keyboard.press("Escape");
+  await expect(frame.getByRole("dialog")).toHaveCount(0);
+  await expect(billing).toBeFocused();
 });
 
 for (const mode of ["light", "dark"] as const) {

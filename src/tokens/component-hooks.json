@@ -335,6 +335,7 @@
   "--masked-value-symbol-gap",
   "--masked-value-symbol-size",
   "--matrix-point-size",
+  "--media-rail-aspect",
   "--media-rail-badge-background",
   "--media-rail-badge-color",
   "--media-rail-fade",

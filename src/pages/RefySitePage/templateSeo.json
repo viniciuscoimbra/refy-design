@@ -426,9 +426,9 @@
   "week-01": {
     "term": { "pt": "calendário semanal", "en": "weekly calendar", "es": "calendario semanal" },
     "description": {
-      "pt": "Template de calendário semanal em React: navegação por semana, calendários para mostrar ou esconder, eventos sobrepostos lado a lado, arrastar e criar evento.",
-      "en": "React weekly calendar template: week navigation, calendars to show or hide, overlapping events side by side, drag to move and click an empty slot to create.",
-      "es": "Plantilla de calendario semanal en React: navegación por semana, calendarios para mostrar u ocultar, eventos superpuestos lado a lado, arrastrar y crear."
+      "pt": "Template de calendário semanal em React: navegação por semana, calendários para mostrar ou esconder, eventos sobrepostos em cascata, arrastar e criar evento.",
+      "en": "React weekly calendar template: week navigation, calendars to show or hide, overlapping events in cascade, drag to move and click an empty slot to create.",
+      "es": "Plantilla de calendario semanal en React: navegación por semana, calendarios para mostrar u ocultar, eventos superpuestos en cascada, arrastrar y crear."
     }
   },
   "spreadsheet-01": {

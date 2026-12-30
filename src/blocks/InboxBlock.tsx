@@ -65,6 +65,17 @@ export function InboxBlock() {
   const draft = (openId && drafts[openId]) || "";
   const setDraft = (text: string) => openId && setDrafts((rows) => ({ ...rows, [openId]: text }));
   const stacked = () => typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+  // Lista e conversa empilhadas: com só a lista à vista, nenhum item aparece aberto (antes a Ana vinha
+  // marcada e o leitor de tela dizia "pressionado" num item que ninguém tocou).
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const query = window.matchMedia("(max-width: 760px)");
+    const sync = () => setNarrow(query.matches);
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
 
   useEffect(() => {
     if (focusTarget === "thread") title.current?.focus();
@@ -97,6 +108,8 @@ export function InboxBlock() {
     if (!text || !current) return;
     update(current.id, (thread) => ({ ...thread, state: "open", turns: [...thread.turns, { id: `m${thread.turns.length + 1}`, mine: true, time: "Now", text }] }));
     setDraft("");
+    // O botão de enviar fica desabilitado com o campo vazio e o foco caía no body; volta para a resposta.
+    requestAnimationFrame(() => page.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus());
   };
 
   return (
@@ -151,7 +164,7 @@ export function InboxBlock() {
                       </span>
                     }
                     onClick={() => open(thread.id)}
-                    selected={thread.id === openId}
+                    selected={thread.id === openId && !(narrow && view === "list")}
                   />
                 </li>
               );

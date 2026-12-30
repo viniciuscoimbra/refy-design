@@ -1,0 +1,206 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 1040px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+.page > .header {
+  margin: 0;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Your progress: the one card of the screen, since the goal is yours. */
+.mine {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+.mineHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.mineTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-heading, var(--weight-semi));
+}
+.mineMeta {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.board {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.boardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.boardTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-heading, var(--weight-semi));
+}
+
+/* Podium: second, first, third, with the first one higher; the blocks underneath give the height. */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  text-align: center;
+}
+.face {
+  position: relative;
+  margin-block-end: var(--space-1);
+}
+.step[data-rank="1"] .face [data-refy-avatar] {
+  inline-size: 88px;
+  block-size: 88px;
+}
+.step[data-you] .face [data-refy-avatar] {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.stepName {
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-weight: var(--weight-semi);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stepValue {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+/* The podium blocks carry the place in big numbers: the first in the primary color, the other two
+   in lighter mixes of it, so the three read as steps in light and dark. */
+.block {
+  display: grid;
+  place-items: start center;
+  inline-size: 100%;
+  margin-block-start: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: color-mix(in srgb, var(--primary) 22%, var(--surface-2));
+  color: var(--ink-1);
+  font-family: var(--font-heading, inherit);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold, 700);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.step[data-rank="1"] .block {
+  block-size: 104px;
+  background: var(--primary);
+  color: var(--on-primary, var(--bg));
+}
+.step[data-rank="2"] .block {
+  block-size: 76px;
+  background: color-mix(in srgb, var(--primary) 38%, var(--surface-2));
+}
+.step[data-rank="3"] .block {
+  block-size: 56px;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 24px auto minmax(0, 1fr) auto 40px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-block-end: 1px solid var(--line);
+}
+.row[data-you] {
+  border-radius: var(--radius-md);
+  border-block-end-color: transparent;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.rank {
+  color: var(--ink-2);
+  font-weight: var(--weight-semi);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.rowName {
+  overflow: hidden;
+  font-weight: var(--weight-semi);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rowValue {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.cheer[aria-pressed="true"] {
+  color: var(--primary-ink, var(--primary));
+}
+.cheerSpace {
+  inline-size: 40px;
+}
+
+/* Wide screen: your card beside the ranking. */
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+  .page > .header {
+    grid-column: 1 / -1;
+  }
+  .mine {
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: var(--space-6);
+  }
+  .board {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 520px) {
+  .page {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+}

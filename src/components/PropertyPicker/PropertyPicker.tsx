@@ -166,10 +166,19 @@ const PropertyPickerScoped = forwardRef<HTMLDivElement, PropertyPickerProps>(fun
     return () => window.removeEventListener("keydown", onKey, true);
   }, [openId]);
 
+  // The focus goes back to the button in the next frame. A shortcut pressed before that frame opens
+  // another menu, and the late return would pull the focus out of it (and the Popover closes on that):
+  // opening cancels a return still waiting.
+  const pendingReturn = useRef(0);
+  const openMenu = (id: string) => {
+    cancelAnimationFrame(pendingReturn.current);
+    setOpenId(id);
+  };
   const close = (restore: boolean) => {
     const id = openId;
     setOpenId(null);
-    if (restore && id) requestAnimationFrame(() => triggers.current.get(id)?.focus());
+    cancelAnimationFrame(pendingReturn.current);
+    if (restore && id) pendingReturn.current = requestAnimationFrame(() => triggers.current.get(id)?.focus());
   };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -180,7 +189,7 @@ const PropertyPickerScoped = forwardRef<HTMLDivElement, PropertyPickerProps>(fun
     const property = properties.find((entry) => entry.shortcut && entry.shortcut.toLowerCase() === event.key.toLowerCase());
     if (!property || property.disabled || disabled) return;
     event.preventDefault();
-    setOpenId(property.id);
+    openMenu(property.id);
   };
 
   return (
@@ -232,7 +241,7 @@ const PropertyPickerScoped = forwardRef<HTMLDivElement, PropertyPickerProps>(fun
             data-empty={text ? undefined : ""}
             aria-keyshortcuts={property.shortcut}
             disabled={isOff}
-            onClick={() => (open ? close(false) : setOpenId(property.id))}
+            onClick={() => (open ? close(false) : openMenu(property.id))}
           >
             <span className={styles.srOnly}>{`${property.label}: `}</span>
             {icon}
@@ -253,7 +262,7 @@ const PropertyPickerScoped = forwardRef<HTMLDivElement, PropertyPickerProps>(fun
           />
         ) : null;
         const popover = (
-          <Popover open={open} onOpenChange={(next) => (next ? setOpenId(property.id) : close(escaped.current))} label={m.change(property.label)} content={menu}>
+          <Popover open={open} onOpenChange={(next) => (next ? openMenu(property.id) : close(escaped.current))} label={m.change(property.label)} content={menu}>
             {trigger}
           </Popover>
         );

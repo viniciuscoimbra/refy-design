@@ -32,6 +32,10 @@ export function PrioritiesBlock() {
   return (
     <div className={styles.page}>
       <PageHeader title="Quarter priorities" lead="Seven ideas, twelve team weeks. Tap a point to see the reason and decide whether it goes in." actions={<Badge tone={weeks > 12 ? "danger" : "info"}>{weeks} of 12 weeks</Badge>} />
+      {/* O estouro dizia só pela cor do selo; a frase diz quanto passou e é anunciada. */}
+      <p className={styles.over} role="status">
+        {weeks > 12 ? `${weeks - 12} ${weeks - 12 === 1 ? "week" : "weeks"} over the quarter. Take an idea out to fit in 12.` : ""}
+      </p>
       <div className={styles.layout}>
         <section className={styles.matrix} aria-label="Impact and effort">
           <Matrix2x2
@@ -40,23 +44,6 @@ export function PrioritiesBlock() {
             onPointClick={(point) => setSelectedId(point?.id ?? null)}
             quadrants={{ topLeft: "Do now", topRight: "Plan", bottomLeft: "Fit in", bottomRight: "Avoid" }}
           />
-          <section className={styles.picked} aria-label="All ideas, in order">
-            <h2>Ordered by impact per week</h2>
-            <ol>
-              {ideas.map((row, index) => (
-                <li key={row.id}>
-                  <Item
-                    title={`${index + 1}. ${row.label}`}
-                    description={`${row.owner} · ${row.weeks} ${row.weeks === 1 ? "week" : "weeks"}`}
-                    media={<Avatar size="sm" src={row.face} alt="" initials={row.owner.slice(0, 2)} />}
-                    actions={row.prioritized ? <Badge tone="success">In the quarter</Badge> : undefined}
-                    onClick={() => setSelectedId(row.id)}
-                    selected={row.id === selectedId}
-                  />
-                </li>
-              ))}
-            </ol>
-          </section>
         </section>
         <aside className={styles.aside}>
           {selected ? (
@@ -84,6 +71,28 @@ export function PrioritiesBlock() {
             <p className={styles.hint}>Pick a point in the matrix.</p>
           )}
         </aside>
+        <section className={styles.picked} aria-label="All ideas, in order">
+          <h2>Ordered by impact per week</h2>
+          <ol>
+            {ideas.map((row, index) => (
+              <li key={row.id}>
+                <Item
+                  title={`${index + 1}. ${row.label}`}
+                  description={
+                    // O selo vai na linha de baixo: na coluna da direita ele tomava a largura e o título quebrava em 4 linhas a 320 px.
+                    <span className={styles.meta}>
+                      {`${row.owner} · ${row.weeks} ${row.weeks === 1 ? "week" : "weeks"}`}
+                      {row.prioritized && <Badge tone="success">In the quarter</Badge>}
+                    </span>
+                  }
+                  media={<Avatar size="sm" src={row.face} alt="" initials={row.owner.slice(0, 2)} />}
+                  onClick={() => setSelectedId(row.id)}
+                  selected={row.id === selectedId}
+                />
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
     </div>
   );

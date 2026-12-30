@@ -99,19 +99,23 @@ for (const theme of ["refy"])
         });
         const last = suggestions.getByRole("button").last();
         await last.focus();
+        // No celular os exemplos quebram em linhas: nenhum fica cortado numa faixa que rola.
         if (width === 375)
-          await expect
-            .poll(() => suggestions.evaluate((el) => el.scrollLeft))
-            .toBeGreaterThan(0);
+          expect(
+            await suggestions.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+          ).toBe(true);
         const voice = demo.getByRole("button", {
           name: "Describe by voice",
           exact: true,
         });
+        // Ao lado do microfone no computador; no celular, numa linha acima dele.
+        const side = width === 375 ? (["bottom", "top"] as const) : (["right", "left"] as const);
         const boundary = await suggestions.evaluate(
-          (el) => el.getBoundingClientRect().right,
+          (el, key) => el.getBoundingClientRect()[key],
+          side[0],
         );
         expect(boundary).toBeLessThanOrEqual(
-          await voice.evaluate((el) => el.getBoundingClientRect().left),
+          await voice.evaluate((el, key) => el.getBoundingClientRect()[key], side[1]),
         );
         expect(
           await voice.evaluate((el) => {

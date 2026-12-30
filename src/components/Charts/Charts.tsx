@@ -510,11 +510,16 @@ export function BarChart({
   const rowH = (axisY - plotTop) / Math.max(1, items.length);
   const barHeight = Math.min(20, Math.max(10, rowH - 10));
   const maxValue = Math.max(1, max(items, (d) => d.value) ?? 0);
+  // The value is written after the bar: the longest bar keeps room for its label (11 px digits are
+  // about 7 px wide), or a label like "1h40" was cut at the edge of the chart.
+  const labelRoom = Math.max(24, 12 + 7 * Math.max(0, ...items.map((item) => formatValue(item.value).length)));
+  const plotEnd = W - barX - labelRoom;
   const widthScale = scaleLinear()
     .domain([0, maxValue])
     .nice(4)
-    .range([0, W - barX - 24]);
-  const ticks = widthScale.ticks(4);
+    .range([0, plotEnd]);
+  // A narrow chart takes fewer ticks, so labels such as "20 min" and "40 min" do not run together.
+  const ticks = widthScale.ticks(Math.max(2, Math.min(4, Math.floor(plotEnd / 64))));
 
   return (
     <figure className={cn(styles.frame, className)}>
@@ -611,7 +616,7 @@ export function BarChart({
         {valueTitle && (
           <text
             className={styles.axisTitle}
-            x={barX + (W - barX - 24) / 2}
+            x={barX + plotEnd / 2}
             y={H - 6}
             textAnchor="middle"
           >

@@ -40,7 +40,7 @@ test("files-01: pasta pela árvore, marcar arquivos, ação em massa e excluir",
   await frame.getByRole("checkbox", { name: "Select Taxes.pdf" }).focus();
   await page.keyboard.press("Space");
   await bar.getByRole("button", { name: "Delete" }).click();
-  await expect(frame.getByText("1 file moved to the trash.")).toBeVisible();
+  await expect(frame.getByText("1 file moved to the trash. Undo is available.")).toBeVisible();
   await expect(frame.getByRole("cell", { name: "Taxes.pdf" })).toHaveCount(0);
   expect(errors).toEqual([]);
 });

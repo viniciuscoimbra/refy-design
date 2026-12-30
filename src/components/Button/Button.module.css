@@ -221,4 +221,10 @@ a.btn {
   .lg {
     height: max(var(--button-height-lg, 40px), 44px);
   }
+  /* The link keeps the height of its text (19 px); an invisible area 13 px above and below brings it to 44. */
+  .link::after {
+    content: "";
+    position: absolute;
+    inset: -13px 0;
+  }
 }

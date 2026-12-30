@@ -236,7 +236,8 @@ export const intentComposer = {
   composer: "Request composer",
   needContext: "We need a bit more context",
   examples: "Request examples",
-  tryThis: "Try:",
+  examplesShort: "Examples",
+  tryThis: "Common requests:",
   voice: "Describe by voice",
   organizing: "Organizing what you told us",
   organizingHint: "We are turning the text into criteria you can review.",
@@ -507,10 +508,11 @@ export const visitSchedulePicker = {
   pickTimes: "Choose the times",
   days: (n: number) => `${n} day${n === 1 ? "" : "s"}`,
   slots: (n: number) => `${n} time${n === 1 ? "" : "s"}`,
-  timezone: (tz: string) => `time zone ${tz}`,
+  timezone: (tz: string) => tz,
   timesOf: (date: string) => `Times on ${date}`,
   withTime: (n: number) => `${n} with times`,
   shownIn: (tz: string) => `Times shown in ${tz}.`,
+  removeDay: "Remove this day",
 };
 export const voiceRecorder = {
   error: "Check the browser permission or continue with the keyboard.",

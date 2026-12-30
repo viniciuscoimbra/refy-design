@@ -124,6 +124,12 @@
 .actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--space-3); }
 .kpis { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--space-4); }
 .projects { display:grid; gap:var(--space-4); }
+/* A tabela fica num item de grade do Card: sem min-width:0 o item cresce até a largura mínima da tabela e a página rola para o lado no celular (375 px: 37 px a mais). */
+.projectsTable { min-width:0; }
+.projectCell { display:grid; justify-items:start; gap:2px; min-width:0; }
+.projectMeta { color:var(--ink-3); font-size:var(--text-xs); }
+.projectsNotice { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-3); min-block-size:1.5em; }
+.projectsNotice p { margin:0; color:var(--ink-2); font-size:var(--text-sm); }
 .projectsHeader { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); }
 .projectsHeader h3 { margin:0; color:var(--ink-1); font:var(--weight-semi) var(--text-md)/1.3 var(--font-heading); }
 .libraryControls { display:grid; grid-template-columns:minmax(0, 2fr) minmax(max-content, 1fr) auto; align-items:end; gap:var(--space-3); }
@@ -145,4 +151,29 @@
   .itemActions > :first-child { display:none; }
   .settingsCard { padding:var(--space-4); }
   .workspace { padding:var(--space-5) 0 var(--space-8); }
+}
+.trend {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: 320px;
+}
+.trend p {
+  margin: 0;
+}
+.trendValue {
+  color: var(--ink-2);
+}
+.trendValue strong {
+  color: var(--ink-1);
+  font: var(--weight-heading) var(--text-h3) / 1.2 var(--font-heading);
+}
+.trend svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+.trendEnds {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
 }

@@ -43,7 +43,10 @@
   cursor: pointer;
   transition: background var(--motion-context-duration), border-color var(--motion-context-duration), color var(--motion-context-duration);
 }
-.nav:hover { background: var(--legacy-surface-hover); border-color: var(--legacy-line-strong); color: var(--ink-1); }
+.nav[aria-disabled="true"] { cursor: default; }
+/* Só o desenho apaga: opacidade no botão inteiro levava junto o anel de foco (1,8:1). */
+.nav[aria-disabled="true"] svg { opacity: var(--control-disabled-opacity, 0.5); }
+.nav:not([aria-disabled="true"]):hover { background: var(--legacy-surface-hover); border-color: var(--legacy-line-strong); color: var(--ink-1); }
 .nav svg { width: var(--control-icon-size-sm, 15px); height: var(--control-icon-size-sm, 15px); }
 .navSpacer { width: var(--calendar-nav-size, 30px); height: var(--calendar-nav-size, 30px); flex-shrink: 0; }
 
@@ -129,8 +132,14 @@
 .disabled .dayNum { color: var(--legacy-line); }
 .disabled:hover .dayNum { background: transparent; }
 /* Dia desligado por isDateDisabled: além da cor apagada, um risco, para não depender só da cor. */
+/* The faded colour of a day out of range left a sold-out night near 1.3:1: it reads as a day that
+   exists and is taken, so it keeps a readable ink and carries the strike. */
+.unavailable .dayNum { color: var(--ink-3); }
 .unavailable > .dayNum > span:first-child,
-.unavailable > .dayNum:not(.dayNumInfo) { text-decoration: line-through; text-decoration-color: var(--ink-4); }
+.unavailable > .dayNum:not(.dayNumInfo) { text-decoration: line-through; text-decoration-color: currentColor; }
+/* Lado a lado, cada mês mostra só os próprios dias: fevereiro repetia 1 a 13 de março, com as mesmas
+   noites riscadas nas duas grades. A célula guarda o lugar na grade. */
+.outsideHidden { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .nav,
@@ -170,3 +179,23 @@
 
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .nav:not(:disabled, [aria-disabled="true"]):active, .day:not(:disabled, [aria-disabled="true"]):active .dayNum { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }
+
+/* With a finger, the month arrows answer in 44 px without changing how they look (WCAG 2.5.5). */
+@media (pointer: coarse) {
+  /* When a theme puts the two arrows side by side, 14 px between them keeps each 44 px area its own. */
+  .head {
+    column-gap: 14px;
+  }
+  .nav {
+    position: relative;
+  }
+  .nav::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    inline-size: max(100%, 44px);
+    block-size: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}

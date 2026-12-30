@@ -237,8 +237,10 @@
 /* Phone: the search is the whole screen, as in the app; the map comes back as a strip on top once
    there is a destination, so the route is seen before confirming. */
 @media (max-width: 760px) {
+  /* The rows keep their own height: with the lists gone during a request, the page stretched the map row. */
   .page {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     padding: 0;
   }
   .panel {
@@ -261,4 +263,17 @@
     order: -1;
     height: 220px;
   }
+}
+
+.field {
+  min-width: 0;
+}
+.tripActions {
+  display: grid;
+  gap: var(--space-2);
+}
+.lockNote {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
 }

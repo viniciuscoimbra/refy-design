@@ -31,8 +31,12 @@ test("bento-01: grade de 12 colunas no desktop com os blocos pedidos", async ({ 
   expect(await span("bento-headline")).toBe("span 4");
   expect(await span("bento-editorial")).toBe("span 8");
   for (const id of ["bento-indicator-1", "bento-indicator-2", "bento-indicator-3"]) expect(await span(id)).toBe("span 4");
-  // Os números são de exemplo e a tela diz isso.
-  await expect(frame.getByText("Example data").first()).toBeVisible();
+  // O botão "See neighborhoods" leva a uma tabela de verdade, com o aluguel de cada bairro em reais.
+  expect(await span("bento-neighborhoods")).toBe("1");
+  const table = frame.getByRole("table", { name: /by neighborhood/ });
+  await expect(table.getByRole("row")).toHaveCount(7);
+  await expect(table.getByRole("cell", { name: /R\$\s?3[.,]900/ })).toBeVisible();
+  await expect(frame.getByText("Example data")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

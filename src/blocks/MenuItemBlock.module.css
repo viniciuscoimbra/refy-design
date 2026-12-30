@@ -82,7 +82,9 @@
   min-width: 0;
 }
 
+/* Tema de botão largo não cabe quantidade e "Adicionar · preço" lado a lado a 320 px: o botão desce de linha. */
 .footer {
+  flex-wrap: wrap;
   margin-inline: calc(var(--page-margin, var(--space-6)) * -1);
 }
 .notice {

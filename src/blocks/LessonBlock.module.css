@@ -230,3 +230,9 @@
     min-inline-size: 180px;
   }
 }
+/* Palavra fora do lugar depois de conferir: contorno e risco, não só a cor da barra. */
+.tile[data-wrong] {
+  border-color: var(--critical);
+  color: var(--critical-ink, var(--critical));
+  text-decoration: line-through;
+}

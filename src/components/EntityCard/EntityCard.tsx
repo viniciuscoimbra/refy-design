@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { HTMLAttributes } from "react";
 import type { EntityCardAction, EntityCardBadgeTone, EntityCardCoreProps, EntityCardLayout } from "../../contracts/display";
 import { cn } from "../../lib/cn";
@@ -37,6 +38,7 @@ export function EntityCard({
   ...rest
 }: EntityCardProps) {
   const m = useComponentMessages("entityCard", enMessages.entityCard);
+  const titleId = useId();
   const visible = actions.slice(0, 3);
   const cover = image && imageShape === "cover" ? image : undefined;
   return (
@@ -55,7 +57,7 @@ export function EntityCard({
             {!cover && badge && <Badge tone={badgeTone}>{badge}</Badge>}
           </p>
         )}
-        <h3 className={styles.title}>{title}</h3>
+        <h3 id={titleId} className={styles.title}>{title}</h3>
         {subtitle != null && <p className={styles.subtitle}>{subtitle}</p>}
         {rating && <Rating readOnly size="sm" label={m.rating} value={rating.value} count={rating.count} />}
         {description != null && <p className={styles.description}>{description}</p>}
@@ -74,6 +76,10 @@ export function EntityCard({
                 variant={index === 0 ? "primary" : index === 1 ? "secondary" : "ghost"}
                 href={action.href}
                 onClick={action.onClick}
+                // Seven "Add to cart" buttons in a grid sounded the same: the name is the visible label
+                // followed by the card's title, as in "Add to cart Cast-iron teapot".
+                id={`${titleId}-action-${index}`}
+                aria-labelledby={`${titleId}-action-${index} ${titleId}`}
               >
                 {action.label}
               </Button>

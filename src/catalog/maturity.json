@@ -93,6 +93,7 @@
         "tests/template-bank.spec.ts:22",
         "tests/template-bank.spec.ts:60",
         "tests/template-delivery.spec.ts:21",
+        "tests/template-delivery.spec.ts:62",
         "tests/template-document-bank.spec.ts:285",
         "tests/template-flights-reviews.spec.ts:119",
         "tests/template-product-status.spec.ts:203",
@@ -100,6 +101,7 @@
         "tests/template-social.spec.ts:22",
         "tests/template-social.spec.ts:68",
         "tests/template-social.spec.ts:81",
+        "tests/template-stories.spec.ts:21",
         "tests/template-travel.spec.ts:22",
         "tests/template-travel.spec.ts:61",
         "tests/template-work.spec.ts:21"
@@ -174,7 +176,9 @@
       "evidence": [
         "tests/curated-stack.spec.ts:21",
         "tests/curated-timer-date-signature.spec.ts:159",
-        "tests/template-product-status.spec.ts:203"
+        "tests/template-delivery.spec.ts:62",
+        "tests/template-product-status.spec.ts:203",
+        "tests/template-stories.spec.ts:21"
       ]
     },
     "Textarea": {
@@ -195,7 +199,7 @@
       "state": "estavel",
       "since": "1.30.0",
       "evidence": [
-        "tests/template-flights-reviews.spec.ts:148",
+        "tests/template-flights-reviews.spec.ts:162",
         "tests/template-flights-reviews.spec.ts:43"
       ]
     },
@@ -244,6 +248,7 @@
       "since": "1.19.0",
       "evidence": [
         "tests/template-bank.spec.ts:60",
+        "tests/template-challenge.spec.ts:21",
         "tests/template-checkout.spec.ts:75",
         "tests/template-flights-reviews.spec.ts:43",
         "tests/template-flights-reviews.spec.ts:81",
@@ -422,8 +427,8 @@
         "tests/curated-log-keyvalue.spec.ts:201",
         "tests/curated-log-keyvalue.spec.ts:239",
         "tests/curated-log-keyvalue.spec.ts:69",
-        "tests/template-week-sheet-deploy.spec.ts:279",
-        "tests/template-week-sheet-deploy.spec.ts:309"
+        "tests/template-week-sheet-deploy.spec.ts:286",
+        "tests/template-week-sheet-deploy.spec.ts:316"
       ]
     },
     "KeyValueEditor": {
@@ -433,7 +438,7 @@
         "tests/curated-log-keyvalue.spec.ts:278",
         "tests/curated-log-keyvalue.spec.ts:322",
         "tests/curated-log-keyvalue.spec.ts:379",
-        "tests/template-week-sheet-deploy.spec.ts:320"
+        "tests/template-week-sheet-deploy.spec.ts:327"
       ]
     },
     "SortableList": {
@@ -536,7 +541,7 @@
       "since": "1.19.0",
       "evidence": [
         "tests/curated-filterbar-reactions.spec.ts:21",
-        "tests/template-flights-reviews.spec.ts:148",
+        "tests/template-flights-reviews.spec.ts:162",
         "tests/template-flights-reviews.spec.ts:81",
         "tests/template-roadmap-seat.spec.ts:44",
         "tests/template-stay-search.spec.ts:24"
@@ -616,7 +621,7 @@
       "evidence": [
         "tests/curated-gantt-seatmap.spec.ts:137",
         "tests/curated-known-limits.spec.ts:117",
-        "tests/template-roadmap-seat.spec.ts:160"
+        "tests/template-roadmap-seat.spec.ts:142"
       ]
     },
     "Countdown": {
@@ -726,9 +731,9 @@
       "evidence": [
         "tests/curated-week-guest.spec.ts:184",
         "tests/curated-week-guest.spec.ts:235",
-        "tests/curated-week-guest.spec.ts:280",
-        "tests/curated-week-guest.spec.ts:313",
-        "tests/template-week-sheet-deploy.spec.ts:119",
+        "tests/curated-week-guest.spec.ts:282",
+        "tests/curated-week-guest.spec.ts:315",
+        "tests/template-week-sheet-deploy.spec.ts:125",
         "tests/template-week-sheet-deploy.spec.ts:72"
       ]
     },
@@ -905,7 +910,7 @@
         "tests/direction-rtl.spec.ts:67",
         "tests/template-product-status.spec.ts:109",
         "tests/template-social.spec.ts:68",
-        "tests/template-week-sheet-deploy.spec.ts:320",
+        "tests/template-week-sheet-deploy.spec.ts:327",
         "tests/template-work.spec.ts:21"
       ]
     },
@@ -987,6 +992,8 @@
         "tests/curated-reference-range.spec.ts:19",
         "tests/curated-stack.spec.ts:73",
         "tests/curated-ticket.spec.ts:22",
+        "tests/template-challenge.spec.ts:21",
+        "tests/template-delivery.spec.ts:62",
         "tests/template-issue-chat.spec.ts:157",
         "tests/template-travel.spec.ts:61"
       ]
@@ -1002,7 +1009,7 @@
       "state": "estavel",
       "since": "1.20.0",
       "evidence": [
-        "tests/template-week-sheet-deploy.spec.ts:279"
+        "tests/template-week-sheet-deploy.spec.ts:286"
       ]
     },
     "Callout": {
@@ -1016,7 +1023,8 @@
       "state": "estavel",
       "since": "1.30.0",
       "evidence": [
-        "tests/template-flights-reviews.spec.ts:148",
+        "tests/template-delivery.spec.ts:62",
+        "tests/template-flights-reviews.spec.ts:162",
         "tests/template-flights-reviews.spec.ts:81",
         "tests/template-lab-results.spec.ts:76"
       ]
@@ -1126,6 +1134,7 @@
         "tests/template-bank.spec.ts:22",
         "tests/template-bank.spec.ts:60",
         "tests/template-flights-reviews.spec.ts:119",
+        "tests/template-roadmap-seat.spec.ts:104",
         "tests/template-roadmap-seat.spec.ts:76"
       ]
     },
@@ -1260,7 +1269,9 @@
       "since": "1.30.0",
       "evidence": [
         "tests/curated-video-call.spec.ts:53",
-        "tests/template-social.spec.ts:22"
+        "tests/template-challenge.spec.ts:21",
+        "tests/template-social.spec.ts:22",
+        "tests/template-stories.spec.ts:21"
       ]
     },
     "AvatarGroup": {
@@ -1390,10 +1401,10 @@
       ]
     },
     "PageHeader": {
-      "state": "experimental",
-      "since": "1.19.0",
-      "gaps": [
-        "O teste de interação não roda o axe"
+      "state": "estavel",
+      "since": "1.44.3",
+      "evidence": [
+        "tests/template-challenge.spec.ts:21"
       ]
     },
     "SectionHeader": {

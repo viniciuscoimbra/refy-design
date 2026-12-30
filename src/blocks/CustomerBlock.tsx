@@ -115,7 +115,7 @@ const history: ActivityEvent[] = [
     icon: mail,
     actor: you,
     title: "sent the proposal",
-    description: "Annual plan, 1 store, R$ 18,400. Opened twice by Ana.",
+    description: "Annual plan for 1 store. Opened twice by Ana.",
   },
   {
     id: "demo",
@@ -203,6 +203,8 @@ export function CustomerBlock() {
     ]);
     setDraft("");
     setNotice("Note saved. It is at the top of the activity.");
+    // O botão desliga com o campo vazio e levava o foco junto para o body: volta ao campo da nota.
+    requestAnimationFrame(() => noteField.current?.focus());
   };
   const notes = events.filter((event) => event.id.startsWith("note-"));
 

@@ -1,0 +1,195 @@
+/* Stories: dark like the apps. Each block opens a dark theme scope, so every color is a token of it. */
+.app {
+  min-block-size: 100dvh;
+  background: var(--bg);
+  color: var(--ink-1);
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-block-size: 100dvh;
+}
+.sideButton {
+  display: none;
+}
+.frame {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--surface-2);
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+/* Shade only at the top and the bottom, where the text sits; the middle keeps the photo as it is. */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 70%, transparent), transparent 22%),
+    linear-gradient(to top, color-mix(in srgb, var(--bg) 80%, transparent), transparent 30%);
+}
+.bars {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: var(--space-3) var(--space-3) 0;
+  list-style: none;
+}
+.bar {
+  flex: 1;
+  block-size: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-full, 999px);
+  background: color-mix(in srgb, var(--ink-1) 35%, transparent);
+}
+.fill {
+  display: block;
+  block-size: 100%;
+  background: var(--ink-1);
+}
+.head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) 0 var(--space-3);
+}
+.name {
+  font-weight: var(--weight-semi);
+}
+.time {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.spacer {
+  flex: 1;
+}
+.control {
+  color: var(--ink-1);
+}
+.control[data-liked] {
+  color: var(--danger);
+}
+.zonePrev,
+.zoneNext {
+  position: absolute;
+  inset-block: 72px 88px;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.zonePrev {
+  inset-inline-start: 0;
+  inline-size: 33%;
+}
+.zoneNext {
+  inset-inline-end: 0;
+  inline-size: 67%;
+}
+.zonePrev:disabled {
+  cursor: default;
+}
+/* --focus-ring is a shadow, not a colour: as an outline colour it drew nothing. Two rings, light
+   inside dark, read on any photo. */
+.zonePrev:focus-visible,
+.zoneNext:focus-visible {
+  outline: 2px solid var(--ink-1);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px color-mix(in oklab, var(--bg) 70%, transparent);
+}
+.caption {
+  grid-row: 4;
+  justify-self: start;
+  margin: 0 var(--space-4) var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semi);
+}
+.foot {
+  position: relative;
+  z-index: 2;
+  grid-row: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2) var(--space-4) var(--space-3);
+}
+.reply {
+  flex: 1;
+  min-inline-size: 0;
+  border-radius: var(--radius-md);
+}
+.reply:focus-within {
+  outline: 2px solid var(--ink-1);
+  outline-offset: 2px;
+}
+.status:empty {
+  position: absolute;
+}
+.status {
+  position: absolute;
+  inset-block-end: 76px;
+  inset-inline: var(--space-4);
+  z-index: 2;
+  margin: 0;
+  color: var(--ink-1);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.end {
+  grid-row: 1 / -1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+.endTitle {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-heading, var(--weight-semi));
+}
+.endText {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-2);
+}
+
+/* Wide screen: the frame keeps the phone's 9:16 shape in the middle, with arrows beside it. */
+@media (min-width: 720px) {
+  .stage {
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+  .sideButton {
+    display: inline-flex;
+  }
+  .frame {
+    inline-size: auto;
+    block-size: min(calc(100dvh - var(--space-12)), 860px);
+    min-block-size: 0;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-lg);
+  }
+}

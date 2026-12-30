@@ -38,7 +38,9 @@
   width: 100%;
   object-fit: cover;
 }
+/* 44 px to save with a thumb over a photo. */
 .save {
+  --icon-button-lg: 44px;
   position: absolute;
   inset-block-start: var(--space-2);
   inset-inline-end: var(--space-2);

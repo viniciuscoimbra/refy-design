@@ -82,13 +82,16 @@ for (const mode of ["light", "dark"])
         name: "Projects dashboard",
         exact: true,
       });
+      // Desde a 1.46.0 o dashboard marca concluído com um botão nomeado pelo projeto; a linha concluída
+      // fica sem botão e a nota oferece Desfazer.
       const finish = block.getByRole("button", {
-        name: "Complete Aurora project",
+        name: "Mark done: Aurora project",
         exact: true,
       });
       await expect(finish).toHaveCSS("border-radius", "0px");
       await finish.click();
-      await expect(finish).toBeDisabled();
+      await expect(finish).toHaveCount(0);
+      await expect(block.getByRole("button", { name: "Undo", exact: true })).toBeVisible();
       await expect(
         block.getByRole("row").filter({ hasText: "Aurora project" }),
       ).toContainText("Completed");
@@ -114,7 +117,8 @@ for (const mode of ["light", "dark"])
         "data-theme",
         mode === "dark" ? "light" : "dark",
       );
-      await expect(finish).toBeDisabled();
-      await expect(finish).toHaveCSS("border-radius", "0px");
+      const undo = block.getByRole("button", { name: "Undo", exact: true });
+      await expect(finish).toHaveCount(0);
+      await expect(undo).toHaveCSS("border-radius", "0px");
       expect(errors).toEqual([]);
     });

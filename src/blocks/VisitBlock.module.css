@@ -6,20 +6,19 @@
   padding: var(--space-8) var(--page-margin, var(--space-6));
   min-width: 0;
 }
+/* The home and the send box sit beside the calendar on a computer; on a phone the page reads in the order
+   of the task: the home, the times, then the send box. Before, the send button came before the calendar. */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
-  gap: var(--space-8);
+  grid-template-areas: "picker home" "picker summary";
+  grid-template-rows: auto 1fr;
+  gap: var(--space-4) var(--space-8);
   align-items: start;
 }
-.picker { min-width: 0; }
-.aside {
-  position: sticky;
-  top: var(--space-6);
-  display: grid;
-  gap: var(--space-4);
-  min-width: 0;
-}
+.picker { grid-area: picker; min-width: 0; }
+.home { grid-area: home; }
+.summary { grid-area: summary; }
 .home {
   overflow: hidden;
   border: var(--surface-border-width, 1px) solid var(--line);
@@ -38,6 +37,7 @@
   color: var(--ink-1);
 }
 .homeBody p {
+  text-wrap: pretty;
   margin: 0;
   color: var(--ink-3);
   font-size: var(--text-sm);
@@ -80,6 +80,5 @@
 .note { margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--text-sm); line-height: var(--leading-normal); }
 @media (max-width: 900px) {
   .page { padding: var(--space-5) var(--page-margin-phone, var(--space-4)); }
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .aside { position: static; order: -1; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "home" "picker" "summary"; grid-template-rows: none; }
 }

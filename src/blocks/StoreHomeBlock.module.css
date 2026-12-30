@@ -319,9 +319,6 @@
   .nav {
     display: flex;
   }
-  .brand {
-    font-size: var(--text-xl);
-  }
   /* Six aisles share the width, so the row reads as a shelf, not a list that stops halfway. */
   .aisles {
     grid-auto-columns: minmax(0, 1fr);

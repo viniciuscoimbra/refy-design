@@ -9,7 +9,28 @@
 .layout > * {
   min-width: 0;
 }
+.contentsPhone {
+  display: none;
+}
 @media (max-width: 760px) {
+  /* Code wraps on a phone instead of a cut block that the keyboard could not scroll. */
+  .layout pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .contentsPhone {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-default);
+  }
+  .contentsPhone summary {
+    min-block-size: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: var(--weight-semi);
+  }
   .layout {
     padding: var(--space-6) var(--page-margin-phone, var(--space-4));
     grid-template-columns: minmax(0, 1fr);

@@ -10,6 +10,7 @@
 .filters:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .paginationBar:last-child,
 .scroller:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.scroller[data-clipped] { overflow: visible; }
 .scroller:first-child {
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;

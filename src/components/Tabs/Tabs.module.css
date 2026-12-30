@@ -192,3 +192,15 @@
 
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .tab:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }
+
+/* With a finger, each tab is 44 px tall (WCAG 2.5.5). The list scrolls sideways, which would clip an
+   invisible area outside the tab, so the tab itself grows. The variant selectors are repeated: they
+   set min-height with two classes and would win over a lone .tab. */
+@media (pointer: coarse) {
+  .tab,
+  .underline .tab,
+  .pill .tab,
+  .listVertical .tab {
+    min-height: max(var(--navigation-hit-height, 0px), 44px);
+  }
+}

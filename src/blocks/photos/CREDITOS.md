@@ -57,3 +57,43 @@ Fotos da [Unsplash](https://unsplash.com), usadas sob a [licença Unsplash](http
 | hospedagem-casa-praia.webp | [-8qPKvlRZz4](https://unsplash.com/photos/a-porch-with-chairs-and-a-view-of-the-ocean--8qPKvlRZz4) | Steve Adams |
 | hospedagem-loft.webp | [x1oqVgXJSXA](https://unsplash.com/photos/an-empty-room-with-large-windows-and-wooden-floors-x1oqVgXJSXA) | Alex Kolundzija |
 | luminaria-sala.webp | [tedtXRcL1AI](https://unsplash.com/photos/cozy-living-room-with-armchairs-illuminated-lamp-and-window-light-tedtXRcL1AI) | Christopher Stites |
+| comida-pizza.webp | [_P76trHTWDE](https://unsplash.com/photos/pizza-with-pepperoni-and-ham-_P76trHTWDE) | Fernando Andrade |
+| comida-hamburguer.webp | [E94j3rMcxlw](https://unsplash.com/photos/burger-with-lettuce-and-tomato-E94j3rMcxlw) | David Foodphototasty |
+| comida-japonesa.webp | [lKk2xzM0YFU](https://unsplash.com/photos/brown-and-white-pastries-on-black-tray-lKk2xzM0YFU) | Farhad Ibrahimzade |
+| comida-saudavel.webp | [kcA-c3f_3FE](https://unsplash.com/photos/vegetable-and-meat-on-bowl-kcA-c3f_3FE) | Anh Nguyen |
+| comida-doces.webp | [Ak4XaExjT2s](https://unsplash.com/photos/chocolate-cake-on-black-plate-with-fork-Ak4XaExjT2s) | Pranjall Kumar |
+| comida-mercado.webp | [dp06f70Eyvc](https://unsplash.com/photos/orange-and-green-vegetables-on-brown-woven-basket-dp06f70Eyvc) | Nina Luong |
+| restaurante-acai.webp | [NI8MeJiAN3I](https://unsplash.com/photos/a-bowl-of-cereal-with-milk-and-fruit-NI8MeJiAN3I) | Eiliv Aceron |
+| restaurante-padaria.webp | [o9kswzHrvMs](https://unsplash.com/photos/pastries-in-display-cabinet-o9kswzHrvMs) | Natalia Y. |
+| restaurante-hamburguer.webp | [8l8Yl2ruUsg](https://unsplash.com/photos/burger-with-fries-8l8Yl2ruUsg) | Jonathan Borba |
+| restaurante-mercado.webp | [nmOlZbpJThw](https://unsplash.com/photos/apples-citrus-and-pomegranates-on-display-nmOlZbpJThw) | Sai Kumar |
+| restaurante-pizzaria.webp | [40OJLYVWeeM](https://unsplash.com/photos/pizza-on-brown-wooden-table-40OJLYVWeeM) | Nik Owens |
+| restaurante-lamen.webp | [GXhmQt6MFX8](https://unsplash.com/photos/white-ceramic-bowl-with-rice-and-sliced-lemon-GXhmQt6MFX8) | Cody  Chan |
+| cena-beco.webp | [TGSojbIny-8](https://unsplash.com/photos/empty-street-between-buildings-during-daytime-TGSojbIny-8) | Aaron Chavez |
+| cena-cozinha.webp | [zfPhBuR3LIQ](https://unsplash.com/photos/man-in-white-shirt-cooking-on-stove-zfPhBuR3LIQ) | Derek Lee |
+| cena-escalada.webp | [v7BkDZg7pK8](https://unsplash.com/photos/a-man-climbing-up-the-side-of-a-snow-covered-mountain-v7BkDZg7pK8) | Mike Markov |
+| cena-show.webp | [NYrVisodQ2M](https://unsplash.com/photos/stage-light-front-of-audience-NYrVisodQ2M) | Yvette de Wit |
+| cena-lanchonete.webp | [oqnf3d3Ss2M](https://unsplash.com/photos/retro-diner-bar-stools-against-red-tiled-wall-oqnf3d3Ss2M) | T |
+| cena-mergulho.webp | [4AADxUsnufQ](https://unsplash.com/photos/a-woman-scubas-in-the-ocean-with-a-camera-4AADxUsnufQ) | NEOM |
+| cena-floresta.webp | [aKDV2Bff1ro](https://unsplash.com/photos/brown-wooden-house-near-green-grass-field-and-trees-during-daytime-aKDV2Bff1ro) | Sebastian Herrmann |
+| cena-biblioteca.webp | [BpbkLACP64M](https://unsplash.com/photos/brown-and-blue-desk-globe-in-library-BpbkLACP64M) | Jonathan Francisca |
+| cena-farol.webp | [9r9g5ZjNDx4](https://unsplash.com/photos/white-lighthouse-beside-shore-9r9g5ZjNDx4) | Daniel Gregoire |
+| cena-chuva.webp | [u1q6FIWhwEM](https://unsplash.com/photos/a-wet-street-with-a-red-umbrella-and-a-blue-umbrella-u1q6FIWhwEM) | Nicolas Caetano |
+| cena-veleiro.webp | [A0wvBW-Hjbs](https://unsplash.com/photos/white-and-black-sailboat-on-calm-water-A0wvBW-Hjbs) | Jeremy Bishop |
+| cena-estacao.webp | [Yk7U1aYCPio](https://unsplash.com/photos/train-station-at-daytime-Yk7U1aYCPio) | Alex Heuvink |
+| serie-capa.webp | [He4mOFNPVhU](https://unsplash.com/photos/cliff-near-sea-during-daytime-He4mOFNPVhU) | Samuel Thompson |
+| serie-ep1.webp | [PyUWkJGYQjc](https://unsplash.com/photos/white-and-blue-boat-on-sea-during-daytime-PyUWkJGYQjc) | Kunal Kalra |
+| serie-ep2.webp | [DRKknUyra0Y](https://unsplash.com/photos/gray-statue-covered-in-white-clouds-DRKknUyra0Y) | Jeremy Bishop |
+| serie-ep3.webp | [6k516HkldS0](https://unsplash.com/photos/brown-wooden-door-on-white-concrete-building-6k516HkldS0) | Stjepan Motušić |
+| serie-ep4.webp | [CbeApl8sxxw](https://unsplash.com/photos/man-holding-a-fishnet-CbeApl8sxxw) | Fredrik Öhlander |
+| serie-ep5.webp | [FD_sabE544U](https://unsplash.com/photos/body-of-water-surrounded-by-fog-FD_sabE544U) | JOHN TOWNER |
+| pessoa-dora.webp | [A7STtLEFyQ8](https://unsplash.com/photos/elderly-woman-with-white-hair-in-blue-patterned-shirt-A7STtLEFyQ8) | Jeremy Brady |
+| pessoa-elias.webp | [MBByuoECJGc](https://unsplash.com/photos/a-man-with-a-beard-and-a-hat-MBByuoECJGc) | Amir Shiri |
+| pessoa-iris.webp | [NlHGKAZ3jCI](https://unsplash.com/photos/grayscale-picture-of-persons-portrait-NlHGKAZ3jCI) | Glen Hodson |
+| pessoa-rafael.webp | [YyxoZEP6gCw](https://unsplash.com/photos/young-man-with-glasses-in-front-of-a-modern-house-YyxoZEP6gCw) | Md Mahdi |
+| perfil-rafael.webp | recorte de pessoa-rafael.webp | Md Mahdi |
+| perfil-dora.webp | recorte de pessoa-dora.webp | Jeremy Brady |
+| story-praia.webp | [ZXI46eRJAx4](https://unsplash.com/photos/silhouette-of-people-on-beach-during-sunset-ZXI46eRJAx4) | Adam Thomas |
+| story-cafe.webp | [lKQFFWoCjr8](https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-table-lKQFFWoCjr8) | pariwat pannium |
+| story-trilha.webp | [opLzTgtXQkk](https://unsplash.com/photos/a-man-standing-on-top-of-a-snow-covered-mountain-opLzTgtXQkk) | Patrik László |
+| story-feira.webp | [oVB0A8Br0mI](https://unsplash.com/photos/bokeh-photography-of-city-lights-during-night-time-oVB0A8Br0mI) | Meghna R |

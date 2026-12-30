@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AppShell,
   Button,
@@ -62,8 +62,41 @@ export function NavigationBlock({
   const [active, setActive] = useState<WorkspaceSection>(defaultSection),
     [creating, setCreating] = useState(false),
     [name, setName] = useState(""),
-    [projects, setProjects] = useState(dashboardProjects);
+    [projects, setProjects] = useState(dashboardProjects),
+    [created, setCreated] = useState<{ id: string; name: string } | null>(null);
   const page = pages[active];
+  // A new page opens at its top with the focus on its title: from the menu on a phone, the page used to
+  // open scrolled to the bottom, wherever the one before had been left.
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  const shownPage = useRef(active);
+  useEffect(() => {
+    if (shownPage.current === active) return;
+    shownPage.current = active;
+    if (created) return;
+    window.scrollTo(0, 0);
+    // The phone drawer gives the focus back to the menu button as it leaves, so the title waits for it.
+    let frames = 0;
+    let frame = 0;
+    const focusTitle = () => {
+      if (document.querySelector("[role=dialog]") && frames++ < 90) {
+        frame = window.requestAnimationFrame(focusTitle);
+        return;
+      }
+      const title = workspaceRef.current?.querySelector<HTMLElement>("h1");
+      if (!title) return;
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    };
+    frame = window.requestAnimationFrame(focusTitle);
+    return () => window.cancelAnimationFrame(frame);
+  }, [active, created]);
+  // The name field takes the focus once the window has opened and kept track of the button that opened
+  // it: with autoFocus the field took the focus first, and closing the window left it on the page.
+  useEffect(() => {
+    if (!creating) return;
+    const frame = window.requestAnimationFrame(() => document.getElementById("new-project-name")?.focus());
+    return () => window.cancelAnimationFrame(frame);
+  }, [creating]);
   return (
     <AppShell
       responsiveSidebar
@@ -77,7 +110,11 @@ export function NavigationBlock({
           { section: "Account", items: [item("settings")] },
         ],
         activeId: active,
-        onNavigate: (next) => setActive(next.id as WorkspaceSection),
+        onNavigate: (next) => {
+          setActive(next.id as WorkspaceSection);
+          // The dashboard announces a new project once: coming back to it later must not scroll to the row again.
+          setCreated(null);
+        },
         cta: {
           label: "New project",
           icon: glyph("M12 5v14M5 12h14"),
@@ -88,15 +125,15 @@ export function NavigationBlock({
         showBrand: false,
         composition: "dense",
         crumbs: [
-          { label: "Aurora", onClick: () => setActive("overview") },
+          { label: "Aurora", onClick: () => { setActive("overview"); setCreated(null); } },
           { label: page.label },
         ],
       }}
     >
-      <div className={styles.workspace}>
+      <div ref={workspaceRef} className={styles.workspace}>
         <PageHeader title={page.label} lead={page.lead} />
         {active === "overview" && (
-          <DashboardBlock showHeader={false} projects={projects} onProjectsChange={setProjects} />
+          <DashboardBlock showHeader={false} projects={projects} onProjectsChange={setProjects} added={created} />
         )}
         {active === "analytics" && <ChartExplorer />}
         {active === "library" && <LibraryBlock />}
@@ -113,16 +150,18 @@ export function NavigationBlock({
             event.preventDefault();
             const next = name.trim();
             if (!next) return;
-            setProjects((rows) => [
-              ...rows,
-              { id: `projeto-${rows.length + 1}`, name: next, state: "Planned" },
-            ]);
+            const id = `projeto-${projects.length + 1}`;
+            setProjects((rows) => [...rows, { id, name: next, state: "Planned" }]);
             setName("");
             setActive("overview");
             setCreating(false);
+            setCreated({ id, name: next });
           }}
         >
+          {/* The field takes the focus when the window opens: on Close, what the person typed went
+              nowhere and Enter closed the window without creating the project. */}
           <Input
+            id="new-project-name"
             label="Project name"
             value={name}
             onChange={(event) => setName(event.target.value)}

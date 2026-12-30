@@ -8,7 +8,8 @@
       "Use `danger` only for an action that deletes or cannot be undone, and confirm it first with AlertDialog.",
       "While the action runs, set `loading` (or `status=\"loading\"`): the button shows progress and ignores new clicks. Use `status=\"success\"` or `\"error\"` to show the result in the button itself.",
       "Use `block` in narrow columns and on mobile, where the button takes the full width.",
-      "For a text link such as \"See all\" at the end of a header, use `variant=\"link\"` with `href`."
+      "For a text link such as \"See all\" at the end of a header, use `variant=\"link\"` with `href`.",
+      "Stacked `variant=\"link\"` buttons need at least 16 px between them: on a phone each link answers 13 px above and below its text, and a smaller gap hands part of one link's taps to the next."
     ],
     "alternatives": [
       "Going to another page: Button with `href`, which renders a link, or NavCard.",

@@ -35,6 +35,11 @@
   color: var(--ink-2);
   font-size: var(--text-sm);
 }
+.range:focus-visible {
+  border-radius: var(--radius-sm, 4px);
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
 .nav {
   display: flex;
   align-items: center;
@@ -86,8 +91,22 @@
 .calendar[data-tone="info"]::before {
   background: var(--info);
 }
-.calendar[data-tone="good"]::before {
-  background: var(--good);
+.calendar[data-tone="warning"]::before {
+  background: var(--weak);
+}
+.filtersPhone summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-default);
+  color: var(--ink-1);
+  font-weight: var(--weight-semi);
+  cursor: pointer;
+}
+.filtersPhone[open] summary {
+  margin-block-end: var(--space-2);
 }
 .main {
   display: grid;
@@ -106,7 +125,14 @@
   font-size: var(--text-sm);
 }
 
-/* Phone and narrow tablet: the calendar takes the whole width and the filters go away. */
+/* Tablet and small laptop: three days fill the width beside the filters, with no sideways scroll. */
+@media (min-width: 761px) and (max-width: 1279px) {
+  .calendarGrid {
+    --week-calendar-day-min-width: 0px;
+  }
+}
+
+/* Phone and narrow tablet: the calendar takes the whole width and the filters fold above it. */
 @media (max-width: 760px) {
   .bar {
     padding: var(--space-3) var(--space-4);
@@ -115,12 +141,9 @@
     grid-template-columns: minmax(0, 1fr);
     padding: var(--space-3) var(--space-4) var(--space-6);
   }
-  .filters {
-    display: none;
-  }
-  /* One day and a half on screen: two events at the same time each keep their title and time whole. */
+  /* One day fills the width: no sideways scroll hiding the rest of the week. */
   .calendarGrid {
-    --week-calendar-day-min-width: 240px;
+    --week-calendar-day-min-width: 0px;
     --week-calendar-max-height: 70vh;
   }
 }

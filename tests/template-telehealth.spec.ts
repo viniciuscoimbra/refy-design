@@ -67,8 +67,23 @@ test("telehealth-01: permitir, sala de espera, chamada com reconexão e resumo n
   await frame.locator("html").evaluate(() => window.dispatchEvent(new Event("online")));
   await expect(call.getByRole("status")).toHaveText("");
 
+  // Sair pede confirmação e não encerra a consulta: a médica continua na sala e dá para voltar.
   await call.getByRole("button", { name: "Sair da chamada" }).click();
-  await expect(frame.getByRole("heading", { name: "Consultation ended" })).toBeFocused();
+  const confirm = frame.getByRole("alertdialog", { name: "Leave the consultation?" });
+  await expect(confirm).toBeVisible();
+  await confirm.getByRole("button", { name: "Back to the call" }).click();
+  await expect(call.getByRole("group", { name: "Dr. Clara Mendes" })).toBeVisible();
+  await call.getByRole("button", { name: "Sair da chamada" }).click();
+  // O foco que volta ao fechar o primeiro modal rola a página de fora (1001 px medidos) e deixa o
+  // iframe, de altura fixa, acima da tela: o modal fixo lá dentro fica fora do alcance do clique.
+  await showPreview(page.getByTestId("playground").getByRole("region", { name: "Template: telehealth-01", exact: true }));
+  await frame.getByRole("alertdialog", { name: "Leave the consultation?" }).getByRole("button", { name: "Leave" }).click();
+  await expect(frame.getByRole("heading", { name: "You left the call" })).toBeFocused();
+  await expect(frame.getByRole("heading", { name: "Consultation ended" })).toHaveCount(0);
+  await frame.getByRole("button", { name: "Join the call again" }).click();
+  // O resumo só vem quando a médica encerra a consulta.
+  await expect(frame.getByRole("heading", { name: "Consultation ended" })).toBeFocused({ timeout: 30000 });
+  await expect(frame.getByText("Under 1 min")).toBeVisible();
   await expect(frame.getByText("Blood test, then a follow-up in 30 days")).toBeVisible();
   await frame.getByRole("button", { name: "Back to the start" }).click();
   await expect(frame.getByRole("button", { name: "Allow camera and microphone" })).toBeVisible();

@@ -125,6 +125,13 @@ const templates = [
   "stay-01",
   "trips-01",
   "customer-01",
+  "delivery-home-01",
+  "stories-01",
+  "challenge-01",
+  "streaming-home-01",
+  "title-01",
+  "player-01",
+  "profiles-01",
 ];
 
 for (const id of templates) {

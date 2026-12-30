@@ -1,7 +1,7 @@
 .page {
   display: grid;
   gap: var(--space-5);
-  max-width: 760px;
+  max-width: 1080px;
   min-width: 0;
   margin-inline: auto;
   padding: var(--space-8) var(--page-margin, var(--space-6));
@@ -86,8 +86,101 @@
 .review p {
   margin: 0;
 }
+.main {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.breakdown {
+  display: grid;
+  gap: 2px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  max-inline-size: 360px;
+}
+.breakdownRow {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr) 2ch;
+  align-items: center;
+  gap: var(--space-3);
+  /* The label lines up with the page margin; the hover fill reaches into the margin. */
+  inline-size: calc(100% + 2 * var(--space-2));
+  min-block-size: 36px;
+  margin-inline: calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.breakdownRow:hover {
+  background: var(--surface-2);
+  color: var(--ink-1);
+}
+.breakdownRow:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+@media (pointer: coarse) {
+  .breakdownRow {
+    min-block-size: 44px;
+  }
+}
+.breakdownLabel {
+  white-space: nowrap;
+}
+.bar {
+  display: block;
+  block-size: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--outline);
+  overflow: hidden;
+}
+.bar > span {
+  display: block;
+  block-size: 100%;
+  background: var(--primary);
+}
+.breakdownCount {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.breakdownRow[aria-pressed="true"] {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* On a computer the summary stays on the left while the list scrolls on the right. */
+@media (min-width: 1024px) {
+  .page {
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-10);
+  }
+  .head {
+    position: sticky;
+    inset-block-start: var(--space-6);
+  }
+}
 @media (max-width: 640px) {
   .page {
     padding: var(--space-5) var(--page-margin-phone, var(--space-4));
+  }
+  .head h1 {
+    font-size: var(--text-h2);
   }
 }

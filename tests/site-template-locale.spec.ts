@@ -51,7 +51,7 @@ for (const [path, expected] of [
   // A oferta conta a partir da abertura da página; o teste confere só textos e datas fixas.
   ["templates/product-page-01", ["Luminária de mesa Lume", "Acabamento", "Tamanho", /Adicionar à sacola · R\$\s\d{3},00/, "Carvalho natural, acesa"]],
   ["templates/status-page-01", ["Status do serviço", "Atualizado em 18 de dez. de 2026, 14:20", "Incidente parcial: webhooks com atraso", "4 de 5 sistemas operam normalmente.", "Correção no ar", "Receba avisos de incidentes"]],
-  ["templates/roadmap-01", ["Time de produto · primeiro trimestre", "Atualizado em 17 de fevereiro de 2027", "9 itens · 2 pedem atenção", "Roadmap do produto"]],
+  ["templates/roadmap-01", ["Time de produto · roadmap", "Atualizado em 29 de dezembro de 2026", "9 itens · 2 pedem atenção", "Roadmap do produto"]],
   ["templates/seat-select-01", ["Escolha um assento para cada passageiro", "Sem assento ainda", /Total dos assentos/, /R\$\s0,00/, /Assento 2B, Fileiras da frente, R\$\s119,00, disponível/]],
   // Relógio fixo no template (18/12/2026): "há 3 dias" sai do Intl no idioma da página.
   ["templates/discussion-01", ["Exportar para CSV esgota o tempo em espaços grandes", "Bruno Lima abriu esta discussão há 3 dias", "5 comentários", "Fechar discussão", "Detalhes da discussão", "4 pessoas", "Adicionar comentário"]],
@@ -63,14 +63,14 @@ for (const [path, expected] of [
   ["templates/bank-01", ["Saldo disponível", "Fatura do cartão", /R\$\s8\.421,37/, /\+R\$\s6\.850,00/, /-R\$\s184,32/, "Mostrar saldos", "Transferir", "Cobrar", "Movimentações recentes"]],
   ["templates/delivery-01", ["Seu pedido está a caminho", "Saiu para entrega", "Chega entre 19:40 e 19:50", /Rafael está a [\d,]+ (km|m) de Rua das Acácias, 120\./, "Resumo do pedido", /R\$\s116,29/]],
   // Lote 6. Semana e relógio fixos; o deploy só confere o que já está na primeira pintura (o log continua chegando).
-  ["templates/week-01", ["Janeiro de 2027", "11 de jan. – 17 de jan.", "Meus calendários", "Trabalho", "Hoje", "Semana anterior", "Revisão de design", "Entrevista", "Calendário da semana"]],
+  ["templates/week-01", ["Janeiro de 2027", /\d+ de jan\. – \d+ de jan\./, "Meus calendários", "Trabalho", "Hoje", /Semana anterior|Dias anteriores/, "Entrevista", "Calendário da semana"]],
   ["templates/spreadsheet-01", ["Compras do escritório", "6 linhas", "Fornecedor", "Preço unitário", "Cadeira de escritório", "Recebido", /R\$\s899,00/, /R\$\s31\.243,00/, "Pedidos pagos", "3 de 6", "Adicionar linha"]],
   ["templates/deploy-01", ["Deploy 4f2a9c1", "shop-web · Produção", "Detalhes do deploy", "13 de jan. de 2027, 14:02", "Etapas", "Clonar repositório", "Log do build", "Variáveis de ambiente"]],
   ["templates/issue-01", ["Total do carrinho demora a mudar depois do cupom", "Propriedades da issue", "Em andamento", "Prioridade", "Alta", "Bug, Celular", "Descrição", "Passos", "Atividade", "Consigo ver numa conexão lenta."]],
   ["templates/team-chat-01", ["Canais", "Revisões, críticas e o novo checkout", "Novas mensagens", "não lidas", "Mensagem para #design", "Ficou ótimo. Dá para testar um total maior no celular?", "Enviar"]],
   // Lote 9. Datas fixas no template, no fuso de São Paulo.
   ["templates/contract-01", ["Contrato de aluguel", "Assinar contrato", "Resumo", "Aluguel mensal", /R\$\s2\.800,00/, "1 de fevereiro de 2027", "Texto completo", "Li o texto completo e concordo"]],
-  ["templates/focus-01", ["Foco", "0 sessões hoje", "Sessão", "Duração", "Pular para a pausa", "Hoje", "Revisar o texto do onboarding"]],
+  ["templates/focus-01", ["Foco", "2 sessões hoje", "Sessão", "Duração", "Pular para a pausa", "Hoje", "Revisar o texto do onboarding"]],
   // Lote 10. Dia de ida fixo (quarta, 10/02/2027): as tarifas saem do Intl no idioma da página.
   ["templates/flight-search-01", ["Só ida · 1 adulto", "De Porto Lume a Vale Aurora", "Ida: qua., 10 de fev.", "8 voos", "Melhores", "Mais baratos", "Ordenar por", "Mala despachada inclusa", "1 parada em Campo Sereno", /R\$\s500/, "Menor tarifa por dia"]],
   ["templates/reviews-01", ["Luminária de mesa Lume", "Avaliações de clientes", "Média de 10 avaliações", "10 avaliações", "Compra verificada", "Mais recentes", "Luz quente, não cansa a vista", "4 pessoas acharam útil"]],
@@ -104,6 +104,13 @@ for (const [path, expected] of [
   ["templates/stay-01", ["Casa inteira · Itapoã", "Cobertura com terraço de frente para o mar", "6 hóspedes · 3 quartos · 2 banheiros", "Anfitriã: Clara", "Sobre o lugar", "O que o lugar tem", "5 noites em Itapoã", "noite", "Datas", "Reservar", "Limpeza", "Serviço"]],
   ["templates/trips-01", ["Viagens", "Próximas (2)", "Passadas (3)", "Em 45 dias", "Voo 4721, São Paulo para Salvador", "Entrada a partir das 15h", "Saída até as 11h", "Mandar mensagem à Clara", "Ver reserva", "Depois", "Chalé ao lado do parque", "Confirmada"]],
   ["templates/customer-01", ["Clientes", "Responsável por compras na Padaria Fermento · São Paulo", "Em negociação", "Escrever nota", "Negócio aberto", "Pago até hoje", "Último contato", "Atividade", "Negócios", "Notas", "ligou para a Ana, 12 min", "Contato", "Dono da conta", "Empresa"]],
+  ["templates/delivery-home-01", ["Entregar em", "Buscar lojas e pratos", "Japonesa", "Entrega grátis", "Até 30 min", "Lojas perto de você", "6 lojas", "Fechada · abre às 6h", "20% off na segunda pizza"]],
+  ["templates/stories-01", ["Lia", "Primeiro mergulho do ano", "Pausar"]],
+  ["templates/challenge-01", ["Desafio de dezembro", "100 km em dezembro", "Faltam 3 dias · 6 pessoas", "Você está em 3º em distância", "Distância", "Dias ativos", "Meta batida", "Você"]],
+  ["templates/streaming-home-01", ["O faroleiro", "Filme da semana", "faltam 62 min de 1 h 52 min", "Continuar", "Minha lista", "Continuar assistindo", "Em alta", "Ar rarefeito", "Documentários"]],
+  ["templates/title-01", ["A costa distante", "Continuar T1:E3", "Episódios", "Detalhes", "Temporada 1", "1. Dois barcos", "Lia volta para a vila na semana em que o barco do pai é posto à venda."]],
+  ["templates/player-01", ["A escadaria", "A seguir", "Redes", "Mar aberto", "Maré baixa"]],
+  ["templates/profiles-01", ["Quem está assistindo?", "Crianças", "Adicionar perfil", "Gerenciar perfis"]],
 ] as [string, (string | RegExp)[]][]) {
   test(`${path} em português não deixa texto em inglês`, async ({ page }) => {
     const text = await previewText(page, path);

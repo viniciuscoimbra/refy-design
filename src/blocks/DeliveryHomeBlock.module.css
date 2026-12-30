@@ -1,0 +1,251 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: 1200px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.address {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--ink-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.address > svg:first-child {
+  flex: none;
+  color: var(--primary);
+}
+.addressText {
+  display: grid;
+  min-width: 0;
+}
+.addressLabel {
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+.addressLine {
+  overflow: hidden;
+  font-weight: var(--weight-semi);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.address:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Categories: a row of round photos that scrolls sideways on a phone and spreads out on a wide screen. */
+.categories {
+  display: grid;
+  grid-auto-flow: column;
+  /* Each column is wider than its photo so long names fit; the inset pulls the first photo back to the
+     page margin, where the title and the search start. */
+  --category-inset: calc((96px - 68px) / 2);
+  grid-auto-columns: 96px;
+  gap: var(--space-1);
+  margin: 0 calc(var(--page-margin-phone, var(--space-4)) * -1);
+  padding: var(--space-1) calc(var(--page-margin-phone, var(--space-4)) - var(--category-inset));
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.category {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-1);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.categoryPhoto {
+  display: block;
+  inline-size: 68px;
+  block-size: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color var(--motion-duration-fast, 120ms);
+}
+.category[aria-pressed="true"] {
+  font-weight: var(--weight-semi);
+}
+.category[aria-pressed="true"] .categoryPhoto {
+  outline-color: var(--primary);
+}
+.category:focus-visible {
+  outline: none;
+}
+.category:focus-visible .categoryPhoto {
+  outline-color: var(--primary-ink);
+}
+.filters {
+  min-width: 0;
+}
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-heading, var(--weight-semi));
+}
+.count {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+/* Stores: one per row on a phone, a grid on a wide screen. */
+.stores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-6) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.store {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.media {
+  position: relative;
+  margin-block-end: var(--space-2);
+}
+.photo {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+.store[data-closed] .photo {
+  opacity: 0.55;
+}
+/* The offer stops short of the save button and wraps: a long offer (Spanish, 320 px) ran out of the
+   badge onto the photo. Two classes, so it wins over the badge's one-line height. */
+.media .offer {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  max-inline-size: calc(100% - var(--space-3) - var(--space-2) * 2 - 44px);
+  block-size: auto;
+  padding-block: 2px;
+  white-space: normal;
+  line-height: 1.3;
+}
+.save {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  z-index: 1;
+}
+.save[aria-pressed="true"] {
+  color: var(--danger);
+}
+.storeLink {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+/* The whole card opens the store; the heart stays on top of this layer. */
+.storeLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.storeLink:focus-visible {
+  outline: none;
+}
+.storeLink:focus-visible::after {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+}
+.storeName {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semi);
+}
+.storeMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-1);
+  font-weight: var(--weight-semi);
+}
+.rating svg {
+  color: var(--weak);
+}
+.free {
+  color: var(--ok-ink);
+  font-weight: var(--weight-semi);
+}
+.closed {
+  color: var(--ink-1);
+}
+
+@media (min-width: 768px) {
+  .categories {
+    grid-auto-columns: minmax(96px, 1fr);
+    margin: 0;
+    padding: var(--space-1) 0;
+    overflow: visible;
+  }
+  .categoryPhoto {
+    inline-size: 80px;
+    block-size: 80px;
+  }
+}
+@media (max-width: 520px) {
+  .page {
+    padding-inline: var(--page-margin-phone, var(--space-4));
+  }
+}

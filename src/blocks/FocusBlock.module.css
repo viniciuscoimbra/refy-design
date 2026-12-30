@@ -36,14 +36,21 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: stretch;
   }
+  .stage {
+    min-height: 440px;
+  }
 }
 .stage {
   display: grid;
   justify-items: center;
   align-content: center;
   gap: var(--space-6);
+  position: relative;
   min-width: 0;
-  min-height: 440px;
+}
+/* The status line stays in the page for screen readers; empty, it no longer adds a row and a gap. */
+.stage > .count:empty {
+  position: absolute;
 }
 .controls {
   display: flex;

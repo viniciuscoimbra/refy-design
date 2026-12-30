@@ -41,6 +41,10 @@
   text-anchor: middle;
   dominant-baseline: central;
 }
+.pin[data-status="visited"] circle {
+  fill: var(--surface-container-high);
+  stroke: var(--ink-3);
+}
 .pin[data-status="next"] circle {
   stroke: var(--primary);
   stroke-width: 2px;
@@ -131,6 +135,7 @@
   color: var(--ink-2);
 }
 .detail {
+  position: relative;
   align-self: start;
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr);
@@ -138,6 +143,33 @@
   padding: var(--space-4);
   border-radius: var(--radius-xl);
   background: var(--surface-2);
+}
+/* O botão fica sob o texto ao lado da foto; a 320 px com tema de botão largo ele não cabia na coluna e
+   alargava a página, então no celular ocupa a linha inteira. */
+.mark {
+  grid-column: 2;
+  justify-self: start;
+}
+.done {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+.done p { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+.done:has(> p:empty) { margin-block-end: calc(-1 * var(--space-4)); }
+.done .undo { min-block-size: 32px; }
+@media (pointer: coarse) { .done .undo { min-block-size: 44px; } }
+.detail h2:focus { outline: none; }
+.detail h2:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+/* A linha mostra a ordem do roteiro entre os pinos. */
+.path {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 4;
+  stroke-linejoin: round;
 }
 .detail img {
   width: 100%;
@@ -173,6 +205,7 @@
 }
 @media (max-width: 640px) {
   .page { padding: var(--space-5) var(--page-margin-phone, var(--space-4)); }
+  .mark { grid-column: 1 / -1; justify-self: stretch; }
   .mapCard { padding: var(--space-2); }
   .detail { grid-template-columns: 88px minmax(0, 1fr); }
 }

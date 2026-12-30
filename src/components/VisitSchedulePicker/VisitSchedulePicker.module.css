@@ -131,3 +131,24 @@
 .calendarWrap:disabled {
   opacity: 0.55;
 }
+
+/* A chosen time reads as chosen in any light: filled with the primary color and a check, and the free
+   ones keep a border at 3:1. The soft tint before was 1.07:1 against the page. */
+.times [aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+/* The check is drawn only: with alternative text "", the button keeps the name "08:00" and the
+   pressed state says it is chosen. Without it, the name read "✓ 08:00". */
+.times [aria-pressed="true"]::before {
+  content: "✓";
+  content: "✓" / "";
+  margin-inline-end: var(--space-1);
+}
+.times [aria-pressed="false"]:not(:disabled) {
+  border-color: var(--outline);
+}
+.removeDay {
+  justify-self: start;
+}

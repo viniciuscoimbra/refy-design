@@ -51,7 +51,8 @@
 
 .caption {
   color: var(--ink-3);
-  font-size: var(--text-xs);
+  /* At least 13 px: the extra-small step of some themes is 12.5 px, too small for a caption on a photo. */
+  font-size: max(var(--text-xs), 13px);
   line-height: var(--leading-snug);
 }
 
@@ -100,7 +101,7 @@
      fades above it, so white text keeps 4.5:1 even over a white wall. */
   background: linear-gradient(to top, color-mix(in srgb, var(--legacy-black) 72%, transparent), color-mix(in srgb, var(--legacy-black) 62%, transparent) 75%, transparent);
   color: var(--legacy-white);
-  font-size: var(--text-2xs);
+  font-size: max(var(--text-2xs), 13px);
   font-weight: var(--weight-semi);
   line-height: var(--leading-snug);
   overflow-wrap: anywhere;

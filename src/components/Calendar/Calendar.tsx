@@ -105,12 +105,18 @@ export function Calendar({
 
   // ----- mês visível -----
   const anchor = mode === "range" ? range.start : single;
-  const [viewInternal, setViewInternal] = useState<Date>(
-    firstOfMonth(defaultMonth ?? anchor ?? new Date())
-  );
+  // O dia ativo nasce dentro de min/max: com `min` depois de hoje, nascer em hoje deixava a grade só com um dia
+  // disabled focável, e o Tab pulava o calendário.
+  const startDay = () => {
+    const d = startOfDay(anchor ?? new Date());
+    if (min && d < startOfDay(min)) return startOfDay(min);
+    if (max && d > startOfDay(max)) return startOfDay(max);
+    return d;
+  };
+  const [viewInternal, setViewInternal] = useState<Date>(() => firstOfMonth(defaultMonth ?? startDay()));
   const view = month ? firstOfMonth(month) : viewInternal;
 
-  const [focused, setFocused] = useState<Date>(anchor ?? new Date());
+  const [focused, setFocused] = useState<Date>(startDay);
   // As setas mudam o dia ativo; depois da pintura o foco do teclado vai junto (senão ficava no dia anterior).
   const wrapRef = useRef<HTMLDivElement>(null);
   const keyMoved = useRef(false);
@@ -125,7 +131,6 @@ export function Calendar({
   // Trocar o mês pelos botões não move o dia ativo: se ele saiu da vista, o Tab entra pelo dia
   // escolhido (quando está à vista) ou pelo dia 1, para o calendário nunca ficar sem dia focável.
   const inView = (d: Date) => d >= view && d < addMonths(view, numberOfMonths);
-  const tabDay = inView(focused) ? focused : anchor && inView(anchor) ? anchor : view;
   const today = startOfDay(new Date());
   const minD = min ? startOfDay(min) : null;
   const maxD = max ? startOfDay(max) : null;
@@ -133,6 +138,9 @@ export function Calendar({
   // Dia desligado pelo consumidor: continua focável (aria-disabled), ao contrário de min/max (disabled nativo).
   const isOff = (d: Date) => !!isDateDisabled?.(startOfDay(d));
   const isDisabled = (d: Date) => outOfRange(d) || isOff(d);
+  // Sem dia ativo nem escolha à vista, o Tab entra pelo dia 1, preso ao limite: o dia 1 antes de `min` é disabled e a grade ficava sem dia focável.
+  const clampToRange = (d: Date) => (minD && d < minD ? minD : maxD && d > maxD ? maxD : d);
+  const tabDay = inView(focused) ? focused : anchor && inView(anchor) ? anchor : clampToRange(view);
 
   const weekdays = useMemo(() => {
     const base = new Date(2024, 0, 7); // domingo
@@ -183,14 +191,30 @@ export function Calendar({
     onChange?.(next);
   }
 
+  // O dia ativo não sai de min/max: dia fora do limite é disabled nativo, não recebe foco, e o foco caía no body.
+  const clampDay = clampToRange;
+  // As setas de mês param no limite: uma vista só com dias fora de min/max deixava a grade sem dia focável.
+  const canPrev = !minD || view > firstOfMonth(minD);
+  const canNext = !maxD || addMonths(view, numberOfMonths) <= maxD;
   function moveFocus(deltaDays: number) {
-    const next = new Date(focused);
-    next.setDate(focused.getDate() + deltaDays);
+    const raw = new Date(focused);
+    raw.setDate(focused.getDate() + deltaDays);
+    const next = clampDay(raw);
     keyMoved.current = true;
     setFocused(next);
-    if (next < firstOfMonth(view) || next >= addMonths(view, numberOfMonths)) {
-      setView(firstOfMonth(next));
-    }
+    // Avançando, o mês do dia fica por último na vista: com dois meses e `max` no meio, o seguinte seria todo desligado.
+    if (next < firstOfMonth(view)) setView(firstOfMonth(next));
+    else if (next >= addMonths(view, numberOfMonths)) setView(addMonths(firstOfMonth(next), 1 - numberOfMonths));
+  }
+  // PageUp e PageDown levam o dia ativo um mês, no mesmo número quando o mês o tem (31 de janeiro vai a 28 de
+  // fevereiro). Trocar só a vista deixava o foco numa célula que sumiu.
+  function moveMonth(delta: number) {
+    const target = addMonths(firstOfMonth(focused), delta);
+    const last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    const next = clampDay(new Date(target.getFullYear(), target.getMonth(), Math.min(focused.getDate(), last)));
+    keyMoved.current = true;
+    setFocused(next);
+    if (next < firstOfMonth(view) || next >= addMonths(view, numberOfMonths)) setView(firstOfMonth(next) < view ? firstOfMonth(next) : addMonths(firstOfMonth(next), 1 - numberOfMonths));
   }
   function onKeyDown(e: React.KeyboardEvent) {
     const key = inlineKey(e);
@@ -199,8 +223,8 @@ export function Calendar({
       case "ArrowRight": e.preventDefault(); moveFocus(1); break;
       case "ArrowUp": e.preventDefault(); moveFocus(-7); break;
       case "ArrowDown": e.preventDefault(); moveFocus(7); break;
-      case "PageUp": e.preventDefault(); setView(addMonths(view, -1)); break;
-      case "PageDown": e.preventDefault(); setView(addMonths(view, 1)); break;
+      case "PageUp": e.preventDefault(); moveMonth(-1); break;
+      case "PageDown": e.preventDefault(); moveMonth(1); break;
       case "Enter": case " ": e.preventDefault(); select(focused); break;
     }
   }
@@ -246,13 +270,13 @@ export function Calendar({
       <div className={styles.month} key={mi}>
         <div className={styles.head}>
           {mi === 0 ? (
-            <button type="button" className={styles.nav} aria-label={m.previousMonth} onClick={() => setView(addMonths(view, -1))}>
+            <button type="button" className={styles.nav} aria-label={m.previousMonth} aria-disabled={!canPrev || undefined} onClick={() => canPrev && setView(addMonths(view, -1))}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
             </button>
           ) : <span className={styles.navSpacer} />}
           <span className={styles.monthLabel}>{monthLabel}</span>
           {mi === numberOfMonths - 1 ? (
-            <button type="button" className={styles.nav} aria-label={m.nextMonth} onClick={() => setView(addMonths(view, 1))}>
+            <button type="button" className={styles.nav} aria-label={m.nextMonth} aria-disabled={!canNext || undefined} onClick={() => canNext && setView(addMonths(view, 1))}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
             </button>
           ) : <span className={styles.navSpacer} />}
@@ -263,8 +287,13 @@ export function Calendar({
         </div>
 
         <div className={styles.grid} role="grid" aria-label={monthLabel} onKeyDown={onKeyDown}>
-          {Array.from({ length: cells.length / 7 }, (_, row) => (
-          <div key={row} role="row" className={styles.row}>
+          {Array.from({ length: cells.length / 7 }, (_, row) => row).map((row) => {
+          // Side by side, a week made only of the next month's days stays in place, so both grids keep
+          // six rows and the card does not jump, but it is hidden as a whole: a row with no visible
+          // cell broke the grid for a screen reader.
+          const empty = numberOfMonths > 1 && !cells.slice(row * 7, row * 7 + 7).some((d) => d.getMonth() === base.getMonth());
+          return (
+          <div key={row} role={empty ? "presentation" : "row"} aria-hidden={empty || undefined} className={styles.row}>
           {cells.slice(row * 7, row * 7 + 7).map((d) => {
             const outside = d.getMonth() !== base.getMonth();
             const disabled = outOfRange(d);
@@ -287,6 +316,7 @@ export function Calendar({
                 className={cn(
                   styles.day,
                   outside && styles.outside,
+                  outside && numberOfMonths > 1 && styles.outsideHidden,
                   inBand && styles.inBand,
                   isSel && styles.selected,
                   isStart && mode === "range" && styles.rangeStart,
@@ -313,7 +343,8 @@ export function Calendar({
             );
           })}
           </div>
-          ))}
+          );
+          })}
         </div>
       </div>
     );

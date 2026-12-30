@@ -56,6 +56,48 @@ import courseGarden from "./curso-horta.webp";
 import tripBeach from "./viagem-praia.webp";
 import tripMountains from "./viagem-serra.webp";
 
+import foodPizza from "./comida-pizza.webp";
+import foodBurger from "./comida-hamburguer.webp";
+import foodJapanese from "./comida-japonesa.webp";
+import foodHealthy from "./comida-saudavel.webp";
+import foodSweets from "./comida-doces.webp";
+import foodGrocery from "./comida-mercado.webp";
+import storeAcai from "./restaurante-acai.webp";
+import storeBakery from "./restaurante-padaria.webp";
+import storeBurger from "./restaurante-hamburguer.webp";
+import storeMarket from "./restaurante-mercado.webp";
+import storePizzeria from "./restaurante-pizzaria.webp";
+import storeRamen from "./restaurante-lamen.webp";
+import sceneAlley from "./cena-beco.webp";
+import sceneChef from "./cena-cozinha.webp";
+import sceneClimber from "./cena-escalada.webp";
+import sceneConcert from "./cena-show.webp";
+import sceneDiner from "./cena-lanchonete.webp";
+import sceneDiver from "./cena-mergulho.webp";
+import sceneForest from "./cena-floresta.webp";
+import sceneLibrary from "./cena-biblioteca.webp";
+import sceneLighthouse from "./cena-farol.webp";
+import sceneRain from "./cena-chuva.webp";
+import sceneSail from "./cena-veleiro.webp";
+import sceneStation from "./cena-estacao.webp";
+import seriesCover from "./serie-capa.webp";
+import seriesEp1 from "./serie-ep1.webp";
+import seriesEp2 from "./serie-ep2.webp";
+import seriesEp3 from "./serie-ep3.webp";
+import seriesEp4 from "./serie-ep4.webp";
+import seriesEp5 from "./serie-ep5.webp";
+import personDora from "./pessoa-dora.webp";
+import personElias from "./pessoa-elias.webp";
+import personIris from "./pessoa-iris.webp";
+import personRafael from "./pessoa-rafael.webp";
+// Recortes de rosto para a escolha de perfil, no mesmo enquadramento das outras fotos de perfil.
+import profileRafael from "./perfil-rafael.webp";
+import profileDora from "./perfil-dora.webp";
+import storyBeach from "./story-praia.webp";
+import storyCoffee from "./story-cafe.webp";
+import storyHike from "./story-trilha.webp";
+import storyMarket from "./story-feira.webp";
+
 export const photos = {
   coverBeams,
   coverDeck,
@@ -110,4 +152,44 @@ export const photos = {
   courseGarden,
   tripBeach,
   tripMountains,
+  foodPizza,
+  foodBurger,
+  foodJapanese,
+  foodHealthy,
+  foodSweets,
+  foodGrocery,
+  storeAcai,
+  storeBakery,
+  storeBurger,
+  storeMarket,
+  storePizzeria,
+  storeRamen,
+  sceneAlley,
+  sceneChef,
+  sceneClimber,
+  sceneConcert,
+  sceneDiner,
+  sceneDiver,
+  sceneForest,
+  sceneLibrary,
+  sceneLighthouse,
+  sceneRain,
+  sceneSail,
+  sceneStation,
+  seriesCover,
+  seriesEp1,
+  seriesEp2,
+  seriesEp3,
+  seriesEp4,
+  seriesEp5,
+  personDora,
+  personElias,
+  personIris,
+  personRafael,
+  profileRafael,
+  profileDora,
+  storyBeach,
+  storyCoffee,
+  storyHike,
+  storyMarket,
 };

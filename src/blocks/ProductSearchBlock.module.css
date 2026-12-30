@@ -74,6 +74,100 @@
   margin-bottom: var(--space-2);
   font-weight: var(--weight-semi);
 }
+.open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.open:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.detail {
+  display: grid;
+  gap: var(--space-3);
+}
+.detailPhoto {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+.detailBrand,
+.detailMeta {
+  margin: 0;
+  color: var(--ink-2);
+}
+.detailAbout {
+  margin: 0;
+  color: var(--ink-1);
+}
+.detailFacts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--line);
+}
+.detailFacts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.detailFacts dt {
+  color: var(--ink-2);
+}
+.detailFacts dd {
+  margin: 0;
+  color: var(--ink-1);
+}
+.detailPrice {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--ink-1);
+  font: var(--weight-heading) var(--text-h3) / 1.2 var(--font-heading);
+}
+.detailPrice s {
+  color: var(--ink-3);
+  font-size: var(--text-md);
+}
+/* Two products per row on a phone: one per row was a 5,000 px scroll for nine products. */
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  /* Names take two lines in both cards of a row, so the prices line up across it. */
+  .grid h3 {
+    min-block-size: 2lh;
+  }
+}
+@media (max-width: 400px) {
+  .grid h3 {
+    min-block-size: 2lh;
+  }
+  /* "Shipping from R$ 15" takes two lines in a narrow card and "Free shipping" one: both keep two,
+     so the price above them sits at the same height across the row. */
+  .grid h3 ~ p:last-of-type > span:last-child {
+    min-block-size: 2lh;
+  }
+}
+@media (max-width: 350px) {
+  .grid h3 {
+    min-block-size: 3lh;
+  }
+}
 @media (max-width: 480px) {
   .page {
     padding: var(--space-6) var(--page-margin-phone, var(--space-4));

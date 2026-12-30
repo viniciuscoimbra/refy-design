@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useMemo, useState } from "react";
 import type { CalendarDayInfo, FilterBarItem } from "../index";
-import { Button, Calendar, Checkbox, Drawer, EmptyState, EntityCard, FilterBar, LineChart, Segmented, Select, useCurrency, useLocale } from "../index";
+import { Badge, Button, Calendar, Checkbox, Drawer, EmptyState, FilterBar, LineChart, Segmented, Select, useCurrency, useLocale } from "../index";
 import styles from "./FlightSearchBlock.module.css";
 
 // One-way flights between two made-up cities. Airlines, cities and prices are invented; there are no
@@ -70,6 +70,7 @@ export function FlightSearchBlock() {
   const [sort, setSort] = useState<Sort>("best");
   const [datesOpen, setDatesOpen] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
+  const [continued, setContinued] = useState(false);
   const [small, setSmall] = useState(false);
   const resultsId = useId();
 
@@ -137,7 +138,7 @@ export function FlightSearchBlock() {
   const stopsText = (flight: Flight) => (flight.stops === 0 ? "Nonstop" : flight.stops === 1 ? `1 stop in ${flight.via}` : `2 stops in ${flight.via}`);
   const timeOf = (minutes: number) => clock.format(new Date(2027, 1, 10, Math.floor(minutes / 60) % 24, minutes % 60));
   const nextDay = (flight: Flight) => flight.departs + flight.duration >= 24 * 60;
-  const badgeOf = (flight: Flight) => (flight.id === bestId ? "Best" : flight.id === cheapestId ? "Cheapest" : flight.id === fastestId ? "Fastest" : undefined);
+  const badgeOf = (flight: Flight) => (flight.id === bestId ? "Best option" : flight.id === cheapestId ? "Cheapest fare" : flight.id === fastestId ? "Fastest flight" : undefined);
   const pickedFlight = flights.find((flight) => flight.id === picked);
 
   const stopsLabel = stops === "0" ? "Nonstop" : stops === "1" ? "1 stop or fewer" : undefined;
@@ -242,30 +243,44 @@ export function FlightSearchBlock() {
             </div>
           </div>
           <p className={styles.note}>Best weighs the fare, the travel time and the stops. Fares are per adult, one way.</p>
-          {pickedFlight && (
-            <p className={styles.picked} role="status">
-              {`Picked: ${pickedFlight.airline}, ${timeOf(pickedFlight.departs)}, ${money(fareOf(pickedFlight, date))}`}
-            </p>
-          )}
           {results.length ? (
             <ul className={styles.list}>
               {results.map((flight) => {
                 const badge = badgeOf(flight);
                 return (
                   <li key={flight.id} data-flight={flight.id}>
-                    <EntityCard
-                      className={styles.card}
-                      data-picked={picked === flight.id || undefined}
-                      layout="horizontal"
-                      badge={badge}
-                      badgeTone={flight.id !== bestId && flight.id === cheapestId ? "success" : "info"}
-                      title={`${timeOf(flight.departs)} – ${timeOf((flight.departs + flight.duration) % (24 * 60))}${nextDay(flight) ? " (+1)" : ""}`}
-                      subtitle={flight.airline}
-                      meta={`${durationText(flight.duration)} · ${stopsText(flight)}`}
-                      description={nextDay(flight) ? (flight.bag ? "Arrives the next day · Checked bag included" : "Arrives the next day · Carry-on only") : flight.bag ? "Checked bag included" : "Carry-on only"}
-                      price={money(fareOf(flight, date))}
-                      actions={[{ label: picked === flight.id ? "Picked" : "Pick flight", onClick: () => setPicked(flight.id) }]}
-                    />
+                    {/* One row per flight, as fare sites show them: times and duration first, the fare large
+                        on the right next to its button. The card stacked six lines with the fare in the middle. */}
+                    <article className={styles.flight} data-picked={picked === flight.id || undefined}>
+                      <div className={styles.flightTimes}>
+                        <strong>{`${timeOf(flight.departs)} – ${timeOf((flight.departs + flight.duration) % (24 * 60))}${nextDay(flight) ? " (+1)" : ""}`}</strong>
+                        <span>{`${durationText(flight.duration)} · ${stopsText(flight)}`}</span>
+                      </div>
+                      <div className={styles.flightInfo}>
+                        <span className={styles.flightAirline}>{flight.airline}</span>
+                        <span className={styles.note}>{nextDay(flight) ? (flight.bag ? "Arrives the next day · Checked bag included" : "Arrives the next day · Carry-on only") : flight.bag ? "Checked bag included" : "Carry-on only"}</span>
+                        {badge && <Badge tone={flight.id !== bestId && flight.id === cheapestId ? "success" : "info"}>{badge}</Badge>}
+                      </div>
+                      <div className={styles.flightBuy}>
+                        <strong className={styles.fare}>{money(fareOf(flight, date))}</strong>
+                        <Button
+                          size="sm"
+                          variant={picked === flight.id ? "primary" : "secondary"}
+                          aria-pressed={picked === flight.id}
+                          aria-label={
+                            picked === flight.id
+                              ? `Picked ${flight.airline}, ${timeOf(flight.departs)}, ${money(fareOf(flight, date))}`
+                              : `Pick flight ${flight.airline}, ${timeOf(flight.departs)}, ${money(fareOf(flight, date))}`
+                          }
+                          onClick={() => {
+                            setPicked(flight.id);
+                            setContinued(false);
+                          }}
+                        >
+                          {picked === flight.id ? "Picked" : "Pick flight"}
+                        </Button>
+                      </div>
+                    </article>
                   </li>
                 );
               })}
@@ -280,6 +295,25 @@ export function FlightSearchBlock() {
                 </Button>
               }
             />
+          )}
+          {pickedFlight && (
+            <div className={styles.pickBar} data-continued={continued || undefined}>
+              {/* The answer to Continue lands in the bar itself: below the list it was off the screen. */}
+              <p role="status">
+                {continued
+                  ? `Next: passenger details for the ${timeOf(pickedFlight.departs)} ${pickedFlight.airline} flight open in your app.`
+                  : `${pickedFlight.airline}, ${timeOf(pickedFlight.departs)} · ${money(fareOf(pickedFlight, date))}`}
+              </p>
+              {continued ? (
+                <Button variant="secondary" onClick={() => setContinued(false)}>
+                  Change flight
+                </Button>
+              ) : (
+                <Button variant="primary" onClick={() => setContinued(true)}>
+                  Continue
+                </Button>
+              )}
+            </div>
           )}
         </section>
         <aside className={styles.side} aria-label="Fares by day">

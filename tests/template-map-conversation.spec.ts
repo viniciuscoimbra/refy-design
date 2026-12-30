@@ -58,8 +58,11 @@ test("route-01: mapa e lista escolhem a mesma parada, por clique e teclado", asy
   const before = await fill();
   await frame.getByRole("button", { name: "Mark as visited", exact: true }).click();
   await expect.poll(fill).not.toBe(before);
-  await expect(frame.getByText("visits done")).toContainText("3 of 5");
-  await expect(frame.getByRole("button", { name: "Undo visit", exact: true })).toBeVisible();
+  await expect(frame.getByRole("status")).toHaveText("Stop 3 marked as visited. Next: Back-facing, no noise, 14:00");
+  await expect(frame.getByText("3 of 5 visits done", { exact: true })).toBeVisible();
+  // A próxima parada abre com o foco no título, não no botão que marcaria a seguinte.
+  await expect(frame.getByRole("heading", { name: "4. Back-facing, no noise" })).toBeFocused();
+  await expect(frame.getByRole("button", { name: "Undo", exact: true })).toBeVisible();
   await frame.getByRole("radio", { name: "Done", exact: true }).click();
   await expect(frame.getByRole("list").filter({ has: stop("Penthouse with terrace") }).getByRole("listitem")).toHaveCount(3);
   await frame.getByRole("radio", { name: "To visit", exact: true }).click();

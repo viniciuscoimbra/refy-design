@@ -61,7 +61,7 @@ function ChipShowcase({ theme }: { theme?: "light" | "dark" }) {
       </Card>
       <Card>
         <CardHeader title="Filter · active + removable" size="sm" />
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-2)" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px var(--space-2)" }}>
           {active.map((label) => (
             <Chip
               key={label}
@@ -118,7 +118,7 @@ export const FiltrosDeSeveridade: Story = { name: "Severity filters",
       { id: "resolved", label: "Resolved", count: 41 },
     ];
     return (
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: "14px 8px", flexWrap: "wrap" }}>
         {filters.map((f) => (
           <Chip
             key={f.id}
@@ -148,7 +148,7 @@ export const Removivel: Story = { name: "Removable",
     const [expanded, setExpanded] = useState(false);
     const visible = expanded ? items : items.slice(0, 1);
     return (
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: "14px 8px", flexWrap: "wrap" }}>
         {visible.map((label) => (
           <Chip
             key={label}

@@ -181,6 +181,10 @@
   ],
   "tokens": [
     {
+      "name": "--media-rail-aspect",
+      "fallback": "1"
+    },
+    {
       "name": "--media-rail-badge-background",
       "fallback": "var(--surface)"
     },

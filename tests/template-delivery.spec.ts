@@ -58,6 +58,41 @@ test("order-rating-01: as estrelas trocam os motivos, cada item e o entregador t
   expect(errors).toEqual([]);
 });
 
+// interação: Input, Chip, IconButton, Badge, EmptyState, Button
+test("delivery-home-01: categoria, filtros e busca estreitam a mesma lista, a loja fechada mostra quando abre e salvar marca o coração", async ({ page }) => {
+  test.setTimeout(90000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const frame = await openTemplate(page, "delivery-home-01");
+  const stores = frame.getByRole("region", { name: "Stores near you" }).getByRole("listitem");
+  await expect(stores).toHaveCount(6);
+  await expect(frame.getByText("Closed · opens at 6 am")).toBeVisible();
+  // A categoria troca o título da seção e deixa só as lojas dela; tocar de novo solta.
+  await frame.getByRole("button", { name: "Japanese", exact: true }).click();
+  await expect(frame.getByRole("button", { name: "Japanese", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(frame.getByRole("heading", { name: "Japanese" })).toBeVisible();
+  await expect(frame.getByText("1 store", { exact: true })).toBeVisible();
+  await frame.getByRole("button", { name: "Japanese", exact: true }).click();
+  // Os filtros somam: entrega grátis e menos de 30 min deixam só o açaí.
+  await frame.getByRole("button", { name: "Free delivery" }).click();
+  await frame.getByRole("button", { name: "Under 30 min" }).click();
+  await expect(frame.getByText("1 store", { exact: true })).toBeVisible();
+  await expect(frame.getByRole("button", { name: "Açaí do Porto", exact: true })).toBeVisible();
+  // A busca junta com os filtros; sem resultado, o vazio limpa tudo de uma vez.
+  await frame.getByRole("searchbox", { name: "Search stores and dishes" }).fill("pizza");
+  await expect(frame.getByRole("heading", { name: "No store with these filters" })).toBeVisible();
+  await frame.getByRole("button", { name: "Clear filters" }).click();
+  await expect(stores).toHaveCount(6);
+  await expect(frame.getByRole("searchbox", { name: "Search stores and dishes" })).toHaveValue("");
+  await frame.getByRole("button", { name: "Save Brasa Burger" }).click();
+  await expect(frame.getByRole("button", { name: "Save Brasa Burger" })).toHaveAttribute("aria-pressed", "true");
+  await frame.getByRole("button", { name: "Forno de Pedra", exact: true }).click();
+  await expect(frame.getByRole("status")).toHaveText("Opening Forno de Pedra");
+  await frame.getByRole("button", { name: "Bag, empty" }).click();
+  await expect(frame.getByRole("status")).toHaveText("Your bag is empty. Pick a store to start.");
+  expect(errors).toEqual([]);
+});
+
 async function axeViolations(page: Page, id: string) {
   const handle = await page.getByTestId("playground").getByRole("region", { name: `Template: ${id}`, exact: true }).locator("iframe").elementHandle();
   const frame = (await handle!.contentFrame()) as Frame;
@@ -78,5 +113,7 @@ for (const mode of ["light", "dark"] as const) {
     await frame.getByRole("button", { name: "Liked Tea for two" }).click();
     await frame.getByRole("button", { name: "Good delivery" }).click();
     expect(await axeViolations(page, "order-rating-01"), "order-rating-01").toEqual([]);
+    await openTemplate(page, "delivery-home-01", mode);
+    expect(await axeViolations(page, "delivery-home-01"), "delivery-home-01").toEqual([]);
   });
 }

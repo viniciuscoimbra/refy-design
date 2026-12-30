@@ -60,10 +60,9 @@ export function ReviewsBlock() {
     setStars([]);
     setVerified(false);
   };
-  const filters: FilterBarItem[] = [
-    ...starFilters.map((value) => ({ id: `stars-${value}`, label: value === 1 ? "1 star" : `${value} stars`, active: stars.includes(value) })),
-    { id: "verified", label: "Verified purchase", active: verified },
-  ];
+  // The stars filter from the distribution itself; the bar keeps only the filter that is not a star.
+  const filters: FilterBarItem[] = [{ id: "verified", label: "Verified purchase", active: verified }];
+  const sortText = sort === "helpful" ? "Sorted by most helpful." : "Sorted by most recent.";
   const countText = results.length === total ? (total === 1 ? "1 review" : `${total} reviews`) : `${results.length} of ${total} reviews`;
 
   return (
@@ -78,7 +77,36 @@ export function ReviewsBlock() {
             <p className={styles.muted}>{`Average of ${total} reviews`}</p>
           </div>
         </div>
+        {/* How the reviews split by star, as stores show it before the list: the average alone hid that
+            this lamp divides opinions. Each row filters the list by its star. */}
+        <ul className={styles.breakdown} aria-label="Reviews by star">
+          {starFilters.map((value) => {
+            const count = reviews.filter((review) => review.rating === value).length;
+            const label = value === 1 ? "1 star" : `${value} stars`;
+            return (
+              <li key={value}>
+                <button
+                  type="button"
+                  className={styles.breakdownRow}
+                  aria-pressed={stars.includes(value)}
+                  onClick={() => toggle(`stars-${value}`)}
+                >
+                  {/* The name is the visible text plus a hidden word, so it starts with what the eye reads. */}
+                  <span className={styles.breakdownLabel}>{label}</span>
+                  <span className={styles.bar} aria-hidden="true">
+                    <span style={{ inlineSize: `${(count / total) * 100}%` }} />
+                  </span>
+                  <span className={styles.breakdownCount}>
+                    {count}
+                    <span className={styles.srOnly}>{count === 1 ? " review" : " reviews"}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </header>
+      <div className={styles.main}>
       <div className={styles.tools}>
         <FilterBar label="Filter reviews" filters={filters} onToggle={toggle} onClear={clear} resultCount={results.length} />
         <Select label="Sort by" value={sort} onValueChange={(next) => setSort(next as Sort)} block={false}>
@@ -87,9 +115,8 @@ export function ReviewsBlock() {
         </Select>
       </div>
       <section className={styles.results} aria-labelledby={listId}>
-        <h2 id={listId} aria-live="polite">
-          {countText}
-        </h2>
+        <h2 id={listId}>{countText}</h2>
+        <p className={styles.srOnly} role="status">{`${countText}. ${sortText}`}</p>
         {results.length ? (
           <ul className={styles.list}>
             {results.map((review) => (
@@ -120,6 +147,7 @@ export function ReviewsBlock() {
           />
         )}
       </section>
+      </div>
     </div>
   );
 }

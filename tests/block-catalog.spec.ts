@@ -61,7 +61,9 @@ for (const theme of ["refy-site"])
           });
           await block.scrollIntoViewIfNeeded();
           const frame = block.locator("iframe").contentFrame();
-          await expect(frame.locator("[data-refy-scope]")).toHaveAttribute(
+          // O escopo raiz da prévia segue o tema e o modo da página. Um template pode abrir um escopo
+          // próprio dentro dele (os de vídeo abrem no escuro); esse não entra nesta conta.
+          await expect(frame.locator("[data-refy-scope][data-refy-root]")).toHaveAttribute(
             "data-theme",
             mode,
             { timeout: 15000 },
@@ -69,7 +71,7 @@ for (const theme of ["refy-site"])
           await expect
             .poll(() =>
               frame
-                .locator("[data-refy-scope]")
+                .locator("[data-refy-scope][data-refy-root]")
                 .evaluate((el) =>
                   getComputedStyle(el).getPropertyValue("--font-body").trim(),
                 ),
@@ -77,7 +79,7 @@ for (const theme of ["refy-site"])
             .toBe(expectedFont);
           expect(
             await frame
-              .locator("[data-refy-scope]")
+              .locator("[data-refy-scope][data-refy-root]")
               .evaluate((el) =>
                 getComputedStyle(el).getPropertyValue("--radius-lg").trim(),
               ),

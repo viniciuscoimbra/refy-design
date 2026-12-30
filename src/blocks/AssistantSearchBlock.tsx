@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Badge, IntentComposer, Item, Message, MessageScroller, PropertyCard, useCurrency, useLocale } from "../index";
+import { Badge, Chip, IconButton, IntentComposer, Item, Message, MessageScroller, PropertyCard, useCurrency, useLocale } from "../index";
 import type { IntentFilterGroup } from "../index";
 import { photos } from "./photos";
 import styles from "./AssistantSearchBlock.module.css";
 
 type Home = { id: string; title: string; area: string; rent: number; rooms: number; size: string; pet: boolean; furnished: boolean; metro: boolean; photo: string; alt: string };
 type Criteria = { rooms?: number; max?: number; pet?: boolean; furnished?: boolean; metro?: boolean };
+type Key = keyof Criteria;
 type Turn = { id: string; mine: boolean; time: string; text: string };
 
 const homes: Home[] = [
@@ -25,35 +26,52 @@ type Money = (value: number) => string;
 // Local, deterministic reading of the request; in a real app this function calls your model.
 // It understands English, Portuguese and Spanish, the languages the refy site renders this template in.
 const numbers: Record<string, number> = { one: 1, two: 2, three: 3, um: 1, uma: 1, dois: 2, duas: 2, "três": 3, tres: 3, uno: 1, una: 1, dos: 2 };
+// "Does not need to be near the subway" drops the criterion: before, any mention of the subway turned it on.
+const negation = "(?:no need|doesn'?t need|don'?t need|does not need|not|without|não precisa|nao precisa|não quero|sem|no hace falta|no necesito|sin)";
+const negated = (lower: string, keyword: string) => {
+  const hit = lower.match(new RegExp(`${negation}\\b([^.;,!?]{0,24}?)(?:${keyword})`));
+  // "No noise and near the subway" keeps the subway: the "no" belongs to another part of the sentence.
+  return Boolean(hit) && !/\s(?:and|e|y)\s/.test(` ${hit![1]} `);
+};
+// "3.500,00" in Portuguese and "3,500.00" in English are both 3500: a trailing ",00" or ".00" is cents,
+// not thousands. Before, "R$ 3.500,00" became a cap of 350,000.
+function amount(raw: string, thousands: boolean) {
+  if (thousands) return Number(raw.replace(",", ".")) * 1000;
+  return Number(raw.replace(/[.,]\d{1,2}$/, "").replace(/[.,]/g, ""));
+}
 function read(text: string, previous: Criteria): Criteria {
   const next = { ...previous };
   const lower = text.toLowerCase();
   const rooms = lower.match(/(\d|one|two|three|um|uma|dois|duas|três|tres|uno|una|dos)\s+(?:bedrooms?|rooms?|quartos?|dormitorios?|habitaciones?)/);
   if (rooms) next.rooms = numbers[rooms[1]] ?? Number(rooms[1]);
-  const max = lower.match(/(?:up to|max(?:imum)?|até|ate|máximo|maximo|hasta)\s*(?:r\$)?\s*([\d.,]+)\s*(k|mil)?/);
-  if (max) next.max = Number(max[1].replace(/[.,]/g, "")) * (max[2] ? 1000 : 1);
-  if (/pet|dog|cat|cachorr|gat|perr|mascota/.test(lower)) next.pet = !/no pets?|without (?:a )?pet|sem pet|não tenho pet|sin mascota|no tengo mascota/.test(lower);
-  if (/furnish|mobiliad|amueblad/.test(lower)) next.furnished = !/unfurnish|sem mob|não precisa.*mobil|sin muebles/.test(lower);
-  if (/subway|metro|metrô/.test(lower)) next.metro = true;
+  const max = lower.match(/(?:up to|max(?:imum)?|até|ate|máximo|maximo|hasta)\s*(?:r\$)?\s*(\d[\d.,]*)\s*(k|mil)?/);
+  if (max) next.max = amount(max[1], Boolean(max[2]));
+  const pets = "pets?|dog|cat|cachorr|gat|perr|mascota";
+  if (new RegExp(pets).test(lower)) next.pet = negated(lower, pets) || /não tenho pet|no tengo mascota/.test(lower) ? undefined : true;
+  const furniture = "furnish|mobiliad|mobília|mobilia|amueblad|muebles";
+  if (new RegExp(furniture).test(lower)) next.furnished = negated(lower, furniture) || /unfurnish/.test(lower) ? undefined : true;
+  const subway = "subway|metro|metrô";
+  if (new RegExp(subway).test(lower)) next.metro = negated(lower, subway) ? undefined : true;
   return next;
 }
 
 const matches = (home: Home, c: Criteria) =>
   (!c.rooms || home.rooms >= c.rooms) && (!c.max || home.rent <= c.max) && (!c.pet || home.pet) && (!c.furnished || home.furnished) && (!c.metro || home.metro);
 
-function chips(c: Criteria, brl: Money) {
-  return [
-    c.rooms && `${c.rooms}+ bedroom${c.rooms > 1 ? "s" : ""}`,
-    c.max && `Up to ${brl(c.max)}`,
-    c.pet && "Pets allowed",
-    c.furnished && "Furnished",
-    c.metro && "Near the subway",
-  ].filter(Boolean) as string[];
+function chips(c: Criteria, brl: Money): { key: Key; label: string }[] {
+  const all: [Key, string | false | undefined | 0][] = [
+    ["rooms", c.rooms && `${c.rooms}+ bedroom${c.rooms > 1 ? "s" : ""}`],
+    ["max", c.max && `Up to ${brl(c.max)}`],
+    ["pet", c.pet && "Pets allowed"],
+    ["furnished", c.furnished && "Furnished"],
+    ["metro", c.metro && "Near the subway"],
+  ];
+  return all.filter((entry): entry is [Key, string] => Boolean(entry[1])).map(([key, label]) => ({ key, label }));
 }
 
 function answer(found: Home[], c: Criteria, brl: Money) {
   if (!chips(c, brl).length) return "Tell me what matters: bedrooms, max rent, pets, subway or furniture.";
-  if (!found.length) return `No home with ${chips(c, brl).join(", ").toLowerCase()}. Raise the cap or drop a criterion and I'll search again.`;
+  if (!found.length) return `No home with ${chips(c, brl).map((chip) => chip.label).join(", ").toLowerCase()}. Raise the cap or drop a criterion and I'll search again.`;
   const first = found[0];
   if (found.length === 1) return `Only one matches everything: ${first.title.toLowerCase()} in ${first.area}, for ${brl(first.rent)}.`;
   return `Found ${found.length} ${found.length === 1 ? "option" : "options"}. The cheapest is ${first.title.toLowerCase()} in ${first.area}, for ${brl(first.rent)}.`;
@@ -76,7 +94,27 @@ export function AssistantSearchBlock() {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [deal, setDeal] = useState<Record<string, string[]>>({ deal: ["rent"] });
+  const [saved, setSaved] = useState<string[]>([]);
+  const [notice, setNotice] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const chatRef = useRef<HTMLElement>(null);
+  // Sending disables the button under the focus: the focus goes back to the request field.
+  const backToField = () => window.requestAnimationFrame(() => chatRef.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus());
+  // Removing a chip is a turn of the conversation too: before, the list changed and the last answer
+  // still said that nothing matched.
+  const drop = (key: Key, label: string) => {
+    const next = { ...criteria, [key]: undefined };
+    const result = homes.filter((home) => matches(home, next)).sort((a, b) => a.rent - b.rent);
+    setCriteria(next);
+    setTurns((rows) => [...rows, { id: `r${rows.length}`, mine: false, time: rows[rows.length - 1]?.time ?? "09:13", text: `Without “${label.toLowerCase()}”. ${answer(result, next, brl)}` }]);
+    setNotice(`Removed: ${label}.`);
+    backToField();
+  };
+  const toggleSave = (home: Home) => {
+    const on = !saved.includes(home.id);
+    setSaved((list) => (on ? [...list, home.id] : list.filter((x) => x !== home.id)));
+    setNotice(on ? `Saved to your list: ${home.title}.` : `Removed from your list: ${home.title}.`);
+  };
   useEffect(() => () => clearTimeout(timer.current), []);
   const found = homes.filter((home) => matches(home, criteria)).sort((a, b) => a.rent - b.rent);
 
@@ -88,6 +126,7 @@ export function AssistantSearchBlock() {
     setTurns((rows) => [...rows, { id: `u${rows.length}`, mine: true, time, text }]);
     setDraft("");
     setBusy(true);
+    backToField();
     timer.current = setTimeout(() => {
       const result = homes.filter((home) => matches(home, next)).sort((a, b) => a.rent - b.rent);
       setCriteria(next);
@@ -98,10 +137,10 @@ export function AssistantSearchBlock() {
 
   return (
     <div className={styles.page}>
-      <section className={styles.chat} aria-label="Chat with the assistant">
+      <section ref={chatRef} className={styles.chat} aria-label="Chat with the assistant">
         <header className={styles.head}>
           <h1>Home search assistant</h1>
-          <p>Say what you are looking for in your own words. The list beside it changes with each answer.</p>
+          <p>Say what you are looking for in your own words. The homes found change with each answer.</p>
         </header>
         <div className={styles.thread}>
           <MessageScroller maxHeight={520} label="Chat">
@@ -112,8 +151,14 @@ export function AssistantSearchBlock() {
             ))}
           </MessageScroller>
         </div>
+        {/* On a phone the homes sit below the chat: a line above the field says what was found and leads there. */}
+        <p className={styles.jump}>
+          <span>{found.length ? `${found.length} ${found.length === 1 ? "home" : "homes"}, from ${brl(found[0].rent)}` : "No home yet"}</span>
+          <a href="#assistant-results">See the homes</a>
+        </p>
         <IntentComposer
           label="Your request"
+          submitOnEnter
           placeholder="E.g.: near the subway, furnished, up to 3k"
           value={draft}
           onChange={setDraft}
@@ -128,19 +173,22 @@ export function AssistantSearchBlock() {
           processingContent={<span role="status">Searching homes…</span>}
         />
       </section>
-      <aside className={styles.results} aria-label="Homes found">
+      <aside id="assistant-results" className={styles.results} aria-label="Homes found">
         <div className={styles.understood}>
           <h2>Here is what I understood</h2>
           <div className={styles.chips}>
             <Badge tone="info">Rent</Badge>
             {chips(criteria, brl).map((chip) => (
-              <Badge key={chip}>{chip}</Badge>
+              <Chip key={chip.key} removable aria-label={`Remove ${chip.label}`} onRemove={() => drop(chip.key, chip.label)}>
+                {chip.label}
+              </Chip>
             ))}
           </div>
         </div>
-        <h2 className={styles.count} aria-live="polite">
+        <h2 className={styles.count}>
           {found.length} {found.length === 1 ? "home" : "homes"}
         </h2>
+        <p className={styles.srOnly} role="status">{notice ? `${notice} ${found.length} ${found.length === 1 ? "home" : "homes"}.` : ""}</p>
         {found[0] && (
           <PropertyCard
             layout="grid"
@@ -155,18 +203,40 @@ export function AssistantSearchBlock() {
               { label: "Subway", value: found[0].metro ? "On foot" : "Bus" },
               { label: "Pet", value: found[0].pet ? "Allowed" : "No" },
             ]}
-            actions={false}
+            actions={{
+              actions: ["save"],
+              activeAction: saved.includes(found[0].id) ? "save" : undefined,
+              onAction: () => toggleSave(found[0]),
+            }}
           />
         )}
         {found.length > 1 && (
           <ul className={styles.list}>
             {found.slice(1).map((home) => (
               <li key={home.id}>
+                {/* The price goes under the details: beside them it sat over the text at 320 px. */}
                 <Item
                   title={home.title}
-                  description={`${home.area} · ${home.rooms} bedroom${home.rooms > 1 ? "s" : ""} · ${home.size}`}
+                  description={
+                    <>
+                      {`${home.area} · ${home.rooms} bedroom${home.rooms > 1 ? "s" : ""} · ${home.size}`}
+                      <strong className={styles.price}>{`${brl(home.rent)}/mo`}</strong>
+                    </>
+                  }
                   media={<img className={styles.thumb} src={home.photo} alt="" />}
-                  actions={<strong className={styles.price}>{brl(home.rent)}</strong>}
+                  actions={
+                    <IconButton
+                      variant="ghost"
+                      aria-label={saved.includes(home.id) ? `Remove from your list: ${home.title}` : `Save: ${home.title}`}
+                      aria-pressed={saved.includes(home.id)}
+                      onClick={() => toggleSave(home)}
+                      icon={
+                        <svg viewBox="0 0 24 24" fill={saved.includes(home.id) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" />
+                        </svg>
+                      }
+                    />
+                  }
                 />
               </li>
             ))}

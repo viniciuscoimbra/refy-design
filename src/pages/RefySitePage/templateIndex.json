@@ -703,6 +703,22 @@
       ],
       "since": "1.19.0"
     },
+    "delivery-home-01": {
+      "title": {
+        "pt": "Início do delivery",
+        "en": "Delivery home",
+        "es": "Inicio del delivery"
+      },
+      "families": [
+        "Input",
+        "Chip",
+        "IconButton",
+        "Badge",
+        "EmptyState",
+        "Button"
+      ],
+      "since": "1.46.0"
+    },
     "order-rating-01": {
       "title": {
         "pt": "Avaliar pedido",
@@ -1022,6 +1038,20 @@
       ],
       "since": "1.43.0"
     },
+    "stories-01": {
+      "title": {
+        "pt": "Stories",
+        "en": "Stories",
+        "es": "Historias"
+      },
+      "families": [
+        "Avatar",
+        "IconButton",
+        "Input",
+        "Button"
+      ],
+      "since": "1.46.0"
+    },
     "week-01": {
       "title": {
         "pt": "Semana",
@@ -1234,6 +1264,22 @@
       ],
       "since": "1.42.0"
     },
+    "challenge-01": {
+      "title": {
+        "pt": "Ranking do desafio",
+        "en": "Challenge ranking",
+        "es": "Clasificación del desafío"
+      },
+      "families": [
+        "PageHeader",
+        "ProgressBar",
+        "Segmented",
+        "Avatar",
+        "Badge",
+        "IconButton"
+      ],
+      "since": "1.46.0"
+    },
     "activity-01": {
       "title": {
         "pt": "Atividade com mapa e parciais",
@@ -1337,6 +1383,63 @@
         "Button"
       ],
       "since": "1.41.0"
+    },
+    "streaming-home-01": {
+      "title": {
+        "pt": "Início com trilhos",
+        "en": "Home with rails",
+        "es": "Inicio con filas"
+      },
+      "families": [
+        "MediaRail",
+        "Chip",
+        "Badge",
+        "Button",
+        "Skeleton",
+        "EmptyState"
+      ],
+      "since": "1.46.0"
+    },
+    "title-01": {
+      "title": {
+        "pt": "Título com episódios",
+        "en": "Title with episodes",
+        "es": "Título con episodios"
+      },
+      "families": [
+        "Tabs",
+        "Select",
+        "ProgressBar",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.46.0"
+    },
+    "player-01": {
+      "title": {
+        "pt": "Player de vídeo",
+        "en": "Video player",
+        "es": "Reproductor de video"
+      },
+      "families": [
+        "Video",
+        "PageHeader",
+        "Badge"
+      ],
+      "since": "1.46.0"
+    },
+    "profiles-01": {
+      "title": {
+        "pt": "Quem está assistindo",
+        "en": "Who is watching",
+        "es": "Quién está mirando"
+      },
+      "families": [
+        "Avatar",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.46.0"
     },
     "inspiration-01": {
       "title": {

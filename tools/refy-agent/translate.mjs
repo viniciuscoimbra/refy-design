@@ -492,12 +492,14 @@ export function translateDescription(description, index) {
     const template = found.templates[0];
     const numeral = /^(\d+|um|uma|dois|duas|tres|quatro|cinco|seis|uno|dos|cuatro|one|two|three|four|five|six|tela|telas|pagina|paginas|site|page|screen|pantalla|app|aplicativo)$/;
     const headTerm = found.terms.map((t) => t.from).find((w) => !numeral.test(w));
+    // Abaixo de 8 pontos o template tem de casar todas as palavras: "pedidos recentes" casava o de
+    // acompanhar pedido só por "pedidos", e a diferença para a peça seguinte era de 0,1 ponto.
     // Template por região exige o título casando: "abre o detalhe de cada carro" casava o template de
     // prioridades pelas palavras da descrição dele, e "download nas lojas" o de loja.
     // Num site, uma parte do meio é seção da página: tela de app com moldura própria (Topbar, AppShell,
     // Sidebar) não cabe ali. "cursos" num site de escola é a vitrine dos cursos, não a área do aluno.
     const appScreen = context === "site" && (template?.families ?? []).some((f) => /^(Topbar|AppShell|Sidebar)$/.test(f));
-    if (template?.titleHit && !appScreen && (!headTerm || [...(template.matched ?? [])].some((m) => normalize(m) === headTerm)) && (template.score >= 8 || (template.score >= 5 && (!top || top.score < template.score))))
+    if (template?.titleHit && !appScreen && (!headTerm || [...(template.matched ?? [])].some((m) => normalize(m) === headTerm)) && (template.score >= 8 || (template.score >= 5 && (!top || top.score < template.score) && found.terms.every((term) => numeral.test(term.from) || [...(template.matched ?? [])].some((m) => normalize(m) === term.from)))))
       return { region: fragment, basis: "template", refy: template.families, decision: "template", template: template.id, reason: `Template "${template.title}" covers this as a whole screen. Read it with refy_template and adapt.`, alternatives: found.results.map((r) => r.id) };
     if (!top || top.score < 3)
       return { region: fragment, basis: "search", refy: top ? [top.id] : [], decision: "missing", reason: top ? `Nothing in refy matches this clearly; ${top.id} is the closest. Describe the need in other words (what the person does there) before calling it missing.` : "Nothing in refy matches this. Describe what the person does there in other words and search again; until then, compose it from Section, Card and Button.", gap: fragment };

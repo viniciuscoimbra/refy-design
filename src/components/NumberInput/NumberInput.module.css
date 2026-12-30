@@ -88,3 +88,10 @@
 @media (prefers-reduced-motion: reduce) {
   .step { transition: none; }
 }
+
+/* Com o dedo, o NumberInput pequeno (cardápio, carrinho) tinha − e + de 28 × 26 px colados um no outro:
+   cresce para 44 × 36, sem mudar no mouse. */
+@media (pointer: coarse) {
+  .sm .shell { height: max(var(--button-height-sm, 28px), 36px); }
+  .sm .step { width: max(var(--button-height-sm, 28px), 44px); }
+}

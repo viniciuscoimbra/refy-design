@@ -1,6 +1,7 @@
 "use client";
 import { useId, useMemo, useState } from "react";
 import { Badge } from "../Badge";
+import { Button } from "../Button";
 import { Calendar } from "../Calendar";
 import { ChoiceCard, ChoiceCardGroup } from "../ChoiceCard";
 import { ToggleGroup } from "../ToggleGroup";
@@ -79,6 +80,26 @@ export function VisitSchedulePicker({
     if (!(key in current)) commit({ ...current, [key]: [] });
   }
 
+  // Takes the day out of the options: before, a day added by mistake could only be emptied, never removed.
+  function removeDay() {
+    const next = { ...current };
+    delete next[activeKey];
+    const rest = Object.keys(next).sort();
+    setActiveKey(rest[0] ?? initialKey);
+    commit(rest.length ? next : { [initialKey]: [] });
+  }
+
+  // The zone by its name in the person's language ("Brasilia Standard Time"), not the identifier.
+  const zoneName = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat(locale, { timeZone: timezone, timeZoneName: "longGeneric" })
+        .formatToParts(new Date(2027, 0, 1))
+        .find((part) => part.type === "timeZoneName")?.value ?? timezone;
+    } catch {
+      return timezone;
+    }
+  }, [locale, timezone]);
+
   function selectTimes(times: string[]) {
     commit({ ...current, [activeKey]: times });
   }
@@ -105,6 +126,11 @@ export function VisitSchedulePicker({
             min={minDate}
             max={maxDate}
             onChange={(next) => selectDate(next as Date)}
+            // Every chosen day shows how many times it has, so the choice reads at a glance on the calendar.
+            dayInfo={(date) => {
+              const count = current[dateKey(date)]?.length;
+              return count ? { text: String(count), label: m.slots(count), tone: "positive" } : undefined;
+            }}
           />
         </fieldset>
 
@@ -150,7 +176,7 @@ export function VisitSchedulePicker({
               <h3>{m.times}</h3>
               <p>{m.timesHint}</p>
             </div>
-            <Badge tone="info">{m.timezone(timezone)}</Badge>
+            <Badge tone="info">{m.timezone(zoneName)}</Badge>
           </div>
           <ToggleGroup
             className={styles.times}
@@ -160,6 +186,11 @@ export function VisitSchedulePicker({
             onChange={selectTimes}
             disabled={disabled}
           />
+          {selectedDays.length > 1 || current[activeKey]?.length ? (
+            <Button className={styles.removeDay} variant="ghost" size="sm" disabled={disabled} onClick={removeDay}>
+              {m.removeDay}
+            </Button>
+          ) : null}
         </div>
       </div>
 
@@ -173,7 +204,7 @@ export function VisitSchedulePicker({
             {m.withTime(chosenCount)}
           </Badge>
         </div>
-        <div className={styles.summaryList} aria-live="polite">
+        <div className={styles.summaryList}>
           {selectedDays.map((key) => {
             const ranges = groupVisitTimes(current[key] ?? []);
             return (
@@ -192,7 +223,6 @@ export function VisitSchedulePicker({
             );
           })}
         </div>
-        <p className={styles.timezone}>{m.shownIn(timezone)}</p>
       </aside>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Avatar, Button, Callout, Card, EmptyState, KeyValueList, VideoCall } from "../index";
+import { AlertDialog, Avatar, Button, Callout, Card, KeyValueList, VideoCall } from "../index";
 import type { VideoCallParticipant } from "../index";
 import { photos } from "./photos";
 import styles from "./TelehealthBlock.module.css";
@@ -10,7 +10,7 @@ import styles from "./TelehealthBlock.module.css";
 // the MediaStream of the call SDK in `stream` (web) or its video element in `video`. The template never
 // opens the camera: it reads what the browser already knows (permission and devices), where the app
 // would call getUserMedia.
-type Stage = "check" | "waiting" | "call" | "ended";
+type Stage = "check" | "waiting" | "call" | "left" | "ended";
 type Permission = "ask" | "granted" | "denied" | "noCamera";
 
 export function TelehealthBlock() {
@@ -19,10 +19,42 @@ export function TelehealthBlock() {
   const [micOn, setMicOn] = useState(false);
   const [cameraOn, setCameraOn] = useState(false);
   const [reconnecting, setReconnecting] = useState(false);
-  const summaryRef = useRef<HTMLHeadingElement>(null);
-
+  const [confirmLeave, setConfirmLeave] = useState(false);
+  const [announce, setAnnounce] = useState("");
+  const [minutesTalked, setMinutesTalked] = useState(0);
+  const callStart = useRef<number | null>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  // Each step moves the focus to what comes next: the button that had it goes away with the step. A
+  // dialog gives the focus back as it leaves, so the target waits for it.
+  const [focusTarget, setFocusTarget] = useState<string | null>(null);
   useEffect(() => {
-    if (stage === "ended") summaryRef.current?.focus();
+    if (!focusTarget) return;
+    let frames = 0;
+    let frame = 0;
+    const go = () => {
+      const target = pageRef.current?.querySelector<HTMLElement>(focusTarget);
+      if ((document.querySelector("[role=dialog], [role=alertdialog]") || !target) && frames++ < 90) {
+        frame = window.requestAnimationFrame(go);
+        return;
+      }
+      target?.focus();
+      setFocusTarget(null);
+    };
+    frame = window.requestAnimationFrame(go);
+    return () => window.cancelAnimationFrame(frame);
+  }, [focusTarget]);
+  useEffect(() => {
+    if (stage === "ended") setFocusTarget("[data-step=summary]");
+    if (stage === "left") setFocusTarget("[data-step=left]");
+    if (stage === "waiting") {
+      setFocusTarget("[data-step=waiting]");
+      setAnnounce("You are in the waiting area.");
+    }
+    if (stage === "call") {
+      callStart.current ??= Date.now();
+      setAnnounce("Dr. Clara Mendes joined the call.");
+      setFocusTarget('[aria-pressed]');
+    }
   }, [stage]);
   // In the app the clinician's side opens the call; here she joins a few seconds after you arrive.
   useEffect(() => {
@@ -30,6 +62,19 @@ export function TelehealthBlock() {
     const timer = window.setTimeout(() => setStage("call"), 4000);
     return () => window.clearTimeout(timer);
   }, [stage]);
+  // The clinician closes the consultation, as in the app; only then the summary comes.
+  useEffect(() => {
+    if (stage !== "call") return;
+    const timer = window.setTimeout(() => endByClinician(), 20000);
+    return () => window.clearTimeout(timer);
+  }, [stage]);
+  const endByClinician = () => {
+    setMinutesTalked(callStart.current === null ? 0 : Math.round((Date.now() - callStart.current) / 60000));
+    callStart.current = null;
+    setConfirmLeave(false);
+    setStage("ended");
+    setAnnounce("Dr. Clara Mendes ended the consultation.");
+  };
   // The connection drop is the browser's own: offline shows the reconnecting state, online clears it.
   useEffect(() => {
     if (stage !== "call") return;
@@ -64,11 +109,15 @@ export function TelehealthBlock() {
     setPermission(outcome);
     setMicOn(outcome !== "denied");
     setCameraOn(outcome === "granted");
+    if (outcome !== "denied") setFocusTarget("[data-step=join]");
   };
   const restart = () => {
     setStage("check");
     setPermission("ask");
     setReconnecting(false);
+    callStart.current = null;
+    setAnnounce("");
+    setFocusTarget("[data-step=allow]");
   };
   const ready = permission === "granted" || permission === "noCamera";
   // Sem permissão, os botões não ligam nada: o navegador ainda não deu acesso.
@@ -77,11 +126,13 @@ export function TelehealthBlock() {
     cameraOn,
     onToggleMic: (on: boolean) => setMicOn(on && ready),
     onToggleCamera: (on: boolean) => setCameraOn(on && hasCamera && permission === "granted"),
-    onLeave: () => setStage("ended"),
+    // One tap on Leave used to end the consultation; now it asks first, and the clinician stays in the room.
+    onLeave: () => setConfirmLeave(true),
   };
 
   return (
-    <div className={styles.page}>
+    <div ref={pageRef} className={styles.page}>
+      <p className={styles.srOnly} role="status">{announce}</p>
       <header className={styles.header}>
         <p className={styles.eyebrow}>Video consultation · Today, 3:30 pm</p>
         <h1 className={styles.title}>Dr. Clara Mendes, family medicine</h1>
@@ -90,7 +141,7 @@ export function TelehealthBlock() {
 
         {stage === "check" && (
           <>
-            <VideoCall {...call} state="preview" label="Camera preview" participants={[me]} />
+            <VideoCall {...call} className={styles.preview} state="preview" label="Camera preview" participants={[me]} />
             {permission === "ask" && (
               <Callout tone="info" title="Camera and microphone">
                 Your browser will ask to use the camera and microphone. Choose Allow so the clinician can see and hear you.
@@ -107,9 +158,9 @@ export function TelehealthBlock() {
               </Callout>
             )}
             <div className={styles.actions}>
-              {permission === "ask" && <Button variant="primary" onClick={allow}>Allow camera and microphone</Button>}
+              {permission === "ask" && <Button variant="primary" data-step="allow" onClick={allow}>Allow camera and microphone</Button>}
               {permission === "denied" && <Button variant="primary" onClick={allow}>Try again</Button>}
-              {ready && <Button variant="primary" onClick={() => setStage("waiting")}>Join the waiting area</Button>}
+              {ready && <Button variant="primary" data-step="join" onClick={() => setStage("waiting")}>Join the waiting area</Button>}
               {permission === "noCamera" && <Button variant="ghost" onClick={allow}>Check again</Button>}
             </div>
           </>
@@ -122,16 +173,33 @@ export function TelehealthBlock() {
             participants={[me]}
             onLeave={restart}
             waitingMessage={
-              <EmptyState
-                title="Dr. Clara Mendes will join soon"
-                message="Stay on this page. If the clinician is running late, you keep your place."
-              />
+              <div className={styles.summary}>
+                <h2 data-step="waiting" tabIndex={-1} className={styles.subtitle}>Dr. Clara Mendes will join soon</h2>
+                <p className={styles.eyebrow}>Stay on this page. If the clinician is running late, you keep your place.</p>
+              </div>
             }
           />
         )}
 
         {stage === "call" && (
           <VideoCall {...call} state={reconnecting ? "reconnecting" : "inCall"} participants={[clinician, me]} />
+        )}
+
+        {stage === "left" && (
+          <VideoCall
+            {...call}
+            state="ended"
+            participants={[clinician, me]}
+            endedMessage={
+              <div className={styles.summary}>
+                <h2 data-step="left" tabIndex={-1} className={styles.subtitle}>You left the call</h2>
+                <p className={styles.eyebrow}>Dr. Clara Mendes is still in the room. Join again to go on with the consultation.</p>
+                <div className={styles.actions}>
+                  <Button variant="primary" onClick={() => setStage("call")}>Join the call again</Button>
+                </div>
+              </div>
+            }
+          />
         )}
 
         {stage === "ended" && (
@@ -141,12 +209,12 @@ export function TelehealthBlock() {
             participants={[clinician, me]}
             endedMessage={
               <div className={styles.summary}>
-                <h2 ref={summaryRef} tabIndex={-1} className={styles.subtitle}>Consultation ended</h2>
+                <h2 data-step="summary" tabIndex={-1} className={styles.subtitle}>Consultation ended</h2>
                 <KeyValueList
                   title="Summary"
                   items={[
                     { id: "clinician", label: "Clinician", value: "Dr. Clara Mendes" },
-                    { id: "length", label: "Length", value: "14 min" },
+                    { id: "length", label: "Length", value: minutesTalked < 1 ? "Under 1 min" : `${minutesTalked} min` },
                     { id: "next", label: "Next step", value: "Blood test, then a follow-up in 30 days" },
                     { id: "notes", label: "Notes", value: "Sent to your email" },
                   ]}
@@ -159,6 +227,20 @@ export function TelehealthBlock() {
           />
         )}
       </div>
+
+      <AlertDialog
+        open={confirmLeave}
+        onOpenChange={setConfirmLeave}
+        title="Leave the consultation?"
+        confirmLabel="Leave"
+        cancelLabel="Back to the call"
+        onConfirm={() => {
+          setConfirmLeave(false);
+          setStage("left");
+        }}
+      >
+        Dr. Clara Mendes stays in the room, and you can join again.
+      </AlertDialog>
 
       <aside className={styles.aside}>
         <Card padding="md" className={styles.clinician}>

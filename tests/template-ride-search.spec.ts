@@ -22,7 +22,7 @@ test("ride-01: destino, opções na folha com alturas, embarque, busca e motoris
   test.setTimeout(90000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  const frame = await openTemplate(page, "ride-01");
+  const frame = await openTemplate(page, "ride-01", 1100);
   const sheet = frame.getByRole("dialog");
   await expect(sheet.getByRole("heading", { name: "Where to?" })).toBeVisible();
   // A busca filtra os lugares; sem resultado, diz o que foi digitado.
@@ -50,7 +50,7 @@ test("ride-01: destino, opções na folha com alturas, embarque, busca e motoris
   await expect(sheet.getByText("Looking for a XL car near 120 Acacia Street")).toBeVisible();
   await expect(handle).toHaveAccessibleName("Altura do painel: pequena");
   await expect(sheet.getByRole("heading", { name: "Your driver is on the way" })).toBeVisible({ timeout: 5000 });
-  await expect(sheet.getByText("RFY 2C35")).toBeVisible();
+  await expect(sheet.getByText("RFY 2C35", { exact: true })).toBeVisible();
   await sheet.getByRole("button", { name: "Cancel ride" }).click();
   await expect(sheet.getByRole("heading", { name: "Where to?" })).toBeVisible();
   expect(errors).toEqual([]);
@@ -59,7 +59,7 @@ test("ride-01: destino, opções na folha com alturas, embarque, busca e motoris
 // interação: ChoiceCard, Callout, Button
 test("ride-01: sem motorista para o carro escolhido, o aviso oferece o mais rápido; cancelar a busca volta às opções", async ({ page }) => {
   test.setTimeout(90000);
-  const frame = await openTemplate(page, "ride-01");
+  const frame = await openTemplate(page, "ride-01", 1100);
   const sheet = frame.getByRole("dialog");
   await sheet.getByRole("button", { name: /Office/ }).click();
   await sheet.getByRole("radio", { name: /Comfort/ }).click();
@@ -69,7 +69,8 @@ test("ride-01: sem motorista para o carro escolhido, o aviso oferece o mais ráp
   await expect(sheet.getByRole("heading", { name: "Choose a ride" })).toBeVisible();
   await sheet.getByRole("button", { name: "Choose Comfort" }).click();
   await sheet.getByRole("button", { name: "Confirm pickup" }).click();
-  await expect(sheet.getByText("No Comfort cars nearby")).toBeVisible({ timeout: 5000 });
+  await expect(sheet.getByText("No Comfort cars nearby", { exact: true })).toBeVisible({ timeout: 5000 });
+  await expect(sheet.getByRole("status").filter({ hasText: "No Comfort cars nearby" })).toHaveText("No Comfort cars nearby. Try Economy or wait a few minutes.");
   await sheet.getByRole("button", { name: "Try Economy" }).click();
   await expect(sheet.getByRole("radio", { name: /Economy/ })).toBeChecked();
 });
@@ -77,7 +78,7 @@ test("ride-01: sem motorista para o carro escolhido, o aviso oferece o mais ráp
 // interação: Drawer
 test("ride-01: o mapa continua ao alcance com a folha aberta e o rodapé aparece em toda altura", async ({ page }) => {
   test.setTimeout(90000);
-  const frame = await openTemplate(page, "ride-01");
+  const frame = await openTemplate(page, "ride-01", 1100);
   const sheet = frame.getByRole("dialog");
   await sheet.getByRole("button", { name: /Central Station/ }).click();
   const choose = sheet.getByRole("button", { name: "Choose Economy" });
@@ -94,6 +95,30 @@ test("ride-01: o mapa continua ao alcance com a folha aberta e o rodapé aparece
 });
 
 // interação: FilterBar, Checkbox, Range, Select, EntityCard, EmptyState
+test("ride-01: em tela larga o painel fica à esquerda e o mapa mostra o embarque e o destino inteiros ao lado", async ({ page }) => {
+  test.setTimeout(90000);
+  const frame = await openTemplate(page, "ride-01", 1600);
+  const sheet = frame.getByRole("dialog");
+  await sheet.getByRole("button", { name: /Central Station/ }).click();
+  await expect(sheet.getByRole("heading", { name: "Choose a ride" })).toBeVisible();
+  await expect(sheet.getByRole("button", { name: /^Altura do painel/ })).toHaveCount(0);
+  // Medidas dentro do iframe: o painel e o mapa no mesmo sistema de coordenadas.
+  const panel = await sheet.evaluate((el) => { const r = el.getBoundingClientRect(); return { x: r.left, width: r.width }; });
+  const box = await frame.locator("svg[role=img]").evaluate((svg) => {
+    const map = svg.getBoundingClientRect();
+    const dest = svg.querySelector("rect[rx='3']")!.getBoundingClientRect();
+    const pickup = svg.querySelectorAll("circle")[1]!.getBoundingClientRect();
+    return { map: map.left, right: window.innerWidth, bottom: window.innerHeight, dest: [dest.left, dest.right, dest.bottom], pickup: [pickup.left, pickup.bottom] };
+  });
+  expect(panel.width).toBeLessThanOrEqual(401);
+  expect(box.map).toBeGreaterThanOrEqual(panel.x + panel.width - 1);
+  expect(box.dest[0]).toBeGreaterThanOrEqual(box.map);
+  expect(box.dest[1]).toBeLessThanOrEqual(box.right);
+  expect(box.dest[2]).toBeLessThanOrEqual(box.bottom);
+  expect(box.pickup[0]).toBeGreaterThanOrEqual(box.map);
+  expect(box.pickup[1]).toBeLessThanOrEqual(box.bottom);
+});
+
 test("product-search-01: pílulas e painel filtram, a contagem acompanha, a ordem troca e o vazio limpa", async ({ page }) => {
   test.setTimeout(90000);
   const frame = await openTemplate(page, "product-search-01");

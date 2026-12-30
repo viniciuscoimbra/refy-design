@@ -33,7 +33,8 @@ test("todo título visível de template (h1, h2) usa a fonte de título do tema"
     await root.getByRole("navigation", { name: "Escolher template" }).locator(`[data-block-target="${id}"]`).click();
     const block = root.getByRole("region", { name: `Template: ${id}`, exact: true });
     await block.scrollIntoViewIfNeeded();
-    const scope = block.locator("iframe").contentFrame().locator("[data-refy-scope]");
+    // A tela que abre no escuro (stories-01) tem um segundo escopo de tema dentro: vale o da página.
+    const scope = block.locator("iframe").contentFrame().locator("[data-refy-scope]").first();
     await expect(scope).toHaveAttribute("data-theme", "light", { timeout: 15000 }).catch(async (error) => {
       const now = Date.now();
       const open = [...pending].map(([r, at]) => `${now - at} ms ${r.url()}`);

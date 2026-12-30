@@ -79,6 +79,13 @@
   "fresh": {
     "from": "2026-12-28",
     "ids": [
+      "delivery-home-01",
+      "stories-01",
+      "challenge-01",
+      "streaming-home-01",
+      "title-01",
+      "player-01",
+      "profiles-01",
       "customer-01",
       "account-home-01",
       "issues-01",
@@ -103,33 +110,31 @@
       "place-search-01",
       "ride-tracking-01",
       "ride-rating-01",
-      "ride-history-01",
-      "workout-01",
-      "activity-01"
+      "ride-history-01"
     ],
     "first": [
       {
-        "id": "customer-01",
+        "id": "delivery-home-01",
         "title": {
-          "pt": "Ficha do cliente",
-          "en": "Customer record",
-          "es": "Ficha del cliente"
+          "pt": "Início do delivery",
+          "en": "Delivery home",
+          "es": "Inicio del delivery"
         }
       },
       {
-        "id": "account-home-01",
+        "id": "stories-01",
         "title": {
-          "pt": "Conta",
-          "en": "Account",
-          "es": "Cuenta"
+          "pt": "Stories",
+          "en": "Stories",
+          "es": "Historias"
         }
       },
       {
-        "id": "issues-01",
+        "id": "challenge-01",
         "title": {
-          "pt": "Minhas tarefas",
-          "en": "My tasks",
-          "es": "Mis tareas"
+          "pt": "Ranking do desafio",
+          "en": "Challenge ranking",
+          "es": "Clasificación del desafío"
         }
       }
     ]

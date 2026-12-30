@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Avatar, Button, IconButton, ProgressBar } from "../index";
 import { photos } from "./photos";
 import styles from "./LessonBlock.module.css";
@@ -31,13 +31,38 @@ export function LessonBlock() {
   const answer = picked.map((index) => BANK[index]);
   const right = answer.join(" ") === ANSWER.join(" ");
 
+  // A word placed or taken back leaves the screen with focus on it, and focus fell to the page: it goes
+  // to the next word in the bank, or to the neighbor in the answer.
+  const page = useRef<HTMLDivElement>(null);
+  const focusLater = (selector: string, fallback = "[data-bank]") =>
+    requestAnimationFrame(() => (page.current?.querySelector<HTMLElement>(selector) ?? page.current?.querySelector<HTMLElement>(fallback))?.focus());
   const toggle = (index: number) => {
     setResult(null);
-    setPicked((list) => (list.includes(index) ? list.filter((item) => item !== index) : [...list, index]));
+    const position = picked.indexOf(index);
+    if (position >= 0) {
+      setPicked(picked.filter((item) => item !== index));
+      focusLater(`[data-answer="${Math.max(0, position - 1)}"]`);
+    } else {
+      setPicked([...picked, index]);
+      const next = BANK.findIndex((_, i) => i > index && !picked.includes(i));
+      focusLater(`[data-bank="${next}"]`);
+    }
+  };
+  // Words in place, from the start: "Try again" keeps them and takes back the rest.
+  const goodPrefix = picked.findIndex((index, position) => BANK[index] !== ANSWER[position]);
+  const kept = goodPrefix < 0 ? picked : picked.slice(0, goodPrefix);
+  const proceed = () => {
+    if (!result) {
+      setResult(right ? "right" : "wrong");
+      return;
+    }
+    setPicked(result === "wrong" ? kept : []);
+    setResult(null);
+    focusLater("[data-bank]");
   };
 
   return (
-    <div className={styles.page} data-result={result ?? undefined}>
+    <div ref={page} className={styles.page} data-result={result ?? undefined}>
       <header className={styles.top}>
         <IconButton aria-label="Leave the lesson" variant="ghost" icon={icon("M6 6l12 12M18 6L6 18")} onClick={() => setNotice("Leaving the lesson asks first in your app.")} />
         <div className={styles.progress}>
@@ -62,11 +87,22 @@ export function LessonBlock() {
           </div>
 
           <div className={styles.answer} aria-label="Your answer" role="group">
-            {picked.map((index) => (
-              <Button key={index} variant="secondary" className={styles.tile} onClick={() => toggle(index)}>
-                {BANK[index]}
-              </Button>
-            ))}
+            {picked.map((index, position) => {
+              const wrong = result === "wrong" && BANK[index] !== ANSWER[position];
+              return (
+                <Button
+                  key={index}
+                  variant="secondary"
+                  className={styles.tile}
+                  data-answer={position}
+                  data-wrong={wrong || undefined}
+                  aria-label={wrong ? `${BANK[index]}, wrong place` : undefined}
+                  onClick={() => toggle(index)}
+                >
+                  {BANK[index]}
+                </Button>
+              );
+            })}
           </div>
           <div className={styles.bank} aria-label="Words" role="group">
             {BANK.map((word, index) =>
@@ -75,7 +111,7 @@ export function LessonBlock() {
                   {word}
                 </span>
               ) : (
-                <Button key={index} variant="secondary" className={styles.tile} onClick={() => toggle(index)}>
+                <Button key={index} variant="secondary" className={styles.tile} data-bank={index} onClick={() => toggle(index)}>
                   {word}
                 </Button>
               ),
@@ -100,10 +136,10 @@ export function LessonBlock() {
 
       <footer className={styles.footer}>
         <p className={styles.verdict} role="status">
-          {result === "right" ? "Nicely done!" : result === "wrong" ? "Not quite. Tap the words again." : notice}
+          {result === "right" ? "Nicely done!" : result === "wrong" ? `Not quite. Answer: ${ANSWER.join(" ")}` : notice}
         </p>
-        <Button variant="primary" size="lg" disabled={!answer.length} onClick={() => (result ? (setResult(null), setPicked([])) : setResult(right ? "right" : "wrong"))}>
-          {result ? "Continue" : "Check"}
+        <Button variant="primary" size="lg" disabled={!answer.length} onClick={proceed}>
+          {result === "wrong" ? "Try again" : result ? "Continue" : "Check"}
         </Button>
       </footer>
     </div>

@@ -51,7 +51,7 @@ function useClock(enabled: boolean) {
 
 /**
  * WeekCalendar: grade de horários da semana, um dia por coluna e uma linha por hora. Eventos ficam
- * na hora de início e fim, os que se cruzam dividem a coluna lado a lado, e a linha "agora" marca a
+ * na hora de início e fim, os que se cruzam ficam em cascata, e a linha "agora" marca a
  * hora no dia de hoje. Arrastar move (dia e hora) e a borda de baixo estende, no passo de `step`; no
  * teclado, as setas movem, Shift + setas estendem, Enter confirma e Esc cancela, com o novo horário
  * anunciado numa região live. Em tela estreita a grade rola de lado com o cabeçalho e as horas fixos.
@@ -380,7 +380,7 @@ const WeekCalendarScoped = forwardRef<HTMLDivElement, WeekCalendarProps>(functio
                     data-tone={event.tone ?? "primary"}
                     data-pending={pending || undefined}
                     aria-describedby={canMove ? `${id}-help` : undefined}
-                    className={cn(styles.event, canMove && styles.movable, spot.end - spot.start < 45 && styles.short)}
+                    className={cn(styles.event, canMove && styles.movable, spot.end - spot.start < 45 && styles.short, spot.columns > 1 && styles.split)}
                     style={
                       {
                         "--wc-day": spot.day,

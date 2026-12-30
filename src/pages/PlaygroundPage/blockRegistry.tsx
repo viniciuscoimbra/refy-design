@@ -63,6 +63,8 @@ import bankCSS from "../../blocks/BankBlock.module.css?raw";
 import bankShell from "../../blocks/BankShell.tsx?raw";
 import delivery from "../../blocks/DeliveryBlock.tsx?raw";
 import deliveryCSS from "../../blocks/DeliveryBlock.module.css?raw";
+import deliveryHome from "../../blocks/DeliveryHomeBlock.tsx?raw";
+import deliveryHomeCSS from "../../blocks/DeliveryHomeBlock.module.css?raw";
 import menuItem from "../../blocks/MenuItemBlock.tsx?raw";
 import menuItemCSS from "../../blocks/MenuItemBlock.module.css?raw";
 import menuBlock from "../../blocks/MenuBlock.tsx?raw";
@@ -130,6 +132,11 @@ import courseDataTS from "../../blocks/courseData.ts?raw";
 import eLearningCSS from "../../blocks/ELearningBlocks.module.css?raw";
 import schoolBarTSX from "../../blocks/SchoolBar.tsx?raw";
 import quiz from "../../blocks/QuizBlock.tsx?raw";
+import streamingHome from "../../blocks/StreamingHomeBlock.tsx?raw";
+import titleDetail from "../../blocks/TitleDetailBlock.tsx?raw";
+import videoPlayer from "../../blocks/VideoPlayerBlock.tsx?raw";
+import profilePicker from "../../blocks/ProfilePickerBlock.tsx?raw";
+import mediaBlocksCSS from "../../blocks/MediaBlocks.module.css?raw";
 import educationCSS from "../../blocks/EducationBlocks.module.css?raw";
 import productSearch from "../../blocks/ProductSearchBlock.tsx?raw";
 import productSearchCSS from "../../blocks/ProductSearchBlock.module.css?raw";
@@ -137,6 +144,8 @@ import listing from "../../blocks/ListingBlock.tsx?raw";
 import listingCSS from "../../blocks/ListingBlock.module.css?raw";
 import mortgage from "../../blocks/MortgageBlock.tsx?raw";
 import mortgageCSS from "../../blocks/MortgageBlock.module.css?raw";
+import challenge from "../../blocks/ChallengeBlock.tsx?raw";
+import challengeCSS from "../../blocks/ChallengeBlock.module.css?raw";
 import workout from "../../blocks/WorkoutBlock.tsx?raw";
 import workoutCSS from "../../blocks/WorkoutBlock.module.css?raw";
 import activity from "../../blocks/ActivityBlock.tsx?raw";
@@ -173,6 +182,8 @@ import profile from "../../blocks/ProfileBlock.tsx?raw";
 import profileCSS from "../../blocks/ProfileBlock.module.css?raw";
 import notifications from "../../blocks/NotificationsBlock.tsx?raw";
 import notificationsCSS from "../../blocks/NotificationsBlock.module.css?raw";
+import stories from "../../blocks/StoriesBlock.tsx?raw";
+import storiesCSS from "../../blocks/StoriesBlock.module.css?raw";
 
 // Grouped by what the screen is for (decision 05/11): templates are the layer above organisms.
 export const blockCategories = [
@@ -210,6 +221,10 @@ export const media = {
   gradient: "/media/lesson.webm",
   gradientPoster: \`data:image/svg+xml;charset=UTF-8,\${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#cbd4e4"/></svg>')}\`,
   tones: "/media/tones.mp3",
+  previewS1E3: "/media/preview-s1e3.webm",
+  previewS1E4: "/media/preview-s1e4.webm",
+  previewS2E1: "/media/preview-s2e1.webm",
+  previewS2E2: "/media/preview-s2e2.webm",
 };
 `;
 function recipe<P extends object>(
@@ -703,6 +718,15 @@ export const blockRegistry = [
     ...recipe("DeliveryBlock", {}, { "DeliveryBlock.tsx": delivery, "DeliveryBlock.module.css": deliveryCSS }),
   },
   {
+    id: "delivery-home-01",
+    title: tr("Início do delivery"),
+    category: "store",
+    description:
+      tr("Tela inicial de um app de comida: endereço de entrega, busca, categorias com foto, filtros rápidos e as lojas perto, cada uma com nota, tempo e taxa. Categoria, filtros e busca estreitam a mesma lista; a loja fechada fica na lista, apagada, com a hora em que abre."),
+    composition: "Input · ChipGroup · Chip · IconButton · Badge · EmptyState · Button",
+    ...recipe("DeliveryHomeBlock", {}, { "DeliveryHomeBlock.tsx": deliveryHome, "DeliveryHomeBlock.module.css": deliveryHomeCSS }),
+  },
+  {
     id: "order-rating-01",
     title: tr("Avaliar pedido"),
     category: "store",
@@ -883,6 +907,15 @@ export const blockRegistry = [
     ...recipe("NotificationsBlock", {}, { "NotificationsBlock.tsx": notifications, "NotificationsBlock.module.css": notificationsCSS }),
   },
   {
+    id: "stories-01",
+    title: tr("Stories"),
+    category: "content",
+    description:
+      tr("Stories de rede social, no escuro: as fotos de uma pessoa em quadro vertical, uma barra por story que enche enquanto ele passa, tocar à esquerda volta e à direita avança, pausar, curtir e responder. Escrever a resposta pausa o story. Depois do último, um cartão oferece ver de novo. Na tela larga o quadro fica no meio, em 9:16, com setas ao lado."),
+    composition: "Avatar · IconButton · Input · Button · ThemeProvider",
+    ...recipe("StoriesBlock", {}, { "StoriesBlock.tsx": stories, "StoriesBlock.module.css": storiesCSS }),
+  },
+  {
     id: "week-01",
     title: tr("Semana"),
     category: "productivity",
@@ -998,7 +1031,16 @@ export const blockRegistry = [
       tr("Acompanhar uma corrida ao vivo: tempo, distância e ritmo, marcar volta, pausar e encerrar."),
     composition: "Timer · IconButton · Badge · ProgressBar · Callout · Card · Button",
     ...recipe("WorkoutBlock", {}, { "WorkoutBlock.tsx": workout, "WorkoutBlock.module.css": workoutCSS }),
+  },  {
+    id: "challenge-01",
+    title: tr("Ranking do desafio"),
+    category: "dashboards",
+    description:
+      tr("Ranking de um desafio em grupo num app de corrida: seis pessoas, 100 km em dezembro. Os três primeiros ficam no pódio, o resto vem em lista, e a sua linha fica marcada onde cair. Distância e dias ativos ordenam as mesmas pessoas de outro jeito. O cartão do seu progresso diz quanto falta por dia até o fim do mês, e aplaudir alguém tem confirmação ao lado da lista."),
+    composition: "PageHeader · ProgressBar · Segmented · Avatar · Badge · IconButton",
+    ...recipe("ChallengeBlock", {}, { "ChallengeBlock.tsx": challenge, "ChallengeBlock.module.css": challengeCSS }),
   },
+
   {
     id: "activity-01",
     title: tr("Atividade com mapa e parciais"),
@@ -1052,6 +1094,42 @@ export const blockRegistry = [
       tr("Sala de aula do curso: o vídeo da aula em tamanho grande, a visão geral com a próxima aula e os materiais para baixar, e ao lado os módulos com as aulas, a atual marcada e as feitas com check. Concluir marca a aula e abre a próxima; o progresso do curso anda junto."),
     composition: "Topbar · Video · Tabs · Prose · ProgressBar · Badge · Button",
     ...recipe("ClassroomBlock", {}, { "ClassroomBlock.tsx": classroom, "SchoolBar.tsx": schoolBarTSX, "courseData.ts": courseDataTS, "ELearningBlocks.module.css": eLearningCSS }),
+  },
+  {
+    id: "streaming-home-01",
+    title: tr("Início com trilhos"),
+    category: "media",
+    description:
+      tr("Tela inicial de um app de vídeo, no escuro: o destaque sobre a foto com assistir e minha lista, o filtro por tipo, continuar assistindo em quadros largos com a barra do que foi visto, e pôsteres em alta e na minha lista. Os estados carregando e vazio vêm da prop state."),
+    composition: "MediaRail · ChipGroup · Badge · Button · Skeleton · EmptyState · ThemeProvider",
+    ...recipe("StreamingHomeBlock", {}, { "StreamingHomeBlock.tsx": streamingHome, "MediaBlocks.module.css": mediaBlocksCSS }),
+  },
+  {
+    id: "title-01",
+    title: tr("Título com episódios"),
+    category: "media",
+    description:
+      tr("Página de uma série: a capa com a classificação, retomar de onde parou, minha lista, a temporada escolhida e os episódios com duração e quanto já foi visto, e os detalhes de áudio e legendas."),
+    composition: "Tabs · Select · ProgressBar · Badge · Button · ThemeProvider",
+    ...recipe("TitleDetailBlock", {}, { "TitleDetailBlock.tsx": titleDetail, "MediaBlocks.module.css": mediaBlocksCSS }),
+  },
+  {
+    id: "player-01",
+    title: tr("Player de vídeo"),
+    category: "media",
+    description:
+      tr("Assistir a um episódio: o vídeo, o resumo e a lista do que vem depois, que troca o vídeo e anda a fila."),
+    composition: "Video · PageHeader · Badge · ThemeProvider",
+    ...recipe("VideoPlayerBlock", {}, { "VideoPlayerBlock.tsx": videoPlayer, "MediaBlocks.module.css": mediaBlocksCSS }),
+  },
+  {
+    id: "profiles-01",
+    title: tr("Quem está assistindo"),
+    category: "media",
+    description:
+      tr("Escolha de perfil de um app de vídeo: cada perfil é um botão com o nome, o perfil infantil tem selo, adicionar perfil e o modo de gerenciar."),
+    composition: "Avatar · Badge · Button · ThemeProvider",
+    ...recipe("ProfilePickerBlock", {}, { "ProfilePickerBlock.tsx": profilePicker, "MediaBlocks.module.css": mediaBlocksCSS }),
   },
   {
     id: "inspiration-01",

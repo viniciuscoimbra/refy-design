@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.45.1",
-  "sourceSha256": "8db4c6f9fe6473645f6914aa2270a268b41e8578628e9c32b70bbe038cf9aa9a",
+  "packageVersion": "1.46.0",
+  "sourceSha256": "bb7020109194d604954041a54fcdc36de0e19370e80735da222b4c14881d4859",
   "collections": [
     {
       "id": "core",
@@ -727,6 +727,7 @@
     "--masked-value-symbol-gap",
     "--masked-value-symbol-size",
     "--matrix-point-size",
+    "--media-rail-aspect",
     "--media-rail-badge-background",
     "--media-rail-badge-color",
     "--media-rail-fade",
@@ -1532,7 +1533,8 @@
         "Use `danger` only for an action that deletes or cannot be undone, and confirm it first with AlertDialog.",
         "While the action runs, set `loading` (or `status=\"loading\"`): the button shows progress and ignores new clicks. Use `status=\"success\"` or `\"error\"` to show the result in the button itself.",
         "Use `block` in narrow columns and on mobile, where the button takes the full width.",
-        "For a text link such as \"See all\" at the end of a header, use `variant=\"link\"` with `href`."
+        "For a text link such as \"See all\" at the end of a header, use `variant=\"link\"` with `href`.",
+        "Stacked `variant=\"link\"` buttons need at least 16 px between them: on a phone each link answers 13 px above and below its text, and a smaller gap hands part of one link's taps to the next."
       ],
       "alternatives": [
         "Going to another page: Button with `href`, which renders a link, or NavCard.",
@@ -2692,12 +2694,13 @@
         "--font-body",
         "--font-mono",
         "--ink-1",
+        "--ink-2",
         "--ink-3",
         "--interface-detail-font",
         "--leading-snug",
         "--legacy-line-strong",
-        "--line",
         "--on-primary",
+        "--outline",
         "--primary",
         "--radius-md",
         "--radius-sm",
@@ -2707,7 +2710,6 @@
         "--space-3",
         "--space-4",
         "--surface",
-        "--surface-container-high",
         "--surface-container-low",
         "--text-2xs",
         "--text-sm",
@@ -6943,10 +6945,10 @@
       ],
       "maturity": "estavel",
       "publicName": "WeekCalendar",
-      "description": "Week grid of hours, as in Google Calendar: events sit at their start and end times, overlapping ones share the day side by side, a line marks the current time today, and dragging moves an event or stretches its end in steps; the same works with the arrow keys, and each new time is announced.",
+      "description": "Week grid of hours, as in Google Calendar: events sit at their start and end times, overlapping ones cascade, each offset so its title stays in view, a line marks the current time today, and dragging moves an event or stretches its end in steps; the same works with the arrow keys, and each new time is announced.",
       "usage": [],
       "howToUse": [
-        "Use it to see and rearrange a week of meetings, shifts or bookings: pass `events` with `start` and `end` and set the hours shown with `startHour` and `endHour`. Events that overlap share the day side by side.",
+        "Use it to see and rearrange a week of meetings, shifts or bookings: pass `events` with `start` and `end` and set the hours shown with `startHour` and `endHour`. Events that overlap cascade: each one sits a little to the right of the one before, so every title stays in view.",
         "Moving needs `onEventChange`: drag an event to another day or hour, or drag its bottom edge to change the end, in steps of `step` minutes. Update `events` there; otherwise the event goes back. `locked` events can be opened but not moved.",
         "`onEventSelect` opens an event on click or Enter, and `onSlotSelect` gets the hour of an empty cell that was clicked, to create an event there.",
         "Pass `weekStart` to choose the week and `now` to fix the \"now\" line; without `now` it follows the device clock, and `null` hides it. Days and hours follow the page locale.",
@@ -6959,7 +6961,7 @@
       ],
       "locales": {
         "pt": {
-          "description": "Grade semanal de horas, como no Google Agenda: os eventos ficam nas horas de início e fim, os que se cruzam dividem o dia lado a lado, uma linha marca a hora atual no dia de hoje, e arrastar move um evento ou estica o fim dele em passos; o mesmo funciona pelas setas, e cada novo horário é anunciado.",
+          "description": "Grade semanal de horas, como no Google Agenda: os eventos ficam nas horas de início e fim, os que se cruzam ficam em cascata, cada um um pouco recuado para o título continuar à vista, uma linha marca a hora atual no dia de hoje, e arrastar move um evento ou estica o fim dele em passos; o mesmo funciona pelas setas, e cada novo horário é anunciado.",
           "alternatives": [
             "Uma lista de compromissos por dia: Agenda.",
             "Escolher uma data: Calendar ou DatePicker.",
@@ -6967,7 +6969,7 @@
           ]
         },
         "es": {
-          "description": "Cuadrícula semanal de horas, como en Google Calendar: los eventos se ubican en sus horas de inicio y fin, los que se cruzan comparten el día lado a lado, una línea marca la hora actual en el día de hoy, y arrastrar mueve un evento o estira su final en pasos; lo mismo funciona con las flechas, y cada nuevo horario se anuncia.",
+          "description": "Cuadrícula semanal de horas, como en Google Calendar: los eventos se ubican en sus horas de inicio y fin, los que se cruzan quedan en cascada, cada uno un poco desplazado para que el título siga a la vista, una línea marca la hora actual en el día de hoy, y arrastrar mueve un evento o estira su final en pasos; lo mismo funciona con las flechas, y cada nuevo horario se anuncia.",
           "alternatives": [
             "Una lista de citas por día: Agenda.",
             "Elegir una fecha: Calendar o DatePicker.",
@@ -8183,6 +8185,7 @@
         "--calendar-weekday-font",
         "--calendar-weekday-size",
         "--calendar-wrap",
+        "--control-disabled-opacity",
         "--control-focus-offset",
         "--control-focus-outline",
         "--control-icon-size-sm",
@@ -8260,6 +8263,7 @@
       },
       "composition": [
         "Badge",
+        "Button",
         "Calendar",
         "ChoiceCard",
         "ChoiceCardGroup",
@@ -8272,6 +8276,9 @@
         "--ink-3",
         "--leading-normal",
         "--line-soft",
+        "--on-primary",
+        "--outline",
+        "--primary",
         "--radius-default",
         "--radius-lg",
         "--space-1",
@@ -9445,7 +9452,8 @@
         "Mark the active filter with `selected` and show how many items it has with `count`.",
         "Use `removable` with `onRemove` for a choice that can be taken out, and update your list in it. A click anywhere on the chip removes it, so name it with `aria-label`, such as \"Remove Design\".",
         "When only one chip of the row can be on, put the row in `ChipGroup` with `mode=\"single\"` and a `label`: the group gives the arrow keys and one Tab stop.",
-        "For a row of independent filters with a name, use `ChipGroup` with `mode=\"multiple\"`. Give each chip a `value`."
+        "For a row of independent filters with a name, use `ChipGroup` with `mode=\"multiple\"`. Give each chip a `value`.",
+        "Loose chips that wrap, outside a `ChipGroup`, need at least 14 px between lines (`row-gap`): on a phone each chip answers in 44 px, and a smaller gap hands part of one chip's taps to the one below. `ChipGroup` already gives that gap."
       ],
       "alternatives": [
         "A label people do not click: Badge.",
@@ -13165,7 +13173,7 @@
       "collections": [
         "core"
       ],
-      "maturity": "experimental",
+      "maturity": "estavel",
       "publicName": "PageHeader",
       "description": "Page header with title, description, path and contextual actions.",
       "usage": [],
@@ -14533,6 +14541,7 @@
       "hooks": [
         "--ink-1",
         "--ink-2",
+        "--media-rail-aspect",
         "--media-rail-badge-background",
         "--media-rail-badge-color",
         "--media-rail-fade",
@@ -17352,6 +17361,47 @@
       "document": "templates/delivery-01.json"
     },
     {
+      "id": "delivery-home-01",
+      "title": "Delivery home",
+      "description": "Home of a food app: delivery address, search, categories with a photo, quick filters and the stores nearby, each with rating, time and fee. Category, filters and search narrow the same list; a closed store stays in the list, greyed, with the time it opens.",
+      "category": "store",
+      "featured": false,
+      "families": [
+        "Input",
+        "Chip",
+        "IconButton",
+        "Badge",
+        "EmptyState",
+        "Button"
+      ],
+      "pieces": [
+        "Input",
+        "ChipGroup",
+        "Chip",
+        "IconButton",
+        "Badge",
+        "EmptyState",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Início do delivery",
+          "description": "Tela inicial de um app de comida: endereço de entrega, busca, categorias com foto, filtros rápidos e as lojas perto, cada uma com nota, tempo e taxa. Categoria, filtros e busca estreitam a mesma lista; a loja fechada fica na lista, apagada, com a hora em que abre."
+        },
+        "es": {
+          "title": "Inicio del delivery",
+          "description": "Pantalla inicial de una app de comida: dirección de entrega, búsqueda, categorías con foto, filtros rápidos y las tiendas cercanas, cada una con nota, tiempo y costo de envío. Categoría, filtros y búsqueda acotan la misma lista; la tienda cerrada sigue en la lista, atenuada, con la hora en que abre."
+        }
+      },
+      "url": "https://refy.design/templates/inicio-app-de-delivery",
+      "urls": {
+        "pt": "https://refy.design/templates/inicio-app-de-delivery",
+        "en": "https://refy.design/en/templates/food-delivery-app-home",
+        "es": "https://refy.design/es/plantillas/inicio-app-de-delivery"
+      },
+      "document": "templates/delivery-home-01.json"
+    },
+    {
       "id": "order-rating-01",
       "title": "Rate the order",
       "description": "Rate the food and each item in the order, rate the courier separately and leave a note.",
@@ -18162,6 +18212,43 @@
       "document": "templates/notifications-01.json"
     },
     {
+      "id": "stories-01",
+      "title": "Stories",
+      "description": "Social stories, in the dark: one person's photos in a vertical frame, a bar per story that fills while it plays, a tap on the left goes back and on the right goes forward, pause, like and reply. Typing a reply pauses the story. After the last one, a card offers to watch again. On a wide screen the frame sits in the middle, in 9:16, with arrows beside it.",
+      "category": "content",
+      "featured": false,
+      "families": [
+        "Avatar",
+        "IconButton",
+        "Input",
+        "Button"
+      ],
+      "pieces": [
+        "Avatar",
+        "IconButton",
+        "Input",
+        "Button",
+        "ThemeProvider"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Stories",
+          "description": "Stories de rede social, no escuro: as fotos de uma pessoa em quadro vertical, uma barra por story que enche enquanto ele passa, tocar à esquerda volta e à direita avança, pausar, curtir e responder. Escrever a resposta pausa o story. Depois do último, um cartão oferece ver de novo. Na tela larga o quadro fica no meio, em 9:16, com setas ao lado."
+        },
+        "es": {
+          "title": "Historias",
+          "description": "Historias de red social, en oscuro: las fotos de una persona en un cuadro vertical, una barra por historia que se llena mientras pasa, tocar a la izquierda vuelve y a la derecha avanza, pausar, dar me gusta y responder. Escribir la respuesta pausa la historia. Después de la última, una tarjeta ofrece verlas de nuevo. En pantalla ancha el cuadro queda en el medio, en 9:16, con flechas al lado."
+        }
+      },
+      "url": "https://refy.design/templates/stories",
+      "urls": {
+        "pt": "https://refy.design/templates/stories",
+        "en": "https://refy.design/en/templates/stories-viewer",
+        "es": "https://refy.design/es/plantillas/historias"
+      },
+      "document": "templates/stories-01.json"
+    },
+    {
       "id": "week-01",
       "title": "Week",
       "description": "See the week on the calendar, show or hide calendars, drag events and create one in an empty slot.",
@@ -18691,6 +18778,46 @@
       "document": "templates/workout-01.json"
     },
     {
+      "id": "challenge-01",
+      "title": "Challenge ranking",
+      "description": "Ranking of a group challenge in a running app: six people, 100 km in December. The top three stand on a podium, the rest follow in a list, and your row is marked wherever it falls. Distance and active days rank the same people differently. Your progress card says how much is left per day until the end of the month, and cheering someone is confirmed next to the list.",
+      "category": "dashboards",
+      "featured": false,
+      "families": [
+        "PageHeader",
+        "ProgressBar",
+        "Segmented",
+        "Avatar",
+        "Badge",
+        "IconButton"
+      ],
+      "pieces": [
+        "PageHeader",
+        "ProgressBar",
+        "Segmented",
+        "Avatar",
+        "Badge",
+        "IconButton"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Ranking do desafio",
+          "description": "Ranking de um desafio em grupo num app de corrida: seis pessoas, 100 km em dezembro. Os três primeiros ficam no pódio, o resto vem em lista, e a sua linha fica marcada onde cair. Distância e dias ativos ordenam as mesmas pessoas de outro jeito. O cartão do seu progresso diz quanto falta por dia até o fim do mês, e aplaudir alguém tem confirmação ao lado da lista."
+        },
+        "es": {
+          "title": "Clasificación del desafío",
+          "description": "Clasificación de un desafío en grupo en una app de correr: seis personas, 100 km en diciembre. Los tres primeros quedan en el podio, el resto sigue en una lista y tu fila queda marcada donde caiga. Distancia y días activos ordenan a las mismas personas de otra forma. La tarjeta de tu progreso dice cuánto falta por día hasta fin de mes, y aplaudir a alguien se confirma junto a la lista."
+        }
+      },
+      "url": "https://refy.design/templates/ranking-de-desafio-de-corrida",
+      "urls": {
+        "pt": "https://refy.design/templates/ranking-de-desafio-de-corrida",
+        "en": "https://refy.design/en/templates/running-challenge-leaderboard",
+        "es": "https://refy.design/es/plantillas/ranking-de-desafio-de-carrera"
+      },
+      "document": "templates/challenge-01.json"
+    },
+    {
       "id": "activity-01",
       "title": "Activity with map and splits",
       "description": "Review a recorded run: the route on the map, each kilometer's pace, the elevation and the ranking.",
@@ -18945,6 +19072,156 @@
         "es": "https://refy.design/es/plantillas/area-del-estudiante"
       },
       "document": "templates/video-lesson-01.json"
+    },
+    {
+      "id": "streaming-home-01",
+      "title": "Home with rails",
+      "description": "Home of a video app, in the dark: the featured title over its art with play and my list, the filter by kind, continue watching in wide frames with the bar of what was seen, and posters in trending and my list. The loading and empty states come from the state prop.",
+      "category": "media",
+      "featured": false,
+      "families": [
+        "MediaRail",
+        "Chip",
+        "Badge",
+        "Button",
+        "Skeleton",
+        "EmptyState"
+      ],
+      "pieces": [
+        "MediaRail",
+        "ChipGroup",
+        "Badge",
+        "Button",
+        "Skeleton",
+        "EmptyState",
+        "ThemeProvider"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Início com trilhos",
+          "description": "Tela inicial de um app de vídeo, no escuro: o destaque sobre a foto com assistir e minha lista, o filtro por tipo, continuar assistindo em quadros largos com a barra do que foi visto, e pôsteres em alta e na minha lista. Os estados carregando e vazio vêm da prop state."
+        },
+        "es": {
+          "title": "Inicio con filas",
+          "description": "Inicio de una app de video, en oscuro: el destacado sobre la foto con ver y mi lista, el filtro por tipo, seguir viendo en cuadros anchos con la barra de lo visto, y pósters en tendencia y en mi lista. Los estados cargando y vacío vienen de la prop state."
+        }
+      },
+      "url": "https://refy.design/templates/inicio-app-de-streaming",
+      "urls": {
+        "pt": "https://refy.design/templates/inicio-app-de-streaming",
+        "en": "https://refy.design/en/templates/streaming-app-home",
+        "es": "https://refy.design/es/plantillas/inicio-app-de-streaming"
+      },
+      "document": "templates/streaming-home-01.json"
+    },
+    {
+      "id": "title-01",
+      "title": "Title with episodes",
+      "description": "Page of a series: the cover with the rating, resume where you stopped, my list, the chosen season and the episodes with length and how much was watched, and the audio and caption details.",
+      "category": "media",
+      "featured": false,
+      "families": [
+        "Tabs",
+        "Select",
+        "ProgressBar",
+        "Badge",
+        "Button"
+      ],
+      "pieces": [
+        "Tabs",
+        "Select",
+        "ProgressBar",
+        "Badge",
+        "Button",
+        "ThemeProvider"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Título com episódios",
+          "description": "Página de uma série: a capa com a classificação, retomar de onde parou, minha lista, a temporada escolhida e os episódios com duração e quanto já foi visto, e os detalhes de áudio e legendas."
+        },
+        "es": {
+          "title": "Título con episodios",
+          "description": "Página de una serie: la portada con la clasificación, retomar donde quedó, mi lista, la temporada elegida y los episodios con duración y cuánto se vio, y los detalles de audio y subtítulos."
+        }
+      },
+      "url": "https://refy.design/templates/pagina-de-serie-com-episodios",
+      "urls": {
+        "pt": "https://refy.design/templates/pagina-de-serie-com-episodios",
+        "en": "https://refy.design/en/templates/tv-series-episodes-page",
+        "es": "https://refy.design/es/plantillas/pagina-de-serie-con-episodios"
+      },
+      "document": "templates/title-01.json"
+    },
+    {
+      "id": "player-01",
+      "title": "Video player",
+      "description": "Watching an episode: the video, the summary and the list of what comes next, which swaps the video and moves the queue.",
+      "category": "media",
+      "featured": false,
+      "families": [
+        "Video",
+        "PageHeader",
+        "Badge"
+      ],
+      "pieces": [
+        "Video",
+        "PageHeader",
+        "Badge",
+        "ThemeProvider"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Player de vídeo",
+          "description": "Assistir a um episódio: o vídeo, o resumo e a lista do que vem depois, que troca o vídeo e anda a fila."
+        },
+        "es": {
+          "title": "Reproductor de video",
+          "description": "Ver un episodio: el video, el resumen y la lista de lo que sigue, que cambia el video y avanza la fila."
+        }
+      },
+      "url": "https://refy.design/templates/player-de-video",
+      "urls": {
+        "pt": "https://refy.design/templates/player-de-video",
+        "en": "https://refy.design/en/templates/video-player",
+        "es": "https://refy.design/es/plantillas/reproductor-de-video"
+      },
+      "document": "templates/player-01.json"
+    },
+    {
+      "id": "profiles-01",
+      "title": "Who is watching",
+      "description": "Profile choice in a video app: each profile is a button with the name, the kids profile has a badge, add profile and the manage mode.",
+      "category": "media",
+      "featured": false,
+      "families": [
+        "Avatar",
+        "Badge",
+        "Button"
+      ],
+      "pieces": [
+        "Avatar",
+        "Badge",
+        "Button",
+        "ThemeProvider"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Quem está assistindo",
+          "description": "Escolha de perfil de um app de vídeo: cada perfil é um botão com o nome, o perfil infantil tem selo, adicionar perfil e o modo de gerenciar."
+        },
+        "es": {
+          "title": "Quién está mirando",
+          "description": "Elección de perfil en una app de video: cada perfil es un botón con el nombre, el perfil infantil tiene sello, agregar perfil y el modo de administrar."
+        }
+      },
+      "url": "https://refy.design/templates/escolher-perfil-streaming",
+      "urls": {
+        "pt": "https://refy.design/templates/escolher-perfil-streaming",
+        "en": "https://refy.design/en/templates/streaming-profile-picker",
+        "es": "https://refy.design/es/plantillas/elegir-perfil-streaming"
+      },
+      "document": "templates/profiles-01.json"
     },
     {
       "id": "inspiration-01",

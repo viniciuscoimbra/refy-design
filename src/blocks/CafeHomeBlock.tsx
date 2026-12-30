@@ -1,8 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Button,
-  IconButton,
   useCurrency,
   useLocale,
 } from "../index";
@@ -10,8 +9,8 @@ import { photos } from "./photos";
 import styles from "./CafeHomeBlock.module.css";
 
 // The home of a coffee shop app: a stamp card toward the next free coffee on a dark card,
-// what you ordered last time one tap away, the shop where you pick it up, and a round bag
-// button that floats over everything. Prices and the shop are invented.
+// what you ordered last time one tap away, the shop where you pick it up, and a bag
+// bar that appears with the first item. Prices and the shop are invented.
 const STAMPS = 8;
 const CARD = 10;
 const again = [
@@ -40,9 +39,9 @@ const season = [
   { id: "m2", name: "Green tea with mint", detail: "Hot · 300 ml", price: 12 },
   {
     id: "m3",
-    name: "Tea for two",
-    detail: "Black tea · pot and two cups",
-    price: 42,
+    name: "Chai latte",
+    detail: "Spiced · oat milk · 300 ml",
+    price: 15,
   },
 ];
 const CUP = "M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8Zm11 2h1.5a2.5 2.5 0 0 1 0 5H16";
@@ -68,7 +67,26 @@ export function CafeHomeBlock() {
       value,
     );
   const [bag, setBag] = useState(0);
+  const [total, setTotal] = useState(0);
   const [notice, setNotice] = useState("");
+  // The Add that was tapped says "Added" for 2 s: the bag bar sits at the bottom, far from a tap at the top.
+  const [added, setAdded] = useState<string | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const add = (item: { id: string; name: string; price: number }) => {
+    setBag((count) => count + 1);
+    setTotal((sum) => sum + item.price);
+    const said = `${item.name} is in your bag.`;
+    setNotice(said);
+    setAdded(item.id);
+    window.clearTimeout(timer.current);
+    // The line above the bag goes with the "Added" label: kept, it made the bar taller over the page.
+    timer.current = window.setTimeout(() => {
+      setAdded(null);
+      setNotice((current) => (current === said ? "" : current));
+    }, 2000);
+  };
+  const itemsLabel = (count: number) => (count === 1 ? "1 item" : `${count} items`);
   return (
     <div className={styles.root}>
       <div className={styles.page}>
@@ -118,12 +136,9 @@ export function CafeHomeBlock() {
                 </div>
                 <Button
                   variant="primary"
-                  onClick={() => (
-                    setBag(bag + 1),
-                    setNotice(`${drink.name} is in your bag.`)
-                  )}
+                  onClick={() => add(drink)}
                 >
-                  Add
+                  {added === drink.id ? "Added ✓" : "Add"}
                 </Button>
               </li>
             ))}
@@ -176,12 +191,9 @@ export function CafeHomeBlock() {
                   <span className={styles.price}>{money(item.price)}</span>
                   <Button
                     variant="secondary"
-                    onClick={() => (
-                      setBag(bag + 1),
-                      setNotice(`${item.name} is in your bag.`)
-                    )}
+                    onClick={() => add(item)}
                   >
-                    Add
+                    {added === item.id ? "Added ✓" : "Add"}
                   </Button>
                 </li>
               ))}
@@ -189,22 +201,23 @@ export function CafeHomeBlock() {
           </div>
         </section>
 
-        <p className={styles.notice} role="status">
-          {notice}
-        </p>
-        <IconButton
-          className={styles.fab}
-          aria-label={bag ? `Bag, ${bag} items` : "Bag"}
-          variant="solid"
-          size="lg"
-          icon={
-            <span className={styles.bag}>
-              {icon("M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8")}
-              {bag ? <span className={styles.bagCount}>{bag}</span> : null}
-            </span>
-          }
-          onClick={() => setNotice("Your bag opens here in your app.")}
-        />
+        {/* The bag is a bar that appears with the first item, in space kept at the end of the page: the round
+            button floating over the screen covered "Change" and the Add buttons. */}
+        <div className={styles.bagBar} data-open={bag > 0 || undefined}>
+          <p className={styles.notice} role="status">
+            {notice}
+          </p>
+          {bag > 0 && (
+            <Button
+              variant="primary"
+              block
+              leadingIcon={<span className={styles.bag}>{icon("M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8")}</span>}
+              onClick={() => setNotice("Your bag opens here in your app.")}
+            >
+              {`View bag · ${itemsLabel(bag)} · ${money(total)}`}
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );

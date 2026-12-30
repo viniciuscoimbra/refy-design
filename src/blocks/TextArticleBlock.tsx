@@ -1,4 +1,10 @@
 import { Prose, TableOfContents } from "../index";
+
+const sections = [
+  { id: "article-file", label: "One file per theme" },
+  { id: "article-apply", label: "Apply the theme" },
+  { id: "article-modes", label: "Light and dark" },
+];
 import styles from "./TextArticleBlock.module.css";
 export function TextArticleBlock() {
   return (
@@ -6,6 +12,17 @@ export function TextArticleBlock() {
       <Prose>
         <p>Guide · 4 min read</p>
         <h1>How to change your product's theme</h1>
+        {/* On a phone the contents fold under the title; the side rail does not fit. */}
+        <details className={styles.contentsPhone}>
+          <summary>On this page</summary>
+          <ul>
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`}>{section.label}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
         <p>
           The theme holds everything about appearance: colors, fonts, spacing, radii and shadows. Components read these values, so changing the theme changes the whole interface without touching the screens' code.
         </p>
@@ -44,13 +61,7 @@ export function TextArticleBlock() {
         </blockquote>
       </Prose>
       <aside>
-        <TableOfContents
-          items={[
-            { id: "article-file", label: "One file per theme" },
-            { id: "article-apply", label: "Apply the theme" },
-            { id: "article-modes", label: "Light and dark" },
-          ]}
-        />
+        <TableOfContents sticky items={sections} />
       </aside>
     </div>
   );

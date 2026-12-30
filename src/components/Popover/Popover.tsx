@@ -63,9 +63,23 @@ export function Popover({
     function onPointerDown(event: PointerEvent) {
       if (!wrapRef.current?.contains(event.target as Node)) onOpenChange(false);
     }
+    // Tab out of the panel and Esc from anywhere close it too: it used to stay open over what came next,
+    // with the focus already elsewhere.
+    function onFocusOut(event: FocusEvent) {
+      const next = event.relatedTarget as Node | null;
+      if (next && !wrapRef.current?.contains(next)) onOpenChange(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && !event.defaultPrevented) onOpenChange(false);
+    }
+    const wrap = wrapRef.current;
     document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    wrap?.addEventListener("focusout", onFocusOut);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+      wrap?.removeEventListener("focusout", onFocusOut);
     };
   }, [open, onOpenChange]);
 

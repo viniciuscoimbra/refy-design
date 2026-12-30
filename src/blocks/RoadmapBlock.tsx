@@ -1,12 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge, Button, Drawer, EmptyState, FilterBar, Gantt, PageHeader, ProgressBar, Segmented, useLocale } from "../index";
 import type { BadgeTone, FilterBarItem, GanttItem, GanttStatus } from "../index";
 import styles from "./RoadmapBlock.module.css";
 
-// A fictitious product team planning one quarter. Dates are fixed so the roadmap reads the same any day.
-const QUARTER = { start: "2027-01-01", end: "2027-03-31" };
-const TODAY = "2027-02-17";
+// A fictitious product team planning one quarter. Dates are fixed so the roadmap reads the same any day;
+// today is December 29, 2026, so what is done ended before it and what is planned starts after it.
+const QUARTER = { start: "2026-11-01", end: "2027-01-31" };
+const TODAY = "2026-12-29";
 
 interface Area {
   id: string;
@@ -34,15 +35,15 @@ interface RoadmapItem {
 }
 
 const roadmap: RoadmapItem[] = [
-  { id: "interviews", area: "design", label: "Customer interviews", owner: "Ana Lima", start: "2027-01-04", end: "2027-01-22", status: "done", progress: 100, goal: "Talk to 12 teams about how they plan their week." },
-  { id: "onboarding-design", area: "design", label: "New onboarding flow", owner: "Bruno Reis", start: "2027-01-18", end: "2027-02-12", status: "done", progress: 100, dependsOn: ["interviews"], goal: "Get a new account to its first project in under five minutes." },
-  { id: "design-system", area: "design", label: "Design system update", owner: "Clara Nunes", start: "2027-02-01", end: "2027-03-05", status: "at-risk", progress: 55, goal: "Move every screen to the new color and spacing tokens." },
-  { id: "billing", area: "engineering", label: "Billing service", owner: "Diego Alves", start: "2027-01-11", end: "2027-02-26", status: "on-track", progress: 70, goal: "Charge by seat and send invoices without manual steps." },
-  { id: "onboarding-build", area: "engineering", label: "Onboarding build", owner: "Eva Torres", start: "2027-02-08", end: "2027-03-12", status: "late", progress: 20, dependsOn: ["onboarding-design"], goal: "Ship the new onboarding flow behind a feature flag." },
-  { id: "offline", area: "engineering", label: "Offline mode", owner: "Fábio Melo", start: "2027-02-22", end: "2027-03-26", status: "planned", progress: 0, goal: "Let the mobile app keep working on a weak connection." },
-  { id: "pricing", area: "growth", label: "Pricing page", owner: "Gabi Rocha", start: "2027-02-08", end: "2027-03-03", status: "on-track", progress: 60, dependsOn: ["billing"], goal: "Explain the three plans on one page, with a yearly discount." },
-  { id: "beta", area: "growth", label: "Beta invites", owner: "Gabi Rocha", start: "2027-03-15", end: "2027-03-15", status: "planned", milestone: true, dependsOn: ["onboarding-build"], goal: "Open the new onboarding to the first 200 teams on the waitlist." },
-  { id: "campaign", area: "growth", label: "Launch campaign", owner: "Helena Prado", start: "2027-03-08", end: "2027-03-31", status: "planned", progress: 0, dependsOn: ["pricing"], goal: "Email, blog post and webinar for the new plans." },
+  { id: "interviews", area: "design", label: "Customer interviews", owner: "Ana Lima", start: "2026-11-04", end: "2026-11-22", status: "done", progress: 100, goal: "Talk to 12 teams about how they plan their week." },
+  { id: "onboarding-design", area: "design", label: "New onboarding flow", owner: "Bruno Reis", start: "2026-11-18", end: "2026-12-13", status: "done", progress: 100, dependsOn: ["interviews"], goal: "Get a new account to its first project in under five minutes." },
+  { id: "design-system", area: "design", label: "Design system update", owner: "Clara Nunes", start: "2026-12-02", end: "2027-01-03", status: "at-risk", progress: 55, goal: "Move every screen to the new color and spacing tokens." },
+  { id: "billing", area: "engineering", label: "Billing service", owner: "Diego Alves", start: "2026-11-11", end: "2027-01-08", status: "on-track", progress: 80, goal: "Charge by seat and send invoices without manual steps." },
+  { id: "onboarding-build", area: "engineering", label: "Onboarding build", owner: "Eva Torres", start: "2026-12-09", end: "2027-01-10", status: "late", progress: 20, dependsOn: ["onboarding-design"], goal: "Ship the new onboarding flow behind a feature flag." },
+  { id: "offline", area: "engineering", label: "Offline mode", owner: "Fábio Melo", start: "2026-12-23", end: "2027-01-24", status: "on-track", progress: 10, goal: "Let the mobile app keep working on a weak connection." },
+  { id: "pricing", area: "growth", label: "Pricing page", owner: "Gabi Rocha", start: "2026-12-09", end: "2027-01-01", status: "on-track", progress: 90, dependsOn: ["billing"], goal: "Explain the three plans on one page, with a yearly discount." },
+  { id: "beta", area: "growth", label: "Beta invites", owner: "Gabi Rocha", start: "2027-01-13", end: "2027-01-13", status: "planned", milestone: true, dependsOn: ["onboarding-build"], goal: "Open the new onboarding to the first 200 teams on the waitlist." },
+  { id: "campaign", area: "growth", label: "Launch campaign", owner: "Helena Prado", start: "2027-01-06", end: "2027-01-29", status: "planned", progress: 0, dependsOn: ["pricing"], goal: "Email, blog post and webinar for the new plans." },
 ];
 
 const statusLabel: Record<GanttStatus, string> = {
@@ -76,6 +77,46 @@ export function RoadmapBlock() {
     setOpenId(id);
     setShownId(id);
   };
+  // Inside the drawer the clicked link leaves with the old item and the focus fell to the page:
+  // it goes to the drawer's title, which now names the item shown.
+  const jump = (id: string) => {
+    show(id);
+    window.requestAnimationFrame(() => {
+      const title = document.querySelector<HTMLElement>('[role="dialog"] h2');
+      if (!title) return;
+      title.tabIndex = -1;
+      title.focus();
+    });
+  };
+  // Below 600 px the chart showed one month of three with no sign of the rest: the plan becomes a list.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const query = window.matchMedia("(max-width: 600px)");
+    const sync = () => setNarrow(query.matches);
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
+  // Closing the drawer brings the focus back to the item it showed, not to its area. The drawer hands the
+  // focus back as it leaves, so the item waits for it.
+  const planRef = useRef<HTMLDivElement>(null);
+  const [returnTo, setReturnTo] = useState<string | null>(null);
+  useEffect(() => {
+    if (!returnTo) return;
+    let frames = 0;
+    let frame = 0;
+    const back = () => {
+      if (document.querySelector("[role=dialog]") && frames++ < 90) {
+        frame = window.requestAnimationFrame(back);
+        return;
+      }
+      planRef.current?.querySelector<HTMLElement>(`[data-key="i:${returnTo}"], [data-item="${returnTo}"]`)?.focus();
+      setReturnTo(null);
+    };
+    frame = window.requestAnimationFrame(back);
+    return () => window.cancelAnimationFrame(frame);
+  }, [returnTo]);
 
   const shown = roadmap.filter((item) => (area === "all" || item.area === area) && (statuses.length === 0 || statuses.includes(item.status)));
   const attention = shown.filter((item) => item.status === "at-risk" || item.status === "late").length;
@@ -106,8 +147,8 @@ export function RoadmapBlock() {
   return (
     <div className={styles.page}>
       <PageHeader
-        eyebrow="Product team · first quarter"
-        title="Roadmap"
+        eyebrow="Product team · roadmap"
+        title="Quarter plan"
         lead={`Updated ${longDate.format(day(TODAY))}. Open an item to see its owner, progress and what it waits on.`}
       />
       <div className={styles.filters}>
@@ -130,7 +171,41 @@ export function RoadmapBlock() {
           message="Try another area or turn off a status."
           action={<Button variant="secondary" onClick={clear}>Clear filters</Button>}
         />
+      ) : narrow ? (
+        <div ref={planRef} className={styles.phonePlan}>
+          {areas
+            .filter((a) => shown.some((item) => item.area === a.id))
+            .map((a) => (
+              <section key={a.id} className={styles.phoneArea} aria-label={a.label}>
+                <h2>{a.label}</h2>
+                <ul>
+                  {shown
+                    .filter((item) => item.area === a.id)
+                    .map((item) => (
+                      <li key={item.id}>
+                        <button type="button" className={styles.phoneItem} data-item={item.id} onClick={() => show(item.id)}>
+                          <span className={styles.phoneItemHead}>
+                            <strong>{item.label}</strong>
+                            <Badge tone={statusTone[item.status]} dot>{statusLabel[item.status]}</Badge>
+                          </span>
+                          <span className={styles.muted}>
+                            {`${range(item)} · ${item.owner}`}
+                            {!item.milestone && item.progress != null ? ` · ${item.progress}%` : ""}
+                          </span>
+                          {!item.milestone && item.progress != null && (
+                            <span className={styles.phoneBar} data-tone={item.status === "late" ? "critical" : item.status === "at-risk" ? "warn" : "primary"} aria-hidden="true">
+                              <span style={{ inlineSize: `${item.progress}%` }} />
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            ))}
+        </div>
       ) : (
+        <div ref={planRef}>
         <Gantt
           className={styles.gantt}
           items={items}
@@ -141,8 +216,15 @@ export function RoadmapBlock() {
           onItemClick={(item) => show(item.id)}
           selectedId={openId ?? undefined}
         />
+        </div>
       )}
-      <Drawer open={openId !== null} onOpenChange={(next) => !next && setOpenId(null)} title={open?.label} width={400}>
+      <Drawer
+        open={openId !== null}
+        onOpenChange={(next) => {
+          if (next) return;
+          setOpenId(null);
+          setReturnTo(shownId);
+        }} title={open?.label} width={400}>
         {open && (
           <div className={styles.detail}>
             <div className={styles.badges}>
@@ -177,14 +259,14 @@ export function RoadmapBlock() {
                     const other = byId.get(id)!;
                     return (
                       <li key={id}>
-                        <Button variant="ghost" size="sm" onClick={() => show(id)}>{other.label}</Button>
+                        <Button variant="ghost" size="sm" onClick={() => jump(id)}>{other.label}</Button>
                         <Badge tone={statusTone[other.status]}>{statusLabel[other.status]}</Badge>
                       </li>
                     );
                   })}
                 </ul>
               ) : (
-                <p className={styles.muted}>Nothing. It can start any time.</p>
+                <p className={styles.muted}>It does not wait on any item.</p>
               )}
             </section>
             <section className={styles.links} aria-labelledby="roadmap-unblocks">
@@ -193,7 +275,7 @@ export function RoadmapBlock() {
                 <ul>
                   {blocks(open).map((other) => (
                     <li key={other.id}>
-                      <Button variant="ghost" size="sm" onClick={() => show(other.id)}>{other.label}</Button>
+                      <Button variant="ghost" size="sm" onClick={() => jump(other.id)}>{other.label}</Button>
                       <Badge tone={statusTone[other.status]}>{statusLabel[other.status]}</Badge>
                     </li>
                   ))}
