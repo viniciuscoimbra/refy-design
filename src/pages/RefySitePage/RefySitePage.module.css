@@ -2105,9 +2105,14 @@
   border: 0;
   transform: scale(var(--live-scale, 0));
   transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.liveTemplate iframe[data-painted] {
+  opacity: 1;
 }
 .liveTemplate:has(iframe:focus-visible) {
-  outline: 2px solid var(--focus-ring, var(--primary));
+  outline: 2px solid var(--primary-ink, var(--primary));
   outline-offset: 2px;
 }
 .liveTemplate[aria-hidden="true"] iframe {

@@ -7817,10 +7817,6 @@
     "Highlands": "Serra",
     "126 stays · from": "126 estadias · a partir de",
     "Old Town": "Centro Histórico",
-    "`Stays in \u0001 open here.": [
-      "Estadias em ",
-      " abrem aqui."
-    ],
     "Type where you are going.": "Digite para onde você vai.",
     "Find a place to stay": "Encontre onde ficar",
     "Homes, rooms and hotels, with the total price before you book.": "Casas, quartos e hotéis, com o preço total antes de reservar.",
@@ -7854,6 +7850,11 @@
     "reviews": "avaliações",
     "Free cancellation": "Cancelamento grátis",
     "per night": "por noite",
-    "Where people are going": "Para onde as pessoas estão indo"
+    "Where people are going": "Para onde as pessoas estão indo",
+    "`\u0001: the stay opens here.": ["", ": a estadia abre aqui."],
+    "`Results for \u0001 open here.": ["Os resultados para ", " abrem aqui."],
+    "`\u0001 is in the search. Now just search.": ["", " está na busca. Agora é só buscar."],
+    "for 3 nights": "por 3 noites",
+    "Before:": "Antes:"
   }
 }

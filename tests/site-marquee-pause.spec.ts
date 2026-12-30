@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { serveBuiltSite } from "./support/builtSite";
+import { serveBuiltSite, siteMounted } from "./support/builtSite";
 
 // Lote 9 (B9-04): a faixa em loop do Marquee anda sozinha e precisava de um jeito de parar que não
 // dependesse do mouse em cima (WCAG 2.2.2). O botão Pausar fica escondido até o foco do teclado,
@@ -18,6 +18,7 @@ for (const [path, pause, play] of [
   test(`Marquee em ${path}: o botão aparece no foco, pausa a faixa e volta a tocar`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(new URL(path, site.url).href);
+    await siteMounted(page);
     const strip = page.locator("[data-motion-marquee]").first();
     await strip.scrollIntoViewIfNeeded();
     const button = strip.getByRole("button", { name: pause });

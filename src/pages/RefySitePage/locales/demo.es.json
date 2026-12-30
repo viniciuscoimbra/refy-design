@@ -7817,10 +7817,6 @@
     "Highlands": "Sierra",
     "126 stays · from": "126 alojamientos · desde",
     "Old Town": "Casco Antiguo",
-    "`Stays in \u0001 open here.": [
-      "Alojamientos en ",
-      " se abren aquí."
-    ],
     "Type where you are going.": "Escribe adónde vas.",
     "Find a place to stay": "Encuentra dónde alojarte",
     "Homes, rooms and hotels, with the total price before you book.": "Casas, habitaciones y hoteles, con el precio total antes de reservar.",
@@ -7854,6 +7850,11 @@
     "reviews": "reseñas",
     "Free cancellation": "Cancelación gratis",
     "per night": "por noche",
-    "Where people are going": "Adónde va la gente"
+    "Where people are going": "Adónde va la gente",
+    "`\u0001: the stay opens here.": ["", ": el alojamiento se abre aquí."],
+    "`Results for \u0001 open here.": ["Los resultados para ", " se abren aquí."],
+    "`\u0001 is in the search. Now just search.": ["", " está en la búsqueda. Solo falta buscar."],
+    "for 3 nights": "por 3 noches",
+    "Before:": "Antes:"
   }
 }

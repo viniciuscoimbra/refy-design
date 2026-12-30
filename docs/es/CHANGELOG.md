@@ -4,7 +4,20 @@
 
 Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
-## [No publicado][Unreleased]
+## [1.45.0] - 2026-12-30
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
+
+### Cambiado
+
+- La galería de temas muestra cada tema como un bloque: la tarjeta tiene fondo en tono y borde visible, la pantalla va en un marco propio dentro de ella, y el espacio entre temas es de 32 a 40 px. El foco de la tarjeta vuelve a verse, y la vista previa aparece solo cuando la pantalla está lista.
+- La galería de temas abre con la misma pantalla en cada tema: elige un tema y solo cambia el archivo en el Inicio de cuenta, con la fuente de los títulos y los colores de acción, fondo y tarjeta leídos del archivo, y un botón para descargarlo.
+- Inicio de viaje: cada oferta se abre por el nombre o la tarjeta y muestra primero el total de las 3 noches, con el precio por noche debajo; el subtítulo del héroe llega a 4,5:1 sobre el verde. Fechas, huéspedes, la última búsqueda, los destinos y las tarjetas de oferta muestran el anillo de foco (también en Inicio de tienda e Inicio de cuenta), los campos miden 44 px de alto en pantallas táctiles, fechas y huéspedes se apilan por debajo de 360 px, y elegir un destino lo pone en la búsqueda y lleva a Buscar.
+
+### Corregido
+
+- Las páginas de tema ya no se desplazan hacia el lado en el celular: con un nombre largo a ambos lados de los enlaces de tema anterior y siguiente (Terracotta después de Roast), la página quedaba 14 px más ancha que una pantalla de 390 px.
+- La prueba del Marquee en el sitio espera a que React monte la página. El build entrega la página lista, y React la reemplaza unos 200 ms después; la prueba que tomaba la franja antes de eso la perdía a mitad de la acción.
 
 ## [1.44.3] - 2026-12-29
 

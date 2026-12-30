@@ -195,8 +195,16 @@
   gap: 4px;
 }
 .sitePalette small {
+  overflow-wrap: anywhere;
   color: var(--ink-3);
   font: 400 var(--text-2xs) / 1.2 var(--font-body);
+}
+/* No celular, seis cores por linha deixavam os hex colados uns nos outros e a fileira passava da margem. */
+@media (max-width: 479px) {
+  .sitePalette > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 .siteRadius {
   display: grid;
@@ -215,6 +223,7 @@
 }
 .siteEditorFooter {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;

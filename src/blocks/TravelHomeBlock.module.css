@@ -44,7 +44,6 @@
   margin: 0 0 var(--space-4);
   max-inline-size: 60ch;
   text-wrap: pretty;
-  opacity: 0.86;
   font-size: var(--text-base);
 }
 
@@ -100,7 +99,7 @@
   border-color: var(--line-strong, var(--outline));
 }
 .pickBox:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--primary));
+  outline: 2px solid var(--primary-ink, var(--primary));
   outline-offset: 2px;
 }
 .go {
@@ -156,7 +155,7 @@
 }
 .recent:focus-visible,
 .place:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--primary));
+  outline: 2px solid var(--primary-ink, var(--primary));
   outline-offset: 2px;
 }
 /* The last search shows where, not a stay's photo: the same photo already leads the offers below. */
@@ -201,6 +200,7 @@
 }
 /* On phones a stay is one row, photo beside the facts, the way booking lists read. */
 .stay {
+  position: relative;
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr);
   gap: var(--space-3);
@@ -222,11 +222,59 @@
 }
 .save {
   position: absolute;
+  z-index: 1;
   inset-block-start: var(--space-1);
   inset-inline-end: var(--space-1);
   border-radius: 9999px;
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   --button-ghost-foreground: var(--ink-1);
+}
+/* The name opens the stay, and its hit area covers the card; the heart sits above it. */
+.stayLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.stayLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.stayLink:focus-visible {
+  outline: none;
+}
+.stayLink::after {
+  border-radius: var(--card-radius, var(--radius-lg));
+}
+/* Drawn inside: on a computer the card clips what passes its edge. */
+.stayLink:focus-visible::after {
+  outline: 2px solid var(--primary-ink, var(--primary));
+  outline-offset: -2px;
+}
+.stay:hover {
+  border-color: var(--line-strong, var(--outline));
+}
+/* The total leads, as the hero promises; the nightly price and its old value sit below. */
+.night {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  flex-basis: 100%;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .save[data-on] svg {
   fill: var(--critical, var(--primary));
@@ -293,7 +341,7 @@
 }
 .price strong {
   font-family: var(--font-heading);
-  font-size: var(--text-lg);
+  font-size: var(--text-h4);
   font-weight: var(--weight-heading);
 }
 .was {
@@ -302,7 +350,19 @@
 }
 .per {
   color: var(--ink-2);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
+}
+/* Below 360 px the guests line does not fit half a row. */
+@container (max-width: 359px) {
+  .pick {
+    grid-column: 1 / -1;
+  }
+}
+/* Fields as tall as the 44 px touch target the hearts already get. */
+@media (pointer: coarse) {
+  .search {
+    --field-height: 44px;
+  }
 }
 
 .places {

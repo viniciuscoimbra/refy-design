@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { preview } from "vite";
 import type { PreviewServer } from "vite";
+import { expect, type Page } from "@playwright/test";
 
 /**
  * Serve o site já construído (`npm run build:site`), como sai para o ar. REFY_SITE_DIST aponta
@@ -33,4 +34,17 @@ export async function serveBuiltSite(options: { immutableAssets?: boolean } = {}
   const url = server.resolvedUrls?.local[0];
   if (!url) throw new Error("O servidor do site não informou o endereço.");
   return { url, close: () => server.close() };
+}
+
+/**
+ * Espera o React montar a página. O build já entrega o HTML pronto, e o createRoot o troca inteiro
+ * cerca de 200 ms depois. Um nó pego antes disso sai do DOM no meio da ação ("Element is not
+ * attached to the DOM"), e um atributo posto nele some. Só os nós montados pelo React têm a chave
+ * __reactFiber.
+ */
+export async function siteMounted(page: Page): Promise<void> {
+  await expect.poll(() => page.evaluate(() => {
+    const first = document.querySelector("#root > *");
+    return !!first && Object.keys(first).some((key) => key.startsWith("__reactFiber"));
+  })).toBe(true);
 }

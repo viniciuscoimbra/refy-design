@@ -4,7 +4,20 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
-## [Unreleased]
+## [1.45.0] - 2026-12-30
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
+
+### Changed
+
+- The theme gallery shows each theme as its own block: the card has a tinted background and a visible border, the screen sits in its own frame inside it, and the gap between themes is 32 to 40 px. Card focus is visible again, and previews appear only once their screen is ready.
+- The theme gallery opens with one screen in every theme: pick a theme and only the file changes on the account home screen, with the heading font and the action, background and card colors read from the file, and a button to download it.
+- Travel home: each deal opens from its name or card and leads with the total for the 3 nights, with the nightly price below; the hero subtitle reaches 4.5:1 on the green. Dates, guests, the last search, the destinations and the deal cards show the focus ring (also in Store home and Account home), the fields are 44 px tall on touch, dates and guests stack below 360 px, and picking a destination puts it in the search and moves to Search.
+
+### Fixed
+
+- Theme pages no longer scroll sideways on phones: with a long theme name on both sides of the previous and next links (Terracotta after Roast), the page was 14 px wider than a 390 px screen.
+- The site Marquee test waits for React to mount the page. The build delivers the page ready, and React replaces it about 200 ms later; a test that grabbed the strip before that lost it mid-action.
 
 ## [1.44.3] - 2026-12-29
 

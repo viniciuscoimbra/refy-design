@@ -4,7 +4,20 @@
 
 Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
-## [Não publicado][Unreleased]
+## [1.45.0] - 2026-12-30
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
+
+### Alterado
+
+- A galeria de temas mostra cada tema como um bloco: o cartão tem fundo em tom e borda visível, a tela fica num quadro próprio dentro dele, e o vão entre temas é de 32 a 40 px. O foco do cartão voltou a aparecer, e a prévia só aparece quando a tela está pronta.
+- A galeria de temas abre com a mesma tela em cada tema: escolha um tema e só o arquivo muda no Início da conta, com a fonte dos títulos e as cores de ação, fundo e cartão lidas do arquivo, e um botão para baixá-lo.
+- Início da viagem: cada oferta abre pelo nome ou pelo cartão e mostra primeiro o total das 3 noites, com o preço por noite embaixo; o subtítulo do herói chega a 4,5:1 sobre o verde. Datas, hóspedes, a última busca, os destinos e os cartões de oferta mostram o anel de foco (também no Início da loja e no Início da conta), os campos têm 44 px de altura no toque, datas e hóspedes empilham abaixo de 360 px, e escolher um destino o põe na busca e leva ao Buscar.
+
+### Corrigido
+
+- As páginas de tema não rolam mais para o lado no celular: com nome longo nos dois lados dos links de tema anterior e próximo (Terracotta depois do Roast), a página ficava 14 px mais larga que uma tela de 390 px.
+- O teste do Marquee no site espera o React montar a página. O build entrega a página pronta, e o React a troca cerca de 200 ms depois; o teste que pegava a faixa antes disso a perdia no meio da ação.
 
 ## [1.44.3] - 2026-12-29
 

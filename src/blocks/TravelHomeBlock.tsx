@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, IconButton, Input, ToastRegion, useCurrency, useLocale } from "../index";
 import { photos } from "./photos";
 import styles from "./TravelHomeBlock.module.css";
@@ -26,12 +26,16 @@ const icon = (d: string) => (
   </svg>
 );
 
+/** The deals are for the dates in the search: Feb 12 to Feb 15. */
+const NIGHTS = 3;
+
 export function TravelHomeBlock() {
   const locale = useLocale();
   const currency = useCurrency();
   const money = (value: number) => new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
   const score = (value: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 1 }).format(value);
   const [where, setWhere] = useState("Old Town");
+  const searchRef = useRef<HTMLFormElement>(null);
   const [saved, setSaved] = useState<string[]>([]);
   const [toasts, setToasts] = useState<{ id: string; title: string }[]>([]);
   const say = (title: string) => setToasts([{ id: `${title}-${Date.now()}`, title }]);
@@ -44,11 +48,12 @@ export function TravelHomeBlock() {
             <h1 id="travel-title" className={styles.title}>Find a place to stay</h1>
             <p className={styles.lead}>Homes, rooms and hotels, with the total price before you book.</p>
             <form
+              ref={searchRef}
               className={styles.search}
               role="search"
               onSubmit={(event) => {
                 event.preventDefault();
-                say(where.trim() ? `Stays in ${where.trim()} open here.` : "Type where you are going.");
+                say(where.trim() ? `Results for ${where.trim()} open here.` : "Type where you are going.");
               }}
             >
               <div className={styles.where}>
@@ -93,7 +98,9 @@ export function TravelHomeBlock() {
                     </span>
                   </div>
                   <div className={styles.stayBody}>
-                    <h3 className={styles.stayName}>{stay.name}</h3>
+                    <h3 className={styles.stayName}>
+                      <button type="button" className={styles.stayLink} onClick={() => say(`${stay.name}: the stay opens here.`)}>{stay.name}</button>
+                    </h3>
                     <p className={styles.stayPlace}>{stay.place}</p>
                     <p className={styles.rating}>
                       <span className={styles.score}><svg className={styles.star} viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>{score(stay.score)}</span>
@@ -101,9 +108,17 @@ export function TravelHomeBlock() {
                     </p>
                     {stay.cancel ? <p className={styles.cancel}>Free cancellation</p> : null}
                     <p className={styles.price}>
-                      {stay.was ? <s className={styles.was}>{money(stay.was)}</s> : null}
-                      <strong>{money(stay.price)}</strong>
-                      <span className={styles.per}>per night</span>
+                      <strong>{money(stay.price * NIGHTS)}</strong>
+                      {stay.was ? (
+                        <s className={styles.was}>
+                          <span className={styles.hidden}>Before:</span> {money(stay.was * NIGHTS)}
+                        </s>
+                      ) : null}
+                      <span className={styles.per}>for 3 nights</span>
+                      <span className={styles.night}>
+                        <span>{money(stay.price)}</span>
+                        <span>per night</span>
+                      </span>
                     </p>
                   </div>
                 </li>
@@ -129,7 +144,13 @@ export function TravelHomeBlock() {
           <ul className={styles.places}>
             {places.map((place) => (
               <li key={place.id}>
-                <button type="button" className={styles.place} onClick={() => { setWhere(place.name); say(`Stays in ${place.name} open here.`); }}>
+                <button type="button" className={styles.place} onClick={() => {
+                  setWhere(place.name);
+                  const go = searchRef.current?.querySelector<HTMLButtonElement>('button[type="submit"]');
+                  go?.scrollIntoView({ block: "center" });
+                  go?.focus({ preventScroll: true });
+                  say(`${place.name} is in the search. Now just search.`);
+                }}>
                   <img src={place.photo} alt="" />
                   <span className={styles.placeText}>
                     <strong>{place.name}</strong>

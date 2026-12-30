@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.44.3",
-  "sourceSha256": "e189a6e1844f441fa85cb638b7e6b438fc7ced8c9c0280b371785a5bec99c4e7",
+  "packageVersion": "1.45.0",
+  "sourceSha256": "1651e9c05b67521070da6f980036ff6faeed52a2123dc87f2e28a9f6e2aec49a",
   "collections": [
     {
       "id": "core",

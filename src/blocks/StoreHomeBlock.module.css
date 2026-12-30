@@ -188,7 +188,7 @@
   mix-blend-mode: multiply;
 }
 .aisle:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--primary));
+  outline: 2px solid var(--primary-ink, var(--primary));
   outline-offset: 3px;
   border-radius: var(--radius-md);
 }

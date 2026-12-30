@@ -71,6 +71,14 @@ export function LiveTemplate({ id, theme, mode, title, width: wide = 1280, heigh
   const scale = boxWidth / width;
   const [visible, setVisible] = useState(false);
   const [shown, setShown] = useState(0);
+  // Até a tela pedir o tema, o documento do quadro é branco; no modo escuro isso piscava como um bloco aceso.
+  // Guarda qual quadro avisou: um quadro novo (outra tela, outra largura, ou de volta depois de sumir no
+  // celular) nasce sem a marca já no primeiro desenho, e não por um efeito que roda depois da pintura.
+  const [painted, setPainted] = useState("");
+  const mounted = visible && scale > 0;
+  const frameKey = `${id}-${width}`;
+  useEffect(() => { if (!mounted) setPainted(""); }, [mounted]);
+
   const cut = narrow ? phone!.cut : undefined;
   useEffect(() => {
     const element = box.current;
@@ -116,14 +124,16 @@ export function LiveTemplate({ id, theme, mode, title, width: wide = 1280, heigh
   useEffect(() => {
     const send = () => frame.current?.contentWindow?.postMessage({ type: "refy:block-theme", theme, mode }, window.location.origin);
     const ready = (event: MessageEvent) => {
-      if (event.origin === window.location.origin && event.source === frame.current?.contentWindow && event.data?.type === "refy:block-ready") send();
+      if (event.origin === window.location.origin && event.source === frame.current?.contentWindow && event.data?.type === "refy:block-ready") { send(); window.setTimeout(() => setPainted(frameKey), 150); }
     };
     window.addEventListener("message", ready);
     const element = frame.current;
-    element?.addEventListener("load", send);
+    // Aparece só quando a tela avisa que montou: por tempo, um quadro sem tela aparecia branco.
+    const loaded = () => send();
+    element?.addEventListener("load", loaded);
     send();
-    return () => { window.removeEventListener("message", ready); element?.removeEventListener("load", send); };
-  }, [theme, mode, visible, id]);
+    return () => { window.removeEventListener("message", ready); element?.removeEventListener("load", loaded); };
+  }, [theme, mode, visible, id, frameKey]);
   return (
     <div ref={box} className={styles.liveTemplate} aria-hidden={interactive ? undefined : true}>
       {visible && scale > 0 && (
@@ -134,6 +144,7 @@ export function LiveTemplate({ id, theme, mode, title, width: wide = 1280, heigh
           tabIndex={interactive ? undefined : -1}
           src={`/block-preview.html?refy-block=${id}&lang=${currentLocale()}`}
           loading="lazy"
+          data-painted={painted === frameKey || undefined}
         />
       )}
     </div>
