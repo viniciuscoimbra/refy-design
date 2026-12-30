@@ -1,12 +1,13 @@
 name: Validar biblioteca
-# Um commit de PR roda uma vez, pelo pull_request. O push só dispara no main e nas tags de versão
-# (v* dispara release.yml): juntar um PR na branch de trabalho não roda tudo de novo, porque o PR
+# Um commit de PR roda uma vez, pelo pull_request. O push só dispara no main, nas tags de versão
+# (v* dispara release.yml) e em candidato/v*, a versão exportada que roda aqui inteira antes de o
+# main andar e de a tag sair (release.yml não publica a partir dela): juntar um PR na branch de trabalho não roda tudo de novo, porque o PR
 # já passou e a preparação de cada versão roda a suíte inteira. Um commit novo cancela a rodada
 # antiga do mesmo PR. A tag aprovado/v* com a mesma árvore de um PR que passou inteiro não roda de
 # novo: o job scope diz no log qual run valeu no lugar (scripts/ci-scope.mjs).
 on:
   push:
-    branches: [main]
+    branches: [main, 'candidato/**']
     tags: ['aprovado/**', 'v*']
   pull_request:
 concurrency:

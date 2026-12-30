@@ -6,7 +6,23 @@ All notable changes to refy are recorded here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+## [1.44.3] - 2026-12-29
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
+
+1.44.2 did not reach npm: two template tests failed in the public CI and passed here. 1.44.3 carries all of 1.44.2 and runs in the public CI before the tag.
+
+### Fixed
+
+- A template preview loads only the template it shows. It used to load all 93 to show one, 250 files per preview, and on a slower machine those files waited in line for more than 15 s.
+- The component geometry test opens one family at a time. With every family open at once, the Avatar demo waited for 195 others and took more than 35 s on a slower machine.
+- The workout template test stops the clock between steps: with it running, a slower machine added a second to the run summary.
+- The heading font test waits for the theme before measuring, and when a preview does not load, it says what the page was still waiting for.
+- The public CI also runs on candidato/v* branches: a version runs there in full before main moves and the tag is created.
+
 ## [1.44.2] - 2026-12-29
+
+Not published to npm; its content ships in 1.44.3.
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
 
@@ -19,6 +35,8 @@ Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
 
 ## [1.44.1] - 2026-12-29
 
+Not published to npm; its content ships in 1.44.3.
+
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
 
 1.44.0 did not reach npm: its Chromium run in the public CI went past the 30-minute job limit. 1.44.1 carries all of 1.44.0.
@@ -29,6 +47,8 @@ Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
 - AppShell picks phone or computer before painting. At 375 px it used to show one frame with the side menu, and the page scrolled sideways.
 
 ## [1.44.0] - 2026-12-28
+
+Not published to npm; its content ships in 1.44.3.
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
 

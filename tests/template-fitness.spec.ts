@@ -23,6 +23,9 @@ test("workout-01: voltas viram quilômetros, ritmo, faixa alvo e meta seguem as 
   page.on("pageerror", (e) => errors.push(e.message));
   await page.clock.install({ time: new Date(2027, 0, 10, 7, 0, 0) });
   const frame = await openTemplate(page, "workout-01");
+  // Relógio parado: só runFor anda. Instalado e solto, ele também contava o tempo real entre um clique e
+  // o runFor seguinte, e no CI público, mais lento, 0,4 s a mais viravam 16:01 no resumo.
+  await page.clock.pauseAt(new Date(2027, 0, 10, 7, 1, 0));
   const metric = (label: string) => frame.locator("dl > div").filter({ has: frame.locator("dt", { hasText: new RegExp(`^${label}$`) }) });
   await expect(frame.getByRole("button", { name: "Finish after the first kilometer" })).toBeDisabled();
   await expect(frame.getByRole("button", { name: "Lap" })).toBeDisabled();

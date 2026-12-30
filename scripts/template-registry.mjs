@@ -38,7 +38,7 @@ export async function loadTemplates(root) {
   try {
     writeFileSync(file, result.outputFiles[0].text);
     const { blockRegistry } = await import(pathToFileURL(file).href);
-    return blockRegistry.map(({ id, title, category, description, composition, featured, files }) => ({
+    return blockRegistry.map(({ id, title, category, description, composition, featured, files, preview }) => ({
       id,
       title,
       category,
@@ -46,6 +46,7 @@ export async function loadTemplates(root) {
       composition: String(composition ?? "").split("·").map((part) => part.trim()).filter(Boolean),
       featured: Boolean(featured),
       files,
+      preview,
     }));
   } finally {
     rmSync(file, { force: true });

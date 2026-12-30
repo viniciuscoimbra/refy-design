@@ -93,7 +93,7 @@
         "tests/template-bank.spec.ts:22",
         "tests/template-bank.spec.ts:60",
         "tests/template-delivery.spec.ts:21",
-        "tests/template-document-bank.spec.ts:280",
+        "tests/template-document-bank.spec.ts:285",
         "tests/template-flights-reviews.spec.ts:119",
         "tests/template-product-status.spec.ts:203",
         "tests/template-product-status.spec.ts:74",
@@ -386,7 +386,7 @@
         "tests/curated-inline-sortable.spec.ts:24",
         "tests/curated-inline-sortable.spec.ts:61",
         "tests/curated-inline-sortable.spec.ts:98",
-        "tests/template-discussion-playlist.spec.ts:63"
+        "tests/template-discussion-playlist.spec.ts:68"
       ]
     },
     "SetupChecklist": {
@@ -395,7 +395,7 @@
       "evidence": [
         "tests/curated-checklist-masked.spec.ts:103",
         "tests/curated-checklist-masked.spec.ts:51",
-        "tests/template-document-bank.spec.ts:177"
+        "tests/template-document-bank.spec.ts:182"
       ]
     },
     "AccessibilityPanel": {
@@ -422,8 +422,8 @@
         "tests/curated-log-keyvalue.spec.ts:201",
         "tests/curated-log-keyvalue.spec.ts:239",
         "tests/curated-log-keyvalue.spec.ts:69",
-        "tests/template-week-sheet-deploy.spec.ts:274",
-        "tests/template-week-sheet-deploy.spec.ts:304"
+        "tests/template-week-sheet-deploy.spec.ts:279",
+        "tests/template-week-sheet-deploy.spec.ts:309"
       ]
     },
     "KeyValueEditor": {
@@ -433,7 +433,7 @@
         "tests/curated-log-keyvalue.spec.ts:278",
         "tests/curated-log-keyvalue.spec.ts:322",
         "tests/curated-log-keyvalue.spec.ts:379",
-        "tests/template-week-sheet-deploy.spec.ts:315"
+        "tests/template-week-sheet-deploy.spec.ts:320"
       ]
     },
     "SortableList": {
@@ -443,8 +443,8 @@
         "tests/curated-inline-sortable.spec.ts:157",
         "tests/curated-inline-sortable.spec.ts:195",
         "tests/curated-inline-sortable.spec.ts:227",
-        "tests/template-discussion-playlist.spec.ts:221",
-        "tests/template-discussion-playlist.spec.ts:260"
+        "tests/template-discussion-playlist.spec.ts:226",
+        "tests/template-discussion-playlist.spec.ts:265"
       ]
     },
     "BulkActionBar": {
@@ -503,8 +503,8 @@
       "since": "1.19.0",
       "evidence": [
         "tests/curated-mentions.spec.ts:78",
-        "tests/template-discussion-playlist.spec.ts:103",
-        "tests/template-document-bank.spec.ts:96"
+        "tests/template-discussion-playlist.spec.ts:108",
+        "tests/template-document-bank.spec.ts:101"
       ]
     },
     "SlashMenu": {
@@ -513,7 +513,7 @@
       "evidence": [
         "tests/curated-richtext-slash.spec.ts:256",
         "tests/curated-richtext-slash.spec.ts:298",
-        "tests/template-document-bank.spec.ts:96"
+        "tests/template-document-bank.spec.ts:101"
       ]
     },
     "RichTextEditor": {
@@ -526,9 +526,9 @@
         "tests/curated-richtext-slash.spec.ts:323",
         "tests/curated-richtext-slash.spec.ts:51",
         "tests/curated-richtext-slash.spec.ts:94",
-        "tests/template-document-bank.spec.ts:96",
-        "tests/template-issue-chat.spec.ts:107",
-        "tests/template-issue-chat.spec.ts:185"
+        "tests/template-document-bank.spec.ts:101",
+        "tests/template-issue-chat.spec.ts:112",
+        "tests/template-issue-chat.spec.ts:190"
       ]
     },
     "FilterBar": {
@@ -547,7 +547,7 @@
       "since": "1.19.0",
       "evidence": [
         "tests/curated-filterbar-reactions.spec.ts:125",
-        "tests/template-discussion-playlist.spec.ts:167"
+        "tests/template-discussion-playlist.spec.ts:172"
       ]
     },
     "EmojiPicker": {
@@ -558,7 +558,7 @@
         "tests/curated-comments-emoji.spec.ts:137",
         "tests/curated-comments-emoji.spec.ts:21",
         "tests/curated-comments-emoji.spec.ts:76",
-        "tests/template-discussion-playlist.spec.ts:167"
+        "tests/template-discussion-playlist.spec.ts:172"
       ]
     },
     "CommentThread": {
@@ -569,9 +569,9 @@
         "tests/curated-comments-emoji.spec.ts:177",
         "tests/curated-comments-emoji.spec.ts:207",
         "tests/curated-comments-emoji.spec.ts:236",
-        "tests/template-discussion-playlist.spec.ts:103",
-        "tests/template-discussion-playlist.spec.ts:133",
-        "tests/template-issue-chat.spec.ts:107",
+        "tests/template-discussion-playlist.spec.ts:108",
+        "tests/template-discussion-playlist.spec.ts:138",
+        "tests/template-issue-chat.spec.ts:112",
         "tests/template-social.spec.ts:22"
       ]
     },
@@ -656,7 +656,7 @@
         "tests/curated-grid-property.spec.ts:264",
         "tests/curated-grid-property.spec.ts:305",
         "tests/curated-grid-property.spec.ts:371",
-        "tests/template-issue-chat.spec.ts:68"
+        "tests/template-issue-chat.spec.ts:73"
       ]
     },
     "DeliveryTracker": {
@@ -667,7 +667,7 @@
         "tests/curated-delivery-tracker.spec.ts:23",
         "tests/curated-delivery-tracker.spec.ts:62",
         "tests/curated-delivery-tracker.spec.ts:90",
-        "tests/template-document-bank.spec.ts:313"
+        "tests/template-document-bank.spec.ts:318"
       ]
     },
     "Ticket": {
@@ -728,8 +728,8 @@
         "tests/curated-week-guest.spec.ts:235",
         "tests/curated-week-guest.spec.ts:280",
         "tests/curated-week-guest.spec.ts:313",
-        "tests/template-week-sheet-deploy.spec.ts:114",
-        "tests/template-week-sheet-deploy.spec.ts:67"
+        "tests/template-week-sheet-deploy.spec.ts:119",
+        "tests/template-week-sheet-deploy.spec.ts:72"
       ]
     },
     "MiniPlayer": {
@@ -905,7 +905,7 @@
         "tests/direction-rtl.spec.ts:67",
         "tests/template-product-status.spec.ts:109",
         "tests/template-social.spec.ts:68",
-        "tests/template-week-sheet-deploy.spec.ts:315",
+        "tests/template-week-sheet-deploy.spec.ts:320",
         "tests/template-work.spec.ts:21"
       ]
     },
@@ -987,7 +987,7 @@
         "tests/curated-reference-range.spec.ts:19",
         "tests/curated-stack.spec.ts:73",
         "tests/curated-ticket.spec.ts:22",
-        "tests/template-issue-chat.spec.ts:152",
+        "tests/template-issue-chat.spec.ts:157",
         "tests/template-travel.spec.ts:61"
       ]
     },
@@ -1002,7 +1002,7 @@
       "state": "estavel",
       "since": "1.20.0",
       "evidence": [
-        "tests/template-week-sheet-deploy.spec.ts:274"
+        "tests/template-week-sheet-deploy.spec.ts:279"
       ]
     },
     "Callout": {
@@ -1644,16 +1644,16 @@
       "state": "estavel",
       "since": "1.20.0",
       "evidence": [
-        "tests/template-issue-chat.spec.ts:152",
-        "tests/template-issue-chat.spec.ts:185",
-        "tests/template-issue-chat.spec.ts:210"
+        "tests/template-issue-chat.spec.ts:157",
+        "tests/template-issue-chat.spec.ts:190",
+        "tests/template-issue-chat.spec.ts:215"
       ]
     },
     "MessageScroller": {
       "state": "estavel",
       "since": "1.20.0",
       "evidence": [
-        "tests/template-issue-chat.spec.ts:152"
+        "tests/template-issue-chat.spec.ts:157"
       ]
     },
     "NavigationMenu": {

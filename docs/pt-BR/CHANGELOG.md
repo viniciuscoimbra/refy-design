@@ -6,7 +6,23 @@ Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o 
 
 ## [Não publicado][Unreleased]
 
+## [1.44.3] - 2026-12-29
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
+
+A 1.44.2 não chegou ao npm: dois testes de template reprovaram no CI público e passavam aqui. A 1.44.3 leva tudo da 1.44.2 e roda no CI público antes da tag.
+
+### Corrigido
+
+- A prévia de um template carrega só o template mostrado. Antes carregava os 93 para mostrar um, 250 arquivos por prévia, e numa máquina mais lenta esses arquivos esperavam na fila mais de 15 s.
+- O teste de geometria dos componentes abre uma família por vez. Com todas abertas juntas, a demo do Avatar esperava outras 195 e levava mais de 35 s numa máquina mais lenta.
+- O teste do template de treino para o relógio entre os passos: com ele andando, uma máquina mais lenta somava um segundo ao resumo da corrida.
+- O teste da fonte dos títulos espera o tema antes de medir e, quando uma prévia não carrega, diz o que a página ainda esperava.
+- O CI público roda também nas branches candidato/v*: a versão roda lá inteira antes de o main andar e de a tag sair.
+
 ## [1.44.2] - 2026-12-29
+
+Não publicada no npm; o conteúdo sai na 1.44.3.
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
 
@@ -19,6 +35,8 @@ A 1.44.0 e a 1.44.1 não chegaram ao npm: no CI público, um teste do site esper
 
 ## [1.44.1] - 2026-12-29
 
+Não publicada no npm; o conteúdo sai na 1.44.3.
+
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
 
 A 1.44.0 não chegou ao npm: a rodada do Chromium no CI público passou do limite de 30 minutos do job. A 1.44.1 leva tudo o que estava na 1.44.0.
@@ -29,6 +47,8 @@ A 1.44.0 não chegou ao npm: a rodada do Chromium no CI público passou do limit
 - O AppShell escolhe celular ou computador antes de pintar. A 375 px aparecia um quadro com o menu lateral, e a página rolava para o lado.
 
 ## [1.44.0] - 2026-12-28
+
+Não publicada no npm; o conteúdo sai na 1.44.3.
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
 

@@ -6,4 +6,4 @@ import { loadLocaleText } from "../src/pages/RefySitePage/i18n";
 document.documentElement.dataset.locale = siteLocale;
 // O template roda depois que os textos do idioma chegam (ver main.tsx).
 registerLocaleChunks();
-loadLocaleText(siteLocale).then(() => import("../src/stories/BlockFrame"));
+loadLocaleText(siteLocale).then(() => import("../src/stories/siteBlockFrame"));

@@ -243,6 +243,12 @@ for (const template of templateSources) {
   const meta = catalog.templates.find((t) => t.id === template.id);
   output.set(`ai/templates/${template.id}.json`, JSON.stringify({ id: template.id, title: meta.title, description: meta.description, families: meta.families, url: meta.url, files: template.files }, null, 2) + "\n");
 }
+// Nome e props de cada template para o iframe da prévia (src/stories/BlockFrame.tsx), que não pode
+// importar o registro: ele leva as 93 telas, e cada prévia pedia 250 arquivos para mostrar uma só.
+output.set(
+  "src/pages/PlaygroundPage/blockPreviews.json",
+  JSON.stringify(Object.fromEntries(templateSources.map((template) => [template.id, template.preview])), null, 2) + "\n",
+);
 if (process.argv.includes("--check")) {
   for (const [file, value] of output)
     assert(

@@ -43,7 +43,12 @@ async function axeViolations(frame: Frame) {
 
 /** Rolagem lateral da página e textos cortados com reticências (fora os de leitor de tela, de 1 px). */
 async function phoneProblems(frame: FrameLocator) {
-  return frame.locator("html").evaluate((html) => {
+  // Dois quadros antes de ler: a largura nova do iframe só troca o AppShell para o celular no
+  // ResizeObserver, na etapa de renderização seguinte. Lido antes dela, o layout ainda é o do computador,
+  // um estado que nunca vai para a tela (bank-01 dava 62 px de rolagem lateral no CI). Com um quadro só,
+  // o rAF roda antes do layout e do observador, e a leitura ainda pode cair antes da troca.
+  return frame.locator("html").evaluate(async (html) => {
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     const cut = [...html.querySelectorAll<HTMLElement>("body *")]
       .filter((el) => {
         const style = getComputedStyle(el);

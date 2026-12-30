@@ -9,9 +9,12 @@ import styles from '../pages/PlaygroundPage/Workbench.module.css';
 // The catalog keeps its level ids in Portuguese (the site translates them); the labels here stay in English.
 const levelOptions: [string, string][] = [['all', 'All'], ['Átomos', 'Atoms'], ['Moléculas', 'Molecules'], ['Organismos', 'Organisms']];
 
-export function ComponentMatrix() {
+// `families` (ids separados por espaço) abre a matriz só com essas famílias. Quem confere algumas peças
+// não precisa das outras: abertos juntos, os exemplos de um nível inteiro entram na fila de rede antes.
+export function ComponentMatrix({ families }: { families?: string }) {
   const [level,setLevel] = useState('Moléculas'), [query,setQuery] = useState('');
-  const items = componentCatalog.filter(item => (level === 'all' || item.level === level) && `${item.label} ${componentAreas[item.area]}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+  const only = families?.split(' ').filter(Boolean);
+  const items = only?.length ? componentCatalog.filter(item => only.includes(item.id)) : componentCatalog.filter(item => (level === 'all' || item.level === level) && `${item.label} ${componentAreas[item.area]}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
   return <main className={styles.gallery} aria-label="Component regression matrix">
     <Input label="Search component" value={query} onChange={event => setQuery(event.target.value)} />
     <Segmented label="Atomic Design level" value={level} onChange={setLevel} options={levelOptions.map(([value,name])=>({value,label:`${name} (${value === 'all' ? componentCatalog.length : componentCatalog.filter(entry=>entry.level === value).length})`}))}/>

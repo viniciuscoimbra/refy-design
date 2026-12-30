@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, type Request } from "@playwright/test";
 
 // Trocar o tema troca a interface inteira, e isso inclui a fonte dos títulos. Em 28/12, os temas de
 // segmento mostraram dezenas de h1/h2 de template presos à fonte do corpo. O Terracota tem serifa no
@@ -15,6 +15,15 @@ async function templateIds(page: Page) {
 test("todo título visível de template (h1, h2) usa a fonte de título do tema", async ({ page }) => {
   test.setTimeout(240000);
   await page.setViewportSize({ width: 1280, height: 900 });
+  // Se uma prévia não montar, o erro diz o que a página ainda esperava: no CI público uma prévia ficou
+  // em branco 15 s (login-01 num run, article-01 no outro) e nada aqui ou no Docker reproduziu.
+  const pending = new Map<Request, number>();
+  const events: string[] = [];
+  page.on("request", (r) => pending.set(r, Date.now()));
+  page.on("requestfinished", (r) => pending.delete(r));
+  page.on("requestfailed", (r) => { pending.delete(r); events.push(`falhou ${r.url()} ${r.failure()?.errorText}`); });
+  page.on("pageerror", (e) => events.push(`erro ${e.message.slice(0, 200)}`));
+  page.on("console", (m) => { if (m.type() === "error") events.push(`console ${m.text().slice(0, 200)}`); });
   await page.goto(base);
   const root = page.getByTestId("playground");
   const ids = await templateIds(page);
@@ -25,7 +34,21 @@ test("todo título visível de template (h1, h2) usa a fonte de título do tema"
     const block = root.getByRole("region", { name: `Template: ${id}`, exact: true });
     await block.scrollIntoViewIfNeeded();
     const scope = block.locator("iframe").contentFrame().locator("[data-refy-scope]");
-    await expect(scope).toHaveAttribute("data-theme", "light", { timeout: 15000 });
+    await expect(scope).toHaveAttribute("data-theme", "light", { timeout: 15000 }).catch(async (error) => {
+      const now = Date.now();
+      const open = [...pending].map(([r, at]) => `${now - at} ms ${r.url()}`);
+      const frame = await block.locator("iframe").evaluate((el: HTMLIFrameElement) => ({
+        src: el.src,
+        ready: el.contentDocument?.readyState,
+        root: el.contentDocument?.getElementById("root")?.innerHTML.length,
+        loaded: el.contentWindow?.performance.getEntriesByType("resource").map((entry) => `${Math.round(entry.duration)} ms ${entry.name.split("/").pop()}`).slice(-15),
+      })).catch((reason) => String(reason));
+      console.log(`prévia ${id} não montou\nesperando: ${JSON.stringify(open)}\nquadro: ${JSON.stringify(frame)}\neventos: ${JSON.stringify(events.slice(-15))}`);
+      throw error;
+    });
+    // O escopo nasce claro e escondido, antes do tema chegar; com ele escondido, o filtro abaixo tirava
+    // todo título da conta e o template passava sem nada medido. Visível quer dizer: o Terracota chegou.
+    await expect(scope).toBeVisible();
     await scope.evaluate(() => document.fonts.ready);
     const found = await scope.evaluate((el) => {
       const probe = document.createElement("span");

@@ -6,7 +6,23 @@ Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue 
 
 ## [No publicado][Unreleased]
 
+## [1.44.3] - 2026-12-29
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
+
+La 1.44.2 no llegó a npm: dos pruebas de plantilla fallaron en el CI público y pasaban aquí. La 1.44.3 lleva todo lo de la 1.44.2 y corre en el CI público antes de la etiqueta.
+
+### Corregido
+
+- La vista previa de una plantilla carga solo la plantilla que muestra. Antes cargaba las 93 para mostrar una, 250 archivos por vista previa, y en una máquina más lenta esos archivos esperaban en cola más de 15 s.
+- La prueba de geometría de los componentes abre una familia a la vez. Con todas abiertas juntas, la demo de Avatar esperaba otras 195 y tardaba más de 35 s en una máquina más lenta.
+- La prueba de la plantilla de entrenamiento detiene el reloj entre los pasos: con él en marcha, una máquina más lenta sumaba un segundo al resumen de la carrera.
+- La prueba de la fuente de los títulos espera el tema antes de medir y, cuando una vista previa no carga, dice qué seguía esperando la página.
+- El CI público también corre en las ramas candidato/v*: la versión corre allí entera antes de que avance main y salga la etiqueta.
+
 ## [1.44.2] - 2026-12-29
+
+No publicada en npm; el contenido sale en la 1.44.3.
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
 
@@ -19,6 +35,8 @@ La 1.44.0 y la 1.44.1 no llegaron a npm: en el CI público, una prueba del sitio
 
 ## [1.44.1] - 2026-12-29
 
+No publicada en npm; el contenido sale en la 1.44.3.
+
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
 
 La 1.44.0 no llegó a npm: la tanda de Chromium en el CI público pasó el límite de 30 minutos del job. La 1.44.1 lleva todo lo que tenía la 1.44.0.
@@ -29,6 +47,8 @@ La 1.44.0 no llegó a npm: la tanda de Chromium en el CI público pasó el lími
 - AppShell elige teléfono o computadora antes de pintar. A 375 px aparecía un cuadro con el menú lateral, y la página se desplazaba hacia el lado.
 
 ## [1.44.0] - 2026-12-28
+
+No publicada en npm; el contenido sale en la 1.44.3.
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
 

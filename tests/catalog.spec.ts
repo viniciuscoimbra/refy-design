@@ -92,13 +92,19 @@ test('geometria alcança avatar, campos, paginação, calendário, cards e timel
   const scope = page.getByTestId('playground');
   const selectors = ['[data-component="Avatar"] [class*="avatar"]', '[data-component="Input"] input', '[data-component="Pagination"] button', '[data-component="Calendar"] [role="gridcell"] span', '[data-component="EventTimeline"] [class*="marker"]', '[data-component="WorkspaceSwitcher"] button', '[data-component="Card"] [class*="card"]'];
   for (const mode of ['light', 'dark']) {
-    await page.goto(`${url}&globals=theme:refy-site;mode:${mode}`);
-    await scope.getByRole('radio', { name: `All (${componentCatalog.length})`, exact: true }).click();
-    // Só as famílias medidas aqui: a geometria não depende das outras.
-    for (const selector of selectors) await expect(scope.locator(selector.split(' ')[0] + ' [data-demo-ready]').first()).toBeAttached();
+    // A matriz abre só com as famílias medidas. Aberta no nível inteiro, os outros exemplos entravam
+    // na fila de rede antes do Avatar, o primeiro medido: com a carga do CI, passava de 5 s.
+    const families = selectors.map(selector => selector.match(/data-component="(\w+)"/)![1]);
+    await page.goto(`${url}&globals=theme:refy-site;mode:${mode}&args=families:${families.join('+')}`);
+    // A página abrir é uma espera de ação, como o clique de antes; os 5 s ficam para cada exemplo.
+    await scope.getByLabel('Search component').waitFor();
     // Nenhum tema de fábrica zera o raio: o teste zera os tokens e confere que cada peça obedece.
     await page.addStyleTag({ content: '[data-refy-scope] { --radius-xs: 0px; --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px; --radius-xl: 0px; --radius-default: 0px; --radius-pill: 0px; --radius-full-token: 0px; --radius-lg-token: 0px; --radius-xl-token: 0px; }' });
-    for (const selector of selectors) await expect(scope.locator(selector).first()).toHaveCSS('border-top-left-radius', '0px');
+    await expect(scope.getByTestId('component-demo')).toHaveCount(families.length);
+    for (const [index, selector] of selectors.entries()) {
+      await expect(scope.locator(`[data-component="${families[index]}"] [data-demo-ready]`).first(), families[index]).toBeAttached();
+      await expect(scope.locator(selector).first(), families[index]).toHaveCSS('border-top-left-radius', '0px');
+    }
   }
 });
 

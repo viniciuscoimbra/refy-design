@@ -9,14 +9,16 @@ const meta = {
   parameters: { refyFullPage: true },
 } satisfies Meta;
 export default meta;
-export const Matriz: StoryObj = {
-  render: function Matrix() {
+export const Matriz: StoryObj<{ families: string }> = {
+  // &args=families:Avatar+Input abre só essas famílias.
+  args: { families: "" },
+  render: function Matrix({ families }) {
     const [config, update] = useThemeConfiguration();
     return (
       <PlaygroundPage
         config={config}
         onChange={update}
-        componentPreview={<ComponentMatrix />}
+        componentPreview={<ComponentMatrix families={families || undefined} />}
       />
     );
   },
