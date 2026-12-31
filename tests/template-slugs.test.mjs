@@ -16,7 +16,7 @@ test("todo template tem slug, termo e descrição de busca nos três idiomas, se
 
 test("o slug é o termo de busca, não o id", () => {
   assert.deepEqual(slugs["feed-01"], { pt: "feed-de-fotos", en: "photo-feed", es: "feed-de-fotos" });
-  assert.deepEqual(slugs["doctor-search-01"], { pt: "buscar-medico", en: "find-a-doctor", es: "buscar-medico" });
+  assert.deepEqual(slugs["doctor-search-01"], { pt: "busca-de-medico", en: "doctor-search", es: "busqueda-de-medico" });
   assert.deepEqual(slugs["checkout-01"], { pt: "checkout", en: "checkout", es: "checkout" });
   // Variante ganha qualificador descritivo, nunca número.
   assert.notEqual(slugs["login-01"].pt, slugs["login-02"].pt);
@@ -58,4 +58,16 @@ test("toda coleção tem slug nos três idiomas, e o seo-check recusa o endereç
   // Vizinho que passa: o endereço com o slug do idioma.
   assert.ok(!collectionRouteWithId("/componentes/colecoes/financeiro-e-pagamentos", collectionIds));
   assert.ok(!collectionRouteWithId("/es/componentes/colecciones/finanzas-y-pagos", collectionIds));
+});
+
+test("tela nova sem slug ou sem indústria reprova com o motivo; slug solto igual ao de uma indústria também", async () => {
+  const { checkTemplateHierarchy, readLegacyTemplateSlugs, readTemplateIndustries } = await import("../scripts/template-slugs-check.mjs");
+  const industries = readTemplateIndustries();
+  const legacy = readLegacyTemplateSlugs();
+  assert.deepEqual(checkTemplateHierarchy({ slugs, ids, industries, legacy }), []);
+  const problems = checkTemplateHierarchy({ slugs, ids: [...ids, "future-01"], industries, legacy });
+  assert.ok(problems.includes("future-01: sem slug em templateSlugs.json, e sem slug a tela não tem endereço /templates/<indústria>/<tela>"));
+  assert.ok(problems.some((p) => p.startsWith("future-01: sem indústria em templateIndustries.json")));
+  const clash = checkTemplateHierarchy({ slugs: { ...slugs, "feed-01": { ...slugs["feed-01"], pt: "viagem" } }, ids, industries, legacy });
+  assert.ok(clash.some((p) => p.startsWith('feed-01: slug pt "viagem" é o slug de uma indústria')));
 });

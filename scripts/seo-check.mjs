@@ -4,9 +4,11 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { INDEXNOW_KEY, SITE } from "./seo-config.mjs";
-import { checkCollectionSlugs, checkTemplateSlugs, collectionRouteWithId, readCollectionIds, readCollectionSlugs, readTemplateIds, readTemplateSeo, readTemplateSlugs } from "./template-slugs-check.mjs";
+import { checkCollectionSlugs, checkTemplateHierarchy, checkTemplateSlugs, collectionRouteWithId, readLegacyTemplateSlugs, readTemplateIndustries, readCollectionIds, readCollectionSlugs, readTemplateIds, readTemplateSeo, readTemplateSlugs } from "./template-slugs-check.mjs";
 import { checkHiddenTemplates, checkTemplateIndustries, checkLinkGraph } from "./site-links-check.mjs";
 import { checkTemplateIndex } from "./template-index.mjs";
+import { checkTrails } from "./site-trail-check.mjs";
+import { checkSplatRules } from "./redirect-rules.mjs";
 
 const out = resolve(process.argv[2] ?? "dist-site");
 const LANG = { "": "pt-BR", en: "en", es: "es" };
@@ -27,7 +29,7 @@ const templateIds = readTemplateIds();
 const idSet = new Set(templateIds);
 const collectionIds = readCollectionIds();
 // Página de template e ficha de componente: endereço do item, fora a lista e as coleções.
-const isTemplatePage = (route) => /^(?:\/(?:en|es))?\/(?:templates|plantillas)\/[^/]+$/.test(route);
+const isTemplatePage = (route) => /^(?:\/(?:en|es))?\/(?:templates|plantillas)\/[^/]+\/[^/]+$/.test(route);
 const isFamilyPage = (route) => /^(?:\/(?:en|es))?\/(?:componentes|components)\/[^/]+$/.test(route);
 const titles = new Map();
 const attr = (html, re) => re.exec(html)?.[1];
@@ -57,17 +59,6 @@ for (const path of files) {
   const own = [];
   for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) { const to = href.replace(/\/+$/, "") || "/"; links.push([file, to]); own.push(to); }
   outgoing.set(route, own);
-  // Trilha em forma única: Templates / Categorias / Indústria / Tela no template e Templates / Categorias /
-  // Indústria na página da indústria, no HTML estático e no BreadcrumbList.
-  const industryPage = /\/(?:categorias|categories)\/[^/]+$/.test(route);
-  if ((isTemplatePage(route) && !/\/(?:categorias|categories)(?:\/|$)/.test(route)) || industryPage) {
-    const nav = /<nav aria-label="(?:Trilha|Breadcrumb|Ruta)"><ol>([\s\S]*?)<\/ol><\/nav>/.exec(html)?.[1] ?? "";
-    const steps = [...nav.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
-    const levels = industryPage ? 3 : 4;
-    if (steps.length !== levels - 1 || !/\/(?:templates|plantillas)$/.test(steps[0]) || !/\/(?:categorias|categories)$/.test(steps[1]) || (!industryPage && !/\/(?:categorias|categories)\/[^/]+$/.test(steps[2]))) fail(file, industryPage ? "trilha fora da forma Templates / Categorias / Indústria no HTML estático" : "trilha fora da forma Templates / Categorias / Indústria / Tela no HTML estático");
-    const crumbs = /"@type":"BreadcrumbList","itemListElement":(\[[\s\S]*?\])\}/.exec(html)?.[1];
-    if (!crumbs || (crumbs.match(/"ListItem"/g) ?? []).length !== levels) fail(file, `BreadcrumbList sem os ${levels} níveis da trilha`);
-  }
   if (!description) fail(file, "sem meta description");
   else if (description.length < 25) fail(file, `descrição com ${description.length} caracteres: ${description}`);
   else if (description.length < 50 || description.length > 200) warn(file, `descrição com ${description.length} caracteres (o Google mostra de 50 a ~160)`);
@@ -109,11 +100,10 @@ if (redirectLines.length - dynamicRules > 2000) fail("_redirects", `${redirectLi
 if (dynamicRules > 100) fail("_redirects", `${dynamicRules} regras dinâmicas; o Cloudflare Pages lê só 100`);
 const redirectFrom = new Map(redirectLines.filter(([from]) => !from.includes("*")).map(([from, to]) => [from, to]));
 const exists = (to) => (to.endsWith(".md") ? existsSync(join(out, to)) : pages.has(SITE + to));
+// Regra com :splat só na forma A/* B/:splat, depois das linhas fixas, e sem corrente possível (redirect-rules.mjs).
+for (const problem of checkSplatRules(redirectLines, new Set([...pages.keys()].map((url) => url.slice(SITE.length) || "/")))) fail("_redirects", problem);
 for (const [from, to] of redirectLines) {
-  if (to.includes(":splat")) {
-    fail("_redirects", `${from} vai para ${to}: o destino com :splat não é conferível e pode virar corrente; gere uma linha por endereço`);
-    continue;
-  }
+  if (to.includes(":splat")) continue;
   if (!exists(to)) fail("_redirects", `${from} vai para ${to}, que não existe no build`);
   if (redirectFrom.has(to)) fail("_redirects", `corrente: ${from} → ${to} → ${redirectFrom.get(to)}; aponte direto para o destino final`);
   if (from.includes("*")) continue;
@@ -133,13 +123,18 @@ for (const problem of checkHiddenTemplates({ slugs: readTemplateSlugs(), redirec
 for (const problem of checkTemplateIndex()) fail("templateIndex.json", problem);
 // O mapa de endereços dos templates: slug nos três idiomas, sem colisão, sem número e na língua de cada idioma.
 for (const problem of checkTemplateSlugs(readTemplateSlugs(), templateIds, readTemplateSeo())) fail("templateSlugs.json", problem);
+// Tela com slug e indústria (o endereço é /templates/<indústria>/<tela>), sem o slug de indústria no endereço solto.
+for (const problem of checkTemplateHierarchy({ slugs: readTemplateSlugs(), ids: templateIds, industries: readTemplateIndustries(), legacy: readLegacyTemplateSlugs() })) fail("templateIndustries.json", problem);
 // O mapa de endereços das coleções, com as mesmas regras, e nenhum link interno para o endereço com o id.
 for (const problem of checkCollectionSlugs(readCollectionSlugs(), collectionIds)) fail("collectionSlugs.json", problem);
 for (const [file, href] of links) if (collectionRouteWithId(href, collectionIds)) fail(file, `link interno para coleção pelo id: ${href}`);
+// Trilha visível, BreadcrumbList, endereço, nome e <h1> contam a mesma hierarquia (site-trail-check.mjs).
+const trails = checkTrails(out);
+for (const problem of trails.problems) fail("trilha", problem);
 
 if (warnings.length) console.warn(`seo-check: ${warnings.length} aviso(s), sem reprovar\n${warnings.join("\n")}`);
 if (errors.length) {
   console.error(`seo-check: ${errors.length} problema(s)\n${errors.slice(0, 50).join("\n")}`);
   process.exit(1);
 }
-console.log(`seo-check: ${pages.size} páginas indexáveis, ${listed.size} no sitemap, ${redirectLines.length} redirecionamentos com destino, hreflang recíproco, JSON-LD válido`);
+console.log(`seo-check: ${pages.size} páginas indexáveis, ${listed.size} no sitemap, ${redirectLines.length} redirecionamentos com destino, hreflang recíproco, JSON-LD válido, ${trails.pages} trilhas iguais ao endereço`);

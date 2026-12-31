@@ -102,6 +102,12 @@
           "required": false
         },
         {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Page of the group itself (an index of its items): the title becomes a link, marked active when it matches `activeHref`."
+        },
+        {
           "name": "items",
           "type": "SettingsSubnavItem[]",
           "required": true

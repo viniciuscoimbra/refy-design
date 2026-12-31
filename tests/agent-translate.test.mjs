@@ -49,7 +49,7 @@ test("o catálogo da IA traz os templates do site, com famílias e arquivos", ()
   assert.ok(catalog.templates.length >= 40, `${catalog.templates.length} templates`);
   const pix = catalog.templates.find((t) => t.id === "pix-01");
   assert.ok(pix.families.includes("MaskedValue"));
-  assert.equal(pix.locales.pt.title, "Pix");
+  assert.equal(pix.locales.pt.title, "Transferência Pix");
   const document = JSON.parse(readFileSync(`ai/${pix.document}`, "utf8"));
   assert.ok(document.files["PixBlock.tsx"].includes("@refy-design/web"));
   assert.ok(!document.files["PixBlock.tsx"].includes("../index"));

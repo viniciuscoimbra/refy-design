@@ -254,6 +254,12 @@
             "required": false
           },
           {
+            "name": "href",
+            "type": "string",
+            "required": false,
+            "description": "Destination: the item renders as a link (`<a role=\"menuitem\">`), so it opens in a new tab and shows the address. With `onSelect` too, a plain click calls `onSelect` instead of loading the page (SPA); a click with Ctrl, ⌘, Shift or the middle button stays with the browser."
+          },
+          {
             "name": "onSelect",
             "type": "() => void",
             "required": false

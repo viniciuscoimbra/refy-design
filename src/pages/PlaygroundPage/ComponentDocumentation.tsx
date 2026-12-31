@@ -176,12 +176,15 @@ export function ComponentDocumentation({
   onCustomize,
   onSelect,
   footer,
+  trail,
 }: {
   id: string;
   onCustomize?: () => void;
   onSelect?: (id: string) => void;
   /** Fim da ficha no site (as telas que usam o componente); o Playground não passa. */
   footer?: ReactNode;
+  /** Trilha do site até a ficha, com o nome dela; no lugar do rótulo acima do título. */
+  trail?: (label: string, eyebrow: string) => ReactNode;
 }) {
   const [loadedDoc, setDoc] = useState<ComponentDocument | undefined>(() =>
     cache.get(id),
@@ -284,7 +287,7 @@ export function ComponentDocumentation({
         aria-label={`${tr("Documentação de")} ${entry.label}`}
       >
         <header className={styles.docHeader}>
-          <span className={styles.eyebrow}>{tr("Componentes")} / {tr(entry.level)}</span>
+          {trail ? trail(entry.label, `${tr("Componentes")} / ${tr(entry.level)}`) : <span className={styles.eyebrow}>{tr("Componentes")} / {tr(entry.level)}</span>}
           <h1>{entry.label}</h1>
           <p>{tr(doc.description)}</p>
           <div className={styles.docMeta}>

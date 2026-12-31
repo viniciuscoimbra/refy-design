@@ -12,7 +12,7 @@ export interface Entry {
   id: string; block: string; mode: Mode; cut: [number, number]; segment: Words; text: Words;
   /** Outras telas do mesmo ramo, mostradas na página do tema já vestidas com ele. */
   screens: string[];
-  /** A indústria em /templates/categorias/<slug>, com o slug de cada idioma (o endereço é da arquitetura do site). */
+  /** A indústria em /templates/<slug>, com o slug de cada idioma (o endereço é da arquitetura do site). */
   industry: Words;
 }
 
@@ -57,4 +57,4 @@ export const entries: Entry[] = galleryIds.map((id) => ({ id, ...byId[id] }));
 export const entryBySlug = (slug: string | undefined) => entries.find((entry) => themeSlug(entry.id) === slug);
 /** Endereço da página da indústria do tema, no idioma de quem lê. */
 export const industryHref = (entry: Entry, locale: Locale) =>
-  ({ pt: "/templates/categorias/", en: "/en/templates/categories/", es: "/es/plantillas/categorias/" })[locale] + entry.industry[locale];
+  ({ pt: "/templates/", en: "/en/templates/", es: "/es/plantillas/" })[locale] + entry.industry[locale];

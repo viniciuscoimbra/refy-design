@@ -24,6 +24,8 @@ export interface BreadcrumbProps {
   separator?: ReactNode;
   /** From this count on, the middle becomes a Menu. Default 5. */
   collapseAfter?: number;
+  /** What happens when the trail does not fit its width. `"collapse"` (default) moves the middle levels into the "…" menu. `"wrap"` keeps every level in view and clickable, breaking onto a new line; only `collapseAfter` still collapses. Use `"wrap"` where the parent level is part of what the page says, as in site navigation. */
+  fit?: "collapse" | "wrap";
   className?: string;
 }
 
@@ -89,11 +91,12 @@ const sameShown = (a: Narrow | null, b: Narrow | null) => (a === null || b === n
  * (`aria-current="page"`, em ink-1). `<nav aria-label="Trilha de navegação">`
  * com lista ordenada semântica. Quando a trilha não cabe na largura (celular), os níveis do
  * meio vão para o menu "…", o primeiro fica se couber e o atual aparece inteiro, quebrando
- * linha. A decisão é por medida, antes da pintura; quando tudo cabe, nada muda.
+ * linha. A decisão é por medida, antes da pintura; quando tudo cabe, nada muda. Com
+ * `fit="wrap"` nenhum nível some: a trilha quebra linha e cada nível anterior segue link.
  *
  *   <Breadcrumb items={[{ label: "Projetos", href: "/p" }, { label: "refy.com.br" }]} />
  */
-export function Breadcrumb({ items, root, separator = "/", collapseAfter = 5, className }: BreadcrumbProps) {
+export function Breadcrumb({ items, root, separator = "/", collapseAfter = 5, fit: fitMode = "collapse", className }: BreadcrumbProps) {
   const m = useComponentMessages("breadcrumb", enMessages.breadcrumb);
   const [menuOpen, setMenuOpen] = useState(false);
   const uid = useId().replace(/:/g, "");
@@ -103,12 +106,13 @@ export function Breadcrumb({ items, root, separator = "/", collapseAfter = 5, cl
   // Sobe quando é preciso medir de novo (fonte carregada, trilha que estava escondida e apareceu).
   const [generation, setGeneration] = useState(0);
   const n = items.length;
+  const wrap = fitMode === "wrap";
   const key = [
     ...items.map((item, index) => (typeof item.label === "string" || typeof item.label === "number" ? String(item.label) : `\u0001${index}`)),
     n, collapseAfter, root ? 1 : 0, typeof separator === "string" ? separator : "\u0002", generation,
   ].join("\u0000");
   const [fit, setFit] = useState<{ key: string; narrow: Narrow | null } | null>(null);
-  const narrow = fit && fit.key === key ? fit.narrow : null;
+  const narrow = !wrap && fit && fit.key === key ? fit.narrow : null;
   const fitRef = useRef(fit);
   fitRef.current = fit;
 
@@ -118,7 +122,7 @@ export function Breadcrumb({ items, root, separator = "/", collapseAfter = 5, cl
 
   // Mede a trilha inteira antes da pintura, uma vez por conteúdo: quem vê a tela não vê o pulo.
   useLayoutEffect(() => {
-    if (fit && fit.key === key) return;
+    if (wrap || (fit && fit.key === key)) return;
     const nav = navRef.current;
     const list = listRef.current;
     if (!nav || !list) return;
@@ -157,7 +161,7 @@ export function Breadcrumb({ items, root, separator = "/", collapseAfter = 5, cl
   // cresce sozinha; quando o pai cresce, mede de novo no quadro seguinte (antes da pintura dele).
   useEffect(() => {
     const nav = navRef.current;
-    if (!nav || typeof ResizeObserver === "undefined") return;
+    if (wrap || !nav || typeof ResizeObserver === "undefined") return;
     const parent = nav.parentElement;
     let frame = 0;
     let parentWidth = parent?.clientWidth ?? 0;
@@ -192,14 +196,35 @@ export function Breadcrumb({ items, root, separator = "/", collapseAfter = 5, cl
       observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [n]);
+  }, [n, wrap]);
+
+  // Medir de novo monta a trilha inteira por um instante e troca o "…" e os níveis: quem estava com o
+  // foco num deles (teclado, leitor de tela) caía no body. Guarda qual era e devolve depois da medida.
+  const pendingFocus = useRef<{ more: boolean; text: string } | null>(null);
+  useLayoutEffect(() => {
+    const want = pendingFocus.current;
+    const nav = navRef.current;
+    if (!want || !nav || !fit || fit.key !== key) return;
+    pendingFocus.current = null;
+    if (nav.contains(document.activeElement)) return;
+    const target = want.more
+      ? nav.querySelector<HTMLElement>(`.${styles.collapsed}`)
+      : Array.from(nav.querySelectorAll<HTMLElement>("a, button")).find((el) => el.textContent === want.text) ?? nav.querySelector<HTMLElement>(`.${styles.collapsed}`);
+    target?.focus({ preventScroll: true });
+  });
 
   // Fonte que carrega depois muda as larguras: mede de novo.
   useEffect(() => {
     const set = typeof document === "undefined" ? undefined : document.fonts;
     if (!set) return;
     let alive = true;
-    const bump = () => { if (alive) setGeneration((value) => value + 1); };
+    const bump = () => {
+      if (!alive) return;
+      const nav = navRef.current;
+      const active = typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null);
+      if (nav && active && nav.contains(active)) pendingFocus.current = { more: active.classList.contains(styles.collapsed), text: active.textContent ?? "" };
+      setGeneration((value) => value + 1);
+    };
     set.ready.then(bump, () => undefined);
     set.addEventListener?.("loadingdone", bump);
     return () => { alive = false; set.removeEventListener?.("loadingdone", bump); };
@@ -227,7 +252,14 @@ export function Breadcrumb({ items, root, separator = "/", collapseAfter = 5, cl
     <Menu
       open={menuOpen}
       onOpenChange={setMenuOpen}
-      entries={entries.map((entry, hiddenIndex) => ({ id: `${uid}-${offset + hiddenIndex}`, label: entry.label, onSelect: () => navigate(entry) }))}
+      ariaLabel={m.hiddenMenu}
+      entries={entries.map((entry, hiddenIndex) => ({
+        id: `${uid}-${offset + hiddenIndex}`,
+        label: entry.label,
+        // Com href o nível continua link no menu: abre em outra aba e mostra o endereço.
+        href: entry.href,
+        onSelect: entry.href ? entry.onClick : () => navigate(entry),
+      }))}
     >
       <button type="button" className={styles.collapsed} aria-label={m.hiddenLevels(entries.length)} aria-expanded={menuOpen} aria-haspopup="menu" onClick={() => setMenuOpen((open) => !open)}>
         <i /><i /><i />
@@ -267,7 +299,7 @@ export function Breadcrumb({ items, root, separator = "/", collapseAfter = 5, cl
   }
 
   return (
-    <nav ref={navRef} aria-label={m.label} className={cn(styles.breadcrumb, className)}>
+    <nav ref={navRef} aria-label={m.label} className={cn(styles.breadcrumb, wrap && styles.fitWrap, className)}>
       <ol ref={listRef} className={styles.list}>
         {rootCell}
         {visible.map((item, i) => {

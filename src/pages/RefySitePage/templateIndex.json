@@ -2,9 +2,9 @@
   "templates": {
     "playlist-01": {
       "title": {
-        "pt": "Playlist",
-        "en": "Playlist",
-        "es": "Playlist"
+        "pt": "Playlist de música",
+        "en": "Music playlist",
+        "es": "Lista de reproducción"
       },
       "families": [
         "SortableList",
@@ -17,9 +17,9 @@
     },
     "swipe-01": {
       "title": {
-        "pt": "Escolha por cartões",
-        "en": "Pick by cards",
-        "es": "Elección por tarjetas"
+        "pt": "Cartões deslizáveis",
+        "en": "Swipe cards",
+        "es": "Tarjetas deslizables"
       },
       "families": [
         "SwipeDeck",
@@ -31,9 +31,9 @@
     },
     "area-01": {
       "title": {
-        "pt": "Busca por região",
-        "en": "Search by area",
-        "es": "Búsqueda por zona"
+        "pt": "Busca de imóveis no mapa",
+        "en": "Map property search",
+        "es": "Búsqueda de inmuebles en mapa"
       },
       "families": [
         "GeoAreaPicker",
@@ -45,9 +45,9 @@
     },
     "route-01": {
       "title": {
-        "pt": "Roteiro de visitas",
-        "en": "Visit route",
-        "es": "Ruta de visitas"
+        "pt": "Roteiro de visitas no mapa",
+        "en": "Visit route map",
+        "es": "Ruta de visitas en mapa"
       },
       "families": [
         "Charts",
@@ -79,7 +79,7 @@
       "title": {
         "pt": "Caixa de atendimento",
         "en": "Support inbox",
-        "es": "Bandeja de atención"
+        "es": "Bandeja de atención al cliente"
       },
       "families": [
         "Item",
@@ -110,9 +110,9 @@
     },
     "store-01": {
       "title": {
-        "pt": "Loja com sacola",
-        "en": "Store with bag",
-        "es": "Tienda con bolsa"
+        "pt": "Vitrine com sacola",
+        "en": "Storefront with bag",
+        "es": "Escaparate con bolsa"
       },
       "families": [
         "PageHeader",
@@ -129,7 +129,7 @@
       "title": {
         "pt": "Checkout",
         "en": "Checkout",
-        "es": "Finalizar compra"
+        "es": "Checkout"
       },
       "families": [
         "PaymentCardInput",
@@ -166,9 +166,9 @@
     },
     "seat-select-01": {
       "title": {
-        "pt": "Escolher assento",
-        "en": "Choose seats",
-        "es": "Elegir asiento"
+        "pt": "Escolha de assentos",
+        "en": "Seat selection",
+        "es": "Selección de asientos"
       },
       "families": [
         "SeatMap",
@@ -181,9 +181,9 @@
     },
     "order-01": {
       "title": {
-        "pt": "Acompanhar pedido",
-        "en": "Track order",
-        "es": "Seguir pedido"
+        "pt": "Rastreio de pedido",
+        "en": "Order tracking",
+        "es": "Seguimiento de pedido"
       },
       "families": [
         "WizardStepper",
@@ -196,7 +196,7 @@
     "customer-01": {
       "title": {
         "pt": "Ficha do cliente",
-        "en": "Customer record",
+        "en": "CRM customer profile",
         "es": "Ficha del cliente"
       },
       "families": [
@@ -214,9 +214,9 @@
     },
     "board-01": {
       "title": {
-        "pt": "Quadro de tarefas",
-        "en": "Task board",
-        "es": "Tablero de tareas"
+        "pt": "Quadro kanban",
+        "en": "Kanban board",
+        "es": "Tablero kanban"
       },
       "families": [
         "KanbanBoard",
@@ -232,9 +232,9 @@
     },
     "priorities-01": {
       "title": {
-        "pt": "Prioridades do trimestre",
-        "en": "Quarter priorities",
-        "es": "Prioridades del trimestre"
+        "pt": "Matriz de prioridades",
+        "en": "Priority matrix",
+        "es": "Matriz de prioridades"
       },
       "families": [
         "Matrix2x2",
@@ -248,8 +248,8 @@
     "agenda-01": {
       "title": {
         "pt": "Agenda do dia",
-        "en": "Day planner",
-        "es": "Agenda del día"
+        "en": "Daily planner",
+        "es": "Agenda diaria"
       },
       "families": [
         "Calendar",
@@ -264,9 +264,9 @@
     },
     "dashboard-01": {
       "title": {
-        "pt": "Painel de projetos",
+        "pt": "Dashboard de projetos",
         "en": "Projects dashboard",
-        "es": "Panel de proyectos"
+        "es": "Dashboard de proyectos"
       },
       "families": [
         "AppShell",
@@ -281,7 +281,7 @@
     "sidebar-01": {
       "title": {
         "pt": "Menu lateral expandido",
-        "en": "Expanded side menu",
+        "en": "Expanded sidebar",
         "es": "Menú lateral expandido"
       },
       "families": [
@@ -296,7 +296,7 @@
     "sidebar-02": {
       "title": {
         "pt": "Menu lateral compacto",
-        "en": "Compact side menu",
+        "en": "Compact sidebar",
         "es": "Menú lateral compacto"
       },
       "families": [
@@ -309,9 +309,9 @@
     },
     "login-01": {
       "title": {
-        "pt": "Entrada centralizada",
-        "en": "Centered sign-in",
-        "es": "Acceso centrado"
+        "pt": "Login centralizado",
+        "en": "Centered login",
+        "es": "Inicio de sesión centrado"
       },
       "families": [
         "BrandLogo",
@@ -324,9 +324,9 @@
     },
     "login-02": {
       "title": {
-        "pt": "Entrada em duas colunas",
-        "en": "Two-column sign-in",
-        "es": "Acceso en dos columnas"
+        "pt": "Login em duas colunas",
+        "en": "Two-column login",
+        "es": "Inicio de sesión en dos columnas"
       },
       "families": [
         "BrandLogo",
@@ -369,9 +369,9 @@
     },
     "recover-01": {
       "title": {
-        "pt": "Recuperação de acesso",
-        "en": "Account recovery",
-        "es": "Recuperación de acceso"
+        "pt": "Recuperar senha",
+        "en": "Forgot password",
+        "es": "Recuperar contraseña"
       },
       "families": [
         "Input",
@@ -383,7 +383,7 @@
     "verify-01": {
       "title": {
         "pt": "Verificação por código",
-        "en": "Code verification",
+        "en": "OTP verification",
         "es": "Verificación por código"
       },
       "families": [
@@ -395,8 +395,8 @@
     "setup-01": {
       "title": {
         "pt": "Configuração guiada",
-        "en": "Guided setup",
-        "es": "Configuración guiada"
+        "en": "Onboarding wizard",
+        "es": "Asistente de configuración"
       },
       "families": [
         "WizardStepper",
@@ -408,9 +408,9 @@
     },
     "settings-01": {
       "title": {
-        "pt": "Perfil e preferências",
-        "en": "Profile and preferences",
-        "es": "Perfil y preferencias"
+        "pt": "Configurações de perfil",
+        "en": "Profile settings",
+        "es": "Configuración de perfil"
       },
       "families": [
         "AppShell",
@@ -425,7 +425,7 @@
     "library-01": {
       "title": {
         "pt": "Biblioteca de materiais",
-        "en": "Materials library",
+        "en": "Content library",
         "es": "Biblioteca de materiales"
       },
       "families": [
@@ -451,9 +451,9 @@
     },
     "charts-01": {
       "title": {
-        "pt": "Análise de audiência",
-        "en": "Audience analytics",
-        "es": "Análisis de audiencia"
+        "pt": "Painel de analytics",
+        "en": "Analytics dashboard",
+        "es": "Panel de analítica"
       },
       "families": [
         "AppShell",
@@ -466,9 +466,9 @@
     },
     "files-01": {
       "title": {
-        "pt": "Arquivos com pastas",
-        "en": "Files with folders",
-        "es": "Archivos con carpetas"
+        "pt": "Gerenciador de arquivos",
+        "en": "File manager",
+        "es": "Gestor de archivos"
       },
       "families": [
         "TreeView",
@@ -483,9 +483,9 @@
     },
     "roadmap-01": {
       "title": {
-        "pt": "Roadmap",
-        "en": "Roadmap",
-        "es": "Hoja de ruta"
+        "pt": "Roadmap de produto",
+        "en": "Product roadmap",
+        "es": "Hoja de ruta de producto"
       },
       "families": [
         "Gantt",
@@ -501,9 +501,9 @@
     },
     "discussion-01": {
       "title": {
-        "pt": "Discussão",
-        "en": "Discussion",
-        "es": "Discusión"
+        "pt": "Tópico de discussão",
+        "en": "Discussion thread",
+        "es": "Hilo de discusión"
       },
       "families": [
         "CommentThread",
@@ -519,9 +519,9 @@
     },
     "document-01": {
       "title": {
-        "pt": "Documento",
-        "en": "Document",
-        "es": "Documento"
+        "pt": "Editor de documentos",
+        "en": "Document editor",
+        "es": "Editor de documentos"
       },
       "families": [
         "RichTextEditor",
@@ -535,9 +535,9 @@
     },
     "account-setup-01": {
       "title": {
-        "pt": "Configurar conta",
-        "en": "Account setup",
-        "es": "Configurar cuenta"
+        "pt": "Checklist de onboarding",
+        "en": "Onboarding checklist",
+        "es": "Checklist de bienvenida"
       },
       "families": [
         "SetupChecklist",
@@ -549,9 +549,9 @@
     },
     "bank-01": {
       "title": {
-        "pt": "Banco",
-        "en": "Bank",
-        "es": "Banco"
+        "pt": "App de banco",
+        "en": "Banking app",
+        "es": "App bancaria"
       },
       "families": [
         "AppShell",
@@ -565,9 +565,9 @@
     },
     "account-home-01": {
       "title": {
-        "pt": "Conta",
-        "en": "Account",
-        "es": "Cuenta"
+        "pt": "Conta digital",
+        "en": "Digital account",
+        "es": "Cuenta digital"
       },
       "families": [
         "MaskedValue",
@@ -581,9 +581,9 @@
     },
     "issues-01": {
       "title": {
-        "pt": "Minhas tarefas",
-        "en": "My tasks",
-        "es": "Mis tareas"
+        "pt": "Lista de tarefas da equipe",
+        "en": "Team task list",
+        "es": "Lista de tareas del equipo"
       },
       "families": [
         "AppShell",
@@ -598,9 +598,9 @@
     },
     "lesson-01": {
       "title": {
-        "pt": "Exercício de lição",
-        "en": "Lesson exercise",
-        "es": "Ejercicio de lección"
+        "pt": "Exercício de idiomas",
+        "en": "Language learning exercise",
+        "es": "Ejercicio de idiomas"
       },
       "families": [
         "ProgressBar",
@@ -612,9 +612,9 @@
     },
     "front-01": {
       "title": {
-        "pt": "Capa de revista",
-        "en": "Magazine front page",
-        "es": "Portada de revista"
+        "pt": "Capa de revista digital",
+        "en": "Online magazine homepage",
+        "es": "Portada de revista digital"
       },
       "families": [
         "Toast"
@@ -623,9 +623,9 @@
     },
     "cafe-home-01": {
       "title": {
-        "pt": "Início do café",
-        "en": "Café home",
-        "es": "Inicio de la cafetería"
+        "pt": "App de cafeteria",
+        "en": "Coffee shop app",
+        "es": "App de cafetería"
       },
       "families": [
         "Button",
@@ -635,9 +635,9 @@
     },
     "store-home-01": {
       "title": {
-        "pt": "Início da loja",
-        "en": "Store home",
-        "es": "Inicio de la tienda"
+        "pt": "Início da loja virtual",
+        "en": "Online store homepage",
+        "es": "Inicio de tienda online"
       },
       "families": [
         "Button",
@@ -648,9 +648,9 @@
     },
     "travel-home-01": {
       "title": {
-        "pt": "Início da viagem",
-        "en": "Travel home",
-        "es": "Inicio del viaje"
+        "pt": "Início do app de reservas",
+        "en": "Travel booking homepage",
+        "es": "Inicio de app de reservas"
       },
       "families": [
         "Input",
@@ -662,9 +662,9 @@
     },
     "album-01": {
       "title": {
-        "pt": "Álbum",
-        "en": "Album",
-        "es": "Álbum"
+        "pt": "Álbum de música",
+        "en": "Music album page",
+        "es": "Álbum de música"
       },
       "families": [
         "IconButton",
@@ -674,9 +674,9 @@
     },
     "race-01": {
       "title": {
-        "pt": "Semana da prova",
-        "en": "Race week",
-        "es": "Semana de la carrera"
+        "pt": "Contagem regressiva da prova",
+        "en": "Race countdown",
+        "es": "Cuenta regresiva de carrera"
       },
       "families": [
         "Countdown",
@@ -690,9 +690,9 @@
     },
     "delivery-01": {
       "title": {
-        "pt": "Acompanhar entrega",
+        "pt": "Rastreio de entrega",
         "en": "Delivery tracking",
-        "es": "Seguir entrega"
+        "es": "Seguimiento de entrega"
       },
       "families": [
         "DeliveryTracker",
@@ -705,9 +705,9 @@
     },
     "delivery-home-01": {
       "title": {
-        "pt": "Início do delivery",
-        "en": "Delivery home",
-        "es": "Inicio del delivery"
+        "pt": "Início do app de delivery",
+        "en": "Food delivery app home",
+        "es": "Inicio de app de delivery"
       },
       "families": [
         "Input",
@@ -722,8 +722,8 @@
     "order-rating-01": {
       "title": {
         "pt": "Avaliar pedido",
-        "en": "Rate the order",
-        "es": "Valorar el pedido"
+        "en": "Rate your order",
+        "es": "Calificar pedido"
       },
       "families": [
         "Rating",
@@ -740,7 +740,7 @@
     "menu-item-01": {
       "title": {
         "pt": "Item com adicionais",
-        "en": "Menu item with add-ons",
+        "en": "Menu item add-ons",
         "es": "Producto con adicionales"
       },
       "families": [
@@ -756,9 +756,9 @@
     },
     "menu-01": {
       "title": {
-        "pt": "Cardápio",
-        "en": "Store menu",
-        "es": "Menú de la tienda"
+        "pt": "Cardápio digital",
+        "en": "Digital menu",
+        "es": "Menú digital"
       },
       "families": [
         "TableOfContents",
@@ -775,9 +775,9 @@
     },
     "pix-01": {
       "title": {
-        "pt": "Pix",
-        "en": "Pix",
-        "es": "Pix"
+        "pt": "Transferência Pix",
+        "en": "Pix transfer",
+        "es": "Transferencia Pix"
       },
       "families": [
         "AppShell",
@@ -810,8 +810,8 @@
     "card-bill-01": {
       "title": {
         "pt": "Fatura do cartão",
-        "en": "Card bill",
-        "es": "Factura de la tarjeta"
+        "en": "Credit card statement",
+        "es": "Resumen de tarjeta"
       },
       "families": [
         "IconButton",
@@ -825,9 +825,9 @@
     },
     "investments-01": {
       "title": {
-        "pt": "Investimentos",
-        "en": "Investments",
-        "es": "Inversiones"
+        "pt": "Carteira de investimentos",
+        "en": "Investment portfolio",
+        "es": "Cartera de inversiones"
       },
       "families": [
         "IconButton",
@@ -842,9 +842,9 @@
     },
     "contract-01": {
       "title": {
-        "pt": "Assinar contrato",
-        "en": "Sign lease",
-        "es": "Firmar contrato"
+        "pt": "Assinatura de contrato",
+        "en": "Contract signing",
+        "es": "Firma de contrato"
       },
       "families": [
         "KeyValueList",
@@ -857,9 +857,9 @@
     },
     "focus-01": {
       "title": {
-        "pt": "Foco",
-        "en": "Focus",
-        "es": "Foco"
+        "pt": "Timer Pomodoro",
+        "en": "Pomodoro timer",
+        "es": "Temporizador Pomodoro"
       },
       "families": [
         "Timer",
@@ -890,9 +890,9 @@
     },
     "reviews-01": {
       "title": {
-        "pt": "Avaliações",
-        "en": "Reviews",
-        "es": "Opiniones"
+        "pt": "Avaliações de produto",
+        "en": "Product reviews",
+        "es": "Opiniones de producto"
       },
       "families": [
         "Rating",
@@ -906,7 +906,7 @@
     "telehealth-01": {
       "title": {
         "pt": "Teleconsulta",
-        "en": "Telehealth",
+        "en": "Telehealth video call",
         "es": "Teleconsulta"
       },
       "families": [
@@ -932,9 +932,9 @@
     },
     "lab-results-01": {
       "title": {
-        "pt": "Resultado de exame",
+        "pt": "Resultado de exames",
         "en": "Lab results",
-        "es": "Resultado de examen"
+        "es": "Resultados de laboratorio"
       },
       "families": [
         "Item",
@@ -948,9 +948,9 @@
     },
     "doctor-search-01": {
       "title": {
-        "pt": "Encontrar médico",
-        "en": "Find a doctor",
-        "es": "Encontrar médico"
+        "pt": "Busca de médico",
+        "en": "Doctor search",
+        "es": "Búsqueda de médico"
       },
       "families": [
         "Combobox",
@@ -967,9 +967,9 @@
     },
     "medications-01": {
       "title": {
-        "pt": "Remédios do dia",
-        "en": "Today's medicines",
-        "es": "Medicamentos del día"
+        "pt": "Lembrete de remédios",
+        "en": "Medication reminder",
+        "es": "Recordatorio de medicamentos"
       },
       "families": [
         "Item",
@@ -983,7 +983,7 @@
     "health-goals-01": {
       "title": {
         "pt": "Metas de saúde",
-        "en": "Health goals",
+        "en": "Health goals tracker",
         "es": "Metas de salud"
       },
       "families": [
@@ -1013,9 +1013,9 @@
     },
     "profile-01": {
       "title": {
-        "pt": "Perfil com grade",
-        "en": "Profile with grid",
-        "es": "Perfil con cuadrícula"
+        "pt": "Perfil de usuário",
+        "en": "User profile",
+        "es": "Perfil de usuario"
       },
       "families": [
         "Avatar",
@@ -1027,9 +1027,9 @@
     },
     "notifications-01": {
       "title": {
-        "pt": "Notificações",
-        "en": "Notifications",
-        "es": "Notificaciones"
+        "pt": "Central de notificações",
+        "en": "Notification center",
+        "es": "Centro de notificaciones"
       },
       "families": [
         "ActivityItem",
@@ -1054,9 +1054,9 @@
     },
     "week-01": {
       "title": {
-        "pt": "Semana",
-        "en": "Week",
-        "es": "Semana"
+        "pt": "Calendário semanal",
+        "en": "Weekly calendar",
+        "es": "Calendario semanal"
       },
       "families": [
         "WeekCalendar",
@@ -1068,9 +1068,9 @@
     },
     "spreadsheet-01": {
       "title": {
-        "pt": "Planilha",
-        "en": "Spreadsheet",
-        "es": "Hoja de cálculo"
+        "pt": "Planilha editável",
+        "en": "Editable spreadsheet",
+        "es": "Hoja de cálculo editable"
       },
       "families": [
         "DataGrid",
@@ -1082,9 +1082,9 @@
     },
     "deploy-01": {
       "title": {
-        "pt": "Deploy",
-        "en": "Deploy",
-        "es": "Despliegue"
+        "pt": "Logs de deploy",
+        "en": "Deployment logs",
+        "es": "Registros de despliegue"
       },
       "families": [
         "LogViewer",
@@ -1098,9 +1098,9 @@
     },
     "issue-01": {
       "title": {
-        "pt": "Issue",
-        "en": "Issue",
-        "es": "Issue"
+        "pt": "Rastreador de issues",
+        "en": "Issue tracker",
+        "es": "Gestor de incidencias"
       },
       "families": [
         "PropertyPicker",
@@ -1147,9 +1147,9 @@
     },
     "place-search-01": {
       "title": {
-        "pt": "Buscar endereço",
+        "pt": "Busca de endereço",
         "en": "Address search",
-        "es": "Buscar dirección"
+        "es": "Búsqueda de dirección"
       },
       "families": [
         "Combobox",
@@ -1162,7 +1162,7 @@
     "ride-tracking-01": {
       "title": {
         "pt": "Motorista a caminho",
-        "en": "Driver on the way",
+        "en": "Driver tracking",
         "es": "Conductor en camino"
       },
       "families": [
@@ -1177,9 +1177,9 @@
     },
     "ride-rating-01": {
       "title": {
-        "pt": "Avaliar e dar gorjeta",
-        "en": "Rate and tip",
-        "es": "Valorar y dejar propina"
+        "pt": "Avaliação e gorjeta",
+        "en": "Rating and tip",
+        "es": "Valoración y propina"
       },
       "families": [
         "Rating",
@@ -1195,7 +1195,7 @@
     "ride-history-01": {
       "title": {
         "pt": "Histórico de viagens",
-        "en": "Ride history",
+        "en": "Trip history",
         "es": "Historial de viajes"
       },
       "families": [
@@ -1210,7 +1210,7 @@
     },
     "listing-01": {
       "title": {
-        "pt": "Anúncio do imóvel",
+        "pt": "Anúncio de imóvel",
         "en": "Property listing",
         "es": "Anuncio de inmueble"
       },
@@ -1231,9 +1231,9 @@
     },
     "mortgage-01": {
       "title": {
-        "pt": "Simular financiamento",
-        "en": "Mortgage simulator",
-        "es": "Simular hipoteca"
+        "pt": "Simulador de financiamento",
+        "en": "Mortgage calculator",
+        "es": "Simulador de hipoteca"
       },
       "families": [
         "NumberInput",
@@ -1249,9 +1249,9 @@
     },
     "workout-01": {
       "title": {
-        "pt": "Treino em andamento",
-        "en": "Workout in progress",
-        "es": "Entrenamiento en curso"
+        "pt": "Treino de corrida",
+        "en": "Running workout tracker",
+        "es": "Entrenamiento de carrera"
       },
       "families": [
         "Timer",
@@ -1266,9 +1266,9 @@
     },
     "challenge-01": {
       "title": {
-        "pt": "Ranking do desafio",
-        "en": "Challenge ranking",
-        "es": "Clasificación del desafío"
+        "pt": "Ranking de desafio de corrida",
+        "en": "Running challenge leaderboard",
+        "es": "Ranking de desafío de carrera"
       },
       "families": [
         "PageHeader",
@@ -1282,9 +1282,9 @@
     },
     "activity-01": {
       "title": {
-        "pt": "Atividade com mapa e parciais",
-        "en": "Activity with map and splits",
-        "es": "Actividad con mapa y parciales"
+        "pt": "Atividade de corrida",
+        "en": "Run activity summary",
+        "es": "Actividad de carrera"
       },
       "families": [
         "Stat",
@@ -1299,9 +1299,9 @@
     },
     "product-search-01": {
       "title": {
-        "pt": "Busca com filtros",
-        "en": "Search with filters",
-        "es": "Búsqueda con filtros"
+        "pt": "Busca de produtos com filtros",
+        "en": "Product search with filters",
+        "es": "Búsqueda de productos con filtros"
       },
       "families": [
         "FilterBar",
@@ -1336,9 +1336,9 @@
     },
     "quiz-01": {
       "title": {
-        "pt": "Teste do módulo",
-        "en": "Module quiz",
-        "es": "Prueba del módulo"
+        "pt": "Quiz de múltipla escolha",
+        "en": "Multiple-choice quiz",
+        "es": "Prueba de opción múltiple"
       },
       "families": [
         "ChoiceCard",
@@ -1386,9 +1386,9 @@
     },
     "streaming-home-01": {
       "title": {
-        "pt": "Início com trilhos",
-        "en": "Home with rails",
-        "es": "Inicio con filas"
+        "pt": "Início do app de streaming",
+        "en": "Streaming app home",
+        "es": "Inicio de app de streaming"
       },
       "families": [
         "MediaRail",
@@ -1402,9 +1402,9 @@
     },
     "title-01": {
       "title": {
-        "pt": "Título com episódios",
-        "en": "Title with episodes",
-        "es": "Título con episodios"
+        "pt": "Página de série com episódios",
+        "en": "TV series episodes page",
+        "es": "Página de serie con episodios"
       },
       "families": [
         "Tabs",
@@ -1430,9 +1430,9 @@
     },
     "profiles-01": {
       "title": {
-        "pt": "Quem está assistindo",
-        "en": "Who is watching",
-        "es": "Quién está mirando"
+        "pt": "Escolha de perfil de streaming",
+        "en": "Streaming profile picker",
+        "es": "Selección de perfil de streaming"
       },
       "families": [
         "Avatar",
@@ -1443,9 +1443,9 @@
     },
     "inspiration-01": {
       "title": {
-        "pt": "Mural de inspiração",
-        "en": "Inspiration wall",
-        "es": "Muro de inspiración"
+        "pt": "Galeria masonry",
+        "en": "Masonry gallery",
+        "es": "Galería masonry"
       },
       "families": [
         "Masonry",
@@ -1457,8 +1457,8 @@
     },
     "stay-search-01": {
       "title": {
-        "pt": "Busca de estadia",
-        "en": "Stay search",
+        "pt": "Busca de hospedagem",
+        "en": "Vacation rental search",
         "es": "Búsqueda de alojamiento"
       },
       "families": [
@@ -1475,9 +1475,9 @@
     },
     "stay-01": {
       "title": {
-        "pt": "Anúncio da estadia",
-        "en": "Stay listing",
-        "es": "Anuncio de la estancia"
+        "pt": "Anúncio de temporada",
+        "en": "Vacation rental listing",
+        "es": "Anuncio de alquiler vacacional"
       },
       "families": [
         "ImageGallery",
@@ -1508,9 +1508,9 @@
     },
     "bento-01": {
       "title": {
-        "pt": "Home de dados em bento",
-        "en": "Bento data home",
-        "es": "Inicio de datos en bento"
+        "pt": "Grade bento",
+        "en": "Bento grid",
+        "es": "Cuadrícula bento"
       },
       "families": [
         "Card",
@@ -1525,9 +1525,9 @@
     },
     "status-page-01": {
       "title": {
-        "pt": "Status do serviço",
-        "en": "Service status",
-        "es": "Estado del servicio"
+        "pt": "Página de status",
+        "en": "Status page",
+        "es": "Página de estado"
       },
       "families": [
         "UptimeBar",
@@ -1542,9 +1542,9 @@
     },
     "conversation-01": {
       "title": {
-        "pt": "Perguntas sobre o projeto",
-        "en": "Questions about the project",
-        "es": "Preguntas sobre el proyecto"
+        "pt": "Chat com contexto",
+        "en": "Chat with context",
+        "es": "Chat con contexto"
       },
       "families": [
         "Message",
@@ -1558,9 +1558,9 @@
     },
     "conversation-02": {
       "title": {
-        "pt": "Conversa em painel lateral",
-        "en": "Conversation in a side panel",
-        "es": "Conversación en panel lateral"
+        "pt": "Chat em painel lateral",
+        "en": "Chat side panel",
+        "es": "Chat en panel lateral"
       },
       "families": [
         "Message",

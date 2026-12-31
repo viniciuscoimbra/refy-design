@@ -270,7 +270,7 @@ const accessFiles = {
 export const blockRegistry = [
   {
     id: "playlist-01",
-    title: tr("Playlist"),
+    title: tr("Playlist de música"),
     category: "media",
     featured: true,
     description:
@@ -283,7 +283,7 @@ export const blockRegistry = [
   },
   {
     id: "swipe-01",
-    title: tr("Escolha por cartões"),
+    title: tr("Cartões deslizáveis"),
     category: "discovery",
     featured: true,
     description:
@@ -296,7 +296,7 @@ export const blockRegistry = [
   },
   {
     id: "area-01",
-    title: tr("Busca por região"),
+    title: tr("Busca de imóveis no mapa"),
     category: "discovery",
     featured: true,
     description:
@@ -310,7 +310,7 @@ export const blockRegistry = [
   },
   {
     id: "route-01",
-    title: tr("Roteiro de visitas"),
+    title: tr("Roteiro de visitas no mapa"),
     category: "discovery",
     description:
       tr("Seguir as visitas do dia no mapa: escolher uma parada no mapa ou na lista e marcar cada visita feita."),
@@ -360,7 +360,7 @@ export const blockRegistry = [
   },
   {
     id: "store-01",
-    title: tr("Loja com sacola"),
+    title: tr("Vitrine com sacola"),
     category: "store",
     featured: true,
     description:
@@ -388,7 +388,7 @@ export const blockRegistry = [
   },
   {
     id: "seat-select-01",
-    title: tr("Escolher assento"),
+    title: tr("Escolha de assentos"),
     category: "store",
     description:
       tr("Escolher o assento de cada passageiro no mapa do avião, com o preço de cada fileira e o total."),
@@ -397,7 +397,7 @@ export const blockRegistry = [
   },
   {
     id: "order-01",
-    title: tr("Acompanhar pedido"),
+    title: tr("Rastreio de pedido"),
     category: "store",
     description:
       tr("Acompanhar um pedido: as etapas da entrega, cada parada, o que veio no pacote e o aviso de chegada."),
@@ -418,7 +418,7 @@ export const blockRegistry = [
   },
   {
     id: "board-01",
-    title: tr("Quadro de tarefas"),
+    title: tr("Quadro kanban"),
     category: "productivity",
     featured: true,
     description:
@@ -428,7 +428,7 @@ export const blockRegistry = [
   },
   {
     id: "priorities-01",
-    title: tr("Prioridades do trimestre"),
+    title: tr("Matriz de prioridades"),
     category: "productivity",
     description:
       tr("Comparar ideias por impacto e esforço, abrir o motivo de cada uma e ver quando o trimestre estoura."),
@@ -450,7 +450,7 @@ export const blockRegistry = [
   },
   {
     id: "dashboard-01",
-    title: tr("Painel de projetos"),
+    title: tr("Dashboard de projetos"),
     category: "dashboards",
     featured: true,
     description:
@@ -482,7 +482,7 @@ export const blockRegistry = [
     (["centered", "split"] as const).map((layout, index) => ({
       id: `${screen}-0${index + 1}`,
       title: {
-        login: { centered: tr("Entrada centralizada"), split: tr("Entrada em duas colunas") },
+        login: { centered: tr("Login centralizado"), split: tr("Login em duas colunas") },
         signup: { centered: tr("Cadastro centralizado"), split: tr("Cadastro em duas colunas") },
       }[screen][layout],
       category: "access",
@@ -506,7 +506,7 @@ export const blockRegistry = [
   ),
   {
     id: "recover-01",
-    title: tr("Recuperação de acesso"),
+    title: tr("Recuperar senha"),
     category: "access",
     featured: false,
     description:
@@ -539,7 +539,7 @@ export const blockRegistry = [
   },
   {
     id: "settings-01",
-    title: tr("Perfil e preferências"),
+    title: tr("Configurações de perfil"),
     category: "account",
     featured: false,
     description: tr("Editar o perfil e escolher quais avisos receber na página de conta de um produto."),
@@ -574,7 +574,7 @@ export const blockRegistry = [
   },
   {
     id: "charts-01",
-    title: tr("Análise de audiência"),
+    title: tr("Painel de analytics"),
     category: "dashboards",
     featured: false,
     description:
@@ -584,7 +584,7 @@ export const blockRegistry = [
   },
   {
     id: "files-01",
-    title: tr("Arquivos com pastas"),
+    title: tr("Gerenciador de arquivos"),
     category: "productivity",
     description:
       tr("Navegar por pastas, marcar arquivos na tabela e agir sobre vários de uma vez."),
@@ -593,7 +593,7 @@ export const blockRegistry = [
   },
   {
     id: "roadmap-01",
-    title: tr("Roadmap"),
+    title: tr("Roadmap de produto"),
     category: "productivity",
     description:
       tr("Acompanhar o trimestre no Gantt por área: responsáveis, marcos, dependências e o detalhe de cada item."),
@@ -602,7 +602,7 @@ export const blockRegistry = [
   },
   {
     id: "discussion-01",
-    title: tr("Discussão"),
+    title: tr("Tópico de discussão"),
     category: "productivity",
     description:
       tr("Participar de uma discussão: comentar, responder, reagir, mencionar com @ e editar o título no lugar."),
@@ -611,7 +611,7 @@ export const blockRegistry = [
   },
   {
     id: "document-01",
-    title: tr("Documento"),
+    title: tr("Editor de documentos"),
     category: "productivity",
     description:
       tr("Escrever um documento em equipe: formatar o texto, usar / para títulos e listas e @ para mencionar."),
@@ -620,7 +620,7 @@ export const blockRegistry = [
   },
   {
     id: "account-setup-01",
-    title: tr("Configurar conta"),
+    title: tr("Checklist de onboarding"),
     category: "account",
     description:
       tr("Completar os primeiros passos de uma conta nova: perfil, equipe, pagamento, domínio e convites."),
@@ -629,7 +629,7 @@ export const blockRegistry = [
   },
   {
     id: "bank-01",
-    title: tr("Banco"),
+    title: tr("App de banco"),
     category: "dashboards",
     description:
       tr("Ver saldo, fatura e movimentações, ocultar os valores com um toque e transferir, pagar ou cobrar."),
@@ -638,7 +638,7 @@ export const blockRegistry = [
   },
   {
     id: "account-home-01",
-    title: tr("Conta"),
+    title: tr("Conta digital"),
     category: "dashboards",
     description: tr("Ver o saldo da conta em número grande, agir com quatro botões e acompanhar a meta de economia."),
     composition: "MaskedValueGroup · MaskedValue · IconButton · ActivityItem · ProgressBar · Avatar · Card",
@@ -646,7 +646,7 @@ export const blockRegistry = [
   },
   {
     id: "issues-01",
-    title: tr("Minhas tarefas"),
+    title: tr("Lista de tarefas da equipe"),
     category: "productivity",
     description: tr("Ver as tarefas do time agrupadas por status, buscar pela barra de comando e abrir uma ao lado."),
     composition: "AppShell · Sidebar · Kbd · Segmented · Avatar · Button · IconButton",
@@ -654,7 +654,7 @@ export const blockRegistry = [
   },
   {
     id: "lesson-01",
-    title: tr("Exercício de lição"),
+    title: tr("Exercício de idiomas"),
     category: "education",
     description: tr("Ouvir uma frase, montar a resposta tocando nas palavras e saber na hora se acertou."),
     composition: "ProgressBar · Avatar · Button · IconButton",
@@ -662,7 +662,7 @@ export const blockRegistry = [
   },
   {
     id: "front-01",
-    title: tr("Capa de revista"),
+    title: tr("Capa de revista digital"),
     category: "content",
     description: tr("Ler a capa de uma revista: a matéria principal, as mais lidas numeradas e as últimas publicadas."),
     composition: "Toast",
@@ -670,7 +670,7 @@ export const blockRegistry = [
   },
   {
     id: "cafe-home-01",
-    title: tr("Início do café"),
+    title: tr("App de cafeteria"),
     category: "store",
     description: tr("Pedir o café de sempre com um toque, ver o cartão de selos até o café grátis e escolher a loja de retirada."),
     composition: "Button · IconButton",
@@ -678,7 +678,7 @@ export const blockRegistry = [
   },
   {
     id: "store-home-01",
-    title: tr("Início da loja"),
+    title: tr("Início da loja virtual"),
     category: "store",
     description: tr("Ver a coleção da loja, entrar por categoria e pôr na sacola as peças novas da semana, cada uma com quem fez."),
     composition: "Button · IconButton · Toast",
@@ -686,7 +686,7 @@ export const blockRegistry = [
   },
   {
     id: "travel-home-01",
-    title: tr("Início da viagem"),
+    title: tr("Início do app de reservas"),
     category: "store",
     description: tr("Buscar hospedagem por lugar, datas e hóspedes, retomar a última busca e comparar estadias pela nota, pelo preço e pelo cancelamento."),
     composition: "Input · Button · IconButton · Toast",
@@ -694,7 +694,7 @@ export const blockRegistry = [
   },
   {
     id: "album-01",
-    title: tr("Álbum"),
+    title: tr("Álbum de música"),
     category: "media",
     description: tr("Abrir um álbum, tocar e ver a faixa atual marcada na lista e no player embaixo."),
     composition: "IconButton · MiniPlayer",
@@ -702,7 +702,7 @@ export const blockRegistry = [
   },
   {
     id: "race-01",
-    title: tr("Semana da prova"),
+    title: tr("Contagem regressiva da prova"),
     category: "dashboards",
     description: tr("Ver quanto falta para a prova, o número de peito para levar e o treino que sobra na semana."),
     composition: "Countdown · Button · Stat · ProgressBar · Item · Card",
@@ -710,7 +710,7 @@ export const blockRegistry = [
   },
   {
     id: "delivery-01",
-    title: tr("Acompanhar entrega"),
+    title: tr("Rastreio de entrega"),
     category: "store",
     description:
       tr("Acompanhar a entrega no mapa: o entregador, a previsão de chegada, a etapa atual e o pedido."),
@@ -719,7 +719,7 @@ export const blockRegistry = [
   },
   {
     id: "delivery-home-01",
-    title: tr("Início do delivery"),
+    title: tr("Início do app de delivery"),
     category: "store",
     description:
       tr("Tela inicial de um app de comida: endereço de entrega, busca, categorias com foto, filtros rápidos e as lojas perto, cada uma com nota, tempo e taxa. Categoria, filtros e busca estreitam a mesma lista; a loja fechada fica na lista, apagada, com a hora em que abre."),
@@ -746,7 +746,7 @@ export const blockRegistry = [
   },
   {
     id: "menu-01",
-    title: tr("Cardápio"),
+    title: tr("Cardápio digital"),
     category: "store",
     description:
       tr("Navegar pelo cardápio de uma loja por categoria, buscar um prato e ver a sacola no rodapé."),
@@ -755,7 +755,7 @@ export const blockRegistry = [
   },
   {
     id: "pix-01",
-    title: tr("Pix"),
+    title: tr("Transferência Pix"),
     category: "account",
     description:
       tr("Enviar um Pix: digitar a chave, conferir quem recebe, informar o valor e confirmar com senha."),
@@ -782,7 +782,7 @@ export const blockRegistry = [
   },
   {
     id: "investments-01",
-    title: tr("Investimentos"),
+    title: tr("Carteira de investimentos"),
     category: "account",
     description:
       tr("Acompanhar a carteira: o rendimento por período, a divisão por tipo e cada investimento, e investir mais."),
@@ -791,7 +791,7 @@ export const blockRegistry = [
   },
   {
     id: "contract-01",
-    title: tr("Assinar contrato"),
+    title: tr("Assinatura de contrato"),
     category: "account",
     description:
       tr("Ler um contrato de aluguel, confirmar a leitura e assinar desenhando ou digitando o nome."),
@@ -800,7 +800,7 @@ export const blockRegistry = [
   },
   {
     id: "focus-01",
-    title: tr("Foco"),
+    title: tr("Timer Pomodoro"),
     category: "productivity",
     description:
       tr("Começar uma sessão de foco ou pausa com timer, com a lista de tarefas do dia ao lado."),
@@ -818,7 +818,7 @@ export const blockRegistry = [
   },
   {
     id: "reviews-01",
-    title: tr("Avaliações"),
+    title: tr("Avaliações de produto"),
     category: "store",
     description:
       tr("Ler as avaliações de um produto, filtrar por estrela ou compra verificada e ordenar."),
@@ -845,7 +845,7 @@ export const blockRegistry = [
   },
   {
     id: "lab-results-01",
-    title: tr("Resultado de exame"),
+    title: tr("Resultado de exames"),
     category: "dashboards",
     description:
       tr("Ver o resultado de um exame com a faixa de referência, o histórico e o comentário do médico."),
@@ -854,7 +854,7 @@ export const blockRegistry = [
   },
   {
     id: "doctor-search-01",
-    title: tr("Encontrar médico"),
+    title: tr("Busca de médico"),
     category: "discovery",
     description:
       tr("Encontrar um médico por especialidade e plano, comparar notas e horários e escolher um horário."),
@@ -863,7 +863,7 @@ export const blockRegistry = [
   },
   {
     id: "medications-01",
-    title: tr("Remédios do dia"),
+    title: tr("Lembrete de remédios"),
     category: "dashboards",
     description:
       tr("Marcar os remédios do dia como tomados ou pulados, ver a dose atrasada e pedir reposição."),
@@ -890,7 +890,7 @@ export const blockRegistry = [
   },
   {
     id: "profile-01",
-    title: tr("Perfil com grade"),
+    title: tr("Perfil de usuário"),
     category: "content",
     description:
       tr("Ver um perfil público com as fotos em grade, seguir a pessoa ou mandar mensagem."),
@@ -899,7 +899,7 @@ export const blockRegistry = [
   },
   {
     id: "notifications-01",
-    title: tr("Notificações"),
+    title: tr("Central de notificações"),
     category: "content",
     description:
       tr("Ler as notificações agrupadas por data, filtrar menções, marcar como lidas e seguir de volta."),
@@ -917,7 +917,7 @@ export const blockRegistry = [
   },
   {
     id: "week-01",
-    title: tr("Semana"),
+    title: tr("Calendário semanal"),
     category: "productivity",
     description:
       tr("Ver a semana no calendário, mostrar ou esconder agendas, arrastar eventos e criar num horário vazio."),
@@ -926,7 +926,7 @@ export const blockRegistry = [
   },
   {
     id: "spreadsheet-01",
-    title: tr("Planilha"),
+    title: tr("Planilha editável"),
     category: "operations",
     description:
       tr("Editar uma planilha de compras célula a célula, filtrar, adicionar linhas e ver os totais."),
@@ -935,7 +935,7 @@ export const blockRegistry = [
   },
   {
     id: "deploy-01",
-    title: tr("Deploy"),
+    title: tr("Logs de deploy"),
     category: "operations",
     description:
       tr("Acompanhar um deploy: o estado, as etapas com duração, o log ao vivo e as variáveis de ambiente."),
@@ -944,7 +944,7 @@ export const blockRegistry = [
   },
   {
     id: "issue-01",
-    title: tr("Issue"),
+    title: tr("Rastreador de issues"),
     category: "productivity",
     description:
       tr("Trabalhar numa issue: descrever com @menções, mudar estado, prioridade e prazo e comentar."),
@@ -971,7 +971,7 @@ export const blockRegistry = [
   },
   {
     id: "place-search-01",
-    title: tr("Buscar endereço"),
+    title: tr("Busca de endereço"),
     category: "discovery",
     description:
       tr("Escolher embarque e destino entre lugares salvos e recentes e ver a rota, a distância e o tempo."),
@@ -989,7 +989,7 @@ export const blockRegistry = [
   },
   {
     id: "ride-rating-01",
-    title: tr("Avaliar e dar gorjeta"),
+    title: tr("Avaliação e gorjeta"),
     category: "discovery",
     description:
       tr("Avaliar o motorista com estrelas, escolher a gorjeta e conferir o recibo da corrida."),
@@ -1007,7 +1007,7 @@ export const blockRegistry = [
   },
   {
     id: "listing-01",
-    title: tr("Anúncio do imóvel"),
+    title: tr("Anúncio de imóvel"),
     category: "discovery",
     description:
       tr("Avaliar um imóvel para alugar: fotos, quartos, o custo do mês somado e marcar a visita."),
@@ -1016,7 +1016,7 @@ export const blockRegistry = [
   },
   {
     id: "mortgage-01",
-    title: tr("Simular financiamento"),
+    title: tr("Simulador de financiamento"),
     category: "discovery",
     description:
       tr("Simular um financiamento: preço, entrada, prazo e juros, com as parcelas e o saldo ano a ano."),
@@ -1025,7 +1025,7 @@ export const blockRegistry = [
   },
   {
     id: "workout-01",
-    title: tr("Treino em andamento"),
+    title: tr("Treino de corrida"),
     category: "dashboards",
     description:
       tr("Acompanhar uma corrida ao vivo: tempo, distância e ritmo, marcar volta, pausar e encerrar."),
@@ -1033,7 +1033,7 @@ export const blockRegistry = [
     ...recipe("WorkoutBlock", {}, { "WorkoutBlock.tsx": workout, "WorkoutBlock.module.css": workoutCSS }),
   },  {
     id: "challenge-01",
-    title: tr("Ranking do desafio"),
+    title: tr("Ranking de desafio de corrida"),
     category: "dashboards",
     description:
       tr("Ranking de um desafio em grupo num app de corrida: seis pessoas, 100 km em dezembro. Os três primeiros ficam no pódio, o resto vem em lista, e a sua linha fica marcada onde cair. Distância e dias ativos ordenam as mesmas pessoas de outro jeito. O cartão do seu progresso diz quanto falta por dia até o fim do mês, e aplaudir alguém tem confirmação ao lado da lista."),
@@ -1043,7 +1043,7 @@ export const blockRegistry = [
 
   {
     id: "activity-01",
-    title: tr("Atividade com mapa e parciais"),
+    title: tr("Atividade de corrida"),
     category: "dashboards",
     description:
       tr("Rever uma corrida gravada: o percurso no mapa, o ritmo de cada quilômetro, a altimetria e o ranking."),
@@ -1052,7 +1052,7 @@ export const blockRegistry = [
   },
   {
     id: "product-search-01",
-    title: tr("Busca com filtros"),
+    title: tr("Busca de produtos com filtros"),
     category: "store",
     description:
       tr("Filtrar os resultados de uma loja por estoque, frete, marca e preço e ordenar a grade de produtos."),
@@ -1070,7 +1070,7 @@ export const blockRegistry = [
   },
   {
     id: "quiz-01",
-    title: tr("Teste do módulo"),
+    title: tr("Quiz de múltipla escolha"),
     category: "education",
     description:
       tr("Teste no fim de um módulo do curso: uma pergunta por vez, com a foto do passo de que ela fala e as respostas em cartões grandes. Conferir marca a resposta certa e a escolhida, e a barra de baixo diz se acertou e por quê. No fim, quantas acertou."),
@@ -1097,7 +1097,7 @@ export const blockRegistry = [
   },
   {
     id: "streaming-home-01",
-    title: tr("Início com trilhos"),
+    title: tr("Início do app de streaming"),
     category: "media",
     description:
       tr("Tela inicial de um app de vídeo, no escuro: o destaque sobre a foto com assistir e minha lista, o filtro por tipo, continuar assistindo em quadros largos com a barra do que foi visto, e pôsteres em alta e na minha lista. Os estados carregando e vazio vêm da prop state."),
@@ -1106,7 +1106,7 @@ export const blockRegistry = [
   },
   {
     id: "title-01",
-    title: tr("Título com episódios"),
+    title: tr("Página de série com episódios"),
     category: "media",
     description:
       tr("Página de uma série: a capa com a classificação, retomar de onde parou, minha lista, a temporada escolhida e os episódios com duração e quanto já foi visto, e os detalhes de áudio e legendas."),
@@ -1124,7 +1124,7 @@ export const blockRegistry = [
   },
   {
     id: "profiles-01",
-    title: tr("Quem está assistindo"),
+    title: tr("Escolha de perfil de streaming"),
     category: "media",
     description:
       tr("Escolha de perfil de um app de vídeo: cada perfil é um botão com o nome, o perfil infantil tem selo, adicionar perfil e o modo de gerenciar."),
@@ -1133,7 +1133,7 @@ export const blockRegistry = [
   },
   {
     id: "inspiration-01",
-    title: tr("Mural de inspiração"),
+    title: tr("Galeria masonry"),
     category: "discovery",
     description:
       tr("Explorar um mural de fotos em colunas, filtrar por tema, salvar com um toque e carregar mais."),
@@ -1142,7 +1142,7 @@ export const blockRegistry = [
   },
   {
     id: "stay-search-01",
-    title: tr("Busca de estadia"),
+    title: tr("Busca de hospedagem"),
     category: "discovery",
     description:
       tr("Buscar hospedagem por datas e preço, ver as estadias no mapa e comparar nota e total das noites."),
@@ -1155,7 +1155,7 @@ export const blockRegistry = [
   },
   {
     id: "stay-01",
-    title: tr("Anúncio da estadia"),
+    title: tr("Anúncio de temporada"),
     category: "discovery",
     description:
       tr("Reservar uma estadia: ver as fotos e a casa, escolher as datas e os hóspedes e conferir o preço."),
@@ -1173,7 +1173,7 @@ export const blockRegistry = [
   },
   {
     id: "bento-01",
-    title: tr("Home de dados em bento"),
+    title: tr("Grade bento"),
     category: "dashboards",
     description:
       tr("Ver os números de um site de dados numa grade bento: destaque, número grande, indicadores e análise."),
@@ -1185,7 +1185,7 @@ export const blockRegistry = [
   },
   {
     id: "status-page-01",
-    title: tr("Status do serviço"),
+    title: tr("Página de status"),
     category: "dashboards",
     description:
       tr("Ver se um serviço está no ar: disponibilidade de 90 dias por sistema, incidentes e aviso por e-mail."),
@@ -1194,7 +1194,7 @@ export const blockRegistry = [
   },
   ...(["inline", "drawer"] as const).map((presentation, index) => ({
     id: `conversation-0${index + 1}`,
-    title: tr(presentation === "inline" ? "Perguntas sobre o projeto" : "Conversa em painel lateral"),
+    title: presentation === "inline" ? tr("Chat com contexto") : tr("Chat em painel lateral"),
     category: "conversation",
     description: tr(presentation === "inline"
       ? "Conversar sobre um projeto com o contexto ao lado, cancelar um envio e manter o rascunho no erro."

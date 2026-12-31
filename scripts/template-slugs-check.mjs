@@ -5,8 +5,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 export const SLUG_LOCALES = ["pt", "en", "es"];
-// Termo igual nos três idiomas: quem busca em português e em espanhol usa a palavra inglesa.
-export const SAME_AS_ENGLISH = new Set(["checkout", "dashboard"]);
+// Termo igual ao inglês: quem busca em português (e, nos dois primeiros, em espanhol) usa a palavra inglesa.
+export const SAME_AS_ENGLISH = new Set(["checkout", "dashboard", "stories"]);
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const NUMBERED = /-\d\d$/;
 
@@ -51,6 +51,38 @@ export function checkTemplateSlugs(slugs, ids, seo = null) {
         const description = seo[id]?.description?.[locale];
         if (!description) errors.push(`${id}: sem descrição de busca em ${locale} (templateSeo.json)`);
         else if (description.length < 70 || description.length > 160) errors.push(`${id}: descrição ${locale} com ${description.length} caracteres (70 a 160)`);
+      }
+    }
+  }
+  return errors;
+}
+
+export function readTemplateIndustries(root = ".") {
+  return JSON.parse(readFileSync(join(root, "src/pages/RefySitePage/templateIndustries.json"), "utf8"));
+}
+export function readLegacyTemplateSlugs(root = ".") {
+  return JSON.parse(readFileSync(join(root, "scripts/template-legacy-slugs.json"), "utf8"));
+}
+
+/**
+ * Desde 12/2026 a tela mora em /templates/<indústria>/<tela>, como diz a trilha. Toda tela do catálogo
+ * precisa de slug e de indústria para ter endereço; e o endereço solto de antes (/templates/<slug>, que
+ * agora só redireciona) não pode ter o slug de uma indústria, que é página no mesmo lugar.
+ */
+export function checkTemplateHierarchy({ slugs, ids, industries, legacy = {} }) {
+  const errors = [];
+  const keys = new Set(industries.industries.map((item) => item.key));
+  const industrySlugs = Object.fromEntries(SLUG_LOCALES.map((locale) => [locale, new Set(industries.industries.map((item) => item.slug?.[locale]))]));
+  for (const id of ids) {
+    const industry = industries.templates?.[id];
+    if (!slugs[id]) errors.push(`${id}: sem slug em templateSlugs.json, e sem slug a tela não tem endereço /templates/<indústria>/<tela>`);
+    if (!industry) errors.push(`${id}: sem indústria em templateIndustries.json ("templates"), e sem indústria a tela não tem endereço /templates/<indústria>/<tela>`);
+    else if (!keys.has(industry)) errors.push(`${id}: a indústria "${industry}" não existe em templateIndustries.json`);
+  }
+  for (const [label, map] of [["slug", slugs], ["slug antigo", legacy]]) {
+    for (const [id, entry] of Object.entries(map)) {
+      for (const locale of SLUG_LOCALES) {
+        if (entry?.[locale] && industrySlugs[locale].has(entry[locale])) errors.push(`${id}: ${label} ${locale} "${entry[locale]}" é o slug de uma indústria; /templates/${entry[locale]} seria a indústria e o redirecionamento da tela ao mesmo tempo`);
       }
     }
   }

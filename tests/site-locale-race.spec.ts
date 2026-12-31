@@ -13,9 +13,9 @@ test.beforeAll(async () => { site = await serveBuiltSite({ immutableAssets: true
 test.afterAll(async () => { await site?.close(); });
 
 // Frases que só existem na vitrine em português. Em espanhol são "pantallas", "Todas las
-// plantillas", "Buscar plantilla" e "Categorías"; em inglês, "screens", "All templates",
-// "Search templates" e "Categories".
-const portuguese = /\btelas\b|Todos os templates|Buscar template|\bCategorias\b|Escolher template/;
+// plantillas", "Buscar plantilla" e "Industrias"; em inglês, "screens", "All templates",
+// "Search templates" e "Industries".
+const portuguese = /\btelas\b|Todos os templates|Buscar template|Indústrias|Escolher template/;
 
 /**
  * Rede de 150 ms e 2 MB/s, CPU 4x. Além disso, o texto dos componentes em espanhol (assets/es-*.js) chega
@@ -71,7 +71,7 @@ async function loads(browser: Browser, path: string, visits: number) {
   return failures;
 }
 
-for (const path of ["/es/plantillas", "/es/plantillas/categorias"]) {
+for (const path of ["/es/plantillas", "/es/plantillas/social"]) {
   test(`${path} sai em espanhol nas 20 cargas, com rede e CPU limitadas`, async ({ browser }) => {
     // No CI público cada um leva perto de 2 min. Com 5 min, um teste travado reprova sozinho e não come o job.
     test.setTimeout(5 * 60_000);
@@ -84,7 +84,7 @@ for (const path of ["/es/plantillas", "/es/plantillas/categorias"]) {
 test("inglês, indústria e template saem no idioma do endereço, com rede e CPU limitadas", async ({ browser }) => {
   test.setTimeout(5 * 60_000);
   const failures: string[] = [];
-  for (const path of ["/en/templates/categories", "/es/plantillas/categorias/social", "/es/plantillas/feed-de-fotos"]) {
+  for (const path of ["/en/templates", "/es/plantillas/social", "/es/plantillas/social/feed-de-fotos"]) {
     failures.push(...(await loads(browser, path, 5)).map((failure) => `${path}: ${failure}`));
   }
   expect(failures, `${failures.length} de 30 cargas com texto em português`).toEqual([]);

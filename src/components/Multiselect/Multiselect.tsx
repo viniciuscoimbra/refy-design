@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 import type { InputHTMLAttributes } from "react";
+import { scrollWithin } from "../../lib/scrollWithin";
 import { cn } from "../../lib/cn";
 import { GlassFill, useGlassHost } from "../../material/Glass";
 import styles from "./Multiselect.module.css";
@@ -141,10 +142,11 @@ export const Multiselect = forwardRef<HTMLInputElement, MultiselectProps>(
       if (activeIndex >= filtered.length) setActiveIndex(0);
     }, [filtered.length, activeIndex]);
 
-    // mantém a opção ativa visível ao navegar pelo teclado
+    // Mantém a opção ativa visível ao navegar pelo teclado, rolando só a lista: scrollIntoView
+    // rolava também a janela até a opção.
     useEffect(() => {
       if (open && activeId)
-        document.getElementById(activeId)?.scrollIntoView({ block: "nearest" });
+        scrollWithin(document.getElementById(activeId), wrapRef.current);
     }, [open, activeId]);
 
     // Fecha após o clique externo, sem deslocar seu alvo entre pointerdown e click.

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.46.0",
-  "sourceSha256": "bb7020109194d604954041a54fcdc36de0e19370e80735da222b4c14881d4859",
+  "packageVersion": "1.47.0",
+  "sourceSha256": "210a9a99d0593be3ddc25c571f4c0e1bc5603cb6af8d98fea2cb6022afafee61",
   "collections": [
     {
       "id": "core",
-      "label": "Core",
+      "label": "Componentes essenciais",
       "kind": "core",
       "description": "Componentes de propósito geral para compor interfaces. Não indica certificação ou estabilidade.",
       "keywords": [
@@ -35,7 +35,7 @@
     },
     {
       "id": "geolocation",
-      "label": "Geolocalização",
+      "label": "Mapas e geolocalização",
       "kind": "specialized",
       "description": "Seleção de áreas e contexto geográfico com provedores externos opcionais.",
       "keywords": [
@@ -113,7 +113,7 @@
     },
     {
       "id": "finance",
-      "label": "Financeiro",
+      "label": "Financeiro e pagamentos",
       "kind": "specialized",
       "description": "Apresentação de cobrança e informações financeiras.",
       "keywords": [
@@ -8550,7 +8550,9 @@
         "Use it at the top of a page that sits deep in a hierarchy, so people see where they are and go back up: Projects / Refy / Settings.",
         "Each level except the last is a link; the last one is the current page.",
         "Long paths fold the middle into a menu after `collapseAfter` levels.",
-        "When the path does not fit its width, as on a phone, the middle levels also go into that menu and the current page wraps to a second line instead of being cut."
+        "When the path does not fit its width, as on a phone, the middle levels also go into that menu and the current page wraps to a second line instead of being cut.",
+        "Where the parent level is part of what the page says, as in site navigation, pass `fit=\"wrap\"`: no level goes into the menu, the trail wraps to a new line and every earlier level stays a link.",
+        "In the menu, each hidden level is still a link: it opens in a new tab and shows the address."
       ],
       "alternatives": [
         "Switching between sections at the same level: Tabs or NavigationMenu.",
@@ -15540,7 +15542,7 @@
   "templates": [
     {
       "id": "playlist-01",
-      "title": "Playlist",
+      "title": "Music playlist",
       "description": "Listen to a playlist: reorder tracks, like them, set the volume and control the player fixed at the bottom.",
       "category": "media",
       "featured": true,
@@ -15560,25 +15562,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Playlist",
+          "title": "Playlist de música",
           "description": "Ouvir uma playlist: reordenar faixas, curtir, ajustar o volume e controlar o tocador fixo no rodapé."
         },
         "es": {
-          "title": "Playlist",
+          "title": "Lista de reproducción",
           "description": "Escuchar una lista: reordenar pistas, dar me gusta, ajustar el volumen y controlar el reproductor fijo abajo."
         }
       },
-      "url": "https://refy.design/templates/playlist-de-musica",
+      "url": "https://refy.design/templates/midia-e-streaming/playlist-de-musica",
       "urls": {
-        "pt": "https://refy.design/templates/playlist-de-musica",
-        "en": "https://refy.design/en/templates/music-playlist",
-        "es": "https://refy.design/es/plantillas/lista-de-reproduccion"
+        "pt": "https://refy.design/templates/midia-e-streaming/playlist-de-musica",
+        "en": "https://refy.design/en/templates/media-and-streaming/music-playlist",
+        "es": "https://refy.design/es/plantillas/medios-y-streaming/lista-de-reproduccion"
       },
       "document": "templates/playlist-01.json"
     },
     {
       "id": "swipe-01",
-      "title": "Pick by cards",
+      "title": "Swipe cards",
       "description": "Pick homes one card at a time: swipe right to book a visit, swipe left to pass.",
       "category": "discovery",
       "featured": true,
@@ -15598,25 +15600,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Escolha por cartões",
+          "title": "Cartões deslizáveis",
           "description": "Escolher imóveis um cartão por vez: arrastar para a direita marca visita, para a esquerda passa."
         },
         "es": {
-          "title": "Elección por tarjetas",
+          "title": "Tarjetas deslizables",
           "description": "Elegir inmuebles una tarjeta a la vez: deslizar a la derecha agenda visita, a la izquierda pasa."
         }
       },
-      "url": "https://refy.design/templates/swipe-de-cartoes",
+      "url": "https://refy.design/templates/imoveis/cartoes-deslizaveis",
       "urls": {
-        "pt": "https://refy.design/templates/swipe-de-cartoes",
-        "en": "https://refy.design/en/templates/swipe-cards",
-        "es": "https://refy.design/es/plantillas/tarjetas-deslizables"
+        "pt": "https://refy.design/templates/imoveis/cartoes-deslizaveis",
+        "en": "https://refy.design/en/templates/real-estate/swipe-cards",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/tarjetas-deslizables"
       },
       "document": "templates/swipe-01.json"
     },
     {
       "id": "area-01",
-      "title": "Search by area",
+      "title": "Map property search",
       "description": "Search homes on a neighborhood map: the radius suggests neighbors, a tap decides and the list updates.",
       "category": "discovery",
       "featured": true,
@@ -15636,25 +15638,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Busca por região",
+          "title": "Busca de imóveis no mapa",
           "description": "Buscar imóveis no mapa de bairros: o raio sugere vizinhos, o toque decide quem entra e a lista responde."
         },
         "es": {
-          "title": "Búsqueda por zona",
+          "title": "Búsqueda de inmuebles en mapa",
           "description": "Buscar inmuebles en un mapa de barrios: el radio sugiere vecinos, un toque decide y la lista responde."
         }
       },
-      "url": "https://refy.design/templates/busca-de-imoveis-no-mapa",
+      "url": "https://refy.design/templates/imoveis/busca-de-imoveis-no-mapa",
       "urls": {
-        "pt": "https://refy.design/templates/busca-de-imoveis-no-mapa",
-        "en": "https://refy.design/en/templates/map-property-search",
-        "es": "https://refy.design/es/plantillas/busqueda-de-inmuebles-en-mapa"
+        "pt": "https://refy.design/templates/imoveis/busca-de-imoveis-no-mapa",
+        "en": "https://refy.design/en/templates/real-estate/map-property-search",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/busqueda-de-inmuebles-en-mapa"
       },
       "document": "templates/area-01.json"
     },
     {
       "id": "route-01",
-      "title": "Visit route",
+      "title": "Visit route map",
       "description": "Follow the day's visits on a map: pick a stop on the map or in the list and mark each visit done.",
       "category": "discovery",
       "featured": false,
@@ -15680,19 +15682,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Roteiro de visitas",
+          "title": "Roteiro de visitas no mapa",
           "description": "Seguir as visitas do dia no mapa: escolher uma parada no mapa ou na lista e marcar cada visita feita."
         },
         "es": {
-          "title": "Ruta de visitas",
+          "title": "Ruta de visitas en mapa",
           "description": "Seguir las visitas del día en el mapa: elegir una parada en el mapa o la lista y marcar cada visita hecha."
         }
       },
-      "url": "https://refy.design/templates/roteiro-de-visitas-no-mapa",
+      "url": "https://refy.design/templates/imoveis/roteiro-de-visitas-no-mapa",
       "urls": {
-        "pt": "https://refy.design/templates/roteiro-de-visitas-no-mapa",
-        "en": "https://refy.design/en/templates/visit-route-map",
-        "es": "https://refy.design/es/plantillas/ruta-de-visitas-en-mapa"
+        "pt": "https://refy.design/templates/imoveis/roteiro-de-visitas-no-mapa",
+        "en": "https://refy.design/en/templates/real-estate/visit-route-map",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/ruta-de-visitas-en-mapa"
       },
       "document": "templates/route-01.json"
     },
@@ -15726,11 +15728,11 @@
           "description": "Pedir inmuebles en texto libre y corregir en las etiquetas lo que entendió el asistente, sin empezar de nuevo."
         }
       },
-      "url": "https://refy.design/templates/assistente-de-busca",
+      "url": "https://refy.design/templates/imoveis/assistente-de-busca",
       "urls": {
-        "pt": "https://refy.design/templates/assistente-de-busca",
-        "en": "https://refy.design/en/templates/search-assistant",
-        "es": "https://refy.design/es/plantillas/asistente-de-busqueda"
+        "pt": "https://refy.design/templates/imoveis/assistente-de-busca",
+        "en": "https://refy.design/en/templates/real-estate/search-assistant",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/asistente-de-busqueda"
       },
       "document": "templates/assistant-01.json"
     },
@@ -15768,15 +15770,15 @@
           "description": "Atender clientes: abrir uma conversa da lista, responder, resolver e reabrir no mesmo lugar."
         },
         "es": {
-          "title": "Bandeja de atención",
+          "title": "Bandeja de atención al cliente",
           "description": "Atender clientes: abrir una conversación de la lista, responder, resolver y reabrir en el mismo lugar."
         }
       },
-      "url": "https://refy.design/templates/caixa-de-atendimento",
+      "url": "https://refy.design/templates/saas-e-dados/caixa-de-atendimento",
       "urls": {
-        "pt": "https://refy.design/templates/caixa-de-atendimento",
-        "en": "https://refy.design/en/templates/support-inbox",
-        "es": "https://refy.design/es/plantillas/bandeja-de-atencion-al-cliente"
+        "pt": "https://refy.design/templates/saas-e-dados/caixa-de-atendimento",
+        "en": "https://refy.design/en/templates/saas-and-data/support-inbox",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/bandeja-de-atencion-al-cliente"
       },
       "document": "templates/inbox-01.json"
     },
@@ -15810,17 +15812,17 @@
           "description": "Marcar todos los horarios en que puede visitar el inmueble y revisar el resumen por día antes de enviar."
         }
       },
-      "url": "https://refy.design/templates/agendar-visita",
+      "url": "https://refy.design/templates/imoveis/agendar-visita",
       "urls": {
-        "pt": "https://refy.design/templates/agendar-visita",
-        "en": "https://refy.design/en/templates/book-a-visit",
-        "es": "https://refy.design/es/plantillas/agendar-visita"
+        "pt": "https://refy.design/templates/imoveis/agendar-visita",
+        "en": "https://refy.design/en/templates/real-estate/book-a-visit",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/agendar-visita"
       },
       "document": "templates/visit-01.json"
     },
     {
       "id": "store-01",
-      "title": "Store with bag",
+      "title": "Storefront with bag",
       "description": "Shop in a store: filter by category, add to the bag, change quantities and see shipping and total.",
       "category": "store",
       "featured": true,
@@ -15846,19 +15848,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Loja com sacola",
+          "title": "Vitrine com sacola",
           "description": "Comprar numa loja: filtrar por categoria, pôr na sacola, mudar quantidades e ver frete e total."
         },
         "es": {
-          "title": "Tienda con bolsa",
+          "title": "Escaparate con bolsa",
           "description": "Comprar en una tienda: filtrar por categoría, añadir a la bolsa, cambiar cantidades y ver envío y total."
         }
       },
-      "url": "https://refy.design/templates/loja-virtual",
+      "url": "https://refy.design/templates/e-commerce/vitrine-com-sacola",
       "urls": {
-        "pt": "https://refy.design/templates/loja-virtual",
-        "en": "https://refy.design/en/templates/online-store",
-        "es": "https://refy.design/es/plantillas/tienda-online"
+        "pt": "https://refy.design/templates/e-commerce/vitrine-com-sacola",
+        "en": "https://refy.design/en/templates/ecommerce/storefront-with-bag",
+        "es": "https://refy.design/es/plantillas/ecommerce/escaparate-con-bolsa"
       },
       "document": "templates/store-01.json"
     },
@@ -15894,15 +15896,15 @@
           "description": "Pagar um pedido: conferir itens, frete e total e pagar com cartão ou Pix por QR Code."
         },
         "es": {
-          "title": "Finalizar compra",
+          "title": "Checkout",
           "description": "Pagar un pedido: revisar artículos, envío y total, y pagar con tarjeta o con Pix por código QR."
         }
       },
-      "url": "https://refy.design/templates/checkout",
+      "url": "https://refy.design/templates/e-commerce/checkout",
       "urls": {
-        "pt": "https://refy.design/templates/checkout",
-        "en": "https://refy.design/en/templates/checkout",
-        "es": "https://refy.design/es/plantillas/checkout"
+        "pt": "https://refy.design/templates/e-commerce/checkout",
+        "en": "https://refy.design/en/templates/ecommerce/checkout",
+        "es": "https://refy.design/es/plantillas/ecommerce/checkout"
       },
       "document": "templates/checkout-01.json"
     },
@@ -15948,17 +15950,17 @@
           "description": "Elegir un producto: ver las fotos, el precio en oferta, color y talla, leer opiniones y añadirlo a la bolsa."
         }
       },
-      "url": "https://refy.design/templates/pagina-de-produto",
+      "url": "https://refy.design/templates/e-commerce/pagina-de-produto",
       "urls": {
-        "pt": "https://refy.design/templates/pagina-de-produto",
-        "en": "https://refy.design/en/templates/product-page",
-        "es": "https://refy.design/es/plantillas/pagina-de-producto"
+        "pt": "https://refy.design/templates/e-commerce/pagina-de-produto",
+        "en": "https://refy.design/en/templates/ecommerce/product-page",
+        "es": "https://refy.design/es/plantillas/ecommerce/pagina-de-producto"
       },
       "document": "templates/product-page-01.json"
     },
     {
       "id": "seat-select-01",
-      "title": "Choose seats",
+      "title": "Seat selection",
       "description": "Choose each passenger's seat on the plane map, with the price of each row and the total.",
       "category": "store",
       "featured": false,
@@ -15978,25 +15980,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Escolher assento",
+          "title": "Escolha de assentos",
           "description": "Escolher o assento de cada passageiro no mapa do avião, com o preço de cada fileira e o total."
         },
         "es": {
-          "title": "Elegir asiento",
+          "title": "Selección de asientos",
           "description": "Elegir el asiento de cada pasajero en el mapa del avión, con el precio de cada fila y el total."
         }
       },
-      "url": "https://refy.design/templates/escolha-de-assento",
+      "url": "https://refy.design/templates/viagem/escolha-de-assentos",
       "urls": {
-        "pt": "https://refy.design/templates/escolha-de-assento",
-        "en": "https://refy.design/en/templates/seat-selection",
-        "es": "https://refy.design/es/plantillas/seleccion-de-asientos"
+        "pt": "https://refy.design/templates/viagem/escolha-de-assentos",
+        "en": "https://refy.design/en/templates/travel/seat-selection",
+        "es": "https://refy.design/es/plantillas/viajes/seleccion-de-asientos"
       },
       "document": "templates/seat-select-01.json"
     },
     {
       "id": "order-01",
-      "title": "Track order",
+      "title": "Order tracking",
       "description": "Track an order: the delivery steps, each stop, what is in the package and the arrival alert.",
       "category": "store",
       "featured": false,
@@ -16016,25 +16018,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Acompanhar pedido",
+          "title": "Rastreio de pedido",
           "description": "Acompanhar um pedido: as etapas da entrega, cada parada, o que veio no pacote e o aviso de chegada."
         },
         "es": {
-          "title": "Seguir pedido",
+          "title": "Seguimiento de pedido",
           "description": "Seguir un pedido: las etapas de la entrega, cada parada, lo que trae el paquete y el aviso de llegada."
         }
       },
-      "url": "https://refy.design/templates/rastreio-de-pedido",
+      "url": "https://refy.design/templates/e-commerce/rastreio-de-pedido",
       "urls": {
-        "pt": "https://refy.design/templates/rastreio-de-pedido",
-        "en": "https://refy.design/en/templates/order-tracking",
-        "es": "https://refy.design/es/plantillas/seguimiento-de-pedido"
+        "pt": "https://refy.design/templates/e-commerce/rastreio-de-pedido",
+        "en": "https://refy.design/en/templates/ecommerce/order-tracking",
+        "es": "https://refy.design/es/plantillas/ecommerce/seguimiento-de-pedido"
       },
       "document": "templates/order-01.json"
     },
     {
       "id": "customer-01",
-      "title": "Customer record",
+      "title": "CRM customer profile",
       "description": "See a customer record: the open deal, what they paid, the contact and the history, and save a note.",
       "category": "productivity",
       "featured": false,
@@ -16070,17 +16072,17 @@
           "description": "Ver la ficha de un cliente: el negocio abierto, lo que pagó, el contacto y el historial, y guardar una nota."
         }
       },
-      "url": "https://refy.design/templates/ficha-do-cliente-crm",
+      "url": "https://refy.design/templates/saas-e-dados/ficha-do-cliente",
       "urls": {
-        "pt": "https://refy.design/templates/ficha-do-cliente-crm",
-        "en": "https://refy.design/en/templates/crm-customer-profile",
-        "es": "https://refy.design/es/plantillas/ficha-de-cliente-crm"
+        "pt": "https://refy.design/templates/saas-e-dados/ficha-do-cliente",
+        "en": "https://refy.design/en/templates/saas-and-data/crm-customer-profile",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/ficha-del-cliente"
       },
       "document": "templates/customer-01.json"
     },
     {
       "id": "board-01",
-      "title": "Task board",
+      "title": "Kanban board",
       "description": "Move tasks between project stages by dragging cards, open details and create a task.",
       "category": "productivity",
       "featured": true,
@@ -16108,25 +16110,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Quadro de tarefas",
+          "title": "Quadro kanban",
           "description": "Mover tarefas entre as etapas de um projeto arrastando os cartões, abrir detalhes e criar tarefa."
         },
         "es": {
-          "title": "Tablero de tareas",
+          "title": "Tablero kanban",
           "description": "Mover tareas entre las etapas de un proyecto arrastrando tarjetas, abrir detalles y crear una tarea."
         }
       },
-      "url": "https://refy.design/templates/quadro-kanban",
+      "url": "https://refy.design/templates/produtividade/quadro-kanban",
       "urls": {
-        "pt": "https://refy.design/templates/quadro-kanban",
-        "en": "https://refy.design/en/templates/kanban-board",
-        "es": "https://refy.design/es/plantillas/tablero-kanban"
+        "pt": "https://refy.design/templates/produtividade/quadro-kanban",
+        "en": "https://refy.design/en/templates/productivity/kanban-board",
+        "es": "https://refy.design/es/plantillas/productividad/tablero-kanban"
       },
       "document": "templates/board-01.json"
     },
     {
       "id": "priorities-01",
-      "title": "Quarter priorities",
+      "title": "Priority matrix",
       "description": "Compare ideas by impact and effort, open the reason behind each and see when the quarter overflows.",
       "category": "productivity",
       "featured": false,
@@ -16148,25 +16150,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Prioridades do trimestre",
+          "title": "Matriz de prioridades",
           "description": "Comparar ideias por impacto e esforço, abrir o motivo de cada uma e ver quando o trimestre estoura."
         },
         "es": {
-          "title": "Prioridades del trimestre",
+          "title": "Matriz de prioridades",
           "description": "Comparar ideas por impacto y esfuerzo, abrir el motivo de cada una y ver cuándo se desborda el trimestre."
         }
       },
-      "url": "https://refy.design/templates/matriz-de-prioridades",
+      "url": "https://refy.design/templates/produtividade/matriz-de-prioridades",
       "urls": {
-        "pt": "https://refy.design/templates/matriz-de-prioridades",
-        "en": "https://refy.design/en/templates/priority-matrix",
-        "es": "https://refy.design/es/plantillas/matriz-de-prioridades"
+        "pt": "https://refy.design/templates/produtividade/matriz-de-prioridades",
+        "en": "https://refy.design/en/templates/productivity/priority-matrix",
+        "es": "https://refy.design/es/plantillas/productividad/matriz-de-prioridades"
       },
       "document": "templates/priorities-01.json"
     },
     {
       "id": "agenda-01",
-      "title": "Day planner",
+      "title": "Daily planner",
       "description": "Pick a day on the month calendar, see its appointments and busy hours and book a new one.",
       "category": "productivity",
       "featured": false,
@@ -16196,15 +16198,15 @@
           "description": "Escolher um dia no calendário do mês, ver os compromissos e as horas ocupadas e marcar um novo."
         },
         "es": {
-          "title": "Agenda del día",
+          "title": "Agenda diaria",
           "description": "Elegir un día en el calendario del mes, ver las citas y las horas ocupadas y agendar una nueva."
         }
       },
-      "url": "https://refy.design/templates/agenda-do-dia",
+      "url": "https://refy.design/templates/produtividade/agenda-do-dia",
       "urls": {
-        "pt": "https://refy.design/templates/agenda-do-dia",
-        "en": "https://refy.design/en/templates/daily-planner",
-        "es": "https://refy.design/es/plantillas/agenda-diaria"
+        "pt": "https://refy.design/templates/produtividade/agenda-do-dia",
+        "en": "https://refy.design/en/templates/productivity/daily-planner",
+        "es": "https://refy.design/es/plantillas/productividad/agenda-diaria"
       },
       "document": "templates/agenda-01.json"
     },
@@ -16234,25 +16236,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Painel de projetos",
+          "title": "Dashboard de projetos",
           "description": "Ver métricas, entregas e projetos da equipe na página inicial de um produto e navegar pelo menu."
         },
         "es": {
-          "title": "Panel de proyectos",
+          "title": "Dashboard de proyectos",
           "description": "Ver métricas, entregas y proyectos del equipo en la página de inicio de un producto y navegar con el menú."
         }
       },
-      "url": "https://refy.design/templates/dashboard",
+      "url": "https://refy.design/templates/saas-e-dados/dashboard-de-projetos",
       "urls": {
-        "pt": "https://refy.design/templates/dashboard",
-        "en": "https://refy.design/en/templates/dashboard",
-        "es": "https://refy.design/es/plantillas/dashboard"
+        "pt": "https://refy.design/templates/saas-e-dados/dashboard-de-projetos",
+        "en": "https://refy.design/en/templates/saas-and-data/projects-dashboard",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/dashboard-de-proyectos"
       },
       "document": "templates/dashboard-01.json"
     },
     {
       "id": "sidebar-01",
-      "title": "Expanded side menu",
+      "title": "Expanded sidebar",
       "description": "Move around a product with the open sidebar: workspace, account and pages. On a phone, it becomes a drawer.",
       "category": "navigation",
       "featured": true,
@@ -16282,17 +16284,17 @@
           "description": "Navegar por un producto con el menú lateral abierto: espacio de trabajo, cuenta y páginas. En el móvil, cajón."
         }
       },
-      "url": "https://refy.design/templates/menu-lateral-expandido",
+      "url": "https://refy.design/templates/saas-e-dados/menu-lateral-expandido",
       "urls": {
-        "pt": "https://refy.design/templates/menu-lateral-expandido",
-        "en": "https://refy.design/en/templates/expanded-sidebar",
-        "es": "https://refy.design/es/plantillas/menu-lateral-expandido"
+        "pt": "https://refy.design/templates/saas-e-dados/menu-lateral-expandido",
+        "en": "https://refy.design/en/templates/saas-and-data/expanded-sidebar",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/menu-lateral-expandido"
       },
       "document": "templates/sidebar-01.json"
     },
     {
       "id": "sidebar-02",
-      "title": "Compact side menu",
+      "title": "Compact sidebar",
       "description": "Navigate with an icon-only sidebar and expand it with one click when you need the names.",
       "category": "navigation",
       "featured": false,
@@ -16320,17 +16322,17 @@
           "description": "Navegar con el menú lateral solo de íconos y expandirlo con un clic cuando necesites los nombres."
         }
       },
-      "url": "https://refy.design/templates/menu-lateral-compacto",
+      "url": "https://refy.design/templates/saas-e-dados/menu-lateral-compacto",
       "urls": {
-        "pt": "https://refy.design/templates/menu-lateral-compacto",
-        "en": "https://refy.design/en/templates/compact-sidebar",
-        "es": "https://refy.design/es/plantillas/menu-lateral-compacto"
+        "pt": "https://refy.design/templates/saas-e-dados/menu-lateral-compacto",
+        "en": "https://refy.design/en/templates/saas-and-data/compact-sidebar",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/menu-lateral-compacto"
       },
       "document": "templates/sidebar-02.json"
     },
     {
       "id": "login-01",
-      "title": "Centered sign-in",
+      "title": "Centered login",
       "description": "Sign in with email and password on a centered form, with recovery and a code in the same flow.",
       "category": "access",
       "featured": false,
@@ -16352,25 +16354,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Entrada centralizada",
+          "title": "Login centralizado",
           "description": "Entrar com e-mail e senha num formulário centralizado, com recuperação e código no mesmo fluxo."
         },
         "es": {
-          "title": "Acceso centrado",
+          "title": "Inicio de sesión centrado",
           "description": "Iniciar sesión con correo y contraseña en un formulario centrado, con recuperación y código en el mismo flujo."
         }
       },
-      "url": "https://refy.design/templates/login-centralizado",
+      "url": "https://refy.design/templates/conta-e-acesso/login-centralizado",
       "urls": {
-        "pt": "https://refy.design/templates/login-centralizado",
-        "en": "https://refy.design/en/templates/centered-login",
-        "es": "https://refy.design/es/plantillas/inicio-de-sesion-centrado"
+        "pt": "https://refy.design/templates/conta-e-acesso/login-centralizado",
+        "en": "https://refy.design/en/templates/account-and-sign-in/centered-login",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/inicio-de-sesion-centrado"
       },
       "document": "templates/login-01.json"
     },
     {
       "id": "login-02",
-      "title": "Two-column sign-in",
+      "title": "Two-column login",
       "description": "Sign in with email and password or an outside account, with the form beside the presentation.",
       "category": "access",
       "featured": true,
@@ -16392,19 +16394,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Entrada em duas colunas",
+          "title": "Login em duas colunas",
           "description": "Entrar com e-mail e senha ou uma conta externa, com o formulário ao lado da apresentação."
         },
         "es": {
-          "title": "Acceso en dos columnas",
+          "title": "Inicio de sesión en dos columnas",
           "description": "Iniciar sesión con correo y contraseña o una cuenta externa, con el formulario junto a la presentación."
         }
       },
-      "url": "https://refy.design/templates/login-em-duas-colunas",
+      "url": "https://refy.design/templates/conta-e-acesso/login-em-duas-colunas",
       "urls": {
-        "pt": "https://refy.design/templates/login-em-duas-colunas",
-        "en": "https://refy.design/en/templates/two-column-login",
-        "es": "https://refy.design/es/plantillas/inicio-de-sesion-en-dos-columnas"
+        "pt": "https://refy.design/templates/conta-e-acesso/login-em-duas-colunas",
+        "en": "https://refy.design/en/templates/account-and-sign-in/two-column-login",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/inicio-de-sesion-en-dos-columnas"
       },
       "document": "templates/login-02.json"
     },
@@ -16440,11 +16442,11 @@
           "description": "Crear una cuenta en un formulario centrado, con la verificación por código en el mismo flujo."
         }
       },
-      "url": "https://refy.design/templates/cadastro-centralizado",
+      "url": "https://refy.design/templates/conta-e-acesso/cadastro-centralizado",
       "urls": {
-        "pt": "https://refy.design/templates/cadastro-centralizado",
-        "en": "https://refy.design/en/templates/centered-signup",
-        "es": "https://refy.design/es/plantillas/registro-centrado"
+        "pt": "https://refy.design/templates/conta-e-acesso/cadastro-centralizado",
+        "en": "https://refy.design/en/templates/account-and-sign-in/centered-signup",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/registro-centrado"
       },
       "document": "templates/signup-01.json"
     },
@@ -16480,17 +16482,17 @@
           "description": "Crear una cuenta con el formulario junto a la presentación; en el móvil, solo el formulario."
         }
       },
-      "url": "https://refy.design/templates/cadastro-em-duas-colunas",
+      "url": "https://refy.design/templates/conta-e-acesso/cadastro-em-duas-colunas",
       "urls": {
-        "pt": "https://refy.design/templates/cadastro-em-duas-colunas",
-        "en": "https://refy.design/en/templates/two-column-signup",
-        "es": "https://refy.design/es/plantillas/registro-en-dos-columnas"
+        "pt": "https://refy.design/templates/conta-e-acesso/cadastro-em-duas-colunas",
+        "en": "https://refy.design/en/templates/account-and-sign-in/two-column-signup",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/registro-en-dos-columnas"
       },
       "document": "templates/signup-02.json"
     },
     {
       "id": "recover-01",
-      "title": "Account recovery",
+      "title": "Forgot password",
       "description": "Recover a password: enter the email, type the code you got and set a new password.",
       "category": "access",
       "featured": false,
@@ -16508,25 +16510,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Recuperação de acesso",
+          "title": "Recuperar senha",
           "description": "Recuperar a senha: informar o e-mail, digitar o código recebido e definir uma senha nova."
         },
         "es": {
-          "title": "Recuperación de acceso",
+          "title": "Recuperar contraseña",
           "description": "Recuperar la contraseña: escribir el correo, el código recibido y definir una contraseña nueva."
         }
       },
-      "url": "https://refy.design/templates/recuperar-senha",
+      "url": "https://refy.design/templates/conta-e-acesso/recuperar-senha",
       "urls": {
-        "pt": "https://refy.design/templates/recuperar-senha",
-        "en": "https://refy.design/en/templates/forgot-password",
-        "es": "https://refy.design/es/plantillas/recuperar-contrasena"
+        "pt": "https://refy.design/templates/conta-e-acesso/recuperar-senha",
+        "en": "https://refy.design/en/templates/account-and-sign-in/forgot-password",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/recuperar-contrasena"
       },
       "document": "templates/recover-01.json"
     },
     {
       "id": "verify-01",
-      "title": "Code verification",
+      "title": "OTP verification",
       "description": "Confirm access with a six-digit code, see the error and ask for a new code.",
       "category": "access",
       "featured": false,
@@ -16550,17 +16552,17 @@
           "description": "Confirmar el acceso con un código de seis dígitos, ver el error y pedir un código nuevo."
         }
       },
-      "url": "https://refy.design/templates/verificacao-por-codigo",
+      "url": "https://refy.design/templates/conta-e-acesso/verificacao-por-codigo",
       "urls": {
-        "pt": "https://refy.design/templates/verificacao-por-codigo",
-        "en": "https://refy.design/en/templates/otp-verification",
-        "es": "https://refy.design/es/plantillas/verificacion-por-codigo"
+        "pt": "https://refy.design/templates/conta-e-acesso/verificacao-por-codigo",
+        "en": "https://refy.design/en/templates/account-and-sign-in/otp-verification",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/verificacion-por-codigo"
       },
       "document": "templates/verify-01.json"
     },
     {
       "id": "setup-01",
-      "title": "Guided setup",
+      "title": "Onboarding wizard",
       "description": "Create a workspace in three steps: name, access preferences and review.",
       "category": "account",
       "featured": false,
@@ -16584,21 +16586,21 @@
           "description": "Criar um espaço de trabalho em três etapas: nome, preferências de acesso e revisão."
         },
         "es": {
-          "title": "Configuración guiada",
+          "title": "Asistente de configuración",
           "description": "Crear un espacio de trabajo en tres pasos: nombre, preferencias de acceso y revisión."
         }
       },
-      "url": "https://refy.design/templates/configuracao-guiada",
+      "url": "https://refy.design/templates/conta-e-acesso/configuracao-guiada",
       "urls": {
-        "pt": "https://refy.design/templates/configuracao-guiada",
-        "en": "https://refy.design/en/templates/onboarding-wizard",
-        "es": "https://refy.design/es/plantillas/asistente-de-configuracion"
+        "pt": "https://refy.design/templates/conta-e-acesso/configuracao-guiada",
+        "en": "https://refy.design/en/templates/account-and-sign-in/onboarding-wizard",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/asistente-de-configuracion"
       },
       "document": "templates/setup-01.json"
     },
     {
       "id": "settings-01",
-      "title": "Profile and preferences",
+      "title": "Profile settings",
       "description": "Edit your profile and choose which notices to get on a product's account page.",
       "category": "account",
       "featured": false,
@@ -16622,25 +16624,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Perfil e preferências",
+          "title": "Configurações de perfil",
           "description": "Editar o perfil e escolher quais avisos receber na página de conta de um produto."
         },
         "es": {
-          "title": "Perfil y preferencias",
+          "title": "Configuración de perfil",
           "description": "Editar el perfil y elegir qué avisos recibir en la página de cuenta de un producto."
         }
       },
-      "url": "https://refy.design/templates/configuracoes-de-perfil",
+      "url": "https://refy.design/templates/conta-e-acesso/configuracoes-de-perfil",
       "urls": {
-        "pt": "https://refy.design/templates/configuracoes-de-perfil",
-        "en": "https://refy.design/en/templates/profile-settings",
-        "es": "https://refy.design/es/plantillas/configuracion-de-perfil"
+        "pt": "https://refy.design/templates/conta-e-acesso/configuracoes-de-perfil",
+        "en": "https://refy.design/en/templates/account-and-sign-in/profile-settings",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/configuracion-de-perfil"
       },
       "document": "templates/settings-01.json"
     },
     {
       "id": "library-01",
-      "title": "Materials library",
+      "title": "Content library",
       "description": "Search and filter materials, read one in a drawer and create a new one in a dialog.",
       "category": "content",
       "featured": false,
@@ -16672,11 +16674,11 @@
           "description": "Buscar y filtrar materiales, leer uno en un cajón y crear uno nuevo en un modal."
         }
       },
-      "url": "https://refy.design/templates/biblioteca-de-materiais",
+      "url": "https://refy.design/templates/conteudo-e-editorial/biblioteca-de-materiais",
       "urls": {
-        "pt": "https://refy.design/templates/biblioteca-de-materiais",
-        "en": "https://refy.design/en/templates/content-library",
-        "es": "https://refy.design/es/plantillas/biblioteca-de-materiales"
+        "pt": "https://refy.design/templates/conteudo-e-editorial/biblioteca-de-materiais",
+        "en": "https://refy.design/en/templates/publishing/content-library",
+        "es": "https://refy.design/es/plantillas/contenido-y-editorial/biblioteca-de-materiales"
       },
       "document": "templates/library-01.json"
     },
@@ -16704,17 +16706,17 @@
           "description": "Leer un artículo de ayuda con el índice al lado, que marca la sección en pantalla."
         }
       },
-      "url": "https://refy.design/templates/artigo-com-sumario",
+      "url": "https://refy.design/templates/conteudo-e-editorial/artigo-com-sumario",
       "urls": {
-        "pt": "https://refy.design/templates/artigo-com-sumario",
-        "en": "https://refy.design/en/templates/article-with-table-of-contents",
-        "es": "https://refy.design/es/plantillas/articulo-con-indice"
+        "pt": "https://refy.design/templates/conteudo-e-editorial/artigo-com-sumario",
+        "en": "https://refy.design/en/templates/publishing/article-with-table-of-contents",
+        "es": "https://refy.design/es/plantillas/contenido-y-editorial/articulo-con-indice"
       },
       "document": "templates/article-01.json"
     },
     {
       "id": "charts-01",
-      "title": "Audience analytics",
+      "title": "Analytics dashboard",
       "description": "Analyze the audience: pick the period, chart type and series, and read the data table.",
       "category": "dashboards",
       "featured": false,
@@ -16736,25 +16738,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Análise de audiência",
+          "title": "Painel de analytics",
           "description": "Analisar a audiência: escolher o período, o tipo de gráfico e as séries, e ler a tabela de dados."
         },
         "es": {
-          "title": "Análisis de audiencia",
+          "title": "Panel de analítica",
           "description": "Analizar la audiencia: elegir el período, el tipo de gráfico y las series, y leer la tabla de datos."
         }
       },
-      "url": "https://refy.design/templates/painel-de-analytics",
+      "url": "https://refy.design/templates/saas-e-dados/painel-de-analytics",
       "urls": {
-        "pt": "https://refy.design/templates/painel-de-analytics",
-        "en": "https://refy.design/en/templates/analytics-dashboard",
-        "es": "https://refy.design/es/plantillas/panel-de-analitica"
+        "pt": "https://refy.design/templates/saas-e-dados/painel-de-analytics",
+        "en": "https://refy.design/en/templates/saas-and-data/analytics-dashboard",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/panel-de-analitica"
       },
       "document": "templates/charts-01.json"
     },
     {
       "id": "files-01",
-      "title": "Files with folders",
+      "title": "File manager",
       "description": "Browse folders, select files in the table and act on several at once.",
       "category": "productivity",
       "featured": false,
@@ -16778,25 +16780,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Arquivos com pastas",
+          "title": "Gerenciador de arquivos",
           "description": "Navegar por pastas, marcar arquivos na tabela e agir sobre vários de uma vez."
         },
         "es": {
-          "title": "Archivos con carpetas",
+          "title": "Gestor de archivos",
           "description": "Navegar por carpetas, marcar archivos en la tabla y actuar sobre varios a la vez."
         }
       },
-      "url": "https://refy.design/templates/gerenciador-de-arquivos",
+      "url": "https://refy.design/templates/produtividade/gerenciador-de-arquivos",
       "urls": {
-        "pt": "https://refy.design/templates/gerenciador-de-arquivos",
-        "en": "https://refy.design/en/templates/file-manager",
-        "es": "https://refy.design/es/plantillas/gestor-de-archivos"
+        "pt": "https://refy.design/templates/produtividade/gerenciador-de-arquivos",
+        "en": "https://refy.design/en/templates/productivity/file-manager",
+        "es": "https://refy.design/es/plantillas/productividad/gestor-de-archivos"
       },
       "document": "templates/files-01.json"
     },
     {
       "id": "roadmap-01",
-      "title": "Roadmap",
+      "title": "Product roadmap",
       "description": "Follow the quarter on a Gantt by area: owners, milestones, dependencies and each item's detail.",
       "category": "productivity",
       "featured": false,
@@ -16822,25 +16824,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Roadmap",
+          "title": "Roadmap de produto",
           "description": "Acompanhar o trimestre no Gantt por área: responsáveis, marcos, dependências e o detalhe de cada item."
         },
         "es": {
-          "title": "Hoja de ruta",
+          "title": "Hoja de ruta de producto",
           "description": "Seguir el trimestre en un Gantt por área: responsables, hitos, dependencias y el detalle de cada ítem."
         }
       },
-      "url": "https://refy.design/templates/roadmap-de-produto",
+      "url": "https://refy.design/templates/produtividade/roadmap-de-produto",
       "urls": {
-        "pt": "https://refy.design/templates/roadmap-de-produto",
-        "en": "https://refy.design/en/templates/product-roadmap",
-        "es": "https://refy.design/es/plantillas/hoja-de-ruta-de-producto"
+        "pt": "https://refy.design/templates/produtividade/roadmap-de-produto",
+        "en": "https://refy.design/en/templates/productivity/product-roadmap",
+        "es": "https://refy.design/es/plantillas/productividad/hoja-de-ruta-de-producto"
       },
       "document": "templates/roadmap-01.json"
     },
     {
       "id": "discussion-01",
-      "title": "Discussion",
+      "title": "Discussion thread",
       "description": "Join a discussion: comment, reply, react, mention with @ and edit the title in place.",
       "category": "productivity",
       "featured": false,
@@ -16866,25 +16868,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Discussão",
+          "title": "Tópico de discussão",
           "description": "Participar de uma discussão: comentar, responder, reagir, mencionar com @ e editar o título no lugar."
         },
         "es": {
-          "title": "Discusión",
+          "title": "Hilo de discusión",
           "description": "Participar en una discusión: comentar, responder, reaccionar, mencionar con @ y editar el título en el lugar."
         }
       },
-      "url": "https://refy.design/templates/pagina-de-discussao",
+      "url": "https://refy.design/templates/saas-e-dados/topico-de-discussao",
       "urls": {
-        "pt": "https://refy.design/templates/pagina-de-discussao",
-        "en": "https://refy.design/en/templates/discussion-thread",
-        "es": "https://refy.design/es/plantillas/hilo-de-discusion"
+        "pt": "https://refy.design/templates/saas-e-dados/topico-de-discussao",
+        "en": "https://refy.design/en/templates/saas-and-data/discussion-thread",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/hilo-de-discusion"
       },
       "document": "templates/discussion-01.json"
     },
     {
       "id": "document-01",
-      "title": "Document",
+      "title": "Document editor",
       "description": "Write a team document: format text, type / for headings and lists and @ to mention someone.",
       "category": "productivity",
       "featured": false,
@@ -16906,25 +16908,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Documento",
+          "title": "Editor de documentos",
           "description": "Escrever um documento em equipe: formatar o texto, usar / para títulos e listas e @ para mencionar."
         },
         "es": {
-          "title": "Documento",
+          "title": "Editor de documentos",
           "description": "Escribir un documento en equipo: dar formato, usar / para títulos y listas y @ para mencionar."
         }
       },
-      "url": "https://refy.design/templates/editor-de-documentos",
+      "url": "https://refy.design/templates/produtividade/editor-de-documentos",
       "urls": {
-        "pt": "https://refy.design/templates/editor-de-documentos",
-        "en": "https://refy.design/en/templates/document-editor",
-        "es": "https://refy.design/es/plantillas/editor-de-documentos"
+        "pt": "https://refy.design/templates/produtividade/editor-de-documentos",
+        "en": "https://refy.design/en/templates/productivity/document-editor",
+        "es": "https://refy.design/es/plantillas/productividad/editor-de-documentos"
       },
       "document": "templates/document-01.json"
     },
     {
       "id": "account-setup-01",
-      "title": "Account setup",
+      "title": "Onboarding checklist",
       "description": "Complete a new account's first steps: profile, team, payment, domain and invites.",
       "category": "account",
       "featured": false,
@@ -16942,25 +16944,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Configurar conta",
+          "title": "Checklist de onboarding",
           "description": "Completar os primeiros passos de uma conta nova: perfil, equipe, pagamento, domínio e convites."
         },
         "es": {
-          "title": "Configurar cuenta",
+          "title": "Checklist de bienvenida",
           "description": "Completar los primeros pasos de una cuenta nueva: perfil, equipo, pago, dominio e invitaciones."
         }
       },
-      "url": "https://refy.design/templates/checklist-de-onboarding",
+      "url": "https://refy.design/templates/conta-e-acesso/checklist-de-onboarding",
       "urls": {
-        "pt": "https://refy.design/templates/checklist-de-onboarding",
-        "en": "https://refy.design/en/templates/onboarding-checklist",
-        "es": "https://refy.design/es/plantillas/checklist-de-bienvenida"
+        "pt": "https://refy.design/templates/conta-e-acesso/checklist-de-onboarding",
+        "en": "https://refy.design/en/templates/account-and-sign-in/onboarding-checklist",
+        "es": "https://refy.design/es/plantillas/cuenta-y-acceso/checklist-de-bienvenida"
       },
       "document": "templates/account-setup-01.json"
     },
     {
       "id": "bank-01",
-      "title": "Bank",
+      "title": "Banking app",
       "description": "See balance, card bill and transactions, hide the amounts with one tap and transfer, pay or request.",
       "category": "dashboards",
       "featured": false,
@@ -16983,25 +16985,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Banco",
+          "title": "App de banco",
           "description": "Ver saldo, fatura e movimentações, ocultar os valores com um toque e transferir, pagar ou cobrar."
         },
         "es": {
-          "title": "Banco",
+          "title": "App bancaria",
           "description": "Ver saldo, factura y movimientos, ocultar los montos con un toque y transferir, pagar o cobrar."
         }
       },
-      "url": "https://refy.design/templates/app-de-banco",
+      "url": "https://refy.design/templates/financas/app-de-banco",
       "urls": {
-        "pt": "https://refy.design/templates/app-de-banco",
-        "en": "https://refy.design/en/templates/banking-app",
-        "es": "https://refy.design/es/plantillas/app-bancaria"
+        "pt": "https://refy.design/templates/financas/app-de-banco",
+        "en": "https://refy.design/en/templates/finance/banking-app",
+        "es": "https://refy.design/es/plantillas/finanzas/app-bancaria"
       },
       "document": "templates/bank-01.json"
     },
     {
       "id": "account-home-01",
-      "title": "Account",
+      "title": "Digital account",
       "description": "See the account balance as one big number, act with four buttons and follow the savings goal.",
       "category": "dashboards",
       "featured": false,
@@ -17024,25 +17026,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Conta",
+          "title": "Conta digital",
           "description": "Ver o saldo da conta em número grande, agir com quatro botões e acompanhar a meta de economia."
         },
         "es": {
-          "title": "Cuenta",
+          "title": "Cuenta digital",
           "description": "Ver el saldo de la cuenta en un número grande, actuar con cuatro botones y seguir la meta de ahorro."
         }
       },
-      "url": "https://refy.design/templates/conta-digital",
+      "url": "https://refy.design/templates/financas/conta-digital",
       "urls": {
-        "pt": "https://refy.design/templates/conta-digital",
-        "en": "https://refy.design/en/templates/neobank-app-home",
-        "es": "https://refy.design/es/plantillas/cuenta-digital"
+        "pt": "https://refy.design/templates/financas/conta-digital",
+        "en": "https://refy.design/en/templates/finance/digital-account",
+        "es": "https://refy.design/es/plantillas/finanzas/cuenta-digital"
       },
       "document": "templates/account-home-01.json"
     },
     {
       "id": "issues-01",
-      "title": "My tasks",
+      "title": "Team task list",
       "description": "See the team's tasks grouped by status, search with the command bar and open one beside the list.",
       "category": "productivity",
       "featured": false,
@@ -17066,25 +17068,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Minhas tarefas",
+          "title": "Lista de tarefas da equipe",
           "description": "Ver as tarefas do time agrupadas por status, buscar pela barra de comando e abrir uma ao lado."
         },
         "es": {
-          "title": "Mis tareas",
+          "title": "Lista de tareas del equipo",
           "description": "Ver las tareas del equipo agrupadas por estado, buscar con la barra de comandos y abrir una al lado."
         }
       },
-      "url": "https://refy.design/templates/lista-de-tarefas-do-time",
+      "url": "https://refy.design/templates/produtividade/lista-de-tarefas-da-equipe",
       "urls": {
-        "pt": "https://refy.design/templates/lista-de-tarefas-do-time",
-        "en": "https://refy.design/en/templates/team-task-list",
-        "es": "https://refy.design/es/plantillas/lista-de-tareas-del-equipo"
+        "pt": "https://refy.design/templates/produtividade/lista-de-tarefas-da-equipe",
+        "en": "https://refy.design/en/templates/productivity/team-task-list",
+        "es": "https://refy.design/es/plantillas/productividad/lista-de-tareas-del-equipo"
       },
       "document": "templates/issues-01.json"
     },
     {
       "id": "lesson-01",
-      "title": "Lesson exercise",
+      "title": "Language learning exercise",
       "description": "Hear a sentence, build the answer by tapping words and know right away if it is right.",
       "category": "education",
       "featured": false,
@@ -17102,25 +17104,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Exercício de lição",
+          "title": "Exercício de idiomas",
           "description": "Ouvir uma frase, montar a resposta tocando nas palavras e saber na hora se acertou."
         },
         "es": {
-          "title": "Ejercicio de lección",
+          "title": "Ejercicio de idiomas",
           "description": "Escuchar una frase, armar la respuesta tocando palabras y saber al instante si acertó."
         }
       },
-      "url": "https://refy.design/templates/exercicio-de-idiomas",
+      "url": "https://refy.design/templates/educacao/exercicio-de-idiomas",
       "urls": {
-        "pt": "https://refy.design/templates/exercicio-de-idiomas",
-        "en": "https://refy.design/en/templates/language-learning-exercise",
-        "es": "https://refy.design/es/plantillas/ejercicio-de-idiomas"
+        "pt": "https://refy.design/templates/educacao/exercicio-de-idiomas",
+        "en": "https://refy.design/en/templates/education/language-learning-exercise",
+        "es": "https://refy.design/es/plantillas/educacion/ejercicio-de-idiomas"
       },
       "document": "templates/lesson-01.json"
     },
     {
       "id": "front-01",
-      "title": "Magazine front page",
+      "title": "Online magazine homepage",
       "description": "Read a magazine front page: the lead story, the most read stories numbered and the latest ones.",
       "category": "content",
       "featured": false,
@@ -17132,25 +17134,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Capa de revista",
+          "title": "Capa de revista digital",
           "description": "Ler a capa de uma revista: a matéria principal, as mais lidas numeradas e as últimas publicadas."
         },
         "es": {
-          "title": "Portada de revista",
+          "title": "Portada de revista digital",
           "description": "Leer la portada de una revista: la nota principal, las más leídas numeradas y las últimas publicadas."
         }
       },
-      "url": "https://refy.design/templates/capa-de-revista-digital",
+      "url": "https://refy.design/templates/conteudo-e-editorial/capa-de-revista-digital",
       "urls": {
-        "pt": "https://refy.design/templates/capa-de-revista-digital",
-        "en": "https://refy.design/en/templates/online-magazine-homepage",
-        "es": "https://refy.design/es/plantillas/portada-de-revista-digital"
+        "pt": "https://refy.design/templates/conteudo-e-editorial/capa-de-revista-digital",
+        "en": "https://refy.design/en/templates/publishing/online-magazine-homepage",
+        "es": "https://refy.design/es/plantillas/contenido-y-editorial/portada-de-revista-digital"
       },
       "document": "templates/front-01.json"
     },
     {
       "id": "cafe-home-01",
-      "title": "Café home",
+      "title": "Coffee shop app",
       "description": "Order your usual coffee with one tap, see the stamp card toward the next free coffee and choose the pickup store.",
       "category": "store",
       "featured": false,
@@ -17164,25 +17166,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Início do café",
+          "title": "App de cafeteria",
           "description": "Pedir o café de sempre com um toque, ver o cartão de selos até o café grátis e escolher a loja de retirada."
         },
         "es": {
-          "title": "Inicio de la cafetería",
+          "title": "App de cafetería",
           "description": "Pedir el café de siempre con un toque, ver la tarjeta de sellos hasta el próximo café gratis y elegir la tienda."
         }
       },
-      "url": "https://refy.design/templates/app-de-cafeteria",
+      "url": "https://refy.design/templates/delivery-e-restaurantes/app-de-cafeteria",
       "urls": {
-        "pt": "https://refy.design/templates/app-de-cafeteria",
-        "en": "https://refy.design/en/templates/coffee-shop-app",
-        "es": "https://refy.design/es/plantillas/app-de-cafeteria"
+        "pt": "https://refy.design/templates/delivery-e-restaurantes/app-de-cafeteria",
+        "en": "https://refy.design/en/templates/food-and-delivery/coffee-shop-app",
+        "es": "https://refy.design/es/plantillas/comida-y-delivery/app-de-cafeteria"
       },
       "document": "templates/cafe-home-01.json"
     },
     {
       "id": "store-home-01",
-      "title": "Store home",
+      "title": "Online store homepage",
       "description": "See the store's collection, browse by category and add the week's new pieces to the bag, each with who made it.",
       "category": "store",
       "featured": false,
@@ -17198,25 +17200,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Início da loja",
+          "title": "Início da loja virtual",
           "description": "Ver a coleção da loja, entrar por categoria e pôr na sacola as peças novas da semana, cada uma com quem fez."
         },
         "es": {
-          "title": "Inicio de la tienda",
+          "title": "Inicio de tienda online",
           "description": "Ver la colección de la tienda, entrar por categoría y poner en la bolsa las piezas nuevas de la semana, cada una con quién la hizo."
         }
       },
-      "url": "https://refy.design/templates/inicio-da-loja-virtual",
+      "url": "https://refy.design/templates/e-commerce/inicio-da-loja-virtual",
       "urls": {
-        "pt": "https://refy.design/templates/inicio-da-loja-virtual",
-        "en": "https://refy.design/en/templates/online-store-homepage",
-        "es": "https://refy.design/es/plantillas/inicio-de-tienda-online"
+        "pt": "https://refy.design/templates/e-commerce/inicio-da-loja-virtual",
+        "en": "https://refy.design/en/templates/ecommerce/online-store-homepage",
+        "es": "https://refy.design/es/plantillas/ecommerce/inicio-de-tienda-online"
       },
       "document": "templates/store-home-01.json"
     },
     {
       "id": "travel-home-01",
-      "title": "Travel home",
+      "title": "Travel booking homepage",
       "description": "Search for a stay by place, dates and guests, pick up the last search and compare stays by rating, price and cancellation.",
       "category": "store",
       "featured": false,
@@ -17234,25 +17236,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Início da viagem",
+          "title": "Início do app de reservas",
           "description": "Buscar hospedagem por lugar, datas e hóspedes, retomar a última busca e comparar estadias pela nota, pelo preço e pelo cancelamento."
         },
         "es": {
-          "title": "Inicio del viaje",
+          "title": "Inicio de app de reservas",
           "description": "Buscar alojamiento por lugar, fechas y huéspedes, retomar la última búsqueda y comparar alojamientos por nota, precio y cancelación."
         }
       },
-      "url": "https://refy.design/templates/inicio-app-de-reservas",
+      "url": "https://refy.design/templates/viagem/inicio-do-app-de-reservas",
       "urls": {
-        "pt": "https://refy.design/templates/inicio-app-de-reservas",
-        "en": "https://refy.design/en/templates/travel-booking-homepage",
-        "es": "https://refy.design/es/plantillas/inicio-app-de-reservas"
+        "pt": "https://refy.design/templates/viagem/inicio-do-app-de-reservas",
+        "en": "https://refy.design/en/templates/travel/travel-booking-homepage",
+        "es": "https://refy.design/es/plantillas/viajes/inicio-de-app-de-reservas"
       },
       "document": "templates/travel-home-01.json"
     },
     {
       "id": "album-01",
-      "title": "Album",
+      "title": "Music album page",
       "description": "Open an album, play it and see the current track marked in the list and in the player below.",
       "category": "media",
       "featured": false,
@@ -17266,25 +17268,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Álbum",
+          "title": "Álbum de música",
           "description": "Abrir um álbum, tocar e ver a faixa atual marcada na lista e no player embaixo."
         },
         "es": {
-          "title": "Álbum",
+          "title": "Álbum de música",
           "description": "Abrir un álbum, reproducirlo y ver la pista actual marcada en la lista y en el reproductor abajo."
         }
       },
-      "url": "https://refy.design/templates/album-de-musica",
+      "url": "https://refy.design/templates/midia-e-streaming/album-de-musica",
       "urls": {
-        "pt": "https://refy.design/templates/album-de-musica",
-        "en": "https://refy.design/en/templates/music-album-page",
-        "es": "https://refy.design/es/plantillas/album-de-musica"
+        "pt": "https://refy.design/templates/midia-e-streaming/album-de-musica",
+        "en": "https://refy.design/en/templates/media-and-streaming/music-album-page",
+        "es": "https://refy.design/es/plantillas/medios-y-streaming/album-de-musica"
       },
       "document": "templates/album-01.json"
     },
     {
       "id": "race-01",
-      "title": "Race week",
+      "title": "Race countdown",
       "description": "See how long until the race, the bib number to bring and the training left this week.",
       "category": "dashboards",
       "featured": false,
@@ -17306,19 +17308,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Semana da prova",
+          "title": "Contagem regressiva da prova",
           "description": "Ver quanto falta para a prova, o número de peito para levar e o treino que sobra na semana."
         },
         "es": {
-          "title": "Semana de la carrera",
+          "title": "Cuenta regresiva de carrera",
           "description": "Ver cuánto falta para la carrera, el dorsal que hay que llevar y el entrenamiento que queda."
         }
       },
-      "url": "https://refy.design/templates/contagem-regressiva-da-prova",
+      "url": "https://refy.design/templates/fitness/contagem-regressiva-da-prova",
       "urls": {
-        "pt": "https://refy.design/templates/contagem-regressiva-da-prova",
-        "en": "https://refy.design/en/templates/race-countdown",
-        "es": "https://refy.design/es/plantillas/cuenta-regresiva-de-carrera"
+        "pt": "https://refy.design/templates/fitness/contagem-regressiva-da-prova",
+        "en": "https://refy.design/en/templates/fitness/race-countdown",
+        "es": "https://refy.design/es/plantillas/fitness/cuenta-regresiva-de-carrera"
       },
       "document": "templates/race-01.json"
     },
@@ -17344,25 +17346,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Acompanhar entrega",
+          "title": "Rastreio de entrega",
           "description": "Acompanhar a entrega no mapa: o entregador, a previsão de chegada, a etapa atual e o pedido."
         },
         "es": {
-          "title": "Seguir entrega",
+          "title": "Seguimiento de entrega",
           "description": "Seguir la entrega en el mapa: el repartidor, la llegada prevista, la etapa actual y el pedido."
         }
       },
-      "url": "https://refy.design/templates/rastreio-de-entrega",
+      "url": "https://refy.design/templates/delivery-e-restaurantes/rastreio-de-entrega",
       "urls": {
-        "pt": "https://refy.design/templates/rastreio-de-entrega",
-        "en": "https://refy.design/en/templates/delivery-tracking",
-        "es": "https://refy.design/es/plantillas/seguimiento-de-entrega"
+        "pt": "https://refy.design/templates/delivery-e-restaurantes/rastreio-de-entrega",
+        "en": "https://refy.design/en/templates/food-and-delivery/delivery-tracking",
+        "es": "https://refy.design/es/plantillas/comida-y-delivery/seguimiento-de-entrega"
       },
       "document": "templates/delivery-01.json"
     },
     {
       "id": "delivery-home-01",
-      "title": "Delivery home",
+      "title": "Food delivery app home",
       "description": "Home of a food app: delivery address, search, categories with a photo, quick filters and the stores nearby, each with rating, time and fee. Category, filters and search narrow the same list; a closed store stays in the list, greyed, with the time it opens.",
       "category": "store",
       "featured": false,
@@ -17385,25 +17387,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Início do delivery",
+          "title": "Início do app de delivery",
           "description": "Tela inicial de um app de comida: endereço de entrega, busca, categorias com foto, filtros rápidos e as lojas perto, cada uma com nota, tempo e taxa. Categoria, filtros e busca estreitam a mesma lista; a loja fechada fica na lista, apagada, com a hora em que abre."
         },
         "es": {
-          "title": "Inicio del delivery",
+          "title": "Inicio de app de delivery",
           "description": "Pantalla inicial de una app de comida: dirección de entrega, búsqueda, categorías con foto, filtros rápidos y las tiendas cercanas, cada una con nota, tiempo y costo de envío. Categoría, filtros y búsqueda acotan la misma lista; la tienda cerrada sigue en la lista, atenuada, con la hora en que abre."
         }
       },
-      "url": "https://refy.design/templates/inicio-app-de-delivery",
+      "url": "https://refy.design/templates/delivery-e-restaurantes/inicio-do-app-de-delivery",
       "urls": {
-        "pt": "https://refy.design/templates/inicio-app-de-delivery",
-        "en": "https://refy.design/en/templates/food-delivery-app-home",
-        "es": "https://refy.design/es/plantillas/inicio-app-de-delivery"
+        "pt": "https://refy.design/templates/delivery-e-restaurantes/inicio-do-app-de-delivery",
+        "en": "https://refy.design/en/templates/food-and-delivery/food-delivery-app-home",
+        "es": "https://refy.design/es/plantillas/comida-y-delivery/inicio-de-app-de-delivery"
       },
       "document": "templates/delivery-home-01.json"
     },
     {
       "id": "order-rating-01",
-      "title": "Rate the order",
+      "title": "Rate your order",
       "description": "Rate the food and each item in the order, rate the courier separately and leave a note.",
       "category": "store",
       "featured": false,
@@ -17434,21 +17436,21 @@
           "description": "Avaliar a comida e cada item do pedido, avaliar o entregador à parte e deixar uma observação."
         },
         "es": {
-          "title": "Valorar el pedido",
+          "title": "Calificar pedido",
           "description": "Valorar la comida y cada artículo del pedido, valorar al repartidor aparte y dejar una nota."
         }
       },
-      "url": "https://refy.design/templates/avaliar-pedido",
+      "url": "https://refy.design/templates/delivery-e-restaurantes/avaliar-pedido",
       "urls": {
-        "pt": "https://refy.design/templates/avaliar-pedido",
-        "en": "https://refy.design/en/templates/rate-your-order",
-        "es": "https://refy.design/es/plantillas/calificar-pedido"
+        "pt": "https://refy.design/templates/delivery-e-restaurantes/avaliar-pedido",
+        "en": "https://refy.design/en/templates/food-and-delivery/rate-your-order",
+        "es": "https://refy.design/es/plantillas/comida-y-delivery/calificar-pedido"
       },
       "document": "templates/order-rating-01.json"
     },
     {
       "id": "menu-item-01",
-      "title": "Menu item with add-ons",
+      "title": "Menu item add-ons",
       "description": "Build a menu item: choose the required and extra add-ons, the quantity and add it to the bag.",
       "category": "store",
       "featured": false,
@@ -17480,17 +17482,17 @@
           "description": "Armar un producto del menú: elegir los adicionales obligatorios y extras, la cantidad y añadirlo."
         }
       },
-      "url": "https://refy.design/templates/item-com-adicionais",
+      "url": "https://refy.design/templates/delivery-e-restaurantes/item-com-adicionais",
       "urls": {
-        "pt": "https://refy.design/templates/item-com-adicionais",
-        "en": "https://refy.design/en/templates/menu-item-add-ons",
-        "es": "https://refy.design/es/plantillas/producto-con-adicionales"
+        "pt": "https://refy.design/templates/delivery-e-restaurantes/item-com-adicionais",
+        "en": "https://refy.design/en/templates/food-and-delivery/menu-item-add-ons",
+        "es": "https://refy.design/es/plantillas/comida-y-delivery/producto-con-adicionales"
       },
       "document": "templates/menu-item-01.json"
     },
     {
       "id": "menu-01",
-      "title": "Store menu",
+      "title": "Digital menu",
       "description": "Browse a store menu by category, search for a dish and see the bag at the bottom.",
       "category": "store",
       "featured": false,
@@ -17518,25 +17520,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Cardápio",
+          "title": "Cardápio digital",
           "description": "Navegar pelo cardápio de uma loja por categoria, buscar um prato e ver a sacola no rodapé."
         },
         "es": {
-          "title": "Menú de la tienda",
+          "title": "Menú digital",
           "description": "Recorrer el menú de una tienda por categoría, buscar un plato y ver la bolsa abajo."
         }
       },
-      "url": "https://refy.design/templates/cardapio-digital",
+      "url": "https://refy.design/templates/delivery-e-restaurantes/cardapio-digital",
       "urls": {
-        "pt": "https://refy.design/templates/cardapio-digital",
-        "en": "https://refy.design/en/templates/digital-menu",
-        "es": "https://refy.design/es/plantillas/menu-digital"
+        "pt": "https://refy.design/templates/delivery-e-restaurantes/cardapio-digital",
+        "en": "https://refy.design/en/templates/food-and-delivery/digital-menu",
+        "es": "https://refy.design/es/plantillas/comida-y-delivery/menu-digital"
       },
       "document": "templates/menu-01.json"
     },
     {
       "id": "pix-01",
-      "title": "Pix",
+      "title": "Pix transfer",
       "description": "Send a Pix: type the key, check who receives it, enter the amount and confirm with a password.",
       "category": "account",
       "featured": false,
@@ -17568,19 +17570,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Pix",
+          "title": "Transferência Pix",
           "description": "Enviar um Pix: digitar a chave, conferir quem recebe, informar o valor e confirmar com senha."
         },
         "es": {
-          "title": "Pix",
+          "title": "Transferencia Pix",
           "description": "Enviar un Pix: escribir la clave, revisar quién recibe, indicar el monto y confirmar con contraseña."
         }
       },
-      "url": "https://refy.design/templates/transferencia-pix",
+      "url": "https://refy.design/templates/financas/transferencia-pix",
       "urls": {
-        "pt": "https://refy.design/templates/transferencia-pix",
-        "en": "https://refy.design/en/templates/pix-transfer",
-        "es": "https://refy.design/es/plantillas/transferencia-pix"
+        "pt": "https://refy.design/templates/financas/transferencia-pix",
+        "en": "https://refy.design/en/templates/finance/pix-transfer",
+        "es": "https://refy.design/es/plantillas/finanzas/transferencia-pix"
       },
       "document": "templates/pix-01.json"
     },
@@ -17610,17 +17612,17 @@
           "description": "Revisar el comprobante de un Pix: quién pagó, quién recibió, monto, identificador y hora, y compartirlo."
         }
       },
-      "url": "https://refy.design/templates/comprovante-pix",
+      "url": "https://refy.design/templates/financas/comprovante-pix",
       "urls": {
-        "pt": "https://refy.design/templates/comprovante-pix",
-        "en": "https://refy.design/en/templates/pix-receipt",
-        "es": "https://refy.design/es/plantillas/comprobante-pix"
+        "pt": "https://refy.design/templates/financas/comprovante-pix",
+        "en": "https://refy.design/en/templates/finance/pix-receipt",
+        "es": "https://refy.design/es/plantillas/finanzas/comprobante-pix"
       },
       "document": "templates/pix-receipt-01.json"
     },
     {
       "id": "card-bill-01",
-      "title": "Card bill",
+      "title": "Credit card statement",
       "description": "See the card bill by category, pay the full amount or the minimum and lock the card.",
       "category": "account",
       "featured": false,
@@ -17646,21 +17648,21 @@
           "description": "Ver a fatura do cartão por categoria, pagar o total ou o mínimo e bloquear o cartão."
         },
         "es": {
-          "title": "Factura de la tarjeta",
+          "title": "Resumen de tarjeta",
           "description": "Ver la factura de la tarjeta por categoría, pagar el total o el mínimo y bloquear la tarjeta."
         }
       },
-      "url": "https://refy.design/templates/fatura-do-cartao",
+      "url": "https://refy.design/templates/financas/fatura-do-cartao",
       "urls": {
-        "pt": "https://refy.design/templates/fatura-do-cartao",
-        "en": "https://refy.design/en/templates/credit-card-statement",
-        "es": "https://refy.design/es/plantillas/resumen-de-tarjeta"
+        "pt": "https://refy.design/templates/financas/fatura-do-cartao",
+        "en": "https://refy.design/en/templates/finance/credit-card-statement",
+        "es": "https://refy.design/es/plantillas/finanzas/resumen-de-tarjeta"
       },
       "document": "templates/card-bill-01.json"
     },
     {
       "id": "investments-01",
-      "title": "Investments",
+      "title": "Investment portfolio",
       "description": "Follow the portfolio: earnings by period, the split by type and each investment, and invest more.",
       "category": "account",
       "featured": false,
@@ -17684,25 +17686,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Investimentos",
+          "title": "Carteira de investimentos",
           "description": "Acompanhar a carteira: o rendimento por período, a divisão por tipo e cada investimento, e investir mais."
         },
         "es": {
-          "title": "Inversiones",
+          "title": "Cartera de inversiones",
           "description": "Seguir la cartera: el rendimiento por período, la división por tipo y cada inversión, e invertir más."
         }
       },
-      "url": "https://refy.design/templates/carteira-de-investimentos",
+      "url": "https://refy.design/templates/financas/carteira-de-investimentos",
       "urls": {
-        "pt": "https://refy.design/templates/carteira-de-investimentos",
-        "en": "https://refy.design/en/templates/investment-portfolio",
-        "es": "https://refy.design/es/plantillas/cartera-de-inversiones"
+        "pt": "https://refy.design/templates/financas/carteira-de-investimentos",
+        "en": "https://refy.design/en/templates/finance/investment-portfolio",
+        "es": "https://refy.design/es/plantillas/finanzas/cartera-de-inversiones"
       },
       "document": "templates/investments-01.json"
     },
     {
       "id": "contract-01",
-      "title": "Sign lease",
+      "title": "Contract signing",
       "description": "Read a rental contract, confirm you read it and sign by drawing or typing your name.",
       "category": "account",
       "featured": false,
@@ -17722,25 +17724,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Assinar contrato",
+          "title": "Assinatura de contrato",
           "description": "Ler um contrato de aluguel, confirmar a leitura e assinar desenhando ou digitando o nome."
         },
         "es": {
-          "title": "Firmar contrato",
+          "title": "Firma de contrato",
           "description": "Leer un contrato de alquiler, confirmar la lectura y firmar dibujando o escribiendo el nombre."
         }
       },
-      "url": "https://refy.design/templates/assinatura-de-contrato",
+      "url": "https://refy.design/templates/imoveis/assinatura-de-contrato",
       "urls": {
-        "pt": "https://refy.design/templates/assinatura-de-contrato",
-        "en": "https://refy.design/en/templates/contract-signing",
-        "es": "https://refy.design/es/plantillas/firma-de-contrato"
+        "pt": "https://refy.design/templates/imoveis/assinatura-de-contrato",
+        "en": "https://refy.design/en/templates/real-estate/contract-signing",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/firma-de-contrato"
       },
       "document": "templates/contract-01.json"
     },
     {
       "id": "focus-01",
-      "title": "Focus",
+      "title": "Pomodoro timer",
       "description": "Start a focus or break session with a timer, with the day's task list beside it.",
       "category": "productivity",
       "featured": false,
@@ -17760,19 +17762,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Foco",
+          "title": "Timer Pomodoro",
           "description": "Começar uma sessão de foco ou pausa com timer, com a lista de tarefas do dia ao lado."
         },
         "es": {
-          "title": "Foco",
+          "title": "Temporizador Pomodoro",
           "description": "Empezar una sesión de foco o pausa con temporizador, con la lista de tareas del día al lado."
         }
       },
-      "url": "https://refy.design/templates/timer-pomodoro",
+      "url": "https://refy.design/templates/produtividade/timer-pomodoro",
       "urls": {
-        "pt": "https://refy.design/templates/timer-pomodoro",
-        "en": "https://refy.design/en/templates/pomodoro-timer",
-        "es": "https://refy.design/es/plantillas/temporizador-pomodoro"
+        "pt": "https://refy.design/templates/produtividade/timer-pomodoro",
+        "en": "https://refy.design/en/templates/productivity/pomodoro-timer",
+        "es": "https://refy.design/es/plantillas/productividad/temporizador-pomodoro"
       },
       "document": "templates/focus-01.json"
     },
@@ -17814,17 +17816,17 @@
           "description": "Buscar vuelos de ida: filtrar escalas y equipaje, comparar la tarifa de cada día y ordenar por el mejor."
         }
       },
-      "url": "https://refy.design/templates/busca-de-voos",
+      "url": "https://refy.design/templates/viagem/busca-de-voos",
       "urls": {
-        "pt": "https://refy.design/templates/busca-de-voos",
-        "en": "https://refy.design/en/templates/flight-search",
-        "es": "https://refy.design/es/plantillas/busqueda-de-vuelos"
+        "pt": "https://refy.design/templates/viagem/busca-de-voos",
+        "en": "https://refy.design/en/templates/travel/flight-search",
+        "es": "https://refy.design/es/plantillas/viajes/busqueda-de-vuelos"
       },
       "document": "templates/flight-search-01.json"
     },
     {
       "id": "reviews-01",
-      "title": "Reviews",
+      "title": "Product reviews",
       "description": "Read a product's reviews, filter by star or verified purchase and sort them.",
       "category": "store",
       "featured": false,
@@ -17846,25 +17848,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Avaliações",
+          "title": "Avaliações de produto",
           "description": "Ler as avaliações de um produto, filtrar por estrela ou compra verificada e ordenar."
         },
         "es": {
-          "title": "Opiniones",
+          "title": "Opiniones de producto",
           "description": "Leer las opiniones de un producto, filtrar por estrella o compra verificada y ordenarlas."
         }
       },
-      "url": "https://refy.design/templates/avaliacoes-de-produto",
+      "url": "https://refy.design/templates/e-commerce/avaliacoes-de-produto",
       "urls": {
-        "pt": "https://refy.design/templates/avaliacoes-de-produto",
-        "en": "https://refy.design/en/templates/product-reviews",
-        "es": "https://refy.design/es/plantillas/opiniones-de-producto"
+        "pt": "https://refy.design/templates/e-commerce/avaliacoes-de-produto",
+        "en": "https://refy.design/en/templates/ecommerce/product-reviews",
+        "es": "https://refy.design/es/plantillas/ecommerce/opiniones-de-producto"
       },
       "document": "templates/reviews-01.json"
     },
     {
       "id": "telehealth-01",
-      "title": "Telehealth",
+      "title": "Telehealth video call",
       "description": "Join a video visit: allow camera and microphone, wait for the clinician and talk by video.",
       "category": "conversation",
       "featured": false,
@@ -17892,11 +17894,11 @@
           "description": "Entrar en una teleconsulta: permitir cámara y micrófono, esperar al profesional y hablar por video."
         }
       },
-      "url": "https://refy.design/templates/teleconsulta",
+      "url": "https://refy.design/templates/saude/teleconsulta",
       "urls": {
-        "pt": "https://refy.design/templates/teleconsulta",
-        "en": "https://refy.design/en/templates/telehealth-video-call",
-        "es": "https://refy.design/es/plantillas/teleconsulta"
+        "pt": "https://refy.design/templates/saude/teleconsulta",
+        "en": "https://refy.design/en/templates/healthcare/telehealth-video-call",
+        "es": "https://refy.design/es/plantillas/salud/teleconsulta"
       },
       "document": "templates/telehealth-01.json"
     },
@@ -17928,11 +17930,11 @@
           "description": "Mostrar la tarjeta de embarque: ruta, puerta, asiento y el código para leer en la puerta."
         }
       },
-      "url": "https://refy.design/templates/cartao-de-embarque",
+      "url": "https://refy.design/templates/viagem/cartao-de-embarque",
       "urls": {
-        "pt": "https://refy.design/templates/cartao-de-embarque",
-        "en": "https://refy.design/en/templates/boarding-pass",
-        "es": "https://refy.design/es/plantillas/tarjeta-de-embarque"
+        "pt": "https://refy.design/templates/viagem/cartao-de-embarque",
+        "en": "https://refy.design/en/templates/travel/boarding-pass",
+        "es": "https://refy.design/es/plantillas/viajes/tarjeta-de-embarque"
       },
       "document": "templates/boarding-pass-01.json"
     },
@@ -17962,25 +17964,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Resultado de exame",
+          "title": "Resultado de exames",
           "description": "Ver o resultado de um exame com a faixa de referência, o histórico e o comentário do médico."
         },
         "es": {
-          "title": "Resultado de examen",
+          "title": "Resultados de laboratorio",
           "description": "Ver el resultado de un examen con el rango de referencia, el historial y el comentario del médico."
         }
       },
-      "url": "https://refy.design/templates/resultado-de-exames",
+      "url": "https://refy.design/templates/saude/resultado-de-exames",
       "urls": {
-        "pt": "https://refy.design/templates/resultado-de-exames",
-        "en": "https://refy.design/en/templates/lab-results",
-        "es": "https://refy.design/es/plantillas/resultados-de-laboratorio"
+        "pt": "https://refy.design/templates/saude/resultado-de-exames",
+        "en": "https://refy.design/en/templates/healthcare/lab-results",
+        "es": "https://refy.design/es/plantillas/salud/resultados-de-laboratorio"
       },
       "document": "templates/lab-results-01.json"
     },
     {
       "id": "doctor-search-01",
-      "title": "Find a doctor",
+      "title": "Doctor search",
       "description": "Find a doctor by specialty and plan, compare ratings and times and pick a slot.",
       "category": "discovery",
       "featured": false,
@@ -18009,25 +18011,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Encontrar médico",
+          "title": "Busca de médico",
           "description": "Encontrar um médico por especialidade e plano, comparar notas e horários e escolher um horário."
         },
         "es": {
-          "title": "Encontrar médico",
+          "title": "Búsqueda de médico",
           "description": "Encontrar un médico por especialidad y plan, comparar notas y horarios y elegir un horario."
         }
       },
-      "url": "https://refy.design/templates/buscar-medico",
+      "url": "https://refy.design/templates/saude/busca-de-medico",
       "urls": {
-        "pt": "https://refy.design/templates/buscar-medico",
-        "en": "https://refy.design/en/templates/find-a-doctor",
-        "es": "https://refy.design/es/plantillas/buscar-medico"
+        "pt": "https://refy.design/templates/saude/busca-de-medico",
+        "en": "https://refy.design/en/templates/healthcare/doctor-search",
+        "es": "https://refy.design/es/plantillas/salud/busqueda-de-medico"
       },
       "document": "templates/doctor-search-01.json"
     },
     {
       "id": "medications-01",
-      "title": "Today's medicines",
+      "title": "Medication reminder",
       "description": "Mark today's medicines as taken or skipped, see the late dose and request a refill.",
       "category": "dashboards",
       "featured": false,
@@ -18047,25 +18049,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Remédios do dia",
+          "title": "Lembrete de remédios",
           "description": "Marcar os remédios do dia como tomados ou pulados, ver a dose atrasada e pedir reposição."
         },
         "es": {
-          "title": "Medicamentos del día",
+          "title": "Recordatorio de medicamentos",
           "description": "Marcar los medicamentos del día como tomados u omitidos, ver la dosis atrasada y pedir reposición."
         }
       },
-      "url": "https://refy.design/templates/lembrete-de-remedios",
+      "url": "https://refy.design/templates/saude/lembrete-de-remedios",
       "urls": {
-        "pt": "https://refy.design/templates/lembrete-de-remedios",
-        "en": "https://refy.design/en/templates/medication-reminder",
-        "es": "https://refy.design/es/plantillas/recordatorio-de-medicamentos"
+        "pt": "https://refy.design/templates/saude/lembrete-de-remedios",
+        "en": "https://refy.design/en/templates/healthcare/medication-reminder",
+        "es": "https://refy.design/es/plantillas/salud/recordatorio-de-medicamentos"
       },
       "document": "templates/medications-01.json"
     },
     {
       "id": "health-goals-01",
-      "title": "Health goals",
+      "title": "Health goals tracker",
       "description": "Track steps, water, sleep and active minutes against goals, log water and adjust each goal.",
       "category": "dashboards",
       "featured": false,
@@ -18093,11 +18095,11 @@
           "description": "Seguir pasos, agua, sueño y minutos activos frente a la meta, sumar agua y ajustar cada meta."
         }
       },
-      "url": "https://refy.design/templates/metas-de-saude",
+      "url": "https://refy.design/templates/saude/metas-de-saude",
       "urls": {
-        "pt": "https://refy.design/templates/metas-de-saude",
-        "en": "https://refy.design/en/templates/health-goals-tracker",
-        "es": "https://refy.design/es/plantillas/metas-de-salud"
+        "pt": "https://refy.design/templates/saude/metas-de-saude",
+        "en": "https://refy.design/en/templates/healthcare/health-goals-tracker",
+        "es": "https://refy.design/es/plantillas/salud/metas-de-salud"
       },
       "document": "templates/health-goals-01.json"
     },
@@ -18133,17 +18135,17 @@
           "description": "Recorrer un feed de fotos, dar me gusta, guardar y comentar publicaciones y descubrir a quién seguir."
         }
       },
-      "url": "https://refy.design/templates/feed-de-fotos",
+      "url": "https://refy.design/templates/social/feed-de-fotos",
       "urls": {
-        "pt": "https://refy.design/templates/feed-de-fotos",
-        "en": "https://refy.design/en/templates/photo-feed",
-        "es": "https://refy.design/es/plantillas/feed-de-fotos"
+        "pt": "https://refy.design/templates/social/feed-de-fotos",
+        "en": "https://refy.design/en/templates/social/photo-feed",
+        "es": "https://refy.design/es/plantillas/social/feed-de-fotos"
       },
       "document": "templates/feed-01.json"
     },
     {
       "id": "profile-01",
-      "title": "Profile with grid",
+      "title": "User profile",
       "description": "See a public profile with photos in a grid, follow the person or send a message.",
       "category": "content",
       "featured": false,
@@ -18161,25 +18163,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Perfil com grade",
+          "title": "Perfil de usuário",
           "description": "Ver um perfil público com as fotos em grade, seguir a pessoa ou mandar mensagem."
         },
         "es": {
-          "title": "Perfil con cuadrícula",
+          "title": "Perfil de usuario",
           "description": "Ver un perfil público con las fotos en cuadrícula, seguir a la persona o enviar un mensaje."
         }
       },
-      "url": "https://refy.design/templates/perfil-de-usuario",
+      "url": "https://refy.design/templates/social/perfil-de-usuario",
       "urls": {
-        "pt": "https://refy.design/templates/perfil-de-usuario",
-        "en": "https://refy.design/en/templates/user-profile",
-        "es": "https://refy.design/es/plantillas/perfil-de-usuario"
+        "pt": "https://refy.design/templates/social/perfil-de-usuario",
+        "en": "https://refy.design/en/templates/social/user-profile",
+        "es": "https://refy.design/es/plantillas/social/perfil-de-usuario"
       },
       "document": "templates/profile-01.json"
     },
     {
       "id": "notifications-01",
-      "title": "Notifications",
+      "title": "Notification center",
       "description": "Read notifications grouped by date, filter mentions, mark them as read and follow back.",
       "category": "content",
       "featured": false,
@@ -18195,19 +18197,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Notificações",
+          "title": "Central de notificações",
           "description": "Ler as notificações agrupadas por data, filtrar menções, marcar como lidas e seguir de volta."
         },
         "es": {
-          "title": "Notificaciones",
+          "title": "Centro de notificaciones",
           "description": "Leer las notificaciones agrupadas por fecha, filtrar menciones, marcarlas como leídas y seguir de vuelta."
         }
       },
-      "url": "https://refy.design/templates/central-de-notificacoes",
+      "url": "https://refy.design/templates/social/central-de-notificacoes",
       "urls": {
-        "pt": "https://refy.design/templates/central-de-notificacoes",
-        "en": "https://refy.design/en/templates/notification-center",
-        "es": "https://refy.design/es/plantillas/centro-de-notificaciones"
+        "pt": "https://refy.design/templates/social/central-de-notificacoes",
+        "en": "https://refy.design/en/templates/social/notification-center",
+        "es": "https://refy.design/es/plantillas/social/centro-de-notificaciones"
       },
       "document": "templates/notifications-01.json"
     },
@@ -18240,17 +18242,17 @@
           "description": "Historias de red social, en oscuro: las fotos de una persona en un cuadro vertical, una barra por historia que se llena mientras pasa, tocar a la izquierda vuelve y a la derecha avanza, pausar, dar me gusta y responder. Escribir la respuesta pausa la historia. Después de la última, una tarjeta ofrece verlas de nuevo. En pantalla ancha el cuadro queda en el medio, en 9:16, con flechas al lado."
         }
       },
-      "url": "https://refy.design/templates/stories",
+      "url": "https://refy.design/templates/social/stories",
       "urls": {
-        "pt": "https://refy.design/templates/stories",
-        "en": "https://refy.design/en/templates/stories-viewer",
-        "es": "https://refy.design/es/plantillas/historias"
+        "pt": "https://refy.design/templates/social/stories",
+        "en": "https://refy.design/en/templates/social/stories",
+        "es": "https://refy.design/es/plantillas/social/historias"
       },
       "document": "templates/stories-01.json"
     },
     {
       "id": "week-01",
-      "title": "Week",
+      "title": "Weekly calendar",
       "description": "See the week on the calendar, show or hide calendars, drag events and create one in an empty slot.",
       "category": "productivity",
       "featured": false,
@@ -18268,25 +18270,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Semana",
+          "title": "Calendário semanal",
           "description": "Ver a semana no calendário, mostrar ou esconder agendas, arrastar eventos e criar num horário vazio."
         },
         "es": {
-          "title": "Semana",
+          "title": "Calendario semanal",
           "description": "Ver la semana en el calendario, mostrar u ocultar agendas, arrastrar eventos y crear uno en un hueco libre."
         }
       },
-      "url": "https://refy.design/templates/calendario-semanal",
+      "url": "https://refy.design/templates/produtividade/calendario-semanal",
       "urls": {
-        "pt": "https://refy.design/templates/calendario-semanal",
-        "en": "https://refy.design/en/templates/weekly-calendar",
-        "es": "https://refy.design/es/plantillas/calendario-semanal"
+        "pt": "https://refy.design/templates/produtividade/calendario-semanal",
+        "en": "https://refy.design/en/templates/productivity/weekly-calendar",
+        "es": "https://refy.design/es/plantillas/productividad/calendario-semanal"
       },
       "document": "templates/week-01.json"
     },
     {
       "id": "spreadsheet-01",
-      "title": "Spreadsheet",
+      "title": "Editable spreadsheet",
       "description": "Edit a purchase spreadsheet cell by cell, filter, add rows and see the totals.",
       "category": "operations",
       "featured": false,
@@ -18304,25 +18306,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Planilha",
+          "title": "Planilha editável",
           "description": "Editar uma planilha de compras célula a célula, filtrar, adicionar linhas e ver os totais."
         },
         "es": {
-          "title": "Hoja de cálculo",
+          "title": "Hoja de cálculo editable",
           "description": "Editar una hoja de compras celda a celda, filtrar, añadir filas y ver los totales."
         }
       },
-      "url": "https://refy.design/templates/planilha-editavel",
+      "url": "https://refy.design/templates/produtividade/planilha-editavel",
       "urls": {
-        "pt": "https://refy.design/templates/planilha-editavel",
-        "en": "https://refy.design/en/templates/editable-spreadsheet",
-        "es": "https://refy.design/es/plantillas/hoja-de-calculo-editable"
+        "pt": "https://refy.design/templates/produtividade/planilha-editavel",
+        "en": "https://refy.design/en/templates/productivity/editable-spreadsheet",
+        "es": "https://refy.design/es/plantillas/productividad/hoja-de-calculo-editable"
       },
       "document": "templates/spreadsheet-01.json"
     },
     {
       "id": "deploy-01",
-      "title": "Deploy",
+      "title": "Deployment logs",
       "description": "Follow a deployment: its state, the steps with duration, the live log and the environment variables.",
       "category": "operations",
       "featured": false,
@@ -18344,25 +18346,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Deploy",
+          "title": "Logs de deploy",
           "description": "Acompanhar um deploy: o estado, as etapas com duração, o log ao vivo e as variáveis de ambiente."
         },
         "es": {
-          "title": "Despliegue",
+          "title": "Registros de despliegue",
           "description": "Seguir un despliegue: el estado, las etapas con duración, el log en vivo y las variables de entorno."
         }
       },
-      "url": "https://refy.design/templates/pagina-de-deploy",
+      "url": "https://refy.design/templates/saas-e-dados/logs-de-deploy",
       "urls": {
-        "pt": "https://refy.design/templates/pagina-de-deploy",
-        "en": "https://refy.design/en/templates/deployment-logs",
-        "es": "https://refy.design/es/plantillas/pagina-de-despliegue"
+        "pt": "https://refy.design/templates/saas-e-dados/logs-de-deploy",
+        "en": "https://refy.design/en/templates/saas-and-data/deployment-logs",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/registros-de-despliegue"
       },
       "document": "templates/deploy-01.json"
     },
     {
       "id": "issue-01",
-      "title": "Issue",
+      "title": "Issue tracker",
       "description": "Work on an issue: describe it with @mentions, change state, priority and due date, and comment.",
       "category": "productivity",
       "featured": false,
@@ -18378,19 +18380,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Issue",
+          "title": "Rastreador de issues",
           "description": "Trabalhar numa issue: descrever com @menções, mudar estado, prioridade e prazo e comentar."
         },
         "es": {
-          "title": "Issue",
+          "title": "Gestor de incidencias",
           "description": "Trabajar en una incidencia: describirla con @menciones, cambiar estado, prioridad y plazo, y comentar."
         }
       },
-      "url": "https://refy.design/templates/rastreador-de-issues",
+      "url": "https://refy.design/templates/saas-e-dados/rastreador-de-issues",
       "urls": {
-        "pt": "https://refy.design/templates/rastreador-de-issues",
-        "en": "https://refy.design/en/templates/issue-tracker",
-        "es": "https://refy.design/es/plantillas/gestor-de-incidencias"
+        "pt": "https://refy.design/templates/saas-e-dados/rastreador-de-issues",
+        "en": "https://refy.design/en/templates/saas-and-data/issue-tracker",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/gestor-de-incidencias"
       },
       "document": "templates/issue-01.json"
     },
@@ -18426,11 +18428,11 @@
           "description": "Conversar con el equipo por canales: ver los no leídos, quién está en línea y escribir con formato."
         }
       },
-      "url": "https://refy.design/templates/chat-de-equipe",
+      "url": "https://refy.design/templates/produtividade/chat-de-equipe",
       "urls": {
-        "pt": "https://refy.design/templates/chat-de-equipe",
-        "en": "https://refy.design/en/templates/team-chat",
-        "es": "https://refy.design/es/plantillas/chat-de-equipo"
+        "pt": "https://refy.design/templates/produtividade/chat-de-equipe",
+        "en": "https://refy.design/en/templates/productivity/team-chat",
+        "es": "https://refy.design/es/plantillas/productividad/chat-de-equipo"
       },
       "document": "templates/team-chat-01.json"
     },
@@ -18474,11 +18476,11 @@
           "description": "Pedir un viaje en el mapa: elegir el destino, comparar opciones, confirmar y ver llegar al conductor."
         }
       },
-      "url": "https://refy.design/templates/pedir-corrida",
+      "url": "https://refy.design/templates/mobilidade/pedir-corrida",
       "urls": {
-        "pt": "https://refy.design/templates/pedir-corrida",
-        "en": "https://refy.design/en/templates/ride-request",
-        "es": "https://refy.design/es/plantillas/pedir-viaje"
+        "pt": "https://refy.design/templates/mobilidade/pedir-corrida",
+        "en": "https://refy.design/en/templates/mobility/ride-request",
+        "es": "https://refy.design/es/plantillas/movilidad/pedir-viaje"
       },
       "document": "templates/ride-01.json"
     },
@@ -18502,25 +18504,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Buscar endereço",
+          "title": "Busca de endereço",
           "description": "Escolher embarque e destino entre lugares salvos e recentes e ver a rota, a distância e o tempo."
         },
         "es": {
-          "title": "Buscar dirección",
+          "title": "Búsqueda de dirección",
           "description": "Elegir origen y destino entre lugares guardados y recientes y ver la ruta, la distancia y el tiempo."
         }
       },
-      "url": "https://refy.design/templates/busca-de-endereco",
+      "url": "https://refy.design/templates/mobilidade/busca-de-endereco",
       "urls": {
-        "pt": "https://refy.design/templates/busca-de-endereco",
-        "en": "https://refy.design/en/templates/address-search",
-        "es": "https://refy.design/es/plantillas/busqueda-de-direccion"
+        "pt": "https://refy.design/templates/mobilidade/busca-de-endereco",
+        "en": "https://refy.design/en/templates/mobility/address-search",
+        "es": "https://refy.design/es/plantillas/movilidad/busqueda-de-direccion"
       },
       "document": "templates/place-search-01.json"
     },
     {
       "id": "ride-tracking-01",
-      "title": "Driver on the way",
+      "title": "Driver tracking",
       "description": "Follow the driver on the way: minutes to pickup, car, plate and the code to say before getting in.",
       "category": "discovery",
       "featured": false,
@@ -18550,17 +18552,17 @@
           "description": "Seguir al conductor en camino: minutos hasta la recogida, auto, placa y el código para subir."
         }
       },
-      "url": "https://refy.design/templates/motorista-a-caminho",
+      "url": "https://refy.design/templates/mobilidade/motorista-a-caminho",
       "urls": {
-        "pt": "https://refy.design/templates/motorista-a-caminho",
-        "en": "https://refy.design/en/templates/driver-tracking",
-        "es": "https://refy.design/es/plantillas/conductor-en-camino"
+        "pt": "https://refy.design/templates/mobilidade/motorista-a-caminho",
+        "en": "https://refy.design/en/templates/mobility/driver-tracking",
+        "es": "https://refy.design/es/plantillas/movilidad/conductor-en-camino"
       },
       "document": "templates/ride-tracking-01.json"
     },
     {
       "id": "ride-rating-01",
-      "title": "Rate and tip",
+      "title": "Rating and tip",
       "description": "Rate the driver with stars, choose a tip and check the ride receipt.",
       "category": "discovery",
       "featured": false,
@@ -18585,25 +18587,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Avaliar e dar gorjeta",
+          "title": "Avaliação e gorjeta",
           "description": "Avaliar o motorista com estrelas, escolher a gorjeta e conferir o recibo da corrida."
         },
         "es": {
-          "title": "Valorar y dejar propina",
+          "title": "Valoración y propina",
           "description": "Valorar al conductor con estrellas, elegir la propina y revisar el recibo del viaje."
         }
       },
-      "url": "https://refy.design/templates/avaliacao-e-gorjeta",
+      "url": "https://refy.design/templates/mobilidade/avaliacao-e-gorjeta",
       "urls": {
-        "pt": "https://refy.design/templates/avaliacao-e-gorjeta",
-        "en": "https://refy.design/en/templates/rating-and-tip",
-        "es": "https://refy.design/es/plantillas/valoracion-y-propina"
+        "pt": "https://refy.design/templates/mobilidade/avaliacao-e-gorjeta",
+        "en": "https://refy.design/en/templates/mobility/rating-and-tip",
+        "es": "https://refy.design/es/plantillas/movilidad/valoracion-y-propina"
       },
       "document": "templates/ride-rating-01.json"
     },
     {
       "id": "ride-history-01",
-      "title": "Ride history",
+      "title": "Trip history",
       "description": "Review trips by month, with the total spent, and open one to see the route, fare and receipt.",
       "category": "discovery",
       "featured": false,
@@ -18633,11 +18635,11 @@
           "description": "Revisar los viajes por mes, con el total gastado, y abrir uno para ver la ruta, la tarifa y el recibo."
         }
       },
-      "url": "https://refy.design/templates/historico-de-viagens",
+      "url": "https://refy.design/templates/mobilidade/historico-de-viagens",
       "urls": {
-        "pt": "https://refy.design/templates/historico-de-viagens",
-        "en": "https://refy.design/en/templates/trip-history",
-        "es": "https://refy.design/es/plantillas/historial-de-viajes"
+        "pt": "https://refy.design/templates/mobilidade/historico-de-viagens",
+        "en": "https://refy.design/en/templates/mobility/trip-history",
+        "es": "https://refy.design/es/plantillas/movilidad/historial-de-viajes"
       },
       "document": "templates/ride-history-01.json"
     },
@@ -18675,7 +18677,7 @@
       ],
       "locales": {
         "pt": {
-          "title": "Anúncio do imóvel",
+          "title": "Anúncio de imóvel",
           "description": "Avaliar um imóvel para alugar: fotos, quartos, o custo do mês somado e marcar a visita."
         },
         "es": {
@@ -18683,17 +18685,17 @@
           "description": "Evaluar un inmueble en alquiler: fotos, cuartos, el costo del mes sumado y agendar la visita."
         }
       },
-      "url": "https://refy.design/templates/anuncio-de-imovel",
+      "url": "https://refy.design/templates/imoveis/anuncio-de-imovel",
       "urls": {
-        "pt": "https://refy.design/templates/anuncio-de-imovel",
-        "en": "https://refy.design/en/templates/property-listing",
-        "es": "https://refy.design/es/plantillas/anuncio-de-inmueble"
+        "pt": "https://refy.design/templates/imoveis/anuncio-de-imovel",
+        "en": "https://refy.design/en/templates/real-estate/property-listing",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/anuncio-de-inmueble"
       },
       "document": "templates/listing-01.json"
     },
     {
       "id": "mortgage-01",
-      "title": "Mortgage simulator",
+      "title": "Mortgage calculator",
       "description": "Simulate a mortgage: price, down payment, term and rate, with the payments and the balance by year.",
       "category": "discovery",
       "featured": false,
@@ -18719,25 +18721,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Simular financiamento",
+          "title": "Simulador de financiamento",
           "description": "Simular um financiamento: preço, entrada, prazo e juros, com as parcelas e o saldo ano a ano."
         },
         "es": {
-          "title": "Simular hipoteca",
+          "title": "Simulador de hipoteca",
           "description": "Simular una hipoteca: precio, entrada, plazo e interés, con las cuotas y el saldo año a año."
         }
       },
-      "url": "https://refy.design/templates/simulador-de-financiamento",
+      "url": "https://refy.design/templates/imoveis/simulador-de-financiamento",
       "urls": {
-        "pt": "https://refy.design/templates/simulador-de-financiamento",
-        "en": "https://refy.design/en/templates/mortgage-calculator",
-        "es": "https://refy.design/es/plantillas/simulador-de-hipoteca"
+        "pt": "https://refy.design/templates/imoveis/simulador-de-financiamento",
+        "en": "https://refy.design/en/templates/real-estate/mortgage-calculator",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/simulador-de-hipoteca"
       },
       "document": "templates/mortgage-01.json"
     },
     {
       "id": "workout-01",
-      "title": "Workout in progress",
+      "title": "Running workout tracker",
       "description": "Follow a run live: time, distance and pace, mark a lap, pause and finish.",
       "category": "dashboards",
       "featured": false,
@@ -18761,25 +18763,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Treino em andamento",
+          "title": "Treino de corrida",
           "description": "Acompanhar uma corrida ao vivo: tempo, distância e ritmo, marcar volta, pausar e encerrar."
         },
         "es": {
-          "title": "Entrenamiento en curso",
+          "title": "Entrenamiento de carrera",
           "description": "Seguir una carrera en vivo: tiempo, distancia y ritmo, marcar vuelta, pausar y terminar."
         }
       },
-      "url": "https://refy.design/templates/treino-de-corrida",
+      "url": "https://refy.design/templates/fitness/treino-de-corrida",
       "urls": {
-        "pt": "https://refy.design/templates/treino-de-corrida",
-        "en": "https://refy.design/en/templates/running-workout-tracker",
-        "es": "https://refy.design/es/plantillas/entrenamiento-de-carrera"
+        "pt": "https://refy.design/templates/fitness/treino-de-corrida",
+        "en": "https://refy.design/en/templates/fitness/running-workout-tracker",
+        "es": "https://refy.design/es/plantillas/fitness/entrenamiento-de-carrera"
       },
       "document": "templates/workout-01.json"
     },
     {
       "id": "challenge-01",
-      "title": "Challenge ranking",
+      "title": "Running challenge leaderboard",
       "description": "Ranking of a group challenge in a running app: six people, 100 km in December. The top three stand on a podium, the rest follow in a list, and your row is marked wherever it falls. Distance and active days rank the same people differently. Your progress card says how much is left per day until the end of the month, and cheering someone is confirmed next to the list.",
       "category": "dashboards",
       "featured": false,
@@ -18801,25 +18803,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Ranking do desafio",
+          "title": "Ranking de desafio de corrida",
           "description": "Ranking de um desafio em grupo num app de corrida: seis pessoas, 100 km em dezembro. Os três primeiros ficam no pódio, o resto vem em lista, e a sua linha fica marcada onde cair. Distância e dias ativos ordenam as mesmas pessoas de outro jeito. O cartão do seu progresso diz quanto falta por dia até o fim do mês, e aplaudir alguém tem confirmação ao lado da lista."
         },
         "es": {
-          "title": "Clasificación del desafío",
+          "title": "Ranking de desafío de carrera",
           "description": "Clasificación de un desafío en grupo en una app de correr: seis personas, 100 km en diciembre. Los tres primeros quedan en el podio, el resto sigue en una lista y tu fila queda marcada donde caiga. Distancia y días activos ordenan a las mismas personas de otra forma. La tarjeta de tu progreso dice cuánto falta por día hasta fin de mes, y aplaudir a alguien se confirma junto a la lista."
         }
       },
-      "url": "https://refy.design/templates/ranking-de-desafio-de-corrida",
+      "url": "https://refy.design/templates/fitness/ranking-de-desafio-de-corrida",
       "urls": {
-        "pt": "https://refy.design/templates/ranking-de-desafio-de-corrida",
-        "en": "https://refy.design/en/templates/running-challenge-leaderboard",
-        "es": "https://refy.design/es/plantillas/ranking-de-desafio-de-carrera"
+        "pt": "https://refy.design/templates/fitness/ranking-de-desafio-de-corrida",
+        "en": "https://refy.design/en/templates/fitness/running-challenge-leaderboard",
+        "es": "https://refy.design/es/plantillas/fitness/ranking-de-desafio-de-carrera"
       },
       "document": "templates/challenge-01.json"
     },
     {
       "id": "activity-01",
-      "title": "Activity with map and splits",
+      "title": "Run activity summary",
       "description": "Review a recorded run: the route on the map, each kilometer's pace, the elevation and the ranking.",
       "category": "dashboards",
       "featured": false,
@@ -18843,25 +18845,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Atividade com mapa e parciais",
+          "title": "Atividade de corrida",
           "description": "Rever uma corrida gravada: o percurso no mapa, o ritmo de cada quilômetro, a altimetria e o ranking."
         },
         "es": {
-          "title": "Actividad con mapa y parciales",
+          "title": "Actividad de carrera",
           "description": "Revisar una carrera grabada: el recorrido en el mapa, el ritmo por kilómetro, la altimetría y el ranking."
         }
       },
-      "url": "https://refy.design/templates/atividade-de-corrida",
+      "url": "https://refy.design/templates/fitness/atividade-de-corrida",
       "urls": {
-        "pt": "https://refy.design/templates/atividade-de-corrida",
-        "en": "https://refy.design/en/templates/run-activity-summary",
-        "es": "https://refy.design/es/plantillas/actividad-de-carrera"
+        "pt": "https://refy.design/templates/fitness/atividade-de-corrida",
+        "en": "https://refy.design/en/templates/fitness/run-activity-summary",
+        "es": "https://refy.design/es/plantillas/fitness/actividad-de-carrera"
       },
       "document": "templates/activity-01.json"
     },
     {
       "id": "product-search-01",
-      "title": "Search with filters",
+      "title": "Product search with filters",
       "description": "Filter a store's results by stock, shipping, brand and price and sort the product grid.",
       "category": "store",
       "featured": false,
@@ -18885,19 +18887,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Busca com filtros",
+          "title": "Busca de produtos com filtros",
           "description": "Filtrar os resultados de uma loja por estoque, frete, marca e preço e ordenar a grade de produtos."
         },
         "es": {
-          "title": "Búsqueda con filtros",
+          "title": "Búsqueda de productos con filtros",
           "description": "Filtrar los resultados de una tienda por stock, envío, marca y precio y ordenar la cuadrícula."
         }
       },
-      "url": "https://refy.design/templates/busca-de-produtos-com-filtros",
+      "url": "https://refy.design/templates/e-commerce/busca-de-produtos-com-filtros",
       "urls": {
-        "pt": "https://refy.design/templates/busca-de-produtos-com-filtros",
-        "en": "https://refy.design/en/templates/product-search-filters",
-        "es": "https://refy.design/es/plantillas/busqueda-de-productos-con-filtros"
+        "pt": "https://refy.design/templates/e-commerce/busca-de-produtos-com-filtros",
+        "en": "https://refy.design/en/templates/ecommerce/product-search-with-filters",
+        "es": "https://refy.design/es/plantillas/ecommerce/busqueda-de-productos-con-filtros"
       },
       "document": "templates/product-search-01.json"
     },
@@ -18941,17 +18943,17 @@
           "description": "Inicio de una escuela en línea para el estudiante: la clase donde se quedó al frente, con la foto, el tiempo que falta y el progreso del curso, los cursos en marcha con cuántas clases faltan y el catálogo de la escuela filtrado por tema, con valoración, clases y precio. Los estados cargando y vacío vienen de la prop state."
         }
       },
-      "url": "https://refy.design/templates/meus-cursos",
+      "url": "https://refy.design/templates/educacao/meus-cursos",
       "urls": {
-        "pt": "https://refy.design/templates/meus-cursos",
-        "en": "https://refy.design/en/templates/my-courses",
-        "es": "https://refy.design/es/plantillas/mis-cursos"
+        "pt": "https://refy.design/templates/educacao/meus-cursos",
+        "en": "https://refy.design/en/templates/education/my-courses",
+        "es": "https://refy.design/es/plantillas/educacion/mis-cursos"
       },
       "document": "templates/course-01.json"
     },
     {
       "id": "quiz-01",
-      "title": "Module quiz",
+      "title": "Multiple-choice quiz",
       "description": "Quiz at the end of a course module: one question at a time, with the photo of the step it asks about and the answers as large cards. Check marks the right answer and the one chosen, and the bottom bar says whether it was right and why. At the end, how many were right.",
       "category": "education",
       "featured": false,
@@ -18973,19 +18975,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Teste do módulo",
+          "title": "Quiz de múltipla escolha",
           "description": "Teste no fim de um módulo do curso: uma pergunta por vez, com a foto do passo de que ela fala e as respostas em cartões grandes. Conferir marca a resposta certa e a escolhida, e a barra de baixo diz se acertou e por quê. No fim, quantas acertou."
         },
         "es": {
-          "title": "Prueba del módulo",
+          "title": "Prueba de opción múltiple",
           "description": "Prueba al final de un módulo del curso: una pregunta a la vez, con la foto del paso del que habla y las respuestas en tarjetas grandes. Comprobar marca la respuesta correcta y la elegida, y la barra de abajo dice si acertó y por qué. Al final, cuántas acertó."
         }
       },
-      "url": "https://refy.design/templates/quiz-de-multipla-escolha",
+      "url": "https://refy.design/templates/educacao/quiz-de-multipla-escolha",
       "urls": {
-        "pt": "https://refy.design/templates/quiz-de-multipla-escolha",
-        "en": "https://refy.design/en/templates/multiple-choice-quiz",
-        "es": "https://refy.design/es/plantillas/prueba-de-opcion-multiple"
+        "pt": "https://refy.design/templates/educacao/quiz-de-multipla-escolha",
+        "en": "https://refy.design/en/templates/education/multiple-choice-quiz",
+        "es": "https://refy.design/es/plantillas/educacion/prueba-de-opcion-multiple"
       },
       "document": "templates/quiz-01.json"
     },
@@ -19023,11 +19025,11 @@
           "description": "Página de venta de un curso: la portada con el video de presentación, la valoración y cuántos estudiantes, lo que vas a aprender, el contenido por módulos con las clases gratis marcadas y la profesora. En pantalla ancha el precio y Comprar quedan en una caja de compra fija al lado; en el celular, en el pie."
         }
       },
-      "url": "https://refy.design/templates/pagina-do-curso",
+      "url": "https://refy.design/templates/educacao/pagina-do-curso",
       "urls": {
-        "pt": "https://refy.design/templates/pagina-do-curso",
-        "en": "https://refy.design/en/templates/course-page",
-        "es": "https://refy.design/es/plantillas/pagina-del-curso"
+        "pt": "https://refy.design/templates/educacao/pagina-do-curso",
+        "en": "https://refy.design/en/templates/education/course-page",
+        "es": "https://refy.design/es/plantillas/educacion/pagina-del-curso"
       },
       "document": "templates/modules-01.json"
     },
@@ -19065,17 +19067,17 @@
           "description": "El aula del curso: el video de la clase en tamaño grande, el resumen con la siguiente clase y los materiales para descargar, y al lado los módulos con sus clases, la actual marcada y las terminadas con check. Terminar marca la clase y abre la siguiente; el progreso del curso avanza con ella."
         }
       },
-      "url": "https://refy.design/templates/area-do-aluno",
+      "url": "https://refy.design/templates/educacao/area-do-aluno",
       "urls": {
-        "pt": "https://refy.design/templates/area-do-aluno",
-        "en": "https://refy.design/en/templates/student-area",
-        "es": "https://refy.design/es/plantillas/area-del-estudiante"
+        "pt": "https://refy.design/templates/educacao/area-do-aluno",
+        "en": "https://refy.design/en/templates/education/student-area",
+        "es": "https://refy.design/es/plantillas/educacion/area-del-estudiante"
       },
       "document": "templates/video-lesson-01.json"
     },
     {
       "id": "streaming-home-01",
-      "title": "Home with rails",
+      "title": "Streaming app home",
       "description": "Home of a video app, in the dark: the featured title over its art with play and my list, the filter by kind, continue watching in wide frames with the bar of what was seen, and posters in trending and my list. The loading and empty states come from the state prop.",
       "category": "media",
       "featured": false,
@@ -19098,25 +19100,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Início com trilhos",
+          "title": "Início do app de streaming",
           "description": "Tela inicial de um app de vídeo, no escuro: o destaque sobre a foto com assistir e minha lista, o filtro por tipo, continuar assistindo em quadros largos com a barra do que foi visto, e pôsteres em alta e na minha lista. Os estados carregando e vazio vêm da prop state."
         },
         "es": {
-          "title": "Inicio con filas",
+          "title": "Inicio de app de streaming",
           "description": "Inicio de una app de video, en oscuro: el destacado sobre la foto con ver y mi lista, el filtro por tipo, seguir viendo en cuadros anchos con la barra de lo visto, y pósters en tendencia y en mi lista. Los estados cargando y vacío vienen de la prop state."
         }
       },
-      "url": "https://refy.design/templates/inicio-app-de-streaming",
+      "url": "https://refy.design/templates/midia-e-streaming/inicio-do-app-de-streaming",
       "urls": {
-        "pt": "https://refy.design/templates/inicio-app-de-streaming",
-        "en": "https://refy.design/en/templates/streaming-app-home",
-        "es": "https://refy.design/es/plantillas/inicio-app-de-streaming"
+        "pt": "https://refy.design/templates/midia-e-streaming/inicio-do-app-de-streaming",
+        "en": "https://refy.design/en/templates/media-and-streaming/streaming-app-home",
+        "es": "https://refy.design/es/plantillas/medios-y-streaming/inicio-de-app-de-streaming"
       },
       "document": "templates/streaming-home-01.json"
     },
     {
       "id": "title-01",
-      "title": "Title with episodes",
+      "title": "TV series episodes page",
       "description": "Page of a series: the cover with the rating, resume where you stopped, my list, the chosen season and the episodes with length and how much was watched, and the audio and caption details.",
       "category": "media",
       "featured": false,
@@ -19137,19 +19139,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Título com episódios",
+          "title": "Página de série com episódios",
           "description": "Página de uma série: a capa com a classificação, retomar de onde parou, minha lista, a temporada escolhida e os episódios com duração e quanto já foi visto, e os detalhes de áudio e legendas."
         },
         "es": {
-          "title": "Título con episodios",
+          "title": "Página de serie con episodios",
           "description": "Página de una serie: la portada con la clasificación, retomar donde quedó, mi lista, la temporada elegida y los episodios con duración y cuánto se vio, y los detalles de audio y subtítulos."
         }
       },
-      "url": "https://refy.design/templates/pagina-de-serie-com-episodios",
+      "url": "https://refy.design/templates/midia-e-streaming/pagina-de-serie-com-episodios",
       "urls": {
-        "pt": "https://refy.design/templates/pagina-de-serie-com-episodios",
-        "en": "https://refy.design/en/templates/tv-series-episodes-page",
-        "es": "https://refy.design/es/plantillas/pagina-de-serie-con-episodios"
+        "pt": "https://refy.design/templates/midia-e-streaming/pagina-de-serie-com-episodios",
+        "en": "https://refy.design/en/templates/media-and-streaming/tv-series-episodes-page",
+        "es": "https://refy.design/es/plantillas/medios-y-streaming/pagina-de-serie-con-episodios"
       },
       "document": "templates/title-01.json"
     },
@@ -19180,17 +19182,17 @@
           "description": "Ver un episodio: el video, el resumen y la lista de lo que sigue, que cambia el video y avanza la fila."
         }
       },
-      "url": "https://refy.design/templates/player-de-video",
+      "url": "https://refy.design/templates/midia-e-streaming/player-de-video",
       "urls": {
-        "pt": "https://refy.design/templates/player-de-video",
-        "en": "https://refy.design/en/templates/video-player",
-        "es": "https://refy.design/es/plantillas/reproductor-de-video"
+        "pt": "https://refy.design/templates/midia-e-streaming/player-de-video",
+        "en": "https://refy.design/en/templates/media-and-streaming/video-player",
+        "es": "https://refy.design/es/plantillas/medios-y-streaming/reproductor-de-video"
       },
       "document": "templates/player-01.json"
     },
     {
       "id": "profiles-01",
-      "title": "Who is watching",
+      "title": "Streaming profile picker",
       "description": "Profile choice in a video app: each profile is a button with the name, the kids profile has a badge, add profile and the manage mode.",
       "category": "media",
       "featured": false,
@@ -19207,25 +19209,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Quem está assistindo",
+          "title": "Escolha de perfil de streaming",
           "description": "Escolha de perfil de um app de vídeo: cada perfil é um botão com o nome, o perfil infantil tem selo, adicionar perfil e o modo de gerenciar."
         },
         "es": {
-          "title": "Quién está mirando",
+          "title": "Selección de perfil de streaming",
           "description": "Elección de perfil en una app de video: cada perfil es un botón con el nombre, el perfil infantil tiene sello, agregar perfil y el modo de administrar."
         }
       },
-      "url": "https://refy.design/templates/escolher-perfil-streaming",
+      "url": "https://refy.design/templates/midia-e-streaming/escolha-de-perfil-de-streaming",
       "urls": {
-        "pt": "https://refy.design/templates/escolher-perfil-streaming",
-        "en": "https://refy.design/en/templates/streaming-profile-picker",
-        "es": "https://refy.design/es/plantillas/elegir-perfil-streaming"
+        "pt": "https://refy.design/templates/midia-e-streaming/escolha-de-perfil-de-streaming",
+        "en": "https://refy.design/en/templates/media-and-streaming/streaming-profile-picker",
+        "es": "https://refy.design/es/plantillas/medios-y-streaming/seleccion-de-perfil-de-streaming"
       },
       "document": "templates/profiles-01.json"
     },
     {
       "id": "inspiration-01",
-      "title": "Inspiration wall",
+      "title": "Masonry gallery",
       "description": "Explore a photo wall in columns, filter by theme, save with one tap and load more.",
       "category": "discovery",
       "featured": false,
@@ -19243,25 +19245,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Mural de inspiração",
+          "title": "Galeria masonry",
           "description": "Explorar um mural de fotos em colunas, filtrar por tema, salvar com um toque e carregar mais."
         },
         "es": {
-          "title": "Muro de inspiración",
+          "title": "Galería masonry",
           "description": "Explorar un muro de fotos en columnas, filtrar por tema, guardar con un toque y cargar más."
         }
       },
-      "url": "https://refy.design/templates/galeria-masonry",
+      "url": "https://refy.design/templates/social/galeria-masonry",
       "urls": {
-        "pt": "https://refy.design/templates/galeria-masonry",
-        "en": "https://refy.design/en/templates/masonry-gallery",
-        "es": "https://refy.design/es/plantillas/galeria-masonry"
+        "pt": "https://refy.design/templates/social/galeria-masonry",
+        "en": "https://refy.design/en/templates/social/masonry-gallery",
+        "es": "https://refy.design/es/plantillas/social/galeria-masonry"
       },
       "document": "templates/inspiration-01.json"
     },
     {
       "id": "stay-search-01",
-      "title": "Stay search",
+      "title": "Vacation rental search",
       "description": "Search stays by dates and price, see them on the map and compare rating and total for the nights.",
       "category": "discovery",
       "featured": false,
@@ -19287,7 +19289,7 @@
       ],
       "locales": {
         "pt": {
-          "title": "Busca de estadia",
+          "title": "Busca de hospedagem",
           "description": "Buscar hospedagem por datas e preço, ver as estadias no mapa e comparar nota e total das noites."
         },
         "es": {
@@ -19295,17 +19297,17 @@
           "description": "Buscar alojamiento por fechas y precio, verlo en el mapa y comparar nota y total de las noches."
         }
       },
-      "url": "https://refy.design/templates/busca-de-hospedagem",
+      "url": "https://refy.design/templates/viagem/busca-de-hospedagem",
       "urls": {
-        "pt": "https://refy.design/templates/busca-de-hospedagem",
-        "en": "https://refy.design/en/templates/vacation-rental-search",
-        "es": "https://refy.design/es/plantillas/busqueda-de-alojamiento"
+        "pt": "https://refy.design/templates/viagem/busca-de-hospedagem",
+        "en": "https://refy.design/en/templates/travel/vacation-rental-search",
+        "es": "https://refy.design/es/plantillas/viajes/busqueda-de-alojamiento"
       },
       "document": "templates/stay-search-01.json"
     },
     {
       "id": "stay-01",
-      "title": "Stay listing",
+      "title": "Vacation rental listing",
       "description": "Book a stay: see the photos and the place, pick dates and guests and check the price.",
       "category": "discovery",
       "featured": false,
@@ -19333,19 +19335,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Anúncio da estadia",
+          "title": "Anúncio de temporada",
           "description": "Reservar uma estadia: ver as fotos e a casa, escolher as datas e os hóspedes e conferir o preço."
         },
         "es": {
-          "title": "Anuncio de la estancia",
+          "title": "Anuncio de alquiler vacacional",
           "description": "Reservar una estadía: ver las fotos y la casa, elegir fechas y huéspedes y revisar el precio."
         }
       },
-      "url": "https://refy.design/templates/anuncio-de-temporada",
+      "url": "https://refy.design/templates/viagem/anuncio-de-temporada",
       "urls": {
-        "pt": "https://refy.design/templates/anuncio-de-temporada",
-        "en": "https://refy.design/en/templates/vacation-rental-listing",
-        "es": "https://refy.design/es/plantillas/anuncio-de-alquiler-vacacional"
+        "pt": "https://refy.design/templates/viagem/anuncio-de-temporada",
+        "en": "https://refy.design/en/templates/travel/vacation-rental-listing",
+        "es": "https://refy.design/es/plantillas/viajes/anuncio-de-alquiler-vacacional"
       },
       "document": "templates/stay-01.json"
     },
@@ -19377,17 +19379,17 @@
           "description": "Ver los próximos viajes y los pasados, con el plan de cada día, y valorar una estadía."
         }
       },
-      "url": "https://refy.design/templates/minhas-viagens",
+      "url": "https://refy.design/templates/viagem/minhas-viagens",
       "urls": {
-        "pt": "https://refy.design/templates/minhas-viagens",
-        "en": "https://refy.design/en/templates/my-trips",
-        "es": "https://refy.design/es/plantillas/mis-viajes"
+        "pt": "https://refy.design/templates/viagem/minhas-viagens",
+        "en": "https://refy.design/en/templates/travel/my-trips",
+        "es": "https://refy.design/es/plantillas/viajes/mis-viajes"
       },
       "document": "templates/trips-01.json"
     },
     {
       "id": "bento-01",
-      "title": "Bento data home",
+      "title": "Bento grid",
       "description": "See a data site's numbers in a bento grid: highlight, big number, indicators and analysis.",
       "category": "dashboards",
       "featured": false,
@@ -19411,25 +19413,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Home de dados em bento",
+          "title": "Grade bento",
           "description": "Ver os números de um site de dados numa grade bento: destaque, número grande, indicadores e análise."
         },
         "es": {
-          "title": "Inicio de datos en bento",
+          "title": "Cuadrícula bento",
           "description": "Ver los números de un sitio de datos en una cuadrícula bento: destacado, número grande e indicadores."
         }
       },
-      "url": "https://refy.design/templates/grade-bento",
+      "url": "https://refy.design/templates/saas-e-dados/grade-bento",
       "urls": {
-        "pt": "https://refy.design/templates/grade-bento",
-        "en": "https://refy.design/en/templates/bento-grid",
-        "es": "https://refy.design/es/plantillas/cuadricula-bento"
+        "pt": "https://refy.design/templates/saas-e-dados/grade-bento",
+        "en": "https://refy.design/en/templates/saas-and-data/bento-grid",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/cuadricula-bento"
       },
       "document": "templates/bento-01.json"
     },
     {
       "id": "status-page-01",
-      "title": "Service status",
+      "title": "Status page",
       "description": "See if a service is up: 90-day uptime per system, incidents and email alerts.",
       "category": "dashboards",
       "featured": false,
@@ -19453,25 +19455,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Status do serviço",
+          "title": "Página de status",
           "description": "Ver se um serviço está no ar: disponibilidade de 90 dias por sistema, incidentes e aviso por e-mail."
         },
         "es": {
-          "title": "Estado del servicio",
+          "title": "Página de estado",
           "description": "Ver si un servicio está en línea: disponibilidad de 90 días por sistema, incidentes y aviso por correo."
         }
       },
-      "url": "https://refy.design/templates/pagina-de-status",
+      "url": "https://refy.design/templates/saas-e-dados/pagina-de-status",
       "urls": {
-        "pt": "https://refy.design/templates/pagina-de-status",
-        "en": "https://refy.design/en/templates/status-page",
-        "es": "https://refy.design/es/plantillas/pagina-de-estado"
+        "pt": "https://refy.design/templates/saas-e-dados/pagina-de-status",
+        "en": "https://refy.design/en/templates/saas-and-data/status-page",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/pagina-de-estado"
       },
       "document": "templates/status-page-01.json"
     },
     {
       "id": "conversation-01",
-      "title": "Questions about the project",
+      "title": "Chat with context",
       "description": "Talk about a project with its context beside you, cancel a send and keep the draft on error.",
       "category": "conversation",
       "featured": false,
@@ -19495,25 +19497,25 @@
       ],
       "locales": {
         "pt": {
-          "title": "Perguntas sobre o projeto",
+          "title": "Chat com contexto",
           "description": "Conversar sobre um projeto com o contexto ao lado, cancelar um envio e manter o rascunho no erro."
         },
         "es": {
-          "title": "Preguntas sobre el proyecto",
+          "title": "Chat con contexto",
           "description": "Conversar sobre un proyecto con el contexto al lado, cancelar un envío y conservar el borrador si falla."
         }
       },
-      "url": "https://refy.design/templates/chat-com-contexto",
+      "url": "https://refy.design/templates/saas-e-dados/chat-com-contexto",
       "urls": {
-        "pt": "https://refy.design/templates/chat-com-contexto",
-        "en": "https://refy.design/en/templates/chat-with-context",
-        "es": "https://refy.design/es/plantillas/chat-con-contexto"
+        "pt": "https://refy.design/templates/saas-e-dados/chat-com-contexto",
+        "en": "https://refy.design/en/templates/saas-and-data/chat-with-context",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/chat-con-contexto"
       },
       "document": "templates/conversation-01.json"
     },
     {
       "id": "conversation-02",
-      "title": "Conversation in a side panel",
+      "title": "Chat side panel",
       "description": "Open a chat in a side panel without leaving the project page, returning to the button on close.",
       "category": "conversation",
       "featured": false,
@@ -19537,19 +19539,19 @@
       ],
       "locales": {
         "pt": {
-          "title": "Conversa em painel lateral",
+          "title": "Chat em painel lateral",
           "description": "Abrir uma conversa num painel lateral sem sair da página do projeto e voltar ao botão ao fechar."
         },
         "es": {
-          "title": "Conversación en panel lateral",
+          "title": "Chat en panel lateral",
           "description": "Abrir una conversación en un panel lateral sin salir de la página del proyecto y volver al botón al cerrar."
         }
       },
-      "url": "https://refy.design/templates/chat-em-painel-lateral",
+      "url": "https://refy.design/templates/saas-e-dados/chat-em-painel-lateral",
       "urls": {
-        "pt": "https://refy.design/templates/chat-em-painel-lateral",
-        "en": "https://refy.design/en/templates/chat-side-panel",
-        "es": "https://refy.design/es/plantillas/chat-en-panel-lateral"
+        "pt": "https://refy.design/templates/saas-e-dados/chat-em-painel-lateral",
+        "en": "https://refy.design/en/templates/saas-and-data/chat-side-panel",
+        "es": "https://refy.design/es/plantillas/saas-y-datos/chat-en-panel-lateral"
       },
       "document": "templates/conversation-02.json"
     }

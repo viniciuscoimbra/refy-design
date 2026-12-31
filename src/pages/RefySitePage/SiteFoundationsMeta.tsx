@@ -63,7 +63,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
     ],
   },
   elevacao: {
-    label: l("Elevação e camadas"),
+    label: l("Elevação", { en: "Elevation", es: "Elevación" }),
     description: l("Cinco sombras para o que flutua, superfícies em tom para o que não flutua, e a ordem das camadas de menu, diálogo, toast e tooltip."),
     sections: [
       ["sombras", l("Sombras")],
@@ -109,7 +109,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
     ],
   },
   direcao: {
-    label: l("Direção de escrita"),
+    label: l("Direção", { en: "Writing direction", es: "Dirección de escritura" }),
     description: l("Árabe, hebraico e persa leem da direita para a esquerda. Com dir=\"rtl\", o refy espelha."),
     sections: [
       ["ligar", l("Ligar")],

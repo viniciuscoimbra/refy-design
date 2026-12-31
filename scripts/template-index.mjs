@@ -91,6 +91,9 @@ export function buildTemplateRoutes(index, root = ".") {
     // A home mostra só as três primeiras, com o nome; das outras basta o id (orçamento de JS da home).
     fresh: versions.length ? { from: dates[versions.at(-1)], ids: fresh.map(([id]) => id), first: fresh.slice(0, 3).map(([id, t]) => ({ id, title: t.title })) } : null,
     hidden: Object.fromEntries(Object.keys(hidden).map((id) => [id, templates[id]])),
+    // Indústria principal de cada tela do catálogo: o segundo trecho do endereço da tela
+    // (/templates/viagem/escolha-de-assento). A home monta os links das telas com ela.
+    templates: Object.fromEntries(Object.keys(index.templates).filter((id) => templates[id]).map((id) => [id, templates[id]])),
   };
 }
 

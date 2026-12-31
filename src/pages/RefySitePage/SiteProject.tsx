@@ -42,11 +42,14 @@ function useReleaseNotes() {
 
 // O CHANGELOG usa só `código` e [texto](url).
 // Função e não componente: o link de componente (familyCitations.mjs) só enxerga o <code> que está na árvore.
+// Link relativo (RELEASES.md, NOTICE) vale no repositório, não no site: em /docs/versoes ele dava 404
+// em /docs/RELEASES.md. Vira o endereço do arquivo no repositório público.
+const changelogHref = (href: string) => (/^(?:[a-z]+:|\/|#)/.test(href) ? href : `${repoUrl}/blob/main/${href.replace(/^(?:\.\.\/)+/, "")}`);
 const inline = (text: string) =>
   text.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/).map((part, index) => {
     if (part.startsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>;
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-    return link ? <a key={index} href={link[2]}>{link[1]}</a> : part;
+    return link ? <a key={index} href={changelogHref(link[2])}>{link[1]}</a> : part;
   });
 
 const contributionFile = `{
@@ -521,7 +524,7 @@ export function ProjectPage({ topic, onLink }: { topic: ProjectTopic; onLink: (h
         </div>
       </SideNav>
       <article className={`${styles.article} ${styles.projectArticle}`}>
-        <Heading eyebrow={`${text.group} / ${projectLabel(locale, topic)}`} title={projectLabel(locale, topic)} description={projectDescription(locale, topic)} />
+        <Heading title={projectLabel(locale, topic)} description={projectDescription(locale, topic)} />
         {projectBody(locale, topic)}
       </article>
       <Toc items={sections} />

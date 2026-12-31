@@ -18,6 +18,25 @@
 .group:first-child .groupTitle {
   padding-top: var(--space-1);
 }
+/* Título do grupo com página própria (href): link, aceso nessa página como um item. */
+.groupLink {
+  display: block;
+  border-radius: var(--radius-default);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.groupLink:hover {
+  color: var(--ink-1);
+}
+.groupLink:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.groupActive {
+  color: var(--subnav-active-color, var(--ink-1));
+  font-weight: var(--weight-semi);
+}
 
 .list {
   list-style: none;

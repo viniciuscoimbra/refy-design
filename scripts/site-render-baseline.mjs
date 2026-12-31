@@ -62,7 +62,7 @@ async function settle(page) {
 }
 
 const shotPages = {
-  pt: { home: "/", ficha: "/componentes/button", temas: "/temas/criar", playground: "/playground" },
+  pt: { home: "/", ficha: "/componentes/button", temas: "/temas/criar-tema", playground: "/playground" },
   en: { home: "/en", ficha: "/en/components/button", temas: "/en/themes/create", playground: "/en/playground" },
   es: { home: "/es", ficha: "/es/componentes/button", temas: "/es/temas/crear", playground: "/es/playground" },
 };

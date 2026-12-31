@@ -127,7 +127,7 @@ export function ThemePage({ slug, onLink }: { slug: string; onLink: OnLink }) {
             ]}
           />
           <Button variant="primary" className={styles.tap} onClick={() => download(entry.id)}>{t({ pt: "Baixar tema", en: "Download theme", es: "Descargar tema" })}</Button>
-          <a className={`${styles.more} ${styles.tap}`} {...link(`/temas/criar?tema=${slug}`)}>{t({ pt: "Abrir no editor", en: "Open in the editor", es: "Abrir en el editor" })}</a>
+          <a className={`${styles.more} ${styles.tap}`} {...link(`/temas/criar-tema?tema=${slug}`)}>{t({ pt: "Abrir no editor", en: "Open in the editor", es: "Abrir en el editor" })}</a>
         </div>
       </div>
       <div className={styles.screens}>
@@ -270,7 +270,7 @@ function CompareThemes({ choice, onLink }: { choice: "original" | Mode; onLink: 
 export function ThemesGallery({ onLink }: { onLink: OnLink }) {
   const t = useText();
   const link = useLink(onLink);
-  const create = link("/temas/criar");
+  const create = link("/temas/criar-tema");
   const [choice, setChoice] = useState<"original" | Mode>("original");
   return (
     <main id="site-content" className={styles.page}>
@@ -314,7 +314,7 @@ export function ThemesGallery({ onLink }: { onLink: OnLink }) {
   );
 }
 
-/** No editor, a trilha diz de onde se chegou (a galeria ou a página de um tema) e leva de volta. */
+/** No editor, a trilha é a do endereço (Temas > Criar tema); o texto abaixo diz de que tema a cópia partiu. */
 export function EditorTrail({ from, onLink }: { from?: string; onLink: (href: string) => void }) {
   const t = useText();
   const { locale } = useSiteLocale();
@@ -325,10 +325,11 @@ export function EditorTrail({ from, onLink }: { from?: string; onLink: (href: st
   const entry = entryBySlug(from);
   return (
     <div className={styles.editorTrail}>
-      <Breadcrumb items={[
+      <Breadcrumb fit="wrap" items={[
         item(t({ pt: "Temas", en: "Themes", es: "Temas" }), "/temas"),
-        ...(entry && from ? [item(themeName(entry.id), `/temas/${from}`), { label: t({ pt: "Editor", en: "Editor", es: "Editor" }) }] : [{ label: t({ pt: "Criar tema", en: "Create theme", es: "Crear tema" }) }]),
+        { label: t({ pt: "Criar tema", en: "Create a theme", es: "Crear tema" }) },
       ]} />
+      <h1>{t({ pt: "Criar tema", en: "Create a theme", es: "Crear tema" })}</h1>
       <p>{entry
         ? t({ pt: `Você está editando uma cópia do ${themeName(entry.id)}. O tema original não muda; exporte o seu quando terminar.`, en: `You are editing a copy of ${themeName(entry.id)}. The original theme does not change; export yours when you are done.`, es: `Estás editando una copia de ${themeName(entry.id)}. El tema original no cambia; exporta el tuyo cuando termines.` })
         : t({ pt: "Comece de um tema pronto na lista abaixo ou de uma cor. Exporte o arquivo quando terminar.", en: "Start from a ready theme in the list below or from a color. Export the file when you are done.", es: "Empieza con un tema listo de la lista de abajo o con un color. Exporta el archivo cuando termines." })}</p>

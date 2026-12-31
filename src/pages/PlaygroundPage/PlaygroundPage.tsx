@@ -67,7 +67,7 @@ export function PlaygroundPage({
   selection?: Partial<PlaygroundSelection>;
   onSelectionChange?: (patch: Partial<PlaygroundSelection>) => void;
   onStartDefault?: () => void;
-  /** No editor de tema do site (/temas/criar) o título diz "Editor de tema" e o tema que está aberto. */
+  /** No editor de tema do site (/temas/criar-tema) o título diz "Editor de tema" e o tema que está aberto. */
   themeEditor?: boolean;
   /** Kept for existing callers: the theme picker is always shown now. */
   showPresets?: boolean;

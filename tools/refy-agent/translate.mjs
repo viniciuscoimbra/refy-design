@@ -648,7 +648,12 @@ function describeOption(option, others, index) {
   return own ? { en: own.description, pt: own.locales?.pt?.description ?? own.description, es: own.locales?.es?.description ?? own.description } : { en: option, pt: option, es: option };
 }
 // Ficha cujo endereço não sai da regra de maiúsculas (src/pages/RefySitePage/SiteCatalog.tsx: familySlug).
-const FAMILY_SLUGS = { QRCode: "qr-code", Matrix2x2: "matrix-2x2" };
+// Endereço da ficha pelo nome que ela mostra: o id interno de seis famílias é outro (EventTimeline é
+// ActivityTimeline no site e mora em /componentes/activity-timeline).
+const FAMILY_SLUGS = {
+  QRCode: "qr-code", Matrix2x2: "matrix-2x2", EventTimeline: "activity-timeline", PropertyActionGroup: "decision-actions",
+  PropertyCard: "content-card", PropertyMedia: "media-gallery", SwipeDeck: "decision-deck", VisitSchedulePicker: "schedule-picker",
+};
 // Prévia viva no site: a página do template ou a ficha do componente, onde a peça aparece funcionando.
 function previewOf(option, index) {
   const template = (index.templates?.entries ?? []).find((e) => e.template.id === option)?.template;

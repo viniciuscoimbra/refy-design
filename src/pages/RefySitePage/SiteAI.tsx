@@ -6,7 +6,7 @@ import type { Locale } from "./i18n";
 import { useSiteLocale } from "./i18n";
 import { packageName, packageVersion } from "./packageRelease";
 import { WorkspaceLoading } from "./SiteLoading";
-import { GuidePage, docGroupLabel, siteNavGroups } from "./SiteDocs";
+import { GuidePage, aiNavGroups, docGroupLabel } from "./SiteDocs";
 import { StoreButtons, aiHref, aiNavLinks, aiPageMeta, aiPagesLabel, storeLinks } from "./SiteAiMeta";
 import type { AiTopic } from "./SiteAiMeta";
 // O que a primeira carga do site lê (rotas, menu, busca, SEO) mora em SiteAiMeta; aqui ficam os corpos.
@@ -504,7 +504,7 @@ const a2uiText: Record<Locale, A2uiText> = {
 function a2uiPage(locale: Locale): DocPage {
   const text = a2uiText[locale];
   return {
-    ...aiPageMeta[locale].a2ui, group: "ai",
+    ...aiPageMeta[locale]["playground-a2ui"], group: "ai",
     sections: Object.entries(text.sections),
     body: (<>
       <section id="playground">
@@ -554,7 +554,7 @@ const agenticText: Record<Locale, AgenticText> = {
     ],
     rulesNote: <>A mesma conferência roda fora do agente: <code>refy check</code>, do pacote <code>@refy-design/web</code>, reprova o build no CI pelas mesmas regras. Veja <a href="/para-ias/cli">CLI</a>.</>,
     theme: <>O visual mora num arquivo de tokens. <code>refy_theme_generate</code> monta o tema claro e escuro a partir de uma cor da marca; <code>refy_theme_extract</code> lê cores, fontes e raios de um site público; <code>refy_theme_validate</code> confere qualquer tema: token desconhecido, referência quebrada e contraste WCAG AA nos dois modos. Trocou o arquivo, todas as telas mudam, inclusive as que o agente escreveu. Veja <a href="/docs/tema-por-arquivo">Tema por arquivo</a>.</>,
-    a2ui: <>Quando o agente responde com interface em vez de código, o refy também é catálogo do A2UI 1.0: o agente manda mensagens e o app desenha com os componentes e o tema do refy. As mensagens não levam cor nem fonte. Teste no <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
+    a2ui: <>Quando o agente responde com interface em vez de código, o refy também é catálogo do A2UI 1.0: o agente manda mensagens e o app desenha com os componentes e o tema do refy. As mensagens não levam cor nem fonte. Teste no <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
     where: [
       <>Claude, ChatGPT e Gemini, pelo servidor remoto <code>https://refy.design/mcp</code>, sem instalar nada.</>,
       <>Claude Code, Codex, Kiro, Cursor, Windsurf e VS Code, pelo servidor local que vem no pacote web. Passo a passo em <a href="/para-ias/mcp">MCP</a>.</>,
@@ -586,7 +586,7 @@ const agenticText: Record<Locale, AgenticText> = {
     ],
     rulesNote: <>The same check runs outside the agent: <code>refy check</code>, from the <code>@refy-design/web</code> package, fails the CI build on the same rules. See <a href="/para-ias/cli">CLI</a>.</>,
     theme: <>The look lives in one token file. <code>refy_theme_generate</code> builds light and dark themes from one brand color; <code>refy_theme_extract</code> reads colors, fonts and radii from a public website; <code>refy_theme_validate</code> checks any theme for unknown tokens, broken references and WCAG AA contrast in both modes. Change the file and every screen changes, including the ones the agent wrote. See <a href="/docs/tema-por-arquivo">Theming</a>.</>,
-    a2ui: <>When the agent answers with interface instead of code, refy is also an A2UI 1.0 catalog: the agent sends messages and the app draws them with refy components and the app's theme. The messages carry no color or font. Try it in the <a href="/para-ias/a2ui">A2UI Playground</a>.</>,
+    a2ui: <>When the agent answers with interface instead of code, refy is also an A2UI 1.0 catalog: the agent sends messages and the app draws them with refy components and the app's theme. The messages carry no color or font. Try it in the <a href="/para-ias/playground-a2ui">A2UI Playground</a>.</>,
     where: [
       <>Claude, ChatGPT and Gemini, through the remote server at <code>https://refy.design/mcp</code>, with nothing to install.</>,
       <>Claude Code, Codex, Kiro, Cursor, Windsurf and VS Code, through the local server in the web package. Setup in <a href="/para-ias/mcp">MCP</a>.</>,
@@ -618,7 +618,7 @@ const agenticText: Record<Locale, AgenticText> = {
     ],
     rulesNote: <>La misma revisión corre fuera del agente: <code>refy check</code>, del paquete <code>@refy-design/web</code>, reprueba el build en el CI por las mismas reglas. Ver <a href="/para-ias/cli">CLI</a>.</>,
     theme: <>El aspecto vive en un archivo de tokens. <code>refy_theme_generate</code> arma el tema claro y oscuro desde un color de la marca; <code>refy_theme_extract</code> lee colores, fuentes y radios de un sitio público; <code>refy_theme_validate</code> revisa cualquier tema: token desconocido, referencia rota y contraste WCAG AA en los dos modos. Cambias el archivo y cambian todas las pantallas, también las que escribió el agente. Ver <a href="/docs/tema-por-arquivo">Tema por archivo</a>.</>,
-    a2ui: <>Cuando el agente responde con interfaz en lugar de código, refy también es catálogo de A2UI 1.0: el agente envía mensajes y la app los dibuja con los componentes y el tema de refy. Los mensajes no llevan color ni fuente. Pruébalo en el <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
+    a2ui: <>Cuando el agente responde con interfaz en lugar de código, refy también es catálogo de A2UI 1.0: el agente envía mensajes y la app los dibuja con los componentes y el tema de refy. Los mensajes no llevan color ni fuente. Pruébalo en el <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
     where: [
       <>Claude, ChatGPT y Gemini, por el servidor remoto <code>https://refy.design/mcp</code>, sin instalar nada.</>,
       <>Claude Code, Codex, Kiro, Cursor, Windsurf y VS Code, por el servidor local que viene en el paquete web. Paso a paso en <a href="/para-ias/mcp">MCP</a>.</>,
@@ -694,7 +694,7 @@ function agenticPage(locale: Locale): DocPage {
 }
 
 export const localizedAiPages: Record<Locale, Record<AiTopic, DocPage>> = Object.fromEntries(
-  (["pt", "en", "es"] as const).map((locale) => [locale, { "design-system-agentico": agenticPage(locale), mcp: mcpPage(locale), plugin: pluginPage(locale), cli: cliPage(locale), a2ui: a2uiPage(locale) }]),
+  (["pt", "en", "es"] as const).map((locale) => [locale, { "design-system-agentico": agenticPage(locale), mcp: mcpPage(locale), plugin: pluginPage(locale), cli: cliPage(locale), "playground-a2ui": a2uiPage(locale) }]),
 ) as Record<Locale, Record<AiTopic, DocPage>>;
 
 
@@ -709,9 +709,10 @@ export function AiGuidePage({ topic, onLink }: { topic: AiTopic; onLink: (href: 
       title={title}
       navLabel={aiPagesLabel(locale)}
       activeHref={aiHref(topic)}
-      groups={siteNavGroups(locale)}
+      groups={aiNavGroups(locale)}
       page={page}
       eyebrow={`${title} / ${page.label}`}
+      trail={[{ label: title, href: "/para-ias" }, { label: page.label }]}
       previous={links[index - 1]}
       next={links[index + 1]}
       onLink={onLink}

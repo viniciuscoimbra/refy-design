@@ -161,7 +161,7 @@ const nextCards = (items: Next) => (
 function whenPage(locale: Locale): DocPage {
   const text = {
     pt: {
-      label: "Quando usar o refy", description: "Para que o refy serve, quando outra biblioteca resolve melhor e como ele se compara a shadcn/ui, MUI e ao catálogo básico do A2UI.",
+      label: "Quando usar", description: "Para que o refy serve, quando outra biblioteca resolve melhor e como ele se compara a shadcn/ui, MUI e ao catálogo básico do A2UI.",
       s: [["serve", "Serve para"], ["comparacao", "Comparação"], ["outro", "Quando usar outra coisa"]] as Array<[string, string]>,
       serve: ["App React na web, React Native no celular, ou os dois com o mesmo tema e as mesmas props.", "Marca própria sem reescrever componente: cor, fonte, raio e densidade num arquivo JSON.", "Telas montadas por agente de IA, que consulta o catálogo pelo MCP ou pela CLI e confere o código antes de entregar."],
       head: ["", "refy", "shadcn/ui", "MUI", "Catálogo básico do A2UI"],
@@ -175,7 +175,7 @@ function whenPage(locale: Locale): DocPage {
       next: [["/docs/como-funciona", "Como funciona", "Do arquivo de tema à tela conferida, passo a passo."], ["/docs/primeiros-passos", "Primeiros passos", "Um prompt para o seu agente ou quatro passos à mão."]] as Next,
     },
     en: {
-      label: "When to use refy", description: "What refy is for, when another library fits better, and how it compares with shadcn/ui, MUI and the A2UI basic catalog.",
+      label: "When to use", description: "What refy is for, when another library fits better, and how it compares with shadcn/ui, MUI and the A2UI basic catalog.",
       s: [["serve", "What it is for"], ["comparacao", "Comparison"], ["outro", "When to use something else"]] as Array<[string, string]>,
       serve: ["A React app on the web, React Native on mobile, or both with the same theme and the same props.", "Your own brand without rewriting components: color, font, radius and density in one JSON file.", "Screens built by an AI agent that looks up the catalog through MCP or the CLI and checks the code before handing it over."],
       head: ["", "refy", "shadcn/ui", "MUI", "A2UI basic catalog"],
@@ -186,10 +186,10 @@ function whenPage(locale: Locale): DocPage {
         ["License", "Apache 2.0", "MIT", "MIT (core)", "Apache 2.0"],
       ],
       other: ["The app is not React (Vue, Svelte, Angular): refy is React and React Native.", "You want the source of every component inside your project to edit by hand: that is the shadcn/ui model.", "The product has to follow Material Design to the letter: MUI already is that.", "A remote agent draws screens in Flutter, SwiftUI or Compose: use A2UI with those platforms' renderers. In React and React Native refy plugs in as an A2UI catalog, through the @refy-design/a2ui package."],
-      next: [["/docs/como-funciona", "How it works", "From the theme file to a checked screen, step by step."], ["/docs/primeiros-passos", "Quick start", "One prompt for your agent or four steps by hand."]] as Next,
+      next: [["/docs/como-funciona", "How it works", "From the theme file to a checked screen, step by step."], ["/docs/primeiros-passos", "Getting started", "One prompt for your agent or four steps by hand."]] as Next,
     },
     es: {
-      label: "Cuándo usar refy", description: "Para qué sirve refy, cuándo otra biblioteca resuelve mejor y cómo se compara con shadcn/ui, MUI y el catálogo básico de A2UI.",
+      label: "Cuándo usar", description: "Para qué sirve refy, cuándo otra biblioteca resuelve mejor y cómo se compara con shadcn/ui, MUI y el catálogo básico de A2UI.",
       s: [["serve", "Sirve para"], ["comparacao", "Comparación"], ["outro", "Cuándo usar otra cosa"]] as Array<[string, string]>,
       serve: ["Una app React en la web, React Native en el móvil, o las dos con el mismo tema y las mismas props.", "Marca propia sin reescribir componentes: color, fuente, radio y densidad en un archivo JSON.", "Pantallas armadas por un agente de IA, que consulta el catálogo por el MCP o la CLI y revisa el código antes de entregarlo."],
       head: ["", "refy", "shadcn/ui", "MUI", "Catálogo básico de A2UI"],
@@ -296,19 +296,19 @@ function signInPage(locale: Locale): DocPage {
 
 function brandPage(locale: Locale): DocPage {
   const text = {
-    pt: { label: "Tema da sua marca", description: "Três caminhos para a sua marca virar um arquivo de tema: pedir ao agente, copiar de um site ou montar no Playground.",
+    pt: { label: "Tema da marca", description: "Três caminhos para a sua marca virar um arquivo de tema: pedir ao agente, copiar de um site ou montar no Playground.",
       s: [["agente", "Pelo agente"], ["site", "A partir de um site"], ["playground", "No Playground"], ["aplicar", "Aplicar"]] as Array<[string, string]>,
       agent: <>Peça ao agente com o <a href="/para-ias/mcp">MCP</a> ligado: "gere um tema refy com a cor #c2410c, cantos arredondados e densidade confortável". A ferramenta <code>refy_theme_generate</code> devolve o tema claro e escuro, já conferido para contraste WCAG AA. Para um tema escrito à mão, <code>refy_theme_validate</code> faz a conferência.</>,
       site: <><code>refy_theme_extract</code> lê cores, fontes e raios de um site público e monta o tema, com a evidência de cada escolha. As cores e fontes são do dono do site: use como ponto de partida.</>,
       playground: <>No <a href="/playground">Playground</a> você ajusta cor, fonte e forma na tela e exporta o mesmo JSON.</>,
       apply: <>O mesmo arquivo serve na web e no celular:</> },
-    en: { label: "Your brand theme", description: "Three ways to turn your brand into a theme file: ask the agent, copy it from a website or build it in the Playground.",
+    en: { label: "Brand theme", description: "Three ways to turn your brand into a theme file: ask the agent, copy it from a website or build it in the Playground.",
       s: [["agente", "Through the agent"], ["site", "From a website"], ["playground", "In the Playground"], ["aplicar", "Apply"]] as Array<[string, string]>,
       agent: <>Ask the agent with the <a href="/para-ias/mcp">MCP</a> connected: "generate a refy theme with color #c2410c, round corners and comfortable density". The <code>refy_theme_generate</code> tool returns the light and dark theme, already checked for WCAG AA contrast. For a hand-written theme, <code>refy_theme_validate</code> runs the check.</>,
       site: <><code>refy_theme_extract</code> reads the colors, fonts and radii of a public website and builds the theme, with the evidence behind each choice. The colors and fonts belong to the site's owner: use it as a starting point.</>,
       playground: <>In the <a href="/playground">Playground</a> you tune color, font and shape on screen and export the same JSON.</>,
       apply: <>The same file works on the web and on mobile:</> },
-    es: { label: "Tema de tu marca", description: "Tres caminos para que tu marca sea un archivo de tema: pedírselo al agente, copiarlo de un sitio o armarlo en el Playground.",
+    es: { label: "Tema de marca", description: "Tres caminos para que tu marca sea un archivo de tema: pedírselo al agente, copiarlo de un sitio o armarlo en el Playground.",
       s: [["agente", "Con el agente"], ["site", "A partir de un sitio"], ["playground", "En el Playground"], ["aplicar", "Aplicar"]] as Array<[string, string]>,
       agent: <>Pídeselo al agente con el <a href="/para-ias/mcp">MCP</a> conectado: "genera un tema refy con el color #c2410c, esquinas redondeadas y densidad cómoda". La herramienta <code>refy_theme_generate</code> devuelve el tema claro y oscuro, ya revisado para contraste WCAG AA. Para un tema escrito a mano, <code>refy_theme_validate</code> hace la revisión.</>,
       site: <><code>refy_theme_extract</code> lee colores, fuentes y radios de un sitio público y arma el tema, con la evidencia de cada elección. Los colores y las fuentes son del dueño del sitio: úsalo como punto de partida.</>,
@@ -329,15 +329,15 @@ function brandPage(locale: Locale): DocPage {
 function nextPage(locale: Locale): DocPage {
   const lang = { pt: "pt-BR", en: "en", es: "es" }[locale];
   const text = {
-    pt: { label: "Next.js (App Router)", description: "O refy num app Next.js com App Router: estilos no layout, ThemeProvider envolvendo a árvore e componentes renderizando no servidor.",
+    pt: { label: "Next.js", description: "O refy num app Next.js com App Router: estilos no layout, ThemeProvider envolvendo a árvore e componentes renderizando no servidor.",
       s: [["projeto", "Projeto"], ["layout", "Layout"], ["peso", "Peso da página"]] as Array<[string, string]>,
       layout: <>Importe os estilos uma vez em <code>app/layout.tsx</code>. O <code>ThemeProvider</code> é componente de cliente e pode envolver <code>children</code> no layout, que é Server Component; os filhos continuam renderizando no servidor. Componentes sem estado (Badge, Card, PageHeader, EmptyState) não mandam JavaScript ao navegador.</>,
       weight: <>Sem um destes dois caminhos, importar pelo pacote inteiro leva 269 kB de JavaScript à página (Next 15.5, medido com o Badge). Com <code>optimizePackageImports</code> caiu para 102 kB.</> },
-    en: { label: "Next.js (App Router)", description: "refy in a Next.js App Router app: styles in the layout, ThemeProvider around the tree and components rendering on the server.",
+    en: { label: "Next.js", description: "refy in a Next.js App Router app: styles in the layout, ThemeProvider around the tree and components rendering on the server.",
       s: [["projeto", "Project"], ["layout", "Layout"], ["peso", "Page weight"]] as Array<[string, string]>,
       layout: <>Import the styles once in <code>app/layout.tsx</code>. <code>ThemeProvider</code> is a client component and can wrap <code>children</code> in the layout, which is a Server Component; the children keep rendering on the server. Stateless components (Badge, Card, PageHeader, EmptyState) send no JavaScript to the browser.</>,
       weight: <>Without one of these two paths, importing from the whole package puts 269 kB of JavaScript on the page (Next 15.5, measured with Badge). With <code>optimizePackageImports</code> it dropped to 102 kB.</> },
-    es: { label: "Next.js (App Router)", description: "refy en una app Next.js con App Router: estilos en el layout, ThemeProvider envolviendo el árbol y componentes que renderizan en el servidor.",
+    es: { label: "Next.js", description: "refy en una app Next.js con App Router: estilos en el layout, ThemeProvider envolviendo el árbol y componentes que renderizan en el servidor.",
       s: [["projeto", "Proyecto"], ["layout", "Layout"], ["peso", "Peso de la página"]] as Array<[string, string]>,
       layout: <>Importa los estilos una vez en <code>app/layout.tsx</code>. <code>ThemeProvider</code> es un componente de cliente y puede envolver <code>children</code> en el layout, que es Server Component; los hijos siguen renderizando en el servidor. Los componentes sin estado (Badge, Card, PageHeader, EmptyState) no envían JavaScript al navegador.</>,
       weight: <>Sin uno de estos dos caminos, importar desde el paquete entero lleva 269 kB de JavaScript a la página (Next 15.5, medido con Badge). Con <code>optimizePackageImports</code> bajó a 102 kB.</> },
@@ -355,17 +355,17 @@ function nextPage(locale: Locale): DocPage {
 function expoPage(locale: Locale): DocPage {
   const t = signInText[locale];
   const text = {
-    pt: { label: "React Native com Expo", description: "O refy num app Expo: instalar, envolver o app no RefyProvider, usar o tema da web e montar a primeira tela.",
+    pt: { label: "Expo", description: "O refy num app Expo: instalar, envolver o app no RefyProvider, usar o tema da web e montar a primeira tela.",
       s: [["projeto", "Projeto"], ["provider", "Provider e tema"], ["tela", "Primeira tela"], ["navegacao", "Navegação e fontes"]] as Array<[string, string]>,
       provider: <><code>RefyProvider</code> recebe o mesmo JSON de tema da web em <code>theme</code> (sem ele vale o tema do refy) e <code>mode</code> em <code>light</code>, <code>dark</code>, <code>editorial</code> ou <code>system</code>.</>,
       screen: <>A tela de entrada do guia <a href="/docs/tela-de-entrada">Tela de entrada</a>, no celular:</>,
       nav: <>A navegação fica com o roteador do app (Expo Router ou React Navigation). A prop <code>fonts</code> do <code>RefyProvider</code> traduz a fonte do tema para o nome registrado no expo-font; sem ela o sistema usa a fonte padrão.</> },
-    en: { label: "React Native with Expo", description: "refy in an Expo app: install, wrap the app in RefyProvider, use the web theme and build the first screen.",
+    en: { label: "Expo", description: "refy in an Expo app: install, wrap the app in RefyProvider, use the web theme and build the first screen.",
       s: [["projeto", "Project"], ["provider", "Provider and theme"], ["tela", "First screen"], ["navegacao", "Navigation and fonts"]] as Array<[string, string]>,
       provider: <><code>RefyProvider</code> takes the same theme JSON as the web in <code>theme</code> (without it the refy theme applies) and <code>mode</code> as <code>light</code>, <code>dark</code>, <code>editorial</code> or <code>system</code>.</>,
       screen: <>The sign-in screen from the <a href="/docs/tela-de-entrada">Sign-in screen</a> guide, on mobile:</>,
       nav: <>Navigation belongs to the app's router (Expo Router or React Navigation). The <code>fonts</code> prop of <code>RefyProvider</code> maps the theme font to the name registered with expo-font; without it the system falls back to its default font.</> },
-    es: { label: "React Native con Expo", description: "refy en una app Expo: instalar, envolver la app en RefyProvider, usar el tema de la web y armar la primera pantalla.",
+    es: { label: "Expo", description: "refy en una app Expo: instalar, envolver la app en RefyProvider, usar el tema de la web y armar la primera pantalla.",
       s: [["projeto", "Proyecto"], ["provider", "Provider y tema"], ["tela", "Primera pantalla"], ["navegacao", "Navegación y fuentes"]] as Array<[string, string]>,
       provider: <><code>RefyProvider</code> recibe el mismo JSON de tema de la web en <code>theme</code> (sin él vale el tema de refy) y <code>mode</code> como <code>light</code>, <code>dark</code>, <code>editorial</code> o <code>system</code>.</>,
       screen: <>La pantalla de acceso de la guía <a href="/docs/tela-de-entrada">Pantalla de acceso</a>, en el móvil:</>,

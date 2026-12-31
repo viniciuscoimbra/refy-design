@@ -71,6 +71,8 @@ export interface SettingsSubnavItem {
 
 export interface SettingsSubnavGroup {
   title?: string;
+  /** Page of the group itself (an index of its items): the title becomes a link, marked active when it matches `activeHref`. */
+  href?: string;
   items: SettingsSubnavItem[];
 }
 

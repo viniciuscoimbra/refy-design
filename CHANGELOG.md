@@ -4,6 +4,22 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.47.0] - 2026-12-30
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
+
+### Added
+
+- `Breadcrumb` takes `fit="wrap"`: when the trail does not fit its width, it wraps to a new line and every level stays in view and clickable, instead of moving the middle levels into the "…" menu. refy.design uses it in every trail, so on a phone the industry of a template and Collections stay on screen.
+- `Menu` items take `href`: the item is a link (`<a role="menuitem">`), so it opens in a new tab and shows its address; with `onSelect` too, a plain click calls `onSelect` and the page stays. The hidden levels of a `Breadcrumb` use it.
+- `SettingsSubnav` groups take `href`: the group title becomes a link to the group's own page and is marked active there. In the component sidebar of refy.design, the Collections title leads to the collections page.
+
+### Fixed
+
+- `Breadcrumb`: the "…" button measures 24 × 24 px (it was 22, below the 24 px of WCAG 2.2, criterion 2.5.8), its menu is named "Hidden trail levels" instead of "Actions", and each hidden level is a link with its address.
+- `Breadcrumb`: when a font finishes loading and the trail is measured again, the focus on "…" or on a level stays there; it used to fall to the page body, and keyboard and screen reader users lost their place.
+- `Combobox` open from the start (`defaultOpen`) no longer scrolls the page down to itself: the active option comes into view by scrolling only the list, and the same goes for `Multiselect` when the arrow keys move through the options. On refy.design, collection pages opened scrolled down to the country field demo (about 11,000 px on a 390 px phone), with the title and the trail off screen.
+
 ## [1.46.0] - 2026-12-30
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.

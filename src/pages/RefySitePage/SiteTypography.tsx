@@ -5,16 +5,19 @@ import { Button, CodeBlock, Prose, Segmented, Select, SettingsSubnav, ThemeProvi
 import { fontSets, type FontSet } from "../../lib/fontSets";
 import { resolveTheme, type PlaygroundConfig } from "../PlaygroundPage/themeConfig";
 import styles from "./RefySitePage.module.css";
+import { SiteTrail } from "./siteTrailLazy";
 
 const names: Record<Exclude<FontSet, "legacy">, string> = {
   legible: "Legível", humanist: "Humanista", plex: "Plex", studio: "Studio", editorial: "Editorial", reading: "Leitura", clarity: "Clareza", grotesk: "Grotesca",
 };
 
 /** Composição editorial: aparência do texto pertence a Prose e ao tema exportável. */
-export function SiteTypography({ config, update, onBack }: {
+export function SiteTypography({ config, update, onBack, onLink }: {
   config: PlaygroundConfig;
   update: (patch: Partial<PlaygroundConfig>) => void;
   onBack: () => void;
+  /** Navegação do site, para a trilha Temas > Tipografia. */
+  onLink?: (href: string) => void;
 }) {
   const [fonts, setFonts] = useState<FontSet>(config.fonts);
   const [view, setView] = useState("article");
@@ -39,8 +42,9 @@ export function SiteTypography({ config, update, onBack }: {
       </div>
     </aside>
     <div className={styles.typeDocument}>
+      {onLink && <div className={styles.eyebrow}><SiteTrail items={[{ label: tr("Temas"), href: "/temas" }, { label: tr("Tipografia") }]} fallback={`${tr("Temas")} / ${tr("Tipografia")}`} onLink={onLink} /></div>}
       <header className={styles.typeHeading}>
-        <div><h1>{tr("A voz do seu produto.")}</h1><p>{tr("Experimente as famílias no mesmo sistema.")}</p></div>
+        <div><h1>{tr("Tipografia")}</h1><p>{tr("A voz do seu produto: experimente as famílias no mesmo sistema.")}</p></div>
         <Button variant="primary" onClick={() => {update({ fonts, customTheme:JSON.stringify(theme) });setApplied(true);}}>{tr("Aplicar ao tema")}</Button>
       </header>
       {applied && <p role="status">{tr("Tipografia aplicada ao tema. Os valores acompanham a exportação.")}</p>}

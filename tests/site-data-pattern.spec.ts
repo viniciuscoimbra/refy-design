@@ -41,6 +41,6 @@ test("direção: no exemplo RTL a primeira aba fica à direita e o prefixo troca
   const prefix = (await rtl.getByText("example.com/", { exact: true }).boundingBox())!;
   expect(prefix.x).toBeGreaterThan(input.x);
   await expect(rtl.getByRole("switch")).toBeChecked();
-  await page.goto(new URL("/en/docs/direcao", site.url).href);
+  await page.goto(new URL("/en/docs/writing-direction", site.url).href);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Writing direction");
 });

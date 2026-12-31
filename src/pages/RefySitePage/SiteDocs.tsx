@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Callout, CodeBlock, NavCard, Prose, Segmented, SettingsSubnav } from "../../index";
 import type { SettingsSubnavLinkProps } from "../../index";
 import { Heading, SideNav, Toc } from "./SiteCatalog";
+import { SiteTrail } from "./siteTrailLazy";
 import styles from "./RefySitePage.module.css";
 import { localePath, useSiteLocale } from "./i18n";
 import { setPlatform, usePlatform } from "./platform";
@@ -270,7 +271,7 @@ const startText: Record<Locale, StartText> = {
     ],
   },
   en: {
-    label: "Quick start", description: "From an empty project to your first refy screen: paste one prompt into your coding agent or follow four steps.",
+    label: "Getting started", description: "From an empty project to your first refy screen: paste one prompt into your coding agent or follow four steps.",
     sections: { agente: "With your agent", projeto: "1. Project", instalar: "2. Install", estilos: "3. Styles", tela: "4. First screen", depois: "Next" },
     project: <>refy runs in any React 18+ app: Vite, Next.js or another. No project yet? Create one with Vite:</>,
     install: <>For a React Native app the package is a different one: see the Mobile tab in <a href="/docs/instalacao">Installation</a>.</>,
@@ -280,7 +281,7 @@ const startText: Record<Locale, StartText> = {
     folder: "my-app", button: "Get started",
     next: [
       ["/componentes", "Components", "Every page shows the web and the mobile version, with example, usage and API."],
-      ["/docs/tema-por-arquivo", "Theme from a file", "Your brand's color, font and radius in one JSON."],
+      ["/docs/tema-por-arquivo", "Theming", "Your brand's color, font and radius in one JSON."],
       ["/docs/instalacao", "Mobile", "The same theme and the same props in a React Native app."],
       ["/para-ias/mcp", "MCP", "For your AI agent to find the right component and check the code."],
     ],
@@ -537,7 +538,7 @@ const a2uiText: Record<Locale, A2uiText> = {
     description: "O agente manda mensagens A2UI e o app desenha a tela com os componentes e o tema do refy, na web e no React Native.",
     sections: { "o-que-e": "O que é", instalar: "Instalar", web: "Web", mobile: "Mobile", servidor: "Validar no servidor", regras: "Regras", requisitos: "Requisitos" },
     what: <><code>@refy-design/a2ui</code> é um catálogo <a href="https://a2ui.org">A2UI</a> 1.0. O agente descreve a tela em mensagens A2UI; o app desenha cada peça com o componente do refy e o tema que ele já usa. Id do catálogo: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} peças. {a2uiPieces.length} com os esquemas do catálogo básico v1 do A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} famílias do refy, com dados e ações declarados no JSON: {a2uiCuratedPieces.join(", ")}. As mesmas mensagens desenham as mesmas peças na web e no mobile. Para ver as peças em uso, abra o <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} peças. {a2uiPieces.length} com os esquemas do catálogo básico v1 do A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} famílias do refy, com dados e ações declarados no JSON: {a2uiCuratedPieces.join(", ")}. As mesmas mensagens desenham as mesmas peças na web e no mobile. Para ver as peças em uso, abra o <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
     experimental: <>Experimental (0.x): as bibliotecas do A2UI estão fixas na 0.15.0 e a API pode mudar entre versões menores.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Cada plataforma instala só o próprio renderizador: <code>@a2ui/react</code> e <code>react-dom</code> são dependências opcionais, e o app React Native não as recebe.</>,
@@ -560,7 +561,7 @@ const a2uiText: Record<Locale, A2uiText> = {
     description: "The agent sends A2UI messages and the app draws the screen with refy's components and theme, on the web and in React Native.",
     sections: { "o-que-e": "What it is", instalar: "Install", web: "Web", mobile: "Mobile", servidor: "Validate on the server", regras: "Rules", requisitos: "Requirements" },
     what: <><code>@refy-design/a2ui</code> is an <a href="https://a2ui.org">A2UI</a> 1.0 catalog. The agent describes the screen in A2UI messages; the app draws each piece with the refy component and the theme it already uses. Catalog id: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} pieces. {a2uiPieces.length} with the A2UI basic catalog v1 schemas: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} refy families, with data and actions declared in the JSON: {a2uiCuratedPieces.join(", ")}. The same messages draw the same pieces on the web and on mobile. To see the pieces in use, open the <a href="/para-ias/a2ui">A2UI playground</a>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} pieces. {a2uiPieces.length} with the A2UI basic catalog v1 schemas: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} refy families, with data and actions declared in the JSON: {a2uiCuratedPieces.join(", ")}. The same messages draw the same pieces on the web and on mobile. To see the pieces in use, open the <a href="/para-ias/playground-a2ui">A2UI playground</a>.</>,
     experimental: <>Experimental (0.x): the A2UI libraries are pinned at 0.15.0 and the API may change between minor versions.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Each platform installs only its own renderer: <code>@a2ui/react</code> and <code>react-dom</code> are optional peers, so a React Native app does not get them.</>,
@@ -583,7 +584,7 @@ const a2uiText: Record<Locale, A2uiText> = {
     description: "El agente envía mensajes A2UI y la app dibuja la pantalla con los componentes y el tema de refy, en la web y en React Native.",
     sections: { "o-que-e": "Qué es", instalar: "Instalar", web: "Web", mobile: "Móvil", servidor: "Validar en el servidor", regras: "Reglas", requisitos: "Requisitos" },
     what: <><code>@refy-design/a2ui</code> es un catálogo <a href="https://a2ui.org">A2UI</a> 1.0. El agente describe la pantalla en mensajes A2UI; la app dibuja cada pieza con el componente de refy y el tema que ya usa. Id del catálogo: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} piezas. {a2uiPieces.length} con los esquemas del catálogo básico v1 de A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} familias de refy, con datos y acciones declarados en el JSON: {a2uiCuratedPieces.join(", ")}. Los mismos mensajes dibujan las mismas piezas en la web y en el móvil. Para ver las piezas en uso, abre el <a href="/para-ias/a2ui">Playground A2UI</a>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} piezas. {a2uiPieces.length} con los esquemas del catálogo básico v1 de A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} familias de refy, con datos y acciones declarados en el JSON: {a2uiCuratedPieces.join(", ")}. Los mismos mensajes dibujan las mismas piezas en la web y en el móvil. Para ver las piezas en uso, abre el <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
     experimental: <>Experimental (0.x): las bibliotecas de A2UI están fijadas en 0.15.0 y la API puede cambiar entre versiones menores.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Cada plataforma instala solo su propio renderizador: <code>@a2ui/react</code> y <code>react-dom</code> son dependencias opcionales, y la app React Native no las recibe.</>,
@@ -865,7 +866,7 @@ const en: Record<BaseTopic, DocPage> = {
     />,
   },
   "tema-por-arquivo": {
-    label: "Theme from a file", group: "use",
+    label: "Theming", group: "use",
     description: "One JSON sets color, font, radius and density. Swap the file and the whole interface changes.",
     sections: [["arquivo", "The file"], ["aplicar", "Apply"], ["modos", "Light and dark"], ["vidro", "Glass"]],
     body: (<>
@@ -1033,7 +1034,7 @@ export function siteNavGroups(locale: Locale): Array<{ title: string; items: Gui
   const aiDocs = docTopics.filter((id) => pages[id].group === "ai").map(link);
   const aiPages = aiNavFor?.(locale) ?? [{ href: "/para-ias", label: docsText[locale].ai }];
   // A2UI das Docs (instalar e usar) fica logo antes do Playground A2UI, que é a página de testar.
-  const playground = aiPages.findIndex((item) => item.href === "/para-ias/a2ui");
+  const playground = aiPages.findIndex((item) => item.href === "/para-ias/playground-a2ui");
   const aiItems = playground < 0 ? [...aiPages, ...aiDocs] : [...aiPages.slice(0, playground), ...aiDocs, ...aiPages.slice(playground)];
   return [
     ...(["start", "base", "pattern", "guide", "use", "ref"] as const).map((group) => ({
@@ -1043,7 +1044,24 @@ export function siteNavGroups(locale: Locale): Array<{ title: string; items: Gui
     { title: docGroupLabel(locale, "ai"), items: aiItems },
   ];
 }
+/**
+ * A lateral e a gaveta de Para IAs: só o grupo de Para IAs e, no fim, um link para as Docs. Até a
+ * rodada 2 da hierarquia (12/2026) elas mostravam as Docs inteiras sob o título Para IAs, com a seção
+ * no fim, e "Cor" levava para fora dela sem aviso.
+ */
+export function aiNavGroups(locale: Locale): Array<{ title?: string; items: GuideLink[] }> {
+  const groups = siteNavGroups(locale);
+  const ai = groups[groups.length - 1];
+  return [{ items: ai?.items ?? [] }, { items: [{ href: "/docs", label: "Docs" }] }];
+}
 export const docHref = (topic: DocTopic) => `/docs/${topic}`;
+/** O índice /docs: as páginas das Docs, pelos grupos da barra lateral, sem as páginas de Para IAs. */
+export function docIndexGroups(locale: Locale): Array<{ title: string; items: GuideLink[] }> {
+  const pages = localizedDocPages[locale];
+  return (["start", "base", "pattern", "guide", "use", "ref", "ai"] as const)
+    .map((group) => ({ title: docGroupLabel(locale, group), items: docTopics.filter((id) => pages[id].group === group).map((id) => ({ href: docHref(id), label: pages[id].label })) }))
+    .filter((group) => group.items.length);
+}
 const docsText = {
   pt: { title: "Documentação", pages: "Páginas da documentação", previous: "Anterior", next: "Próximo", pager: "Anterior e próximo", ai: "Usar com IA" },
   en: { title: "Documentation", pages: "Documentation pages", previous: "Previous", next: "Next", pager: "Previous and next", ai: "Use with AI" },
@@ -1062,7 +1080,7 @@ export interface GuideProps {
   /** Nome da seção no menu da esquerda e no rótulo acima do título. */
   title: string;
   navLabel: string;
-  groups: Array<{ title: string; items: GuideLink[] }>;
+  groups: Array<{ title?: string; items: GuideLink[] }>;
   activeHref: string;
   page: DocPage;
   eyebrow: string;
@@ -1074,10 +1092,12 @@ export interface GuideProps {
   versioned?: boolean;
   /** Versão em que o assunto da página chegou (pacote mobile, comando refy-mcp). */
   since?: string | null;
+  /** Trilha da página até ela mesma (a última sem link): troca o rótulo acima do título. */
+  trail?: Array<{ label: string; href?: string }>;
 }
 
 /** Moldura das páginas de guia (Docs e Para IAs): menu à esquerda, texto, anterior e próximo, sumário. */
-export function GuidePage({ title, navLabel, groups, activeHref, page, eyebrow, previous, next, onLink, versioned = false, since }: GuideProps) {
+export function GuidePage({ title, navLabel, groups, activeHref, page, eyebrow, previous, next, onLink, versioned = false, since, trail }: GuideProps) {
   const { locale } = useSiteLocale();
   const text = docsText[locale];
   const platform = usePlatform();
@@ -1101,7 +1121,7 @@ export function GuidePage({ title, navLabel, groups, activeHref, page, eyebrow, 
           onLink(href);
         }}
       >
-        <Heading eyebrow={eyebrow} title={page.label} description={page.description}>
+        <Heading eyebrow={trail ? <SiteTrail items={trail} fallback={eyebrow} onLink={onLink} /> : eyebrow} title={page.label} description={page.description}>
           {since && <p className={styles.support}><SinceBadge since={since} /></p>}
         </Heading>
         {versioned && <div className={styles.versionMobile}><VersionSelect compact /></div>}
@@ -1117,7 +1137,45 @@ export function GuidePage({ title, navLabel, groups, activeHref, page, eyebrow, 
   );
 }
 
-export function DocsPage({ topic, onLink }: { topic: DocTopic; onLink: (href: string) => void }) {
+/** /docs: a lista das páginas das Docs, na ordem da barra lateral. */
+function DocsIndex({ onLink }: { onLink: (href: string) => void }) {
+  const { locale } = useSiteLocale();
+  const text = docsText[locale];
+  const go = (href: string) => (event: { preventDefault: () => void }) => { event.preventDefault(); onLink(href); };
+  const link = (item: { href: string }, props: SettingsSubnavLinkProps) => <a {...props} onClick={go(item.href)} />;
+  return (
+    <main id="site-content" className={styles.docGrid}>
+      <SideNav title={text.title}>
+        <div className={styles.sideLinks}>
+          <SettingsSubnav label={text.pages} activeHref="/docs" renderLink={link} groups={siteNavGroups(locale)} />
+        </div>
+      </SideNav>
+      <article className={styles.article}>
+        <Heading title="Docs" description={docsIndexText[locale]} />
+        {docIndexGroups(locale).map((group) => (
+          <section key={group.title}>
+            <h2>{group.title}</h2>
+            <div className={styles.docNext}>
+              {group.items.map((item) => <NavCard key={item.href} title={item.label} href={localePath(locale, item.href)} onClick={go(item.href)} />)}
+            </div>
+          </section>
+        ))}
+      </article>
+    </main>
+  );
+}
+// A mesma frase da descrição do HTML estático (site-seo.mjs, docsDesc).
+const docsIndexText: Record<Locale, string> = {
+  pt: "Instalação, fundamentos, padrões, guias por tarefa e referência do refy, na ordem da barra lateral.",
+  en: "Installation, foundations, patterns, task guides and reference for refy, in sidebar order.",
+  es: "Instalación, fundamentos, patrones, guías por tarea y referencia de refy, en el orden de la barra lateral.",
+};
+
+export function DocsPage({ topic, onLink }: { topic?: DocTopic; onLink: (href: string) => void }) {
+  if (!topic) return <DocsIndex onLink={onLink} />;
+  return <DocsTopic topic={topic} onLink={onLink} />;
+}
+function DocsTopic({ topic, onLink }: { topic: DocTopic; onLink: (href: string) => void }) {
   const { locale } = useSiteLocale();
   const platform = usePlatform();
   const pages = localizedDocPages[locale];
@@ -1132,7 +1190,8 @@ export function DocsPage({ topic, onLink }: { topic: DocTopic; onLink: (href: st
       activeHref={docHref(topic)}
       groups={siteNavGroups(locale)}
       page={page}
-      eyebrow={`${text.title} / ${docGroupLabel(locale, page.group)}`}
+      eyebrow={`Docs / ${page.label}`}
+      trail={[{ label: "Docs", href: "/docs" }, { label: page.label }]}
       previous={at(docTopics[index - 1])}
       next={at(docTopics[index + 1])}
       onLink={onLink}

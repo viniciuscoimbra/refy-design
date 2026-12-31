@@ -83,8 +83,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: var(--navigation-link-radius, 6px);
@@ -131,13 +131,32 @@
   overflow-wrap: anywhere;
 }
 
-/* Alvo de toque do "…" maior que o desenho de 22px, sem mudar o desenho. */
+/* Alvo de toque do "…" maior que os 24px do desenho (WCAG 2.2, 2.5.8), sem mudar o desenho. */
 .collapsed { position: relative; }
 .collapsed::before {
   content: "";
   position: absolute;
-  inset: -5px -3px;
+  inset: -4px -2px;
 }
 
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .link:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }
+
+/* fit="wrap": nenhum nível vai para o menu. A trilha quebra linha entre os níveis; um nível maior
+   que a linha inteira quebra dentro dele, e os anteriores seguem links inteiros. */
+.fitWrap .list {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.fitWrap .item {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.fitWrap .link,
+.fitWrap .current {
+  max-width: 100%;
+}
+.fitWrap .current {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

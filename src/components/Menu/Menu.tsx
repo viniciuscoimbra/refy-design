@@ -2,7 +2,7 @@
 import { AnchoredSurface } from "../../lib/AnchoredSurface";
 import { GlassAnchorProvider, useGlassPopup } from "../../material/Glass";
 import { cloneElement, isValidElement, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, ReactNode, HTMLAttributes } from "react";
+import type { CSSProperties, ReactNode, HTMLAttributes, MouseEvent as ReactMouseEvent } from "react";
 import { Kbd } from "../Kbd";
 import { cn } from "../../lib/cn";
 import styles from "./Menu.module.css";
@@ -27,6 +27,8 @@ export type MenuEntry =
       /** "danger" marks a destructive item, in red. */
       tone?: "danger";
       disabled?: boolean;
+      /** Destination: the item renders as a link (`<a role="menuitem">`), so it opens in a new tab and shows the address. With `onSelect` too, a plain click calls `onSelect` instead of loading the page (SPA); a click with Ctrl, ⌘, Shift or the middle button stays with the browser. */
+      href?: string;
       onSelect?: () => void;
     }
   | { type: "separator" }
@@ -126,8 +128,13 @@ export function Menu({
     if (trigger?.isConnected) trigger.focus();
   }
 
-  function choose(item: Extract<MenuEntry, { id: string }>) {
-    if (item.disabled) return;
+  function choose(item: Extract<MenuEntry, { id: string }>, event?: ReactMouseEvent<HTMLElement>) {
+    if (item.disabled) { event?.preventDefault(); return; }
+    if (event && item.href) {
+      // Clique com modificador abre em outra aba pelo navegador: o menu não intercepta nem fecha.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      if (item.onSelect) event.preventDefault();
+    }
     item.onSelect?.();
     onSelect?.(item.id);
     onOpenChange(false);
@@ -156,7 +163,9 @@ export function Menu({
       case "Enter":
       case " ":
         e.preventDefault(); e.stopPropagation();
-        if (items[activeIndex]) choose(items[activeIndex]);
+        // Item com href: o clique no próprio link navega como o navegador faria (e passa pelo choose).
+        if (items[activeIndex]?.href && !items[activeIndex].disabled) wrapRef.current?.querySelector<HTMLElement>(`[id="${menuId}-${items[activeIndex].id}"]`)?.click();
+        else if (items[activeIndex]) choose(items[activeIndex]);
         break;
       case "Tab": onOpenChange(false); restoreTrigger(); break;
       case "Escape": e.preventDefault(); e.stopPropagation(); onOpenChange(false); restoreTrigger(); break;
@@ -196,9 +205,12 @@ export function Menu({
             itemIndex += 1;
             const index = itemIndex;
             const isActive = index === activeIndex;
+            const Item = entry.href ? "a" : "div";
             return (
-              <div
+              <Item
                 key={entry.id}
+                href={entry.href && !entry.disabled ? entry.href : undefined}
+                tabIndex={entry.href ? -1 : undefined}
                 id={`${menuId}-${entry.id}`}
                 role="menuitem"
                 style={{ "--glass-i": index } as CSSProperties}
@@ -210,7 +222,7 @@ export function Menu({
                   entry.disabled && styles.itemDisabled
                 )}
                 onMouseEnter={() => setActiveIndex(index)}
-                onClick={() => choose(entry)}
+                onClick={(event: ReactMouseEvent<HTMLElement>) => choose(entry, entry.href ? event : undefined)}
               >
                 {entry.icon && <span className={styles.icon}>{entry.icon}</span>}
                 {entry.description ? (
@@ -223,7 +235,7 @@ export function Menu({
                 )}
                 {entry.meta && <span className={styles.meta}>{entry.meta}</span>}
                 {entry.shortcut && <Kbd className={styles.kbd}>{entry.shortcut}</Kbd>}
-              </div>
+              </Item>
             );
           })}
         </AnchoredSurface>

@@ -3,7 +3,7 @@
   "collections": [
     {
       "id": "core",
-      "label": "Core",
+      "label": "Componentes essenciais",
       "kind": "core",
       "description": "Componentes de propósito geral para compor interfaces. Não indica certificação ou estabilidade.",
       "keywords": [
@@ -30,7 +30,7 @@
     },
     {
       "id": "geolocation",
-      "label": "Geolocalização",
+      "label": "Mapas e geolocalização",
       "kind": "specialized",
       "description": "Seleção de áreas e contexto geográfico com provedores externos opcionais.",
       "keywords": [
@@ -103,7 +103,7 @@
     },
     {
       "id": "finance",
-      "label": "Financeiro",
+      "label": "Financeiro e pagamentos",
       "kind": "specialized",
       "description": "Apresentação de cobrança e informações financeiras.",
       "keywords": [

@@ -18,6 +18,8 @@ export interface SettingsSubnavItem {
 /** Grupo de subpáginas com título opcional (ex.: "Pessoal", "Workspace"). */
 export interface SettingsSubnavGroup {
   title?: string;
+  /** Page of the group itself (an index of its items): the title becomes a link, marked active when it matches `activeHref`. */
+  href?: string;
   items: SettingsSubnavItem[];
 }
 
@@ -81,22 +83,39 @@ export function SettingsSubnav({
   const activeHref = activeHrefProp ?? internalHref;
   const resolvedGroups: SettingsSubnavGroup[] = groups ?? (items ? [{ items }] : []);
 
+  const clickFor = (item: SettingsSubnavItem): SettingsSubnavLinkProps["onClick"] =>
+    onNavigate || onChange || defaultActiveHref !== undefined
+      ? (event) => {
+          onNavigate?.(item);
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+          if (onChange) event.preventDefault();
+          if (activeHrefProp === undefined) setInternalHref(item.href);
+          onChange?.(item.href, item);
+        }
+      : undefined;
+
+  function renderTitle(group: SettingsSubnavGroup) {
+    if (group.title == null) return null;
+    if (!group.href) return <div className={styles.groupTitle}>{group.title}</div>;
+    const item: SettingsSubnavItem = { href: group.href, label: group.title };
+    const isActive = group.href === activeHref;
+    const linkProps: SettingsSubnavLinkProps = {
+      href: group.href,
+      className: cn(styles.groupTitle, styles.groupLink, isActive && styles.groupActive),
+      "aria-current": isActive ? "page" : undefined,
+      onClick: clickFor(item),
+      children: group.title,
+    };
+    return renderLink ? renderLink(item, linkProps) : <a {...linkProps} />;
+  }
+
   function renderItem(item: SettingsSubnavItem) {
     const isActive = item.href === activeHref;
     const linkProps: SettingsSubnavLinkProps = {
       href: item.href,
       className: cn(styles.item, isActive && styles.active),
       "aria-current": isActive ? "page" : undefined,
-      onClick:
-        onNavigate || onChange || defaultActiveHref !== undefined
-          ? (event) => {
-              onNavigate?.(item);
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-              if (onChange) event.preventDefault();
-              if (activeHrefProp === undefined) setInternalHref(item.href);
-              onChange?.(item.href, item);
-            }
-          : undefined,
+      onClick: clickFor(item),
       children: (
         <>
           {item.icon != null && (
@@ -124,7 +143,7 @@ export function SettingsSubnav({
     <nav className={cn(styles.subnav, className)} aria-label={label}>
       {resolvedGroups.map((group, gi) => (
         <div className={styles.group} key={group.title ?? gi}>
-          {group.title != null && <div className={styles.groupTitle}>{group.title}</div>}
+          {renderTitle(group)}
           <ul className={styles.list}>{group.items.map(renderItem)}</ul>
         </div>
       ))}

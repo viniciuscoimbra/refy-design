@@ -2,17 +2,17 @@
 
 O Refy organiza componentes por **Atomic Design**, **área** e **coleção**. Esses eixos se complementam: um organismo pode pertencer a uma capacidade especializada sem mudar sua composição ou identidade visual.
 
-**Core** reúne componentes de propósito geral. Core não significa certificação de estabilidade. Uma **coleção** agrupa capacidades relacionadas; não é um tema nem um pacote separado.
+**Core** (no site, a coleção Componentes essenciais) reúne componentes de propósito geral. Core não significa certificação de estabilidade. Uma **coleção** agrupa capacidades relacionadas; não é um tema nem um pacote separado.
 
 | Coleção | Famílias existentes nesta etapa — exemplos |
 | --- | --- |
 | Mídia e entretenimento | Coverflow, MediaGallery, DecisionDeck, VoiceRecorder |
-| Geolocalização | GeoAreaPicker |
+| Mapas e geolocalização | GeoAreaPicker |
 | Conversação e IA | Message, MessageScroller, IntentComposer, VoiceRecorder |
 | Dados e análise | Charts, Stat, ScoreGauge, Matrix2x2 |
 | Trabalho e colaboração | KanbanBoard, KanbanCard, ApprovalWorkbench, SchedulePicker |
 | Comércio e assinaturas | PlanCard, BillingCard |
-| Financeiro | BillingCard; não representa um toolkit financeiro completo |
+| Financeiro e pagamentos | BillingCard; não representa um toolkit financeiro completo |
 | Conteúdo e aprendizagem | Prose, TableOfContents |
 
 Uma família pode aparecer em duas coleções e continua tendo uma implementação. Átomos e moléculas de apoio também podem participar de uma coleção sem mudar de camada. Átomos/moléculas/organismos e IDs legados permanecem; Button, Input, Modal, Drawer, Sidebar e Table continuam disponíveis como componentes gerais.

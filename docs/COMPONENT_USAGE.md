@@ -1816,6 +1816,8 @@ How to use:
 - Each level except the last is a link; the last one is the current page.
 - Long paths fold the middle into a menu after `collapseAfter` levels.
 - When the path does not fit its width, as on a phone, the middle levels also go into that menu and the current page wraps to a second line instead of being cut.
+- Where the parent level is part of what the page says, as in site navigation, pass `fit="wrap"`: no level goes into the menu, the trail wraps to a new line and every earlier level stays a link.
+- In the menu, each hidden level is still a link: it opens in a new tab and shows the address.
 
 Choose something else:
 

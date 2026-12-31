@@ -47,7 +47,7 @@ test("#10: o Playground abre com o tema escolhido na home e o mantém ao recarre
 
 test("#10: o seletor Tema da prévia mostra o tema escolhido na home", async ({ page }) => {
   await chooseTerracotaAtHome(page);
-  // Desde a galeria (/temas), o editor com a prévia fica em /temas/criar, atrás do botão Criar tema.
+  // Desde a galeria (/temas), o editor com a prévia fica em /temas/criar-tema, atrás do botão Criar tema.
   await page.getByRole("navigation").getByRole("link", { name: "Temas", exact: true }).first().click();
   await page.getByRole("button", { name: "Criar tema", exact: true }).click();
   const select = page.getByLabel("Tema da prévia");
@@ -60,7 +60,7 @@ test("#10: trocar a prévia em Temas não muda o tema do site, e o reload volta 
   await chooseTerracotaAtHome(page);
   const cta = page.getByRole("banner").getByRole("link", { name: "Playground", exact: true });
   const site = await primary(cta);
-  // Desde a galeria (/temas), o editor com a prévia fica em /temas/criar, atrás do botão Criar tema.
+  // Desde a galeria (/temas), o editor com a prévia fica em /temas/criar-tema, atrás do botão Criar tema.
   await page.getByRole("navigation").getByRole("link", { name: "Temas", exact: true }).first().click();
   await page.getByRole("button", { name: "Criar tema", exact: true }).click();
   const select = page.getByLabel("Tema da prévia");
@@ -80,7 +80,7 @@ test("#10: trocar a prévia em Temas não muda o tema do site, e o reload volta 
 });
 
 test("#8: ação principal amarela com texto branco avisa o contraste ao lado do campo e sugere texto preto", async ({ page }) => {
-  await open(page, "/temas/criar");
+  await open(page, "/temas/criar-tema");
   await page.getByRole("button", { name: "Personalizar tema" }).click();
   const editor = page.getByRole("dialog", { name: "Personalizar tema" });
   await editor.getByLabel("Editar cores do modo").selectOption("dark");

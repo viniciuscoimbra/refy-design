@@ -22,6 +22,7 @@ const meta = {
   argTypes: {
     items: { control: false },
     separator: { control: "text" },
+    fit: { control: "inline-radio", options: ["collapse", "wrap"] },
   },
 } satisfies Meta<typeof Breadcrumb>;
 export default meta;
@@ -93,6 +94,20 @@ export const Estreita: Story = {
     ],
   },
   render: (args) => <div style={{ width: 320, maxWidth: "100%" }}><Breadcrumb {...args} /></div>,
+};
+
+/** Site navigation: with `fit="wrap"` no level goes into the menu; the trail wraps and the parent stays a link. */
+export const EstreitaQuebra: Story = {
+  name: "Narrow width · wrap",
+  args: {
+    fit: "wrap",
+    items: [
+      { label: "Templates", href: "#templates" },
+      { label: "Food and delivery", href: "#food" },
+      { label: "Delivery tracking" },
+    ],
+  },
+  render: (args) => <div style={{ width: 240, maxWidth: "100%" }}><Breadcrumb {...args} /></div>,
 };
 
 export const Interativo: Story = { name: "Interactive", render: () => <BreadcrumbExample /> };

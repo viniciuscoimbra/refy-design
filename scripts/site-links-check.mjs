@@ -78,14 +78,14 @@ export function checkTemplateIndustries(ids, data = readTemplateIndustries()) {
       if (description.length < 120 || description.length > 160) problems.push(`${industry.key}: descrição ${locale} com ${description.length} caracteres (120 a 160)`);
       if (/[—–]/.test(description)) problems.push(`${industry.key}: descrição ${locale} com travessão`);
     }
-    // Capa da página de categorias: escolhida à mão (12/2026: a primeira tela de Mobilidade era um mapa
+    // Capa da indústria na vitrine de /templates: escolhida à mão (12/2026: a primeira tela de Mobilidade era um mapa
     // quase vazio), e tem de ser uma tela publicada da própria indústria.
     if (!industry.cover) problems.push(`${industry.key}: sem capa (cover) em templateIndustries.json`);
     else if (data.templates[industry.cover] !== industry.key) problems.push(`${industry.key}: a capa ${industry.cover} não é desta indústria`);
     else if (!ids.includes(industry.cover)) problems.push(`${industry.key}: a capa ${industry.cover} ainda não está no catálogo`);
     else if (industry.cover in (data.hidden ?? {})) problems.push(`${industry.key}: a capa ${industry.cover} está fora da vitrine`);
     for (const locale of ["pt", "en", "es"]) {
-      // Frase do cartão na página de categorias: curta, própria da indústria e sem repetir o título.
+      // Frase do cartão da indústria em /templates: curta, própria da indústria e sem repetir o título.
       const summary = industry.summary?.[locale] ?? "";
       if (!summary || summary.length > 90) problems.push(`${industry.key}: frase do cartão ${locale} com ${summary.length} caracteres (1 a 90)`);
       if (/[—–]/.test(summary) || /\bReact\b/.test(summary)) problems.push(`${industry.key}: frase do cartão ${locale} com travessão ou "React"`);
@@ -102,7 +102,6 @@ export function checkTemplateIndustries(ids, data = readTemplateIndustries()) {
 
 // Endereço de template e de indústria em cada idioma, como o roteador do site (templateRoutes.ts).
 const TEMPLATE_BASE = { pt: "/templates", en: "/en/templates", es: "/es/plantillas" };
-const CATEGORIES = { pt: "categorias", en: "categories", es: "categorias" };
 
 /**
  * Templates fora da vitrine (hidden em templateIndustries.json, 12/2026: o dono reprovou a trilha de
@@ -125,7 +124,7 @@ export function checkHiddenTemplates({ data = readTemplateIndustries(), slugs, r
       const slug = slugs[id]?.[locale];
       if (!slug) continue;
       const from = `${TEMPLATE_BASE[locale]}/${slug}`;
-      const to = `${TEMPLATE_BASE[locale]}/${CATEGORIES[locale]}/${industry.slug[locale]}`;
+      const to = `${TEMPLATE_BASE[locale]}/${industry.slug[locale]}`;
       expected.set(from, to);
       if (routes.has(from)) problems.push(`${from}: template fora da vitrine com página no build`);
       if (llms.includes(`${from})`) || llms.includes(`${from}.md)`)) problems.push(`${from}: template fora da vitrine no llms.txt`);

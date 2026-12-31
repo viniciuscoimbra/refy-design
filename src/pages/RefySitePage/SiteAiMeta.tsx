@@ -7,8 +7,8 @@ import type { Locale } from "./i18n";
 import { registerAiNav } from "./SiteDocs";
 import type { GuideLink } from "./SiteDocs";
 
-export type AiTopic = "design-system-agentico" | "mcp" | "plugin" | "cli" | "a2ui";
-export const aiTopics: AiTopic[] = ["design-system-agentico", "mcp", "plugin", "cli", "a2ui"];
+export type AiTopic = "design-system-agentico" | "mcp" | "plugin" | "cli" | "playground-a2ui";
+export const aiTopics: AiTopic[] = ["design-system-agentico", "mcp", "plugin", "cli", "playground-a2ui"];
 export const aiHref = (topic?: AiTopic) => (topic ? `/para-ias/${topic}` : "/para-ias");
 
 export interface AiPageMeta {
@@ -33,7 +33,7 @@ const meta: Record<Locale, Record<AiTopic, AiPageMeta>> = {
       "label": "CLI",
       "description": "refy-agent vem junto com o pacote web e faz no terminal as mesmas consultas do MCP, para agente sem MCP e para a CI."
     },
-    "a2ui": {
+    "playground-a2ui": {
       "label": "Playground A2UI",
       "description": "Um agente manda mensagens A2UI 1.0 e o app desenha com os componentes e o tema do refy. Toque um cenário gravado, edite as mensagens ou peça uma tela à sua IA."
     }
@@ -55,7 +55,7 @@ const meta: Record<Locale, Record<AiTopic, AiPageMeta>> = {
       "label": "CLI",
       "description": "refy-agent ships with the web package and runs the same lookups as the MCP server in the terminal, for agents without MCP and for CI."
     },
-    "a2ui": {
+    "playground-a2ui": {
       "label": "A2UI playground",
       "description": "An agent sends A2UI 1.0 messages and the app draws them with refy's components and theme. Play a recorded scenario, edit the messages or ask your AI for a screen."
     }
@@ -77,7 +77,7 @@ const meta: Record<Locale, Record<AiTopic, AiPageMeta>> = {
       "label": "CLI",
       "description": "refy-agent viene con el paquete web y hace en la terminal las mismas consultas que el MCP, para agentes sin MCP y para la CI."
     },
-    "a2ui": {
+    "playground-a2ui": {
       "label": "Playground A2UI",
       "description": "Un agente manda mensajes A2UI 1.0 y la app los dibuja con los componentes y el tema de refy. Reproduce un escenario grabado, edita los mensajes o pide una pantalla a tu IA."
     }

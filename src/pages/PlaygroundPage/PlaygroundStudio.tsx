@@ -243,7 +243,8 @@ export function PlaygroundStudio({
       <ThemeProvider isolate theme={theme} mode={config.theme} hidden aria-hidden="true"><div ref={probe} /></ThemeProvider>
       <header className={styles.bar}>
         <div className={styles.title}>
-          <strong>{tr("Playground")}</strong>
+          {/* É o título da página /playground: H1, o mesmo nome da trilha e do <title>. */}
+          <h1>{tr("Playground")}</h1>
           <span>{entry ? `${entry.label} · ${tr(singular[entry.level] ?? entry.level)}` : componentId}</span>
         </div>
         <Select aria-label={tr("Componente")} className={styles.mobilePicker} value={componentId} onChange={(event) => choose(event.target.value)}>

@@ -16,6 +16,7 @@ import {
   Combobox,
   IconButton,
   Input,
+  NavCard,
   Select,
   SettingsSubnav,
   Skeleton,
@@ -34,8 +35,9 @@ import { usage as accordionUsage } from "../PlaygroundPage/documentation/Accordi
 import styles from "./RefySitePage.module.css";
 import type { SitePage } from "./RefySitePage";
 import type { ComponentAreaId } from "../PlaygroundPage/catalog";
-import { useSiteLocale, useTr } from "./i18n";
+import { localePath, useSiteLocale, useTr } from "./i18n";
 import { TemplateUsage } from "./TemplateUsage";
+import { SiteTrail } from "./siteTrailLazy";
 import { searchFamilies, useFamilySearch } from "./familySearch";
 import { ComponentNav, Heading, SideNav, Toc, ana, areaIcons, leo, levelIcons, levelSingular, levels, lia, people, purposeLabels, rui, stroke } from "./SiteCatalog";
 import { describeFamily as describe } from "./familyDescriptions";
@@ -134,12 +136,16 @@ export interface CatalogFilter {
   collection: string;
 }
 // Catalog page: the side menu filters the grid (Explorar by layer, Por finalidade by area).
-export function CatalogNav({ filter, onFilter, openCollection, openCharts }: { filter: CatalogFilter; onFilter: (patch: Partial<CatalogFilter>) => void; openCollection?: (id: string) => void; openCharts?: () => void }) {
+export function CatalogNav({ filter, onFilter, openCollection, openCharts, collectionsIndex = false }: { filter: CatalogFilter; onFilter: (patch: Partial<CatalogFilter>) => void; openCollection?: (id: string) => void; openCharts?: () => void; /** Em /componentes/colecoes: o título do grupo Coleções fica aceso, e nenhum item. */ collectionsIndex?: boolean }) {
   const tr = useTr();
-  const active = filter.area !== "all" ? `#area=${filter.area}` : filter.collection !== "all" ? `#collection=${filter.collection}` : `#level=${filter.level}`;
-  const link = (item: { href: string }, props: SettingsSubnavLinkProps) => <a {...props} onClick={event => {
+  const { locale } = useSiteLocale();
+  const active = collectionsIndex ? "#collections" : filter.area !== "all" ? `#area=${filter.area}` : filter.collection !== "all" ? `#collection=${filter.collection}` : `#level=${filter.level}`;
+  // O título do grupo Coleções leva à página das coleções: endereço de verdade, para abrir em outra aba.
+  const link = (item: { href: string }, props: SettingsSubnavLinkProps) => <a {...props} href={item.href === "#collections" ? localePath(locale, "/componentes/colecoes") : props.href} onClick={event => {
+    if (item.href === "#collections" && (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)) return;
     event.preventDefault();
     const [key, value] = item.href.slice(1).split("=");
+    if (key === "collections" && openCollection) return openCollection("");
     if (key === "charts" && openCharts) return openCharts();
     if (key === "collection" && openCollection) return openCollection(value);
     onFilter(key === "level" ? { level: value, area: "all", collection: "all" } : key === "area" ? { level: "all", area: value, collection: "all" } : { level: "all", area: "all", collection: value });
@@ -157,7 +163,7 @@ export function CatalogNav({ filter, onFilter, openCollection, openCharts }: { f
               ...levels.map((level) => ({ href: `#level=${level}`, label: tr(level), icon: levelIcons[level] })),
             ] },
             { title: tr("Por finalidade"), items: (Object.keys(purposeLabels) as ComponentAreaId[]).map((area) => ({ href: `#area=${area}`, label: tr(purposeLabels[area]), icon: areaIcons[area] })) },
-            { title: tr("Coleções"), items: [
+            { title: tr("Coleções"), href: openCollection ? "#collections" : undefined, items: [
               ...collectionDefinitions.map((item) => ({ href: `#collection=${item.id}`, label: tr(item.label) })),
               ...(openCharts ? [{ href: "#charts=all", label: tr("Gráficos") }] : []),
             ] },
@@ -273,13 +279,35 @@ export function catalogPreviews(tr: (text: string) => string): Record<string, Re
 }
 export const preferred = ["Button", "Input", "Accordion", "Combobox", "Card", "Table", "Tabs", "Avatar", "Modal"];
 // `embedded` renders inside another page's landmark (the Playground), without a second <main> or #site-content.
+const noFilter: CatalogFilter = { level: "all", area: "all", collection: "all" };
+function filterFromHash(): CatalogFilter {
+  if (typeof window === "undefined") return noFilter;
+  const [key, raw = ""] = window.location.hash.slice(1).split("=");
+  const value = decodeURIComponent(raw);
+  if (key === "area" && value in purposeLabels) return { ...noFilter, area: value };
+  if (key === "level" && (levels as readonly string[]).includes(value)) return { ...noFilter, level: value };
+  return noFilter;
+}
+const filterHash = (filter: CatalogFilter) => (filter.area !== "all" ? `#area=${filter.area}` : filter.level !== "all" ? `#level=${encodeURIComponent(filter.level)}` : "");
 export function ComponentCatalog({ select, embedded = false, openCollection, openCharts }: { select: (id: string) => void; embedded?: boolean; /** No site, coleção abre a página da coleção; sem isto (Playground) ela filtra a grade. */ openCollection?: (id: string) => void; openCharts?: () => void }) {
   const Root = embedded ? "div" : "main";
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<CatalogFilter>({ level: "all", area: "all", collection: "all" });
+  // No site, o filtro vai no fim do endereço (#area=forms, #level=Átomos): a gaveta do celular filtra por
+  // finalidade com um link, e o endereço copiado abre a mesma lista.
+  const [filter, setFilter] = useState<CatalogFilter>(() => (embedded ? noFilter : filterFromHash()));
   const [order, setOrder] = useState("featured");
   const tr = useTr();
-  const onFilter = (patch: Partial<CatalogFilter>) => setFilter((current) => ({ ...current, ...patch }));
+  useEffect(() => {
+    if (embedded) return;
+    const sync = () => setFilter(filterFromHash());
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [embedded]);
+  const onFilter = (patch: Partial<CatalogFilter>) => {
+    const next = { ...filter, ...patch };
+    setFilter(next);
+    if (!embedded) window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + filterHash(next));
+  };
   const rankFamilies = useFamilySearch(query.trim() !== "");
   const items = searchFamilies(
     componentCatalog.filter(
@@ -302,9 +330,8 @@ export function ComponentCatalog({ select, embedded = false, openCollection, ope
       <CatalogNav filter={filter} onFilter={onFilter} openCollection={openCollection} openCharts={openCharts} />
       <article className={styles.article}>
         <Heading
-          eyebrow={tr("Catálogo")}
-          title={tr("As peças do seu produto.")}
-          description={tr("Encontre por função. Componha por camada.")}
+          title={tr("Componentes")}
+          description={tr("As peças do seu produto, por função e por camada.")}
         >
           <p className={styles.support} role="status">
             {items.length} {items.length === 1 ? tr("família") : tr("famílias")}
@@ -394,12 +421,12 @@ export function AccordionPage({
     <Root id={embedded ? undefined : "site-content"} className={styles.docGrid}>
       <ComponentNav selected={component} onSelect={select} />
       {component !== "Accordion" ? (
-        <ComponentDocumentation id={component} onCustomize={onCustomize} onSelect={select} footer={navigate && <TemplateUsage family={component} locale={locale} onLink={onLink} />} />
+        <ComponentDocumentation id={component} onCustomize={onCustomize} onSelect={select} footer={navigate && <TemplateUsage family={component} locale={locale} onLink={onLink} />} trail={navigate && onLink ? (label, eyebrow) => <div className={styles.eyebrow}><SiteTrail items={[{ label: tr("Componentes"), href: "/componentes" }, { label }]} fallback={eyebrow} onLink={onLink} /></div> : undefined} />
       ) : (
         <>
           <article className={styles.article}>
             <Heading
-              eyebrow={`${tr("Componentes")} / ${tr("Moléculas")}`}
+              eyebrow={navigate && onLink ? <SiteTrail items={[{ label: tr("Componentes"), href: "/componentes" }, { label: "Accordion" }]} fallback={`${tr("Componentes")} / ${tr("Moléculas")}`} onLink={onLink} /> : `${tr("Componentes")} / ${tr("Moléculas")}`}
               title={tr("Accordion")}
               description={tr("Seções que revelam ou ocultam conteúdo.")}
             >
@@ -472,7 +499,39 @@ export function AccordionPage({
 // Página de coleção: explica o domínio de produto que a coleção atende e mostra as famílias dela,
 // separadas por camada. Camada, finalidade e coleção são os três eixos do catálogo.
 export const collectionHref = collectionPath;
-export function CollectionPage({ id, select, openCollection, openCharts, onCatalog }: { id: string; select: (id: string) => void; openCollection: (id: string) => void; openCharts: () => void; onCatalog: () => void }) {
+export function CollectionPage({ id, select, openCollection, openCharts, onCatalog, onLink }: { id: string; select: (id: string) => void; openCollection: (id: string) => void; openCharts: () => void; onCatalog: () => void; onLink: (href: string) => void }) {
+  if (!id) return <CollectionsIndex openCollection={openCollection} openCharts={openCharts} onCatalog={onCatalog} onLink={onLink} />;
+  return <CollectionDetail id={id} select={select} openCollection={openCollection} openCharts={openCharts} onCatalog={onCatalog} onLink={onLink} />;
+}
+
+// A mesma frase da descrição do HTML estático (site-seo.mjs, collectionsDesc).
+const collectionsText: Record<"pt" | "en" | "es", (n: number) => string> = {
+  pt: (n) => `As ${n} coleções do refy: os componentes agrupados pelo tipo de produto que eles ajudam a montar.`,
+  en: (n) => `The ${n} refy collections: components grouped by the kind of product they help build.`,
+  es: (n) => `Las ${n} colecciones de refy: los componentes agrupados por el tipo de producto que ayudan a montar.`,
+};
+
+/** /componentes/colecoes: as coleções, cada uma com o que reúne e quantas famílias tem. */
+function CollectionsIndex({ openCollection, openCharts, onCatalog, onLink }: { openCollection: (id: string) => void; openCharts: () => void; onCatalog: () => void; onLink: (href: string) => void }) {
+  const tr = useTr();
+  const { locale } = useSiteLocale();
+  return (
+    <main id="site-content" className={styles.catalogGrid}>
+      <CatalogNav filter={{ level: "all", area: "all", collection: "all" }} onFilter={onCatalog} openCollection={openCollection} openCharts={openCharts} collectionsIndex />
+      <article className={styles.article}>
+        <Heading eyebrow={<SiteTrail items={[{ label: tr("Componentes"), href: "/componentes" }, { label: tr("Coleções") }]} fallback={tr("Componentes")} onLink={onLink} />} title={tr("Coleções")} description={collectionsText[locale](collectionDefinitions.length)} />
+        <div className={styles.docNext}>
+          {collectionDefinitions.map((item) => {
+            const size = componentCatalog.filter((family) => matchesCollection(family.id, item.id)).length;
+            return <NavCard key={item.id} title={tr(item.label)} description={`${size} ${size === 1 ? tr("família") : tr("famílias")}`} href={localePath(locale, collectionPath(item.id))} onClick={(event: { preventDefault: () => void }) => { event.preventDefault(); openCollection(item.id); }} />;
+          })}
+        </div>
+      </article>
+    </main>
+  );
+}
+
+function CollectionDetail({ id, select, openCollection, openCharts, onCatalog, onLink }: { id: string; select: (id: string) => void; openCollection: (id: string) => void; openCharts: () => void; onCatalog: () => void; onLink: (href: string) => void }) {
   const collection = collectionDefinitions.find((item) => item.id === id) ?? collectionDefinitions[0];
   const members = componentCatalog.filter((item) => matchesCollection(item.id, collection.id));
   const tr = useTr();
@@ -481,13 +540,13 @@ export function CollectionPage({ id, select, openCollection, openCharts, onCatal
     <main id="site-content" className={styles.catalogGrid}>
       <CatalogNav filter={{ level: "all", area: "all", collection: collection.id }} onFilter={onCatalog} openCollection={openCollection} openCharts={openCharts} />
       <article className={styles.article}>
-        <Heading eyebrow={`${tr("Componentes")} / ${tr("Coleções")}`} title={tr(collection.label)} description={tr(collection.description)}>
+        <Heading eyebrow={<SiteTrail items={[{ label: tr("Componentes"), href: "/componentes" }, { label: tr("Coleções"), href: "/componentes/colecoes" }, { label: tr(collection.label) }]} fallback={`${tr("Componentes")} / ${tr("Coleções")}`} onLink={onLink} />} title={tr(collection.label)} description={tr(collection.description)}>
           <p className={styles.support}>{members.length} {members.length === 1 ? tr("família") : tr("famílias")}</p>
         </Heading>
         <section className={styles.axes} aria-label={tr("Como o catálogo se organiza")}>
           <div><strong><span className={styles.icon20}>{levelIcons.all}</span> {tr("Camada")}</strong><p>{tr("Diz o tamanho da peça: átomo, molécula ou organismo. Organismo é feito de moléculas, molécula é feita de átomos.")}</p></div>
           <div><strong><span className={styles.icon20}>{areaIcons.actions}</span> {tr("Finalidade")}</strong><p>{tr("Diz o trabalho que a peça faz na tela: ação, formulário, navegação, aviso, dado, conteúdo ou estrutura.")}</p></div>
-          <div><strong><span className={styles.icon20}>{levelIcons.Organismos}</span> {tr("Coleção")}</strong><p>{tr("Diz o tipo de produto que pede a peça.")} {collection.kind === "core" ? tr("Core reúne o que qualquer interface usa.") : `${tr(collection.label)} ${tr("reúne o que um produto desse tipo precisa e o Core não cobre.")}`}</p></div>
+          <div><strong><span className={styles.icon20}>{levelIcons.Organismos}</span> {tr("Coleção")}</strong><p>{tr("Diz o tipo de produto que pede a peça.")} {`${tr(collection.label)} ${collection.kind === "core" ? tr("reúne o que qualquer interface usa.") : tr("reúne o que um produto desse tipo precisa além dos componentes essenciais.")}`}</p></div>
         </section>
         {levels.map((level) => {
           const items = members.filter((item) => item.level === level);

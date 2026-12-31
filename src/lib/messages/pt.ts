@@ -454,6 +454,7 @@ uptimeBar: {
     home: "Início",
     showHidden: "Mostrar caminho oculto",
     hiddenLevels: (n: number) => `Mostrar ${n} ${n === 1 ? "nível oculto" : "níveis ocultos"}`,
+    hiddenMenu: "Níveis ocultos da trilha",
   },
   calendar: {
     previousMonth: "Mês anterior",

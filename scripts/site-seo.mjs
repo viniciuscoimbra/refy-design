@@ -40,7 +40,7 @@ async function load(locale) {
     const project = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteProject.tsx");
     const ai = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteAI.tsx");
     const blog = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteBlog.tsx");
-    const { familySlug } = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteCatalog.tsx");
+    const { familySlug, familyIdSlug } = await vite.ssrLoadModule("/src/pages/RefySitePage/SiteCatalog.tsx");
     const slugs = await vite.ssrLoadModule("/src/pages/RefySitePage/templateSlugs.ts");
     const templateSeo = await vite.ssrLoadModule("/src/pages/RefySitePage/templateSeo.ts");
     const industries = await vite.ssrLoadModule("/src/pages/RefySitePage/templateIndustries.ts");
@@ -61,7 +61,7 @@ async function load(locale) {
     await docs.loadFoundations();
     await docs.loadPatterns();
     return {
-      catalog, blocks, collections, docs, project, ai, blog, familySlug, slugs, templateSeo, industries, templateIndex, collectionSlugs, themes, localePath: i18n.localePath, pageHasOwnText: i18n.pageHasOwnText, home: homeSeo[locale], tr: (text) => i18n.translate(locale, text),
+      catalog, blocks, collections, docs, project, ai, blog, familySlug, familyIdSlug, slugs, templateSeo, industries, templateIndex, collectionSlugs, themes, localePath: i18n.localePath, pageHasOwnText: i18n.pageHasOwnText, home: homeSeo[locale], tr: (text) => i18n.translate(locale, text),
       projectHtml: Object.fromEntries(project.projectTopics.map((t) => [t, render(project.projectBody(locale, t))])),
       docHtml: Object.fromEntries(docs.docTopics.map((t) => [t, render(linkFamilies(docs.localizedDocPages[locale][t].body))])),
       aiHtml: Object.fromEntries(ai.aiTopics.map((t) => [t, render(linkFamilies(ai.localizedAiPages[locale][t].body))])),
@@ -118,6 +118,8 @@ const aiDoc = (id) => {
   return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
 };
 const REPO = "https://github.com/viniciuscoimbra/refy-design";
+// Slug solto de cada tela em /templates/<slug>, como esteve no ar até 12/2026: só para os 301.
+const legacySlugs = JSON.parse(readFileSync("scripts/template-legacy-slugs.json", "utf8"));
 const native = new Set(JSON.parse(readFileSync("src/pages/RefySitePage/nativeComponents.json", "utf8")));
 const author = { "@type": "Person", name: "Vinícius Coimbra", url: "https://github.com/viniciuscoimbra" };
 /** Endereço no idioma, com o caminho na língua dele (i18n.tsx: localePath). Definido no primeiro load. */
@@ -141,6 +143,8 @@ const W = {
     aiDesc: "Catálogo, contratos e CLI que agentes de código consultam antes de montar uma tela com o refy.",
     mdNote: "Cada página tem uma versão em Markdown no mesmo endereço terminado em .md; o llms.txt lista as páginas por intenção.",
     playgroundDesc: "Escolha um componente, troque tema e propriedades e copie o código.",
+    docsDesc: "Instalação, fundamentos, padrões, guias por tarefa e referência do refy, na ordem da barra lateral.",
+    collectionsDesc: (n) => `As ${n} coleções do refy: os componentes agrupados pelo tipo de produto que eles ajudam a montar.`,
     categories: "Categorias", categoriesDesc: "Templates React por indústria: social, mobilidade, saúde, finanças, imóveis, viagem, delivery, e-commerce, educação e SaaS, com o código aberto do refy.", categoriesIntro: (t, i) => `${t} telas em ${i} indústrias. Cada indústria tem a própria página, com todas as telas dela prontas para trocar o tema e copiar o código.`, screens: (n) => (n === 1 ? "1 tela" : `${n} telas`), otherIndustries: "Outras categorias", industryLabel: "Indústria", trail: "Trilha", related: (name) => `Mais telas de ${name}`, previous: "Anterior", next: "Próxima", fresh: "Novos", featured: "Categorias em destaque", usedIn: "Aparece nas telas", usedInText: "Templates que usam este componente, cada um com a tela inteira para mexer e copiar o código.", themeList: "Temas do refy", themeEditor: "O editor de temas, na mesma página, começa de um tema ou de uma cor e exporta o arquivo do tema.", brand: "Criar o tema da sua marca", file: "Tema por arquivo", allCategories: "Todas as categorias",
     homeFacts: (c, b) => `Biblioteca React e TypeScript sob licença Apache 2.0, com ${c} famílias de componentes organizadas em átomos, moléculas e organismos, ${b} templates e pacote nativo para celular.`,
     family: (label, level) => `${label}: componente do refy (${level}).`,
@@ -156,6 +160,8 @@ const W = {
     aiDesc: "Catalog, contracts and CLI that coding agents check before they build a screen with refy.",
     mdNote: "Every page has a Markdown version at the same address ending in .md; llms.txt lists the pages by intent.",
     playgroundDesc: "Pick a component, change theme and props, and copy the code.",
+    docsDesc: "Installation, foundations, patterns, task guides and reference for refy, in sidebar order.",
+    collectionsDesc: (n) => `The ${n} refy collections: components grouped by the kind of product they help build.`,
     categories: "Categories", categoriesDesc: "React templates by industry: social, mobility, healthcare, finance, real estate, travel, food delivery, ecommerce, education and SaaS, with open refy code.", categoriesIntro: (t, i) => `${t} screens in ${i} industries. Each industry has its own page, with all of its screens ready to change the theme and copy the code.`, screens: (n) => (n === 1 ? "1 screen" : `${n} screens`), otherIndustries: "Other categories", industryLabel: "Industry", trail: "Breadcrumb", related: (name) => `More ${name} screens`, previous: "Previous", next: "Next", fresh: "New", featured: "Featured categories", usedIn: "Used in these screens", usedInText: "Templates that use this component, each one a whole screen to change and copy the code.", themeList: "refy themes", themeEditor: "The theme editor, on the same page, starts from a theme or a color and exports the theme file.", brand: "Create your brand theme", file: "Theme by file", allCategories: "All categories",
     homeFacts: (c, b) => `React and TypeScript library under the Apache 2.0 license, with ${c} component families organized as atoms, molecules and organisms, ${b} templates and a native package for mobile.`,
     family: (label, level) => `${label}: refy component (${level}).`,
@@ -171,6 +177,8 @@ const W = {
     aiDesc: "Catálogo, contratos y CLI que los agentes de código consultan antes de montar una pantalla con refy.",
     mdNote: "Cada página tiene una versión en Markdown en la misma dirección terminada en .md; llms.txt lista las páginas por intención.",
     playgroundDesc: "Elige un componente, cambia tema y propiedades y copia el código.",
+    docsDesc: "Instalación, fundamentos, patrones, guías por tarea y referencia de refy, en el orden de la barra lateral.",
+    collectionsDesc: (n) => `Las ${n} colecciones de refy: los componentes agrupados por el tipo de producto que ayudan a montar.`,
     categories: "Categorías", categoriesDesc: "Plantillas React por industria: social, movilidad, salud, finanzas, inmobiliaria, viajes, delivery, ecommerce, educación y SaaS, con el código abierto de refy.", categoriesIntro: (t, i) => `${t} pantallas en ${i} industrias. Cada industria tiene su propia página, con todas sus pantallas listas para cambiar el tema y copiar el código.`, screens: (n) => (n === 1 ? "1 pantalla" : `${n} pantallas`), otherIndustries: "Otras categorías", industryLabel: "Industria", trail: "Ruta", related: (name) => `Más pantallas de ${name}`, previous: "Anterior", next: "Siguiente", fresh: "Nuevas", featured: "Categorías destacadas", usedIn: "Aparece en estas pantallas", usedInText: "Plantillas que usan este componente, cada una una pantalla entera para cambiar y copiar el código.", themeList: "Temas de refy", themeEditor: "El editor de temas, en la misma página, empieza de un tema o de un color y exporta el archivo del tema.", brand: "Crear el tema de tu marca", file: "Tema por archivo", allCategories: "Todas las categorías",
     homeFacts: (c, b) => `Biblioteca React y TypeScript con licencia Apache 2.0, con ${c} familias de componentes organizadas en átomos, moléculas y organismos, ${b} plantillas y paquete nativo para móvil.`,
     family: (label, level) => `${label}: componente de refy (${level}).`,
@@ -272,11 +280,12 @@ for (const L of LOCALES) {
   const ofIndustry = (key) => blocks.filter((b) => ind.templateIndustry[b.id] === key);
   const published = ind.industries.filter((i) => ofIndustry(i.key).length);
   const order = published.flatMap((i) => ofIndustry(i.key));
-  const ipath = (key) => `/templates/categorias/${key}`;
-  const cpath = "/templates/categorias";
+  // Endereço repete a trilha: /templates/<indústria> e /templates/<indústria>/<tela> (templateSlugs.ts).
+  const ipath = (key) => `/templates/${key}`;
   const iname = (i) => i.name[L];
   const titleOf = new Map(blocks.map((b) => [b.id, b.title]));
-  const trail = (items) => `<nav aria-label="${w.trail}"><ol>${items.map(([label, path]) => (path ? `<li><a href="${at(L, path)}">${esc(label)}</a></li>` : `<li aria-current="page">${esc(label)}</li>`)).join("")}</ol></nav>`;
+  // Trilha visível do HTML estático: os mesmos níveis da BreadcrumbList, e o último é a página atual.
+  const trailNav = (items) => `<nav aria-label="${w.trail}"><ol>${items.map(([label, path], i) => (i < items.length - 1 ? `<li><a href="${at(L, path)}">${esc(label)}</a></li>` : `<li aria-current="page">${esc(label)}</li>`)).join("")}</ol></nav>`;
   const itemList = (items) => ({ "@type": "ItemList", numberOfItems: items.length, itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, url: SITE + at(L, path) })) });
   const collection = (name, description, path, items) => ({ "@type": "CollectionPage", name, description, url: SITE + at(L, path), inLanguage: HTML_LANG[L], isPartOf: { "@id": `${SITE}/#website` }, mainEntity: itemList(items) });
   // Peça da composição (CardHeader, D3Chart) → família que tem a ficha.
@@ -289,11 +298,19 @@ for (const L of LOCALES) {
   });
   const article = (headline, description) => ({ "@type": "TechArticle", headline, description, inLanguage: HTML_LANG[L], author, isPartOf: { "@id": `${SITE}/#website` } });
   const nav = `<nav aria-label="${w.nav}"><ul>${[
-    link("/", w.start), link("/docs/primeiros-passos", "Docs"), link("/componentes", w.components),
-    link("/templates", w.templates), link("/templates/categorias", w.categories), link("/temas", w.themes), link("/para-ias", w.ai), link(ai.aiHref("design-system-agentico"), ai.localizedAiPages[L]["design-system-agentico"].label), link("/playground", "Playground"),
+    link("/", w.start), link("/docs", "Docs"), link("/componentes", w.components),
+    link("/templates", w.templates), link("/temas", w.themes), link("/para-ias", w.ai), link(ai.aiHref("design-system-agentico"), ai.localizedAiPages[L]["design-system-agentico"].label), link("/playground", "Playground"),
     link("/contribuir", project.projectLabel(L, "contribuir")), link("/quem-mantem", project.projectLabel(L, "quem-mantem")), link("/blog", "Blog"),
   ].join("")}</ul></nav>`;
-  const add = (r) => routes.push({ ...r, locale: L, key: r.path, path: at(L, r.path), nav });
+  // `trail`: os níveis da página, do primeiro até ela, como [nome, caminho em português]. Vira a
+  // BreadcrumbList e, com mais de um nível, a trilha visível no topo do corpo (site-trail-check.mjs).
+  const add = (r) => {
+    const trail = r.trail ? r.trail : null;
+    if (trail && trail.at(-1)[1] !== r.path) throw Error(`${r.path}: o último nível da trilha aponta para ${trail.at(-1)[1]}`);
+    const body = trail && trail.length > 1 ? trailNav(trail) + r.body : r.body;
+    const ld = trail ? [...(r.ld ?? []), crumbs(trail)] : r.ld;
+    routes.push({ ...r, body, ld, locale: L, key: r.path, path: at(L, r.path), nav });
+  };
 
   add({
     path: "/", title: d.home.title, description: d.home.description,
@@ -306,21 +323,30 @@ for (const L of LOCALES) {
       { "@type": "SoftwareSourceCode", name: "refy", description: d.home.description, url: SITE + at(L, "/"), codeRepository: REPO, programmingLanguage: ["TypeScript", "React"], runtimePlatform: ["Web", "React Native"], license: "https://www.apache.org/licenses/LICENSE-2.0", author, sameAs: [REPO, "https://www.npmjs.com/package/@refy-design/web", "https://www.npmjs.com/package/@refy-design/mobile"] },
     ],
   });
+  // Docs: a página das Docs lista as páginas por grupo, na ordem da barra lateral; cada página é Docs > Nome.
+  const docGroups = docs.docIndexGroups(L);
+  add({
+    path: "/docs", title: `Docs · refy`, description: w.docsDesc, fresh: true, trail: [["Docs", "/docs"]],
+    md: `# Docs\n\n${w.docsDesc}\n\n${docGroups.map((g) => `## ${g.title}\n\n${g.items.map((i) => `- [${i.label}](${at(L, i.href)}.md)`).join("\n")}`).join("\n\n")}`,
+    body: `<h1>Docs</h1><p>${esc(w.docsDesc)}</p>${docGroups.map((g) => `<h2>${esc(g.title)}</h2><ul>${g.items.map((i) => link(i.href, i.label)).join("")}</ul>`).join("")}`,
+  });
   for (const topic of docs.docTopics) {
     const page = docs.localizedDocPages[L][topic];
     const html = prefixLinks(d.docHtml[topic], L);
     add({
       path: `/docs/${topic}`, title: `${page.label} · refy`, description: page.description, md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
       body: `<h1>${esc(page.label)}</h1><p>${esc(page.description)}</p>${html}<h2>${w.others}</h2><ul>${docs.docTopics.map((t) => link(`/docs/${t}`, docs.localizedDocPages[L][t].label)).join("")}</ul>`,
-      ld: [article(page.label, page.description), crumbs([["Docs", "/docs/primeiros-passos"], [page.label, `/docs/${topic}`]])],
+      ld: [article(page.label, page.description)], trail: [["Docs", "/docs"], [page.label, `/docs/${topic}`]],
+      // Até 12/2026 o trecho depois de /docs/ era o português nos três idiomas (/en/docs/cor).
+      mdOld: [oldAt(L, `/docs/${topic}`)],
       old: { "primeiros-passos": "/docs/comecar", versoes: "/releases" }[topic],
     });
   }
   add({
     path: "/componentes", title: `${w.components} · refy`, description: w.componentsDesc(catalog.length),
     body: `<h1>${w.components}</h1>${["Átomos", "Moléculas", "Organismos"].map((level) => `<h2>${esc(tr(level))}</h2><ul>${catalog.filter((c) => c.level === level).map((c) => link(fam(c.id), c.label)).join("")}</ul>`).join("")}
-<h2>${w.collections}</h2><ul>${collections.map((c) => link(d.collectionSlugs.collectionPath(c.id), tr(c.label))).join("")}</ul>`,
-    ld: [crumbs([[w.components, "/componentes"]])],
+<h2><a href="${at(L, "/componentes/colecoes")}">${w.collections}</a></h2><ul>${collections.map((c) => link(d.collectionSlugs.collectionPath(c.id), tr(c.label))).join("")}</ul>`,
+    trail: [[w.components, "/componentes"]],
   });
   for (const c of catalog) {
     const doc = aiDoc(c.id);
@@ -338,19 +364,30 @@ ${api.filter((a) => a.props?.length).map((a) => `<h2>${w.props} ${esc(a.name)}</
 ${example ? `<h2>${w.example}</h2><pre><code>${esc(example)}</code></pre>` : ""}
 ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id)); return used.length ? `<h2>${w.usedIn}</h2><p>${esc(w.usedInText)}</p><ul>${used.map((id) => link(tpath(id), titleOf.get(id))).join("")}</ul>` : ""; })()}`;
     add({
-      path: fam(c.id), title: `${c.label} · refy`, description, body, md: text(body), old: `/componentes/${c.id.toLowerCase()}`, family: c.id,
-      ld: [article(w.headline(c.label), description), crumbs([[w.components, "/componentes"], [c.label, fam(c.id)]])],
+      // Endereços antigos: o nome colado (visitschedulepicker) e o slug do id, quando o nome que a ficha mostra é outro.
+      path: fam(c.id), title: `${c.label} · refy`, description, body, md: text(body), old: [`/componentes/${c.id.toLowerCase()}`, `/componentes/${d.familyIdSlug(c.id)}`], family: c.id,
+      // Em inglês, /en/componentes/<id>.md cairia na regra /en/componentes/* e daria corrente: linha fixa.
+      mdOld: d.familyIdSlug(c.id) !== d.familySlug(c.id) ? [at(L, `/componentes/${d.familyIdSlug(c.id)}`), ...(L === "en" ? [`/en/componentes/${d.familyIdSlug(c.id)}`] : [])] : [],
+      ld: [article(w.headline(c.label), description)], trail: [[w.components, "/componentes"], [c.label, fam(c.id)]],
     });
   }
+  // Coleções: Componentes > Coleções > Nome, no endereço /componentes/colecoes/<slug>.
+  const collectionsTrail = [[w.components, "/componentes"], [w.collections, "/componentes/colecoes"]];
+  add({
+    path: "/componentes/colecoes", title: `${w.collections} · refy`, description: w.collectionsDesc(collections.length), fresh: true, trail: collectionsTrail,
+    body: `<h1>${w.collections}</h1><p>${esc(w.collectionsDesc(collections.length))}</p>${collections.map((c) => `<h2><a href="${at(L, d.collectionSlugs.collectionPath(c.id))}">${esc(tr(c.label))}</a></h2><p>${esc(tr(c.description))}</p>`).join("")}`,
+    ld: [collection(w.collections, w.collectionsDesc(collections.length), "/componentes/colecoes", collections.map((c) => [tr(c.label), d.collectionSlugs.collectionPath(c.id)]))],
+  });
   for (const col of collections) {
     const label = tr(col.label), description = `${tr(col.description)} ${w.inCollection}`;
     const body = `<h1>${esc(label)}</h1><p>${esc(description)}</p><ul>${catalog.filter((c) => (aiDoc(c.id).collections ?? []).includes(col.id)).map((c) => link(fam(c.id), c.label)).join("")}</ul>`;
     add({
       path: d.collectionSlugs.collectionPath(col.id), title: `${label} · refy`, description, body, md: text(body),
-      ld: [crumbs([[w.components, "/componentes"], [label, d.collectionSlugs.collectionPath(col.id)]])],
+      trail: [...collectionsTrail, [label, d.collectionSlugs.collectionPath(col.id)]],
       // Endereço com o id em inglês, que valeu até 12/2026 nos três idiomas, e a .md.
-      moved: { pt: [`/componentes/colecoes/${col.id}`], en: [`/en/components/collections/${col.id}`, `/en/componentes/colecoes/${col.id}`], es: [`/es/componentes/colecciones/${col.id}`, `/es/componentes/colecoes/${col.id}`] }[L],
-      movedMd: { pt: `/componentes/colecoes/${col.id}.md`, en: `/en/components/collections/${col.id}.md`, es: `/es/componentes/colecciones/${col.id}.md` }[L],
+      // /en/componentes/collections/<id> cairia na regra /en/componentes/* e daria corrente: tem linha fixa.
+      moved: { pt: [`/componentes/colecoes/${col.id}`], en: [`/en/components/collections/${col.id}`, `/en/componentes/collections/${col.id}`, `/en/componentes/colecoes/${col.id}`], es: [`/es/componentes/colecciones/${col.id}`, `/es/componentes/colecoes/${col.id}`] }[L],
+      movedMd: { pt: [`/componentes/colecoes/${col.id}.md`], en: [`/en/components/collections/${col.id}.md`, `/en/componentes/collections/${col.id}.md`], es: [`/es/componentes/colecciones/${col.id}.md`] }[L],
     });
   }
   // A mesma ordem da tela: as indústrias logo depois do título e os novos (templateRoutes.json). A
@@ -359,24 +396,21 @@ ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id))
   add({
     path: "/templates", title: `${w.templates} · refy`, description: w.templatesDesc(blocks.length),
     body: `<h1>${w.templates}</h1><p>${esc(w.templatesDesc(blocks.length))}</p>
-<h2><a href="${at(L, cpath)}">${w.categories}</a></h2><ul>${published.map((i) => link(ipath(i.key), `${iname(i)} (${w.screens(ofIndustry(i.key).length)})`)).join("")}</ul>
+<h2>${w.categories}</h2><ul>${published.map((i) => link(ipath(i.key), `${iname(i)} (${w.screens(ofIndustry(i.key).length)})`)).join("")}</ul>
 ${fresh.length ? `<h2>${esc(w.fresh)}</h2><ul>${fresh.map((id) => link(tpath(id), titleOf.get(id))).join("")}</ul>` : ""}`,
-    ld: [crumbs([[w.templates, "/templates"]]), collection(w.templates, w.templatesDesc(blocks.length), "/templates", order.map((b) => [b.title, tpath(b.id)]))],
-  });
-  add({
-    path: cpath, title: ind.categoriesTitle[L], description: w.categoriesDesc,
-    body: `${trail([[w.templates, "/templates"], [w.categories]])}<h1>${w.categories}</h1><p>${esc(w.categoriesIntro(blocks.length, published.length))}</p>
-${published.map((i) => `<h2><a href="${at(L, ipath(i.key))}">${esc(iname(i))}</a></h2><p>${esc(w.screens(ofIndustry(i.key).length))}. ${esc(i.summary[L])}</p>`).join("\n")}`,
-    ld: [collection(w.categories, w.categoriesDesc, cpath, published.map((i) => [iname(i), ipath(i.key)])), crumbs([[w.templates, "/templates"], [w.categories, cpath]])],
+    ld: [collection(w.templates, w.templatesDesc(blocks.length), "/templates", order.map((b) => [b.title, tpath(b.id)]))], trail: [[w.templates, "/templates"]],
   });
   for (const i of published) {
     const list = ofIndustry(i.key);
     add({
-      path: ipath(i.key), title: ind.industryPageTitle(L, i), description: i.description[L],
-      body: `${trail([[w.templates, "/templates"], [w.categories, cpath], [iname(i)]])}<h1>${esc(iname(i))}</h1><p>${esc(i.description[L])}</p><p>${esc(w.screens(list.length))}</p>
+      path: ipath(i.key), title: ind.industryPageTitle(L, i), description: i.description[L], fresh: true,
+      body: `<h1>${esc(iname(i))}</h1><p>${esc(i.description[L])}</p><p>${esc(w.screens(list.length))}</p>
 ${list.map((b) => `<h2><a href="${at(L, tpath(b.id))}">${esc(b.title)}</a></h2><p>${esc(d.templateSeo.templateDescription(L, b.id, b.description))}</p>`).join("\n")}
 <h2>${w.otherIndustries}</h2><ul>${published.filter((o) => o !== i).map((o) => link(ipath(o.key), `${iname(o)} (${w.screens(ofIndustry(o.key).length)})`)).join("")}</ul>`,
-      ld: [collection(iname(i), i.description[L], ipath(i.key), list.map((b) => [b.title, tpath(b.id)])), crumbs([[w.templates, "/templates"], [w.categories, cpath], [iname(i), ipath(i.key)]])],
+      ld: [collection(iname(i), i.description[L], ipath(i.key), list.map((b) => [b.title, tpath(b.id)]))], trail: [[w.templates, "/templates"], [iname(i), ipath(i.key)]],
+      // Até 12/2026 a indústria morava em /templates/categorias/<indústria>, com o mesmo slug.
+      // Em inglês valia também a chave em português (/en/templates/categorias/viagem), já com 301 em 1.45.1.
+      also: [`${{ pt: "/templates/categorias", en: "/en/templates/categories", es: "/es/plantillas/categorias" }[L]}/${at(L, ipath(i.key)).split("/").pop()}`, ...(L === "en" ? [`/en/templates/categorias/${i.key}`] : [])],
     });
   }
   for (const b of blocks) {
@@ -394,7 +428,6 @@ ${list.map((b) => `<h2><a href="${at(L, tpath(b.id))}">${esc(b.title)}</a></h2><
     if (!industry) throw Error(`${b.id} sem indústria em templateIndustries.json`);
     const at_ = order.indexOf(b), previous = order[at_ - 1], next = order[at_ + 1];
     const related = ofIndustry(industry.key).filter((o) => o !== b);
-    const head = trail([[w.templates, "/templates"], [w.categories, cpath], [iname(industry), ipath(industry.key)], [b.title]]);
     const body = `<h1>${esc(b.title)}</h1><p>${esc(description)}</p>
 <h2>${t.solves}</h2><p>${esc(b.description)}</p>
 <h2>${t.when}</h2><p>${esc(t.use[b.category] ?? "")}</p><p>${w.industryLabel}: <a href="${at(L, ipath(industry.key))}">${esc(iname(industry))}</a>. ${esc(industry.description[L])}</p>
@@ -403,18 +436,23 @@ ${list.map((b) => `<h2><a href="${at(L, tpath(b.id))}">${esc(b.title)}</a></h2><
 ${excerpt ? `<h2>${t.code}</h2><p>${esc(t.codeNote(excerpt.file))}</p><pre><code>${esc(excerpt.code)}</code></pre>` : ""}
 ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map((o) => link(tpath(o.id), o.title)).join("")}</ul>` : ""}
 <ul>${previous ? `<li>${w.previous}: <a href="${at(L, tpath(previous.id))}">${esc(previous.title)}</a></li>` : ""}${next ? `<li>${w.next}: <a href="${at(L, tpath(next.id))}">${esc(next.title)}</a></li>` : ""}</ul>`;
+    // Endereços que já estiveram no ar: o slug solto em /templates (até 12/2026, template-legacy-slugs.json)
+    // e o id. /blocks/<id> e /es/templates/<id> (antes de 09/11) caem na regra de /blocks/* e /es/templates/*,
+    // que leva à lista: o Cloudflare lê só 2.000 regras fixas.
+    const flat = legacySlugs[b.id]?.[L];
+    const root = { pt: "/templates", en: "/en/templates", es: "/es/plantillas" }[L];
+    // Tela que estreou com slug solto numa versão que não chegou ao refy.design (foraDoAr, as sete da
+    // 1.46.0): nem o id nem a .md foram endereço no ar, e só a página do slug solto ganha 301, por
+    // precaução. O Cloudflare lê só 2.000 regras fixas.
+    const offAir = legacySlugs[b.id]?.foraDoAr;
+    const legacyForms = [...new Set([flat, offAir ? undefined : b.id].filter(Boolean))];
     add({
-      path, title, description, body: head + body, md: `# ${b.title}\n\n${description}\n\n${text(body.replace(/^<h1>[\s\S]*?<\/p>/, ""))}`,
-      // Endereços com o id, que valeram até 12/2026, em todas as formas que já existiram, e a .md.
-      moved: {
-        pt: [`/templates/${b.id}`, `/blocks/${b.id}`],
-        en: [`/en/templates/${b.id}`, `/en/blocks/${b.id}`],
-        es: [`/es/plantillas/${b.id}`, `/es/templates/${b.id}`, `/es/blocks/${b.id}`],
-      }[L],
-      movedMd: { pt: `/templates/${b.id}.md`, en: `/en/templates/${b.id}.md`, es: `/es/plantillas/${b.id}.md` }[L],
+      path, title, description, body, md: `# ${b.title}\n\n${description}\n\n${text(body.replace(/^<h1>[\s\S]*?<\/p>/, ""))}`,
+      moved: legacyForms.map((slug) => `${root}/${slug}`),
+      movedMd: offAir ? [] : legacyForms.map((slug) => `${root}/${slug}.md`),
+      trail: [[w.templates, "/templates"], [iname(industry), ipath(industry.key)], [b.title, path]],
       ld: [
         { "@type": "WebPage", name: title, description, url, inLanguage: HTML_LANG[L], isPartOf: { "@id": `${SITE}/#website` } },
-        crumbs([[w.templates, "/templates"], [w.categories, cpath], [iname(industry), ipath(industry.key)], [b.title, path]]),
         { "@type": "SoftwareSourceCode", name: b.title, description, url, programmingLanguage: "TypeScript", runtimePlatform: "React", codeRepository: REPO, license: "https://www.apache.org/licenses/LICENSE-2.0", inLanguage: HTML_LANG[L], author },
       ],
     });
@@ -423,21 +461,23 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     const industry = ind.industryOf(id);
     if (!industry) throw Error(`${id}, fora da vitrine, sem indústria em templateIndustries.json`);
     const to = at(L, ipath(industry.key));
-    const from = { pt: [`/templates/${id}`, `/blocks/${id}`], en: [`/en/templates/${id}`, `/en/blocks/${id}`], es: [`/es/plantillas/${id}`, `/es/templates/${id}`, `/es/blocks/${id}`] }[L];
-    for (const path of [at(L, tpath(id)), ...from]) temporary.push([path, to]);
+    const root = { pt: "/templates", en: "/en/templates", es: "/es/plantillas" }[L];
+    const from = [...new Set([legacySlugs[id]?.[L], id].filter(Boolean))].map((slug) => `${root}/${slug}`);
+    for (const path of new Set([at(L, tpath(id)), ...from])) temporary.push([path, to]);
   }
   const themeList = d.themes.entries.map((e) => ({ name: d.themes.themeName(e.id), slug: d.themes.themeSlug(e.id), text: e.text[L], segment: e.segment[L] }));
-  add({ path: "/temas", title: `${w.themes} · refy`, description: w.themesDesc, body: `<h1>${w.themes}</h1><p>${esc(w.themesDesc)}</p><ul>${themeList.map((x) => `<li><a href="${at(L, `/temas/${x.slug}`)}">${esc(x.name)}</a>: ${esc(x.text)}</li>`).join("")}</ul><ul>${link("/temas/criar", w.createTheme)}${link("/temas/tipografia", w.typography)}</ul>`, ld: [crumbs([[w.themes, "/temas"]])] });
+  add({ path: "/temas", title: `${w.themes} · refy`, description: w.themesDesc, body: `<h1>${w.themes}</h1><p>${esc(w.themesDesc)}</p><ul>${themeList.map((x) => `<li><a href="${at(L, `/temas/${x.slug}`)}">${esc(x.name)}</a>: ${esc(x.text)}</li>`).join("")}</ul><ul>${link("/temas/criar-tema", w.createTheme)}${link("/temas/tipografia", w.typography)}</ul>`, trail: [[w.themes, "/temas"]] });
   for (const x of themeList) {
     add({
       path: `/temas/${x.slug}`, title: `${x.name} · ${w.themes} · refy`, description: x.text, md: `# ${x.name}\n\n${x.segment}. ${x.text}`,
       body: `<h1>${esc(x.name)}</h1><p>${esc(x.segment)}. ${esc(x.text)}</p>`,
-      ld: [{ "@type": "WebPage", name: x.name, description: x.text, inLanguage: HTML_LANG[L] }, crumbs([[w.themes, "/temas"], [x.name, `/temas/${x.slug}`]])],
+      ld: [{ "@type": "WebPage", name: x.name, description: x.text, inLanguage: HTML_LANG[L] }], trail: [[w.themes, "/temas"], [x.name, `/temas/${x.slug}`]],
     });
   }
-  add({ path: "/temas/criar", title: `${w.createTheme} · refy`, description: w.createThemeDesc, body: `<h1>${w.createTheme}</h1><p>${esc(w.createThemeDesc)}</p>` });
-  add({ path: "/temas/tipografia", title: `${w.typography} · refy`, description: w.typographyDesc, body: `<h1>${w.typography}</h1><p>${esc(w.typographyDesc)}</p>` });
-  add({ path: "/para-ias", title: `${w.ai} · refy`, description: w.aiDesc, md: L === "pt" ? readFileSync("ai/instructions.md", "utf8") : undefined,
+  add({ path: "/temas/criar-tema", title: `${w.createTheme} · refy`, description: w.createThemeDesc, body: `<h1>${w.createTheme}</h1><p>${esc(w.createThemeDesc)}</p>`, trail: [[w.themes, "/temas"], [w.createTheme, "/temas/criar-tema"]], fresh: true,
+    also: { pt: ["/temas/criar"], en: ["/en/themes/create", "/en/temas/criar"], es: ["/es/temas/crear", "/es/temas/criar"] }[L] });
+  add({ path: "/temas/tipografia", title: `${w.typography} · refy`, description: w.typographyDesc, body: `<h1>${w.typography}</h1><p>${esc(w.typographyDesc)}</p>`, trail: [[w.themes, "/temas"], [w.typography, "/temas/tipografia"]] });
+  add({ path: "/para-ias", title: `${w.ai} · refy`, description: w.aiDesc, md: L === "pt" ? readFileSync("ai/instructions.md", "utf8") : undefined, trail: [[w.ai, "/para-ias"]],
     body: `<h1>${w.ai}</h1><p>${esc(w.aiDesc)}</p><ul>${ai.aiNavLinks(L).slice(1).map((l) => link(l.href, l.label)).join("")}</ul><p>${esc(w.mdNote)}</p><p><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>` });
   for (const topic of ai.aiTopics) {
     const page = ai.localizedAiPages[L][topic];
@@ -446,10 +486,11 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
       path: ai.aiHref(topic), ...(topic === "design-system-agentico" ? ai.agenticSeo[L] : { title: `${page.label} · refy`, description: page.description }), md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
       body: `<h1>${esc(page.label)}</h1><p>${esc(page.description)}</p>${html}`,
       ld: [
-        article(page.label, page.description), crumbs([[w.ai, "/para-ias"], [page.label, ai.aiHref(topic)]]),
+        article(page.label, page.description),
         ...(topic === "design-system-agentico" ? [{ "@type": "FAQPage", inLanguage: HTML_LANG[L], mainEntity: ai.agenticFaq[L].items.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }] : []),
       ],
-      old: topic === "mcp" ? "/docs/mcp" : undefined,
+      old: topic === "mcp" ? "/docs/mcp" : undefined, trail: [[w.ai, "/para-ias"], [page.label, ai.aiHref(topic)]],
+      ...(topic === "playground-a2ui" ? { fresh: true, also: { pt: ["/para-ias/a2ui"], en: ["/en/for-ai/a2ui", "/en/para-ias/a2ui"], es: ["/es/para-ias/a2ui"] }[L] } : {}),
     });
   }
   for (const topic of project.projectTopics) {
@@ -458,7 +499,7 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     add({
       path: project.projectHref(topic), title: `${label} · refy`, description, md: `# ${label}\n\n${description}\n\n${text(html)}`,
       body: `<h1>${esc(label)}</h1><p>${esc(description)}</p>${html}`,
-      ld: [crumbs([[label, project.projectHref(topic)]])],
+      trail: [[label, project.projectHref(topic)]], also: topic === "quem-mantem" && L === "en" ? ["/en/maintainer"] : undefined,
     });
   }
   // Blog: índice com a lista de artigos (Blog no JSON-LD) e um BlogPosting por artigo, com data e autor.
@@ -475,8 +516,7 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     body: `<h1>${bt.title}</h1><p>${esc(bt.description)}</p><ul>${posts.map((p) => `<li><a href="${at(L, p.path)}">${esc(p.label)}</a>: ${esc(p.description)}</li>`).join("")}</ul>`,
     ld: [
       { "@type": "Blog", "@id": `${SITE + at(L, "/blog")}#blog`, name: `${bt.title} · refy`, description: bt.description, url: SITE + at(L, "/blog"), inLanguage: HTML_LANG[L], publisher: author, blogPost: posts.map(posting) },
-      crumbs([[bt.title, "/blog"]]),
-    ],
+    ], trail: [[bt.title, "/blog"]],
   });
   for (const p of posts) {
     const html = prefixLinks(d.blogHtml[p.topic], L);
@@ -485,10 +525,10 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
       path: p.path, title: `${p.label} · refy`, description: p.description, og: { type: "article", published: p.published },
       md: `# ${p.label}\n\n${p.description}\n\n${bt.by} ${blog.blogAuthor}, ${date}.\n\n${text(html)}`,
       body: `<h1>${esc(p.label)}</h1><p>${esc(p.description)}</p><p>${esc(bt.by)} ${esc(blog.blogAuthor)} · <time datetime="${p.published}">${esc(date)}</time></p>${html}<h2>${bt.list}</h2><ul>${posts.filter((o) => o !== p).map((o) => link(o.path, o.label)).join("")}</ul>`,
-      ld: [posting(p), crumbs([[bt.title, "/blog"], [p.label, p.path]])],
+      ld: [posting(p)], trail: [[bt.title, "/blog"], [p.label, p.path]],
     });
   }
-  add({ path: "/playground", title: "Playground · refy", description: w.playgroundDesc, body: `<h1>Playground</h1><p>${esc(w.playgroundDesc)}</p>` });
+  add({ path: "/playground", title: "Playground · refy", description: w.playgroundDesc, body: `<h1>Playground</h1><p>${esc(w.playgroundDesc)}</p>`, trail: [["Playground", "/playground"]] });
 }
 
 // Mesma página nos três idiomas, pela chave sem prefixo: vira hreflang no HTML e no sitemap.
@@ -599,34 +639,64 @@ for (const r of routes) {
 const ptNav = routes.find((r) => r.locale === "pt").nav;
 writeFileSync(join(out, "404.html"), page({ path: "/404", locale: "pt", nav: ptNav, title: `${W.pt.notFound} · refy`, description: W.pt.notFoundDesc, body: `<h1>${W.pt.notFound}</h1><p><a href="/">${W.pt.back}</a></p>` }, { noindex: true }));
 // 301 de todo endereço que já existiu: o de antes de 09/11 (caminho em português em todos os idiomas,
-// nome de componente colado) e os apelidos antigos. scripts/seo-check.mjs confere que cada destino existe.
+// nome de componente colado), os apelidos antigos e, desde 12/2026, as formas que o endereço tinha antes
+// de repetir a trilha. scripts/seo-check.mjs confere que cada destino existe e não redireciona de novo.
 const legacy = [
-  ["/docs", "/docs/primeiros-passos"], ["/docs/primeira-tela", "/docs/primeiros-passos"], ["/docs/celular", "/docs/instalacao"],
+  ["/docs/primeira-tela", "/docs/primeiros-passos"], ["/docs/celular", "/docs/instalacao"],
   ["/docs/mobile", "/docs/instalacao"], ["/componentes/graficos", "/componentes/charts"], ["/charts", "/componentes/charts"], ["/blocks", "/templates"],
 ];
+// A página de categorias saiu: /templates já mostra as indústrias. Cada /templates/categorias/<indústria>
+// tem linha fixa (o `also` da página da indústria): uma regra com splat ali casaria também com os slugs
+// antigos de tela, que redirecionam de novo, e viraria corrente.
+const categoriesAt = { pt: "/templates/categorias", en: "/en/templates/categories", es: "/es/plantillas/categorias" };
 const redirects = new Map();
 const redirect = (from, to) => { if (from !== to && !byKey.has(from) && !routes.some((r) => r.path === from)) redirects.set(from, to); };
 for (const L of LOCALES) {
   for (const [from, to] of legacy) redirect(oldAt(L, from), at(L, to));
-  redirect(at(L, "/docs"), at(L, "/docs/primeiros-passos"));
+  redirect(categoriesAt[L], at(L, "/templates"));
+  if (L === "en") redirect("/en/templates/categorias", at(L, "/templates"));
 }
 for (const r of routes) {
   if (r.moved) {
     for (const from of r.moved) redirect(from, r.path);
-    redirects.set(r.movedMd, mdPath(r));
+    for (const from of r.movedMd) redirects.set(from, mdPath(r));
     continue;
   }
-  redirect(oldAt(r.locale, r.key), r.path);
-  if (r.old) {
-    redirect(oldAt(r.locale, r.old), r.path);
+  // Página nova desde 12/2026 não teve a forma de antes de 09/11.
+  if (!r.fresh) redirect(oldAt(r.locale, r.key), r.path);
+  for (const old of [r.old].flat().filter(Boolean)) {
+    redirect(oldAt(r.locale, old), r.path);
     // A forma antiga também no caminho de cada idioma (/en/components/qrcode), que é a que estava no ar.
-    redirect(at(r.locale, r.old), r.path);
+    redirect(at(r.locale, old), r.path);
+  }
+  for (const from of r.also ?? []) redirect(from, r.path);
+  // A .md acompanha a página: o endereço antigo que tinha .md leva à .md nova (`also` e `mdOld`).
+  for (const from of [...(r.md ? r.also ?? [] : []), ...(r.mdOld ?? [])]) if (`${from}.md` !== mdPath(r)) redirects.set(`${from}.md`, mdPath(r));
+}
+// /en/componentes/<família> → /en/components/<família>, com o mesmo trecho: uma regra com splat no lugar
+// de uma linha por família. A família com nome antigo (colado ou pelo id) tem linha fixa, que vem antes.
+// O mesmo para os temas e Para IAs em inglês de antes de 09/11 (/en/temas/cobalt, /en/para-ias/mcp):
+// o trecho depois do prefixo é igual ao do endereço novo. O nome que mudou (criar, a2ui) tem linha
+// fixa, que vence; /en/temas/create entra fixa porque /en/themes/create redireciona de novo.
+const splatRules = [
+  ["/en/componentes/*", "/en/components/:splat"],
+  ["/en/temas/*", "/en/themes/:splat"],
+  ["/en/para-ias/*", "/en/for-ai/:splat"],
+];
+redirect("/en/temas/create", at("en", "/temas/criar-tema"));
+for (const [from, to] of [...redirects]) {
+  for (const [source, target] of splatRules) {
+    const rest = from.startsWith(source.slice(0, -1)) ? from.slice(source.length - 1) : undefined;
+    if (rest && to === `${target.slice(0, -":splat".length)}${rest}`) redirects.delete(from);
   }
 }
-// /blocks/<id> conhecido já tem linha própria acima (a primeira regra que casa vence); o resto cai na
-// lista. Antes ia para /templates/:splat, que virava um segundo 301 até o endereço novo.
+// Os ids sob /blocks/ e o /es/templates/<id> de antes de 09/11 levam à lista de templates do idioma.
+const fallbackRules = [
+  ...LOCALES.map((L) => [`${oldAt(L, "/blocks")}/*`, at(L, "/templates")]),
+  ["/es/templates/*", at("es", "/templates")],
+];
 for (const [from] of temporary) if (redirects.has(from) || routes.some((r) => r.path === from)) throw Error(`${from}: template fora da vitrine com 301 ou página no build`);
-writeFileSync(join(out, "_redirects"), `${[...temporary].map(([from, to]) => `${from} ${to} 302`).join("\n")}\n${[...redirects].map(([from, to]) => `${from} ${to} 301`).join("\n")}\n${LOCALES.map((L) => `${oldAt(L, "/blocks")}/* ${at(L, "/templates")} 301`).join("\n")}\n`);
+writeFileSync(join(out, "_redirects"), `${[...temporary].map(([from, to]) => `${from} ${to} 302`).join("\n")}\n${[...redirects].map(([from, to]) => `${from} ${to} 301`).join("\n")}\n${[...splatRules, ...fallbackRules].map(([from, to]) => `${from} ${to} 301`).join("\n")}\n`);
 // Arquivo com hash muda de nome a cada build: pode ficar um ano no cache. HTML revalida sempre.
 writeFileSync(join(out, "_headers"), `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/version.json\n  Cache-Control: no-cache\n\n/.well-known/mcp-registry-auth\n  Content-Type: text/plain; charset=utf-8\n\n/.well-known/openai-apps-challenge\n  Content-Type: text/plain; charset=utf-8\n\n/.well-known/agent-phonebook.json\n  Content-Type: application/json; charset=utf-8\n\n/.well-known/glama.json\n  Content-Type: application/json; charset=utf-8\n`);
 copyFileSync("site/og.png", join(out, "og.png"));
@@ -664,11 +734,11 @@ ${section("Fundamentos", docRoutes("cor", "espaco", "densidade", "forma", "eleva
 ${section("Padrões", docRoutes("formularios", "carregamento", "avisos", "dados"))}
 ${section("Guias por tarefa", docRoutes("tela-de-entrada", "tema-da-marca", "nextjs", "expo"))}
 ${section("Ligar a sua IA", [...by("/para-ias"), ...docRoutes("a2ui")])}
-${section("Referência", by("/docs/").filter((r) => !grouped.includes(r.key.slice("/docs/".length))))}
+${section("Referência", [ptRoutes.find((r) => r.key === "/docs"), ...by("/docs/").filter((r) => !grouped.includes(r.key.slice("/docs/".length)))])}
 ${section("Componentes", by("/componentes/").filter((r) => !r.path.startsWith("/componentes/colecoes")))}
-${section("Coleções", by("/componentes/colecoes/"))}
-${section("Templates por categoria", by("/templates/categorias"))}
-${section("Templates", by("/templates/").filter((r) => !r.path.startsWith("/templates/categorias")))}
+${section("Coleções", by("/componentes/colecoes"))}
+${section("Templates por indústria", ptRoutes.filter((r) => /^\/templates\/[^/]+$/.test(r.path)))}
+${section("Templates", ptRoutes.filter((r) => /^\/templates\/[^/]+\/[^/]+$/.test(r.path)))}
 ${section("Blog", [ptRoutes.find((r) => r.key === "/blog"), ...by("/blog/")])}
 ## Opcional
 

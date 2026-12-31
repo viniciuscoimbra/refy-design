@@ -22,7 +22,7 @@ const l = (pt: string, over: Partial<Record<"en" | "es", string>> = {}): L3 => (
 
 export const patternMeta: Record<PatternTopic, { label: L3; description: L3; sections: Array<[string, L3]> }> = {
   formularios: {
-    label: l("Formulários e validação"),
+    label: l("Formulários"),
     description: l("Como montar um formulário com o refy: rótulo, campo obrigatório, quando validar, onde mostrar o erro e o resumo de erros ao enviar, com exemplo vivo."),
     sections: [
       ["exemplo", l("Exemplo")],
@@ -34,7 +34,7 @@ export const patternMeta: Record<PatternTopic, { label: L3; description: L3; sec
     ],
   },
   carregamento: {
-    label: l("Carregamento e estado vazio"),
+    label: l("Carregamento", { en: "Loading", es: "Carga" }),
     description: l("Qual indicador usar enquanto algo carrega, Skeleton, Spinner, botão carregando ou barra de progresso, e o que mostrar quando não há nada."),
     sections: [
       ["qual", l("Qual indicador usar")],
@@ -54,7 +54,7 @@ export const patternMeta: Record<PatternTopic, { label: L3; description: L3; sec
     ],
   },
   dados: {
-    label: l("Dados e gráficos"),
+    label: l("Dados"),
     description: l("Tabela ou gráfico, qual gráfico responde cada pergunta, números alinhados, ordenação, as oito cores de série a 3:1 e o que o leitor de tela recebe."),
     sections: [
       ["qual", l("Qual gráfico usar")],

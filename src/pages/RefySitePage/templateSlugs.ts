@@ -4,6 +4,7 @@
 // títulos e descrições de SEO ficam em templateSeo.ts, que só as páginas de template carregam.
 // O mapa aceita ids que ainda não existem no registro, para entradas de versões seguintes.
 import slugs from "./templateSlugs.json";
+import { templateIndustryKey } from "./templateRoutes";
 
 export type SlugLocale = "pt" | "en" | "es";
 export const templateSlugs: Record<string, Record<SlugLocale, string>> = slugs;
@@ -30,5 +31,12 @@ export function templateIdFromSlug(locale: SlugLocale, slug: string): string | u
   return undefined;
 }
 
-/** Caminho em português (o canônico do roteador) da página de um template. */
-export const templatePath = (id: string) => `/templates/${templateSlug("pt", id)}`;
+/**
+ * Caminho em português (o canônico do roteador) da página de um template: /templates/<indústria>/<tela>.
+ * O slug da indústria em português é a chave dela. Sem indústria (id novo ainda fora do mapa, que o
+ * seo-check reprova), fica em /templates/<tela>.
+ */
+export function templatePath(id: string): string {
+  const industry = templateIndustryKey(id);
+  return industry ? `/templates/${industry}/${templateSlug("pt", id)}` : `/templates/${templateSlug("pt", id)}`;
+}

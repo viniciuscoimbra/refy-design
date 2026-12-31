@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CodeBlock, NavCard, Prose, SettingsSubnav } from "../../index";
 import type { SettingsSubnavLinkProps } from "../../index";
 import { Heading, SideNav, Toc } from "./SiteCatalog";
+import { SiteTrail } from "./siteTrailLazy";
 import { linkFamilies } from "./FamilyLinks";
 import styles from "./RefySitePage.module.css";
 import { htmlLang, localePath, useSiteLocale } from "./i18n";
@@ -95,7 +96,7 @@ const whyAi: Record<Locale, BlogPost> = {
       </>],
       ["comecar", "Por onde começar", <>
         <p>Conecte o servidor MCP do refy ao seu agente. No Claude, no ChatGPT e no Gemini, o servidor remoto <code>{mcpSetup.remote}</code> funciona sem instalar nada. No Claude Code, no Codex e no Cursor, o servidor local vem no pacote. O passo a passo está no artigo <a href={blogHref("design-system-no-claude-code-cursor-e-codex-com-mcp")}>Como fazer o Claude Code, o Cursor e o Codex usarem o seu design system com MCP</a> e na página <a href="/para-ias/mcp">MCP</a>. Depois peça uma tela e confira se o agente chamou <code>refy_validate</code> no fim.</p>
-        <p>Se o agente vai responder com interface em vez de código, o caminho é o A2UI: leia <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Interface gerada por agente com A2UI e React</a> ou abra o <a href="/para-ias/a2ui">Playground A2UI</a>. Para instalar o pacote à mão, comece por <a href="/docs/primeiros-passos">Primeiros passos</a>.</p>
+        <p>Se o agente vai responder com interface em vez de código, o caminho é o A2UI: leia <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Interface gerada por agente com A2UI e React</a> ou abra o <a href="/para-ias/playground-a2ui">Playground A2UI</a>. Para instalar o pacote à mão, comece por <a href="/docs/primeiros-passos">Primeiros passos</a>.</p>
       </>],
     ],
   ),
@@ -144,7 +145,7 @@ const whyAi: Record<Locale, BlogPost> = {
       </>],
       ["comecar", "Where to start", <>
         <p>Connect the refy MCP server to your agent. In Claude, ChatGPT and Gemini, the remote server at <code>{mcpSetup.remote}</code> works with nothing to install. In Claude Code, Codex and Cursor, the local server ships in the package. The steps are in <a href={blogHref("design-system-no-claude-code-cursor-e-codex-com-mcp")}>How to make Claude Code, Cursor and Codex use your design system with MCP</a> and on the <a href="/para-ias/mcp">MCP</a> page. Then ask for a screen and check that the agent called <code>refy_validate</code> at the end.</p>
-        <p>If the agent should answer with interface instead of code, the path is A2UI: read <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Agent-generated UI with A2UI and React</a> or open the <a href="/para-ias/a2ui">A2UI Playground</a>. To install the package by hand, start with <a href="/docs/primeiros-passos">Getting started</a>.</p>
+        <p>If the agent should answer with interface instead of code, the path is A2UI: read <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Agent-generated UI with A2UI and React</a> or open the <a href="/para-ias/playground-a2ui">A2UI Playground</a>. To install the package by hand, start with <a href="/docs/primeiros-passos">Getting started</a>.</p>
       </>],
     ],
   ),
@@ -193,7 +194,7 @@ const whyAi: Record<Locale, BlogPost> = {
       </>],
       ["comecar", "Por dónde empezar", <>
         <p>Conecta el servidor MCP de refy a tu agente. En Claude, ChatGPT y Gemini, el servidor remoto <code>{mcpSetup.remote}</code> funciona sin instalar nada. En Claude Code, Codex y Cursor, el servidor local viene en el paquete. El paso a paso está en <a href={blogHref("design-system-no-claude-code-cursor-e-codex-com-mcp")}>Cómo hacer que Claude Code, Cursor y Codex usen tu design system con MCP</a> y en la página <a href="/para-ias/mcp">MCP</a>. Después pide una pantalla y revisa que el agente haya llamado a <code>refy_validate</code> al final.</p>
-        <p>Si el agente va a responder con interfaz en lugar de código, el camino es A2UI: lee <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Interfaz generada por agente con A2UI y React</a> o abre el <a href="/para-ias/a2ui">Playground A2UI</a>. Para instalar el paquete a mano, empieza por <a href="/docs/primeiros-passos">Primeros pasos</a>.</p>
+        <p>Si el agente va a responder con interfaz en lugar de código, el camino es A2UI: lee <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Interfaz generada por agente con A2UI y React</a> o abre el <a href="/para-ias/playground-a2ui">Playground A2UI</a>. Para instalar el paquete a mano, empieza por <a href="/docs/primeiros-passos">Primeros pasos</a>.</p>
       </>],
     ],
   ),
@@ -256,7 +257,7 @@ const mcpHowTo: Record<Locale, BlogPost> = {
       </>],
       ["limites", "Limites", <>
         <p>O servidor lê só o que vem no pacote instalado e o que o agente manda. Ele não escreve no projeto e não chama modelo de IA. Só <code>refy_theme_extract</code> com <code>url</code> acessa a rede, e só o endereço público que você passou. A validação não confere valor vindo de variável, spread ou expressão, e teste de fluxo e revisão visual continuam com você.</p>
-        <p>Para entender por que esse ciclo evita os erros mais comuns, leia <a href={blogHref("por-que-a-ia-erra-a-interface")}>Por que a IA erra a interface</a>. Para o agente mandar a tela pronta em vez de código, veja <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Interface gerada por agente com A2UI e React</a> e o <a href="/para-ias/a2ui">Playground A2UI</a>. Todos os clientes, inclusive Claude, ChatGPT e Gemini na web, estão em <a href="/para-ias/mcp">MCP</a>.</p>
+        <p>Para entender por que esse ciclo evita os erros mais comuns, leia <a href={blogHref("por-que-a-ia-erra-a-interface")}>Por que a IA erra a interface</a>. Para o agente mandar a tela pronta em vez de código, veja <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Interface gerada por agente com A2UI e React</a> e o <a href="/para-ias/playground-a2ui">Playground A2UI</a>. Todos os clientes, inclusive Claude, ChatGPT e Gemini na web, estão em <a href="/para-ias/mcp">MCP</a>.</p>
       </>],
     ],
   ),
@@ -314,7 +315,7 @@ const mcpHowTo: Record<Locale, BlogPost> = {
       </>],
       ["limites", "Limits", <>
         <p>The server reads only what ships in the installed package and what the agent sends. It does not write to the project and does not call an AI model. Only <code>refy_theme_extract</code> with <code>url</code> uses the network, and only for the public address you gave it. Validation does not check values that come from a variable, a spread or an expression, and flow tests and visual review are still on you.</p>
-        <p>To see why this loop prevents the usual mistakes, read <a href={blogHref("por-que-a-ia-erra-a-interface")}>Why AI gets your UI wrong</a>. To have the agent send a finished screen instead of code, see <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Agent-generated UI with A2UI and React</a> and the <a href="/para-ias/a2ui">A2UI Playground</a>. Every client, including Claude, ChatGPT and Gemini on the web, is on the <a href="/para-ias/mcp">MCP</a> page.</p>
+        <p>To see why this loop prevents the usual mistakes, read <a href={blogHref("por-que-a-ia-erra-a-interface")}>Why AI gets your UI wrong</a>. To have the agent send a finished screen instead of code, see <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Agent-generated UI with A2UI and React</a> and the <a href="/para-ias/playground-a2ui">A2UI Playground</a>. Every client, including Claude, ChatGPT and Gemini on the web, is on the <a href="/para-ias/mcp">MCP</a> page.</p>
       </>],
     ],
   ),
@@ -372,7 +373,7 @@ const mcpHowTo: Record<Locale, BlogPost> = {
       </>],
       ["limites", "Límites", <>
         <p>El servidor lee solo lo que viene en el paquete instalado y lo que manda el agente. No escribe en el proyecto y no llama a un modelo de IA. Solo <code>refy_theme_extract</code> con <code>url</code> usa la red, y solo con la dirección pública que le diste. La validación no revisa valores que vienen de una variable, un spread o una expresión, y las pruebas de flujo y la revisión visual siguen a tu cargo.</p>
-        <p>Para ver por qué este ciclo evita los errores de siempre, lee <a href={blogHref("por-que-a-ia-erra-a-interface")}>Por qué la IA se equivoca con la interfaz</a>. Para que el agente mande la pantalla lista en lugar de código, mira <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Interfaz generada por agente con A2UI y React</a> y el <a href="/para-ias/a2ui">Playground A2UI</a>. Todos los clientes, también Claude, ChatGPT y Gemini en la web, están en <a href="/para-ias/mcp">MCP</a>.</p>
+        <p>Para ver por qué este ciclo evita los errores de siempre, lee <a href={blogHref("por-que-a-ia-erra-a-interface")}>Por qué la IA se equivoca con la interfaz</a>. Para que el agente mande la pantalla lista en lugar de código, mira <a href={blogHref("interface-gerada-por-agente-com-a2ui-e-react")}>Interfaz generada por agente con A2UI y React</a> y el <a href="/para-ias/playground-a2ui">Playground A2UI</a>. Todos los clientes, también Claude, ChatGPT y Gemini en la web, están en <a href="/para-ias/mcp">MCP</a>.</p>
       </>],
     ],
   ),
@@ -446,7 +447,7 @@ const a2uiArticle: Record<Locale, BlogPost> = {
         <p>Peça fora do catálogo, como <code>AudioPlayer</code>, é recusada com <code>A2uiValidationError</code>, e nada é desenhado. Peças que um <code>updateComponents</code> tira da árvore ficam guardadas, porque o A2UI 1.0 não tem mensagem para apagar peça.</p>
       </>],
       ["testar", "Testar sem escrever código", <>
-        <p>O <a href="/para-ias/a2ui">Playground A2UI</a> mostra o catálogo em uso. A aba Cenários toca conversas gravadas (buscar apartamentos, fazer um pedido, agendar visita), com as mensagens entre o agente e o app ao lado. A aba Editor redesenha a tela a cada mensagem que você muda. A aba Com a sua IA copia uma instrução com o catálogo do refy e as regras do A2UI 1.0: você cola no Claude, no ChatGPT ou no Gemini, escreve o pedido e cola a resposta de volta. A tela aparece, ou o erro diz o que a IA errou.</p>
+        <p>O <a href="/para-ias/playground-a2ui">Playground A2UI</a> mostra o catálogo em uso. A aba Cenários toca conversas gravadas (buscar apartamentos, fazer um pedido, agendar visita), com as mensagens entre o agente e o app ao lado. A aba Editor redesenha a tela a cada mensagem que você muda. A aba Com a sua IA copia uma instrução com o catálogo do refy e as regras do A2UI 1.0: você cola no Claude, no ChatGPT ou no Gemini, escreve o pedido e cola a resposta de volta. A tela aparece, ou o erro diz o que a IA errou.</p>
         <p>Instalação completa e requisitos estão em <a href="/docs/a2ui">A2UI nas Docs</a>. Se o agente vai escrever código de tela em vez de mandar mensagens, o caminho é o servidor MCP: veja <a href={blogHref("design-system-no-claude-code-cursor-e-codex-com-mcp")}>Como fazer o Claude Code, o Cursor e o Codex usarem o seu design system com MCP</a>. O conceito por trás dos dois caminhos está em <a href="/para-ias/design-system-agentico">O que é um design system agêntico</a> e em <a href={blogHref("por-que-a-ia-erra-a-interface")}>Por que a IA erra a interface</a>. Para começar pelo pacote web, veja <a href="/docs/primeiros-passos">Primeiros passos</a>.</p>
       </>],
     ],
@@ -493,7 +494,7 @@ const a2uiArticle: Record<Locale, BlogPost> = {
         <p>A piece outside the catalog, such as <code>AudioPlayer</code>, is rejected with <code>A2uiValidationError</code>, and nothing is drawn. Pieces that an <code>updateComponents</code> removes from the tree are kept, because A2UI 1.0 has no message to delete a piece.</p>
       </>],
       ["testar", "Try it without writing code", <>
-        <p>The <a href="/para-ias/a2ui">A2UI Playground</a> shows the catalog at work. The Scenarios tab plays recorded conversations (find apartments, place an order, book a visit), with the messages between agent and app on the side. The Editor tab redraws the screen on every message you change. The With your AI tab copies an instruction with the refy catalog and the A2UI 1.0 rules: paste it into Claude, ChatGPT or Gemini, write your request and paste the answer back. The screen shows up, or the error says what the AI got wrong.</p>
+        <p>The <a href="/para-ias/playground-a2ui">A2UI Playground</a> shows the catalog at work. The Scenarios tab plays recorded conversations (find apartments, place an order, book a visit), with the messages between agent and app on the side. The Editor tab redraws the screen on every message you change. The With your AI tab copies an instruction with the refy catalog and the A2UI 1.0 rules: paste it into Claude, ChatGPT or Gemini, write your request and paste the answer back. The screen shows up, or the error says what the AI got wrong.</p>
         <p>Full install steps and requirements are in <a href="/docs/a2ui">A2UI in the Docs</a>. If the agent should write screen code instead of sending messages, the path is the MCP server: see <a href={blogHref("design-system-no-claude-code-cursor-e-codex-com-mcp")}>How to make Claude Code, Cursor and Codex use your design system with MCP</a>. The idea behind both paths is in <a href="/para-ias/design-system-agentico">What an agentic design system is</a> and in <a href={blogHref("por-que-a-ia-erra-a-interface")}>Why AI gets your UI wrong</a>. To start with the web package, see <a href="/docs/primeiros-passos">Getting started</a>.</p>
       </>],
     ],
@@ -540,7 +541,7 @@ const a2uiArticle: Record<Locale, BlogPost> = {
         <p>Una pieza fuera del catálogo, como <code>AudioPlayer</code>, se rechaza con <code>A2uiValidationError</code>, y no se dibuja nada. Las piezas que un <code>updateComponents</code> saca del árbol se guardan, porque A2UI 1.0 no tiene mensaje para borrar una pieza.</p>
       </>],
       ["testar", "Probar sin escribir código", <>
-        <p>El <a href="/para-ias/a2ui">Playground A2UI</a> muestra el catálogo en uso. La pestaña Escenarios reproduce conversaciones grabadas (buscar departamentos, hacer un pedido, agendar una visita), con los mensajes entre el agente y la app al lado. La pestaña Editor redibuja la pantalla con cada mensaje que cambias. La pestaña Con tu IA copia una instrucción con el catálogo de refy y las reglas de A2UI 1.0: la pegas en Claude, ChatGPT o Gemini, escribes el pedido y pegas la respuesta de vuelta. La pantalla aparece, o el error dice en qué se equivocó la IA.</p>
+        <p>El <a href="/para-ias/playground-a2ui">Playground A2UI</a> muestra el catálogo en uso. La pestaña Escenarios reproduce conversaciones grabadas (buscar departamentos, hacer un pedido, agendar una visita), con los mensajes entre el agente y la app al lado. La pestaña Editor redibuja la pantalla con cada mensaje que cambias. La pestaña Con tu IA copia una instrucción con el catálogo de refy y las reglas de A2UI 1.0: la pegas en Claude, ChatGPT o Gemini, escribes el pedido y pegas la respuesta de vuelta. La pantalla aparece, o el error dice en qué se equivocó la IA.</p>
         <p>La instalación completa y los requisitos están en <a href="/docs/a2ui">A2UI en las Docs</a>. Si el agente va a escribir código de pantalla en lugar de mandar mensajes, el camino es el servidor MCP: mira <a href={blogHref("design-system-no-claude-code-cursor-e-codex-com-mcp")}>Cómo hacer que Claude Code, Cursor y Codex usen tu design system con MCP</a>. La idea detrás de los dos caminos está en <a href="/para-ias/design-system-agentico">Qué es un design system agéntico</a> y en <a href={blogHref("por-que-a-ia-erra-a-interface")}>Por qué la IA se equivoca con la interfaz</a>. Para empezar por el paquete web, mira <a href="/docs/primeiros-passos">Primeros pasos</a>.</p>
       </>],
     ],
@@ -1302,7 +1303,7 @@ export function BlogPage({ topic, onLink }: { topic?: BlogTopic; onLink: (href: 
       >
         {page ? (
           <>
-            <Heading eyebrow={text.title} title={page.label} description={page.description} />
+            <Heading eyebrow={<SiteTrail items={[{ label: text.title, href: "/blog" }, { label: page.label }]} fallback={text.title} onLink={onLink} />} title={page.label} description={page.description} />
             <p className={`${styles.releaseMeta} ${styles.blogByline}`}>{text.by} {blogAuthor} · <time dateTime={page.published}>{blogDate(locale, page.published)}</time></p>
             <Prose measure="full" className={styles.docProse}>{linkFamilies(page.body)}</Prose>
             <nav className={styles.docPager} aria-label={text.pager}>
@@ -1312,7 +1313,7 @@ export function BlogPage({ topic, onLink }: { topic?: BlogTopic; onLink: (href: 
           </>
         ) : (
           <>
-            <Heading eyebrow="refy" title={text.title} description={text.description} />
+            <Heading title={text.title} description={text.description} />
             <div className={styles.blogList}>
               {blogTopics.map((id) => (
                 <section key={id} id={id}>

@@ -53,7 +53,12 @@ export function imageOf(piece, index) {
 }
 
 // Ficha cujo endereço não sai da regra de maiúsculas (src/pages/RefySitePage/SiteCatalog.tsx: familySlug).
-const FAMILY_SLUGS = { QRCode: "qr-code", Matrix2x2: "matrix-2x2" };
+// Endereço da ficha pelo nome que ela mostra: o id interno de seis famílias é outro (EventTimeline é
+// ActivityTimeline no site e mora em /componentes/activity-timeline).
+const FAMILY_SLUGS = {
+  QRCode: "qr-code", Matrix2x2: "matrix-2x2", EventTimeline: "activity-timeline", PropertyActionGroup: "decision-actions",
+  PropertyCard: "content-card", PropertyMedia: "media-gallery", SwipeDeck: "decision-deck", VisitSchedulePicker: "schedule-picker",
+};
 function previewOf(piece, index) {
   if (!piece) return undefined;
   const template = (index?.templates?.entries ?? []).find((e) => e.template.id === piece)?.template;

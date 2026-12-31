@@ -4,6 +4,22 @@
 
 Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.47.0] - 2026-12-30
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
+
+### Adicionado
+
+- `Breadcrumb` aceita `fit="wrap"`: quando a trilha não cabe na largura, ela quebra linha e todos os níveis ficam à vista e clicáveis, em vez de os do meio irem para o menu "…". O refy.design usa isso em toda trilha, e no celular a indústria de um template e Coleções continuam na tela.
+- Os itens do `Menu` aceitam `href`: o item vira link (`<a role="menuitem">`), abre em outra aba e mostra o endereço; com `onSelect` junto, o clique simples chama `onSelect` e a página fica. Os níveis ocultos do `Breadcrumb` usam isso.
+- Os grupos do `SettingsSubnav` aceitam `href`: o título do grupo vira link para a página do próprio grupo e fica aceso nela. Na lateral de componentes do refy.design, o título Coleções leva à página das coleções.
+
+### Corrigido
+
+- `Breadcrumb`: o botão "…" mede 24 × 24 px (media 22, abaixo dos 24 px do WCAG 2.2, critério 2.5.8), o menu dele se chama "Níveis ocultos da trilha" em vez de "Ações", e cada nível oculto é link com o endereço.
+- `Breadcrumb`: quando uma fonte termina de carregar e a trilha é medida de novo, o foco no "…" ou num nível continua lá. Antes ele caía no corpo da página, e quem usa teclado ou leitor de tela perdia o lugar.
+- O `Combobox` aberto de início (`defaultOpen`) não rola mais a página até ele: a opção ativa entra na vista rolando só a lista, e o mesmo vale para o `Multiselect` quando as setas percorrem as opções. No refy.design, as páginas de coleção abriam roladas até a demonstração do campo de país (cerca de 11.000 px num celular de 390 px), com o título e a trilha fora da tela.
+
 ## [1.46.0] - 2026-12-30
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.

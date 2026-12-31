@@ -6,7 +6,7 @@ import { flushSync } from "react-dom";
 import { viewTransition } from "../../motion/core";
 import { Badge, Breadcrumb, Button, CodeBlock, IconButton, NavCard, Segmented, Input, Select } from "../../index";
 import { LinkedLayers } from "../RefySitePage/LinkedLayers";
-import { categoriesTitle, industryByKey, industryOf, industryPageTitle, isHiddenTemplate, templateIndustry } from "../RefySitePage/templateIndustries";
+import { industryByKey, industryOf, industryPageTitle, isHiddenTemplate, templateIndustry } from "../RefySitePage/templateIndustries";
 import { templateTitle } from "../RefySitePage/templateSeo";
 import type { Industry } from "../RefySitePage/templateIndustries";
 import { freshSince, newTemplates, publishedIndustries, templatesOf } from "../RefySitePage/templateIndex";
@@ -148,10 +148,11 @@ function BlockExample({
 }
 
 // Endereço interno de cada vista, no formato que o site guarda em `template`: "" é a lista,
-// "categorias" a página de categorias, "categorias/<chave>" a de uma indústria e o id, a tela.
-export const categoriesView = "categorias";
-export const industryView = (key: string) => `categorias/${key}`;
-const viewPath = (view: string) => (view === "" ? "/templates" : view.startsWith(categoriesView) ? `/templates/${view}` : templatePath(view));
+// "industria/<chave>" a página de uma indústria e o id, a tela. O endereço repete a trilha:
+// /templates, /templates/<indústria> e /templates/<indústria>/<tela>.
+export const industryPrefix = "industria/";
+export const industryView = (key: string) => `${industryPrefix}${key}`;
+const viewPath = (view: string) => (view === "" ? "/templates" : view.startsWith(industryPrefix) ? `/templates/${view.slice(industryPrefix.length)}` : templatePath(view));
 
 // Largura em que a lista passa a uma coluna e a prévia passa à de celular (BlocksPreview.module.css).
 const isPhone = () => typeof window !== "undefined" && window.matchMedia?.(phoneQuery).matches === true;
@@ -222,6 +223,7 @@ const cardName = (industry: Industry) => name(industry).replace(/-/g, "\u2011");
 function Trail({ items }: { items: Array<{ label: string; view?: string; open?: Open }> }) {
   return (
     <Breadcrumb
+      fit="wrap"
       className={styles.trail}
       items={items.map((item) => (item.view !== undefined && item.open
         ? { label: item.label, href: localePath(currentLocale(), viewPath(item.view)), onClick: item.open(item.view) }
@@ -283,9 +285,9 @@ function Showcase({ open }: { open: Open }) {
   };
   return (
     <div className={styles.showcase}>
-      <section className={styles.group} aria-labelledby="grupo-categorias">
+      <section className={styles.group} aria-labelledby="grupo-industrias">
         <div className={styles.groupHead}>
-          <h2 id="grupo-categorias">{tr("Categorias")}</h2>
+          <h2 id="grupo-industrias">{tr("Indústrias")}</h2>
           <p>{tr("{telas} telas em {indústrias} indústrias. Abra a do seu produto para ver todas as telas dela.").replace("{telas}", String(shownBlocks.length)).replace("{indústrias}", String(publishedIndustries().length))}</p>
         </div>
         <IndustryGrid list={publishedIndustries()} open={open} />
@@ -316,43 +318,13 @@ function Showcase({ open }: { open: Open }) {
   );
 }
 
-function CategoriesPage({ open, title }: { open: Open; title: string }) {
-  const list = publishedIndustries();
-  return (
-    <div className={catalog.document}>
-      <header className={catalog.docHeader}>
-        <Trail items={[{ label: title, view: "", open }, { label: tr("Categorias") }]} />
-        <h1>{tr("Categorias")}</h1>
-        <p>{tr("{telas} telas em {indústrias} indústrias. Escolha o tipo de produto que você está fazendo e veja todas as telas dele, prontas para trocar o tema e copiar o código.").replace("{telas}", String(shownBlocks.length)).replace("{indústrias}", String(list.length))}</p>
-      </header>
-      <ul className={`${styles.cards} ${styles.categoryCards}`}>
-        {list.map((industry) => {
-          const ids = templatesOf(industry.key);
-          return (
-            <li key={industry.key} className={styles.card}>
-              <TemplateImage id={industry.cover && ids.includes(industry.cover) ? industry.cover : ids[0]} />
-              <div className={styles.cardText}>
-                <h2 className={styles.cardTitle}>
-                  <a className={styles.cardLink} href={localePath(currentLocale(), viewPath(industryView(industry.key)))} onClick={open(industryView(industry.key))}>{cardName(industry)}</a>
-                </h2>
-                <p className={styles.cardMeta}>{count(ids.length)}</p>
-                <p className={styles.cardSummary}>{industry.summary[currentLocale()]}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
 function IndustryPage({ industry, open, title }: { industry: Industry; open: Open; title: string }) {
   const entries = shownBlocks.filter((block) => templateIndustry[block.id] === industry.key);
   const others = publishedIndustries().filter((item) => item.key !== industry.key);
   return (
     <div className={catalog.document}>
       <header className={catalog.docHeader}>
-        <Trail items={[{ label: title, view: "", open }, { label: tr("Categorias"), view: categoriesView, open }, { label: name(industry) }]} />
+        <Trail items={[{ label: title, view: "", open }, { label: name(industry) }]} />
         <h1>{name(industry)}</h1>
         <p>{industry.summary[currentLocale()]}</p>
         <div className={styles.headerMeta}>{count(entries.length)}</div>
@@ -371,7 +343,7 @@ function IndustryPage({ industry, open, title }: { industry: Industry; open: Ope
 export interface BlocksPreviewProps {
   theme: RefyTheme;
   mode: ThemeMode;
-  /** "" abre a lista, "categorias" e "categorias/<indústria>" as páginas de categoria, o id abre a tela. */
+  /** "" abre a lista, "industria/<chave>" a página de uma indústria, o id abre a tela. */
   selectedId?: string;
   onSelect?: (id: string) => void;
   onCustomize?: (id: string) => void;
@@ -394,18 +366,17 @@ export function BlocksPreview({
 }: BlocksPreviewProps) {
   const [internalSelected, setInternalSelected] = useState(shownBlocks[0].id);
   const showcase = selectedId === "";
-  const industryKey = selectedId?.startsWith(`${categoriesView}/`) ? selectedId.slice(categoriesView.length + 1) : undefined;
+  const industryKey = selectedId?.startsWith(industryPrefix) ? selectedId.slice(industryPrefix.length) : undefined;
   const industry = industryKey ? industryByKey(industryKey) : undefined;
-  const categories = selectedId === categoriesView;
   const controlled = shownBlocks.some((item) => item.id === selectedId);
   const selected = controlled ? selectedId! : internalSelected;
-  const onTemplate = !showcase && !categories && !industry;
+  const onTemplate = !showcase && !industry;
   const itemLabel = label === "Templates" ? "template" : "block";
   const title = itemLabel === "template" ? tr("Templates") : label;
   const nav = useRef<HTMLDivElement>(null);
   const selectBlock = (id: string) => {
-    if (id !== "" && !id.startsWith(categoriesView) && !shownBlocks.some((item) => item.id === id)) return;
-    if (id === "" || id.startsWith(categoriesView)) {
+    if (id !== "" && !id.startsWith(industryPrefix) && !shownBlocks.some((item) => item.id === id)) return;
+    if (id === "" || id.startsWith(industryPrefix)) {
       onSelect?.(id);
       return;
     }
@@ -445,11 +416,11 @@ export function BlocksPreview({
     const top = item.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
     if (top < list.scrollTop || top + item.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = Math.max(0, top - list.clientHeight / 3);
   }, [selected, onTemplate]);
-  // Título da aba nas páginas de categorias, indústria e tela (a lista fica com o do site).
+  // Título da aba nas páginas de indústria e tela (a lista fica com o do site).
   useEffect(() => {
-    if (selectedId === undefined || showcase) return;
+    if (selectedId === undefined || showcase || (industryKey && !industry)) return;
     const locale = currentLocale();
-    document.title = categories || (industryKey && !industry) ? categoriesTitle[locale] : industry ? industryPageTitle(locale, industry) : templateTitle(locale, block.id, tr(block.title));
+    document.title = industry ? industryPageTitle(locale, industry) : templateTitle(locale, block.id, tr(block.title));
   }, [selectedId]);
   const own = industryOf(block.id);
   const sequence = publishedIndustries();
@@ -480,8 +451,6 @@ export function BlocksPreview({
             <ul className={`${styles.navList} ${styles.navTop}`}>
               <li><Button className={styles.navLink} block variant="ghost" size="sm" href={href("")} aria-current={showcase ? "page" : undefined} onClick={open("")}>
                 {tr("Todos os templates")}</Button></li>
-              <li><Button className={styles.navLink} block variant="ghost" size="sm" href={href(categoriesView)} aria-current={categories ? "page" : undefined} onClick={open(categoriesView)}>
-                {tr("Categorias")}</Button></li>
             </ul>
           )}
           {groups.map(({ industry: group, entries }) => (
@@ -529,7 +498,7 @@ export function BlocksPreview({
         </div>
       </nav>
       <main id={selectedId !== undefined ? "site-content" : undefined} tabIndex={-1} className={`${catalog.document} ${styles.content}`} aria-label={`${title} ${tr("prontos")}`}>
-      {/* No celular a lista lateral some; a trilha leva de volta nas páginas de categoria, indústria e
+      {/* No celular a lista lateral some; a trilha leva de volta nas páginas de indústria e
           tela, então o seletor fica só onde não há trilha. */}
       {(selectedId === undefined || showcase) && <div className={catalog.mobileNavigation}>
         <Select
@@ -538,7 +507,6 @@ export function BlocksPreview({
           onChange={(event) => selectBlock(event.target.value)}
         >
           {selectedId !== undefined && <option value="">{tr("Todos os templates")}</option>}
-          {selectedId !== undefined && <option value={categoriesView}>{tr("Categorias")}</option>}
           {orderedEntries(shownBlocks).map(({ industry: group, entries }) => (
             <optgroup key={group.key} label={name(group)}>
               {entries.map((item) => (
@@ -559,15 +527,13 @@ export function BlocksPreview({
           </header>
           <Showcase open={open} />
         </div>
-      ) : categories ? (
-        <CategoriesPage open={open} title={title} />
       ) : industry ? (
         <IndustryPage industry={industry} open={open} title={title} />
       ) : (
       <div className={catalog.document}>
         <header className={catalog.docHeader}>
           {selectedId !== undefined ? (
-            <Trail items={[{ label: title, view: "", open }, ...(own ? [{ label: tr("Categorias"), view: categoriesView, open }, { label: name(own), view: industryView(own.key), open }] : []), { label: block.title }]} />
+            <Trail items={[{ label: title, view: "", open }, ...(own ? [{ label: name(own), view: industryView(own.key), open }] : []), { label: block.title }]} />
           ) : (
             <span className={catalog.eyebrow}>{title}{own ? ` / ${name(own)}` : ""}</span>
           )}

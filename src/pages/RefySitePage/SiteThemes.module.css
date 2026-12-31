@@ -87,6 +87,7 @@
 .editorTrail { display: grid; gap: var(--space-2); padding: var(--space-4) 24px 0; }
 .editorTrail nav { margin-inline-start: -6px; }
 .editorTrail p { margin: 0; color: var(--ink-2); font-size: var(--text-sm, 14px); }
+.editorTrail h1 { margin: 0; font: var(--weight-heading, 700) var(--text-h3, 24px)/1.2 var(--font-heading); letter-spacing: -0.02em; color: var(--ink-1); }
 .title h2.font-refy-site { font-family: "Manrope", system-ui, sans-serif; }
 .title h2.font-reserve { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
 .title h2.font-pace { font-family: "Barlow Condensed", system-ui, sans-serif; }

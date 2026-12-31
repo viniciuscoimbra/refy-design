@@ -4,6 +4,7 @@ import { InputControl } from "../Input/InputControl";
 import { forwardRef, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { Avatar } from "../Avatar";
+import { scrollWithin } from "../../lib/scrollWithin";
 import { cn } from "../../lib/cn";
 import { GlassFill, useGlassHost } from "../../material/Glass";
 import styles from "./Combobox.module.css";
@@ -247,10 +248,11 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       if (activeIndex >= filtered.length) setActiveIndex(0);
     }, [filtered.length, activeIndex]);
 
-    // mantém a opção ativa visível ao navegar pelo teclado
+    // Mantém a opção ativa visível ao navegar pelo teclado, rolando só a lista: aberto de início
+    // (defaultOpen) no meio de uma página, scrollIntoView rolava a janela até o campo.
     useEffect(() => {
       if (open && activeId)
-        document.getElementById(activeId)?.scrollIntoView({ block: "nearest" });
+        scrollWithin(document.getElementById(activeId), wrapRef.current);
     }, [open, activeId]);
 
     // Fecha após o clique externo, sem deslocar seu alvo entre pointerdown e click.

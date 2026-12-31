@@ -196,6 +196,16 @@ for (const { entry, file } of docs) {
 }
 const templateSources = await loadTemplates(root);
 const templateSlugs = JSON.parse(read("src/pages/RefySitePage/templateSlugs.json"));
+// Endereço de cada tela: /templates/<indústria>/<tela>, com o trecho e o slug de cada idioma. A
+// indústria principal vem de templateIndustries.json; id sem indústria ou sem slug não tem endereço.
+const templateIndustries = JSON.parse(read("src/pages/RefySitePage/templateIndustries.json"));
+const industrySlugs = Object.fromEntries(templateIndustries.industries.map((industry) => [industry.key, industry.slug]));
+const templateUrl = (id, locale) => {
+  const industry = industrySlugs[templateIndustries.templates[id]];
+  assert.ok(industry, `Template ${id} sem indústria em src/pages/RefySitePage/templateIndustries.json`);
+  assert.ok(templateSlugs[id]?.[locale], `Template ${id} sem slug "${locale}" em src/pages/RefySitePage/templateSlugs.json`);
+  return `https://refy.design${{ pt: "/templates", en: "/en/templates", es: "/es/plantillas" }[locale]}/${industry[locale]}/${templateSlugs[id][locale]}`;
+};
 catalog.templates = templateSources.map((template) => {
   const families = [...new Set(template.composition.map((name) => memberFamily.get(name.replace(/\s*\(.*\)$/, ""))).filter(Boolean))];
   return {
@@ -210,13 +220,9 @@ catalog.templates = templateSources.map((template) => {
       pt: { title: template.title, description: template.description },
       es: { title: spanish[template.title] ?? english[template.title] ?? template.title, description: spanish[template.description] ?? english[template.description] ?? template.description },
     },
-    // Endereço da página no site, com o slug de cada idioma (o id fica só como nome no pacote).
-    url: `https://refy.design/templates/${templateSlugs[template.id]?.pt ?? template.id}`,
-    urls: {
-      pt: `https://refy.design/templates/${templateSlugs[template.id]?.pt ?? template.id}`,
-      en: `https://refy.design/en/templates/${templateSlugs[template.id]?.en ?? template.id}`,
-      es: `https://refy.design/es/plantillas/${templateSlugs[template.id]?.es ?? template.id}`,
-    },
+    // Endereço da página no site, com a indústria e o slug de cada idioma (o id fica só como nome no pacote).
+    url: templateUrl(template.id, "pt"),
+    urls: { pt: templateUrl(template.id, "pt"), en: templateUrl(template.id, "en"), es: templateUrl(template.id, "es") },
     document: `templates/${template.id}.json`,
   };
 });

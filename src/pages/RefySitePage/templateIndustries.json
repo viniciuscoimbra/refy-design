@@ -181,8 +181,8 @@
       },
       "name": {
         "pt": "Delivery e restaurantes",
-        "en": "Restaurants and delivery",
-        "es": "Restaurantes y delivery"
+        "en": "Food and delivery",
+        "es": "Comida y delivery"
       },
       "description": {
         "pt": "Templates de delivery em React: cardápio da loja com sacola, item com adicionais e total, e acompanhamento da entrega com o entregador no mapa.",
@@ -325,7 +325,7 @@
       },
       "name": {
         "pt": "Conteúdo e editorial",
-        "en": "Content and publishing",
+        "en": "Publishing",
         "es": "Contenido y editorial"
       },
       "description": {

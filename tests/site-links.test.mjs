@@ -53,7 +53,7 @@ test("cada indústria tem capa escolhida, da própria indústria; recusa capa de
 });
 
 test("recusa link quebrado, página órfã e página a mais de 3 cliques; o vizinho a 3 cliques passa", () => {
-  const ok = graph({ "/": ["/templates"], "/templates": ["/templates/categorias"], "/templates/categorias": ["/templates/categorias/social"], "/templates/categorias/social": ["/templates"] });
+  const ok = graph({ "/": ["/templates"], "/templates": ["/templates/social"], "/templates/social": ["/templates/social/feed-de-fotos"], "/templates/social/feed-de-fotos": ["/templates"] });
   assert.deepEqual(checkLinkGraph(ok), []);
   const deep = graph({ "/": ["/a"], "/a": ["/b"], "/b": ["/c"], "/c": ["/d"], "/d": [] });
   assert.ok(checkLinkGraph(deep).some((p) => p.message.includes("/d fica a 4 cliques")));
@@ -76,10 +76,10 @@ test("template fora da vitrine responde 302 para a indústria nos três idiomas;
   const slugs = readTemplateSlugs();
   const only = { ...data, hidden: { "course-01": "O dono reprovou a trilha de lições; volta com o conteúdo novo." } };
   const ok = [
-    ["/templates/meus-cursos", "/templates/categorias/educacao", "302"],
-    ["/en/templates/my-courses", "/en/templates/categories/education", "302"],
-    ["/es/plantillas/mis-cursos", "/es/plantillas/categorias/educacion", "302"],
-    ["/templates/course-01", "/templates/categorias/educacao", "302"],
+    ["/templates/meus-cursos", "/templates/educacao", "302"],
+    ["/en/templates/my-courses", "/en/templates/education", "302"],
+    ["/es/plantillas/mis-cursos", "/es/plantillas/educacion", "302"],
+    ["/templates/course-01", "/templates/educacao", "302"],
     ["/templates/modules-01", "/templates/pagina-do-curso", "301"],
   ];
   assert.deepEqual(checkHiddenTemplates({ data: only, slugs, redirects: ok, routes: new Set(["/templates/pagina-do-curso"]) }), []);
@@ -88,11 +88,11 @@ test("template fora da vitrine responde 302 para a indústria nos três idiomas;
   assert.ok(checkHiddenTemplates({ data: only, slugs, redirects: permanent, routes: new Set() }).some((p) => p.startsWith("/templates/meus-cursos: devia responder 302")));
   // Sem linha, com página no build ou no llms.txt.
   const problems = checkHiddenTemplates({ data: only, slugs, redirects: ok.slice(1), routes: new Set(["/templates/meus-cursos"]), llms: "- [Meus cursos](https://refy.design/templates/meus-cursos.md): x" });
-  assert.ok(problems.some((p) => p === "/templates/meus-cursos: template fora da vitrine sem redirecionamento para /templates/categorias/educacao"));
+  assert.ok(problems.some((p) => p === "/templates/meus-cursos: template fora da vitrine sem redirecionamento para /templates/educacao"));
   assert.ok(problems.some((p) => p.includes("com página no build")));
   assert.ok(problems.some((p) => p.includes("no llms.txt")));
   // 302 de quem não está fora da vitrine.
-  const stray = [...ok, ["/templates/feed-01", "/templates/categorias/social", "302"]];
+  const stray = [...ok, ["/templates/feed-01", "/templates/social", "302"]];
   assert.ok(checkHiddenTemplates({ data: only, slugs, redirects: stray, routes: new Set() }).some((p) => p.startsWith("/templates/feed-01: 302")));
 });
 

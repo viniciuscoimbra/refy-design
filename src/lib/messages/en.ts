@@ -40,6 +40,7 @@ export const breadcrumb = {
   home: "Home",
   showHidden: "Show hidden path",
   hiddenLevels: (n: number) => `Show ${n} hidden ${n === 1 ? "level" : "levels"}`,
+  hiddenMenu: "Hidden trail levels",
 };
 export const calendar = {
   previousMonth: "Previous month",

@@ -221,7 +221,7 @@ A mesma configuração chega à documentação, exemplos, menus, modais e drawer
 
 ## Temas prontos e galeria
 
-Cada tema pronto é um arquivo em `src/themes/`, com `label` (o nome exibido, igual em pt, en e es), `tokens` e `modes.light`/`modes.dark`. A galeria do site (`/temas`, `/en/themes`, `/es/temas`) mostra cada um numa tela inteira, no modo em que ele nasceu, e o botão **Usar tema** baixa o JSON para passar ao `ThemeProvider`. O editor fica em `/temas/criar`. As fontes dos temas prontos (Plus Jakarta Sans, Figtree, Nunito, Nunito Sans, Playfair Display, Work Sans, Lora, Barlow e Barlow Condensed) vêm em `fonts.css`, hospedadas no pacote sob a SIL Open Font License. Todo arquivo novo passa por `node scripts/check-themes.mjs`: tokens reconhecidos, contraste AA de texto, estado e marca nos dois modos.
+Cada tema pronto é um arquivo em `src/themes/`, com `label` (o nome exibido, igual em pt, en e es), `tokens` e `modes.light`/`modes.dark`. A galeria do site (`/temas`, `/en/themes`, `/es/temas`) mostra cada um numa tela inteira, no modo em que ele nasceu, e o botão **Usar tema** baixa o JSON para passar ao `ThemeProvider`. O editor fica em `/temas/criar-tema` (`/en/themes/create-a-theme`, `/es/temas/crear-tema`). As fontes dos temas prontos (Plus Jakarta Sans, Figtree, Nunito, Nunito Sans, Playfair Display, Work Sans, Lora, Barlow e Barlow Condensed) vêm em `fonts.css`, hospedadas no pacote sob a SIL Open Font License. Todo arquivo novo passa por `node scripts/check-themes.mjs`: tokens reconhecidos, contraste AA de texto, estado e marca nos dois modos.
 
 ## Refy Site
 

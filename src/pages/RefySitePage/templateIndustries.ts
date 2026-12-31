@@ -1,5 +1,5 @@
-// Indústria de cada template: o segundo nível da arquitetura dos templates (Templates / Categorias /
-// Social / Feed de fotos). Até 12/2026 a lista agrupava por função ("Descoberta" juntava imóveis,
+// Indústria de cada template: o segundo nível da arquitetura dos templates (Templates > Social >
+// Feed de fotos), no endereço e na trilha. Até 12/2026 a lista agrupava por função ("Descoberta" juntava imóveis,
 // viagem, saúde e transporte); quem procura uma tela procura pelo tipo de produto que está fazendo.
 // Só as páginas de templates, a ficha e o build carregam este módulo; o endereço (industryPath) mora
 // em templateRoutes.ts, que é leve e entra na home.
@@ -7,7 +7,7 @@
 import data from "./templateIndustries.json";
 import type { SlugLocale } from "./templateSlugs";
 import { industryTitle } from "./templateRoutes";
-export { categoriesPath, categoriesSegment, categoriesTitle, industryFromSlug, industryPath, industryTitle } from "./templateRoutes";
+export { industryFromSlug, industryPath, industryTitle, templatesPath } from "./templateRoutes";
 
 export interface Industry {
   /** Chave estável, igual ao slug em português. */
@@ -25,7 +25,12 @@ export interface Industry {
 }
 export const industries: Industry[] = data.industries;
 /** Título da aba e do build (site-seo.mjs) da página de uma indústria. */
-export const industryPageTitle = (locale: SlugLocale, industry: Industry) => industryTitle(locale, industry.titleName?.[locale] ?? industry.name[locale]);
+// O título contém o nome igual ao H1: com titleName, o nome vem na frente ("Social: templates de rede social…").
+export const industryPageTitle = (locale: SlugLocale, industry: Industry) => {
+  const name = industry.name[locale], other = industry.titleName?.[locale];
+  const title = industryTitle(locale, other ?? name);
+  return other ? `${name}: ${title.charAt(0).toLowerCase()}${title.slice(1)}` : title;
+};
 export const templateIndustry: Record<string, string> = data.templates;
 /**
  * Templates fora da vitrine, com o motivo (templateIndustries.json, "hidden"): saem das listas, da

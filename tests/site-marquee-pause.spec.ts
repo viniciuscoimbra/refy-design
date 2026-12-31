@@ -12,8 +12,8 @@ test.afterAll(async () => { await site?.close(); });
 
 for (const [path, pause, play] of [
   ["/docs/movimento", "Pausar a faixa", "Tocar a faixa"],
-  ["/en/docs/movimento", "Pause the strip", "Play the strip"],
-  ["/es/docs/movimento", "Pausar la franja", "Reproducir la franja"],
+  ["/en/docs/motion", "Pause the strip", "Play the strip"],
+  ["/es/docs/movimiento", "Pausar la franja", "Reproducir la franja"],
 ] as const) {
   test(`Marquee em ${path}: o botão aparece no foco, pausa a faixa e volta a tocar`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });

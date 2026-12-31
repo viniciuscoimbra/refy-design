@@ -4,6 +4,22 @@
 
 Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
+## [1.47.0] - 2026-12-30
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
+
+### Añadido
+
+- `Breadcrumb` acepta `fit="wrap"`: cuando la ruta no cabe en el ancho, salta de línea y todos los niveles quedan a la vista y clicables, en vez de que los del medio pasen al menú "…". refy.design lo usa en cada ruta, y en el móvil la industria de una plantilla y Colecciones siguen en pantalla.
+- Los ítems del `Menu` aceptan `href`: el ítem se vuelve enlace (`<a role="menuitem">`), se abre en otra pestaña y muestra la dirección; con `onSelect` también, el clic simple llama a `onSelect` y la página se queda. Los niveles ocultos del `Breadcrumb` lo usan.
+- Los grupos del `SettingsSubnav` aceptan `href`: el título del grupo se vuelve enlace a la página del propio grupo y queda marcado en ella. En la barra lateral de componentes de refy.design, el título Colecciones lleva a la página de colecciones.
+
+### Corregido
+
+- `Breadcrumb`: el botón "…" mide 24 × 24 px (medía 22, por debajo de los 24 px de WCAG 2.2, criterio 2.5.8), su menú se llama "Niveles ocultos de la ruta" en vez de "Acciones", y cada nivel oculto es un enlace con su dirección.
+- `Breadcrumb`: cuando una fuente termina de cargar y la ruta se mide de nuevo, el foco en "…" o en un nivel sigue ahí. Antes caía en el cuerpo de la página, y quien usa teclado o lector de pantalla perdía su lugar.
+- El `Combobox` abierto desde el inicio (`defaultOpen`) ya no desplaza la página hasta él: la opción activa entra en vista desplazando solo la lista, y lo mismo vale para el `Multiselect` cuando las flechas recorren las opciones. En refy.design, las páginas de colección se abrían desplazadas hasta la demostración del campo de país (unos 11.000 px en un móvil de 390 px), con el título y la ruta fuera de la pantalla.
+
 ## [1.46.0] - 2026-12-30
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.

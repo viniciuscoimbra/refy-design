@@ -20,14 +20,14 @@ for (const [query, family] of [["tabela", "Table"], ["botao", "Button"], ["botã
 }
 
 // Página cujo título casa passa à frente das famílias (searchCommands): "formulário" abre com a
-// página Padrões > Formulários e validação, e o Input vem logo depois, antes das outras páginas.
+// página Padrões > Formulários (o nome que o slug repete), e o Input vem logo depois, antes das outras páginas.
 test('busca do site: "formulário" mostra a página Formulários e, em seguida, Input', async ({ page }) => {
   await page.goto(story("busca"));
   const palette = page.getByRole("dialog");
   await expect(palette.getByRole("combobox")).toBeVisible({ timeout: 20000 });
   await palette.getByRole("combobox").fill("formulário");
   const options = palette.getByRole("option");
-  await expect(options.first()).toContainText("Formulários e validação");
+  await expect(options.first()).toContainText(/^Formulários/);
   await expect(options.nth(1)).toContainText("Input");
 });
 

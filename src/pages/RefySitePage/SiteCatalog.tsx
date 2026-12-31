@@ -12,6 +12,7 @@ import ruiPhoto from "./assets/avatars/rui.jpg";
 import leoPhoto from "./assets/avatars/leo.jpg";
 import type { ComponentAreaId } from "../PlaygroundPage/catalog";
 import { useTr } from "./i18n";
+import { scrollWithin } from "../../lib/scrollWithin";
 import { searchFamilies, useFamilySearch, describe } from "./familySearch";
 
 // Peças do catálogo que o site usa em toda página (menu, busca, cabeçalho das Docs). As páginas
@@ -38,14 +39,15 @@ export function Heading({
   description,
   children,
 }: {
-  eyebrow: string;
+  /** A trilha, abaixo do primeiro nível. Página de primeiro nível não tem: o nome dela é o H1. */
+  eyebrow?: ReactNode;
   title: string;
   description: string;
   children?: ReactNode;
 }) {
   return (
     <header className={styles.heading}>
-      <div className={styles.eyebrow}>{eyebrow}</div>
+      {eyebrow ? <div className={styles.eyebrow}>{eyebrow}</div> : null}
       <div className={styles.titleRow}>
         <h1>{title}</h1>
         {children}
@@ -93,12 +95,19 @@ export const levelIcons: Record<string, ReactNode> = {
 // Nome com hífen entre as palavras (VisitSchedulePicker vira visit-schedule-picker), igual nos três idiomas.
 // Sigla e número não se separam pela regra de maiúsculas (QRCode virava qrcode); o endereço segue o
 // termo que se busca. O nome colado continua abrindo a ficha (familyFromHref) e responde 301 no build.
+// O slug sai do nome que a ficha mostra (label), não do id interno: EventTimeline aparece como
+// ActivityTimeline e mora em /componentes/activity-timeline, para a trilha, o título e o endereço
+// dizerem o mesmo nome. O endereço pelo id (event-timeline) responde 301 no build.
 const slugExceptions: Record<string, string> = { QRCode: "qr-code", Matrix2x2: "matrix-2x2" };
-export const familySlug = (id: string) => slugExceptions[id] ?? id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+const kebab = (name: string) => slugExceptions[name] ?? name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+const familyLabel = new Map(componentCatalog.map((item) => [item.id, item.label]));
+export const familySlug = (id: string) => kebab(familyLabel.get(id) ?? id);
+/** Slug que o id dava antes de o endereço seguir o nome (até 12/2026); igual ao familySlug quando o nome é o id. */
+export const familyIdSlug = (id: string) => kebab(id);
 export const familyHref = (id: string) => `/componentes/${familySlug(id)}`;
 const familyFromHref = (href: string) => {
   const slug = href.split("/").pop() ?? "";
-  return componentCatalog.find((item) => familySlug(item.id) === slug || item.id.toLowerCase() === slug)?.id ?? slug;
+  return componentCatalog.find((item) => familySlug(item.id) === slug || familyIdSlug(item.id) === slug || item.id.toLowerCase() === slug)?.id ?? slug;
 };
 // Component pages: every family, grouped by Atomic Design layer (mock 04/10).
 export function ComponentNav({
@@ -133,6 +142,8 @@ export function ComponentNav({
     const box = list.current;
     const current = box?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!box || !current) return;
+    // Na gaveta do celular quem rola é a gaveta, não a lista.
+    if (mobile) return scrollWithin(current, box.closest<HTMLElement>('[role="dialog"]'));
     const top = current.offsetTop - box.offsetTop;
     if (top < box.scrollTop || top > box.scrollTop + box.clientHeight - current.offsetHeight) box.scrollTop = top - box.clientHeight / 3;
   }, [selected]);

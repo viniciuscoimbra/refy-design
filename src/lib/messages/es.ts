@@ -454,6 +454,7 @@ uptimeBar: {
     home: "Inicio",
     showHidden: "Mostrar ruta oculta",
     hiddenLevels: (n: number) => `Mostrar ${n} ${n === 1 ? "nivel oculto" : "niveles ocultos"}`,
+    hiddenMenu: "Niveles ocultos de la ruta",
   },
   calendar: {
     previousMonth: "Mes anterior",

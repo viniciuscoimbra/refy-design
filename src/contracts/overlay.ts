@@ -43,6 +43,8 @@ export type MenuEntry =
       /** "danger" marks a destructive item, in red. */
       tone?: "danger";
       disabled?: boolean;
+      /** Destination: the item renders as a link (`<a role="menuitem">`), so it opens in a new tab and shows the address. With `onSelect` too, a plain click calls `onSelect` instead of loading the page (SPA); a click with Ctrl, ⌘, Shift or the middle button stays with the browser. */
+      href?: string;
       onSelect?: () => void;
     }
   | { type: "separator" }

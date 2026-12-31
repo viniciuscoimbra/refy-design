@@ -56,7 +56,7 @@ import type { Locale } from "./i18n";
 import { homeSeo } from "./seo";
 import { installCommands, packageName, packagePublished, packageVersion } from "./packageRelease";
 import { GridLoading, TextPageLoading, WorkspaceLoading } from "./SiteLoading";
-import { DocsPage, agentPrompt, docGroupLabel, docTopics, localizedDocPages, siteNavGroups } from "./SiteDocs";
+import { DocsPage, agentPrompt, aiNavGroups, docGroupLabel, docTopics, localizedDocPages } from "./SiteDocs";
 import { HeroWords, LiveTemplate, heroText, playWords } from "./SiteHome";
 import { TemplatePicture, longDay } from "./TemplatePicture";
 import type { DocTopic } from "./SiteDocs";
@@ -72,6 +72,7 @@ import {
   stroke,
   describe,
   familySlug,
+  familyIdSlug,
 } from "./SiteCatalog";
 import { collectionDefinitions } from "../PlaygroundPage/collections";
 import { themeIdBySlug, themeName } from "./themeRoutes";
@@ -113,7 +114,7 @@ const pagePaths: Record<SitePage, string> = {
   blocks: "/templates",
   charts: "/componentes/charts",
   themes: "/temas",
-  themeEditor: "/temas/criar",
+  themeEditor: "/temas/criar-tema",
   typography: "/temas/tipografia",
   ai: "/para-ias",
   playground: "/playground",
@@ -147,8 +148,8 @@ const cta = {
   install: { pt: "Instalar no projeto", en: "Install in your project", es: "Instalar en el proyecto" },
   command: { pt: "Instalar", en: "Install", es: "Instalar" },
 };
-const pathFor = (page: SitePage, component: string, template: string, doc: DocTopic = "primeiros-passos", collection = "core", ai?: AiTopic, post?: BlogTopic, theme?: string) =>
-  page === "themes" && theme ? `/temas/${theme}` : page === "blog" ? blogHref(post) : page === "collection" ? collectionPath(collection) : page === "accordion" ? `/componentes/${familySlug(component)}` : page === "blocks" ? (!template ? "/templates" : template.startsWith("categorias") ? `/templates/${template}` : templatePath(template)) : page === "docs" ? `/docs/${doc}` : page === "ai" ? aiHref(ai) : pagePaths[page];
+const pathFor = (page: SitePage, component: string, template: string, doc: DocTopic | "" = "", collection = "core", ai?: AiTopic, post?: BlogTopic, theme?: string) =>
+  page === "themes" && theme ? `/temas/${theme}` : page === "blog" ? blogHref(post) : page === "collection" ? (collection ? collectionPath(collection) : "/componentes/colecoes") : page === "accordion" ? `/componentes/${familySlug(component)}` : page === "blocks" ? (!template ? "/templates" : template.startsWith("industria/") ? `/templates/${template.slice("industria/".length)}` : templatePath(template)) : page === "docs" ? (doc ? `/docs/${doc}` : "/docs") : page === "ai" ? aiHref(ai) : pagePaths[page];
 // Endereços antigos continuam abrindo a página certa (o build também gera 301 para cada um).
 // Mapa de 09/11: MCP mora em Para IAs, Mobile entrou na Instalação, Releases virou Versões das Docs
 // e a página Gráficos D3 deu lugar à ficha Charts, que já tem os 30 tipos de gráfico.
@@ -156,8 +157,11 @@ const legacyPaths: Record<string, string> = {
   "/blocks": "/templates", "/charts": "/componentes/charts", "/componentes/graficos": "/componentes/charts",
   "/docs/celular": "/docs/instalacao", "/docs/mobile": "/docs/instalacao", "/docs/primeira-tela": "/docs/primeiros-passos",
   "/docs/comecar": "/docs/primeiros-passos", "/docs/mcp": "/para-ias/mcp", "/releases": "/docs/versoes",
+  // 12/2026: o endereço repete a trilha e o slug é o nome da página (scripts/site-trail-check.mjs).
+  "/temas/criar": "/temas/criar-tema", "/temas/create": "/temas/criar-tema", "/temas/crear": "/temas/criar-tema",
+  "/para-ias/a2ui": "/para-ias/playground-a2ui", "/maintainer": "/quem-mantem",
 };
-export interface SiteRoute { page: SitePage; component?: string; template?: string; doc?: DocTopic; collection?: string; ai?: AiTopic; post?: BlogTopic; theme?: string }
+export interface SiteRoute { page: SitePage; component?: string; template?: string; doc?: DocTopic | ""; collection?: string; ai?: AiTopic; post?: BlogTopic; theme?: string }
 /** Lê qualquer endereço do site (em qualquer idioma, novo ou antigo) e devolve a página. */
 export function routeFromLocation(pathname: string): SiteRoute | null {
   const trim = (path: string) => path.replace(/\/+$/, "") || "/";
@@ -165,34 +169,36 @@ export function routeFromLocation(pathname: string): SiteRoute | null {
   const canonical = trim(canonicalPath(pathname));
   const path = legacyPaths[stripped] ?? legacyPaths[canonical] ?? canonical;
   const doc = /^\/docs(?:\/([^/]+))?$/.exec(path);
-  if (doc) return { page: "docs", doc: docTopics.find((topic) => topic === doc[1]) ?? "primeiros-passos" };
+  if (doc) return { page: "docs", doc: docTopics.find((topic) => topic === doc[1]) ?? "" };
   const ai = /^\/para-ias(?:\/([^/]+))?$/.exec(path);
   if (ai) return { page: "ai", ai: aiTopics.find((topic) => topic === ai[1]) };
   const blog = /^\/blog(?:\/([^/]+))?$/.exec(path);
   if (blog) return { page: "blog", post: blogTopics.find((topic) => topic === blog[1]) };
+  if (path === "/componentes/colecoes") return { page: "collection", collection: "" };
   const group = /^\/componentes\/colecoes\/([^/]+)$/.exec(path);
   if (group) {
     const id = collectionIdFromSlug("pt", group[1]);
     return id && collectionDefinitions.some((item) => item.id === id) ? { page: "collection", collection: id } : { page: "components" };
   }
-  // Categorias e indústria chegam aqui já no caminho em português (canonicalPath).
-  const categories = /^\/templates\/categorias(?:\/([^/]+))?$/.exec(path);
-  if (categories) return { page: "blocks", template: categories[1] && hasIndustry(categories[1]) ? `categorias/${categories[1]}` : "categorias" };
   // /temas/<nome>: a página de um tema. Nome desconhecido abre a galeria.
   const theme = /^\/temas\/([^/]+)$/.exec(path);
-  if (theme && theme[1] !== "criar" && theme[1] !== "tipografia") return { page: "themes", theme: themeIdBySlug(theme[1]) ? theme[1] : undefined };
-  const template = /^\/templates(?:\/([^/]+))?$/.exec(path);
+  if (theme && theme[1] !== "criar-tema" && theme[1] !== "tipografia") return { page: "themes", theme: themeIdBySlug(theme[1]) ? theme[1] : undefined };
+  // Templates chegam aqui já no caminho em português (canonicalPath): /templates, /templates/<indústria>
+  // e /templates/<indústria>/<tela>. Endereço que não é de indústria nem de tela abre a lista.
+  const template = /^\/templates(?:\/([^/]+))?(?:\/([^/]+))?$/.exec(path);
   if (template) {
-    const id = template[1] && (templateIdFromSlug("pt", template[1]) ?? template[1]);
+    if (!template[1]) return { page: "blocks", template: "" };
+    if (!template[2]) return { page: "blocks", template: hasIndustry(template[1]) ? `industria/${template[1]}` : "" };
+    const id = templateIdFromSlug("pt", template[2]);
     // Template fora da vitrine abre a página da indústria dele, como o 302 do build.
     const hiddenIn = id ? hiddenTemplateIndustry(id) : undefined;
-    return { page: "blocks", template: hiddenIn ? `categorias/${hiddenIn}` : id };
+    return { page: "blocks", template: hiddenIn ? `industria/${hiddenIn}` : id ?? "" };
   }
   const family = /^\/componentes\/([^/]+)$/.exec(path);
   if (family) {
     const slug = decodeURIComponent(family[1]).toLowerCase();
     // Aceita também o nome colado de antes (visitschedulepicker).
-    const id = componentCatalog.find((entry) => familySlug(entry.id) === slug || entry.id.toLowerCase() === slug)?.id;
+    const id = componentCatalog.find((entry) => familySlug(entry.id) === slug || familyIdSlug(entry.id) === slug || entry.id.toLowerCase() === slug)?.id;
     return id ? { page: "accordion", component: id } : { page: "components" };
   }
   const page = (Object.keys(pagePaths) as SitePage[]).find((key) => key !== "accordion" && key !== "charts" && pagePaths[key] === path);
@@ -213,7 +219,7 @@ const destinationLabels: Array<[SitePage, Record<Locale, string>]> = [
 const BlocksPreview = lazy(() =>
   Promise.all([import("../PlaygroundPage/BlocksPreview"), import("../PlaygroundPage/blockRegistry")]).then(([module, { blockRegistry }]) => ({
     default: (props: Parameters<typeof module.BlocksPreview>[0]) => (
-      <module.BlocksPreview {...props} selectedId={props.selectedId === "" || props.selectedId?.startsWith("categorias") || blockRegistry.some((item) => item.id === props.selectedId) ? props.selectedId : undefined} />
+      <module.BlocksPreview {...props} selectedId={props.selectedId === "" || props.selectedId?.startsWith("industria/") || blockRegistry.some((item) => item.id === props.selectedId) ? props.selectedId : undefined} />
     ),
   })),
 );
@@ -231,6 +237,7 @@ const BlogPage = lazy(() => import("./SiteBlog").then((module) => ({ default: mo
 // Corpos de Para IAs baixam ao abrir a página; menu, busca e títulos vêm de SiteAiMeta.
 const AiGuidePage = lazy(() => import("./SiteAI").then((module) => ({ default: module.AiGuidePage })));
 const AccordionPage = lazy(() => import("./SiteCatalogPages").then((module) => ({ default: module.AccordionPage })));
+const SiteMobileSection = lazy(() => import("./SiteMobileSection").then((module) => ({ default: module.SiteMobileSection })));
 
 // The logo is 24px tall wherever the site shows it (header, menu and footer).
 function SiteBrand() {
@@ -513,12 +520,12 @@ const stageTemplates = ["dashboard-01", "assistant-01", "store-01"] as const;
 // template, chart and map with it, and the home showed 570 kB of JavaScript before (16/12). Titles
 // are the registry keys, so tr() gives the same translated name the gallery shows.
 const homeTemplates: Array<[string, string]> = [
-  ["area-01", "Busca por região"],
-  ["playlist-01", "Playlist"],
-  ["board-01", "Quadro de tarefas"],
+  ["area-01", "Busca de imóveis no mapa"],
+  ["playlist-01", "Playlist de música"],
+  ["board-01", "Quadro kanban"],
   ["agenda-01", "Agenda do dia"],
   ["visit-01", "Agendar visita"],
-  ["swipe-01", "Escolha por cartões"],
+  ["swipe-01", "Swipe de cartões"],
 ];
 const stageLabels: Record<(typeof stageTemplates)[number], Record<Locale, string>> = {
   "dashboard-01": { pt: "Painel", en: "Dashboard", es: "Panel" },
@@ -552,7 +559,6 @@ const landingCopy = {
     title: { pt: "Telas inteiras, prontas para mexer.", en: "Whole screens, ready to change.", es: "Pantallas enteras, listas para cambiar." },
     text: { pt: "Templates por finalidade, montados só com componentes do refy: mapa, conversa, loja, agenda, painel. Abra um, troque o tema e copie o código.", en: "Templates by purpose, built only from refy components: map, chat, store, calendar, dashboard. Open one, switch the theme and copy the code.", es: "Plantillas por finalidad, hechas solo con componentes de refy: mapa, conversación, tienda, agenda, panel. Abre una, cambia el tema y copia el código." },
     all: { pt: "Ver todos os templates", en: "See all templates", es: "Ver todas las plantillas" },
-    categories: { pt: "Ver por categoria", en: "Browse by category", es: "Ver por categoría" },
     fresh: { pt: "Novos desde {data}", en: "New since {data}", es: "Nuevas desde el {data}" },
     freshAll: { pt: "Ver os {n} novos", en: "See all {n} new screens", es: "Ver las {n} nuevas" },
   },
@@ -688,7 +694,6 @@ function LandingSections({ navigate, onLink, config, skins: themeIds, fontsReady
         )}
         <div className={styles.landingLinks}>
           <Button href={localePath(locale, pagePaths.blocks)} onClick={(event) => { event.preventDefault(); navigate("blocks"); }}>{t(c.templates.all)}</Button>
-          <Button href={localePath(locale, "/templates/categorias")} onClick={(event) => { event.preventDefault(); onLink("/templates/categorias"); }}>{t(c.templates.categories)}</Button>
         </div>
       </section>
       <LandingSection id="landing-extensible" reverse
@@ -808,10 +813,11 @@ function AIPage({ navigate, go, config }: { navigate: (page: SitePage) => void; 
           <SettingsSubnav
             label={t({ pt: "Guia para IAs", en: "Guide for AI", es: "Guía para IAs" })}
             activeHref={aiHref()}
-            groups={[
-              ...siteNavGroups(locale),
+            groups={(([pages, docs]) => [
+              pages,
               { title: t({ pt: "Nesta página", en: "On this page", es: "En esta página" }), items: aiNavItems.map((item) => ({ ...item, label: t(item.label) })) },
-            ]}
+              docs,
+            ])(aiNavGroups(locale))}
             renderLink={(item, props) => item.href.startsWith("#")
               ? link(item, props)
               : <a {...props} href={localePath(locale, item.href)} onClick={(event) => { event.preventDefault(); go(item.href); }} />}
@@ -820,9 +826,8 @@ function AIPage({ navigate, go, config }: { navigate: (page: SitePage) => void; 
       </SideNav>
       <article className={styles.article}>
         <header id="start" className={styles.heading}>
-          <div className={styles.eyebrow}>{t({ pt: "Para IAs / Composição", en: "For AI / Composition", es: "Para IAs / Composición" })}</div>
           <div className={styles.titleRow}>
-            <h1>{t({ pt: "Uma linguagem comum para compor", en: "A shared language for composing", es: "Un lenguaje común para componer" })}<span className={styles.brandDot}>.</span></h1>
+            <h1>{t({ pt: "Para IAs", en: "For AI", es: "Para IAs" })}</h1>
             <Button
               leadingIcon={aiIcons.copy}
               onClick={async () => {
@@ -837,7 +842,7 @@ function AIPage({ navigate, go, config }: { navigate: (page: SitePage) => void; 
               {t({ pt: "Copiar contexto", en: "Copy context", es: "Copiar contexto" })}
             </Button>
           </div>
-          <p>{t({ pt: "Componentes, contratos e exemplos para orientar a construção de interfaces.", en: "Components, contracts and examples to guide how interfaces are built.", es: "Componentes, contratos y ejemplos para guiar la construcción de interfaces." })}</p>
+          <p>{t({ pt: "Uma linguagem comum para compor: componentes, contratos e exemplos que orientam a construção de interfaces.", en: "A shared language for composing: components, contracts and examples that guide how interfaces are built.", es: "Un lenguaje común para componer: componentes, contratos y ejemplos que guían la construcción de interfaces." })}</p>
           {copyState && <p role="status">{copyState}</p>}
         </header>
         <section className={styles.aiStores} aria-labelledby="ai-stores">
@@ -929,7 +934,7 @@ function SiteShell({
   const [component, setComponent] = useState(startRoute?.component ?? "Accordion");
   // Sem id, /templates abre a vitrine com todos os templates.
   const [template, setTemplate] = useState(startRoute?.template ?? "");
-  const [doc, setDoc] = useState<DocTopic>(startRoute?.doc ?? "primeiros-passos");
+  const [doc, setDoc] = useState<DocTopic | "">(startRoute?.doc ?? "");
   const [aiTopic, setAiTopic] = useState<AiTopic | undefined>(startRoute?.ai);
   const [post, setPost] = useState<BlogTopic | undefined>(startRoute?.post);
   const [themeId, setThemeId] = useState<string | undefined>(startRoute?.theme);
@@ -948,6 +953,9 @@ function SiteShell({
   const [search, setSearch] = useState(initialSearchOpen);
   const rankFamilies = useFamilySearch(search);
   const [menu, setMenu] = useState(initialMenuOpen);
+  // A segunda parte da gaveta segue a seção; nas outras páginas fica a lista de Componentes.
+  const familyPage = page === "accordion" || page === "charts";
+  const mobileSection = page === "components" || page === "collection" || familyPage ? "components" : page === "blocks" ? "templates" : page === "docs" ? "docs" : page === "ai" ? "ai" : page === "themes" || page === "themeEditor" || page === "typography" ? "themes" : page === "blog" ? "blog" : undefined;
   const [customize, setCustomize] = useState(false);
   // O editor de tema só baixa na primeira vez que a gaveta abre, e fica montado depois disso.
   const [editorOpened, setEditorOpened] = useState(false);
@@ -1009,11 +1017,11 @@ function SiteShell({
     window.parent.postMessage({ type: frameReadyMessage }, window.location.origin);
     return () => window.removeEventListener("message", onMessage);
   }, []);
-  const navigate = (next: SitePage, family = component, templateId = next === "blocks" ? "" : template, topic: DocTopic = "primeiros-passos", group = collection, ai?: AiTopic, article?: BlogTopic, theme?: string, from?: string) => {
+  const navigate = (next: SitePage, family = component, templateId = next === "blocks" ? "" : template, topic: DocTopic | "" = "", group = collection, ai?: AiTopic, article?: BlogTopic, theme?: string, from?: string) => {
     setPage(next);
     if (next === "themes") setThemeId(theme);
     if (next === "themeEditor") setEditorFrom(from);
-    // Docs sem página escolhida abre em Primeiros passos; Para IAs sem página abre a visão geral.
+    // Docs sem página escolhida abre o índice /docs; Para IAs sem página abre a visão geral.
     if (next === "docs") setDoc(topic);
     if (next === "ai") setAiTopic(ai);
     if (next === "blog") setPost(article);
@@ -1044,7 +1052,7 @@ function SiteShell({
     if (!route) return;
     if (route.page === "themeEditor") { const from = new URLSearchParams(query).get("tema") ?? ""; return navigate("themeEditor", component, template, undefined, collection, undefined, undefined, undefined, themeIdBySlug(from) ? from : undefined); }
     if (route.page === "accordion" && route.component) return select(route.component);
-    if (route.page === "collection" && route.collection) return openCollection(route.collection);
+    if (route.page === "collection") return openCollection(route.collection ?? "");
     if (route.page === "blocks" && route.template) { setPage("blocks"); return selectTemplate(route.template); }
     navigate(route.page, component, route.page === "blocks" ? "" : template, route.doc, collection, route.ai, route.post, route.theme);
   };
@@ -1094,12 +1102,12 @@ function SiteShell({
       setPage(route.page);
       if (route.component) setComponent(route.component);
       if (route.page === "blocks") setTemplate(route.template ?? "");
-      if (route.doc) setDoc(route.doc);
+      if (route.page === "docs") setDoc(route.doc ?? "");
       if (route.page === "ai") setAiTopic(route.ai);
       if (route.page === "blog") setPost(route.post);
       if (route.page === "themes") setThemeId(route.theme);
       if (route.page === "themeEditor") { const from = new URLSearchParams(window.location.search).get("tema") ?? ""; setEditorFrom(themeIdBySlug(from) ? from : undefined); }
-      if (route.collection) setCollection(route.collection);
+      if (route.page === "collection") setCollection(route.collection ?? "");
       setMenu(false);
     };
     window.addEventListener("popstate", onPop);
@@ -1112,7 +1120,7 @@ function SiteShell({
       if (!template) document.title = t(pageTitles.blocks);
       return;
     }
-    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? `${docPages[doc].label} · refy` : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "")} · refy` : page === "themes" && themeId ? `${themeName(themeIdBySlug(themeId)!)} · ${t(pageTitles.themes)}` : t(pageTitles[page]);
+    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? (doc ? `${docPages[doc].label} · refy` : "Docs · refy") : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "Coleções")} · refy` : page === "themes" && themeId ? `${themeName(themeIdBySlug(themeId)!)} · ${t(pageTitles.themes)}` : t(pageTitles[page]);
   }, [routing, page, component, template, doc, collection, aiTopic, post, locale, themeId]);
   useEffect(() => {
     if (initialMode !== undefined) update({ theme: initialMode });
@@ -1222,10 +1230,10 @@ function SiteShell({
           <Home navigate={navigate} onLink={go} config={config} update={update} />
         )}
         {shownPage === null && <TextPageLoading />}
-        {shownPage === "docs" && <DocsPage topic={doc} onLink={go} />}
+        {shownPage === "docs" && <DocsPage topic={doc || undefined} onLink={go} />}
         <Suspense fallback={shownPage === "accordion" ? <TextPageLoading /> : <GridLoading />}>
           {shownPage === "components" && <ComponentCatalog select={select} openCollection={openCollection} openCharts={() => select("Charts")} />}
-          {shownPage === "collection" && <CollectionPage id={collection} select={select} openCollection={openCollection} openCharts={() => select("Charts")} onCatalog={() => navigate("components")} />}
+          {shownPage === "collection" && <CollectionPage id={collection} onLink={go} select={select} openCollection={openCollection} openCharts={() => select("Charts")} onCatalog={() => navigate("components")} />}
           {shownPage === "accordion" && (
             <AccordionPage
               navigate={navigate}
@@ -1283,7 +1291,7 @@ function SiteShell({
         )}
         {shownPage === "typography" && (
           <Suspense fallback={<WorkspaceLoading />}>
-            <SiteTypography config={config} update={update} onBack={() => navigate("themeEditor")} />
+            <SiteTypography config={config} update={update} onBack={() => navigate("themeEditor")} onLink={go} />
           </Suspense>
         )}
       </div>
@@ -1358,7 +1366,13 @@ function SiteShell({
           <SettingsSubnav label={t({ pt: "Navegação principal", en: "Main navigation", es: "Navegación principal" })} activeHref={localePath(locale, pagePaths[page === "accordion" || page === "charts" || page === "collection" ? "components" : page === "typography" || page === "themeEditor" ? "themes" : page])} items={
             [...destinations, ["playground", "Playground"] as [SitePage, string], ["contribute", projectLabel(locale, "contribuir")] as [SitePage, string]].map(([id, label], index) => ({ href: localePath(locale, pagePaths[id]), label, icon: [Icons.code, Icons.projects, Icons.dashboard, Icons.monitor, Icons.code, Icons.settings, Icons.projects][index] }))
           } renderLink={(item,props) => <a {...props} onClick={event => {event.preventDefault();go(item.href);}} />} />
-          <ComponentNav mobile selected={component} onSelect={select} />
+          {mobileSection && (
+            <Suspense fallback={null}>
+              <SiteMobileSection section={mobileSection} template={template} doc={doc} ai={aiTopic} post={post} theme={page === "themeEditor" ? "criar-tema" : page === "typography" ? "tipografia" : themeId} components={familyPage ? "family" : page === "collection" ? collection || "collections" : "catalog"} go={go} />
+            </Suspense>
+          )}
+          {/* A lista por camada fica nas páginas de Componentes e nas que não têm seção; a família só acende na ficha dela. */}
+          {(!mobileSection || mobileSection === "components") && <ComponentNav mobile selected={familyPage ? component : ""} onSelect={select} />}
         </div>
       </Drawer>
       <Drawer

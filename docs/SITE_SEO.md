@@ -5,6 +5,7 @@ Como o site aparece em busca, o que o build garante e como medir.
 ## Endereços e idiomas
 
 - Português fica na raiz (`/para-ias/mcp`), inglês em `/en/...` e espanhol em `/es/...`, cada um com o caminho na própria língua (`/en/for-ai/mcp`, `/es/para-ias/mcp`). Nome de componente e de template é nome de código, igual nos três (`/componentes/visit-schedule-picker`). A tradução dos caminhos mora em `src/pages/RefySitePage/i18n.tsx` (`localePath`, `canonicalPath`).
+- O endereço repete a trilha, nível por nível: `/templates/viagem/escolha-de-assento` é Templates > Viagem > Escolha de assento, `/componentes/colecoes/mapas-e-geolocalizacao` é Componentes > Coleções > Mapas e geolocalização. O último nível da trilha, o `<h1>`, o nome no `<title>` e o slug dizem a mesma coisa; o slug é o nome em minúsculas, sem acento, com hífen. A exceção vive em `TRAIL_EXCEPTIONS` e `SLUG_EXCEPTIONS` de `scripts/site-trail-check.mjs`, com o motivo (a home não tem trilha; o artigo do blog guarda no slug só as palavras de busca da manchete).
 - Endereço que já existiu continua respondendo: o build grava `_redirects` com 301 para o atual, e `seo-check` reprova 301 sem destino.
 - O endereço decide o idioma. Quem abre um endereço sem prefixo e não escolheu idioma vai para o idioma do navegador. Robô de busca não é redirecionado: fica no endereço que pediu.
 - Cada página traz `canonical` para si mesma e `hreflang` para as três versões, com `x-default` na versão em português. O `sitemap.xml` repete as mesmas versões.
@@ -24,7 +25,7 @@ Como o site aparece em busca, o que o build garante e como medir.
 | `<chave>.txt` | prova de domínio do IndexNow |
 | `llms.txt`, `llms-full.txt` | texto para assistentes de IA |
 
-`seo-check` reprova o build quando uma página perde título, descrição, canonical, `hreflang` recíproco, `lang` certo no `<html>`, `og:image`, JSON-LD válido ou entrada no sitemap. Título com travessão também reprova. Descrição fora de 50 a 200 caracteres só gera aviso.
+`seo-check` reprova o build quando uma página perde título, descrição, canonical, `hreflang` recíproco, `lang` certo no `<html>`, `og:image`, JSON-LD válido ou entrada no sitemap. Título com travessão também reprova, e também reprova a página cuja trilha (a visível e a `BreadcrumbList`) não repete o endereço, cujo último nível não casa com o slug ou cujo `<h1>` é outro nome (`scripts/site-trail-check.mjs`). No `_redirects`, cada 301 vai direto ao destino final; regra com `:splat` só na forma `A/* B/:splat`, depois das linhas fixas e sem nenhum `B/x` que redirecione de novo (`scripts/redirect-rules.mjs`). Descrição fora de 50 a 200 caracteres só gera aviso.
 
 ## Depois de publicar
 
