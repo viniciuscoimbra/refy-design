@@ -57,13 +57,14 @@ try {
             "theme <name> <primary-hex> [--radius sharp|default|round] [--density compact|default|comfortable]  (same as refy_theme_generate: the whole theme, light and dark, checked for contrast; save the JSON and pass it to ThemeProvider. Leave out --radius and --density unless the request names the corner shape or the density)",
             "init [--from <tgz>] [--entry <file>] [--dry-run] [--offline]",
             "contribute <Nome> [--refy <repo>]  (refy-extensions/<Nome> → refy-contrib/<Nome>, sem PR nem push)",
+            "audit <url | folder> [--exclude path] [--include-generated]  (same as refy_audit: conformance grade from the published criteria; a url reads the served page, a folder must be inside the current directory)",
             "inspect [files-or-dirs...]",
             "check [--theme <file>] [files-or-dirs...]  (default: include from refy-agent.config.json; theme.json, src/tema.json or src/theme.json when --theme is absent)",
           ],
           prerequisite:
             "inspect/check require TypeScript in the consumer; catalog/component require only Node.",
           writes: "only init, which shows a diff for every existing file it changes",
-          network: "only init, through npm install (prefer-offline; --offline forbids it)",
+          network: "init, through npm install (prefer-offline; --offline forbids it); audit and translate with a url read that public page",
         },
         null,
         2,
@@ -175,6 +176,22 @@ try {
     const reply = await handle({ method: "tools/call", params: { name: command === "translate" ? "refy_translate" : "refy_template", arguments: input } });
     if (reply.isError) throw Error(JSON.parse(reply.content[0].text).error);
     console.log(JSON.stringify(reply.structuredContent, null, 2));
+  } else if (command === "audit") {
+    const exclude = [];
+    let includeGenerated = false;
+    const rest = [];
+    for (let i = 0; i < args.length; i++) {
+      if (args[i] === "--exclude") { if (!args[i + 1]) throw Error("--exclude requires a path inside the project."); exclude.push(args[++i]); }
+      else if (args[i] === "--include-generated") includeGenerated = true;
+      else rest.push(args[i]);
+    }
+    if (rest.length !== 1) throw Error("audit requires one url or folder: refy audit https://example.com or refy audit src [--exclude path] [--include-generated]");
+    const { handle } = await import("./mcp-server.mjs");
+    const input = /^https?:\/\//i.test(rest[0]) ? { url: rest[0] } : { folder: rest[0], exclude, includeGenerated };
+    // O CLI audita a partir da pasta onde roda, mesmo com REFY_MCP_PROJECT apontando para outra.
+    const reply = await handle({ method: "tools/call", params: { name: "refy_audit", arguments: input } }, { remote: false, root: process.cwd() });
+    if (reply.isError) throw Error(JSON.parse(reply.content[0].text).error);
+    console.log(JSON.stringify(reply.structuredContent, null, 2));
   } else if (command === "component") {
     if (args.length !== 1)
       throw Error("component requires one family id, public name or documented API member.");
@@ -222,7 +239,7 @@ try {
     if (command === "check" && !report.passed) process.exitCode = 1;
   } else
     throw Error(
-      "Usage: refy collections [id-or-query] | catalog [query] | search <need> | component <name> | init [--from <tgz>] | inspect [files...] | check [files...]",
+      "Usage: refy collections [id-or-query] | catalog [query] | search <need> | component <name> | audit <url | folder> | init [--from <tgz>] | inspect [files...] | check [files...]",
     );
 } catch (error) {
   console.error(JSON.stringify({ error: error.message }));

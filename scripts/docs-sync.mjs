@@ -179,9 +179,9 @@ export const MUST_BE_SURFACE = [
 // Varredura
 
 const WORDS = {
-  um: 1, uma: 1, dois: 2, duas: 2, três: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10,
-  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
-  uno: 1, dos: 2, tres: 3, cuatro: 4, cinco_es: 5, siete: 7, ocho: 8, nueve: 9, diez: 10,
+  um: 1, uma: 1, dois: 2, duas: 2, três: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12,
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+  uno: 1, dos: 2, tres: 3, cuatro: 4, cinco_es: 5, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12,
 };
 const WORD_ALT = Object.keys(WORDS).filter(w => !w.includes('_')).join('|');
 const NUM = `(\\d{1,4}|${WORD_ALT})`;
@@ -689,6 +689,15 @@ export function coverageProblems(root, map, surfaces, ctx, env = process.env) {
     if (!tags.length) return [...problems, 'sem tags aprovado/v* no checkout: busque as tags (git fetch --tags) para saber qual versão ainda não saiu'];
   }
   const sections = changelogSections(readText(root, 'CHANGELOG.md'));
+  if (tags.length) {
+    // Checkout com tags velhas contava versão publicada como pendente e reprovava itens antigos
+    // (20 divergências falsas em 31/12, com tags só até a 1.43.0). Versão do CHANGELOG abaixo da do
+    // package.json sem tag local é tag que falta buscar, não item a cobrir.
+    const version = readJson(root, 'package.json').version;
+    const have = new Set(tags.map(t => t.replace(/^aprovado\/v/, '')));
+    const missing = sections.map(s => s.version).filter(v => /^\d+\.\d+\.\d+$/.test(v) && newer(version, v) && !have.has(v));
+    if (missing.length) return [...problems, `tags aprovado/v* desatualizadas no checkout (falta ${missing.slice(0, 3).join(', ')}${missing.length > 3 ? '…' : ''}): git fetch origin 'refs/tags/aprovado/*:refs/tags/aprovado/*'`];
+  }
   const pending = pendingVersions(sections, tags, env.DOCS_SYNC_RELEASE || null);
   const files = trackedFiles(root);
   const readSurface = id => surfaceFiles(root, surfaces.find(s => s.id === id), files).filter(f => TEXT_FILE.test(f)).map(f => readText(root, f)).join('\n');

@@ -4,6 +4,19 @@
 
 Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.52.0] - 2026-12-31
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.
+
+### Adicionado
+
+- `refy_audit`, nos servidores MCP local e remoto, e `refy audit`, no CLI, dão nota a quanto um site ou projeto segue o refy pelos critérios publicados: uso de tokens de cor, fonte, raio e sombra, famílias do refy contra controles crus (na pasta do projeto) e checagens estáticas de acessibilidade. Na pasta, folha, bloco `<style>` ou regra igual conta uma vez, e saída de build, código de terceiros e páginas geradas ficam fora, listadas com o motivo (`--exclude` e `--include-generated` ajustam isso). Cada critério traz conformes e total. O que não dá para medir sai como não medido, e site sem o contrato de tokens do refy fica sem nota. Pesos e limiares ficam em `tools/refy-agent/audit-criteria.json` e na página Auditoria de conformidade das Docs, que também mostra o selo de cada relatório guardado no repositório. Proposto por iosbilario ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
+- O sitemap lista a imagem de compartilhar de cada página, para o Google Imagens poder achá-la. Até a 1.51.0, as imagens só estavam nas tags de compartilhar, que a busca de imagens não lê.
+
+### Alterado
+
+- Feito com refy, nas Docs, lista os sites públicos que creditam o refy, a partir de `site/showcase.json`, com a nota da auditoria de cada um quando o repositório tem o relatório. O Observatório de Taxas é o primeiro site depois do refy.design ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
+
 ## [1.51.0] - 2026-12-31
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.

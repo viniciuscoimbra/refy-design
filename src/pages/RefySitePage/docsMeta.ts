@@ -14,7 +14,7 @@ import type { PatternTopic } from "./SitePatternsMeta";
 
 export type DocGroup = "start" | "base" | "pattern" | "guide" | "use" | "ref" | "ai";
 export type BaseTopic = "primeiros-passos" | "instalacao" | "tema-por-arquivo" | "sem-bundler" | "icones" | "compatibilidade" | "versoes" | "a2ui" | "movimento";
-export type GuideTopic = "quando-usar" | "como-funciona" | "tela-de-entrada" | "tema-da-marca" | "nextjs" | "expo" | "feito-com-refy";
+export type GuideTopic = "quando-usar" | "como-funciona" | "tela-de-entrada" | "tema-da-marca" | "nextjs" | "expo" | "feito-com-refy" | "auditoria-de-conformidade";
 export type DocTopic = BaseTopic | GuideTopic | FoundationTopic | PatternTopic;
 export interface DocHead {
   label: string;
@@ -57,7 +57,8 @@ const heads: Record<Locale, Record<OwnTopic, DocHead>> = {
     "tema-da-marca": { label: "Tema da marca", group: "guide", description: "Três caminhos para a sua marca virar um arquivo de tema: pedir ao agente, copiar de um site ou montar no Playground." },
     "nextjs": { label: "Next.js", group: "guide", description: "O refy num app Next.js com App Router: estilos no layout, ThemeProvider envolvendo a árvore e componentes renderizando no servidor." },
     "expo": { label: "Expo", group: "guide", description: "O refy num app Expo: instalar, envolver o app no RefyProvider, usar o tema da web e montar a primeira tela." },
-    "feito-com-refy": { label: "Feito com refy", group: "ref", description: "Produtos e sites que usam o refy, e como pôr o seu na lista." },
+    "feito-com-refy": { label: "Feito com refy", group: "ref", description: "Sites públicos que usam o refy e o creditam, com a nota da auditoria de conformidade quando existe." },
+    "auditoria-de-conformidade": { label: "Auditoria de conformidade", group: "ref", description: "Como o refy dá nota a um site ou projeto: o que mede, como mede, quando não dá nota e como pôr o selo." },
     "primeiros-passos": { label: "Primeiros passos", group: "start", description: "Do projeto vazio à primeira tela com o refy: cole um prompt no seu agente de código ou siga quatro passos." },
     "instalacao": { label: "Instalação", group: "start", description: installDescription.pt },
     "tema-por-arquivo": { label: "Tema por arquivo", group: "use", description: "Um JSON define cor, fonte, raio e densidade. Troque o arquivo e a interface toda muda." },
@@ -73,7 +74,8 @@ const heads: Record<Locale, Record<OwnTopic, DocHead>> = {
     "tema-da-marca": { label: "Brand theme", group: "guide", description: "Three ways to turn your brand into a theme file: ask the agent, copy it from a website or build it in the Playground." },
     "nextjs": { label: "Next.js", group: "guide", description: "refy in a Next.js App Router app: styles in the layout, ThemeProvider around the tree and components rendering on the server." },
     "expo": { label: "Expo", group: "guide", description: "refy in an Expo app: install, wrap the app in RefyProvider, use the web theme and build the first screen." },
-    "feito-com-refy": { label: "Built with refy", group: "ref", description: "Products and sites that use refy, and how to add yours to the list." },
+    "feito-com-refy": { label: "Built with refy", group: "ref", description: "Public sites that use refy and credit it, with the conformance audit grade when there is one." },
+    "auditoria-de-conformidade": { label: "Conformance audit", group: "ref", description: "How refy grades a site or project: what it measures, how, when there is no grade, and how to add the badge." },
     "primeiros-passos": { label: "Getting started", group: "start", description: "From an empty project to your first refy screen: paste one prompt into your coding agent or follow four steps." },
     "instalacao": { label: "Installation", group: "start", description: installDescription.en },
     "tema-por-arquivo": { label: "Theming", group: "use", description: "One JSON sets color, font, radius and density. Swap the file and the whole interface changes." },
@@ -89,7 +91,8 @@ const heads: Record<Locale, Record<OwnTopic, DocHead>> = {
     "tema-da-marca": { label: "Tema de marca", group: "guide", description: "Tres caminos para que tu marca sea un archivo de tema: pedírselo al agente, copiarlo de un sitio o armarlo en el Playground." },
     "nextjs": { label: "Next.js", group: "guide", description: "refy en una app Next.js con App Router: estilos en el layout, ThemeProvider envolviendo el árbol y componentes que renderizan en el servidor." },
     "expo": { label: "Expo", group: "guide", description: "refy en una app Expo: instalar, envolver la app en RefyProvider, usar el tema de la web y armar la primera pantalla." },
-    "feito-com-refy": { label: "Hecho con refy", group: "ref", description: "Productos y sitios que usan refy, y cómo agregar el tuyo a la lista." },
+    "feito-com-refy": { label: "Hecho con refy", group: "ref", description: "Sitios públicos que usan refy y lo acreditan, con la nota de la auditoría de conformidad cuando existe." },
+    "auditoria-de-conformidade": { label: "Auditoría de conformidad", group: "ref", description: "Cómo refy le pone nota a un sitio o proyecto: qué mide, cómo, cuándo no hay nota y cómo poner el sello." },
     "primeiros-passos": { label: "Primeros pasos", group: "start", description: "Del proyecto vacío a la primera pantalla con refy: pega un prompt en tu agente de código o sigue cuatro pasos." },
     "instalacao": { label: "Instalación", group: "start", description: installDescription.es },
     "tema-por-arquivo": { label: "Tema por archivo", group: "use", description: "Un JSON define color, fuente, radio y densidad. Cambia el archivo y cambia toda la interfaz." },
@@ -107,7 +110,7 @@ export const docTopics: DocTopic[] = [
   "formularios", "carregamento", "avisos", "dados",
   "tela-de-entrada", "tema-da-marca", "nextjs", "expo",
   "tema-por-arquivo", "sem-bundler", "icones",
-  "compatibilidade", "versoes", "feito-com-refy",
+  "compatibilidade", "versoes", "feito-com-refy", "auditoria-de-conformidade",
   "a2ui",
 ];
 

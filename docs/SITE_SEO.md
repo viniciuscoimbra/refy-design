@@ -18,14 +18,14 @@ Como o site aparece em busca, o que o build garante e como medir.
 | Arquivo | Para quê |
 |---|---|
 | uma `.html` por rota e idioma | título, descrição, canonical, hreflang, Open Graph, JSON-LD e o texto da página para robô que não roda JS |
-| `sitemap.xml` | todas as páginas, com as versões de idioma |
+| `sitemap.xml` | todas as páginas, com as versões de idioma e a imagem de compartilhar de cada uma (sitemap de imagens, para o Google Imagens) |
 | `robots.txt` | libera tudo menos `/block-preview.html` e aponta o sitemap |
 | `og.png` | imagem de compartilhamento (gerada por `scripts/site-og-image.mjs`) |
 | `_headers` | cache de um ano para `/assets/*`, que muda de nome a cada build |
 | `<chave>.txt` | prova de domínio do IndexNow |
 | `llms.txt`, `llms-full.txt` | texto para assistentes de IA |
 
-`seo-check` reprova o build quando uma página perde título, descrição, canonical, `hreflang` recíproco, `lang` certo no `<html>`, `og:image`, JSON-LD válido ou entrada no sitemap. Título com travessão também reprova, e também reprova a página cuja trilha (a visível e a `BreadcrumbList`) não repete o endereço, cujo último nível não casa com o slug ou cujo `<h1>` é outro nome (`scripts/site-trail-check.mjs`). No `_redirects`, cada 301 vai direto ao destino final; regra com `:splat` só na forma `A/* B/:splat`, depois das linhas fixas e sem nenhum `B/x` que redirecione de novo (`scripts/redirect-rules.mjs`). Descrição fora de 50 a 200 caracteres só gera aviso.
+`seo-check` reprova o build quando uma página perde título, descrição, canonical, `hreflang` recíproco, `lang` certo no `<html>`, `og:image`, JSON-LD válido ou entrada no sitemap, e também quando a imagem do sitemap falta, não existe no build ou difere do `og:image` da página. Título com travessão também reprova, e também reprova a página cuja trilha (a visível e a `BreadcrumbList`) não repete o endereço, cujo último nível não casa com o slug ou cujo `<h1>` é outro nome (`scripts/site-trail-check.mjs`). No `_redirects`, cada 301 vai direto ao destino final; regra com `:splat` só na forma `A/* B/:splat`, depois das linhas fixas e sem nenhum `B/x` que redirecione de novo (`scripts/redirect-rules.mjs`). Descrição fora de 50 a 200 caracteres só gera aviso.
 
 ## Depois de publicar
 

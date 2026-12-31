@@ -34,7 +34,7 @@ export const manifest = (tools) => ({
   display_name: "Refy",
   version: pkg.version,
   description: "Telas com o design system Refy: acha o componente pela necessidade, confere o código contra a API real e gera tema claro e escuro, inclusive a partir de um site.",
-  long_description: "Servidor MCP do pacote @refy-design/web. Busca de componente em português, inglês e espanhol, leitura da API, conferência do código da tela, geração e conferência de tema com contraste AA, e tema a partir das cores, fontes e raios de um site. Não escreve no projeto e não chama IA; só refy_theme_extract com url fala com a rede.",
+  long_description: "Servidor MCP do pacote @refy-design/web. Busca de componente em português, inglês e espanhol, leitura da API, conferência do código da tela, geração e conferência de tema com contraste AA, tema a partir das cores, fontes e raios de um site e nota de conformidade com o refy. Não escreve no projeto e não chama IA; só refy_theme_extract, refy_translate e refy_audit com url falam com a rede.",
   author: { name: "Vinícius Coimbra", url: "https://github.com/viniciuscoimbra" },
   homepage: "https://refy.design",
   documentation: "https://refy.design/para-ias/mcp",

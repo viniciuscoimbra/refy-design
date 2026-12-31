@@ -30,6 +30,8 @@ export function parseHtml(html) {
   const stack = [root];
   const top = () => stack[stack.length - 1];
   const source = String(html ?? "");
+  // Minúsculas uma vez só: refazer a cada <svg> ou <script> custava 18 ms numa página de 157 KB.
+  const lower = source.toLowerCase();
   const token = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<![^>]*>|<\/\s*([a-zA-Z][\w:-]*)\s*>|<([a-zA-Z][\w:-]*)((?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>/g;
   let last = 0, match;
   while ((match = token.exec(source))) {
@@ -49,7 +51,7 @@ export function parseHtml(html) {
     const tag = opening.toLowerCase();
     if (SKIP.has(tag)) {
       // Conteúdo cru: pula até o fechamento, sem montar filhos.
-      const end = source.toLowerCase().indexOf(`</${tag}`, last);
+      const end = lower.indexOf(`</${tag}`, last);
       const node = { tag, attrs: attributes(rawAttrs), children: [], parent: top() };
       top().children.push(node);
       if (!selfClose && end >= 0) {

@@ -28,6 +28,7 @@ const walk = (dir, keep) => {
 walk(join(root, "ai"), (name) => /\.(json|md)$/.test(name));
 walk(join(root, "dist"), (name) => name.endsWith(".d.ts"));
 add(join(root, "src/tokens/foundations.tokens.json"));
+add(join(root, "tools/refy-agent/audit-criteria.json"));
 add(join(root, "package.json"));
 
 // Versão anterior publicada no npm, em /pkg/mcp-versions/<versão>/, para refy_* com version (MCP-06).

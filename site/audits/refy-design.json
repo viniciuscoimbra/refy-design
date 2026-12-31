@@ -1,0 +1,155 @@
+{
+  "package": "@refy-design/web",
+  "packageVersion": "1.52.0",
+  "sourceSha256": "16c927d2cef32e870f09712a06161d5c6dbd61de39c6c6f3ec94ec347d0ef61a",
+  "tool": "refy_audit",
+  "methodVersion": "1",
+  "target": {
+    "kind": "url",
+    "url": "https://refy.design/",
+    "reading": "served-html"
+  },
+  "contract": {
+    "found": true,
+    "defined": 241,
+    "expected": 241,
+    "share": 100
+  },
+  "grade": {
+    "score": 96.2,
+    "letter": "A",
+    "coverage": {
+      "measured": 2,
+      "total": 3
+    }
+  },
+  "criteria": {
+    "tokens": {
+      "id": "tokens",
+      "conforming": 238,
+      "total": 255,
+      "breakdown": {
+        "refy": 220,
+        "alias": 14,
+        "neutral": 4,
+        "ownVariable": 4,
+        "literal": 13
+      },
+      "examples": [
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: color: var(--chart-septenary)",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: background: color-mix(in srgb,var(--chart-septenary) 14%,var(--surface))",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: box-shadow: 0 24px 60px -32px #00000059",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: border-radius: 3px",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: box-shadow: 0 0 0 1px #0000001f",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: background: var(--chart-primary)",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: background: var(--chart-secondary)",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: background: var(--chart-tertiary)",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: background: var(--chart-quaternary)",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: background: var(--chart-quinary)",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: background: var(--chart-senary)",
+        "https://refy.design/assets/localeChunks-Bt63AIG5.css: background: var(--chart-septenary)"
+      ],
+      "ownVariables": [
+        {
+          "name": "--card-sm-title-size",
+          "uses": 1
+        },
+        {
+          "name": "--text-lg",
+          "uses": 1
+        },
+        {
+          "name": "--surface-1",
+          "uses": 1
+        },
+        {
+          "name": "--shadow-md",
+          "uses": 1
+        }
+      ],
+      "measured": true,
+      "score": 93.3,
+      "threshold": 90,
+      "meets": true
+    },
+    "families": {
+      "id": "families",
+      "measured": false,
+      "reason": "Not measured from a URL: a refy component and a raw control produce the same published HTML, and refy families leave no stable marker. Run refy_audit on the project folder to measure it."
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "checks": {
+        "lang": {
+          "ok": 1,
+          "applicable": 1
+        },
+        "title": {
+          "ok": 1,
+          "applicable": 1
+        },
+        "image-alt": {
+          "ok": 0,
+          "applicable": 0
+        },
+        "field-name": {
+          "ok": 0,
+          "applicable": 0
+        },
+        "button-name": {
+          "ok": 0,
+          "applicable": 0
+        },
+        "link-name": {
+          "ok": 321,
+          "applicable": 321
+        },
+        "zoom": {
+          "ok": 1,
+          "applicable": 1
+        },
+        "unique-id": {
+          "ok": 1,
+          "applicable": 1
+        }
+      },
+      "notMeasured": [
+        "contrast"
+      ],
+      "measured": true,
+      "score": 100,
+      "threshold": 90,
+      "meets": true
+    }
+  },
+  "sources": {
+    "html": {
+      "url": "https://refy.design/",
+      "sha256": "26acbe1898015b12ce7f4c9ada53a18a7582b94f49a23fa8b44f3a190b1b016d"
+    },
+    "stylesheets": [
+      {
+        "url": "https://refy.design/assets/localeChunks-Bt63AIG5.css",
+        "sha256": "ec7833c864f148243cfaad45f624554caf720d7da7b65707224abd454b67c396"
+      },
+      {
+        "url": "https://refy.design/assets/global-B7QN2fZU.css",
+        "sha256": "3b32272871fa6f7021d2d6a2e28d9d001db0332c9819b1aae6dff5a9f0485edb"
+      },
+      {
+        "url": "https://refy.design/assets/main-4A4qGXW9.css",
+        "sha256": "c09fa3ab317e97c43da63694ac9dc6f06ee70c57a2f4bd78ce9a213d98e3457f"
+      }
+    ],
+    "failed": [],
+    "skipped": 0,
+    "omitted": []
+  },
+  "reproduce": "npx -p @refy-design/web@1.52.0 refy audit https://refy.design/",
+  "date": "2026-12-31",
+  "measuredWith": {
+    "package": "@refy-design/web",
+    "version": "1.52.0"
+  },
+  "criteriaPage": "https://refy.design/docs/auditoria-de-conformidade"
+}

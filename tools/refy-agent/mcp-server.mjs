@@ -16,6 +16,7 @@ import { inspectFiles, localFile } from "./check.mjs";
 import { typeCheck } from "./typecheck.mjs";
 import { comparePng, decodePng, encodePng } from "./compare.mjs";
 import { SITE_PROBE, fetchSite, guardedPage, launchGuarded, observeCss, observeHtml, probeWithBrowser, resolvePublic, themeFromObservations } from "./theme-extract.mjs";
+import { auditFolder, auditSite, shellArg } from "./audit.mjs";
 import { READING_SCHEMA, mergeReadings, readingRequest, translateDescription, translateHtml } from "./translate.mjs";
 import { PARTS_APP_HTML, PARTS_APP_MIME, PARTS_APP_URI, partsMarkdown, partsOf } from "./screen-parts.mjs";
 // As regras de toda tela iam no fim da ficha, depois de exemplos e tokens (linha 354 de 361 no Chip): quem
@@ -561,6 +562,43 @@ const TOOLS = [
     run: extractTheme,
   },
   {
+    name: "refy_audit",
+    title: "Audit conformance with refy",
+    description:
+      "Audits how closely a website or project follows refy and returns a conformance grade built only from published criteria: theme token use for color, font, radius and shadow; refy component families versus raw controls; and static accessibility checks. Use it when someone asks whether a site or repository conforms to refy, or wants the grade behind a refy audit badge. To check one screen's code while writing it, use refy_validate instead. Takes url (a public address; the served HTML and its stylesheets are read) or folder (a path inside the project; .css, .html, .jsx and .tsx files are read, node_modules, build output folders and generated pages are skipped, and each identical stylesheet or style block counts once). Read-only: it fetches or reads and writes nothing. Returns each criterion with conforming and total counts, the grade with how many criteria were measured, and hashes of what was read. Anything it cannot measure is reported as not measured, and a site without the refy token contract gets no grade.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", description: "Public address of the page to audit, http or https." },
+        folder: { type: "string", description: "Folder inside the project to audit, relative to the project root, such as src or a dot for all of it." },
+        exclude: { type: "array", items: { type: "string" }, description: "Paths inside the project to leave out of a folder audit, such as a draft folder; the exclude list in refy-agent.config.json also applies." },
+        includeGenerated: { type: "boolean", default: false, description: "Also read pages from a site generator (HTML with a generator meta tag), which a folder audit skips by default." },
+      },
+    },
+    run: async ({ url, folder, exclude = [], includeGenerated = false }, mode = LOCAL) => {
+      let report;
+      if (typeof url === "string" && url) {
+        const site = await (mode.fetchSite ?? fetchSite)(url);
+        // O Worker tem 10 ms de CPU por pedido: 6 ms medidos em 278 KB, 12 ms em 1,4 MB (30/12/2026).
+        const bytes = (text) => new TextEncoder().encode(text).length;
+        const size = bytes(site.html) + site.css.reduce((n, c) => n + bytes(c), 0);
+        if (mode.remote && size > REMOTE_AUDIT_LIMIT) throw Error(`The page and its stylesheets have ${Math.round(size / 1024)} KB, above the ${REMOTE_AUDIT_LIMIT / 1024} KB the remote server audits. Run it locally: npx -p ${catalog.package} refy audit ${shellArg(url)}`);
+        report = await auditSite(site);
+      }
+      else if (typeof folder === "string" && folder && !mode.remote) report = await auditFolder(mode.root ?? projectRoot(), folder, { exclude: Array.isArray(exclude) ? exclude : [], includeGenerated: includeGenerated === true });
+      else throw Error(mode.remote ? "Pass url: the public address of the page to audit." : "Pass url (a public page) or folder (a folder inside the project).");
+      const target = report.target.kind === "url" ? report.target.url : report.target.path;
+      return {
+        ...header,
+        ...report,
+        date: new Date().toISOString().slice(0, 10),
+        measuredWith: { package: catalog.package, version: catalog.packageVersion },
+        reproduce: report.reproduce.replace(`npx -p ${catalog.package} `, `npx -p ${catalog.package}@${catalog.packageVersion} `),
+        criteriaPage: "https://refy.design/docs/auditoria-de-conformidade",
+      };
+    },
+  },
+  {
     name: "refy_compare",
     title: "Compare a screen with the original",
     description:
@@ -609,9 +647,9 @@ const TOOLS = [
 
 // Nenhuma ferramenta muda estado de quem chama: leem o pacote e o que vem na chamada. Sem a
 // anotação, o protocolo manda o cliente presumir escrita destrutiva e pedir aprovação a cada uso.
-// refy_theme_extract lê um site público (mundo aberto); refy_compare grava só na pasta temporária.
+// refy_theme_extract, refy_translate e refy_audit leem um site público (mundo aberto); refy_compare grava só na pasta temporária.
 for (const tool of TOOLS)
-  tool.annotations = { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: tool.name === "refy_theme_extract" || tool.name === "refy_translate" };
+  tool.annotations = { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: ["refy_theme_extract", "refy_translate", "refy_audit"].includes(tool.name) };
 
 // Só o remoto confere o npm (o local não tem rede e serve o pacote instalado, que é instalável).
 async function withPublished(result, mode) {
@@ -638,8 +676,9 @@ const RESOURCES = [
 ];
 const componentUri = /^refy:\/\/component\/([\w-]+)$/;
 
+const REMOTE_AUDIT_LIMIT = 600 * 1024;
 const SERVER_INSTRUCTIONS =
-  "refy is a design system for web and React Native. To build a screen: refy_search with the need, refy_component for the chosen family, write the code, then refy_validate on the result. For a whole page or an existing site: refy_translate first (region by region: template, family, composition or gap), then refy_template for the screen it points to. For the visual identity: refy_theme_generate and refy_theme_validate; to start from a website, refy_theme_extract. Color, font and radius come from the theme, never from loose CSS.";
+  "refy is a design system for web and React Native. To build a screen: refy_search with the need, refy_component for the chosen family, write the code, then refy_validate on the result. For a whole page or an existing site: refy_translate first (region by region: template, family, composition or gap), then refy_template for the screen it points to. For the visual identity: refy_theme_generate and refy_theme_validate; to start from a website, refy_theme_extract. To grade how closely a site or project follows refy, refy_audit. Color, font and radius come from the theme, never from loose CSS.";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // Ferramenta no remoto: sem as que dependem do computador de quem usa, e sem o campo files.
@@ -654,6 +693,10 @@ function toolsFor(mode) {
     if (t.name === "refy_theme_extract") {
       const { browser, ...properties } = t.inputSchema.properties;
       return { ...t, description: t.description.replace("Takes url (read with the project's Playwright when available, otherwise from the served HTML and CSS)", "Takes url (read from the served HTML and CSS)"), inputSchema: { ...t.inputSchema, properties } };
+    }
+    if (t.name === "refy_audit") {
+      const { folder, exclude, includeGenerated, ...properties } = t.inputSchema.properties;
+      return { ...t, description: t.description.replace(" or folder (a path inside the project; .css, .html, .jsx and .tsx files are read, node_modules, build output folders and generated pages are skipped, and each identical stylesheet or style block counts once)", "; to audit project files, use the local server").replace("Read-only: it fetches or reads and writes nothing.", "Read-only: it fetches the page and writes nothing."), inputSchema: { ...t.inputSchema, properties } };
     }
     return t;
   });

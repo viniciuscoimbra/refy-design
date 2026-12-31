@@ -2,14 +2,13 @@ import { CodeBlock, NavCard } from "../../index";
 import styles from "./RefySitePage.module.css";
 import type { Locale } from "./i18n";
 import type { DocBody, GuideTopic } from "./docsMeta";
+import { builtWithPage, conformancePage } from "./SiteConformance";
 
 // Páginas das Docs que guiam quem chega: quando usar, como funciona, guias por tarefa e quem usa.
 // Cada trecho de código daqui foi conferido com o tsc contra os componentes (web e mobile) antes de
 // entrar; prop renomeada no pacote quebra o guia em silêncio, então quem muda prop confere aqui.
 
 export type { GuideTopic } from "./docsMeta";
-
-const repo = "https://github.com/viniciuscoimbra/refy-design";
 
 interface SignInText { title: string; description: string; email: string; password: string; keep: string; submit: string; error: string }
 const signInText: Record<Locale, SignInText> = {
@@ -367,30 +366,9 @@ function expoPage(locale: Locale): DocBody {
   };
 }
 
-function builtWithPage(locale: Locale): DocBody {
-  const text = {
-    pt: { s: [["lista", "Quem usa"], ["adicionar", "Adicione o seu"]] as Array<[string, string]>,
-      site: <><strong>refy.design.</strong> Este site: cada página, o Playground, as fichas e os templates são montados com o <code>@refy-design/web</code> e o tema por arquivo. O seletor no topo da home troca o arquivo de tema ao vivo.</>,
-      add: <>Usa o refy em algo público? Abra um pull request que acrescente uma linha ao <a href={`${repo}/blob/main/ADOPTERS.md`}>ADOPTERS.md</a>, com o link do produto. Só entra organização em nome da qual você pode falar.</> },
-    en: { s: [["lista", "Who uses it"], ["adicionar", "Add yours"]] as Array<[string, string]>,
-      site: <><strong>refy.design.</strong> This site: every page, the Playground, the component pages and the templates are built with <code>@refy-design/web</code> and the theme file. The switcher at the top of the home page swaps the theme file live.</>,
-      add: <>Using refy in something public? Open a pull request that adds one row to <a href={`${repo}/blob/main/ADOPTERS.md`}>ADOPTERS.md</a>, with a link to the product. Only add an organization you can speak for.</> },
-    es: { s: [["lista", "Quién lo usa"], ["adicionar", "Agrega el tuyo"]] as Array<[string, string]>,
-      site: <><strong>refy.design.</strong> Este sitio: cada página, el Playground, las fichas y las plantillas están hechas con <code>@refy-design/web</code> y el tema por archivo. El selector arriba en la portada cambia el archivo de tema en vivo.</>,
-      add: <>¿Usas refy en algo público? Abre un pull request que agregue una fila a <a href={`${repo}/blob/main/ADOPTERS.md`}>ADOPTERS.md</a>, con el enlace del producto. Solo entra una organización en cuyo nombre puedes hablar.</> },
-  }[locale];
-  return {
-    sections: text.s,
-    body: (<>
-      <section id="lista"><h2>{text.s[0][1]}</h2><p>{text.site}</p></section>
-      <section id="adicionar"><h2>{text.s[1][1]}</h2><p>{text.add}</p></section>
-    </>),
-  };
-}
-
 export const guidePages: Record<Locale, Record<GuideTopic, DocBody>> = Object.fromEntries(
   (["pt", "en", "es"] as const).map((locale) => [locale, {
     "quando-usar": whenPage(locale), "como-funciona": howPage(locale), "tela-de-entrada": signInPage(locale),
-    "tema-da-marca": brandPage(locale), nextjs: nextPage(locale), expo: expoPage(locale), "feito-com-refy": builtWithPage(locale),
+    "tema-da-marca": brandPage(locale), nextjs: nextPage(locale), expo: expoPage(locale), "feito-com-refy": builtWithPage(locale), "auditoria-de-conformidade": conformancePage(locale),
   }]),
 ) as Record<Locale, Record<GuideTopic, DocBody>>;

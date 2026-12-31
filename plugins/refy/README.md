@@ -31,7 +31,7 @@ Para conferir arquivos do projeto com o TypeScript instalado e comparar capturas
 
 ## O que o servidor remoto faz e o que envia
 
-Responde com o catálogo, a API e os tokens do pacote `@refy-design/web`. Não lê arquivo da sua máquina: `refy_validate` recebe o código no pedido. Só busca na rede em `refy_theme_extract` com `url`: a página indicada e as folhas de estilo que ela carrega (até 12, inclusive de outros domínios), e recusa endereço interno (localhost, rede privada). Consulta o registro do npm para saber a versão mais nova do pacote. Não guarda pedido nem resposta.
+Responde com o catálogo, a API e os tokens do pacote `@refy-design/web`. Não lê arquivo da sua máquina: `refy_validate` recebe o código no pedido. Só busca na rede em `refy_theme_extract`, `refy_translate` e `refy_audit` com `url`: a página indicada e as folhas de estilo que ela carrega (até 12, inclusive de outros domínios), e recusa endereço interno (localhost, rede privada). Consulta o registro do npm para saber a versão mais nova do pacote. Não guarda pedido nem resposta.
 
 Os atalhos são texto em Markdown. Não há hook, script nem binário no plugin.
 

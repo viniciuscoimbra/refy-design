@@ -1,0 +1,155 @@
+{
+  "package": "@refy-design/web",
+  "packageVersion": "1.52.0",
+  "sourceSha256": "16c927d2cef32e870f09712a06161d5c6dbd61de39c6c6f3ec94ec347d0ef61a",
+  "tool": "refy_audit",
+  "methodVersion": "1",
+  "target": {
+    "kind": "url",
+    "url": "https://observatoriodetaxas.tec.br/",
+    "reading": "served-html"
+  },
+  "contract": {
+    "found": true,
+    "defined": 241,
+    "expected": 241,
+    "share": 100
+  },
+  "grade": {
+    "score": 73.6,
+    "letter": "C",
+    "coverage": {
+      "measured": 2,
+      "total": 3
+    }
+  },
+  "criteria": {
+    "tokens": {
+      "id": "tokens",
+      "conforming": 325,
+      "total": 604,
+      "breakdown": {
+        "refy": 264,
+        "alias": 12,
+        "neutral": 49,
+        "ownVariable": 8,
+        "literal": 271
+      },
+      "examples": [
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: background: color-mix(in srgb, var(--nav-fundo) 82%, transparent)",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: border: 1px solid var(--nav-linha)",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nav-texto-ativo) 14%,",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: font-family: \"Source Sans 3\", \"Archivo\", system-ui, -apple-system, \"Segoe",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: background: var(--nav-fundo)",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: background: var(--nav-fundo)",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: font-family: \"IBM Plex Serif\", Georgia, serif",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: color: var(--nav-texto-ativo)",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: border-radius: 9px",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: color: var(--nav-texto)",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: color: var(--nav-texto-ativo)",
+        "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03: background: color-mix(in srgb, var(--nav-texto-ativo) 8%, transparent)"
+      ],
+      "ownVariables": [
+        {
+          "name": "--serif",
+          "uses": 7
+        },
+        {
+          "name": "--card-radius",
+          "uses": 1
+        }
+      ],
+      "measured": true,
+      "score": 53.8,
+      "threshold": 90,
+      "meets": false
+    },
+    "families": {
+      "id": "families",
+      "measured": false,
+      "reason": "Not measured from a URL: a refy component and a raw control produce the same published HTML, and refy families leave no stable marker. Run refy_audit on the project folder to measure it."
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "checks": {
+        "lang": {
+          "ok": 1,
+          "applicable": 1
+        },
+        "title": {
+          "ok": 1,
+          "applicable": 1
+        },
+        "image-alt": {
+          "ok": 5,
+          "applicable": 5
+        },
+        "field-name": {
+          "ok": 6,
+          "applicable": 6
+        },
+        "button-name": {
+          "ok": 46,
+          "applicable": 46
+        },
+        "link-name": {
+          "ok": 220,
+          "applicable": 220
+        },
+        "zoom": {
+          "ok": 1,
+          "applicable": 1
+        },
+        "unique-id": {
+          "ok": 91,
+          "applicable": 91
+        }
+      },
+      "notMeasured": [
+        "contrast"
+      ],
+      "measured": true,
+      "score": 100,
+      "threshold": 90,
+      "meets": true
+    }
+  },
+  "sources": {
+    "html": {
+      "url": "https://observatoriodetaxas.tec.br/",
+      "sha256": "6671f46e0711b89e484af2316c915511c5c5d6c2399863d9a9dce5750c0329b0"
+    },
+    "stylesheets": [
+      {
+        "url": "https://observatoriodetaxas.tec.br/refy/tokens.css?v=ee92076019",
+        "sha256": "ee92076019f12f73223ba86e95c2f225e5ad115112f4e9ffe2e8a2a244ed8a6d"
+      },
+      {
+        "url": "https://observatoriodetaxas.tec.br/nav.css?v=49f0d92c03",
+        "sha256": "49f0d92c03f3151cc8f7f62b1ec6a390f5ab2dfc9839f26a3dcf4c047ec5b178"
+      },
+      {
+        "url": "https://observatoriodetaxas.tec.br/tema.css?v=404f9fb1f4",
+        "sha256": "404f9fb1f402e976ac35987f16eba2229f1ef1fb423ae9836768546be55b827d"
+      },
+      {
+        "url": "https://observatoriodetaxas.tec.br/acessibilidade.css?v=5e56ccba75",
+        "sha256": "5e56ccba75bdb3119eee5dcdb2dedc7777a2889d96ea62592becbc27a189b8c1"
+      },
+      {
+        "url": "https://observatoriodetaxas.tec.br/acordeao.css",
+        "sha256": "e6b718663529ead4a93bfd7100cd16fd5bb1d639186d7c0e9a57e3dc85e0affd"
+      }
+    ],
+    "failed": [],
+    "skipped": 0,
+    "omitted": []
+  },
+  "reproduce": "npx -p @refy-design/web@1.52.0 refy audit https://observatoriodetaxas.tec.br/",
+  "date": "2026-12-31",
+  "measuredWith": {
+    "package": "@refy-design/web",
+    "version": "1.52.0"
+  },
+  "criteriaPage": "https://refy.design/docs/auditoria-de-conformidade"
+}

@@ -1862,6 +1862,12 @@
 .docPagerNext {
   grid-column: 2;
 }
+/* Cartão do anterior/próximo encolhe com a coluna: com título longo ("Conformance audit") o
+   min-content da grade passava 11 px da tela em 320 px. */
+.docPager > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
 /* Blog: os artigos em coluna, um cartão por artigo, com o espaço do anterior/próximo. */
 .blogList {
   display: grid;
@@ -2397,6 +2403,37 @@
 .freshTemplates > h3 { margin: 0; }
 /* Link dentro de frase (rodapé): sublinhado, porque a cor sozinha não o separa do texto em volta. */
 .inlineLink { text-decoration: underline; text-underline-offset: 3px; }
+/* Auditoria de conformidade: nome do critério sem quebra no meio da palavra e selo com o raio do
+   próprio arquivo (a regra editorial do Prose arredonda imagem). */
+.auditTable th[scope="row"] {
+  min-width: 7.5rem;
+}
+.auditTable th[scope="col"] {
+  white-space: normal;
+}
+/* O Prose quebra palavra em qualquer letra (overflow-wrap: anywhere); na tabela isso partia "53,8%"
+   em quatro linhas em 320 px. Aqui a palavra fica inteira e a tabela rola na horizontal. */
+.auditTable th,
+.auditTable td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.auditTable table {
+  min-width: 34rem;
+}
+.docProse img.auditBadge {
+  border-radius: 0;
+}
+/* O artigo das Docs recebe foco só pelo "Ir para conteúdo"; não é controle e não leva contorno. */
+.article:focus {
+  outline: none;
+}
+/* Título das Docs com palavra mais larga que a tela de 320 px ("conformidade" a 48 px) hifeniza em
+   vez de passar 3 px da borda e fazer a página rolar de lado. */
+.article h1 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
 
 /* Compatibilidade (home e página das Docs): o farol por modelo, uma linha por modelo, nível à direita. */
 .levelList {

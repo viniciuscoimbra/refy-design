@@ -900,11 +900,21 @@ const ordered = (base: Record<BaseTopic, DocBody>, locale: Locale) => {
 };
 export const localizedDocPages: Record<Locale, Record<DocTopic, DocPage>> = { pt: ordered(pt, "pt"), en: ordered(en, "en"), es: ordered(es, "es") };
 
+/** Rola até o elemento da âncora do endereço, se houver, depois do próximo quadro. */
+const scrollToHash = () => {
+  let id = "";
+  try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+  if (!id || id.includes("=")) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView()));
+};
+
 /** Link interno no texto das Docs (para /docs/..., /componentes...): navega sem recarregar a página. */
 const internalHref = (event: { target: EventTarget; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; button: number }) => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return null;
   const link = (event.target as Element).closest?.("a[href^='/']");
-  return link?.getAttribute("href") ?? null;
+  const href = link?.getAttribute("href") ?? null;
+  // Arquivo estático (/auditorias/x.json, .svg) abre pelo navegador, não pelo roteador.
+  return href && /\.[a-z0-9]+(?:[?#]|$)/i.test(href) ? null : href;
 };
 
 export interface GuideProps {
@@ -935,6 +945,10 @@ export function GuidePage({ title, navLabel, groups, activeHref, page, eyebrow, 
   const go = (href: string) => (event: { preventDefault: () => void }) => { event.preventDefault(); onLink(href); };
   const link = (item: { href: string }, props: SettingsSubnavLinkProps) => <a {...props} onClick={go(item.href)} />;
   const sections = platform === "mobile" && page.mobileSections ? page.mobileSections : page.sections;
+  // Endereço com âncora (o selo da auditoria leva a /docs/auditoria-de-conformidade#site): a página
+  // monta depois do carregamento e a navegação interna rola para o topo, então o navegador não
+  // chega sozinho à seção. Rola depois de montar, na carga e a cada troca de página.
+  useEffect(() => { scrollToHash(); }, [activeHref]);
   return (
     <main id="site-content" className={styles.docGrid}>
       <SideNav title={title}>
@@ -945,11 +959,18 @@ export function GuidePage({ title, navLabel, groups, activeHref, page, eyebrow, 
       </SideNav>
       <article
         className={styles.article}
+        data-skip-target=""
+        tabIndex={-1}
         onClick={(event) => {
           const href = internalHref(event);
           if (!href || event.defaultPrevented) return;
           event.preventDefault();
-          onLink(href);
+          const [path, hash] = href.split("#");
+          onLink(path);
+          if (hash) {
+            window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#${hash}`);
+            scrollToHash();
+          }
         }}
       >
         <Heading eyebrow={trail ? <SiteTrail items={trail} fallback={eyebrow} onLink={onLink} /> : eyebrow} title={page.label} description={page.description}>

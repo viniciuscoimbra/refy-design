@@ -1172,7 +1172,15 @@ function SiteShell({
   return (
     <SiteThemeContext.Provider value={theme}>
     <ThemeProvider theme={theme} mode={config.theme} data-refy-site-root="" className={styles.site + (page === "home" ? " " + styles.homeSite : "")}>
-      <a href="#site-content" className={styles.skip}>
+      {/* Nas Docs o <main> começa pela barra lateral: o pulo vai direto ao artigo (data-skip-target),
+          senão eram 39 Tabs até sair da barra. Sem JavaScript, o href leva ao <main>. */}
+      <a href="#site-content" className={styles.skip} onClick={(event) => {
+        const target = document.querySelector<HTMLElement>("#site-content [data-skip-target]");
+        if (!target) return;
+        event.preventDefault();
+        target.focus();
+        target.scrollIntoView({ block: "start" });
+      }}>
         {t({ pt: "Ir para conteúdo", en: "Skip to content", es: "Ir al contenido" })}
       </a>
       <header className={styles.siteHeader}>

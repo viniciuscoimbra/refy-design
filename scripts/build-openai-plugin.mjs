@@ -28,7 +28,7 @@ Sem conta, sem chave e sem instalar nada.
 
 ## O que o servidor faz e o que envia
 
-Responde com o catálogo, a API e os tokens do pacote \`@refy-design/web\`. Não lê arquivo da sua máquina: \`refy_validate\` recebe o código no pedido. Só busca na rede em \`refy_theme_extract\`: a página indicada e as folhas de estilo que ela carrega (até 12, inclusive de outros domínios), e recusa endereço interno. Consulta o registro do npm para saber a versão mais nova do pacote. Não guarda pedido nem resposta.
+Responde com o catálogo, a API e os tokens do pacote \`@refy-design/web\`. Não lê arquivo da sua máquina: \`refy_validate\` recebe o código no pedido. Só busca na rede em \`refy_theme_extract\`, \`refy_translate\` e \`refy_audit\`: a página indicada e as folhas de estilo que ela carrega (até 12, inclusive de outros domínios), e recusa endereço interno. Consulta o registro do npm para saber a versão mais nova do pacote. Não guarda pedido nem resposta.
 
 ## Privacidade e suporte
 

@@ -4,6 +4,19 @@
 
 Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
+## [1.52.0] - 2026-12-31
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.
+
+### Añadido
+
+- `refy_audit`, en los servidores MCP local y remoto, y `refy audit`, en el CLI, ponen nota a cuánto sigue refy un sitio o proyecto según los criterios publicados: uso de tokens de color, fuente, radio y sombra, familias de refy frente a controles crudos (en la carpeta del proyecto) y comprobaciones estáticas de accesibilidad. En una carpeta, una hoja, un bloque `<style>` o una regla igual cuenta una vez, y la salida de build, el código de terceros y las páginas generadas quedan fuera, listadas con el motivo (`--exclude` e `--include-generated` lo ajustan). Cada criterio trae los conformes y el total. Lo que no se puede medir sale como no medido, y un sitio sin el contrato de tokens de refy queda sin nota. Los pesos y umbrales están en `tools/refy-agent/audit-criteria.json` y en la página Auditoría de conformidad de las Docs, que también muestra el sello de cada informe guardado en el repositorio. Propuesto por iosbilario ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
+- El sitemap lista la imagen para compartir de cada página, y Google Imágenes puede encontrarla. Hasta 1.51.0, las imágenes solo estaban en las etiquetas para compartir, que la búsqueda de imágenes no lee.
+
+### Cambiado
+
+- Hecho con refy, en las Docs, lista los sitios públicos que acreditan refy, a partir de `site/showcase.json`, con la nota de la auditoría de cada uno cuando el repositorio tiene su informe. Observatório de Taxas es el primer sitio después de refy.design ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
+
 ## [1.51.0] - 2026-12-31
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.

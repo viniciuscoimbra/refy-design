@@ -1,0 +1,44 @@
+{
+  "methodVersion": "1",
+  "contract": {
+    "minDefinedShare": 0.8,
+    "method": "Share of refy foundation tokens (src/tokens/foundations.tokens.json) defined in the CSS that was read. In a folder, a dependency on @refy-design/web also counts."
+  },
+  "required": ["tokens", "accessibility"],
+  "grades": [
+    { "letter": "A", "min": 90 },
+    { "letter": "B", "min": 80 },
+    { "letter": "C", "min": 70 },
+    { "letter": "D", "min": 60 },
+    { "letter": "E", "min": 0 }
+  ],
+  "criteria": [
+    {
+      "id": "tokens",
+      "weight": 40,
+      "minSample": 20,
+      "threshold": 90,
+      "properties": ["color", "background", "background-color", "border", "border-color", "border-top", "border-right", "border-bottom", "border-left", "border-block", "border-inline", "border-block-start", "border-block-end", "border-inline-start", "border-inline-end", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "border-block-color", "border-inline-color", "border-block-start-color", "border-block-end-color", "border-inline-start-color", "border-inline-end-color", "outline", "outline-color", "fill", "stroke", "text-decoration-color", "caret-color", "accent-color", "column-rule-color", "font", "font-family", "border-radius", "border-top-left-radius", "border-top-right-radius", "border-bottom-left-radius", "border-bottom-right-radius", "border-start-start-radius", "border-start-end-radius", "border-end-start-radius", "border-end-end-radius", "box-shadow", "text-shadow"],
+      "neutral": ["inherit", "initial", "unset", "revert", "revert-layer", "transparent", "currentcolor", "none", "0", "0px"],
+      "neutralRadius": ["50%", "100%"],
+      "method": "Counts declarations of color, font, radius and shadow in the stylesheets, <style> blocks and style attributes that were read (in a folder: .css files and string values in JSX style objects). A declaration conforms when it uses a refy token, a custom property that only points to refy tokens, or a neutral value. Shorthands such as background, border and outline count only when they carry a color or a var(). Custom property definitions and @font-face are not usage."
+    },
+    {
+      "id": "families",
+      "weight": 30,
+      "minSample": 5,
+      "threshold": 90,
+      "folderOnly": true,
+      "method": "Folder only. Counts JSX elements of components imported from @refy-design/web against raw <button>, <input>, <select> and <textarea>. Conforming share = refy elements / (refy elements + raw controls). From a URL it is not measured: a refy button and a raw button produce the same published HTML."
+    },
+    {
+      "id": "accessibility",
+      "weight": 30,
+      "minSample": 4,
+      "threshold": 90,
+      "checks": ["lang", "title", "image-alt", "field-name", "button-name", "link-name", "zoom", "unique-id"],
+      "notMeasured": ["contrast"],
+      "method": "Static checks on the HTML. Each check scores conforming / applicable, and the criterion is the mean of the checks that apply. minSample is the number of checks that must apply. Contrast is not measured: without a browser the color of each text is unknown."
+    }
+  ]
+}

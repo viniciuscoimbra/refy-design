@@ -52,30 +52,35 @@ test("HTTP: lote devolve as respostas na ordem e ignora notificação", async ()
 
 test("remoto lista as ferramentas sem refy_compare, sem files e sem browser", async () => {
   const { tools } = (await rpc("tools/list")).result;
-  assert.deepEqual(tools.map((t) => t.name), ["refy_search", "refy_component", "refy_collections", "refy_validate", "refy_theme_generate", "refy_translate", "refy_template", "refy_theme_extract", "refy_theme_validate"]);
+  assert.deepEqual(tools.map((t) => t.name), ["refy_search", "refy_component", "refy_collections", "refy_validate", "refy_theme_generate", "refy_translate", "refy_template", "refy_theme_extract", "refy_audit", "refy_theme_validate"]);
   const validate = tools.find((t) => t.name === "refy_validate");
   assert.deepEqual(validate.inputSchema.required, ["code"]);
   assert.equal("files" in validate.inputSchema.properties, false);
   assert.equal("browser" in tools.find((t) => t.name === "refy_theme_extract").inputSchema.properties, false);
+  assert.equal("folder" in tools.find((t) => t.name === "refy_audit").inputSchema.properties, false);
   const compare = await rpc("tools/call", { name: "refy_compare", arguments: { original: "a.png", candidate: "b.png" } });
   assert.equal(compare.error.code, -32602);
 });
 
 test("remoto recusa arquivo da máquina e endereço interno, e valida código passado", async () => {
+  const folder = (await rpc("tools/call", { name: "refy_audit", arguments: { folder: "." } })).result;
+  assert.equal(folder.isError, true);
   const files = (await rpc("tools/call", { name: "refy_validate", arguments: { files: ["package.json"] } })).result;
   assert.equal(files.isError, true);
   assert.match(files.content[0].text, /não lê arquivos/);
   for (const url of ["http://127.0.0.1/", "http://localhost:3000/", "http://[::1]/", "http://10.0.0.1/", "file:///etc/passwd"]) {
-    const result = (await rpc("tools/call", { name: "refy_theme_extract", arguments: { url } })).result;
-    assert.equal(result.isError, true, url);
+    for (const name of ["refy_theme_extract", "refy_audit"]) {
+      const result = (await rpc("tools/call", { name, arguments: { url } })).result;
+      assert.equal(result.isError, true, `${name} ${url}`);
+    }
   }
   const bad = (await rpc("tools/call", { name: "refy_validate", arguments: { code: `import { Button } from '@refy-design/web';\nexport const T = () => <Button variant="big">Salvar</Button>;` } })).result;
   assert.equal(bad.structuredContent.passed, false);
 });
 
-test("o stdio continua com as dez ferramentas", () => {
+test("o stdio continua com as onze ferramentas", () => {
   const out = spawnSync(process.execPath, ["tools/refy-agent/mcp.mjs"], { input: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) + "\n", encoding: "utf8" });
-  assert.equal(JSON.parse(out.stdout).result.tools.length, 10);
+  assert.equal(JSON.parse(out.stdout).result.tools.length, 11);
 });
 
 test("MCP-05: catálogo igual ao npm não avisa; à frente do npm, avisa qual versão instalar", async () => {
@@ -117,9 +122,9 @@ test("MCP-07: toda ferramenta, no local e no remoto, se declara só de leitura",
   const local = JSON.parse(out.stdout).result.tools;
   const remote = (await rpc("tools/list")).result.tools;
   for (const tool of [...local, ...remote]) {
-    assert.deepEqual(tool.annotations, { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: ["refy_theme_extract", "refy_translate"].includes(tool.name) }, tool.name);
+    assert.deepEqual(tool.annotations, { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: ["refy_theme_extract", "refy_translate", "refy_audit"].includes(tool.name) }, tool.name);
   }
-  assert.deepEqual(remote.filter((t) => t.annotations.openWorldHint).map((t) => t.name), ["refy_translate", "refy_theme_extract"]);
+  assert.deepEqual(remote.filter((t) => t.annotations.openWorldHint).map((t) => t.name), ["refy_translate", "refy_theme_extract", "refy_audit"]);
 });
 
 test("RMCP-04: publicação do remoto para quando a versão do pacote não está no npm", () => {

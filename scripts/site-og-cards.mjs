@@ -66,7 +66,10 @@ const familyDirs = new Map(readdirSync("src/components").flatMap((d) => [[kebab(
 const familyDir = (slug) => familyDirs.get(slug) ?? familyDirs.get(slug.replace(/-/g, ""));
 // Código do site (o texto da página já vem no HTML estático).
 const siteCode = walk("src/pages/RefySitePage").filter((f) => /\.(tsx?|css)$/.test(f));
-const GLOBAL = sha(...["scripts/site-og-cards.mjs", "site/og-card.tsx", "site/og-card.module.css", "site/og-card.html", "src/themes/refy-site.json", "src/pages/PlaygroundPage/ComponentArea.tsx", "src/pages/PlaygroundPage/Workbench.module.css", "src/pages/PlaygroundPage/ComponentDocumentation.module.css", ...walk("src/tokens"), ...walk("src/styles"), ...walk("site/fonts")].map(read));
+// Do script, só conta a parte que desenha (do servidor do build em diante): mudança na lista, no cache ou
+// no modo rápido não invalida as 1.152 imagens.
+const RENDER = read("scripts/site-og-cards.mjs").toString().split("// O build servido" + " como na Cloudflare").pop();
+const GLOBAL = sha(RENDER, ...["site/og-card.tsx", "site/og-card.module.css", "site/og-card.html", "src/themes/refy-site.json", "src/pages/PlaygroundPage/ComponentArea.tsx", "src/pages/PlaygroundPage/Workbench.module.css", "src/pages/PlaygroundPage/ComponentDocumentation.module.css", ...walk("src/tokens"), ...walk("src/styles"), ...walk("site/fonts")].map(read));
 const imageKey = (ref) => {
   if (ref.template) return sha("t", read(`site/previews/templates/${ref.template}${ref.lang === "pt" ? "" : `.${ref.lang}`}.webp`));
   if (ref.family) {
@@ -125,6 +128,31 @@ if (CACHE) {
     console.log(`OK: ${reused} cartões de compartilhamento, todos do cache (${Math.round((Date.now() - started) / 1000)} s).`);
     process.exit(0);
   }
+}
+
+// REFY_OG_CARDS=rapido (scripts/site-publish.mjs): o site sobe sem esperar navegador. O cartão que não
+// está no cache sai do site no ar (REFY_OG_PREVIOUS, a pasta do último deploy) ou, em página nova, da
+// og.png; a lista fica para a segunda passada, que roda depois do deploy e gera os de verdade. Na
+// 1.51.0 os 1.152 cartões refeitos levaram 706 s dos 13 min do deploy.
+if (process.env.REFY_OG_CARDS === "rapido") {
+  const previous = process.env.REFY_OG_PREVIOUS ? resolve(process.env.REFY_OG_PREVIOUS) : null;
+  const live = process.env.REFY_OG_LIVE ?? "https://refy.design";
+  let kept = 0, fetched = 0;
+  const queue = [...cards];
+  // Sem cópia local do deploy anterior (primeira publicação na máquina), o cartão vem do site no ar.
+  await Promise.all(Array.from({ length: 24 }, async () => {
+    for (let card; (card = queue.shift());) {
+      const file = join(dist, card.out);
+      mkdirSync(dirname(file), { recursive: true });
+      const old = previous && join(previous, card.out);
+      if (old && existsSync(old)) { copyFileSync(old, file); kept++; continue; }
+      const res = live ? await fetch(live + card.out).catch(() => null) : null;
+      if (res?.ok && /image/.test(res.headers.get("content-type") ?? "")) { writeFileSync(file, Buffer.from(await res.arrayBuffer())); fetched++; continue; }
+      copyFileSync("site/og.png", file);
+    }
+  }));
+  console.log(`site-og-cards rápido: ${reused} do cache, ${kept} da cópia do deploy anterior, ${fetched} baixados do site no ar, ${cards.length - kept - fetched} com a og.png; ${cards.length} refeitos depois do deploy (${Math.round((Date.now() - started) / 1000)} s).`);
+  process.exit(0);
 }
 
 // O build servido como na Cloudflare, mais uma página-anfitriã que entrega o tema à prévia do template

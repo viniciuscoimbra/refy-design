@@ -31,7 +31,7 @@ assert.equal(note.status, 202);
 const names = (await rpc("tools/list")).tools.map((t) => t.name);
 console.log(`  ferramentas: ${names.join(", ")}`);
 assert.ok(!names.includes("refy_compare"));
-assert.ok(names.includes("refy_translate") && names.includes("refy_template"));
+assert.ok(names.includes("refy_translate") && names.includes("refy_template") && names.includes("refy_audit"));
 
 const search = await tool("refy_search", { query: "confirmar antes de apagar", limit: 3 });
 assert.equal(search.isError, false);
@@ -79,6 +79,11 @@ const fromHtml = await tool("refy_theme_extract", {
 assert.equal(fromHtml.isError, false, fromHtml.content[0].text);
 const local = await tool("refy_theme_extract", { url: "http://127.0.0.1/" });
 assert.equal(local.isError, true);
+// Auditoria pelo Worker: lê o próprio refy.design dentro dos 10 ms de CPU e recusa endereço interno.
+const audit = await tool("refy_audit", { url: "https://refy.design/" });
+assert.equal(audit.isError, false, audit.content[0].text);
+assert.ok(audit.structuredContent.grade?.letter, "refy.design sem nota no remoto");
+assert.equal((await tool("refy_audit", { url: "http://127.0.0.1/" })).isError, true);
 const resource = await rpc("resources/read", { uri: "refy://component/Button" });
 assert.equal(JSON.parse(resource.contents[0].text).publicName, "Button");
 console.log("ok");

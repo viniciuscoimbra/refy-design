@@ -18,7 +18,7 @@ const CORS = {
 // Lê página e folha de estilo pelo fetch da plataforma, conferindo cada salto de redirecionamento.
 // O nome não é resolvido aqui: na Cloudflare o fetch não alcança rede interna, e endereço IP
 // privado ou nome local é recusado antes do pedido sair.
-async function remoteGet(raw, accept) {
+async function remoteGet(raw, accept, onFinal) {
   let next = raw;
   for (let hop = 0; hop <= 5; hop++) {
     const url = checkUrl(next);
@@ -31,6 +31,7 @@ async function remoteGet(raw, accept) {
     if (reply.status >= 300 && reply.status < 400 && location) { next = new URL(location, url).href; continue; }
     if (!reply.ok) throw Error(`${url.href} respondeu ${reply.status}.`);
     const text = await reply.text();
+    onFinal?.(url.href);
     return text.slice(0, PAGE_LIMIT);
   }
   throw Error(`${raw} redireciona demais.`);

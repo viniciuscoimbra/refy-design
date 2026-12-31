@@ -11,6 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import { createServer } from "vite";
 import { renderToStaticMarkup as render } from "react-dom/server";
 import { INDEXNOW_KEY, SITE } from "./seo-config.mjs";
+import { badgeSvg } from "../tools/refy-agent/audit.mjs";
 
 const out = resolve(process.argv[2] ?? "dist-site");
 if (!existsSync(join(out, "index.html"))) throw Error(`${out}/index.html não existe; rode o build do site antes.`);
@@ -798,8 +799,16 @@ const fallbackRules = [
 for (const [from] of temporary) if (redirects.has(from) || routes.some((r) => r.path === from)) throw Error(`${from}: template fora da vitrine com 301 ou página no build`);
 writeFileSync(join(out, "_redirects"), `${[...temporary].map(([from, to]) => `${from} ${to} 302`).join("\n")}\n${[...redirects].map(([from, to]) => `${from} ${to} 301`).join("\n")}\n${[...splatRules, ...fallbackRules].map(([from, to]) => `${from} ${to} 301`).join("\n")}\n`);
 // Arquivo com hash muda de nome a cada build: pode ficar um ano no cache. HTML revalida sempre.
-writeFileSync(join(out, "_headers"), `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/version.json\n  Cache-Control: no-cache\n\n/.well-known/mcp-registry-auth\n  Content-Type: text/plain; charset=utf-8\n\n/.well-known/openai-apps-challenge\n  Content-Type: text/plain; charset=utf-8\n\n/.well-known/agent-phonebook.json\n  Content-Type: application/json; charset=utf-8\n\n/.well-known/glama.json\n  Content-Type: application/json; charset=utf-8\n`);
+writeFileSync(join(out, "_headers"), `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/version.json\n  Cache-Control: no-cache\n\n/.well-known/mcp-registry-auth\n  Content-Type: text/plain; charset=utf-8\n\n/.well-known/openai-apps-challenge\n  Content-Type: text/plain; charset=utf-8\n\n/.well-known/agent-phonebook.json\n  Content-Type: application/json; charset=utf-8\n\n/.well-known/glama.json\n  Content-Type: application/json; charset=utf-8\n\n/auditorias/*\n  Cache-Control: public, max-age=3600\n  Access-Control-Allow-Origin: *\n`);
 copyFileSync("site/og.png", join(out, "og.png"));
+// Auditorias de conformidade (#23): o selo e o relatório em JSON saem do mesmo arquivo guardado em
+// site/audits/, em endereço fixo e sem idioma, para outros sites embutirem.
+mkdirSync(join(out, "auditorias"), { recursive: true });
+for (const file of readdirSync("site/audits").filter((name) => name.endsWith(".json"))) {
+  const report = JSON.parse(readFileSync(join("site/audits", file), "utf8"));
+  copyFileSync(join("site/audits", file), join(out, "auditorias", file));
+  if (report.grade) writeFileSync(join(out, "auditorias", file.replace(/\.json$/, ".svg")), badgeSvg(report));
+}
 // Chave pública que prova ao registro oficial de servidores MCP que refy.design publica design.refy/refy.
 mkdirSync(join(out, ".well-known"), { recursive: true });
 copyFileSync("site/well-known/mcp-registry-auth", join(out, ".well-known", "mcp-registry-auth"));
@@ -813,7 +822,9 @@ copyFileSync("site/well-known/glama.json", join(out, ".well-known", "glama.json"
 writeFileSync(join(out, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /block-preview.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
 // Sem lastmod: a data do build não diz quando a página mudou, e o Google ignora lastmod que não confere.
-writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${routes.map((r) => `  <url><loc>${SITE}${r.path}</loc>${alternates(r).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
+// A imagem de compartilhar só aparece em meta tag, e o Google Imagens acha imagem por <img> ou pelo
+// sitemap de imagens. Sem esta entrada, as imagens de cada página não chegam à busca de imagens.
+writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${routes.map((r) => `  <url><loc>${SITE}${r.path}</loc>${alternates(r).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join("")}${r.card ? `<image:image><image:loc>${ogImage(r)}</image:loc></image:image>` : ""}</url>`).join("\n")}\n</urlset>\n`);
 
 const ptRoutes = routes.filter((r) => r.locale === "pt");
 const homeDescription = pt.home.description;

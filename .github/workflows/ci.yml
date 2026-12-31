@@ -29,7 +29,9 @@ jobs:
   scope:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ${{ vars.CI_RUNNER == 'mac' && fromJSON('["self-hosted","macOS","refy"]') || 'ubuntu-latest' }}
-    timeout-minutes: 5
+    # 5 min bastavam para o escopo; a publicação só do site leva ~90 s no Mac, e 15 cobrem o npm ci
+    # da árvore quando o lockfile muda.
+    timeout-minutes: 15
     # actions: read para a tag achar o run do PR com a mesma árvore (scripts/ci-scope.mjs).
     permissions:
       contents: read
@@ -63,6 +65,12 @@ jobs:
           name: arvore-${{ steps.tree.outputs.sha }}
           path: ${{ runner.temp }}/arvore/tree.txt
           retention-days: 30
+      # PR que não toca o pacote põe o site no ar daqui, do commit do PR, antes da suíte e sem esperar
+      # por ela (scripts/site-publish.mjs; AGENTS.md, "Site sem versão"; decisão do mantenedor em
+      # 31/12/2026). PR que toca o pacote passa reto: vai pelo trem. Reprovou a suíte, o job
+      # `volta do site` devolve o deploy anterior.
+      - if: github.event_name == 'pull_request' && vars.CI_RUNNER == 'mac'
+        run: node scripts/site-publish.mjs publicar --ref "${{ github.event.pull_request.head.sha }}" --se-so-site --sem-cartoes
   check:
     needs: scope
     if: vars.CI_RUNNER != 'mac' && needs.scope.outputs.check == 'true'
@@ -306,3 +314,30 @@ jobs:
           path: |
             playwright-report/
             test-results/
+
+  # Publicação só do site (scripts/site-publish.mjs) sobe do commit do PR antes desta suíte, sem
+  # esperar por ela. Reprovou qualquer job, o deploy anterior volta ao ar; `--se` não faz nada quando
+  # o que está no ar saiu de outro commit (PR que não publicou, ou publicação mais nova por cima).
+  volta-do-site:
+    name: volta do site
+    needs: [scope, check, browser, consumers, check-mac, browser-mac, consumers-mac]
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: [self-hosted, macOS, refy]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: node scripts/site-publish.mjs volta --se "${{ github.event.pull_request.head.sha }}"
+
+  # Cartões de compartilhar que o modo rápido trouxe do site no ar: refeitos depois da suíte verde,
+  # com novo deploy. Não segura o site, que já subiu no job scope.
+  cartoes-do-site:
+    name: cartões do site
+    needs: [scope, check, browser, consumers, check-mac, browser-mac, consumers-mac]
+    # success() dá falso quando um dos needs foi pulado, e num PR metade deles sempre é (Ubuntu ou Mac):
+    # o job pulava no run 53029756548 com tudo verde.
+    if: ${{ !failure() && !cancelled() && github.event_name == 'pull_request' && vars.CI_RUNNER == 'mac' }}
+    runs-on: [self-hosted, macOS, refy]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: node scripts/site-publish.mjs cartoes --se "${{ github.event.pull_request.head.sha }}"

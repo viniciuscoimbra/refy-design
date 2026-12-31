@@ -269,12 +269,12 @@ function request(url, { address, family }, accept) {
     req.on("error", fail);
   });
 }
-async function get(raw, accept) {
+async function get(raw, accept, onFinal) {
   let next = raw;
   for (let hop = 0; hop <= 5; hop++) {
     const target = await resolvePublic(next);
     const reply = await request(target.url, target, accept);
-    if (reply.text !== undefined) return reply.text;
+    if (reply.text !== undefined) { onFinal?.(target.url.href ?? next); return reply.text; }
     next = reply.redirect;
   }
   throw Error(`${raw} redireciona demais.`);
@@ -282,21 +282,32 @@ async function get(raw, accept) {
 // `load` troca o transporte: o servidor remoto lê pelo fetch da plataforma, sem DNS nem socket.
 export async function fetchSite(raw, load = get) {
   const url = checkUrl(raw);
-  const html = await load(url.href, "text/html");
-  const hrefs = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]).filter((tag) => /rel=["']?[^"'>]*stylesheet/i.test(tag)).map((tag) => /href=["']([^"']+)["']/i.exec(tag)?.[1]).filter(Boolean);
+  // Depois de redirecionamento (/docs para /docs/), folha relativa resolve pelo endereço final.
+  let base = url.href;
+  // BOM fora: o fetch da plataforma já tira, e os dois transportes precisam dar o mesmo hash.
+  const html = (await load(url.href, "text/html", (final) => { base = final; })).replace(/^\uFEFF/, "");
+  // <link> em comentário ou script não é folha da página.
+  const live = html.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+  const hrefs = [...live.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]).filter((tag) => /rel=["']?[^"'>]*stylesheet/i.test(tag)).map((tag) => /href=["']([^"']+)["']/i.exec(tag)?.[1]).filter(Boolean);
   const css = [], read = [], failed = [];
-  const queue = hrefs.map((h) => new URL(h.replace(/&amp;/g, "&"), url).href).filter((h) => !/fonts\.googleapis\.com/.test(h));
-  while (queue.length && read.length < 12) {
+  const queue = hrefs.map((h) => new URL(h.replace(/&amp;/g, "&"), base).href).filter((h) => !/fonts\.googleapis\.com/.test(h));
+  // Até 12 endereços distintos tentados, lidos ou com falha; os que sobraram vão em omitted.
+  const tried = new Set();
+  while (queue.length && tried.size < 12) {
     const href = queue.shift();
-    if (read.includes(href)) continue;
+    if (tried.has(href)) continue;
+    tried.add(href);
+    let finalHref = href;
     try {
-      const text = await load(href, "text/css");
+      const text = (await load(href, "text/css", (final) => { finalHref = final; })).replace(/^\uFEFF/, "");
       read.push(href);
       css.push(text);
-      for (const [, imported] of text.matchAll(/@import\s+(?:url\()?["']?([^"')\s;]+)/g)) if (read.length + queue.length < 12) queue.push(new URL(imported, href).href);
+      // @import em comentário não carrega; relativo resolve pelo endereço final da folha.
+      for (const [, imported] of text.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/@import\s+(?:url\()?["']?([^"')\s;]+)/g)) queue.push(new URL(imported, finalHref).href);
     } catch (error) { failed.push(`${href}: ${error.message}`); }
   }
-  return { url: url.href, html, css, stylesheets: read, failed };
+  const omitted = [...new Set(queue.filter((h) => !tried.has(h)))];
+  return { url: url.href, html, css, stylesheets: read, failed, skipped: omitted.length, omitted };
 }
 
 // Roda a sonda em cada frame e fica com o que mais leu: site que embrulha a tela num iframe

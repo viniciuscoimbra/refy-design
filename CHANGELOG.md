@@ -4,6 +4,19 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.52.0] - 2026-12-31
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
+
+### Added
+
+- `refy_audit`, in the local and remote MCP servers, and `refy audit`, in the CLI, grade how closely a site or project follows refy from published criteria: token use for color, font, radius and shadow, refy families versus raw controls (in a project folder) and static accessibility checks. In a folder, an identical stylesheet, `<style>` block or rule counts once, and build output, third-party code and generated pages are left out and listed with the reason (`--exclude` and `--include-generated` adjust it). Each criterion returns its conforming and total counts. What cannot be measured is reported as not measured, and a site without the refy token contract gets no grade. Weights and thresholds live in `tools/refy-agent/audit-criteria.json` and on the Conformance audit page of the Docs, which also shows the badge for each report stored in the repository. Proposed by iosbilario ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
+- The sitemap lists each page's share image, so Google Images can find it. Until 1.51.0, the images were only in the share tags, which image search does not read.
+
+### Changed
+
+- Built with refy, in the Docs, lists the public sites that credit refy, from `site/showcase.json`, with each one's audit grade when the repository has its report. Observatório de Taxas is the first site after refy.design ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
+
 ## [1.51.0] - 2026-12-31
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.

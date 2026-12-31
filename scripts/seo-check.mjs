@@ -76,7 +76,7 @@ for (const path of files) {
   const alternates = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
   for (const lang of ["pt-BR", "en", "es", "x-default"]) if (!alternates[lang]) fail(file, `sem hreflang ${lang}`);
   if (alternates[lang] !== url) fail(file, `hreflang ${lang} não aponta para a própria página`);
-  pages.set(url, { file, alternates });
+  pages.set(url, { file, alternates, og: ogImage });
 }
 for (const { file, alternates } of pages.values()) {
   for (const [lang, href] of Object.entries(alternates)) {
@@ -93,6 +93,17 @@ const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => 
 for (const [url, { file }] of pages) if (!listed.has(url)) fail(file, "fora do sitemap.xml");
 for (const url of listed) if (!pages.has(url)) fail("sitemap.xml", `${url} não existe no build`);
 const robots = readFileSync(join(out, "robots.txt"), "utf8");
+// Cada página com imagem de compartilhar leva a mesma imagem no sitemap de imagens, e o arquivo existe.
+let sitemapImages = 0;
+for (const m of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>.*?<\/url>/g)) {
+  const block = m[0];
+  const image = block.match(/<image:loc>([^<]+)<\/image:loc>/)?.[1];
+  const og = pages.get(m[1])?.og;
+  if (!image) { if (og && og.startsWith(`${SITE}/og/`)) fail("sitemap.xml", `${m[1]} sem a imagem de compartilhar no sitemap de imagens`); continue; }
+  if (og && image !== og) fail("sitemap.xml", `${m[1]}: imagem do sitemap (${image}) difere do og:image (${og})`);
+  if (!image.startsWith(`${SITE}/og/`) || !existsSync(join(out, image.slice(SITE.length)))) fail("sitemap.xml", `${image} não existe no build`);
+  sitemapImages++;
+}
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail("robots.txt", "não aponta o sitemap");
 if (/Disallow:\s*\/\s*$/m.test(robots)) fail("robots.txt", "bloqueia o site inteiro");
 for (const name of ["og.png", "llms.txt", "_headers", `${INDEXNOW_KEY}.txt`]) if (!existsSync(join(out, name))) fail(name, "não existe no build");
@@ -141,4 +152,4 @@ if (errors.length) {
   console.error(`seo-check: ${errors.length} problema(s)\n${errors.slice(0, 50).join("\n")}`);
   process.exit(1);
 }
-console.log(`seo-check: ${pages.size} páginas indexáveis, ${listed.size} no sitemap, ${redirectLines.length} redirecionamentos com destino, hreflang recíproco, JSON-LD válido, ${trails.pages} trilhas iguais ao endereço`);
+console.log(`seo-check: ${pages.size} páginas indexáveis, ${listed.size} no sitemap (${sitemapImages} com imagem), ${redirectLines.length} redirecionamentos com destino, hreflang recíproco, JSON-LD válido, ${trails.pages} trilhas iguais ao endereço`);
