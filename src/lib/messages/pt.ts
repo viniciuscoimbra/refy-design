@@ -1113,6 +1113,7 @@ uptimeBar: {
     requirements: "Requisitos da senha",
     met: "cumprido",
     unmet: "não cumprido",
+    noted: "não conferido aqui",
     rulesMet: (met: number, total: number) => `${met} de ${total} requisitos cumpridos`,
     capsLock: "Caps Lock ligado",
   },

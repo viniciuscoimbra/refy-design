@@ -163,6 +163,219 @@
         "A step of a wizard: a heading, a group of radio options one below the other, and Back and Next buttons at the bottom, Next on the right."
       ],
       "note": "Same nine requests. One session copied the import line of the LocaleProvider card, which showed only the three-language provider. The card now leads with the one-language import"
+    },
+    {
+      "date": "2026-12-31",
+      "version": "unreleased",
+      "model": "Claude Haiku",
+      "role": "light",
+      "blind": true,
+      "note": "Blind round with the same requests the Codex CLI got on 30/12, on a package built from the next version's fixes (Stack gap by step number, KeyValueList grid, PageHeader description); Claude Code agent with Haiku, one new session per round. First of three rounds: the screens that failed passed block and plain-text rules to PasswordInput",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "PasswordInput with block, which it did not take: the screen does not compile"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "PasswordInput rules as plain text and onChange read as an event: the screen does not compile and breaks on opening"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "version": "unreleased",
+      "model": "Claude Haiku",
+      "role": "light",
+      "blind": true,
+      "note": "Second round, on a package that also takes block and plain-text rules in PasswordInput; Claude Code agent with Haiku, one new session per round, same requests",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Switch onChange written as a boolean handler; Switch gives the boolean in onValueChange: the screen does not compile"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "PasswordInput with onValueChange, which it did not take: the screen does not compile"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Stack justify \"between\", which it did not take: the screen does not compile"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "version": "unreleased",
+      "model": "Claude Haiku",
+      "role": "light",
+      "blind": true,
+      "note": "Third round, on a package that also takes onValueChange in PasswordInput and justify \"between\" in Stack; Claude Code agent with Haiku, one new session per round, same requests",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Card with description, icon and action props, which belong to CardHeader: the screen does not compile"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Switch onChange written as a boolean handler; Switch gives the boolean in onValueChange: the screen does not compile"
+          ]
+        }
+      ]
     }
   ]
 }

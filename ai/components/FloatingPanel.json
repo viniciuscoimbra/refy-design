@@ -355,6 +355,14 @@
         "role": "strong",
         "passed": 8,
         "total": 9
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 8,
+        "total": 9
       }
     ]
   }

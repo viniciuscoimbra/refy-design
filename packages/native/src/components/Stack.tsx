@@ -5,7 +5,7 @@ import { useRefy } from "../theme";
 
 export interface StackProps extends StackCoreProps, Omit<ViewProps, "children"> {}
 
-const GAPS: Record<StackGap, [string, number] | null> = {
+const GAPS: Record<Exclude<StackGap, number>, [string, number] | null> = {
   none: null,
   xs: ["--space-1", 4],
   sm: ["--space-2", 8],
@@ -14,7 +14,7 @@ const GAPS: Record<StackGap, [string, number] | null> = {
   xl: ["--space-8", 32],
 };
 const ALIGN: Record<StackAlign, ViewStyle["alignItems"]> = { stretch: "stretch", start: "flex-start", center: "center", end: "flex-end", baseline: "baseline" };
-const JUSTIFY: Record<StackJustify, ViewStyle["justifyContent"]> = { start: "flex-start", center: "center", end: "flex-end", "space-between": "space-between" };
+const JUSTIFY: Record<StackJustify, ViewStyle["justifyContent"]> = { start: "flex-start", center: "center", end: "flex-end", "space-between": "space-between", between: "space-between" };
 
 /**
  * Põe os filhos numa linha, vertical ou horizontal, com o espaço da escala do tema entre eles.
@@ -23,7 +23,8 @@ const JUSTIFY: Record<StackJustify, ViewStyle["justifyContent"]> = { start: "fle
  */
 export function Stack({ direction = "vertical", gap = "md", align = "stretch", justify = "start", wrap = false, style, children, ...rest }: StackProps) {
   const t = useRefy();
-  const step = GAPS[gap] ?? null;
+  // Número é o passo da escala do tema: gap={4} é --space-4.
+  const step = typeof gap === "number" ? (gap > 0 ? ([`--space-${gap}`, gap * 4] as [string, number]) : null) : GAPS[gap] ?? null;
   const space = step ? t.pick<number>(step[0], step[1]) : 0;
   return (
     <View

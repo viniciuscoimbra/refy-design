@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
+import { PageHeader } from "../PageHeader";
+import { Stack } from "../Stack";
 import { Table } from "./Table";
 import type { Column } from "./Table";
 
@@ -193,4 +195,37 @@ export const TomDaLinha: Story = { name: "Row tone",
       rowTone={(row: Invoice) => (row.status === "Pending" ? "warn" : undefined)}
     />
   ),
+};
+
+/** A table on a whole page: the page title and its action go in `PageHeader` (`title`, `lead`, `actions`), never in a loose `h1` or a header row of your own above the table. On the real page the wrapper is a `Stack` with `as="main"`; inside the docs it is a section, so the page keeps one `main`. */
+export const TabelaNaPagina: Story = { name: "Table on a whole page",
+  render: () => {
+    type Shipment = { code: string; destination: string; carrier: string; eta: string };
+    const shipments: Shipment[] = [
+      { code: "SHP-1042", destination: "Lisbon", carrier: "North Freight", eta: "Jan 08, 2027" },
+      { code: "SHP-1043", destination: "Porto", carrier: "Blue Line", eta: "Jan 05, 2027" },
+      { code: "SHP-1044", destination: "Faro", carrier: "North Freight", eta: "Jan 11, 2027" },
+    ];
+    return (
+      <Stack as="section" gap="lg">
+        <PageHeader
+          title="Shipments"
+          lead="3 on the way"
+          actions={<Button variant="primary">New shipment</Button>}
+        />
+        <Table
+          caption="Shipments on the way"
+          minTableWidth={560}
+          columns={[
+            { key: "code", header: "Code", cell: (row: Shipment) => row.code },
+            { key: "destination", header: "Destination", cell: (row: Shipment) => row.destination },
+            { key: "carrier", header: "Carrier", cell: (row: Shipment) => row.carrier },
+            { key: "eta", header: "Arrives", sortable: true, cell: (row: Shipment) => row.eta },
+          ]}
+          rows={shipments}
+          rowKey={(row: Shipment) => row.code}
+        />
+      </Stack>
+    );
+  },
 };

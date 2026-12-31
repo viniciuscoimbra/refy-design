@@ -5466,7 +5466,7 @@
       },
       {
         "name": "headingLevel",
-        "type": "4 | 1 | 2 | 3 | 6 | 5",
+        "type": "4 | 1 | 2 | 3 | 5 | 6",
         "required": false,
         "onlyMobile": false
       },
@@ -8289,6 +8289,12 @@
         "onlyMobile": false
       },
       {
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "eyebrow",
         "type": "ReactNode",
         "required": false,
@@ -8357,6 +8363,12 @@
         "onlyMobile": false
       },
       {
+        "name": "block",
+        "type": "boolean",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "defaultValue",
         "type": "string",
         "required": false,
@@ -8399,6 +8411,12 @@
         "onlyMobile": false
       },
       {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "onlyMobile": false
+      },
+      {
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -8406,7 +8424,7 @@
       },
       {
         "name": "rules",
-        "type": "PasswordRule[]",
+        "type": "(string | PasswordRule)[]",
         "required": false,
         "onlyMobile": false
       },

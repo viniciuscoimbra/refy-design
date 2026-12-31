@@ -9,7 +9,7 @@
       "Numbers follow the page language; `formatOptions` takes Intl.NumberFormat options (for example `{ maximumFractionDigits: 1 }`), and `locale` overrides the language. On mobile the default language is pt-BR.",
       "The bar runs one normal range past each limit by default, not below 0 when the limits are positive. Set `min` and `max` to show critical zones; a value past either end sits at the end with an arrow and the exact number stays in the text.",
       "The status badge always has a word, and screen readers hear one meter with name, value, unit, status and range. Don't repeat the value next to it.",
-      "`referenceStatus(value, { low, high, criticalLow?, criticalHigh? })` returns `\"normal\"`, `\"low\"`, `\"high\"`, `\"criticalLow\"` or `\"criticalHigh\"`, the same status the bar shows. Use it in a list that needs the status without the bar, such as a Badge on each row; the word for each status is up to the screen. `referenceScale` gives the positions of the bar for a drawing of your own."
+      "`referenceStatus(value, { low, high, criticalLow?, criticalHigh? })` returns `\"normal\"`, `\"low\"`, `\"high\"`, `\"criticalLow\"` or `\"criticalHigh\"`, the same status the bar shows. For a list of readings, put one `ReferenceRange` per reading: each row then shows the bar and the status in words. Use `referenceStatus` only where the bar does not fit, such as a column inside a `Table` with a Badge; the word for each status is up to the screen. `referenceScale` gives the positions of the bar for a drawing of your own."
     ],
     "alternatives": [
       "A score from 0 to 100 with quality bands: ScoreGauge.",
@@ -256,6 +256,12 @@
       "label": "Decimals and language",
       "description": "Numbers follow the language: decimal comma in Portuguese, and `formatOptions` picks the decimals.",
       "code": "import { ReferenceRange } from '@refy-design/web';\nimport { LocaleProvider } from '@refy-design/web/locales/pt';\nexport function Example() {\n  return (\n    <LocaleProvider>\n      <ReferenceRange\n        label=\"Potassium\"\n        value={5.85}\n        unit=\"mmol/L\"\n        low={3.5}\n        high={5.1}\n        criticalHigh={6.5}\n        formatOptions={{ minimumFractionDigits: 1, maximumFractionDigits: 2 }}\n      />\n    </LocaleProvider>\n  );\n}"
+    },
+    {
+      "id": "ListaDeResultados",
+      "label": "List of readings",
+      "description": "A list of readings on a whole page: one `ReferenceRange` per reading, so each row shows its bar and the status in words (Low, Normal, High). The page title goes in `PageHeader`. Keep `referenceStatus` for a column inside a `Table`, where the bar does not fit.",
+      "code": "import { PageHeader } from '@refy-design/web';\nimport { ReferenceRange } from '@refy-design/web';\nimport { Stack } from '@refy-design/web';\nexport function Example() {\n  const readings = [\n    { label: 'pH', value: 7.9, low: 7.2, high: 7.8 },\n    { label: 'Free chlorine', value: 1.4, unit: 'mg/L', low: 1, high: 3 },\n    { label: 'Water temperature', value: 26, unit: '°C', low: 26, high: 30 },\n    { label: 'Alkalinity', value: 70, unit: 'mg/L', low: 80, high: 120 },\n  ];\n  return (\n    <Stack as=\"section\" gap=\"lg\">\n      <PageHeader title=\"Pool water\" lead=\"Measured this morning\" />\n      <Stack gap=\"md\">\n        {readings.map((reading) => (\n          <ReferenceRange\n            key={reading.label}\n            {...reading}\n            formatOptions={{ maximumFractionDigits: 1 }}\n          />\n        ))}\n      </Stack>\n    </Stack>\n  );\n}"
     }
   ],
   "tokens": [

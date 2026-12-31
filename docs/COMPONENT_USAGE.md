@@ -192,6 +192,7 @@ Choose something else:
 How to use:
 
 - Use it for an option that can be on or off regardless of the others: accept terms, receive news, one item of a list.
+- On a whole screen, the page title goes in `PageHeader`, never in a loose `h1` or styled text above the checkboxes, and each checkbox keeps its own `label`. See the example "Checkbox on a whole screen".
 - Write the `label` as the statement that becomes true when marked ("Send me the weekly summary").
 - Use `description` for the consequence, and `boxed` when each option is a row the person compares.
 - The change only takes effect when the form is saved.
@@ -2376,7 +2377,7 @@ How to use:
 - Numbers follow the page language; `formatOptions` takes Intl.NumberFormat options (for example `{ maximumFractionDigits: 1 }`), and `locale` overrides the language. On mobile the default language is pt-BR.
 - The bar runs one normal range past each limit by default, not below 0 when the limits are positive. Set `min` and `max` to show critical zones; a value past either end sits at the end with an arrow and the exact number stays in the text.
 - The status badge always has a word, and screen readers hear one meter with name, value, unit, status and range. Don't repeat the value next to it.
-- `referenceStatus(value, { low, high, criticalLow?, criticalHigh? })` returns `"normal"`, `"low"`, `"high"`, `"criticalLow"` or `"criticalHigh"`, the same status the bar shows. Use it in a list that needs the status without the bar, such as a Badge on each row; the word for each status is up to the screen. `referenceScale` gives the positions of the bar for a drawing of your own.
+- `referenceStatus(value, { low, high, criticalLow?, criticalHigh? })` returns `"normal"`, `"low"`, `"high"`, `"criticalLow"` or `"criticalHigh"`, the same status the bar shows. For a list of readings, put one `ReferenceRange` per reading: each row then shows the bar and the status in words. Use `referenceStatus` only where the bar does not fit, such as a column inside a `Table` with a Badge; the word for each status is up to the screen. `referenceScale` gives the positions of the bar for a drawing of your own.
 
 Choose something else:
 
@@ -3416,6 +3417,7 @@ Choose something else:
 How to use:
 
 - Use it when people compare the same fields across many records: each column is a field and each row is one record.
+- On a whole page, the page title and the page actions go in `PageHeader` (`title`, `lead`, `actions`) above the table, never in a loose `h1` or a header row of your own. See the example "Table on a whole page".
 - Align numbers and amounts with `align="num"`, so digits line up on the right.
 - Turn on `searchable` for long lists, and `filterable` on columns with a few repeated values, such as status or owner.
 - Mark `sortable` only on the columns people sort by, such as date or amount.

@@ -273,6 +273,17 @@
             "screenCode": true
           }
         ]
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Blind round with the same requests the Codex CLI got on 30/12, on a package built from the next version's fixes (Stack gap by step number, KeyValueList grid, PageHeader description); Claude Code agent with Haiku, one new session per round",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
       }
     ]
   }

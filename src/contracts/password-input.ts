@@ -36,6 +36,8 @@ export interface PasswordInputCoreProps {
   defaultValue?: string;
   /** Called with the new value on each key. */
   onChange?: (value: string) => void;
+  /** The same as `onChange`, with the name Input, Select and Switch use for the value. */
+  onValueChange?: (value: string) => void;
   /** Text below the field. */
   hint?: string;
   /** Error below the field; colors the border. */
@@ -44,8 +46,10 @@ export interface PasswordInputCoreProps {
   disabled?: boolean;
   /** Shows the strength meter (weak, medium, strong). Use it when creating a password. */
   showStrength?: boolean;
-  /** Requirements listed under the field, each one marked as met or not while typing. */
-  rules?: PasswordRule[];
+  /** Requirements listed under the field. A rule object is marked as met or not while typing; a plain text is shown as a requirement without the mark, because only a `test` can check it. */
+  rules?: Array<PasswordRule | string>;
+  /** Takes the full width of the container, like Input. Default true. */
+  block?: boolean;
   /** Browser and password manager hint. Default "current-password"; "new-password" with `showStrength`. */
   autoComplete?: "current-password" | "new-password";
 }

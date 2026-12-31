@@ -56,12 +56,13 @@ export interface KeyValueItem {
   hint?: ReactNode;
 }
 
-export type KeyValueListLayout = "rows" | "columns";
+/** "grid" is another name for "columns". */
+export type KeyValueListLayout = "rows" | "columns" | "grid";
 
 /** Props for the KeyValueList component. */
 export interface KeyValueListCoreProps {
   items: KeyValueItem[];
-  /** "rows": label on the left and value on the right; "columns": grid of pairs, label on top. Default "rows". */
+  /** "rows": label on the left and value on the right; "columns" (or "grid"): grid of pairs, label on top. Default "rows". */
   layout?: KeyValueListLayout;
   /** Line between pairs. Default `true` in "rows". */
   dividers?: boolean;

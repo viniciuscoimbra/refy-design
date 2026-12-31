@@ -12,7 +12,8 @@ const meta = {
   tags: ["autodocs"],
   argTypes: {
     direction: { control: "inline-radio", options: ["vertical", "horizontal"] },
-    gap: { control: "select", options: ["none", "xs", "sm", "md", "lg", "xl"] },
+    // O tipo junta nome e número (gap={4}); sem type explícito o Storybook recusa o gap vindo da URL.
+    gap: { control: "select", options: ["none", "xs", "sm", "md", "lg", "xl"], type: { name: "string", required: false } },
     align: { control: "select", options: ["stretch", "start", "center", "end", "baseline"] },
     justify: { control: "select", options: ["start", "center", "end", "space-between"] },
     wrap: { control: "boolean" },

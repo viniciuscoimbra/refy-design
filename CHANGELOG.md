@@ -4,6 +4,24 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.50.0] - 2026-12-31
+
+Mobile: `@refy-design/mobile` goes to 1.28.0, with numeric `gap` and `justify="between"` on `Stack`, `layout="grid"` on `KeyValueList`, `description` on `PageHeader`, and `block`, text `rules` and `onValueChange` on `PasswordInput`.
+
+### Added
+
+- `PasswordInput` takes `onValueChange`, the name Input, Select and Switch use for the value, and `Stack` takes `justify="between"` as another name for `"space-between"`. In the AI tests of `Stack`, Haiku wrote both.
+- `PasswordInput` takes `block`, like Input, and plain texts in `rules`: a text shows as a requirement without the met mark, because only a rule object with `test` can be checked. In the AI tests of `Stack`, Haiku passed both to the password field and the screens did not compile.
+- `Stack` takes the step number of the theme spacing scale in `gap`: `gap={4}` is `--space-4`, the same as `"md"`. In the AI tests, Haiku wrote `gap={4}` in every screen of one session, which did not compile.
+- `KeyValueList` takes `layout="grid"` as another name for `"columns"`, and `PageHeader` takes `description` as another name for `lead`. In the AI tests, Haiku used both names and the screens did not compile.
+
+### Fixed
+
+- `Table`: the documentation gains an example of a whole page, with the title and the action in `PageHeader` and the page in `Stack as="main"`, and a usage line saying the page title never goes in a loose `h1` above the table. In the blind AI test on Codex, 6 of the 9 screens on 1.46.0 put a loose `h1` above the table (3 of 9); with the example alone, 6 of 9; with the usage line too, 9 of 9 on the local package, also after the example moved to a subject outside the test requests.
+- `ReferenceRange`: for a list of readings, the documentation now says to put one `ReferenceRange` per reading and keeps `referenceStatus` for a column inside a `Table`; it gains the example "List of readings". In the blind AI test on Codex, the three list screens on 1.46.0 used `referenceStatus` with a Badge and no `ReferenceRange` (6 of 9); with the fix, 9 of 9 on the local package.
+- `Checkbox`: a usage line says the page title goes in `PageHeader`. On Codex, with the whole-screen example alone, one session of three still wrote a loose `h1` (6 of 9, as on 1.46.0); with the line too, a new blind round made 9 of 9.
+- `VideoCall` made 9 of 9 in a new blind round on Codex with the photo rule above (0 of 9 on 1.46.0). `Avatar` and `FloatingPanel` went from 7 and 8 of 9 to 9 of 9 in the same round without a change to their documentation, which may be variation between rounds.
+
 ## [1.49.0] - 2026-12-31
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.

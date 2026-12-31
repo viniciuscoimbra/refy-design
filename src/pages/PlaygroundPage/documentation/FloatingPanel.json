@@ -433,6 +433,22 @@
             "screenCode": true
           }
         ]
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Blind round with the same requests the Codex CLI got on 30/12, on a package built from the next version's fixes (Stack gap by step number, KeyValueList grid, PageHeader description); Claude Code agent with Haiku, one new session per round. One session imported lucide-react, the icon library the catalog recommends; its three screens compile and open with it installed and count as passing",
+        "passed": 8,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Stat delta as plain text instead of a StatDelta object: the screen does not compile",
+            "count": 1
+          }
+        ]
       }
     ]
   }

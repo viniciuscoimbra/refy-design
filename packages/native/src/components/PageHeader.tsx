@@ -7,7 +7,8 @@ import { baseText, renderText } from "../primitives";
 export interface PageHeaderProps extends PageHeaderCoreProps, Omit<ViewProps, "children"> {}
 
 /** Cabeçalho de página: eyebrow mono, título display, lead e ações à direita. */
-export function PageHeader({ eyebrow, title, lead, actions, breadcrumb, style, ...rest }: PageHeaderProps) {
+export function PageHeader({ eyebrow, title, lead: leadProp, description, actions, breadcrumb, style, ...rest }: PageHeaderProps) {
+  const lead = leadProp ?? description;
   const t = useRefy();
   const eyebrowSize = t.pick<number>("--text-eyebrow", 11);
   const titleSize = t.pick<number>("--text-h3", 30);

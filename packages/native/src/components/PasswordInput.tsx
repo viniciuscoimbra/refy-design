@@ -24,14 +24,15 @@ const ANNOUNCE_DELAY = 800;
  * Password field with an eye toggle (the keyboard stays open) and, when creating a password, a
  * strength meter and requirements. Screen readers hear the strength after a pause in typing.
  */
-export function PasswordInput({ label, hideLabel = false, value: valueProp, defaultValue = "", onChange, hint, error, disabled = false, showStrength = false, rules, autoComplete, placeholder, maxLength, style, ...rest }: PasswordInputProps) {
+export function PasswordInput({ label, hideLabel = false, value: valueProp, defaultValue = "", onChange, onValueChange, hint, error, disabled = false, showStrength = false, rules, block = true, autoComplete, placeholder, maxLength, style, ...rest }: PasswordInputProps) {
   const t = useRefy();
   const labelId = useId();
   const [inner, setInner] = useState(defaultValue);
   const value = valueProp ?? inner;
   const [visible, setVisible] = useState(false);
   const [focused, setFocused] = useState(false);
-  const list = rules ?? [];
+  const list = (rules ?? []).filter((rule): rule is PasswordRule => typeof rule !== "string");
+  const notes = (rules ?? []).filter((rule): rule is string => typeof rule === "string");
   const result = passwordStrength(value, list);
   const summary =
     result.level === "empty"
@@ -54,7 +55,7 @@ export function PasswordInput({ label, hideLabel = false, value: valueProp, defa
   const small = baseText(t, { size: t.pick<number>("--text-xs"), leading: "--leading-snug", color: "--ink-3" });
   const ink = t.pick<string>("--ink-2");
   return (
-    <View {...rest} style={[{ alignSelf: "stretch", gap: 6 }, style]}>
+    <View {...rest} style={[{ alignSelf: block ? "stretch" : "flex-start", gap: 6 }, style]}>
       <FieldShell label={hideLabel ? undefined : label} labelId={labelId} hint={hint} error={error} block>
         <View style={[surfaceStyle(t, { focused, error: Boolean(error), disabled }), { flexDirection: "row", alignItems: "center", height, paddingLeft: t.pick<number>("--field-padding-inline", 12), paddingRight: 4 }]}>
           <TextInput
@@ -75,6 +76,7 @@ export function PasswordInput({ label, hideLabel = false, value: valueProp, defa
             onChangeText={(text) => {
               if (valueProp === undefined) setInner(text);
               onChange?.(text);
+              onValueChange?.(text);
             }}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
@@ -107,7 +109,7 @@ export function PasswordInput({ label, hideLabel = false, value: valueProp, defa
           {result.level !== "empty" ? <Text style={{ ...small, color: t.pick<string>(`${tone}-ink`, tone) }}>{`Força da senha: ${LEVEL[result.level]}`}</Text> : null}
         </View>
       ) : null}
-      {list.length ? (
+      {list.length || notes.length ? (
         <View accessibilityLabel="Requisitos da senha" style={{ gap: 2 }}>
           {list.map((rule) => {
             const met = result.passed.includes(rule.id);
@@ -120,6 +122,14 @@ export function PasswordInput({ label, hideLabel = false, value: valueProp, defa
               </View>
             );
           })}
+          {notes.map((note) => (
+            <View key={`note-${note}`} accessible accessibilityLabel={`${note}, não conferido aqui`} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              <Svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke={t.pick<string>("--ink-2")} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <Path d="M8 12h8" />
+              </Svg>
+              <Text style={{ ...small, color: t.pick<string>("--ink-2") }}>{note}</Text>
+            </View>
+          ))}
         </View>
       ) : null}
     </View>

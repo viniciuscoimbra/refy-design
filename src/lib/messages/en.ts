@@ -737,6 +737,7 @@ export const passwordInput = {
   requirements: "Password requirements",
   met: "met",
   unmet: "not met",
+  noted: "not checked here",
   rulesMet: (met: number, total: number) => `${met} of ${total} requirements met`,
   capsLock: "Caps Lock is on",
 };

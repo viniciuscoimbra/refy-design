@@ -13,7 +13,8 @@ export interface KeyValueListProps extends KeyValueListCoreProps, Omit<HTMLAttri
  * KeyValueList: pares de rótulo e valor, como ficha técnica, detalhes de pedido ou dados de
  * contato. Sai como `<dl>`, então o leitor de tela anuncia cada valor com o rótulo dele.
  */
-export function KeyValueList({ items, layout = "rows", dividers, title, className, ...rest }: KeyValueListProps) {
+export function KeyValueList({ items, layout: layoutProp = "rows", dividers, title, className, ...rest }: KeyValueListProps) {
+  const layout = layoutProp === "grid" ? "columns" : layoutProp;
   const lines = dividers ?? layout === "rows";
   const titleId = useId();
   const list = (

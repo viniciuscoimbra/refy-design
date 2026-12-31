@@ -4,6 +4,7 @@
   "usage": {
     "howToUse": [
       "Use it for an option that can be on or off regardless of the others: accept terms, receive news, one item of a list.",
+      "On a whole screen, the page title goes in `PageHeader`, never in a loose `h1` or styled text above the checkboxes, and each checkbox keeps its own `label`. See the example \"Checkbox on a whole screen\".",
       "Write the `label` as the statement that becomes true when marked (\"Send me the weekly summary\").",
       "Use `description` for the consequence, and `boxed` when each option is a row the person compares.",
       "The change only takes effect when the form is saved."
@@ -341,6 +342,17 @@
           "Terms acceptance: Continue only proceeds with the box checked, and an error message appears on trying without it.",
           "A 'Select all' box that becomes indeterminate when only some of the four items are checked."
         ],
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "note": "Blind round with the same requests the Codex CLI got on 30/12, on a package built from the next version's fixes (Stack gap by step number, KeyValueList grid, PageHeader description); Claude Code agent with Haiku, one new session per round",
         "passed": 9,
         "total": 9,
         "otherFamily": 0,

@@ -9,7 +9,8 @@ export type { KeyValueItem, KeyValueListLayout };
 export interface KeyValueListProps extends KeyValueListCoreProps, Omit<ViewProps, "children"> {}
 
 /** Pares de rótulo e valor: linhas com valor à direita, ou grade de pares com rótulo em cima. */
-export function KeyValueList({ items, layout = "rows", dividers, title, style, ...rest }: KeyValueListProps) {
+export function KeyValueList({ items, layout: layoutProp = "rows", dividers, title, style, ...rest }: KeyValueListProps) {
+  const layout = layoutProp === "grid" ? "columns" : layoutProp;
   const t = useRefy();
   const [width, setWidth] = useState(0);
   const lines = dividers ?? layout === "rows";

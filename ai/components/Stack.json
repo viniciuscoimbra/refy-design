@@ -56,7 +56,7 @@
           "defaultValue": "\"md\"",
           "type": "StackGap | undefined",
           "required": false,
-          "description": "Space between children, from the theme spacing scale. Default \"md\"."
+          "description": "Space between children, from the theme spacing scale: a step name (\"md\") or its number (4 is --space-4). Default \"md\"."
         },
         {
           "name": "align",
@@ -169,7 +169,12 @@
     },
     {
       "name": "StackGap",
-      "description": "Steps of the theme spacing scale: none 0, xs --space-1, sm --space-2, md --space-4, lg --space-6, xl --space-8.",
+      "description": "Space between children: a step name (\"md\") or the step number of the theme scale (4).",
+      "definition": "StackGapName | StackGapStep"
+    },
+    {
+      "name": "StackGapName",
+      "description": "Steps of the theme spacing scale by name: none 0, xs --space-1, sm --space-2, md --space-4, lg --space-6, xl --space-8.",
       "values": [
         "\"none\"",
         "\"xs\"",
@@ -180,12 +185,29 @@
       ]
     },
     {
+      "name": "StackGapStep",
+      "description": "The same scale by number: `gap={4}` is --space-4, the same as \"md\". 0 is none.",
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
       "name": "StackJustify",
+      "description": "\"between\" is another name for \"space-between\".",
       "values": [
         "\"start\"",
         "\"center\"",
         "\"end\"",
-        "\"space-between\""
+        "\"space-between\"",
+        "\"between\""
       ]
     }
   ],
@@ -247,6 +269,30 @@
         "model": "Claude Haiku",
         "role": "light",
         "passed": 6,
+        "total": 9
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 7,
+        "total": 9
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 6,
+        "total": 9
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Claude Haiku",
+        "role": "light",
+        "passed": 7,
         "total": 9
       }
     ]

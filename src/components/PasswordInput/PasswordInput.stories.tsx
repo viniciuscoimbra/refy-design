@@ -53,3 +53,17 @@ export const Estados: Story = {
     </div>
   ),
 };
+
+/** Rules in plain text: a text in `rules` shows as a requirement with a dash, never with the check, because only a rule object with `test` can be checked as the person types. Use text for what the server checks, such as a password used before. `block` makes the field take the whole width. */
+export const RegrasEmTexto: Story = {
+  name: "Rules in plain text",
+  render: () => (
+    <PasswordInput
+      label="New password"
+      block
+      showStrength
+      defaultValue="Harbor-2027"
+      rules={[rules[0], rules[2], "Different from your last three passwords"]}
+    />
+  ),
+};

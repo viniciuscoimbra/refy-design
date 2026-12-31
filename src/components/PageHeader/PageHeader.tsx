@@ -13,6 +13,8 @@ export interface PageHeaderProps
   title: ReactNode;
   /** Lead/description under the title (max 62ch, secondary color). */
   lead?: ReactNode;
+  /** Another name for `lead`; `lead` wins when both come. */
+  description?: ReactNode;
   /** Actions on the right (`Button`/`SplitButton`), aligned to the bottom of the text block. */
   actions?: ReactNode;
   /** Trail slot above the eyebrow: pass the `Breadcrumb` atom. A breadcrumb always leads back to the parent. */
@@ -37,9 +39,10 @@ export interface PageHeaderProps
  */
 export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
   function PageHeader(
-    { eyebrow, title, lead, actions, breadcrumb, className, ...rest },
+    { eyebrow, title, lead: leadProp, description, actions, breadcrumb, className, ...rest },
     ref
   ) {
+    const lead = leadProp ?? description;
     return (
       <header ref={ref} className={cn(styles.header, className)} {...rest}>
         {breadcrumb != null && <div className={styles.breadcrumb}>{breadcrumb}</div>}

@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ReferenceRange } from "./ReferenceRange";
 import { LocaleProvider } from "../../locales/pt";
+import { PageHeader } from "../PageHeader";
+import { Stack } from "../Stack";
 
 const meta = {
   id: "components-molecules-referencerange",
@@ -67,4 +69,27 @@ export const Decimais: Story = {
       <ReferenceRange label="Potassium" value={5.85} unit="mmol/L" low={3.5} high={5.1} criticalHigh={6.5} formatOptions={{ minimumFractionDigits: 1, maximumFractionDigits: 2 }} />
     </LocaleProvider>
   ),
+};
+
+/** A list of readings on a whole page: one `ReferenceRange` per reading, so each row shows its bar and the status in words (Low, Normal, High). The page title goes in `PageHeader`. Keep `referenceStatus` for a column inside a `Table`, where the bar does not fit. */
+export const ListaDeResultados: Story = {
+  name: "List of readings",
+  render: () => {
+    const readings = [
+      { label: "pH", value: 7.9, low: 7.2, high: 7.8 },
+      { label: "Free chlorine", value: 1.4, unit: "mg/L", low: 1, high: 3 },
+      { label: "Water temperature", value: 26, unit: "°C", low: 26, high: 30 },
+      { label: "Alkalinity", value: 70, unit: "mg/L", low: 80, high: 120 },
+    ];
+    return (
+      <Stack as="section" gap="lg">
+        <PageHeader title="Pool water" lead="Measured this morning" />
+        <Stack gap="md">
+          {readings.map((reading) => (
+            <ReferenceRange key={reading.label} {...reading} formatOptions={{ maximumFractionDigits: 1 }} />
+          ))}
+        </Stack>
+      </Stack>
+    );
+  },
 };

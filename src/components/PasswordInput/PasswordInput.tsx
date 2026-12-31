@@ -36,11 +36,13 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
     value: valueProp,
     defaultValue = "",
     onChange,
+    onValueChange,
     hint,
     error,
     disabled = false,
     showStrength = false,
     rules,
+    block = true,
     autoComplete,
     className,
     id,
@@ -63,7 +65,8 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
   const [visible, setVisible] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
   const [announcement, setAnnouncement] = useState("");
-  const list = rules ?? [];
+  const list = (rules ?? []).filter((rule): rule is PasswordRule => typeof rule !== "string");
+  const notes = (rules ?? []).filter((rule): rule is string => typeof rule === "string");
   const result = passwordStrength(value, list);
   const levelText = (level: PasswordStrengthLevel) => (level === "empty" ? "" : m[level]);
   const summary =
@@ -88,11 +91,11 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
   };
   const toggle = () => setVisible((shown) => !shown);
   const help = error || hint;
-  const described = [describedBy, help ? helpId : undefined, showStrength && result.level !== "empty" ? strengthId : undefined, list.length ? rulesId : undefined].filter(Boolean).join(" ") || undefined;
+  const described = [describedBy, help ? helpId : undefined, showStrength && result.level !== "empty" ? strengthId : undefined, list.length || notes.length ? rulesId : undefined].filter(Boolean).join(" ") || undefined;
   const filled = result.level === "weak" ? 1 : result.level === "medium" ? 2 : result.level === "strong" ? 3 : 0;
 
   return (
-    <div className={cn(styles.root, className)}>
+    <div className={cn(styles.root, !block && styles.inline, className)}>
       <label htmlFor={inputId} className={cn(field.label, hideLabel && styles.srOnly)}>{label}</label>
       <div data-refy-field="" className={cn(field.surface, styles.shell, error && field.error, disabled && field.disabled)}>
         <input
@@ -111,6 +114,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
           onChange={(event) => {
             if (valueProp === undefined) setInner(event.target.value);
             onChange?.(event.target.value);
+            onValueChange?.(event.target.value);
           }}
           onKeyDown={(event) => {
             readCaps(event);
@@ -163,7 +167,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
           <p id={strengthId} className={styles.strengthText}>{result.level === "empty" ? "\u00a0" : m.strength(levelText(result.level))}</p>
         </div>
       )}
-      {list.length > 0 && (
+      {(list.length > 0 || notes.length > 0) && (
         <ul id={rulesId} className={styles.rules} aria-label={m.requirements}>
           {list.map((rule) => {
             const met = result.passed.includes(rule.id);
@@ -174,6 +178,12 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
               </li>
             );
           })}
+          {notes.map((note) => (
+            <li key={`note-${note}`} className={cn(styles.rule, styles.ruleNote)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8" /></svg>
+              <span>{note}<span className={styles.srOnly}>{`, ${m.noted}`}</span></span>
+            </li>
+          ))}
         </ul>
       )}
       <div aria-live="polite" className={styles.srOnly}>{announcement}</div>

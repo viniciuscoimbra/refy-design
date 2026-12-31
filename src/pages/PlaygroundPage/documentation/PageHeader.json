@@ -48,6 +48,12 @@
           "description": "Lead/description under the title (max 62ch, secondary color)."
         },
         {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Another name for `lead`; `lead` wins when both come."
+        },
+        {
           "name": "actions",
           "type": "ReactNode",
           "required": false,

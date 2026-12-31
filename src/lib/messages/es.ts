@@ -1113,6 +1113,7 @@ uptimeBar: {
     requirements: "Requisitos de la contraseña",
     met: "cumplido",
     unmet: "sin cumplir",
+    noted: "no se comprueba aquí",
     rulesMet: (met: number, total: number) => `${met} de ${total} requisitos cumplidos`,
     capsLock: "Bloq Mayús activado",
   },

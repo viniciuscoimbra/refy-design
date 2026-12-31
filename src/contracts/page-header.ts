@@ -10,6 +10,8 @@ export interface PageHeaderCoreProps {
   title: ReactNode;
   /** Lead/descrição sob o título (máx. 62ch, cor secundária). */
   lead?: ReactNode;
+  /** Another name for `lead`; `lead` wins when both come. */
+  description?: ReactNode;
   /** Ações à direita (`Button`/`SplitButton`), alinhadas à base do bloco de texto. */
   actions?: ReactNode;
   /** Slot de trilha acima do eyebrow — passe o átomo `Breadcrumb`. Regra do PO: breadcrumb sempre com volta ao pai. */

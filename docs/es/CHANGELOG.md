@@ -4,6 +4,24 @@
 
 Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
+## [1.50.0] - 2026-12-31
+
+Mobile: `@refy-design/mobile` pasa a 1.28.0, con `gap` numérico y `justify="between"` en `Stack`, `layout="grid"` en `KeyValueList`, `description` en `PageHeader`, y `block`, `rules` en texto y `onValueChange` en `PasswordInput`.
+
+### Añadido
+
+- `PasswordInput` acepta `onValueChange`, el nombre que Input, Select y Switch usan para el valor, y `Stack` acepta `justify="between"` como otro nombre de `"space-between"`. En las pruebas de IA de `Stack`, Haiku escribió los dos.
+- `PasswordInput` acepta `block`, como Input, y textos sueltos en `rules`: el texto aparece como requisito sin la marca de cumplido, porque solo una regla con `test` puede comprobarse. En las pruebas de IA de `Stack`, Haiku pasó los dos al campo de contraseña y las pantallas no compilaban.
+- `Stack` acepta en `gap` el número del paso de la escala de espacio del tema: `gap={4}` es `--space-4`, lo mismo que `"md"`. En las pruebas de IA, Haiku escribió `gap={4}` en todas las pantallas de una sesión, que no compilaban.
+- `KeyValueList` acepta `layout="grid"` como otro nombre de `"columns"`, y `PageHeader` acepta `description` como otro nombre de `lead`. En las pruebas de IA, Haiku usó los dos nombres y las pantallas no compilaban.
+
+### Corregido
+
+- `Table`: la documentación suma un ejemplo de página entera, con el título y la acción en `PageHeader` y la página en `Stack as="main"`, y una línea de uso que dice que el título de la página nunca va en un `h1` suelto encima de la tabla. En la prueba de IA a ciegas en Codex, 6 de las 9 pantallas en 1.46.0 pusieron un `h1` suelto encima de la tabla (3 de 9); solo con el ejemplo, 6 de 9; con la línea de uso también, 9 de 9 en el paquete local, también después de que el ejemplo pasó a un tema fuera de los pedidos de la prueba.
+- `ReferenceRange`: en una lista de mediciones, la documentación ahora dice que se ponga un `ReferenceRange` por medición y deja `referenceStatus` para una columna dentro de una `Table`; suma el ejemplo "Lista de mediciones". En la prueba de IA a ciegas en Codex, las tres pantallas de lista en 1.46.0 usaron `referenceStatus` con un Badge y ningún `ReferenceRange` (6 de 9); con el arreglo, 9 de 9 en el paquete local.
+- `Checkbox`: una línea de uso dice que el título de la página va en `PageHeader`. En Codex, solo con el ejemplo de pantalla entera, una sesión de tres todavía escribió un `h1` suelto (6 de 9, como en 1.46.0); con la línea también, una ronda nueva a ciegas hizo 9 de 9.
+- `VideoCall` hizo 9 de 9 en una ronda nueva a ciegas en Codex con la regla de la foto de arriba (0 de 9 en 1.46.0). `Avatar` y `FloatingPanel` pasaron de 7 y 8 de 9 a 9 de 9 en la misma ronda sin cambios en su documentación, lo que puede ser variación entre rondas.
+
 ## [1.49.0] - 2026-12-31
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
