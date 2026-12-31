@@ -1,4 +1,4 @@
-import { loadFamilyText, tr } from "../RefySitePage/i18n";
+import { currentLocale, loadFamilyText, localePath, tr } from "../RefySitePage/i18n";
 import { MobileDocumentation, MobileToc, PlatformToggle } from "./MobileDocumentation";
 import { syncPlatformUrl, usePlatform } from "../RefySitePage/platform";
 import { useEffect, useReducer, useState } from "react";
@@ -28,6 +28,7 @@ import { familySince, isNewerThanBaseline, missingIn, NotInVersion, propDeprecat
 // Selo da ficha. "experimental" do registro aparece como Beta (docs/QUALITY.md).
 const maturityLabel = { "nao-avaliado": "Não avaliado", experimental: "Beta", estavel: "Estável", depreciado: "Descontinuado" } as const;
 const maturityTone = { "nao-avaliado": "neutral", experimental: "info", estavel: "success", depreciado: "warn" } as const;
+import { levelNames, levelOf, levelTones, modelNames } from "../RefySitePage/aiTestLevels";
 import { propSince } from "../RefySitePage/propVersions";
 
 // Marca de versão da propriedade: obsoleta (com a troca, na coluna de uso) e a versão em que chegou,
@@ -89,16 +90,36 @@ export interface ComponentDocument extends DocumentationGuidanceData {
   /** Teste de IA da família (scripts/ai-tests.mjs); ausente quando ainda não foi medida. */
   aiTests?: { prompts: string[]; runs: AiTestRun[] };
 }
+// Farol da ficha, os mesmos selos e nomes da página Compatibilidade e da home (pedido de 30/12, horário de
+// Brasília: só o nível por modelo, sem pedidos, placar nem erros; os registros completos ficam em
+// src/catalog/ai-tests). Conta a última rodada às cegas de cada modelo, com as telas que usaram a família;
+// modelo sem rodada às cegas fica fora da tabela, e ficha sem nenhum diz que ainda não tem nível.
+const aiTestModels = [
+  { role: "strong", model: "sonnet" },
+  { role: "light", model: "haiku" },
+  { role: "cross", model: "codex" },
+] as const;
+type AiRun = { role: string; passedWithFamily: number; total: number; blind?: boolean };
+const aiTestLevelsOf = (runs: AiRun[] = []) => aiTestModels.flatMap(({ role, model }) => {
+  const blind = runs.filter((run) => run.role === role && run.blind).slice(-1)[0];
+  return blind ? [{ role, name: modelNames[model], level: levelOf(blind.passedWithFamily, blind.total) }] : [];
+});
 interface AiTestRun {
   date: string;
+  /** Telas que falharam só por erro do código que a IA escreveu (screenCode). */
+  screenCode?: number;
   version: string;
   model: string;
-  role: "strong" | "light";
+  role: "strong" | "light" | "cross";
   /** O que a rodada mediu, quando a família tem mais de uma no mesmo dia (antes e depois de um conserto). */
   note?: string;
+  /** Rodada às cegas: a IA não via os pedidos do teste no catálogo (scripts/ai-tests.mjs, isBlind). */
+  blind?: boolean;
   /** Pedidos próprios da rodada, quando ela não usou os três da família (rodada cega com pedidos novos). */
   prompts?: string[];
   passed: number;
+  /** Telas certas que usaram a família: o que o farol conta (scripts/ai-tests.mjs). */
+  passedWithFamily: number;
   total: number;
   otherFamily: number;
   errors: Array<{ text: string; count: number; screenCode?: boolean }>;
@@ -250,6 +271,8 @@ export function ComponentDocumentation({
       "Range",
       "TableOfContents",
     ].includes(id);
+  const aiTestLevels = aiTestLevelsOf(doc.aiTests?.runs);
+  const compatHref = localePath(currentLocale(), "/docs/compatibilidade");
   const sections = [
     { id: "installation", label: tr("Instalação") },
     { id: "usage", label: tr("Uso") },
@@ -262,7 +285,7 @@ export function ComponentDocumentation({
     { id: "api-reference", label: tr("Referência da API") },
     ...(doc.types?.length ? [{ id: "types", label: tr("Tipos") }] : []),
     ...(doc.tokens.length ? [{ id: "tokens", label: tr("Tokens do componente") }] : []),
-    { id: "ai-tests", label: tr("Teste com IA") },
+    { id: "ai-tests", label: tr("Compatibilidade") },
   ];
   const slots =
     doc.api
@@ -478,45 +501,28 @@ export function ComponentDocumentation({
             </div>
           </Section>
         )}
-        <Section id="ai-tests" title={tr("Teste com IA")}>
-          {doc.aiTests ? (<>
-            <p>
-              {tr("Uma IA montou cada pedido abaixo só com o catálogo do refy, sem compilar, três vezes por modelo. A tela conta como certa quando compila, passa no refy check e abre sem erro.")}</p>
-            <ol>
-              {doc.aiTests.prompts.map((prompt) => <li key={prompt}>{tr(prompt)}</li>)}
-            </ol>
+        <Section id="ai-tests" title={tr("Compatibilidade")}>
+          {aiTestLevels.length ? (
             <div className={styles.tableScroll}>
-              <table>
-                <caption>{tr("Teste com IA de")} {entry.label}</caption>
+              <table className={styles.aiTestTable} aria-label={`${tr("Compatibilidade de")} ${entry.label}`}>
                 <thead>
                   <tr>
-                    <th>{tr("Modelo")}</th>
-                    <th>{tr("Telas certas")}</th>
-                    <th>{tr("Erros")}</th>
+                    <th scope="col">{tr("Modelo")}</th>
+                    <th scope="col">{tr("Neste componente")}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {doc.aiTests.runs.map((run, index) => (
-                    <tr key={index}>
-                      <td>
-                        {run.model} ({tr(run.role === "strong" ? "forte" : "leve")})
-                        <span className={styles.aiTestWhen}>{run.date} · {run.version === "unreleased" ? tr("Próxima versão") : run.version}</span>
-                        {run.note && <span className={styles.aiTestWhen}>{tr(run.note)}</span>}
-                        {run.prompts && <span className={styles.aiTestWhen}>{tr("Pedidos desta rodada:")} {run.prompts.map((prompt) => tr(prompt)).join(" · ")}</span>}
-                      </td>
-                      <td>{run.passed}/{run.total}</td>
-                      <td>
-                        {run.errors.length ? run.errors.map((error) => `${tr(error.text)} (${error.count})${error.screenCode ? ` ${tr("(erro do código da tela, não da biblioteca: não tira o selo)")}` : ""}`).join("; ") : tr("Nenhum")}
-                        {run.otherFamily > 0 && <span className={styles.aiTestWhen}>{tr("Em")} {run.otherFamily} {tr("telas a IA usou outra família.")}</span>}
-                      </td>
+                  {aiTestLevels.map(({ role, name, level }) => (
+                    <tr key={role}>
+                      <th scope="row">{name}</th>
+                      <td><Badge tone={levelTones[level]} dot>{levelNames[currentLocale()][level]}</Badge></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </>) : (
-            <p>{tr("Ainda não medido. Família nova ou com API mudada só fica estável com 9 de 9 telas certas no modelo forte.")}</p>
-          )}
+          ) : <p>{tr("Este componente ainda não tem nível de compatibilidade.")}</p>}
+          <p><a className={styles.aiTestLink} href={compatHref}>{tr("Nível geral de cada modelo")}</a></p>
         </Section>
         </>)}
         {footer}

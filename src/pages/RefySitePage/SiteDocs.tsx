@@ -17,6 +17,7 @@ import { cdnPage } from "./cdnPage.mjs";
 import { guidePages } from "./SiteGuides";
 import { FamilyLinked } from "./familyLinksHost";
 import { motionDocsMeta } from "./motionDocsMeta";
+import { compatibilityPage } from "./SiteCompatibility";
 import { foundationPages } from "./SiteFoundationsMeta";
 export { loadFoundations } from "./SiteFoundationsMeta";
 import { patternPages } from "./SitePatternsMeta";
@@ -730,19 +731,7 @@ const pt: Record<BaseTopic, DocBody> = {
   },
   "sem-bundler": noBundlerPage("pt"),
   icones: iconsPage("pt"),
-  compatibilidade: {
-    sections: [["web", "Web"], ["mobile-req", "Mobile"]],
-    body: (<>
-      <section id="web">
-        <h2>Web</h2>
-        <p><code>react</code> e <code>react-dom</code> 18 ou mais. Os componentes rodam em Next.js com <code>"use client"</code> já declarado.</p>
-      </section>
-      <section id="mobile-req">
-        <h2>Mobile</h2>
-        <p><code>react</code> 19.1, <code>react-native</code> 0.76 (nova arquitetura) e <code>react-native-svg</code> 15.</p>
-      </section>
-    </>),
-  },
+  compatibilidade: compatibilityPage("pt"),
   versoes: versionsPage("pt"),
   a2ui: a2uiPage("pt"),
   movimento: motionPage("pt"),
@@ -817,19 +806,7 @@ const en: Record<BaseTopic, DocBody> = {
   },
   "sem-bundler": noBundlerPage("en"),
   icones: iconsPage("en"),
-  compatibilidade: {
-    sections: [["web", "Web"], ["mobile-req", "Mobile"]],
-    body: (<>
-      <section id="web">
-        <h2>Web</h2>
-        <p><code>react</code> and <code>react-dom</code> 18 or later. Components run in Next.js with <code>"use client"</code> already declared.</p>
-      </section>
-      <section id="mobile-req">
-        <h2>Mobile</h2>
-        <p><code>react</code> 19.1, <code>react-native</code> 0.76 (new architecture) and <code>react-native-svg</code> 15.</p>
-      </section>
-    </>),
-  },
+  compatibilidade: compatibilityPage("en"),
   versoes: versionsPage("en"),
   a2ui: a2uiPage("en"),
   movimento: motionPage("en"),
@@ -904,19 +881,7 @@ const es: Record<BaseTopic, DocBody> = {
   },
   "sem-bundler": noBundlerPage("es"),
   icones: iconsPage("es"),
-  compatibilidade: {
-    sections: [["web", "Web"], ["mobile-req", "Móvil"]],
-    body: (<>
-      <section id="web">
-        <h2>Web</h2>
-        <p><code>react</code> y <code>react-dom</code> 18 o superior. Los componentes funcionan en Next.js con <code>"use client"</code> ya declarado.</p>
-      </section>
-      <section id="mobile-req">
-        <h2>Móvil</h2>
-        <p><code>react</code> 19.1, <code>react-native</code> 0.76 (nueva arquitectura) y <code>react-native-svg</code> 15.</p>
-      </section>
-    </>),
-  },
+  compatibilidade: compatibilityPage("es"),
   versoes: versionsPage("es"),
   a2ui: a2uiPage("es"),
   movimento: motionPage("es"),

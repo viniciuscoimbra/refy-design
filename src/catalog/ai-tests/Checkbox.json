@@ -206,6 +206,222 @@
     },
     {
       "date": "2026-12-30",
+      "version": "1.46.0",
+      "model": "Codex CLI gpt-6.3-astra",
+      "role": "cross",
+      "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "version": "1.46.0",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Sonnet, one new session per round",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Stack with as=\"main\", which Stack does not accept: the screen does not compile"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Stack with as=\"main\", which Stack does not accept: the screen does not compile"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Stack with as=\"main\", which Stack does not accept: the screen does not compile"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "version": "1.46.0",
+      "model": "Claude Haiku",
+      "role": "light",
+      "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Haiku, one new session per round",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Stack gap written as a number; Stack takes a step name: the screen does not compile"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Stack gap written as a number; Stack takes a step name: the screen does not compile"
+          ]
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Stack gap written as a number; Stack takes a step name: the screen does not compile"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "version": "unreleased",
       "model": "Claude Sonnet",
       "role": "strong",
@@ -336,6 +552,143 @@
           "usedFamily": true
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "version": "unreleased",
+      "model": "Codex CLI gpt-6.3-astra",
+      "role": "cross",
+      "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. With the whole-screen example alone.",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader"
+          ]
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Loose h1 as the page title instead of PageHeader"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "blind": true
+    },
+    {
+      "date": "2026-12-31",
+      "version": "unreleased",
+      "model": "Codex CLI gpt-6.3-astra",
+      "role": "cross",
+      "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. With the example and the usage line about the page title.",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "blind": true
     }
   ]
 }

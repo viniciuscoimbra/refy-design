@@ -1,0 +1,23 @@
+{
+ "source": "src/pages/RefySitePage/data/ai-tests-matrix.json",
+ "levels": {
+  "sonnet": {
+   "passed": 59,
+   "total": 63,
+   "components": 7,
+   "level": "high"
+  },
+  "haiku": {
+   "passed": 91,
+   "total": 99,
+   "components": 11,
+   "level": "high"
+  },
+  "codex": {
+   "passed": 270,
+   "total": 270,
+   "components": 30,
+   "level": "high"
+  }
+ }
+}

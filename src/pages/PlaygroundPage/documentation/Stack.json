@@ -265,6 +265,7 @@
         "version": "1.33.0",
         "model": "Claude Sonnet",
         "role": "strong",
+        "blind": true,
         "note": "Blind round: nine new requests, three per session, written before running and never shown in the catalog, the site or the repository. Every screen used Stack",
         "prompts": [
           "A checkout summary card: item lines one under the other, each with the name on the left and the price on the right, and a Pay button at the bottom.",
@@ -278,6 +279,8 @@
           "A step of a wizard: a heading, a group of radio options one below the other, and Back and Next buttons at the bottom, Next on the right."
         ],
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []
@@ -287,6 +290,7 @@
         "version": "1.33.0",
         "model": "Claude Haiku",
         "role": "light",
+        "blind": true,
         "note": "Same nine requests. One session copied the import line of the LocaleProvider card, which showed only the three-language provider. The card now leads with the one-language import",
         "prompts": [
           "A checkout summary card: item lines one under the other, each with the name on the left and the price on the right, and a Pay button at the bottom.",
@@ -300,6 +304,8 @@
           "A step of a wizard: a heading, a group of radio options one below the other, and Back and Next buttons at the bottom, Next on the right."
         ],
         "passed": 6,
+        "passedWithFamily": 6,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 1,
         "errors": [
@@ -314,12 +320,52 @@
         ]
       },
       {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Haiku, one new session per round",
+        "passed": 6,
+        "passedWithFamily": 6,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "PasswordInput rules as plain text instead of rule objects: the screen does not compile and breaks on opening",
+            "count": 2
+          },
+          {
+            "text": "Loose h1 as the page title instead of PageHeader",
+            "count": 1
+          }
+        ]
+      },
+      {
         "date": "2026-12-31",
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
+        "blind": true,
         "note": "Blind round with the same requests the Codex CLI got on 30/12, on a package built from the next version's fixes (Stack gap by step number, KeyValueList grid, PageHeader description); Claude Code agent with Haiku, one new session per round. First of three rounds: the screens that failed passed block and plain-text rules to PasswordInput",
         "passed": 7,
+        "passedWithFamily": 7,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -338,8 +384,11 @@
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
+        "blind": true,
         "note": "Second round, on a package that also takes block and plain-text rules in PasswordInput; Claude Code agent with Haiku, one new session per round, same requests",
         "passed": 6,
+        "passedWithFamily": 6,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -362,8 +411,11 @@
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
+        "blind": true,
         "note": "Third round, on a package that also takes onValueChange in PasswordInput and justify \"between\" in Stack; Claude Code agent with Haiku, one new session per round, same requests",
         "passed": 7,
+        "passedWithFamily": 7,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [

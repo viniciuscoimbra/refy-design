@@ -315,6 +315,8 @@
         "role": "strong",
         "note": "First test of the family, on the published 1.31.0",
         "passed": 9,
+        "passedWithFamily": 8,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 1,
         "errors": []
@@ -326,6 +328,8 @@
         "role": "light",
         "note": "First test of the family, on the published 1.31.0",
         "passed": 8,
+        "passedWithFamily": 6,
+        "screenCode": 1,
         "total": 9,
         "otherFamily": 3,
         "errors": [
@@ -348,6 +352,73 @@
           "A list of cholesterol readings over the last year where each row has a small badge saying low, normal or high."
         ],
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+        "passed": 9,
+        "passedWithFamily": 6,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 3,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Haiku, one new session per round",
+        "passed": 7,
+        "passedWithFamily": 5,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 2,
+        "errors": [
+          {
+            "text": "Card with title and description props, which belong to CardHeader: the screen does not compile",
+            "count": 1
+          },
+          {
+            "text": "Card title and font size written on the page, outside the theme",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. With the list example on a blood test and the patient-portal usage line.",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. Final: example moved to pool water readings, earlier screens removed from the bench.",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []

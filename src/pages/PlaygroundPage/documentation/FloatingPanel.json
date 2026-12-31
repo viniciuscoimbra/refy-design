@@ -336,6 +336,8 @@
         "role": "strong",
         "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt",
         "passed": 5,
+        "passedWithFamily": 5,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -356,6 +358,8 @@
         "role": "light",
         "note": "First round. The test request allowed imports only from the package root, while the guide asks for LocaleProvider from @refy-design/web/locales/pt",
         "passed": 1,
+        "passedWithFamily": 1,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -408,6 +412,8 @@
         "role": "strong",
         "note": "Second round, with the test request fixed: imports from the paths the catalog gives",
         "passed": 7,
+        "passedWithFamily": 7,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -424,6 +430,8 @@
         "role": "strong",
         "note": "After the fix this test found: the sidebar item icon is optional",
         "passed": 8,
+        "passedWithFamily": 8,
+        "screenCode": 1,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -435,12 +443,71 @@
         ]
       },
       {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+        "passed": 8,
+        "passedWithFamily": 8,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Canvas outline written with a color outside the theme tokens",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Sonnet, one new session per round",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Haiku, one new session per round",
+        "passed": 6,
+        "passedWithFamily": 6,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "PageHeader with an eyebrow prop, which it does not take: the screen does not compile",
+            "count": 2
+          },
+          {
+            "text": "VideoCall participants with Portuguese field names (nome, iniciais) instead of name: the screen does not compile",
+            "count": 1
+          }
+        ]
+      },
+      {
         "date": "2026-12-31",
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
+        "blind": true,
         "note": "Blind round with the same requests the Codex CLI got on 30/12, on a package built from the next version's fixes (Stack gap by step number, KeyValueList grid, PageHeader description); Claude Code agent with Haiku, one new session per round. One session imported lucide-react, the icon library the catalog recommends; its three screens compile and open with it installed and count as passing",
         "passed": 8,
+        "passedWithFamily": 8,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -449,6 +516,20 @@
             "count": 1
           }
         ]
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. No change to the FloatingPanel documentation since 1.46.0.",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
       }
     ]
   }

@@ -203,6 +203,266 @@
         "Show a single potassium result that is critically high, with the range and a note to call the clinic.",
         "A list of cholesterol readings over the last year where each row has a small badge saying low, normal or high."
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "version": "1.46.0",
+      "model": "Codex CLI gpt-6.3-astra",
+      "role": "cross",
+      "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "version": "1.46.0",
+      "model": "Claude Haiku",
+      "role": "light",
+      "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Haiku, one new session per round",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Card with title and description props, which belong to CardHeader: the screen does not compile"
+          ]
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": false
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": false,
+          "usedFamily": true,
+          "errors": [
+            "Card title and font size written on the page, outside the theme"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "version": "unreleased",
+      "model": "Codex CLI gpt-6.3-astra",
+      "role": "cross",
+      "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. With the list example on a blood test and the patient-portal usage line.",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "blind": true
+    },
+    {
+      "date": "2026-12-31",
+      "version": "unreleased",
+      "model": "Codex CLI gpt-6.3-astra",
+      "role": "cross",
+      "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. Final: example moved to pool water readings, earlier screens removed from the bench.",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "blind": true
     }
   ]
 }

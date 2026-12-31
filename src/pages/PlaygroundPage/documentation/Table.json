@@ -335,6 +335,8 @@
         "role": "strong",
         "note": "Before the row selection and row tone fixes",
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []
@@ -346,6 +348,102 @@
         "role": "strong",
         "note": "After the row selection and row tone fixes",
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+        "passed": 3,
+        "passedWithFamily": 3,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Loose h1 as the page title instead of PageHeader",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Sonnet, one new session per round",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Haiku, one new session per round",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. With the whole-page example alone, then on customers.",
+        "passed": 6,
+        "passedWithFamily": 6,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Loose h1 as the page title instead of PageHeader",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. With the example on customers and the usage line about the page title.",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. Final: example moved to shipments, earlier screens removed from the bench.",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []

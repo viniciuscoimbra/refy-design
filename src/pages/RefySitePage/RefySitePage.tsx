@@ -60,6 +60,7 @@ import { aiNavGroups, docGroupLabel, docHead, docTopics } from "./docsMeta";
 import { agentPrompt } from "./agentPrompt";
 import { HeroWords, LiveTemplate, heroText, playWords } from "./SiteHome";
 import { TemplatePicture, longDay } from "./TemplatePicture";
+import { HomeCompatibility } from "./HomeCompatibility";
 import type { DocTopic } from "./docsMeta";
 import { projectDescription, projectGroupLabel, projectLabel } from "./projectMeta";
 import { StoreButtons, agenticSeo, aiHref, aiNavLinks, aiPageMeta, aiTopics, storeLinks } from "./SiteAiMeta";
@@ -668,6 +669,7 @@ function LandingSections({ navigate, onLink, config, skins: themeIds, fontsReady
           <li><strong>A2UI</strong><span>{t(c.agent.a2ui)}</span><SiteLink href="/docs/a2ui" onLink={onLink}>{t(c.agent.guide)}</SiteLink></li>
         </ul>
       </LandingSection>
+      <HomeCompatibility onLink={onLink} link={SiteLink} />
       <section className={styles.templatesBlock} aria-labelledby="landing-templates">
         <div className={styles.landingText}>
           <h2 id="landing-templates">{t(c.templates.title)}</h2>

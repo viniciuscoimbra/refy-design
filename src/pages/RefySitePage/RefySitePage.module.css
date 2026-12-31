@@ -2397,3 +2397,47 @@
 .freshTemplates > h3 { margin: 0; }
 /* Link dentro de frase (rodapé): sublinhado, porque a cor sozinha não o separa do texto em volta. */
 .inlineLink { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Compatibilidade (home e página das Docs): o farol por modelo, uma linha por modelo, nível à direita. */
+.levelList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  max-width: 28rem;
+  border-top: 1px solid var(--line);
+}
+.levelList > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+/* O nome do modelo com o peso e a cor do cabeçalho de linha da tabela da página e da ficha. */
+.levelList > li > span:first-child {
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.testLevelsWrap {
+  margin-block: 16px 8px;
+}
+.testLevels {
+  width: 100%;
+  max-width: 28rem;
+  border-collapse: collapse;
+}
+.testLevels th,
+.testLevels td {
+  padding: 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+}
+.testLevels thead th {
+  font-weight: 600;
+}
+.testWhen {
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}

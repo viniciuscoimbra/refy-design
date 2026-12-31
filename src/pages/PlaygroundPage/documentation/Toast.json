@@ -216,6 +216,8 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []
@@ -226,6 +228,8 @@
         "model": "Claude Haiku",
         "role": "light",
         "passed": 8,
+        "passedWithFamily": 6,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 2,
         "errors": [
@@ -240,6 +244,7 @@
         "version": "1.32.0",
         "model": "Claude Sonnet",
         "role": "strong",
+        "blind": true,
         "note": "Blind sample of families already Stable. The first session wrote a loose h1 on its three screens; the second and third sessions repeat the same requests and add to the first one, they do not replace it",
         "prompts": [
           "After saving a form, show a short message at the corner saying it was saved.",
@@ -247,6 +252,8 @@
           "When an upload fails, show an error message that stays until the person closes it."
         ],
         "passed": 6,
+        "passedWithFamily": 6,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -261,6 +268,7 @@
         "version": "1.32.0",
         "model": "Claude Sonnet",
         "role": "strong",
+        "blind": true,
         "note": "Confirmation round with nine new requests, three per session, with the passing rule written before running and no repeats. One session again wrote a loose h1 on its three screens: Toast stays in observation, without the Stable badge",
         "prompts": [
           "After copying an invite link, tell the person briefly that the link was copied.",
@@ -274,6 +282,8 @@
           "When three photos fail to upload at the same time, show one message per failed photo, stacked."
         ],
         "passed": 6,
+        "passedWithFamily": 5,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 1,
         "errors": [
@@ -301,6 +311,36 @@
           "After a coupon is applied at checkout, show a success message with the discount amount."
         ],
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Haiku, one new session per round",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []

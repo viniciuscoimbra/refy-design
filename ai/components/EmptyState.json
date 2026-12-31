@@ -126,6 +126,14 @@
         "role": "strong",
         "passed": 9,
         "total": 9
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "passed": 9,
+        "total": 9
       }
     ]
   }

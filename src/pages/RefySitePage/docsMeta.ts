@@ -63,7 +63,7 @@ const heads: Record<Locale, Record<OwnTopic, DocHead>> = {
     "tema-por-arquivo": { label: "Tema por arquivo", group: "use", description: "Um JSON define cor, fonte, raio e densidade. Troque o arquivo e a interface toda muda." },
     "sem-bundler": { label: "Sem bundler", group: "use", description: "Uma página HTML solta, sem npm nem build: o refy e o React vêm do jsDelivr." },
     "icones": { label: "Ícones", group: "use", description: "O refy não traz conjunto de ícones. Use a Lucide: os mesmos nomes na web e no Mobile." },
-    "compatibilidade": { label: "Compatibilidade", group: "ref", description: "Versões que o pacote exige." },
+    "compatibilidade": { label: "Compatibilidade", group: "ref", description: "O nível de compatibilidade do refy com IA, como instalar em cada ferramenta e as versões que o pacote exige." },
     "a2ui": { label: "A2UI", group: "ai", description: "O agente manda mensagens A2UI e o app desenha a tela com os componentes e o tema do refy, na web e no React Native." },
   },
   en: {
@@ -79,7 +79,7 @@ const heads: Record<Locale, Record<OwnTopic, DocHead>> = {
     "tema-por-arquivo": { label: "Theming", group: "use", description: "One JSON sets color, font, radius and density. Swap the file and the whole interface changes." },
     "sem-bundler": { label: "No bundler", group: "use", description: "A standalone HTML page, no npm and no build: refy and React come from jsDelivr." },
     "icones": { label: "Icons", group: "use", description: "refy ships no icon set. Use Lucide: the same names on the web and on Mobile." },
-    "compatibilidade": { label: "Compatibility", group: "ref", description: "Versions the package requires." },
+    "compatibilidade": { label: "Compatibility", group: "ref", description: "refy's compatibility level with AI, how to install it in each tool and the versions the package requires." },
     "a2ui": { label: "A2UI", group: "ai", description: "The agent sends A2UI messages and the app draws the screen with refy's components and theme, on the web and in React Native." },
   },
   es: {
@@ -95,7 +95,7 @@ const heads: Record<Locale, Record<OwnTopic, DocHead>> = {
     "tema-por-arquivo": { label: "Tema por archivo", group: "use", description: "Un JSON define color, fuente, radio y densidad. Cambia el archivo y cambia toda la interfaz." },
     "sem-bundler": { label: "Sin bundler", group: "use", description: "Una página HTML suelta, sin npm ni build: refy y React vienen de jsDelivr." },
     "icones": { label: "Íconos", group: "use", description: "refy no trae un conjunto de íconos. Usa Lucide: los mismos nombres en la web y en Móvil." },
-    "compatibilidade": { label: "Compatibilidad", group: "ref", description: "Versiones que exige el paquete." },
+    "compatibilidade": { label: "Compatibilidad", group: "ref", description: "El nivel de compatibilidad de refy con IA, cómo instalarlo en cada herramienta y las versiones que exige el paquete." },
     "a2ui": { label: "A2UI", group: "ai", description: "El agente envía mensajes A2UI y la app dibuja la pantalla con los componentes y el tema de refy, en la web y en React Native." },
   },
 };

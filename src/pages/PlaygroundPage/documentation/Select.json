@@ -247,6 +247,8 @@
         "role": "strong",
         "note": "Before the fixes found by this test",
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []
@@ -258,6 +260,8 @@
         "role": "light",
         "note": "Before the fixes found by this test",
         "passed": 5,
+        "passedWithFamily": 5,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": [
@@ -278,6 +282,22 @@
         "role": "strong",
         "note": "After the fixes found by this test",
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []
@@ -287,8 +307,11 @@
         "version": "unreleased",
         "model": "Claude Haiku",
         "role": "light",
+        "blind": true,
         "note": "Blind round with the same requests the Codex CLI got on 30/12, on a package built from the next version's fixes (Stack gap by step number, KeyValueList grid, PageHeader description); Claude Code agent with Haiku, one new session per round",
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []

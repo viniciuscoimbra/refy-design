@@ -259,6 +259,8 @@
           "An avatar group showing three people and '+4' for the rest."
         ],
         "passed": 9,
+        "passedWithFamily": 6,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 3,
         "errors": []
@@ -270,8 +272,61 @@
         "role": "strong",
         "note": "Prompt 3 replaced; the other screens come from the previous run",
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+        "passed": 7,
+        "passedWithFamily": 7,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": [
+          {
+            "text": "Loose h2 and font family and size written on the page, outside the theme",
+            "count": 1
+          },
+          {
+            "text": "Font family and size written on the page, outside the theme",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Sonnet, one new session per round",
+        "passed": 9,
+        "passedWithFamily": 5,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 4,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Claude Haiku",
+        "role": "light",
+        "blind": true,
+        "note": "Blind round on the npm 1.46.0 package with the same prompt, rules and requests the Codex CLI got on 30/12; Claude Code agent with Haiku, one new session per round",
+        "passed": 9,
+        "passedWithFamily": 8,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 1,
         "errors": []
       },
       {
@@ -279,6 +334,7 @@
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
+        "blind": true,
         "note": "Blind round with new requests, written from the need before the round: in the 30/12 round the Sonnet answered the comment request with CommentThread and one header with UserMenu, which already draw the Avatar, so the screens were right without importing Avatar. Package built from the next version's fixes; Claude Code agent with Sonnet, one new session per round",
         "prompts": [
           "A profile page with the person's large photo at the top, their name and city below it, and a button to change the photo.",
@@ -286,6 +342,22 @@
           "A task card showing who the task is assigned to with a small photo in the corner, the task title and the due date."
         ],
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-31",
+        "version": "unreleased",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on a local package built with the 1.50.0 fixes. No change to the Avatar documentation since 1.46.0 beyond the run records.",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []

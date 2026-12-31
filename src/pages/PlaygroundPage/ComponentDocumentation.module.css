@@ -447,3 +447,14 @@
   display: block;
   color: var(--ink-3);
 }
+/* Seção Compatibilidade: tabela estreita como a da página Compatibilidade, título alinhado à esquerda e link
+   sublinhado como no resto do site. */
+.aiTestTable {
+  max-width: 28rem;
+}
+.aiTestTable th {
+  text-align: start;
+}
+.aiTestLink {
+  text-decoration: underline;
+}

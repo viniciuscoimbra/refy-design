@@ -4,6 +4,14 @@
 
 Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.51.0] - 2026-12-31
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.
+
+### Adicionado
+
+- A página Compatibilidade da documentação e a home mostram o nível de compatibilidade do refy com o ChatGPT (Codex): Alta, Média ou Baixa. A ficha de cada componente mostra o nível de cada modelo medido nele.
+
 ## [1.50.0] - 2026-12-31
 
 Mobile: o `@refy-design/mobile` vai a 1.28.0, com `gap` numérico e `justify="between"` no `Stack`, `layout="grid"` no `KeyValueList`, `description` no `PageHeader`, e `block`, `rules` em texto e `onValueChange` no `PasswordInput`.

@@ -1,0 +1,1502 @@
+{
+ "source": "src/catalog/ai-tests",
+ "families": 195,
+ "rows": [
+  {
+   "family": "Agenda",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 8,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "AlertDialog",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Avatar",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "newScreens": 3
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 7,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 5,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 8,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-30",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Badge",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 8,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "newScreens": 3
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Button",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 7,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Callout",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 7,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Card",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 3,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 3,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "newScreens": 6
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Charts",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Checkbox",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-30",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "DatePicker",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "newScreens": 3
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "EmptyState",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 7,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "newScreens": 3
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "FloatingPanel",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-25",
+     "version": "1.29.0",
+     "passedWithFamily": 5,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-25",
+     "version": "1.29.0",
+     "passedWithFamily": 1,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-25",
+     "version": "1.29.0",
+     "passedWithFamily": 7,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-25",
+     "version": "unreleased",
+     "passedWithFamily": 8,
+     "screenCode": 1,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 8,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 8,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Input",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "JsonTreeView",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-25",
+     "version": "1.29.0",
+     "passedWithFamily": 3,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-25",
+     "version": "1.29.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-25",
+     "version": "1.29.0",
+     "passedWithFamily": 8,
+     "screenCode": 1,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "LessonPath",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-27",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Menu",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "newScreens": 3
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Modal",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "newScreens": 3
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "PageHeader",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 8,
+     "screenCode": 1,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "PasswordInput",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "ReferenceRange",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "1.31.0",
+     "passedWithFamily": 8,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-26",
+     "version": "1.31.0",
+     "passedWithFamily": 6,
+     "screenCode": 1,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 5,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Segmented",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Select",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 5,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Stack",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "1.33.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-26",
+     "version": "1.33.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 7,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 7,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Stat",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Switch",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 0,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Table",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 3,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Tabs",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Ticket",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "1.31.0",
+     "passedWithFamily": 8,
+     "screenCode": 1,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-26",
+     "version": "1.31.0",
+     "passedWithFamily": 7,
+     "screenCode": 2,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "Toast",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-23",
+     "version": "unreleased",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "1.32.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "1.32.0",
+     "passedWithFamily": 5,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  },
+  {
+   "family": "VideoCall",
+   "runs": [
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "1.31.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-26",
+     "version": "1.31.0",
+     "passedWithFamily": 6,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-26",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 0,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "sonnet",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "haiku",
+     "date": "2026-12-30",
+     "version": "1.46.0",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    },
+    {
+     "model": "codex",
+     "date": "2026-12-31",
+     "version": "unreleased",
+     "passedWithFamily": 9,
+     "screenCode": 0,
+     "total": 9,
+     "blind": true
+    }
+   ]
+  }
+ ],
+ "unmeasured": [
+  "AccessibilityPanel",
+  "Accordion",
+  "ActivityItem",
+  "ApprovalWorkbench",
+  "AppShell",
+  "AspectRatio",
+  "AudioPlayer",
+  "AvatarGroup",
+  "BillingCard",
+  "BottomNav",
+  "BrandLogo",
+  "Breadcrumb",
+  "Bubble",
+  "BulkActionBar",
+  "ButtonGroup",
+  "Calendar",
+  "Carousel",
+  "Chip",
+  "ChoiceCard",
+  "Citation",
+  "CodeBlock",
+  "Collapsible",
+  "ColorField",
+  "Combobox",
+  "Command",
+  "CommentThread",
+  "CompareSlider",
+  "ComparisonTable",
+  "ConnectorCard",
+  "ContextMenu",
+  "Countdown",
+  "Coverflow",
+  "DangerZone",
+  "DataGrid",
+  "DateInput",
+  "DeliveryTracker",
+  "DeviceFrame",
+  "DiffView",
+  "Direction",
+  "Divider",
+  "Drawer",
+  "EmojiPicker",
+  "EntityCard",
+  "EventTimeline",
+  "Fab",
+  "FabMenu",
+  "Figure",
+  "FileUpload",
+  "FilterBar",
+  "FollowUp",
+  "Gantt",
+  "GeoAreaPicker",
+  "GoogleButton",
+  "GuestPicker",
+  "GuidedTour",
+  "HelpField",
+  "HelpMenu",
+  "Hero",
+  "HoverCard",
+  "IconButton",
+  "ImageCropper",
+  "ImageGallery",
+  "InlineEdit",
+  "InstallmentPicker",
+  "IntentComposer",
+  "Item",
+  "KanbanBoard",
+  "KanbanCard",
+  "Kbd",
+  "KeyValueEditor",
+  "KeyValueList",
+  "Label",
+  "LevelMeter",
+  "LinkCard",
+  "LogViewer",
+  "Marker",
+  "MaskedValue",
+  "Masonry",
+  "Matrix2x2",
+  "MediaRail",
+  "Mentions",
+  "Menubar",
+  "Message",
+  "MessageScroller",
+  "MiniPlayer",
+  "ModifierGroup",
+  "Money",
+  "Multiselect",
+  "NavCard",
+  "NavigationMenu",
+  "NotificationBell",
+  "NumberInput",
+  "OAuthButton",
+  "Otp",
+  "OverflowList",
+  "Pagination",
+  "PaymentCardInput",
+  "PersonCell",
+  "PhoneInput",
+  "PlanCard",
+  "Popover",
+  "PostalCodeInput",
+  "PresenceAvatars",
+  "ProgressBar",
+  "PropertyActionGroup",
+  "PropertyCard",
+  "PropertyMedia",
+  "PropertyPicker",
+  "Prose",
+  "QRCode",
+  "Questionnaire",
+  "Quote",
+  "RadioGroup",
+  "Range",
+  "Rating",
+  "Reactions",
+  "Resizable",
+  "RichTextEditor",
+  "ScoreGauge",
+  "ScrollArea",
+  "SeatMap",
+  "Section",
+  "SectionHeader",
+  "SettingRow",
+  "SettingsSubnav",
+  "SetupChecklist",
+  "Sidebar",
+  "SignaturePad",
+  "SiteFooter",
+  "SiteHeader",
+  "Skeleton",
+  "SlashMenu",
+  "Slider",
+  "Snackbar",
+  "SortableList",
+  "Spinner",
+  "SplitButton",
+  "StatusDot",
+  "StickyBar",
+  "StickyFooter",
+  "StoryViewer",
+  "SwipeDeck",
+  "TableOfContents",
+  "TagsInput",
+  "Textarea",
+  "Timeline",
+  "TimePicker",
+  "Timer",
+  "ToggleGroup",
+  "Tooltip",
+  "Topbar",
+  "Trace",
+  "TreeView",
+  "Truncate",
+  "UptimeBar",
+  "UsageMeter",
+  "UserMenu",
+  "VariantPicker",
+  "Video",
+  "VirtualList",
+  "VisitSchedulePicker",
+  "VoiceRecorder",
+  "WeekCalendar",
+  "WizardStepper",
+  "WorkspaceSwitcher"
+ ]
+}

@@ -4,6 +4,14 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.51.0] - 2026-12-31
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
+
+### Added
+
+- The Compatibility page in the docs and the home show how compatible refy is with ChatGPT (Codex), as a High, Medium or Low level. Each component page shows the level of every model measured on it.
+
 ## [1.50.0] - 2026-12-31
 
 Mobile: `@refy-design/mobile` goes to 1.28.0, with numeric `gap` and `justify="between"` on `Stack`, `layout="grid"` on `KeyValueList`, `description` on `PageHeader`, and `block`, text `rules` and `onValueChange` on `PasswordInput`.

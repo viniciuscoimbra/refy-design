@@ -288,6 +288,8 @@
           "A disabled switch with text explaining that the feature is only in the paid plan."
         ],
         "passed": 9,
+        "passedWithFamily": 0,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 9,
         "errors": []
@@ -299,6 +301,22 @@
         "role": "strong",
         "note": "New prompts where the family is the natural answer",
         "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "1.46.0",
+        "model": "Codex CLI gpt-6.3-astra",
+        "role": "cross",
+        "blind": true,
+        "note": "Codex CLI 0.172.0, gpt-6.3-astra with medium reasoning effort, one new session per round, on the npm package",
+        "passed": 9,
+        "passedWithFamily": 9,
+        "screenCode": 0,
         "total": 9,
         "otherFamily": 0,
         "errors": []

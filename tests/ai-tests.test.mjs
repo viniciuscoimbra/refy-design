@@ -1,7 +1,7 @@
 // Gate do teste de IA (decisão de 23/12): erro do código da tela não tira o selo, mas continua na tabela.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { aiTestProblems, aiTestSummary, strongPass } from "../scripts/ai-tests.mjs";
+import { aiTestProblems, aiTestSummary, isBlind, strongPass } from "../scripts/ai-tests.mjs";
 
 const screens = (failures = []) => Array.from({ length: 9 }, (_, i) => failures[i] ?? { round: 1 + Math.floor(i / 3), prompt: 1 + (i % 3), passed: true, usedFamily: true });
 const record = (failure) => ({ family: "PageHeader", prompts: ["a", "b", "c"], runs: [{ date: "2026-12-23", version: "unreleased", model: "sonnet", role: "strong", screens: screens([failure]) }] });
@@ -38,4 +38,12 @@ test("pedido em que nenhuma tela usou a família tira o selo", () => {
   assert.equal(strongPass(other), false);
   other.runs[0].screens.find((screen) => screen.prompt === 2).usedFamily = true;
   assert.equal(strongPass(other), true);
+});
+
+test("rodada às cegas: versão 1.32.0 em diante, ou blind: true no registro", () => {
+  assert.equal(isBlind({ version: "1.31.0" }), false);
+  assert.equal(isBlind({ version: "unreleased" }), false);
+  assert.equal(isBlind({ version: "1.32.0" }), true);
+  assert.equal(isBlind({ version: "2.0.0" }), true);
+  assert.equal(isBlind({ version: "unreleased", blind: true }), true);
 });
