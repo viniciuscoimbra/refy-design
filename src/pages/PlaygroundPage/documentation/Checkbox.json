@@ -268,6 +268,12 @@
       "label": "Checkbox with error",
       "description": "",
       "code": "import { Checkbox } from '@refy-design/web';\nimport type { ComponentProps } from 'react';\nexport function Example() {\n  const args: Pick<\n    ComponentProps<typeof Checkbox>,\n    'label' | 'defaultChecked' | 'required' | 'error'\n  > = {\n    label: 'I accept the terms of use',\n    defaultChecked: false,\n    required: true,\n    error: 'Accept the terms to continue.',\n  };\n  return <Checkbox {...args} />;\n}"
+    },
+    {
+      "id": "CheckboxNaTela",
+      "label": "Checkbox on a whole screen",
+      "description": "Checkbox on a whole screen: the title comes from `PageHeader`, never from a loose `h1` or styled text. On the real page the wrapper is a `Stack` with `as=\"main\"`; inside the docs it is a section, so the page keeps one `main`.",
+      "code": "import { Button } from '@refy-design/web';\nimport { Checkbox } from '@refy-design/web';\nimport { PageHeader } from '@refy-design/web';\nimport { Stack } from '@refy-design/web';\nimport { useState } from 'react';\nexport function Example() {\n  const topics = ['New messages', 'Weekly summary', 'Price changes'];\n  const [chosen, setChosen] = useState<string[]>(['New messages']);\n  return (\n    <Stack as=\"section\" gap=\"md\">\n      <PageHeader title=\"Notifications\" lead=\"Choose what we send to your email.\" />\n      <Stack gap=\"sm\">\n        {topics.map((topic) => (\n          <Checkbox\n            key={topic}\n            label={topic}\n            checked={chosen.includes(topic)}\n            onValueChange={(on) =>\n              setChosen((list) =>\n                on ? [...list, topic] : list.filter((x) => x !== topic),\n              )\n            }\n          />\n        ))}\n      </Stack>\n      <Stack direction=\"horizontal\">\n        <Button>Save</Button>\n      </Stack>\n    </Stack>\n  );\n}"
     }
   ],
   "tokens": [
@@ -319,6 +325,22 @@
         "model": "Claude Sonnet",
         "role": "strong",
         "note": "After the fixes found by this test",
+        "passed": 9,
+        "total": 9,
+        "otherFamily": 0,
+        "errors": []
+      },
+      {
+        "date": "2026-12-30",
+        "version": "unreleased",
+        "model": "Claude Sonnet",
+        "role": "strong",
+        "note": "Blind confirmation round of the documentation fix (an example of a whole small screen with PageHeader and Stack as=\"main\"), on a package built from the fix, with the same requests as the 30/12 blind rounds; Claude Code agent with Sonnet, one new session per round",
+        "prompts": [
+          "A task list with a checkbox on each item and a count of completed ones.",
+          "Terms acceptance: Continue only proceeds with the box checked, and an error message appears on trying without it.",
+          "A 'Select all' box that becomes indeterminate when only some of the four items are checked."
+        ],
         "passed": 9,
         "total": 9,
         "otherFamily": 0,

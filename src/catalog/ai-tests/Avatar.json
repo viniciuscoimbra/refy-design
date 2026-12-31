@@ -136,6 +136,75 @@
           "usedFamily": true
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "Blind round with new requests, written from the need before the round: in the 30/12 round the Sonnet answered the comment request with CommentThread and one header with UserMenu, which already draw the Avatar, so the screens were right without importing Avatar. Package built from the next version's fixes; Claude Code agent with Sonnet, one new session per round",
+      "prompts": [
+        "A profile page with the person's large photo at the top, their name and city below it, and a button to change the photo.",
+        "A list of client companies, each with its logo, or the company's initials when there is no logo, and the number of open projects.",
+        "A task card showing who the task is assigned to with a small photo in the corner, the task title and the due date."
+      ],
+      "blind": true
     }
   ]
 }

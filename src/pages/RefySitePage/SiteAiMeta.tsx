@@ -4,8 +4,8 @@
 import { Button } from "../../index";
 import styles from "./RefySitePage.module.css";
 import type { Locale } from "./i18n";
-import { registerAiNav } from "./SiteDocs";
-import type { GuideLink } from "./SiteDocs";
+import { registerAiNav } from "./docsMeta";
+import type { GuideLink } from "./docsMeta";
 
 export type AiTopic = "design-system-agentico" | "mcp" | "plugin" | "cli" | "playground-a2ui";
 export const aiTopics: AiTopic[] = ["design-system-agentico", "mcp", "plugin", "cli", "playground-a2ui"];

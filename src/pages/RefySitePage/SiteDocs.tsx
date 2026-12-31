@@ -8,7 +8,7 @@ import styles from "./RefySitePage.module.css";
 import { localePath, useSiteLocale } from "./i18n";
 import { setPlatform, usePlatform } from "./platform";
 import type { Platform } from "./platform";
-import { projectBody, projectDescription, projectLabel, releaseSections } from "./SiteProject";
+import { projectBody, releaseSections } from "./SiteProject";
 import type { Locale } from "./i18n";
 import { mobilePublished, packageName, packagePublished, packageVersion } from "./packageRelease";
 import { InstallCommand, NotInVersion, SinceBadge, VersionSelect, mobileSince, useWebVersion, webOnNpm } from "./docsVersion";
@@ -17,19 +17,21 @@ import { cdnPage } from "./cdnPage.mjs";
 import { guidePages } from "./SiteGuides";
 import { FamilyLinked } from "./familyLinksHost";
 import { motionDocsMeta } from "./motionDocsMeta";
-import type { GuideTopic } from "./SiteGuides";
 import { foundationPages } from "./SiteFoundationsMeta";
 export { loadFoundations } from "./SiteFoundationsMeta";
 import { patternPages } from "./SitePatternsMeta";
 export { loadPatterns } from "./SitePatternsMeta";
-import type { PatternTopic } from "./SitePatternsMeta";
-import type { FoundationTopic } from "./SiteFoundationsMeta";
+import { docHead, docHref, docIndexGroups, docTopics, docsText, siteNavGroups } from "./docsMeta";
+import { agentPrompt } from "./agentPrompt";
+import type { AgentTarget } from "./agentPrompt";
+import type { BaseTopic, DocBody, DocPage, DocTopic, GuideLink } from "./docsMeta";
+export { aiNavGroups, docGroupLabel, docHref, docIndexGroups, docTopics, registerAiNav, siteNavGroups } from "./docsMeta";
+export type { BaseTopic, DocGroup, DocPage, DocTopic, GuideLink } from "./docsMeta";
+export { agentPrompt } from "./agentPrompt";
 
 // Docs técnica: uma página por assunto, menu da esquerda lista as páginas e o sumário da
 // direita lista as seções da página aberta. Texto curto, só o que o pacote faz hoje.
 
-type BaseTopic = "primeiros-passos" | "instalacao" | "tema-por-arquivo" | "sem-bundler" | "icones" | "compatibilidade" | "versoes" | "a2ui" | "movimento";
-export type DocTopic = BaseTopic | GuideTopic | FoundationTopic | PatternTopic;
 
 const appCodeFor = (label: string) => `import { Button, ThemeProvider, refySiteTheme } from "@refy-design/web";
 import "@refy-design/web/tokens.css";
@@ -82,22 +84,6 @@ export default function App() {
   );
 }`;
 
-export type DocGroup = "start" | "base" | "pattern" | "guide" | "use" | "ref" | "ai";
-export interface DocPage {
-  label: string;
-  group: DocGroup;
-  description: string;
-  sections: Array<[string, string]>;
-  /** Sumário quando a plataforma escolhida é Mobile (só na Instalação, que troca o conteúdo). */
-  mobileSections?: Array<[string, string]>;
-  body: ReactNode;
-}
-
-const groupLabels: Record<Locale, Record<DocGroup, string>> = {
-  pt: { start: "Começar", base: "Fundamentos", pattern: "Padrões", guide: "Guias", use: "Usar", ref: "Referência", ai: "Para IAs" },
-  en: { start: "Get started", base: "Foundations", pattern: "Patterns", guide: "Guides", use: "Use", ref: "Reference", ai: "For AI" },
-  es: { start: "Empezar", base: "Fundamentos", pattern: "Patrones", guide: "Guías", use: "Usar", ref: "Referencia", ai: "Para IAs" },
-};
 const warnIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
     <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
@@ -132,10 +118,6 @@ const installText: Record<Locale, InstallText> = {
     firstScreen: <>Este código funciona cuando el paquete esté publicado. Hoy el import de <code>{packageName}</code> falla.</>,
   },
 };
-
-const installDescription: Record<Locale, string> = packagePublished
-  ? { pt: "Escolha Web ou Mobile, instale o pacote e aplique o tema.", en: "Pick Web or Mobile, install the package and apply the theme.", es: "Elige Web o Móvil, instala el paquete y aplica el tema." }
-  : { pt: "O refy ainda não foi publicado: hoje nenhum comando instala o pacote.", en: "refy is not published yet: no command installs the package today.", es: "refy todavía no se publicó: hoy ningún comando instala el paquete." };
 
 const packageSection = (locale: Locale, heading: string) => {
   const text = installText[locale];
@@ -177,58 +159,29 @@ function NativeComponentList({ label }: { label: string }) {
 const createApp = (folder: string) => `npm create vite@latest ${folder} -- --template react-ts
 cd ${folder}`;
 
-// Prompt para colar no agente de código: o caminho de quem já trabalha com IA. Os comandos são os
-// mesmos das seções à mão logo abaixo; mudou um, muda o outro.
-type AgentTarget = "both" | "web" | "mobile";
+// O texto em volta do prompt de agentPrompt.ts, na página Primeiros passos.
 interface AgentText {
   targetLabel: string; targets: Record<AgentTarget, string>;
   intro: ReactNode; after: ReactNode;
-  head: Record<AgentTarget, string>;
-  web: (folder: string) => string; mobile: string; catalog: Record<AgentTarget, string>;
-  screen: Record<AgentTarget, string>; check: Record<AgentTarget, string>;
 }
 const agentText: Record<Locale, AgentText> = {
   pt: {
     targetLabel: "Onde", targets: { both: "Web e Mobile", web: "Só Web", mobile: "Só Mobile" },
     intro: <>Copie o texto e cole no Claude Code, Codex, Cursor ou outro agente de código, dentro da pasta do projeto. Ele instala, aplica o tema e monta a primeira tela. Para o agente achar os componentes sem adivinhar, ligue antes o <a href="/para-ias/mcp">MCP</a> ou o <a href="/para-ias/plugin">plugin</a>.</>,
     after: <>Prefere fazer à mão? Os quatro passos abaixo são os mesmos que o agente segue.</>,
-    head: { both: "Configure o refy (https://refy.design) neste projeto, na web e no celular.", web: "Configure o refy (https://refy.design) neste projeto web.", mobile: "Configure o refy (https://refy.design) neste app React Native." },
-    web: (folder) => `Web: se não houver app React 18 ou mais, crie um com \`npm create vite@latest ${folder} -- --template react-ts\`. Instale \`@refy-design/web\`, importe uma vez na entrada do app \`@refy-design/web/tokens.css\` e \`@refy-design/web/fonts.css\` e envolva o app em \`ThemeProvider\` com \`refySiteTheme\`.`,
-    mobile: "Mobile: se não houver app Expo, crie um com `npx create-expo-app`. Rode `npx expo install @refy-design/mobile react-native-svg` e envolva o app em `RefyProvider`.",
-    catalog: { both: "Antes de cada tela, consulte o catálogo do refy: pelo MCP (https://refy.design/mcp), se estiver conectado, ou com `npm exec --offline -- refy-agent catalog <necessidade>` e `refy-agent component <Nome>`. Use só componentes que existem.", web: "Antes de cada tela, consulte o catálogo do refy: pelo MCP (https://refy.design/mcp), se estiver conectado, ou com `npm exec --offline -- refy-agent catalog <necessidade>` e `refy-agent component <Nome>`. Use só componentes que existem.", mobile: "Antes de cada tela, consulte o catálogo do refy pelo MCP (https://refy.design/mcp), se estiver conectado, ou em https://refy.design/llms.txt. Use só componentes que existem no `@refy-design/mobile`." },
-    screen: { both: "Monte uma tela de entrada (e-mail, senha e botão Entrar) com componentes do refy, na web e no celular.", web: "Monte uma tela de entrada (e-mail, senha e botão Entrar) com componentes do refy.", mobile: "Monte uma tela de entrada (e-mail, senha e botão Entrar) com componentes do refy." },
-    check: { both: "Cor, fonte e raio vêm do tema: nada de CSS solto nem de `button` ou `input` crus. Confira a tela web com `npm exec --offline -- refy-agent check <arquivo>`, rode os dois apps e me diga onde troco o tema pela minha marca.", web: "Cor, fonte e raio vêm do tema: nada de CSS solto nem de `button` ou `input` crus. Confira a tela com `npm exec --offline -- refy-agent check <arquivo>`, rode o app e me diga onde troco o tema pela minha marca.", mobile: "Cor, fonte e raio vêm do tema, nunca de estilo solto. Rode o app e me diga onde troco o tema pela minha marca." },
   },
   en: {
     targetLabel: "Where", targets: { both: "Web and Mobile", web: "Web only", mobile: "Mobile only" },
     intro: <>Copy the text and paste it into Claude Code, Codex, Cursor or another coding agent, inside the project folder. It installs, applies the theme and builds the first screen. To let the agent find components without guessing, connect the <a href="/para-ias/mcp">MCP</a> or the <a href="/para-ias/plugin">plugin</a> first.</>,
     after: <>Rather do it by hand? The four steps below are the same ones the agent follows.</>,
-    head: { both: "Set up refy (https://refy.design) in this project, on the web and on mobile.", web: "Set up refy (https://refy.design) in this web project.", mobile: "Set up refy (https://refy.design) in this React Native app." },
-    web: (folder) => `Web: if there is no React 18+ app, create one with \`npm create vite@latest ${folder} -- --template react-ts\`. Install \`@refy-design/web\`, import \`@refy-design/web/tokens.css\` and \`@refy-design/web/fonts.css\` once in the app entry, and wrap the app in \`ThemeProvider\` with \`refySiteTheme\`.`,
-    mobile: "Mobile: if there is no Expo app, create one with `npx create-expo-app`. Run `npx expo install @refy-design/mobile react-native-svg` and wrap the app in `RefyProvider`.",
-    catalog: { both: "Before each screen, look up the refy catalog: through the MCP (https://refy.design/mcp) if it is connected, or with `npm exec --offline -- refy-agent catalog <need>` and `refy-agent component <Name>`. Use only components that exist.", web: "Before each screen, look up the refy catalog: through the MCP (https://refy.design/mcp) if it is connected, or with `npm exec --offline -- refy-agent catalog <need>` and `refy-agent component <Name>`. Use only components that exist.", mobile: "Before each screen, look up the refy catalog through the MCP (https://refy.design/mcp) if it is connected, or at https://refy.design/llms.txt. Use only components that exist in `@refy-design/mobile`." },
-    screen: { both: "Build a sign-in screen (email, password and a Sign in button) with refy components, on the web and on mobile.", web: "Build a sign-in screen (email, password and a Sign in button) with refy components.", mobile: "Build a sign-in screen (email, password and a Sign in button) with refy components." },
-    check: { both: "Color, font and radius come from the theme: no loose CSS and no raw `button` or `input`. Check the web screen with `npm exec --offline -- refy-agent check <file>`, run both apps and tell me where to swap the theme for my brand.", web: "Color, font and radius come from the theme: no loose CSS and no raw `button` or `input`. Check the screen with `npm exec --offline -- refy-agent check <file>`, run the app and tell me where to swap the theme for my brand.", mobile: "Color, font and radius come from the theme, never from loose styles. Run the app and tell me where to swap the theme for my brand." },
   },
   es: {
     targetLabel: "Dónde", targets: { both: "Web y Móvil", web: "Solo Web", mobile: "Solo Móvil" },
     intro: <>Copia el texto y pégalo en Claude Code, Codex, Cursor u otro agente de código, dentro de la carpeta del proyecto. Instala, aplica el tema y arma la primera pantalla. Para que el agente encuentre los componentes sin adivinar, conecta antes el <a href="/para-ias/mcp">MCP</a> o el <a href="/para-ias/plugin">plugin</a>.</>,
     after: <>¿Prefieres hacerlo a mano? Los cuatro pasos de abajo son los mismos que sigue el agente.</>,
-    head: { both: "Configura refy (https://refy.design) en este proyecto, en la web y en el móvil.", web: "Configura refy (https://refy.design) en este proyecto web.", mobile: "Configura refy (https://refy.design) en esta app React Native." },
-    web: (folder) => `Web: si no hay una app React 18 o superior, crea una con \`npm create vite@latest ${folder} -- --template react-ts\`. Instala \`@refy-design/web\`, importa una vez en la entrada de la app \`@refy-design/web/tokens.css\` y \`@refy-design/web/fonts.css\` y envuelve la app en \`ThemeProvider\` con \`refySiteTheme\`.`,
-    mobile: "Móvil: si no hay una app Expo, crea una con `npx create-expo-app`. Ejecuta `npx expo install @refy-design/mobile react-native-svg` y envuelve la app en `RefyProvider`.",
-    catalog: { both: "Antes de cada pantalla, consulta el catálogo de refy: por el MCP (https://refy.design/mcp), si está conectado, o con `npm exec --offline -- refy-agent catalog <necesidad>` y `refy-agent component <Nombre>`. Usa solo componentes que existen.", web: "Antes de cada pantalla, consulta el catálogo de refy: por el MCP (https://refy.design/mcp), si está conectado, o con `npm exec --offline -- refy-agent catalog <necesidad>` y `refy-agent component <Nombre>`. Usa solo componentes que existen.", mobile: "Antes de cada pantalla, consulta el catálogo de refy por el MCP (https://refy.design/mcp), si está conectado, o en https://refy.design/llms.txt. Usa solo componentes que existen en `@refy-design/mobile`." },
-    screen: { both: "Arma una pantalla de acceso (correo, contraseña y botón Entrar) con componentes de refy, en la web y en el móvil.", web: "Arma una pantalla de acceso (correo, contraseña y botón Entrar) con componentes de refy.", mobile: "Arma una pantalla de acceso (correo, contraseña y botón Entrar) con componentes de refy." },
-    check: { both: "Color, fuente y radio vienen del tema: nada de CSS suelto ni de `button` o `input` crudos. Revisa la pantalla web con `npm exec --offline -- refy-agent check <archivo>`, ejecuta las dos apps y dime dónde cambio el tema por mi marca.", web: "Color, fuente y radio vienen del tema: nada de CSS suelto ni de `button` o `input` crudos. Revisa la pantalla con `npm exec --offline -- refy-agent check <archivo>`, ejecuta la app y dime dónde cambio el tema por mi marca.", mobile: "Color, fuente y radio vienen del tema, nunca de estilos sueltos. Ejecuta la app y dime dónde cambio el tema por mi marca." },
   },
 };
 
-export function agentPrompt(locale: Locale, target: AgentTarget, folder: string): string {
-  const text = agentText[locale];
-  const setup = target === "both" ? [text.web(folder), text.mobile] : target === "web" ? [text.web(folder)] : [text.mobile];
-  const steps = [...setup, text.catalog[target], text.screen[target], text.check[target]];
-  return `${text.head[target]}\n\n${steps.map((step, index) => `${index + 1}. ${step}`).join("\n")}`;
-}
 
 function AgentPrompt({ locale, folder }: { locale: Locale; folder: string }) {
   const [target, setTarget] = useState<AgentTarget>("both");
@@ -247,7 +200,6 @@ function AgentPrompt({ locale, folder }: { locale: Locale; folder: string }) {
 }
 
 interface StartText {
-  label: string; description: string;
   sections: Record<"agente" | "projeto" | "instalar" | "estilos" | "tela" | "depois", string>;
   project: ReactNode; install: ReactNode; styles: ReactNode; screen: ReactNode; run: ReactNode;
   folder: string; button: string;
@@ -255,7 +207,6 @@ interface StartText {
 }
 const startText: Record<Locale, StartText> = {
   pt: {
-    label: "Primeiros passos", description: "Do projeto vazio à primeira tela com o refy: cole um prompt no seu agente de código ou siga quatro passos.",
     sections: { agente: "Com o seu agente", projeto: "1. Projeto", instalar: "2. Instalar", estilos: "3. Estilos", tela: "4. Primeira tela", depois: "Depois" },
     project: <>O refy roda em app React 18 ou mais: Vite, Next.js ou outro. Sem projeto ainda, crie um com o Vite:</>,
     install: <>Para app React Native, o pacote é outro: veja a aba Mobile da <a href="/docs/instalacao">Instalação</a>.</>,
@@ -271,7 +222,6 @@ const startText: Record<Locale, StartText> = {
     ],
   },
   en: {
-    label: "Getting started", description: "From an empty project to your first refy screen: paste one prompt into your coding agent or follow four steps.",
     sections: { agente: "With your agent", projeto: "1. Project", instalar: "2. Install", estilos: "3. Styles", tela: "4. First screen", depois: "Next" },
     project: <>refy runs in any React 18+ app: Vite, Next.js or another. No project yet? Create one with Vite:</>,
     install: <>For a React Native app the package is a different one: see the Mobile tab in <a href="/docs/instalacao">Installation</a>.</>,
@@ -287,7 +237,6 @@ const startText: Record<Locale, StartText> = {
     ],
   },
   es: {
-    label: "Primeros pasos", description: "Del proyecto vacío a la primera pantalla con refy: pega un prompt en tu agente de código o sigue cuatro pasos.",
     sections: { agente: "Con tu agente", projeto: "1. Proyecto", instalar: "2. Instalar", estilos: "3. Estilos", tela: "4. Primera pantalla", depois: "Después" },
     project: <>refy funciona en cualquier app React 18 o superior: Vite, Next.js u otra. ¿Todavía sin proyecto? Crea uno con Vite:</>,
     install: <>Para una app React Native el paquete es otro: mira la pestaña Móvil de <a href="/docs/instalacao">Instalación</a>.</>,
@@ -304,10 +253,9 @@ const startText: Record<Locale, StartText> = {
   },
 };
 
-function startPage(locale: Locale): DocPage {
+function startPage(locale: Locale): DocBody {
   const text = startText[locale];
   return {
-    label: text.label, group: "start", description: text.description,
     sections: Object.entries(text.sections),
     body: (<>
       <section id="agente">
@@ -348,13 +296,11 @@ function startPage(locale: Locale): DocPage {
 // Sem bundler: o trecho é o HTML que scripts/check-cdn.mjs abre no navegador (mesma função,
 // mesma versão do pacote). Só o texto em volta muda de língua; o HTML fica igual nas três.
 interface NoBundlerText {
-  label: string; description: string;
   sections: Record<"pagina" | "react" | "tema" | "teste", string>;
   page: ReactNode; react: ReactNode; noJsx: ReactNode; theme: ReactNode; test: ReactNode;
 }
 const noBundlerText: Record<Locale, NoBundlerText> = {
   pt: {
-    label: "Sem bundler", description: "Uma página HTML solta, sem npm nem build: o refy e o React vêm do jsDelivr.",
     sections: { pagina: "A página", react: "Um React só", tema: "Tema e fontes", teste: "Testada a cada versão" },
     page: <>Salve como <code>index.html</code> e abra no navegador. Precisa de internet; não instala nada.</>,
     react: <>O <code>/+esm</code> do jsDelivr serve o pacote como módulo e troca <code>react</code> por um endereço do próprio CDN. A página lê esse endereço e importa o React dele. Com outro endereço, a página e o refy teriam duas cópias do React e o primeiro hook quebraria.</>,
@@ -363,7 +309,6 @@ const noBundlerText: Record<Locale, NoBundlerText> = {
     test: <>É o mesmo HTML que <code>scripts/check-cdn.mjs</code> abre no Chromium depois de cada release: console sem erro, uma instância só de React, campo com rótulo, botão primário na cor do tema e fontes carregadas. O endereço usa a versão <CdnVersion />.</>,
   },
   en: {
-    label: "No bundler", description: "A standalone HTML page, no npm and no build: refy and React come from jsDelivr.",
     sections: { pagina: "The page", react: "One React", tema: "Theme and fonts", teste: "Tested on every release" },
     page: <>Save it as <code>index.html</code> and open it in the browser. It needs internet access and installs nothing.</>,
     react: <>jsDelivr's <code>/+esm</code> serves the package as a module and rewrites <code>react</code> to a URL on the CDN itself. The page reads that URL and imports React from it. With another URL, the page and refy would load two copies of React and the first hook would break.</>,
@@ -372,7 +317,6 @@ const noBundlerText: Record<Locale, NoBundlerText> = {
     test: <>It is the same HTML that <code>scripts/check-cdn.mjs</code> opens in Chromium after every release: no console errors, a single React instance, a labelled input, the primary button in the theme color and the fonts loaded. The URLs use version <CdnVersion />.</>,
   },
   es: {
-    label: "Sin bundler", description: "Una página HTML suelta, sin npm ni build: refy y React vienen de jsDelivr.",
     sections: { pagina: "La página", react: "Un solo React", tema: "Tema y fuentes", teste: "Probada en cada versión" },
     page: <>Guárdala como <code>index.html</code> y ábrela en el navegador. Necesita internet y no instala nada.</>,
     react: <>El <code>/+esm</code> de jsDelivr sirve el paquete como módulo y cambia <code>react</code> por una dirección del propio CDN. La página lee esa dirección e importa React de ella. Con otra dirección, la página y refy tendrían dos copias de React y el primer hook fallaría.</>,
@@ -400,10 +344,9 @@ function CdnVersion() {
   return <>{useWebVersion()}</>;
 }
 
-function noBundlerPage(locale: Locale): DocPage {
+function noBundlerPage(locale: Locale): DocBody {
   const text = noBundlerText[locale];
   return {
-    label: text.label, group: "use", description: text.description,
     sections: Object.entries(text.sections),
     body: (<>
       <section id="pagina">
@@ -453,11 +396,9 @@ function PlatformBody({ web, mobile }: { web: ReactNode; mobile: ReactNode }) {
 
 // Versões: primeiro o método (o que cada número pode mudar, obsoletos, uma doc por versão maior),
 // depois o changelog de cada versão publicada.
-function versionsPage(locale: Locale): DocPage {
+function versionsPage(locale: Locale): DocBody {
   const policy = versionsPolicy(locale);
   return {
-    label: projectLabel(locale, "releases"), group: "ref",
-    description: projectDescription(locale, "releases"),
     sections: [...policy.sections, ...releaseSections(locale)],
     body: (<>{policy.body}{projectBody(locale, "releases")}</>),
   };
@@ -524,7 +465,6 @@ const validator = createRefyValidator();
 validator.processMessages(messagesFromAgent);`;
 
 interface A2uiText {
-  description: string;
   sections: Record<"o-que-e" | "instalar" | "web" | "mobile" | "servidor" | "regras" | "requisitos", string>;
   what: ReactNode; pieces: ReactNode; experimental: ReactNode;
   web: string; native: string; peers: ReactNode;
@@ -535,7 +475,6 @@ interface A2uiText {
 }
 const a2uiText: Record<Locale, A2uiText> = {
   pt: {
-    description: "O agente manda mensagens A2UI e o app desenha a tela com os componentes e o tema do refy, na web e no React Native.",
     sections: { "o-que-e": "O que é", instalar: "Instalar", web: "Web", mobile: "Mobile", servidor: "Validar no servidor", regras: "Regras", requisitos: "Requisitos" },
     what: <><code>@refy-design/a2ui</code> é um catálogo <a href="https://a2ui.org">A2UI</a> 1.0. O agente descreve a tela em mensagens A2UI; o app desenha cada peça com o componente do refy e o tema que ele já usa. Id do catálogo: <code>{a2uiCatalogId}</code>.</>,
     pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} peças. {a2uiPieces.length} com os esquemas do catálogo básico v1 do A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} famílias do refy, com dados e ações declarados no JSON: {a2uiCuratedPieces.join(", ")}. As mesmas mensagens desenham as mesmas peças na web e no mobile. Para ver as peças em uso, abra o <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
@@ -558,7 +497,6 @@ const a2uiText: Record<Locale, A2uiText> = {
     requires: <>Web: <code>react</code> e <code>react-dom</code> 19 ou mais, <code>@refy-design/web</code> 1.38 ou mais e <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 ou mais e <code>@refy-design/mobile</code> 1.24 ou mais.</>,
   },
   en: {
-    description: "The agent sends A2UI messages and the app draws the screen with refy's components and theme, on the web and in React Native.",
     sections: { "o-que-e": "What it is", instalar: "Install", web: "Web", mobile: "Mobile", servidor: "Validate on the server", regras: "Rules", requisitos: "Requirements" },
     what: <><code>@refy-design/a2ui</code> is an <a href="https://a2ui.org">A2UI</a> 1.0 catalog. The agent describes the screen in A2UI messages; the app draws each piece with the refy component and the theme it already uses. Catalog id: <code>{a2uiCatalogId}</code>.</>,
     pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} pieces. {a2uiPieces.length} with the A2UI basic catalog v1 schemas: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} refy families, with data and actions declared in the JSON: {a2uiCuratedPieces.join(", ")}. The same messages draw the same pieces on the web and on mobile. To see the pieces in use, open the <a href="/para-ias/playground-a2ui">A2UI playground</a>.</>,
@@ -581,7 +519,6 @@ const a2uiText: Record<Locale, A2uiText> = {
     requires: <>Web: <code>react</code> and <code>react-dom</code> 19 or later, <code>@refy-design/web</code> 1.38 or later and <code>@a2ui/react</code> 0.15.0. Mobile: <code>react-native</code> 0.79 or later and <code>@refy-design/mobile</code> 1.24 or later.</>,
   },
   es: {
-    description: "El agente envía mensajes A2UI y la app dibuja la pantalla con los componentes y el tema de refy, en la web y en React Native.",
     sections: { "o-que-e": "Qué es", instalar: "Instalar", web: "Web", mobile: "Móvil", servidor: "Validar en el servidor", regras: "Reglas", requisitos: "Requisitos" },
     what: <><code>@refy-design/a2ui</code> es un catálogo <a href="https://a2ui.org">A2UI</a> 1.0. El agente describe la pantalla en mensajes A2UI; la app dibuja cada pieza con el componente de refy y el tema que ya usa. Id del catálogo: <code>{a2uiCatalogId}</code>.</>,
     pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} piezas. {a2uiPieces.length} con los esquemas del catálogo básico v1 de A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} familias de refy, con datos y acciones declarados en el JSON: {a2uiCuratedPieces.join(", ")}. Los mismos mensajes dibujan las mismas piezas en la web y en el móvil. Para ver las piezas en uso, abre el <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
@@ -619,15 +556,14 @@ function MotionDocsBody({ locale }: { locale: Locale }) {
   }, [loaded]);
   return loaded ? <loaded.MotionDocBody locale={locale} /> : <p aria-busy="true">{motionDocsMeta[locale].description}</p>;
 }
-function motionPage(locale: Locale): DocPage {
+function motionPage(locale: Locale): DocBody {
   const meta = motionDocsMeta[locale];
-  return { label: meta.label, group: "base", description: meta.description, sections: Object.entries(meta.sections), body: <MotionDocsBody locale={locale} /> };
+  return { sections: Object.entries(meta.sections), body: <MotionDocsBody locale={locale} /> };
 }
 
-function a2uiPage(locale: Locale): DocPage {
+function a2uiPage(locale: Locale): DocBody {
   const text = a2uiText[locale];
   return {
-    label: "A2UI", group: "ai", description: text.description,
     sections: Object.entries(text.sections),
     body: (<>
       <section id="o-que-e">
@@ -691,7 +627,6 @@ function Icon({ as: Glyph }: { as: typeof Plus }) {
 <Button variant="primary" leadingIcon={<Icon as={Plus} />}>Novo</Button>`;
 const iconsText = {
   pt: {
-    label: "Ícones", description: "O refy não traz conjunto de ícones. Use a Lucide: os mesmos nomes na web e no Mobile.",
     sections: [["por-que", "Por que a Lucide"], ["web-icons", "Web"], ["mobile-icons", "Mobile"], ["regras", "Regras"]] as Array<[string, string]>,
     why: <>Licença ISC, cada ícone é importado sozinho (o resto não entra no bundle) e o desenho segue a mesma grade de 24 com traço 2 dos glifos internos do refy. <code>lucide-react</code> e <code>lucide-react-native</code> têm os mesmos nomes. O refy não depende dela: instale no seu app. Outra biblioteca serve se o ícone for um <code>svg</code> que pinta com <code>currentColor</code>.</>,
     web: <>Instale com <code>npm i lucide-react</code> e passe o ícone na prop do componente. O CSS do componente dá o tamanho e o ícone herda a cor do texto.</>,
@@ -699,7 +634,6 @@ const iconsText = {
     rules: [<>Não passe <code>size</code> nem <code>color</code> na web: quem decide é o componente.</>, <>Botão só com ícone leva <code>aria-label</code>.</>, <>Não desenhe <code>svg</code> à mão nem copie o caminho de um ícone para a página.</>],
   },
   en: {
-    label: "Icons", description: "refy ships no icon set. Use Lucide: the same names on the web and on Mobile.",
     sections: [["por-que", "Why Lucide"], ["web-icons", "Web"], ["mobile-icons", "Mobile"], ["regras", "Rules"]] as Array<[string, string]>,
     why: <>ISC license, each icon is imported on its own (the rest stays out of the bundle) and the drawing follows the same 24 grid with a 2 stroke as refy's internal glyphs. <code>lucide-react</code> and <code>lucide-react-native</code> share the same names. refy does not depend on it: install it in your app. Another library works if the icon is an <code>svg</code> painted with <code>currentColor</code>.</>,
     web: <>Install with <code>npm i lucide-react</code> and pass the icon in the component's prop. The component's CSS sets the size and the icon inherits the text color.</>,
@@ -707,7 +641,6 @@ const iconsText = {
     rules: [<>Do not pass <code>size</code> or <code>color</code> on the web: the component decides.</>, <>An icon-only button takes <code>aria-label</code>.</>, <>Do not draw an <code>svg</code> by hand or copy an icon's path into the page.</>],
   },
   es: {
-    label: "Íconos", description: "refy no trae un conjunto de íconos. Usa Lucide: los mismos nombres en la web y en Móvil.",
     sections: [["por-que", "Por qué Lucide"], ["web-icons", "Web"], ["mobile-icons", "Móvil"], ["regras", "Reglas"]] as Array<[string, string]>,
     why: <>Licencia ISC, cada ícono se importa solo (el resto no entra en el bundle) y el dibujo sigue la misma grilla de 24 con trazo 2 de los glifos internos de refy. <code>lucide-react</code> y <code>lucide-react-native</code> tienen los mismos nombres. refy no depende de ella: instálala en tu app. Otra biblioteca sirve si el ícono es un <code>svg</code> que pinta con <code>currentColor</code>.</>,
     web: <>Instala con <code>npm i lucide-react</code> y pasa el ícono en la prop del componente. El CSS del componente da el tamaño y el ícono hereda el color del texto.</>,
@@ -715,10 +648,10 @@ const iconsText = {
     rules: [<>No pases <code>size</code> ni <code>color</code> en la web: decide el componente.</>, <>Un botón solo con ícono lleva <code>aria-label</code>.</>, <>No dibujes un <code>svg</code> a mano ni copies el trazado de un ícono en la página.</>],
   },
 };
-function iconsPage(locale: Locale): DocPage {
+function iconsPage(locale: Locale): DocBody {
   const x = iconsText[locale];
   return {
-    label: x.label, group: "use", description: x.description, sections: x.sections,
+    sections: x.sections,
     body: (<>
       <section id="por-que"><h2>{x.sections[0][1]}</h2><p>{x.why}</p></section>
       <section id="web-icons"><h2>{x.sections[1][1]}</h2><p>{x.web}</p><CodeBlock label="App.tsx" language="tsx" code={iconsWebCode} /></section>
@@ -728,11 +661,9 @@ function iconsPage(locale: Locale): DocPage {
   };
 }
 
-const pt: Record<BaseTopic, DocPage> = {
+const pt: Record<BaseTopic, DocBody> = {
   "primeiros-passos": startPage("pt"),
   instalacao: {
-    label: "Instalação", group: "start",
-    description: installDescription.pt,
     sections: [["pacote", "Pacote"], ["estilos", "Estilos"]],
     mobileSections: [...(mobilePublished ? [["instalacao-mobile", "Pacote"] as [string, string]] : []), ["uso", "Uso"], ["componentes", "Componentes"], ["requisitos", "Requisitos"]],
     body: <PlatformBody
@@ -773,8 +704,6 @@ const pt: Record<BaseTopic, DocPage> = {
     />,
   },
   "tema-por-arquivo": {
-    label: "Tema por arquivo", group: "use",
-    description: "Um JSON define cor, fonte, raio e densidade. Troque o arquivo e a interface toda muda.",
     sections: [["arquivo", "O arquivo"], ["aplicar", "Aplicar"], ["modos", "Claro e escuro"], ["vidro", "Vidro"]],
     body: (<>
       <section id="arquivo">
@@ -802,8 +731,6 @@ const pt: Record<BaseTopic, DocPage> = {
   "sem-bundler": noBundlerPage("pt"),
   icones: iconsPage("pt"),
   compatibilidade: {
-    label: "Compatibilidade", group: "ref",
-    description: "Versões que o pacote exige.",
     sections: [["web", "Web"], ["mobile-req", "Mobile"]],
     body: (<>
       <section id="web">
@@ -821,11 +748,9 @@ const pt: Record<BaseTopic, DocPage> = {
   movimento: motionPage("pt"),
 };
 
-const en: Record<BaseTopic, DocPage> = {
+const en: Record<BaseTopic, DocBody> = {
   "primeiros-passos": startPage("en"),
   instalacao: {
-    label: "Installation", group: "start",
-    description: installDescription.en,
     sections: [["pacote", "Package"], ["estilos", "Styles"]],
     mobileSections: [...(mobilePublished ? [["instalacao-mobile", "Package"] as [string, string]] : []), ["uso", "Usage"], ["componentes", "Components"], ["requisitos", "Requirements"]],
     body: <PlatformBody
@@ -866,8 +791,6 @@ const en: Record<BaseTopic, DocPage> = {
     />,
   },
   "tema-por-arquivo": {
-    label: "Theming", group: "use",
-    description: "One JSON sets color, font, radius and density. Swap the file and the whole interface changes.",
     sections: [["arquivo", "The file"], ["aplicar", "Apply"], ["modos", "Light and dark"], ["vidro", "Glass"]],
     body: (<>
       <section id="arquivo">
@@ -895,8 +818,6 @@ const en: Record<BaseTopic, DocPage> = {
   "sem-bundler": noBundlerPage("en"),
   icones: iconsPage("en"),
   compatibilidade: {
-    label: "Compatibility", group: "ref",
-    description: "Versions the package requires.",
     sections: [["web", "Web"], ["mobile-req", "Mobile"]],
     body: (<>
       <section id="web">
@@ -914,11 +835,9 @@ const en: Record<BaseTopic, DocPage> = {
   movimento: motionPage("en"),
 };
 
-const es: Record<BaseTopic, DocPage> = {
+const es: Record<BaseTopic, DocBody> = {
   "primeiros-passos": startPage("es"),
   instalacao: {
-    label: "Instalación", group: "start",
-    description: installDescription.es,
     sections: [["pacote", "Paquete"], ["estilos", "Estilos"]],
     mobileSections: [...(mobilePublished ? [["instalacao-mobile", "Paquete"] as [string, string]] : []), ["uso", "Uso"], ["componentes", "Componentes"], ["requisitos", "Requisitos"]],
     body: <PlatformBody
@@ -959,8 +878,6 @@ const es: Record<BaseTopic, DocPage> = {
     />,
   },
   "tema-por-arquivo": {
-    label: "Tema por archivo", group: "use",
-    description: "Un JSON define color, fuente, radio y densidad. Cambia el archivo y cambia toda la interfaz.",
     sections: [["arquivo", "El archivo"], ["aplicar", "Aplicar"], ["modos", "Claro y oscuro"], ["vidro", "Vidrio"]],
     body: (<>
       <section id="arquivo">
@@ -988,8 +905,6 @@ const es: Record<BaseTopic, DocPage> = {
   "sem-bundler": noBundlerPage("es"),
   icones: iconsPage("es"),
   compatibilidade: {
-    label: "Compatibilidad", group: "ref",
-    description: "Versiones que exige el paquete.",
     sections: [["web", "Web"], ["mobile-req", "Móvil"]],
     body: (<>
       <section id="web">
@@ -1007,66 +922,18 @@ const es: Record<BaseTopic, DocPage> = {
   movimento: motionPage("es"),
 };
 
-// Ordem da barra lateral e do anterior/próximo: começar, fundamentos, guias por tarefa, uso, referência, IA.
-export const docTopics: DocTopic[] = [
-  "primeiros-passos", "instalacao", "quando-usar", "como-funciona",
-  "cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "direcao", "movimento",
-  "formularios", "carregamento", "avisos", "dados",
-  "tela-de-entrada", "tema-da-marca", "nextjs", "expo",
-  "tema-por-arquivo", "sem-bundler", "icones",
-  "compatibilidade", "versoes", "feito-com-refy",
-  "a2ui",
-];
-const ordered = (base: Record<BaseTopic, DocPage>, locale: Locale) => {
-  const all: Record<string, DocPage> = { ...guidePages[locale], ...foundationPages[locale], ...patternPages[locale], ...base };
-  return Object.fromEntries(docTopics.map((topic) => [topic, all[topic]])) as Record<DocTopic, DocPage>;
+const ordered = (base: Record<BaseTopic, DocBody>, locale: Locale) => {
+  const all: Record<string, DocBody> = { ...guidePages[locale], ...foundationPages[locale], ...patternPages[locale], ...base };
+  // Getters, copiados como getters: o texto de Fundamentos e Padrões em inglês e espanhol sai do
+  // dicionário, que baixa depois do primeiro import.
+  const head = (topic: DocTopic) => ({
+    label: { get: () => docHead(locale, topic).label, enumerable: true },
+    group: { get: () => docHead(locale, topic).group, enumerable: true },
+    description: { get: () => docHead(locale, topic).description, enumerable: true },
+  });
+  return Object.fromEntries(docTopics.map((topic) => [topic, Object.defineProperties({}, { ...Object.getOwnPropertyDescriptors(all[topic]), ...head(topic) }) as DocPage])) as Record<DocTopic, DocPage>;
 };
 export const localizedDocPages: Record<Locale, Record<DocTopic, DocPage>> = { pt: ordered(pt, "pt"), en: ordered(en, "en"), es: ordered(es, "es") };
-export const docGroupLabel = (locale: Locale, group: DocGroup) => groupLabels[locale][group];
-
-// Uma barra lateral só para Docs e Para IAs: quem chega por qualquer uma vê o mesmo mapa. As páginas
-// de Para IAs moram em SiteAI, que importa este arquivo; por isso entram por registro, não por import.
-let aiNavFor: ((locale: Locale) => GuideLink[]) | null = null;
-export const registerAiNav = (links: (locale: Locale) => GuideLink[]) => { aiNavFor = links; };
-export function siteNavGroups(locale: Locale): Array<{ title: string; items: GuideLink[] }> {
-  const pages = localizedDocPages[locale];
-  const link = (id: DocTopic) => ({ href: docHref(id), label: pages[id].label });
-  const aiDocs = docTopics.filter((id) => pages[id].group === "ai").map(link);
-  const aiPages = aiNavFor?.(locale) ?? [{ href: "/para-ias", label: docsText[locale].ai }];
-  // A2UI das Docs (instalar e usar) fica logo antes do Playground A2UI, que é a página de testar.
-  const playground = aiPages.findIndex((item) => item.href === "/para-ias/playground-a2ui");
-  const aiItems = playground < 0 ? [...aiPages, ...aiDocs] : [...aiPages.slice(0, playground), ...aiDocs, ...aiPages.slice(playground)];
-  return [
-    ...(["start", "base", "pattern", "guide", "use", "ref"] as const).map((group) => ({
-      title: docGroupLabel(locale, group),
-      items: docTopics.filter((id) => pages[id].group === group).map(link),
-    })),
-    { title: docGroupLabel(locale, "ai"), items: aiItems },
-  ];
-}
-/**
- * A lateral e a gaveta de Para IAs: só o grupo de Para IAs e, no fim, um link para as Docs. Até a
- * rodada 2 da hierarquia (12/2026) elas mostravam as Docs inteiras sob o título Para IAs, com a seção
- * no fim, e "Cor" levava para fora dela sem aviso.
- */
-export function aiNavGroups(locale: Locale): Array<{ title?: string; items: GuideLink[] }> {
-  const groups = siteNavGroups(locale);
-  const ai = groups[groups.length - 1];
-  return [{ items: ai?.items ?? [] }, { items: [{ href: "/docs", label: "Docs" }] }];
-}
-export const docHref = (topic: DocTopic) => `/docs/${topic}`;
-/** O índice /docs: as páginas das Docs, pelos grupos da barra lateral, sem as páginas de Para IAs. */
-export function docIndexGroups(locale: Locale): Array<{ title: string; items: GuideLink[] }> {
-  const pages = localizedDocPages[locale];
-  return (["start", "base", "pattern", "guide", "use", "ref", "ai"] as const)
-    .map((group) => ({ title: docGroupLabel(locale, group), items: docTopics.filter((id) => pages[id].group === group).map((id) => ({ href: docHref(id), label: pages[id].label })) }))
-    .filter((group) => group.items.length);
-}
-const docsText = {
-  pt: { title: "Documentação", pages: "Páginas da documentação", previous: "Anterior", next: "Próximo", pager: "Anterior e próximo", ai: "Usar com IA" },
-  en: { title: "Documentation", pages: "Documentation pages", previous: "Previous", next: "Next", pager: "Previous and next", ai: "Use with AI" },
-  es: { title: "Documentación", pages: "Páginas de la documentación", previous: "Anterior", next: "Siguiente", pager: "Anterior y siguiente", ai: "Usar con IA" },
-};
 
 /** Link interno no texto das Docs (para /docs/..., /componentes...): navega sem recarregar a página. */
 const internalHref = (event: { target: EventTarget; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; button: number }) => {
@@ -1075,7 +942,6 @@ const internalHref = (event: { target: EventTarget; metaKey: boolean; ctrlKey: b
   return link?.getAttribute("href") ?? null;
 };
 
-export interface GuideLink { href: string; label: string }
 export interface GuideProps {
   /** Nome da seção no menu da esquerda e no rótulo acima do título. */
   title: string;

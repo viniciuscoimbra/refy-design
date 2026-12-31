@@ -16,10 +16,10 @@ import viniciusPhoto from "./assets/avatars/vinicius.jpg";
 // Contribuir resume CONTRIBUTING.md e GOVERNANCE.md. Link para o GitHub só com o repositório público
 // no ar: o site publicado sem ele é construído com VITE_REFY_GITHUB=off.
 
-export type ProjectTopic = "releases" | "contribuir" | "quem-mantem";
-// Releases virou a página Versões das Docs (/docs/versoes); Contribuir e Quem mantém são páginas próprias do projeto.
-export const projectTopics: ProjectTopic[] = ["contribuir", "quem-mantem"];
-export const projectHref = (topic: ProjectTopic) => (topic === "releases" ? "/docs/versoes" : `/${topic}`);
+import { projectDescription, projectGroupLabel, projectHref, projectLabel, projectPagesLabel } from "./projectMeta";
+import type { ProjectTopic } from "./projectMeta";
+export { projectDescription, projectGroupLabel, projectHref, projectLabel, projectTopics } from "./projectMeta";
+export type { ProjectTopic } from "./projectMeta";
 
 const repoUrl = "https://github.com/viniciuscoimbra/refy-design";
 const githubEnabled = import.meta.env.VITE_REFY_GITHUB !== "off";
@@ -77,11 +77,9 @@ const setupCommands = "npm ci\nnpm run storybook\nnpm run check";
 const installFor = (version: string) => `npm install @refy-design/web@${version}`;
 
 interface Copy {
-  group: string;
-  pages: string;
-  releases: { label: string; description: string; current: string; tag: string; install: string; onGithub: string; semverTitle: string; semver: ReactNode; empty: string; kinds: Record<ChangeKind, string>; upgrade: Record<"first" | "major" | "minor" | "patch", (from: string) => string> };
-  contribute: { label: string; description: string; sections: Array<[string, string]>; body: ReactNode };
-  maintainer: { label: string; description: string; sections: Array<[string, string]>; body: ReactNode };
+  releases: { current: string; tag: string; install: string; onGithub: string; semverTitle: string; semver: ReactNode; empty: string; kinds: Record<ChangeKind, string>; upgrade: Record<"first" | "major" | "minor" | "patch", (from: string) => string> };
+  contribute: { sections: Array<[string, string]>; body: ReactNode };
+  maintainer: { sections: Array<[string, string]>; body: ReactNode };
 }
 
 const ruleList = (items: Array<[string, ReactNode]>) => (
@@ -142,11 +140,7 @@ const maintainerBody = (bios: Record<MaintainerId, ReactNode>, text: PeopleText)
 </>);
 const copy: Record<Locale, Copy> = {
   pt: {
-    group: "Projeto",
-    pages: "Páginas do projeto",
     releases: {
-      label: "Versões",
-      description: "Cada versão publicada do refy e o que mudou nela.",
       current: "Atual",
       tag: "tag",
       install: "Instalar esta versão",
@@ -158,8 +152,6 @@ const copy: Record<Locale, Copy> = {
       upgrade: { first: () => "Primeira versão", major: (from) => `Quebra a ${from}: leia Removido e Modificado antes de atualizar`, minor: (from) => `Atualizar da ${from} não pede mudança no código`, patch: (from) => `Só correção sobre a ${from}` },
     },
     maintainer: {
-      label: "Quem mantém",
-      description: "Quem mantém o refy, como entrar em contato e onde ver a lista de quem contribuiu.",
       sections: maintainerSections({ contributorsTitle: "Contribuidores", contributors: <p>Quem teve trabalho publicado numa versão aparece na lista de contribuidores do GitHub e no CHANGELOG.</p>, contributorsLink: "Ver contribuidores no GitHub", contactTitle: "Falar sobre o refy", contact: <p>Abra uma issue no <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
       body: maintainerBody({
         vinicius: <>
@@ -170,8 +162,6 @@ const copy: Record<Locale, Copy> = {
       }, { contributorsTitle: "Contribuidores", contributors: <p>Quem teve trabalho publicado numa versão aparece na lista de contribuidores do GitHub e no CHANGELOG.</p>, contributorsLink: "Ver contribuidores no GitHub", contactTitle: "Falar sobre o refy", contact: <p>Abra uma issue no <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
     },
     contribute: {
-      label: "Contribuir",
-      description: "O que resolve no seu tema, o que fica no seu projeto e o que vira pull request no refy.",
       sections: [["antes", "Antes de propor"], ["gap", "Achou um gap?"], ["componente-novo", "Componente novo"], ["do-projeto", "Do seu projeto pro refy"], ["pull-request", "Pull request"], ["ambiente", "Ambiente"], ["conduta", "Conduta e segurança"]],
       body: (<>
         <section id="antes" className={styles.firstSection}>
@@ -240,11 +230,7 @@ const copy: Record<Locale, Copy> = {
     },
   },
   en: {
-    group: "Project",
-    pages: "Project pages",
     releases: {
-      label: "Releases",
-      description: "Every published refy version and what changed in it.",
       current: "Latest",
       tag: "tag",
       install: "Install this version",
@@ -256,8 +242,6 @@ const copy: Record<Locale, Copy> = {
       upgrade: { first: () => "First version", major: (from) => `Breaks ${from}: read Removed and Changed before upgrading`, minor: (from) => `Upgrading from ${from} needs no code change`, patch: (from) => `Fixes only, on top of ${from}` },
     },
     maintainer: {
-      label: "Maintainers",
-      description: "Who maintains refy, how to get in touch and where to see the list of contributors.",
       sections: maintainerSections({ contributorsTitle: "Contributors", contributors: <p>Everyone whose work shipped in a version is in the GitHub contributors list and in the CHANGELOG.</p>, contributorsLink: "See contributors on GitHub", contactTitle: "Talk about refy", contact: <p>Open an issue on <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
       body: maintainerBody({
         vinicius: <>
@@ -268,8 +252,6 @@ const copy: Record<Locale, Copy> = {
       }, { contributorsTitle: "Contributors", contributors: <p>Everyone whose work shipped in a version is in the GitHub contributors list and in the CHANGELOG.</p>, contributorsLink: "See contributors on GitHub", contactTitle: "Talk about refy", contact: <p>Open an issue on <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
     },
     contribute: {
-      label: "Contributing",
-      description: "What your theme solves, what stays in your project and what becomes a pull request to refy.",
       sections: [["antes", "Before proposing"], ["gap", "Found a gap?"], ["componente-novo", "New component"], ["do-projeto", "From your project to refy"], ["pull-request", "Pull request"], ["ambiente", "Setup"], ["conduta", "Conduct and security"]],
       body: (<>
         <section id="antes" className={styles.firstSection}>
@@ -338,11 +320,7 @@ const copy: Record<Locale, Copy> = {
     },
   },
   es: {
-    group: "Proyecto",
-    pages: "Páginas del proyecto",
     releases: {
-      label: "Versiones",
-      description: "Cada versión publicada de refy y lo que cambió en ella.",
       current: "Actual",
       tag: "tag",
       install: "Instalar esta versión",
@@ -354,8 +332,6 @@ const copy: Record<Locale, Copy> = {
       upgrade: { first: () => "Primera versión", major: (from) => `Rompe la ${from}: lee Eliminado y Modificado antes de actualizar`, minor: (from) => `Actualizar desde la ${from} no pide cambios en el código`, patch: (from) => `Solo correcciones sobre la ${from}` },
     },
     maintainer: {
-      label: "Quién lo mantiene",
-      description: "Quién mantiene refy, cómo ponerse en contacto y dónde ver la lista de quienes contribuyeron.",
       sections: maintainerSections({ contributorsTitle: "Contribuidores", contributors: <p>Quien tuvo trabajo publicado en una versión aparece en la lista de contribuidores de GitHub y en el CHANGELOG.</p>, contributorsLink: "Ver contribuidores en GitHub", contactTitle: "Hablar de refy", contact: <p>Abre un issue en <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
       body: maintainerBody({
         vinicius: <>
@@ -366,8 +342,6 @@ const copy: Record<Locale, Copy> = {
       }, { contributorsTitle: "Contribuidores", contributors: <p>Quien tuvo trabajo publicado en una versión aparece en la lista de contribuidores de GitHub y en el CHANGELOG.</p>, contributorsLink: "Ver contribuidores en GitHub", contactTitle: "Hablar de refy", contact: <p>Abre un issue en <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
     },
     contribute: {
-      label: "Contribuir",
-      description: "Qué resuelve tu tema, qué queda en tu proyecto y qué se convierte en pull request a refy.",
       sections: [["antes", "Antes de proponer"], ["gap", "¿Encontraste un hueco?"], ["componente-novo", "Componente nuevo"], ["do-projeto", "De tu proyecto a refy"], ["pull-request", "Pull request"], ["ambiente", "Entorno"], ["conduta", "Conducta y seguridad"]],
       body: (<>
         <section id="antes" className={styles.firstSection}>
@@ -437,10 +411,6 @@ const copy: Record<Locale, Copy> = {
   },
 };
 
-const topicCopy = (locale: Locale, topic: ProjectTopic) => (topic === "releases" ? copy[locale].releases : topic === "quem-mantem" ? copy[locale].maintainer : copy[locale].contribute);
-export const projectLabel = (locale: Locale, topic: ProjectTopic) => topicCopy(locale, topic).label;
-export const projectDescription = (locale: Locale, topic: ProjectTopic) => topicCopy(locale, topic).description;
-export const projectGroupLabel = (locale: Locale) => copy[locale].group;
 
 const releaseId = (version: string) => `v${version.replace(/\./g, "-")}`;
 
@@ -513,10 +483,10 @@ export function ProjectPage({ topic, onLink }: { topic: ProjectTopic; onLink: (h
   const sections: Array<[string, string]> = topic === "releases" ? releaseSections(locale) : topic === "quem-mantem" ? text.maintainer.sections : text.contribute.sections;
   return (
     <main id="site-content" className={styles.docGrid}>
-      <SideNav title={text.group}>
+      <SideNav title={projectGroupLabel(locale)}>
         <div className={styles.sideLinks}>
           <SettingsSubnav
-            label={text.pages}
+            label={projectPagesLabel(locale)}
             activeHref={projectHref(topic)}
             renderLink={link}
             items={(["contribuir", "releases", "quem-mantem"] as const).map((id) => ({ href: projectHref(id), label: projectLabel(locale, id) }))}

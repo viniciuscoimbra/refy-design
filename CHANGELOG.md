@@ -4,6 +4,20 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.49.0] - 2026-12-31
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
+
+### Added
+
+- `Stack` takes `as="main"` and `as="article"`, so the wrapper of a whole page can be the page's `main` without a loose tag around it. In the AI test of `Checkbox`, one session wrapped the page in `<Stack as="main">`, which did not compile.
+
+### Fixed
+
+- `Avatar` and `Checkbox` stay Stable, now backed by a blind round: in a blind round on Sonnet with the fixes above, both made 9 of 9 screens using the family. Avatar got new requests written from the need, because in the earlier round the requests for a comment and for a header were answered with CommentThread and UserMenu, which already draw the Avatar.
+- `Checkbox`: the documentation gains an example of a whole small screen, with the title in `PageHeader` and, on a real page, the wrapper in `Stack as="main"`. Its eight examples showed only the field, and in the AI tests every failure, in all three models, came from the one session that built the page around it: a title as a loose `h1` or as styled text, or a wrapper that did not compile.
+- `VideoCall`: the documentation says not to pass a photo or an `img` in `video` until the call SDK gives a view; without `video`, the tile shows the Avatar. In the AI test, Codex filled every tile with a photo.
+
 ## [1.48.0] - 2026-12-31
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.

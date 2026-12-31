@@ -52,3 +52,27 @@ jobs:
             sleep 10
           done
           exit 1
+  # Fim da versão: a linha do tempo do PR ao MCP no ar, lida dos runs, e o alarme. Job vermelho aqui
+  # quer dizer que alguma etapa voltou a repetir a suíte no mesmo commit ou passou do teto
+  # (scripts/release-timeline.mjs). O MCP já está no ar; este job só acusa.
+  tempo:
+    needs: publicar
+    runs-on: [self-hosted, macOS, refy]
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Caminhos
+        run: echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+      # O script lê os runs da oficina e não vai para o repositório público.
+      - name: Linha do tempo da versão
+        if: hashFiles('scripts/release-timeline.mjs') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-timeline.mjs "${GITHUB_REF_NAME#publicar/mcp-}" --check

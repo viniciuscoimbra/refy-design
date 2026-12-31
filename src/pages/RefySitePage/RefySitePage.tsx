@@ -56,11 +56,12 @@ import type { Locale } from "./i18n";
 import { homeSeo } from "./seo";
 import { installCommands, packageName, packagePublished, packageVersion } from "./packageRelease";
 import { GridLoading, TextPageLoading, WorkspaceLoading } from "./SiteLoading";
-import { DocsPage, agentPrompt, aiNavGroups, docGroupLabel, docTopics, localizedDocPages } from "./SiteDocs";
+import { aiNavGroups, docGroupLabel, docHead, docTopics } from "./docsMeta";
+import { agentPrompt } from "./agentPrompt";
 import { HeroWords, LiveTemplate, heroText, playWords } from "./SiteHome";
 import { TemplatePicture, longDay } from "./TemplatePicture";
-import type { DocTopic } from "./SiteDocs";
-import { ProjectPage, projectDescription, projectGroupLabel, projectLabel } from "./SiteProject";
+import type { DocTopic } from "./docsMeta";
+import { projectDescription, projectGroupLabel, projectLabel } from "./projectMeta";
 import { StoreButtons, agenticSeo, aiHref, aiNavLinks, aiPageMeta, aiTopics, storeLinks } from "./SiteAiMeta";
 import type { AiTopic } from "./SiteAiMeta";
 import { blogHref, blogMeta, blogText, blogTopics } from "./SiteBlogMeta";
@@ -236,6 +237,10 @@ const CollectionPage = lazy(() => import("./SiteCatalogPages").then((module) => 
 const BlogPage = lazy(() => import("./SiteBlog").then((module) => ({ default: module.BlogPage })));
 // Corpos de Para IAs baixam ao abrir a página; menu, busca e títulos vêm de SiteAiMeta.
 const AiGuidePage = lazy(() => import("./SiteAI").then((module) => ({ default: module.AiGuidePage })));
+// Docs e páginas do projeto baixam ao abrir: o texto delas pesava 39.532 B gzip na primeira carga da
+// home (255.397 B antes, 215.865 B depois, medido por scripts/home-budget.mjs em 31/12/2026).
+const DocsPage = lazy(() => import("./SiteDocs").then((module) => ({ default: module.DocsPage })));
+const ProjectPage = lazy(() => import("./SiteProject").then((module) => ({ default: module.ProjectPage })));
 const AccordionPage = lazy(() => import("./SiteCatalogPages").then((module) => ({ default: module.AccordionPage })));
 const SiteMobileSection = lazy(() => import("./SiteMobileSection").then((module) => ({ default: module.SiteMobileSection })));
 
@@ -982,7 +987,6 @@ function SiteShell({
   const { locale } = useSiteLocale();
   // Quem lê Para IAs ou o Blog costuma ir a uma ficha depois: ela baixa com a página parada.
   useEffect(() => (ownText && !embedded ? prefetchReferenceText(locale) : undefined), [ownText, locale]);
-  const docPages = localizedDocPages[locale];
   const destinations = destinationLabels.map(([id, label]): [SitePage, string] => [id, t(label)]);
   const theme: RefyTheme = resolveTheme(config);
   const update = (patch: Partial<PlaygroundConfig>) =>
@@ -1120,13 +1124,13 @@ function SiteShell({
       if (!template) document.title = t(pageTitles.blocks);
       return;
     }
-    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? (doc ? `${docPages[doc].label} · refy` : "Docs · refy") : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "Coleções")} · refy` : page === "themes" && themeId ? `${themeName(themeIdBySlug(themeId)!)} · ${t(pageTitles.themes)}` : t(pageTitles[page]);
+    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? (doc ? `${docHead(locale, doc).label} · refy` : "Docs · refy") : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "Coleções")} · refy` : page === "themes" && themeId ? `${themeName(themeIdBySlug(themeId)!)} · ${t(pageTitles.themes)}` : t(pageTitles[page]);
   }, [routing, page, component, template, doc, collection, aiTopic, post, locale, themeId]);
   useEffect(() => {
     if (initialMode !== undefined) update({ theme: initialMode });
   }, [initialMode]);
   const commands = [
-    ...docTopics.map((topic) => ({id:`doc-${topic}`, label:docPages[topic].label, description:`Docs / ${docGroupLabel(locale, docPages[topic].group)}`, group:t({ pt: "Documentação", en: "Documentation", es: "Documentación" }), icon:Icons.code, keywords:docPages[topic].description, onSelect:() => openDoc(topic)})),
+    ...docTopics.map((topic) => ({id:`doc-${topic}`, label:docHead(locale, topic).label, description:`Docs / ${docGroupLabel(locale, docHead(locale, topic).group)}`, group:t({ pt: "Documentação", en: "Documentation", es: "Documentación" }), icon:Icons.code, keywords:docHead(locale, topic).description, onSelect:() => openDoc(topic)})),
     ...[...destinations, ["playground", "Playground"] as [SitePage, string]].map(([id, label]) => ({
       id,
       label,
@@ -1230,7 +1234,7 @@ function SiteShell({
           <Home navigate={navigate} onLink={go} config={config} update={update} />
         )}
         {shownPage === null && <TextPageLoading />}
-        {shownPage === "docs" && <DocsPage topic={doc || undefined} onLink={go} />}
+        {shownPage === "docs" && <Suspense fallback={<TextPageLoading />}><DocsPage topic={doc || undefined} onLink={go} /></Suspense>}
         <Suspense fallback={shownPage === "accordion" ? <TextPageLoading /> : <GridLoading />}>
           {shownPage === "components" && <ComponentCatalog select={select} openCollection={openCollection} openCharts={() => select("Charts")} />}
           {shownPage === "collection" && <CollectionPage id={collection} onLink={go} select={select} openCollection={openCollection} openCharts={() => select("Charts")} onCatalog={() => navigate("components")} />}
@@ -1282,8 +1286,8 @@ function SiteShell({
             </Suspense>
           </div>
         )}
-        {shownPage === "contribute" && <ProjectPage topic="contribuir" onLink={go} />}
-        {shownPage === "maintainer" && <ProjectPage topic="quem-mantem" onLink={go} />}
+        {shownPage === "contribute" && <Suspense fallback={<TextPageLoading />}><ProjectPage topic="contribuir" onLink={go} /></Suspense>}
+        {shownPage === "maintainer" && <Suspense fallback={<TextPageLoading />}><ProjectPage topic="quem-mantem" onLink={go} /></Suspense>}
         {shownPage === "blog" && (
           <Suspense fallback={<TextPageLoading />}>
             <BlogPage key={post ?? "blog"} topic={post} onLink={go} />
@@ -1313,7 +1317,7 @@ function SiteShell({
           {
             title: t({ pt: "Documentação", en: "Documentation", es: "Documentación" }),
             links: footerDocs.map((topic) => ({
-              label: docPages[topic].label,
+              label: docHead(locale, topic).label,
               href: localePath(locale, `${pagePaths.docs}/${topic}`),
               onClick: (event: { preventDefault: () => void }) => { event.preventDefault(); openDoc(topic); },
             })),

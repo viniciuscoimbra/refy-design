@@ -1,9 +1,9 @@
 ---
 id: site-project
 title: Site: Projeto (contribuir, governança, quem mantém)
-files: src/pages/RefySitePage/SiteProject.tsx
+files: src/pages/RefySitePage/SiteProject.tsx, src/pages/RefySitePage/projectMeta.ts
 ---
-/projeto: como contribuir, como a versão sai, quem mantém. Texto em pt, en e es no próprio TSX.
+/projeto: como contribuir, como a versão sai, quem mantém. Texto em pt, en e es no próprio TSX; rótulo e descrição de cada página em `projectMeta.ts`.
 
 | Afirmação | Fonte |
 |---|---|

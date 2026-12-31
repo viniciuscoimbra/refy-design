@@ -576,10 +576,11 @@ export function packageMapProblems(packages, map, surfaces) {
   return problems;
 }
 
-/** O bloco `const pt: Record<DocTopic, DocPage> = { ... };` de cada idioma em SiteDocs.tsx. */
+/** O bloco `const pt: Record<BaseTopic, DocBody> = { ... };` de cada idioma em SiteDocs.tsx. */
 function localeBlock(source, locale) {
   // Record<DocTopic, …> ou Record<BaseTopic, …>: os guias vivem em SiteGuides.tsx e entram por união de tipos.
-  const start = source.search(new RegExp(`const ${locale}: Record<\\w+, DocPage> = \\{`));
+  // DocBody desde 31/12/2026: rótulo, grupo e descrição moram em docsMeta.ts.
+  const start = source.search(new RegExp(`const ${locale}: Record<\\w+, Doc(?:Page|Body)> = \\{`));
   if (start < 0) return null;
   const end = source.indexOf('\n};', start);
   return source.slice(start, end < 0 ? undefined : end);

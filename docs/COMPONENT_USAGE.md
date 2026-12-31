@@ -711,6 +711,7 @@ How to use:
 - Use it to line things up with the theme spacing between them: form fields one below the other, buttons side by side, tags that wrap.
 - Pick `gap` from the scale (`xs` to `xl`) instead of a pixel value. Nest one Stack in another for more space between groups than between items.
 - `direction="horizontal"` puts the children in a row; `justify="end"` takes them to the end of the line, which is the left in right-to-left languages.
+- `as` picks the element on the web: `div` (default), `section`, `nav`, `ul`, `ol`, `main` or `article`. A whole page sits in `as="main"`, with the title in PageHeader.
 
 Choose something else:
 
@@ -3349,7 +3350,7 @@ How to use:
 - In a one-to-one call the other person is large and your own image is small in the corner, mirrored. In a group everyone shares the grid. Each tile shows the name and, when muted, an icon read as "Microphone off". With the camera off it shows the Avatar with the initials and keeps the `<video>` mounted, because the audio comes through it.
 - `waiting` shows `waitingMessage` (e.g. an EmptyState) with your own image and the mic and camera buttons. `reconnecting` shows a notice and announces it in a `role="status"` region. `ended` replaces the stage with `endedMessage` (e.g. the summary) and moves focus there if it was on the controls.
 - There is no chat. Put messages in a separate panel beside the call.
-- A participant without `video` or `stream` shows the Avatar with the initials, as with the camera off, which is enough for a draft or a test before the call SDK is in. Do not paint a placeholder `div` with a background: it goes outside the theme.
+- A participant without `video` or `stream` shows the Avatar with the initials, as with the camera off, which is enough for a draft or a test before the call SDK is in. Leave `video` out until the call SDK gives you a view: do not paint a placeholder `div` with a background, which goes outside the theme, and do not pass a photo or an `img` in `video`, because a still photo looks like a live camera and is not one.
 - `micOn` and `cameraOn` already drive your own tile (`isSelf`): the crossed-out microphone and the Avatar show without `muted` and `cameraOff` on that participant. The reconnecting notice and the button names follow the `LocaleProvider`.
 
 Choose something else:

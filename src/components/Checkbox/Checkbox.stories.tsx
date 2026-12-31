@@ -2,6 +2,9 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Checkbox } from "./Checkbox";
 import { Badge } from "../Badge";
+import { Button } from "../Button";
+import { PageHeader } from "../PageHeader";
+import { Stack } from "../Stack";
 
 const meta = {
   id: "components-atoms-checkbox",
@@ -114,4 +117,31 @@ export const CheckboxSelecionarTodos: Story = {
 export const CheckboxComErro: Story = {
   name: "Checkbox with error",
   args: { label: "I accept the terms of use", defaultChecked: false, required: true, error: "Accept the terms to continue." },
+};
+
+/** Checkbox on a whole screen: the title comes from `PageHeader`, never from a loose `h1` or styled text. On the real page the wrapper is a `Stack` with `as="main"`; inside the docs it is a section, so the page keeps one `main`. */
+export const CheckboxNaTela: Story = {
+  name: "Checkbox on a whole screen",
+  render: () => {
+    const topics = ["New messages", "Weekly summary", "Price changes"];
+    const [chosen, setChosen] = useState<string[]>(["New messages"]);
+    return (
+      <Stack as="section" gap="md">
+        <PageHeader title="Notifications" lead="Choose what we send to your email." />
+        <Stack gap="sm">
+          {topics.map((topic) => (
+            <Checkbox
+              key={topic}
+              label={topic}
+              checked={chosen.includes(topic)}
+              onValueChange={(on) => setChosen((list) => (on ? [...list, topic] : list.filter((x) => x !== topic)))}
+            />
+          ))}
+        </Stack>
+        <Stack direction="horizontal">
+          <Button>Save</Button>
+        </Stack>
+      </Stack>
+    );
+  },
 };

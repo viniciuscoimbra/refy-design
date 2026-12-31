@@ -57,3 +57,38 @@ test('tag: procura o run pelo artefato da árvore e só aceita o deste workflow'
   assert.equal(replacementRun({ tree: 'abc', repo: 'o/r', workflowPath: '.github/workflows/ci.yml', api }).id, 7);
   assert.equal(replacementRun({ tree: 'abc', repo: 'o/r', workflowPath: '.github/workflows/ci.yml', api: path => (path.includes('artifacts') ? { artifacts: [] } : api(path)) }), null);
 });
+
+import { greenCandidate, candidateRun } from '../scripts/ci-scope.mjs';
+const sha = 'f'.repeat(40);
+const cand = { id: 9, event: 'push', status: 'completed', conclusion: 'success', head_sha: sha, head_branch: 'candidato/v1.49.0', path: '.github/workflows/ci.yml' };
+const pub = [
+  { name: 'scope', conclusion: 'success' }, { name: 'check', conclusion: 'success' }, { name: 'consumers', conclusion: 'success' },
+  { name: 'browser (chromium, 1/2)', conclusion: 'success' }, { name: 'browser (chromium, 2/2)', conclusion: 'success' },
+  { name: 'check', conclusion: 'skipped' }, { name: 'browser', conclusion: 'skipped' }, { name: 'consumers', conclusion: 'skipped' },
+];
+
+test('main e tag públicos: o mesmo commit verde na candidata vale no lugar de rodar tudo de novo', () => {
+  assert.equal(greenCandidate(cand, pub, sha), true);
+});
+
+test('main e tag públicos: na dúvida roda; outro SHA, outra branch, falha ou job faltando não vale', () => {
+  assert.equal(greenCandidate(cand, pub, 'e'.repeat(40)), false, 'outro commit');
+  assert.equal(greenCandidate({ ...cand, head_branch: 'main' }, pub, sha), false, 'não é candidata');
+  assert.equal(greenCandidate({ ...cand, event: 'pull_request' }, pub, sha), false);
+  assert.equal(greenCandidate({ ...cand, conclusion: 'failure' }, pub, sha), false);
+  assert.equal(greenCandidate(cand, pub.filter(job => !job.name.startsWith('browser (')), sha), false, 'sem navegador');
+  assert.equal(greenCandidate(cand, pub.map(job => (job.name === 'consumers' && job.conclusion === 'success' ? { ...job, conclusion: 'cancelled' } : job)), sha), false);
+  assert.equal(greenCandidate(cand, [], sha), false);
+  const shards = [...pub, { name: 'browser (chromium, 3/4)', conclusion: 'cancelled' }, { name: 'browser (chromium, 4/4)', conclusion: 'success' }];
+  assert.equal(greenCandidate(cand, shards, sha), false, 'uma parte cancelada com as outras verdes');
+});
+
+test('main e tag públicos: procura pelo SHA e só aceita run deste workflow', () => {
+  const calls = {
+    [`repos/o/r/actions/runs?head_sha=${sha}&event=push&status=success&per_page=100`]: { workflow_runs: [{ ...cand, id: 8, path: '.github/workflows/outro.yml' }, cand] },
+    'repos/o/r/actions/runs/9/jobs?filter=latest&per_page=100': { jobs: pub },
+  };
+  const api = path => calls[path] ?? (() => { throw new Error(`inesperado: ${path}`); })();
+  assert.equal(candidateRun({ sha, repo: 'o/r', workflowPath: '.github/workflows/ci.yml', api }).id, 9);
+  assert.equal(candidateRun({ sha, repo: 'o/r', workflowPath: '.github/workflows/ci.yml', api: path => (path.includes('head_sha') ? { workflow_runs: [] } : api(path)) }), null);
+});

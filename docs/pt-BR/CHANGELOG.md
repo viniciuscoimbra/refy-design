@@ -4,6 +4,20 @@
 
 Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.49.0] - 2026-12-31
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
+
+### Adicionado
+
+- `Stack` aceita `as="main"` e `as="article"`, para a moldura de uma página inteira ser o `main` dela sem uma tag solta em volta. No teste de IA do `Checkbox`, uma sessão envolveu a página em `<Stack as="main">`, que não compilava.
+
+### Corrigido
+
+- `Avatar` e `Checkbox` seguem Estáveis, agora com uma rodada às cegas: numa rodada às cegas no Sonnet com os consertos acima, os dois fizeram 9 de 9 telas usando a família. O Avatar ganhou pedidos novos, escritos pela necessidade, porque na rodada anterior os pedidos de comentário e de cabeçalho foram atendidos com CommentThread e UserMenu, que já desenham o Avatar.
+- `Checkbox`: a documentação ganha um exemplo de tela pequena inteira, com o título no `PageHeader` e, numa página de verdade, a moldura em `Stack as="main"`. Os oito exemplos mostravam só o campo, e nos testes de IA toda falha, nos três modelos, veio da sessão que montou a página em volta dele: título num `h1` solto ou em texto estilizado, ou uma moldura que não compilava.
+- `VideoCall`: a documentação diz para não passar foto nem `img` em `video` até o SDK da chamada entregar a imagem; sem `video`, o quadro mostra o Avatar. No teste de IA, o Codex encheu todos os quadros com foto.
+
 ## [1.48.0] - 2026-12-31
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.

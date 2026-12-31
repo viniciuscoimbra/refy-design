@@ -1,14 +1,14 @@
 // Passo único antes de empurrar um trem: regenera o que é gerado e roda os mesmos passos dos jobs
-// check e consumers do CI. Cada passo para no primeiro código diferente de zero, com o nome do passo.
+// check do CI e o peso da home. Cada passo para no primeiro código diferente de zero, com o nome do passo.
 // Na 1.44.0 o CI reprovou três vezes por arquivo gerado que ninguém regerou (maturidade, kit de IA,
 // cobertura de interação) e por um passo que só o job consumers roda. Uso: npm run prepush:trem
 import { execFileSync } from "node:child_process";
 
 const env = { ...process.env, NODE_PATH: "" };
-const step = (label, cmd, args) => {
+const step = (label, cmd, args, extra = {}) => {
   console.log(`\n== ${label}: ${cmd} ${args.join(" ")}`);
   try {
-    execFileSync(cmd, args, { stdio: "inherit", env });
+    execFileSync(cmd, args, { stdio: "inherit", env: { ...env, ...extra } });
   } catch (error) {
     console.error(`\nprepush:trem reprovou em "${label}" (código ${error.status ?? 1}).`);
     process.exit(error.status || 1);
@@ -39,8 +39,13 @@ if (dirty) {
   process.exit(1);
 }
 
-// Os passos dos jobs do CI, com os mesmos argumentos.
+// O job check, rápido (2 a 3 min) e o que mais reprovava. Storybook, consumidores e navegador ficam com o
+// CI do PR, que roda os três em paralelo: repetir aqui era metade dos 94 min antes do PR da 1.46.0
+// (decisão de 31/12/2026, conserto das subidas).
 step("check (job check)", "npm", ["run", "check"]);
-step("Storybook para os consumidores", "npm", ["run", "build-storybook"]);
-node("consumidores (job consumers)", "scripts/test-consumers.mjs", "--", "--project=chromium");
+// Os cartões de compartilhar levam ~15 min e não entram no peso da home: cópia, como no CI.
+step("site para o peso da home", "npm", ["run", "build:site"], { REFY_OG_CARDS: "copy" });
+// Base do delta: o tronco de trabalho mais novo do remoto, ou o main onde não houver um.
+const trunk = execFileSync("git", ["for-each-ref", "--sort=-refname", "--format=%(refname:short)", "refs/remotes/origin/trabalho/"], { encoding: "utf8" }).split("\n")[0] || "origin/main";
+node("peso da home e quanto esta branch soma", "scripts/home-budget.mjs", "dist-site", "--base", trunk);
 console.log("\nprepush:trem verde: pode empurrar.");

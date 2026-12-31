@@ -5,7 +5,8 @@
     "howToUse": [
       "Use it to line things up with the theme spacing between them: form fields one below the other, buttons side by side, tags that wrap.",
       "Pick `gap` from the scale (`xs` to `xl`) instead of a pixel value. Nest one Stack in another for more space between groups than between items.",
-      "`direction=\"horizontal\"` puts the children in a row; `justify=\"end\"` takes them to the end of the line, which is the left in right-to-left languages."
+      "`direction=\"horizontal\"` puts the children in a row; `justify=\"end\"` takes them to the end of the line, which is the left in right-to-left languages.",
+      "`as` picks the element on the web: `div` (default), `section`, `nav`, `ul`, `ol`, `main` or `article`. A whole page sits in `as=\"main\"`, with the title in PageHeader."
     ],
     "alternatives": [
       "Columns of different heights: Masonry.",
@@ -35,7 +36,7 @@
           "defaultValue": "\"div\"",
           "type": "StackElement | undefined",
           "required": false,
-          "description": "Element to render. Default \"div\". Web only."
+          "description": "Element to render: \"div\" (default), \"section\", \"nav\", \"ul\", \"ol\", \"main\" or \"article\". Web only."
         },
         {
           "name": "children",
@@ -161,7 +162,9 @@
         "\"section\"",
         "\"nav\"",
         "\"ul\"",
-        "\"ol\""
+        "\"ol\"",
+        "\"main\"",
+        "\"article\""
       ]
     },
     {

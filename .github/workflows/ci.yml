@@ -4,12 +4,17 @@ name: Validar biblioteca
 # main andar e de a tag sair (release.yml não publica a partir dela): juntar um PR na branch de trabalho não roda tudo de novo, porque o PR
 # já passou e a preparação de cada versão roda a suíte inteira. Um commit novo cancela a rodada
 # antiga do mesmo PR. A tag aprovado/v* com a mesma árvore de um PR que passou inteiro não roda de
-# novo: o job scope diz no log qual run valeu no lugar (scripts/ci-scope.mjs).
+# novo: o job scope diz no log qual run valeu no lugar (scripts/ci-scope.mjs). No repositório público,
+# main e tag vX.Y.Z com o mesmo commit que já passou na candidato/vX.Y.Z também não rodam de novo.
+# PR em rascunho não roda: dividia os runners do Mac com o trem da versão (31/12/2026). Roda quando o
+# PR fica pronto para revisão (o PR do trem abre pronto). Sem `labeled`: um rótulo num PR pronto
+# abriria run novo no mesmo grupo e cancelaria o que estava rodando.
 on:
   push:
     branches: [main, 'candidato/**']
     tags: ['aprovado/**', 'v*']
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -22,6 +27,7 @@ jobs:
   # Num PR, navegador e consumidores só rodam se ele mexe em algo que eles testam
   # (scripts/ci-scope.mjs). Push e tag rodam tudo.
   scope:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ${{ vars.CI_RUNNER == 'mac' && fromJSON('["self-hosted","macOS","refy"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     # actions: read para a tag achar o run do PR com a mesma árvore (scripts/ci-scope.mjs).
@@ -99,12 +105,16 @@ jobs:
       HOME: /root
     strategy:
       fail-fast: false
-      # O Chromium roda a suíte inteira em duas metades: sozinho ele passou de 28 min na 1.43.0
-      # para mais de 30 na 1.44.0 (o job foi cancelado em 1174 de 1267). Os testes são os mesmos.
+      # O Chromium roda a suíte inteira em quatro partes: sozinho ele passou de 28 min na 1.43.0
+      # para mais de 30 na 1.44.0, e em duas metades a 2/2 levava 17 a 24 min e a 1/2, 8 a 13 (os
+      # testes do site, lentos, ficam no fim da lista). A candidata é a rodada Linux da versão e
+      # segura o Release: no repositório público o runner não custa, então divide mais.
       matrix:
         include:
-          - { project: chromium, shard: 1/2 }
-          - { project: chromium, shard: 2/2 }
+          - { project: chromium, shard: 1/4 }
+          - { project: chromium, shard: 2/4 }
+          - { project: chromium, shard: 3/4 }
+          - { project: chromium, shard: 4/4 }
           - { project: firefox, shard: 1/1 }
           - { project: webkit, shard: 1/1 }
     steps:
@@ -206,6 +216,15 @@ jobs:
       # O Worker do MCP remoto cresce a cada versão (catálogo e versão anterior vão dentro dele):
       # monta aqui, com o dist do check, e reprova acima do orçamento em vez de na publicação.
       - run: node workers/mcp/build.mjs --check
+      # Peso da primeira carga da home e quanto este PR somou à base, em ~1 min, antes de o PR entrar
+      # num trem (scripts/home-budget.mjs). O mesmo limite reprova no navegador, mas lá só aparecia
+      # depois de 20 min de suíte e com o conjunto montado (1.44.3, Compatibilidade na 1.48.0).
+      - if: github.event_name == 'pull_request'
+        run: npx playwright install chromium
+      - if: github.event_name == 'pull_request'
+        run: REFY_OG_CARDS=copy npm run build:site
+      - if: github.event_name == 'pull_request'
+        run: node scripts/home-budget.mjs dist-site --base origin/${{ github.base_ref }}
   browser-mac:
     name: browser
     needs: scope

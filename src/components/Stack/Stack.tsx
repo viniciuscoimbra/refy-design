@@ -7,11 +7,11 @@ import styles from "./Stack.module.css";
 export type { StackAlign, StackDirection, StackGap, StackJustify };
 
 /** Element the Stack renders. Use "ul" or "ol" when the children are `li`. Web only. */
-export type StackElement = "div" | "section" | "nav" | "ul" | "ol";
+export type StackElement = "div" | "section" | "nav" | "ul" | "ol" | "main" | "article";
 
 /** Props for the Stack component. */
 export interface StackProps extends StackCoreProps, HTMLAttributes<HTMLElement> {
-  /** Element to render. Default "div". Web only. */
+  /** Element to render: "div" (default), "section", "nav", "ul", "ol", "main" or "article". Web only. */
   as?: StackElement;
 }
 

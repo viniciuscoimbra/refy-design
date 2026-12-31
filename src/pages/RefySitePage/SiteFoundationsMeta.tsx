@@ -5,7 +5,7 @@ import { Suspense, lazy } from "react";
 import { translate } from "./i18n";
 import type { Locale } from "./i18n";
 import { TextPageLoading } from "./SiteLoading";
-import type { DocPage } from "./SiteDocs";
+import type { DocPage } from "./docsMeta";
 
 export type FoundationTopic = "cor" | "espaco" | "densidade" | "forma" | "elevacao" | "estados" | "acessibilidade" | "conteudo" | "direcao";
 export const foundationTopics: FoundationTopic[] = ["cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "direcao"];

@@ -203,6 +203,75 @@
           "usedFamily": true
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "version": "unreleased",
+      "model": "Claude Sonnet",
+      "role": "strong",
+      "screens": [
+        {
+          "round": 1,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 1,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 2,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 1,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 2,
+          "passed": true,
+          "usedFamily": true
+        },
+        {
+          "round": 3,
+          "prompt": 3,
+          "passed": true,
+          "usedFamily": true
+        }
+      ],
+      "note": "Blind confirmation round of the documentation fix (an example of a whole small screen with PageHeader and Stack as=\"main\"), on a package built from the fix, with the same requests as the 30/12 blind rounds; Claude Code agent with Sonnet, one new session per round",
+      "prompts": [
+        "A task list with a checkbox on each item and a count of completed ones.",
+        "Terms acceptance: Continue only proceeds with the box checked, and an error message appears on trying without it.",
+        "A 'Select all' box that becomes indeterminate when only some of the four items are checked."
+      ],
+      "blind": true
     }
   ]
 }

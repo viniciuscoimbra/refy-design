@@ -664,6 +664,16 @@ const graph = (keys) => {
 };
 const catalogPages = Object.keys(manifest).filter((key) => manifest[key].isDynamicEntry && manifest[key].name === "SiteCatalogPages");
 if (catalogPages.length !== 1) throw Error(`manifesto: esperado 1 pedaço SiteCatalogPages, há ${catalogPages.length}.`);
+// Docs e páginas do projeto baixam o texto ao abrir (31/12/2026, fora da primeira carga da home):
+// quem chega direto numa delas pede o pedaço junto com o app, e não depois que ele monta.
+const dynamicEntry = (name) => {
+  const keys = Object.keys(manifest).filter((key) => manifest[key].isDynamicEntry && manifest[key].name === name);
+  if (keys.length !== 1) throw Error(`manifesto: esperado 1 pedaço ${name}, há ${keys.length}.`);
+  return keys;
+};
+const docsChunks = graph(dynamicEntry("SiteDocs"));
+const projectChunks = graph(dynamicEntry("SiteProject"));
+const pageChunks = (key = "") => (key === "/docs" || key.startsWith("/docs/") ? docsChunks : key === "/contribuir" || key === "/quem-mantem" ? projectChunks : []);
 const familyChunks = (id) => graph([...catalogPages, `../src/pages/PlaygroundPage/documentation/${id}.json`, `../src/components/${id}/${id}.stories.tsx`]);
 // Só a fonte do texto corrido do tema do site (Inter, conjunto "legible" de refy-site.json) entra
 // na cadeia crítica. Títulos e código chegam pelo @font-face com swap, sem preload.
@@ -676,6 +686,7 @@ const preloads = (r) => [
     r.key !== "/" && !pt.pageHasOwnText(r.key ?? "") && chunk(`locale-reference-${r.locale}-`),
   ].filter(Boolean).map((href) => `<link rel="modulepreload" crossorigin href="${href}" />`),
   ...(r.family ? familyChunks(r.family) : []),
+  ...pageChunks(r.key),
 ];
 // O servidor de desenvolvimento devolve o caminho de fonte de uma imagem importada (/src/...), que
 // não existe no ar. Troca pelo arquivo que o build gerou, lido do manifesto; imagem pequena que o

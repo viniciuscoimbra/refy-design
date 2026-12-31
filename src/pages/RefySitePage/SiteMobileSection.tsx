@@ -11,7 +11,7 @@ import { collectionDefinitions } from "../PlaygroundPage/collections";
 import { collectionPath } from "./collectionSlugs";
 import { localePath, useSiteLocale, useTr } from "./i18n";
 import { SideNav, areaIcons, purposeLabels } from "./SiteCatalog";
-import { aiNavGroups, docGroupLabel, siteNavGroups } from "./SiteDocs";
+import { aiNavGroups, docGroupLabel, siteNavGroups } from "./docsMeta";
 import { aiHref } from "./SiteAiMeta";
 import type { AiTopic } from "./SiteAiMeta";
 import { blogHref, blogMeta, blogText, blogTopics } from "./SiteBlogMeta";
