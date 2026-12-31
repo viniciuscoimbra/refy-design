@@ -4,6 +4,19 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.48.0] - 2026-12-31
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.
+
+### Changed
+
+- Every page of refy.design has its own share image, made from its real screen when the site is built: a theme page shows the theme on a screen and names its file, a component page shows the component as it appears on its page, a template page shows the screen, and the home and AI pages show an agent asking for a screen and the refy tools it calls. Until 1.47.0, the pages shared one image.
+- Theme pages have new titles and descriptions for search and sharing: the theme name, its segment and what one file changes, in English, Portuguese and Spanish.
+
+### Fixed
+
+- On refy.design at phone width, the menu opens scrolled to the component whose page is open even when the section list above it arrives later; on a slow phone the component ended up off screen.
+
 ## [1.47.0] - 2026-12-30
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.27.0.

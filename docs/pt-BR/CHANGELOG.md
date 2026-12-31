@@ -4,6 +4,19 @@
 
 Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.48.0] - 2026-12-31
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.
+
+### Alterado
+
+- Cada página do refy.design tem a própria imagem de compartilhar, feita da tela real na hora de montar o site: a página de tema mostra o tema vestindo uma tela e diz o nome do arquivo, a de componente mostra o componente como aparece na ficha, a de template mostra a tela, e a home e as páginas de IA mostram um agente pedindo uma tela e as ferramentas do refy que ele chama. Até a 1.47.0, as páginas dividiam uma imagem só.
+- As páginas de tema ganharam título e descrição novos para busca e compartilhamento: o nome do tema, o segmento e o que um arquivo muda, em português, inglês e espanhol.
+
+### Corrigido
+
+- No refy.design em largura de celular, o menu abre rolado até o componente da página aberta mesmo quando a lista da seção, que fica acima dele, chega depois. Num celular lento, o componente ficava fora da tela.
+
 ## [1.47.0] - 2026-12-30
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.27.0.

@@ -80,6 +80,25 @@ test("a 390 px, a ficha do Button acende Button na lista por camada, e Por final
   await expect(page.getByRole("dialog").locator('[aria-current="page"]', { hasText: "Formulários" }).last()).toHaveAttribute("href", "/componentes#area=forms");
 });
 
+// CI público da 1.48.0 (31/12): com a máquina lenta, a seção da gaveta (pedaço sob demanda) chegava depois
+// da lista por camada, que já tinha rolado até a família; a seção entrava em cima e a família saía da tela.
+// Aqui o pedaço da seção só chega depois de a gaveta abrir.
+test("a 390 px, a família continua na tela quando a seção da gaveta chega depois", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/assets\/SiteMobileSection-[^/]*\.js$/, async (route) => { await held; await route.continue(); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL("/componentes/button", site.url).href);
+  await siteMounted(page);
+  await page.getByRole("button", { name: "Abrir navegação", exact: true }).click();
+  const drawer = page.getByRole("dialog");
+  await expect(drawer.getByRole("link", { name: "Docs", exact: true })).toBeVisible();
+  release();
+  await expect(drawer.getByText("Por finalidade", { exact: true })).toBeVisible();
+  const family = drawer.locator('[aria-current="page"]', { hasText: "Button" }).last();
+  await expect(family).toBeInViewport();
+});
+
 test("a 1440 px, em /componentes/colecoes o título Coleções da lateral é link e fica aceso", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(new URL("/componentes/colecoes", site.url).href);

@@ -64,7 +64,11 @@ for (const path of files) {
   else if (description.length < 50 || description.length > 200) warn(file, `descrição com ${description.length} caracteres (o Google mostra de 50 a ~160)`);
   if (canonical !== url) fail(file, `canonical ${canonical} devia ser ${url}`);
   if (lang !== expectedLang) fail(file, `<html lang="${lang}"> devia ser ${expectedLang}`);
-  if (!html.includes('property="og:image"')) fail(file, "sem og:image");
+  // Cada página tem o seu cartão (scripts/site-og-cards.mjs); a imagem citada tem de existir no build.
+  const ogImage = attr(html, /<meta property="og:image" content="([^"]*)"/);
+  if (!ogImage) fail(file, "sem og:image");
+  else if (!ogImage.startsWith(`${SITE}/og/`)) fail(file, `og:image genérica (${ogImage}): a página não ganhou cartão próprio`);
+  else if (!existsSync(join(out, ogImage.slice(SITE.length)))) fail(file, `og:image ${ogImage} não existe no build`);
   if (!/<div data-static[^>]*>[\s\S]*<h1>/.test(html)) fail(file, "sem texto estático com <h1> para robô sem JS");
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch (error) { fail(file, `JSON-LD inválido: ${error.message}`); }

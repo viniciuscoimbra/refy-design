@@ -1366,13 +1366,13 @@ function SiteShell({
           <SettingsSubnav label={t({ pt: "Navegação principal", en: "Main navigation", es: "Navegación principal" })} activeHref={localePath(locale, pagePaths[page === "accordion" || page === "charts" || page === "collection" ? "components" : page === "typography" || page === "themeEditor" ? "themes" : page])} items={
             [...destinations, ["playground", "Playground"] as [SitePage, string], ["contribute", projectLabel(locale, "contribuir")] as [SitePage, string]].map(([id, label], index) => ({ href: localePath(locale, pagePaths[id]), label, icon: [Icons.code, Icons.projects, Icons.dashboard, Icons.monitor, Icons.code, Icons.settings, Icons.projects][index] }))
           } renderLink={(item,props) => <a {...props} onClick={event => {event.preventDefault();go(item.href);}} />} />
-          {mobileSection && (
-            <Suspense fallback={null}>
-              <SiteMobileSection section={mobileSection} template={template} doc={doc} ai={aiTopic} post={post} theme={page === "themeEditor" ? "criar-tema" : page === "typography" ? "tipografia" : themeId} components={familyPage ? "family" : page === "collection" ? collection || "collections" : "catalog"} go={go} />
-            </Suspense>
-          )}
-          {/* A lista por camada fica nas páginas de Componentes e nas que não têm seção; a família só acende na ficha dela. */}
-          {(!mobileSection || mobileSection === "components") && <ComponentNav mobile selected={familyPage ? component : ""} onSelect={select} />}
+          {/* A lista por camada fica nas páginas de Componentes e nas que não têm seção; a família só acende na ficha dela.
+              Ela entra junto com a seção, no mesmo Suspense: se aparecesse antes, rolaria a gaveta até a família e a seção,
+              que chega depois (pedaço sob demanda), entraria em cima e empurraria a família para fora da tela. */}
+          <Suspense fallback={null}>
+            {mobileSection && <SiteMobileSection section={mobileSection} template={template} doc={doc} ai={aiTopic} post={post} theme={page === "themeEditor" ? "criar-tema" : page === "typography" ? "tipografia" : themeId} components={familyPage ? "family" : page === "collection" ? collection || "collections" : "catalog"} go={go} />}
+            {(!mobileSection || mobileSection === "components") && <ComponentNav mobile selected={familyPage ? component : ""} onSelect={select} />}
+          </Suspense>
         </div>
       </Drawer>
       <Drawer

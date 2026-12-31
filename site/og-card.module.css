@@ -1,0 +1,118 @@
+/* 1200×630 é o tamanho que WhatsApp, LinkedIn, X e Slack mostram sem cortar. No celular o cartão
+   aparece com ~500 px: por isso a letra parte de 22 px. O WhatsApp corta a miniatura num quadrado
+   central (x de 285 a 915): a tela começa em 500 e o selo do refy fica dentro dessa faixa. */
+.card {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 500px 1fr;
+  background: var(--bg);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+}
+.text {
+  position: relative;
+  padding: 48px 32px 44px 60px;
+  min-width: 0;
+}
+/* O logo é a assinatura do refy, não do tema: as cores do refy-site.json em qualquer cartão. */
+.logo { --brand-mark: #087f5b; display: block; }
+[data-theme="dark"] .logo, [data-theme="dark"] .seal { --brand-mark: #4edea3; }
+/* O título começa sempre na mesma altura, com ou sem selo e frase. */
+.copy { position: absolute; top: 148px; left: 60px; right: 32px; display: flex; flex-direction: column; gap: 14px; }
+.eyebrow {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--primary-ink);
+}
+.copy h1 {
+  margin: 0;
+  padding-bottom: 0.12em;
+  font-family: var(--font-heading);
+  font-size: 76px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: var(--font-weight-bold);
+  color: var(--on-surface);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* og-card.tsx reduz o corpo até o título caber em duas linhas (ou três, a partir de 52 px), sem
+   quebrar palavra nem cortar com reticências. */
+.line {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.32;
+  color: var(--on-surface-variant);
+}
+.file {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+.seal {
+  position: absolute;
+  left: 524px;
+  bottom: 24px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px 10px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  --brand-mark: #087f5b;
+}
+/* Duas linhas no selo: a marca e o que ela é. Fica dentro do quadrado do WhatsApp (até x 915). */
+.seal > span { display: flex; flex-direction: column; line-height: 1.15; }
+.seal strong { font-size: 26px; font-weight: var(--font-weight-semibold); }
+.seal small { font-size: 21px; color: var(--on-surface-variant); }
+/* A tela sangra pela direita e por baixo: é um pedaço da tela de verdade, não uma miniatura. */
+.screen { position: relative; margin-top: 48px; }
+.screen img { border: 1px solid var(--outline-variant); box-shadow: 0 24px 60px rgb(0 0 0 / 0.22); position: absolute; inset: 0 auto auto 0; width: 900px; border-radius: 14px 0 0 0; }
+.piece {
+  position: relative;
+  margin: 48px 48px 48px 0;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.12);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.piece img { max-width: 92%; max-height: 88%; height: auto; }
+.grid { margin: 48px 48px 48px 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); min-height: 0; gap: 16px; }
+.tile, .tileStage { border: 1px solid var(--outline-variant); box-shadow: 0 24px 60px rgb(0 0 0 / 0.22); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.tile img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.tileStage { display: grid; place-items: center; }
+.tileStage img { max-width: 90%; max-height: 86%; height: auto; }
+/* A foto termina dentro da folga de 16 px: a borda some aos poucos, e a sombra da peça, recortada pela
+   foto, não vira um degrau reto de cinza no palco branco. */
+.piece img, .tileStage img {
+  mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent), linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  mask-composite: intersect;
+}
+/* Pedido e chamadas mais juntos: a tela que sai sobe e a fileira de ações (Depositar, Pix) fica acima do selo. */
+.agent { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.chat { display: flex; flex-direction: column; gap: 14px; margin-right: 48px; font-size: 22px; }
+.chat > :first-child { align-self: flex-end; max-width: 92%; font-size: 22px; line-height: 1.35; }
+.calls { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.calls li { display: flex; gap: 14px; align-items: baseline; font-size: 20px; color: var(--on-surface-variant); }
+.calls code { font-family: var(--font-mono); font-size: 20px; color: var(--primary-ink); font-weight: var(--font-weight-semibold); }
+.result { position: relative; flex: 1; }
+/* A tela some antes do pé do cartão: o selo fica sobre o branco, e não fatia a linha de baixo da tela. */
+.screen, .result { mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent calc(100% - 70px)); }
+.result img { border: 1px solid var(--outline-variant); box-shadow: 0 24px 60px rgb(0 0 0 / 0.22); position: absolute; inset: 0 auto auto 0; width: 900px; border-radius: 14px 0 0 0; }

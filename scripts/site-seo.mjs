@@ -98,9 +98,18 @@ const fitDescription = (summary, suffix, min = 70, max = 160) => {
   const room = max - suffix.length - 2;
   const shorten = (piece, limit) => {
     if (piece.length <= limit) return piece;
+    // Mesma regra da frase do cartão: vírgula logo depois de "e" abre aposto ("sempre à vista e, na tela
+    // estreita"), e cortar ali deixa a oração pela metade.
     const cut = piece.slice(0, limit);
-    const comma = cut.lastIndexOf(", ");
-    return comma > limit / 2 ? cut.slice(0, comma) : cut.slice(0, cut.lastIndexOf(" "));
+    const end = (w) => w.toLowerCase().replace(/[,;:(]$/, "");
+    for (let at = cut.lastIndexOf(", "); at > limit / 2; at = cut.lastIndexOf(", ", at - 1)) {
+      const left = cut.slice(0, at);
+      if (!left.split(", ").some((seg) => LINKING.has(end(seg.split(" ").at(-1))))) return left;
+    }
+    const join = Math.max(-1, ...[...cut.matchAll(/\s(?:e|and|y|como|tipo|like|such as|as in|as on)[\s,]/g)].map((m) => m.index));
+    const words = (join > 30 ? cut.slice(0, join) : cut.slice(0, cut.lastIndexOf(" "))).split(" ");
+    while (words.length > 4 && LINKING.has(end(words.at(-1)))) words.pop();
+    return words.join(" ").replace(/[,;:]$/, "");
   };
   let text = "";
   for (const part of summary.split(/(?<=[.;:])\s+/)) {
@@ -112,6 +121,34 @@ const fitDescription = (summary, suffix, min = 70, max = 160) => {
     if (text.length + suffix.length + 2 >= min) break;
   }
   return `${text}. ${suffix}`;
+};
+// Frase do cartão: no celular ela tem ~26 letras por linha e três linhas. Fica a primeira frase e, se
+// ela passar de 88 caracteres, a oração até o ponto e vírgula ou dois-pontos; sem eles, até a vírgula
+// que não abre aposto nem deixa parêntese aberto. "Para seleção exclusiva" sozinho dizia o contrário do ToggleGroup.
+// Reticências não entram: site-og-cards.mjs recusa frase acima de 90.
+// Palavra de ligação não fecha frase: o corte no espaço recua até a última palavra que carrega sentido.
+const LINKING = new Set("a o as os um uma de do da dos das e com para por em no na nos nas que ao à se sem the an of to for with and or in on by at from el la los las un una del al con por y en sin que su sus that which num numa nuns numas pelo pela pelos pelas dum duma aos às sobre entre como tipo até cada such like as".split(" "));
+const cardLine = (text = "") => {
+  const first = text.split(/(?<=[.!?])\s+/)[0].trim();
+  if (first.length <= 90) return first;
+  const cut = first.slice(0, 88);
+  const end = (w) => w.toLowerCase().replace(/[,;:(]$/, "");
+  const tidy = (words) => { while (words.length > 4 && LINKING.has(end(words.at(-1)))) words.pop(); return words.join(" ").replace(/[,;:]$/, ""); };
+  const open = (s) => (s.match(/\(/g) ?? []).length > (s.match(/\)/g) ?? []).length;
+  const clause = Math.max(cut.lastIndexOf("; "), cut.lastIndexOf(": "));
+  if (clause > 30 && !open(cut.slice(0, clause))) return `${cut.slice(0, clause)}.`;
+  for (let at = cut.lastIndexOf(", "); at > 30; at = cut.lastIndexOf(", ", at - 1)) {
+    const left = cut.slice(0, at);
+    if (open(left) || left.split(", ").slice(0, -1).some((seg) => LINKING.has(end(seg.split(" ").at(-1))))) continue;
+    return `${tidy(left.split(" "))}.`;
+  }
+  // Sem oração nem vírgula, o corte recua até antes do último "e", "como" ou "tipo": cortar na palavra
+  // perdia a última de um nome ("tipo Figma e Google" no lugar de "Google Docs").
+  const join = Math.max(-1, ...[...cut.matchAll(/\s(?:e|and|y|como|tipo|like|such as|as in|as on|antes|before)[\s,]/g)].map((m) => m.index));
+  const word = join > 30 ? cut.slice(0, join) : cut.slice(0, cut.lastIndexOf(" "));
+  const paren = word.lastIndexOf(" (");
+  const base = open(word) && paren > 20 ? word.slice(0, paren) : word;
+  return `${tidy(base.split(" "))}.`;
 };
 const aiDoc = (id) => {
   const file = `ai/components/${id}.json`;
@@ -184,6 +221,26 @@ const W = {
     family: (label, level) => `${label}: componente de refy (${level}).`,
     headline: (label) => `${label}, componente de refy`,
     notFound: "Página no encontrada", notFoundDesc: "Esta dirección no existe en refy.design.", back: "Volver al inicio" },
+};
+
+// Texto do cartão de compartilhamento (scripts/site-og-cards.mjs). "built" vai nas páginas que mostram
+// uma tela feita com o refy; "about" nas que falam do refy.
+const C = {
+  pt: { built: ["Feito com refy", "Design system agêntico"], about: ["refy.design", "Design system agêntico"], hero: "Seu design, do seu jeito.", heroLine: "O agente de IA lê o catálogo do refy, monta a tela e o MCP confere o código.", theme: "Tema", component: "Componente", template: "Template", collection: "Coleção", web: "Web", both: "Web e Mobile", level: { Átomos: "Átomo", Moléculas: "Molécula", Organismos: "Organismo" },
+    themesLine: "Cada tema é um arquivo. Troque o arquivo e a interface inteira muda.",
+    agent: { "account-home-01": ["Monte a tela inicial de um banco, com saldo, Pix e cartão.", "banco, saldo, Pix"], "dashboard-01": ["Monte um painel de projetos com as entregas da equipe.", "painel, projetos"], "checkout-01": ["Monte o checkout com cartão, Pix e o resumo do pedido.", "checkout, pagamento"] }, checked: "conferido",
+    alt: { theme: (name, screen, file) => `Tema ${name} do refy aplicado à tela ${screen}. Arquivo ${file}.`, template: (title, industry) => `Tela ${title}, template de ${industry} feito com o refy.`, component: (label) => `Componente ${label} do refy, como aparece na ficha.`, page: (title) => `A página ${title} do refy.design.`, agent: (screen) => `Um agente de IA pede uma tela, chama refy_search, refy_template e refy_validate e recebe a tela ${screen}, feita com o refy.`, screens: (title) => `${title}: telas feitas com o refy.`, themes: (names) => `Quatro temas do refy, cada um um arquivo, vestindo telas diferentes: ${names.join(", ")}.`, pieces: () => "Quatro componentes do refy como aparecem nas fichas: calendário, botões, caixa de seleção e nota em estrelas." }, themeTitle: (name, industry) => `${name}, tema para ${industry.toLowerCase()}`, themeDesc: (text) => `${text} Um arquivo veste todas as telas, no computador e no celular.`,
+    components: () => "Átomos, moléculas e organismos para web e mobile. Código aberto.", templates: () => "Telas inteiras por finalidade, montadas só com componentes do refy." },
+  en: { built: ["Built with refy", "Agentic design system"], about: ["refy.design", "Agentic design system"], hero: "Your design, your way.", heroLine: "Your AI agent reads the refy catalog, builds the screen and the MCP checks the code.", theme: "Theme", component: "Component", template: "Template", collection: "Collection", web: "Web", both: "Web and Mobile", level: { Átomos: "Atom", Moléculas: "Molecule", Organismos: "Organism" },
+    themesLine: "Each theme is one file. Change the file and the whole interface changes.",
+    agent: { "account-home-01": ["Build a bank home screen with the balance, transfers and the card.", "bank, balance"], "dashboard-01": ["Build a project dashboard with the team's deliveries.", "dashboard, projects"], "checkout-01": ["Build a checkout with card payment and the order summary.", "checkout, payment"] }, checked: "checked",
+    alt: { theme: (name, screen, file) => `refy ${name} theme applied to the ${screen} screen. File ${file}.`, template: (title, industry) => `${title} screen, a ${industry} template built with refy.`, component: (label) => `refy ${label} component, as shown on its page.`, page: (title) => `The ${title} page on refy.design.`, agent: (screen) => `An AI agent asks for a screen, calls refy_search, refy_template and refy_validate, and gets the ${screen} screen built with refy.`, screens: (title) => `${title}: screens built with refy.`, themes: (names) => `Four refy themes, each one a file, dressing different screens: ${names.join(", ")}.`, pieces: () => "Four refy components as shown on their pages: calendar, buttons, checkbox and star rating." }, themeTitle: (name, industry) => `${name}, a theme for ${industry.toLowerCase()}`, themeDesc: (text) => `${text} One file dresses every screen, on desktop and on mobile.`,
+    components: () => "Atoms, molecules and organisms for web and mobile. Open source.", templates: () => "Full screens by purpose, built only with refy components." },
+  es: { built: ["Hecho con refy", "Design system agéntico"], about: ["refy.design", "Design system agéntico"], hero: "Tu diseño, a tu manera.", heroLine: "Tu agente de IA lee el catálogo de refy, arma la pantalla y el MCP revisa el código.", theme: "Tema", component: "Componente", template: "Plantilla", collection: "Colección", web: "Web", both: "Web y Mobile", level: { Átomos: "Átomo", Moléculas: "Molécula", Organismos: "Organismo" },
+    themesLine: "Cada tema es un archivo. Cambia el archivo y cambia toda la interfaz.",
+    agent: { "account-home-01": ["Arma la pantalla de inicio de un banco, con saldo, transferencias y tarjeta.", "banco, saldo"], "dashboard-01": ["Arma un panel de proyectos con las entregas del equipo.", "panel, proyectos"], "checkout-01": ["Arma el checkout con tarjeta y el resumen del pedido.", "checkout, pago"] }, checked: "revisado",
+    alt: { theme: (name, screen, file) => `Tema ${name} de refy aplicado a la pantalla ${screen}. Archivo ${file}.`, template: (title, industry) => `Pantalla ${title}, plantilla de ${industry} hecha con refy.`, component: (label) => `Componente ${label} de refy, como aparece en su ficha.`, page: (title) => `La página ${title} de refy.design.`, agent: (screen) => `Un agente de IA pide una pantalla, llama a refy_search, refy_template y refy_validate y recibe la pantalla ${screen}, hecha con refy.`, screens: (title) => `${title}: pantallas hechas con refy.`, themes: (names) => `Cuatro temas de refy, cada uno un archivo, vistiendo pantallas distintas: ${names.join(", ")}.`, pieces: () => "Cuatro componentes de refy como aparecen en sus fichas: calendario, botones, casilla y valoración con estrellas." }, themeTitle: (name, industry) => `${name}, tema para ${industry.toLowerCase()}`, themeDesc: (text) => `${text} Un archivo viste todas las pantallas, en computadora y en móvil.`,
+    components: () => "Átomos, moléculas y organismos para web y Mobile. Código abierto.", templates: () => "Pantallas completas por finalidad, hechas solo con componentes de refy." },
 };
 
 // Texto das páginas de template. "Quando usar" vem da categoria do registro: diz o tipo de produto
@@ -302,6 +359,13 @@ for (const L of LOCALES) {
     link("/templates", w.templates), link("/temas", w.themes), link("/para-ias", w.ai), link(ai.aiHref("design-system-agentico"), ai.localizedAiPages[L]["design-system-agentico"].label), link("/playground", "Playground"),
     link("/contribuir", project.projectLabel(L, "contribuir")), link("/quem-mantem", project.projectLabel(L, "quem-mantem")), link("/blog", "Blog"),
   ].join("")}</ul></nav>`;
+  const c = C[L];
+  const themeRef = (id, block) => { const e = d.themes.entries.find((x) => x.id === id); return { theme: id, block: block ?? e.block, mode: e.mode, lang: L }; };
+  const section = (key) => (key.startsWith("/docs") ? "Docs" : key.startsWith("/para-ias") ? w.ai : key.startsWith("/blog") ? "Blog" : "");
+  const tref = (template) => ({ template, lang: L });
+  const fref = (id) => ({ family: d.familySlug(id), page: at(L, fam(id)) });
+  // O agente pede uma tela, o refy responde pelas ferramentas do MCP e a tela sai: o cartão de quem fala do refy.
+  const agentCard = (block) => ({ layout: "agent", images: [tref(block)], agent: { prompt: c.agent[block][0], calls: [["refy_search", c.agent[block][1]], ["refy_template", block], ["refy_validate", c.checked]] }, alt: c.alt.agent(titleOf.get(block)) });
   // `trail`: os níveis da página, do primeiro até ela, como [nome, caminho em português]. Vira a
   // BreadcrumbList e, com mais de um nível, a trilha visível no topo do corpo (site-trail-check.mjs).
   const add = (r) => {
@@ -309,11 +373,16 @@ for (const L of LOCALES) {
     if (trail && trail.at(-1)[1] !== r.path) throw Error(`${r.path}: o último nível da trilha aponta para ${trail.at(-1)[1]}`);
     const body = trail && trail.length > 1 ? trailNav(trail) + r.body : r.body;
     const ld = trail ? [...(r.ld ?? []), crumbs(trail)] : r.ld;
-    routes.push({ ...r, body, ld, locale: L, key: r.path, path: at(L, r.path), nav });
+    const title = r.title.replace(/ · refy$/, "");
+    // Sem cartão próprio, a página mostra a si mesma, como abre no computador.
+    const card = { theme: "refy-site", mode: "light", layout: "screen", eyebrow: [section(r.path)].filter((e) => e && e !== title), title, images: [{ page: at(L, r.path) }], alt: c.alt.page(title), footer: c.about, ...r.card };
+    card.line = cardLine(r.card?.line ?? r.description);
+    routes.push({ ...r, body, ld, card, locale: L, key: r.path, path: at(L, r.path), nav });
   };
 
   add({
     path: "/", title: d.home.title, description: d.home.description,
+    card: { title: c.hero, line: c.heroLine, ...agentCard("account-home-01") },
     body: `<h1>refy</h1><p>${esc(d.home.description)}</p><p>${esc(w.homeFacts(catalog.length, blocks.length))}</p>
 <h2>${w.components}</h2><ul>${catalog.map((c) => link(fam(c.id), c.label)).join("")}</ul>
 <h2>${w.templates}</h2><ul>${blocks.map((b) => link(tpath(b.id), b.title)).join("")}</ul>
@@ -344,6 +413,7 @@ for (const L of LOCALES) {
   }
   add({
     path: "/componentes", title: `${w.components} · refy`, description: w.componentsDesc(catalog.length),
+    card: { line: c.components(catalog.length), layout: "grid", pieces: true, images: ["Calendar", "Button", "Checkbox", "Rating"].map(fref), alt: c.alt.pieces(w.components), footer: c.built },
     body: `<h1>${w.components}</h1>${["Átomos", "Moléculas", "Organismos"].map((level) => `<h2>${esc(tr(level))}</h2><ul>${catalog.filter((c) => c.level === level).map((c) => link(fam(c.id), c.label)).join("")}</ul>`).join("")}
 <h2><a href="${at(L, "/componentes/colecoes")}">${w.collections}</a></h2><ul>${collections.map((c) => link(d.collectionSlugs.collectionPath(c.id), tr(c.label))).join("")}</ul>`,
     trail: [[w.components, "/componentes"]],
@@ -366,6 +436,7 @@ ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id))
     add({
       // Endereços antigos: o nome colado (visitschedulepicker) e o slug do id, quando o nome que a ficha mostra é outro.
       path: fam(c.id), title: `${c.label} · refy`, description, body, md: text(body), old: [`/componentes/${c.id.toLowerCase()}`, `/componentes/${d.familyIdSlug(c.id)}`], family: c.id,
+      card: { layout: "piece", pieces: true, eyebrow: [C[L].component, C[L].level[c.level] ?? level, native.has(c.id) ? C[L].both : C[L].web], title: c.label, line: summary, images: [fref(c.id)], alt: C[L].alt.component(c.label), footer: C[L].built },
       // Em inglês, /en/componentes/<id>.md cairia na regra /en/componentes/* e daria corrente: linha fixa.
       mdOld: d.familyIdSlug(c.id) !== d.familySlug(c.id) ? [at(L, `/componentes/${d.familyIdSlug(c.id)}`), ...(L === "en" ? [`/en/componentes/${d.familyIdSlug(c.id)}`] : [])] : [],
       ld: [article(w.headline(c.label), description)], trail: [[w.components, "/componentes"], [c.label, fam(c.id)]],
@@ -383,6 +454,7 @@ ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id))
     const body = `<h1>${esc(label)}</h1><p>${esc(description)}</p><ul>${catalog.filter((c) => (aiDoc(c.id).collections ?? []).includes(col.id)).map((c) => link(fam(c.id), c.label)).join("")}</ul>`;
     add({
       path: d.collectionSlugs.collectionPath(col.id), title: `${label} · refy`, description, body, md: text(body),
+      card: { eyebrow: [C[L].collection], title: label, line: tr(col.description), footer: C[L].built, layout: "piece", pieces: true, alt: C[L].alt.pieces(label), images: catalog.filter((x) => (aiDoc(x.id).collections ?? []).includes(col.id)).slice(0, 1).map((x) => fref(x.id)) },
       trail: [...collectionsTrail, [label, d.collectionSlugs.collectionPath(col.id)]],
       // Endereço com o id em inglês, que valeu até 12/2026 nos três idiomas, e a .md.
       // /en/componentes/collections/<id> cairia na regra /en/componentes/* e daria corrente: tem linha fixa.
@@ -395,6 +467,7 @@ ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id))
   const fresh = tix.newTemplates().filter((id) => titleOf.has(id));
   add({
     path: "/templates", title: `${w.templates} · refy`, description: w.templatesDesc(blocks.length),
+    card: { line: c.templates(blocks.length), layout: "grid", images: ["dashboard-01", "account-home-01", "album-01", "checkout-01"].map(tref), alt: c.alt.screens(w.templates), footer: c.built },
     body: `<h1>${w.templates}</h1><p>${esc(w.templatesDesc(blocks.length))}</p>
 <h2>${w.categories}</h2><ul>${published.map((i) => link(ipath(i.key), `${iname(i)} (${w.screens(ofIndustry(i.key).length)})`)).join("")}</ul>
 ${fresh.length ? `<h2>${esc(w.fresh)}</h2><ul>${fresh.map((id) => link(tpath(id), titleOf.get(id))).join("")}</ul>` : ""}`,
@@ -404,6 +477,7 @@ ${fresh.length ? `<h2>${esc(w.fresh)}</h2><ul>${fresh.map((id) => link(tpath(id)
     const list = ofIndustry(i.key);
     add({
       path: ipath(i.key), title: ind.industryPageTitle(L, i), description: i.description[L], fresh: true,
+      card: { eyebrow: [c.template, w.screens(list.length)], title: iname(i), line: i.summary[L], images: [tref(i.cover && list.some((b) => b.id === i.cover) ? i.cover : list[0].id)], alt: c.alt.screens(iname(i)), footer: c.built },
       body: `<h1>${esc(iname(i))}</h1><p>${esc(i.description[L])}</p><p>${esc(w.screens(list.length))}</p>
 ${list.map((b) => `<h2><a href="${at(L, tpath(b.id))}">${esc(b.title)}</a></h2><p>${esc(d.templateSeo.templateDescription(L, b.id, b.description))}</p>`).join("\n")}
 <h2>${w.otherIndustries}</h2><ul>${published.filter((o) => o !== i).map((o) => link(ipath(o.key), `${iname(o)} (${w.screens(ofIndustry(o.key).length)})`)).join("")}</ul>`,
@@ -448,6 +522,7 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     const legacyForms = [...new Set([flat, offAir ? undefined : b.id].filter(Boolean))];
     add({
       path, title, description, body, md: `# ${b.title}\n\n${description}\n\n${text(body.replace(/^<h1>[\s\S]*?<\/p>/, ""))}`,
+      card: { eyebrow: [c.template, iname(industry)], title: b.title, line: b.description, images: [tref(b.id)], alt: c.alt.template(b.title, iname(industry)), footer: c.built },
       moved: legacyForms.map((slug) => `${root}/${slug}`),
       movedMd: offAir ? [] : legacyForms.map((slug) => `${root}/${slug}.md`),
       trail: [[w.templates, "/templates"], [iname(industry), ipath(industry.key)], [b.title, path]],
@@ -465,11 +540,13 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     const from = [...new Set([legacySlugs[id]?.[L], id].filter(Boolean))].map((slug) => `${root}/${slug}`);
     for (const path of new Set([at(L, tpath(id)), ...from])) temporary.push([path, to]);
   }
-  const themeList = d.themes.entries.map((e) => ({ name: d.themes.themeName(e.id), slug: d.themes.themeSlug(e.id), text: e.text[L], segment: e.segment[L] }));
-  add({ path: "/temas", title: `${w.themes} · refy`, description: w.themesDesc, body: `<h1>${w.themes}</h1><p>${esc(w.themesDesc)}</p><ul>${themeList.map((x) => `<li><a href="${at(L, `/temas/${x.slug}`)}">${esc(x.name)}</a>: ${esc(x.text)}</li>`).join("")}</ul><ul>${link("/temas/criar-tema", w.createTheme)}${link("/temas/tipografia", w.typography)}</ul>`, trail: [[w.themes, "/temas"]] });
+  const themeList = d.themes.entries.map((e) => ({ id: e.id, mode: e.mode, name: d.themes.themeName(e.id), slug: d.themes.themeSlug(e.id), text: e.text[L], segment: e.segment[L], industry: ind.industries.find((i) => i.key === e.industry.pt) }));
+  add({ path: "/temas", title: `${w.themes} · refy`, description: w.themesDesc, card: { line: c.themesLine, layout: "grid", images: ["onyx", "nocturne", "terracota", "cobalto"].map((id) => themeRef(id)), alt: c.alt.themes(["onyx", "nocturne", "terracota", "cobalto"].map((id) => d.themes.themeName(id))), footer: c.built }, body: `<h1>${w.themes}</h1><p>${esc(w.themesDesc)}</p><ul>${themeList.map((x) => `<li><a href="${at(L, `/temas/${x.slug}`)}">${esc(x.name)}</a>: ${esc(x.text)}</li>`).join("")}</ul><ul>${link("/temas/criar-tema", w.createTheme)}${link("/temas/tipografia", w.typography)}</ul>`, trail: [[w.themes, "/temas"]] });
   for (const x of themeList) {
     add({
-      path: `/temas/${x.slug}`, title: `${x.name} · ${w.themes} · refy`, description: x.text, md: `# ${x.name}\n\n${x.segment}. ${x.text}`,
+      path: `/temas/${x.slug}`, title: `${c.themeTitle(x.name, x.industry ? iname(x.industry) : x.segment)} · refy`, description: c.themeDesc(x.text), md: `# ${x.name}\n\n${x.segment}. ${x.text}`,
+      // O cartão do tema sai vestido com o próprio tema, com a tela dele e o arquivo que muda tudo.
+      card: { theme: x.id, mode: x.mode, eyebrow: [c.theme, x.industry ? iname(x.industry) : x.segment], title: x.name, line: x.text, file: `${x.slug}.json`, images: [themeRef(x.id)], alt: c.alt.theme(x.name, titleOf.get(themeRef(x.id).block) ?? x.name, `${x.slug}.json`), footer: c.built },
       body: `<h1>${esc(x.name)}</h1><p>${esc(x.segment)}. ${esc(x.text)}</p>`,
       ld: [{ "@type": "WebPage", name: x.name, description: x.text, inLanguage: HTML_LANG[L] }], trail: [[w.themes, "/temas"], [x.name, `/temas/${x.slug}`]],
     });
@@ -477,13 +554,14 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
   add({ path: "/temas/criar-tema", title: `${w.createTheme} · refy`, description: w.createThemeDesc, body: `<h1>${w.createTheme}</h1><p>${esc(w.createThemeDesc)}</p>`, trail: [[w.themes, "/temas"], [w.createTheme, "/temas/criar-tema"]], fresh: true,
     also: { pt: ["/temas/criar"], en: ["/en/themes/create", "/en/temas/criar"], es: ["/es/temas/crear", "/es/temas/criar"] }[L] });
   add({ path: "/temas/tipografia", title: `${w.typography} · refy`, description: w.typographyDesc, body: `<h1>${w.typography}</h1><p>${esc(w.typographyDesc)}</p>`, trail: [[w.themes, "/temas"], [w.typography, "/temas/tipografia"]] });
-  add({ path: "/para-ias", title: `${w.ai} · refy`, description: w.aiDesc, md: L === "pt" ? readFileSync("ai/instructions.md", "utf8") : undefined, trail: [[w.ai, "/para-ias"]],
+  add({ path: "/para-ias", title: `${w.ai} · refy`, description: w.aiDesc, card: { ...agentCard("dashboard-01") }, md: L === "pt" ? readFileSync("ai/instructions.md", "utf8") : undefined, trail: [[w.ai, "/para-ias"]],
     body: `<h1>${w.ai}</h1><p>${esc(w.aiDesc)}</p><ul>${ai.aiNavLinks(L).slice(1).map((l) => link(l.href, l.label)).join("")}</ul><p>${esc(w.mdNote)}</p><p><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>` });
   for (const topic of ai.aiTopics) {
     const page = ai.localizedAiPages[L][topic];
     const html = prefixLinks(d.aiHtml[topic], L);
     add({
-      path: ai.aiHref(topic), ...(topic === "design-system-agentico" ? ai.agenticSeo[L] : { title: `${page.label} · refy`, description: page.description }), md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
+      path: ai.aiHref(topic), ...(topic === "design-system-agentico" ? ai.agenticSeo[L] : { title: `${page.label} · refy`, description: page.description }),
+      card: topic === "design-system-agentico" ? { title: page.label, ...agentCard("checkout-01") } : undefined, md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
       body: `<h1>${esc(page.label)}</h1><p>${esc(page.description)}</p>${html}`,
       ld: [
         article(page.label, page.description),
@@ -504,10 +582,16 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
   }
   // Blog: índice com a lista de artigos (Blog no JSON-LD) e um BlogPosting por artigo, com data e autor.
   const bt = blog.blogText[L];
+  // Título longo de post vira título curto no cartão: o que vem antes de ": " ou de ", e" (", and", ", y"),
+  // e o resto vira a frase. Assim o título cabe inteiro, sem reticências cortando a marca.
+  const postCard = (label) => {
+    const m = label.length > 56 && label.match(/^(.{12,56}?)(?::\s|,\s(?:e|and|y)\s)(.+)$/);
+    return m ? { title: m[1], line: `${m[2].startsWith("refy") ? m[2] : m[2][0].toUpperCase() + m[2].slice(1)}.` } : undefined;
+  };
   const posts = blog.blogTopics.map((topic) => ({ topic, path: blog.blogHref(topic), ...blog.localizedBlogPosts[L][topic] }));
   const posting = (p) => ({
     "@type": "BlogPosting", headline: p.label, description: p.description, datePublished: p.published, dateModified: p.published,
-    inLanguage: HTML_LANG[L], author, publisher: author, url: SITE + at(L, p.path), mainEntityOfPage: SITE + at(L, p.path), image: `${SITE}/og.png`,
+    inLanguage: HTML_LANG[L], author, publisher: author, url: SITE + at(L, p.path), mainEntityOfPage: SITE + at(L, p.path), image: `${SITE}/og${at(L, p.path)}.jpg`,
     isPartOf: { "@id": `${SITE + at(L, "/blog")}#blog` },
   });
   add({
@@ -522,7 +606,7 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     const html = prefixLinks(d.blogHtml[p.topic], L);
     const date = blog.blogDate(L, p.published);
     add({
-      path: p.path, title: `${p.label} · refy`, description: p.description, og: { type: "article", published: p.published },
+      path: p.path, title: `${p.label} · refy`, description: p.description, og: { type: "article", published: p.published }, card: postCard(p.label),
       md: `# ${p.label}\n\n${p.description}\n\n${bt.by} ${blog.blogAuthor}, ${date}.\n\n${text(html)}`,
       body: `<h1>${esc(p.label)}</h1><p>${esc(p.description)}</p><p>${esc(bt.by)} ${esc(blog.blogAuthor)} · <time datetime="${p.published}">${esc(date)}</time></p>${html}<h2>${bt.list}</h2><ul>${posts.filter((o) => o !== p).map((o) => link(o.path, o.label)).join("")}</ul>`,
       ld: [posting(p)], trail: [[bt.title, "/blog"], [p.label, p.path]],
@@ -543,7 +627,8 @@ const verify = [
   process.env.REFY_GOOGLE_VERIFICATION && `<meta name="google-site-verification" content="${esc(process.env.REFY_GOOGLE_VERIFICATION)}" />`,
   process.env.REFY_BING_VERIFICATION && `<meta name="msvalidate.01" content="${esc(process.env.REFY_BING_VERIFICATION)}" />`,
 ].filter(Boolean);
-const OG_IMAGE = `${SITE}/og.png`;
+// Cada página tem o seu cartão, gerado por scripts/site-og-cards.mjs a partir de og-cards.json.
+const ogFile = (path) => `/og${path === "/" ? "/index" : path}.jpg`;
 
 // Versão em Markdown de cada página com texto, ao lado do HTML: /docs/x.md (a home vira /index.md).
 const mdPath = (r) => (r.path === "/" ? "/index.md" : `${r.path}.md`);
@@ -604,6 +689,8 @@ const builtAsset = (source) => {
   return `data:${MIME[ext]};base64,${readFileSync(resolve(source.slice(1))).toString("base64")}`;
 };
 const builtAssets = (markup) => markup.replace(/\b(src|href|srcset|poster)="(\/src\/[^"]+)"/g, (_, attr, source) => `${attr}="${builtAsset(source)}"`);
+const ogImage = (r) => (r.card ? SITE + ogFile(r.path) : `${SITE}/og.png`);
+const ogAlt = (r) => r.card?.alt ?? "refy";
 const page = (r, { noindex = false } = {}) => {
   const url = SITE + r.path;
   const ld = r.ld?.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": r.ld }).replace(/</g, "\\u003c")}</script>` : "";
@@ -617,8 +704,8 @@ const page = (r, { noindex = false } = {}) => {
     r.og?.published && `<meta property="article:published_time" content="${r.og.published}" />`, `<meta property="og:site_name" content="refy" />`, `<meta property="og:locale" content="${OG_LOCALE[r.locale]}" />`,
     ...LOCALES.filter((l) => l !== r.locale).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`),
     `<meta property="og:title" content="${esc(r.title)}" />`, `<meta property="og:description" content="${esc(r.description)}" />`, `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${OG_IMAGE}" />`, `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`, `<meta property="og:image:alt" content="refy" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`, `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image" content="${ogImage(r)}" />`, `<meta property="og:image:type" content="image/jpeg" />`, `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`, `<meta property="og:image:alt" content="${esc(ogAlt(r))}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`, `<meta name="twitter:image" content="${ogImage(r)}" />`, `<meta name="twitter:image:alt" content="${esc(ogAlt(r))}" />`,
     ...verify, ld, ...preloads(r),
   ].filter(Boolean).join("\n    ");
   // Oculto só na tela: o React troca este conteúdo no primeiro render, e robô sem JS lê o texto.
@@ -629,6 +716,8 @@ const page = (r, { noindex = false } = {}) => {
   return html;
 };
 
+// A lista dos cartões sai do build pela mão do site-og-cards.mjs, que a apaga depois de gerar as imagens.
+writeFileSync(join(out, "og-cards.json"), JSON.stringify(routes.map((r) => ({ out: ogFile(r.path), spec: r.card }))));
 for (const r of routes) {
   // Cloudflare Pages serve /x a partir de x.html sem barra final; x/index.html redirecionaria para /x/.
   const file = r.path === "/" ? join(out, "index.html") : join(out, `${r.path}.html`);
