@@ -287,3 +287,58 @@ test("as partes da tela saem para a pessoa ver: lista markdown e app desenhado n
   assert.match(contents[0].text, /ui\/notifications\/tool-result/);
   assert.doesNotMatch(contents[0].text, /https?:\/\/(?!refy\.design)[\w.-]+\.(com|net|io)/, "o app não carrega nada de fora");
 });
+
+// Retorno da #23 (01/01/2027): valor em moeda sem sinal de plano virava PlanCard, e uma calculadora com
+// tabela de campos virava ComparisonTable e perdia o formulário. HTML mínimo, escrito aqui.
+const INDICATORS = `<html><head><title>Painel de indicadores</title></head><body><main>
+<section><h2>Indicadores por tema</h2><p>Escolha um assunto e veja o valor de cada série.</p><ul class="temas">
+<li><a class="tema" href="#inflacao"><span class="nome">Inflação</span><span class="ref">IPCA em 12 meses · <strong>4,82%</strong></span></a></li>
+<li><a class="tema" href="#cambio"><span class="nome">Câmbio</span><span class="ref">Dólar de venda · <strong>R$ 5,67</strong></span></a></li>
+<li><a class="tema" href="#externo"><span class="nome">Setor externo</span><span class="ref">Reservas · <strong>US$ 355 bilhões</strong></span></a></li>
+<li><a class="tema" href="#salario"><span class="nome">Salário mínimo</span><span class="ref">Valor vigente · <strong>R$ 1.518</strong></span></a></li></ul></section>
+<section><h2>Últimas divulgações</h2><div class="grade">
+<a class="card" href="/d/1"><span>Dólar · semana 52</span><h3>Dólar na semana: R$ 5,67, −0,05%</h3><p>A cotação de venda ficou em R$ 5,67, +R$ 0,02 em relação à anterior, de R$ 5,65.</p></a>
+<a class="card" href="/d/2"><span>Dólar · semana 51</span><h3>Dólar na semana: R$ 5,68, −1,05%</h3><p>A cotação de venda ficou em R$ 5,68, −R$ 0,04 em relação à anterior, de R$ 5,72.</p></a>
+<a class="card" href="/d/3"><span>Dólar · semana 50</span><h3>Dólar na semana: R$ 5,74, +0,83%</h3><p>A cotação de venda ficou em R$ 5,74, +R$ 0,01 em relação à anterior, de R$ 5,73.</p></a></div>
+<p><a href="/feed.xml">Assinar o RSS das divulgações</a></p></section>
+<section><h2>Escolha seu plano</h2><div class="plano"><h3>Básico</h3><p>R$ 29/mês</p><a class="btn" href="/assinar/basico">Assinar</a></div>
+<div class="plano"><h3>Pro</h3><p>R$ 79/mês</p><a class="btn" href="/assinar/pro">Assinar</a></div></section>
+</main></body></html>`;
+
+const CALCULATOR = `<html><head><title>Preço médio de ações</title></head><body><main>
+<article><h1>Preço médio e apuração de ações</h1><p>As compras e as vendas do mês, com os custos de cada operação.</p>
+<form id="apuracao"><label for="mes">Competência</label><input id="mes" type="month">
+<table><thead><tr><th>Tipo</th><th>Ativo</th><th>Quantidade</th><th>Preço</th><th>Custos</th><th>Day trade</th><th>Remover</th></tr></thead>
+<tbody id="linhas"><tr><td><select aria-label="Tipo"><option>Compra</option><option>Venda</option></select></td><td><input aria-label="Ativo"></td><td><input aria-label="Quantidade" inputmode="numeric"></td>
+<td>R$ <input aria-label="Preço" inputmode="decimal"></td><td>R$ <input aria-label="Custos" inputmode="decimal"></td><td><input type="checkbox" aria-label="Day trade"></td><td><button type="button" aria-label="Remover">×</button></td></tr></tbody></table>
+<button type="button" id="mais">Adicionar operação</button><button type="submit">Apurar o mês</button></form></article>
+</main><script src="/calc.js"></script></body></html>`;
+
+const PLAN_TABLE = `<html><body><main><section><h2>Compare os planos</h2><table><thead><tr><th>Recurso</th><th>Básico</th><th>Pro</th></tr></thead>
+<tbody><tr><td>Usuários</td><td>1</td><td>10</td></tr><tr><td>Suporte</td><td>—</td><td>✓</td></tr></tbody></table></section></main></body></html>`;
+
+test("moeda sem sinal de plano não vira plano de preço; plano com período e Assinar continua", () => {
+  const result = translateHtml(INDICATORS, index);
+  const by = Object.fromEntries(result.regions.map((r) => [r.heading, r]));
+  for (const heading of ["Indicadores por tema", "Últimas divulgações"]) {
+    assert.notEqual(by[heading].region, "pricing", `${heading} saiu como ${by[heading].region}`);
+    assert.ok(!by[heading].refy.includes("PlanCard") && !by[heading].refy.includes("EntityCard"), `${heading}: ${by[heading].refy}`);
+  }
+  assert.ok(by["Indicadores por tema"].refy.includes("Stat"), `indicadores: ${by["Indicadores por tema"].refy}`);
+  assert.equal(by["Escolha seu plano"].region, "pricing");
+  assert.ok(by["Escolha seu plano"].refy.includes("PlanCard"));
+});
+
+test("tabela com campos é entrada de dados, não comparação de planos, e avisa região montada por script", () => {
+  const result = translateHtml(CALCULATOR, index);
+  const region = result.regions.find((r) => r.heading === "Preço médio e apuração de ações");
+  assert.ok(region, result.tree);
+  assert.notEqual(region.region, "plan comparison");
+  assert.ok(!region.refy.includes("ComparisonTable"), region.refy.join(", "));
+  assert.ok(region.refy.includes("DataGrid"), region.refy.join(", "));
+  assert.ok(region.fields?.some((f) => /Compet/.test(f.field)), "o campo fora da tabela some");
+  assert.ok(result.notes.some((n) => /script/i.test(n) && /outerHTML/.test(n)), result.notes.join(" | "));
+  const plans = translateHtml(PLAN_TABLE, index).regions.find((r) => r.heading === "Compare os planos");
+  assert.equal(plans.region, "plan comparison");
+  assert.ok(!translateHtml(PLAN_TABLE, index).notes.some((n) => /script/i.test(n) && /outerHTML/.test(n)));
+});

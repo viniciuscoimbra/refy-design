@@ -50,7 +50,7 @@ const vscodeJson = `{
 
 interface McpText {
   sections: Record<"web" | "requisitos" | "claude-code" | "codex" | "kiro" | "outros" | "ferramentas" | "testar" | "terminal" | "limites", string>;
-  web: ReactNode; webClaude: ReactNode; webChatgpt: ReactNode; webGemini: ReactNode; webLimit: ReactNode; listed: ReactNode;
+  web: ReactNode; webClaude: ReactNode; webChatgpt: ReactNode; webGemini: ReactNode; webLimit: ReactNode; webUserAgent: ReactNode; listed: ReactNode;
   requires: ReactNode; withPackage: ReactNode; pinned: ReactNode; others: ReactNode; envNote: ReactNode;
   codex: ReactNode; codexFile: ReactNode; kiro: ReactNode; vscode: ReactNode;
   head: [string, string]; tools: Array<[string, string]>; resources: ReactNode;
@@ -64,6 +64,7 @@ const mcpText: Record<Locale, McpText> = {
     webChatgpt: <><strong>ChatGPT.</strong> Abra o {storeLink(storeLinks.chatgpt, "refy nos plugins do ChatGPT")} e adicione. Sem a loja, ative o modo de desenvolvedor nas configurações (planos Plus, Pro, Business, Enterprise e Edu, no site), crie um app com o endereço acima e autenticação nenhuma. Na conversa, ligue o refy pelo botão +.</>,
     webGemini: <><strong>Gemini.</strong> Em gemini.google.com, Configurações, Apps conectados, adicione um app personalizado com o endereço acima. Por enquanto o Google libera isso só para conta pessoal nos Estados Unidos, em inglês.</>,
     webLimit: <>O servidor remoto não lê arquivos da sua máquina: <code>refy_validate</code> recebe o código na conversa e não confere tipos, e <code>refy_compare</code> só existe no servidor local.</>,
+    webUserAgent: <>Cliente próprio feito com <code>urllib</code> do Python precisa mandar um cabeçalho <code>User-Agent</code> seu, por exemplo <code>{"urllib.request.Request(url, data, headers={\"User-Agent\": \"meu-cliente/1.0\"})"}</code>. Com o padrão <code>Python-urllib/3.x</code>, o Cloudflare responde 403 com o erro 1010. O SDK oficial de MCP para Python (com <code>httpx</code>), <code>requests</code>, Node e <code>curl</code> já passam.</>,
     listed: <>O servidor também está no Serverdex, um índice de servidores MCP:</>,
     requires: <>Node e <code>{packageName}</code> {packageVersion} ou mais. A validação usa o TypeScript do projeto, 5 ou 7 (<code>npm install --save-dev typescript</code>).</>,
     withPackage: <>Com o pacote instalado no projeto, na pasta dele:</>,
@@ -104,6 +105,7 @@ const mcpText: Record<Locale, McpText> = {
     webChatgpt: <><strong>ChatGPT.</strong> Open {storeLink(storeLinks.chatgpt, "refy in ChatGPT plugins")} and add it. Without the store, turn on developer mode in settings (Plus, Pro, Business, Enterprise and Edu plans, on the website), create an app with the address above and no authentication. In the chat, turn refy on from the + button.</>,
     webGemini: <><strong>Gemini.</strong> On gemini.google.com, Settings, Connected apps, add a custom app with the address above. For now Google offers it only to personal accounts in the United States, in English.</>,
     webLimit: <>The remote server does not read files on your machine: <code>refy_validate</code> takes the code from the chat and does not check types, and <code>refy_compare</code> exists only in the local server.</>,
+    webUserAgent: <>A client of your own built on Python's <code>urllib</code> must send its own <code>User-Agent</code> header, for example <code>{"urllib.request.Request(url, data, headers={\"User-Agent\": \"my-client/1.0\"})"}</code>. With the default <code>Python-urllib/3.x</code>, Cloudflare answers 403 with error 1010. The official MCP SDK for Python (on <code>httpx</code>), <code>requests</code>, Node and <code>curl</code> already pass.</>,
     listed: <>The server is also listed on Serverdex, an index of MCP servers:</>,
     requires: <>Node and <code>{packageName}</code> {packageVersion} or later. Validation uses the project's TypeScript, 5 or 7 (<code>npm install --save-dev typescript</code>).</>,
     withPackage: <>With the package installed in the project, from its folder:</>,
@@ -144,6 +146,7 @@ const mcpText: Record<Locale, McpText> = {
     webChatgpt: <><strong>ChatGPT.</strong> Abre {storeLink(storeLinks.chatgpt, "refy en los plugins de ChatGPT")} y agrégalo. Sin la tienda, activa el modo de desarrollador en la configuración (planes Plus, Pro, Business, Enterprise y Edu, en el sitio web), crea una app con la dirección de arriba y sin autenticación. En la conversación, activa refy con el botón +.</>,
     webGemini: <><strong>Gemini.</strong> En gemini.google.com, Configuración, Apps conectadas, agrega una app personalizada con la dirección de arriba. Por ahora Google la ofrece solo a cuentas personales en Estados Unidos, en inglés.</>,
     webLimit: <>El servidor remoto no lee archivos de tu máquina: <code>refy_validate</code> recibe el código desde la conversación y no revisa tipos, y <code>refy_compare</code> existe solo en el servidor local.</>,
+    webUserAgent: <>Un cliente propio hecho con <code>urllib</code> de Python debe enviar su propio encabezado <code>User-Agent</code>, por ejemplo <code>{"urllib.request.Request(url, data, headers={\"User-Agent\": \"mi-cliente/1.0\"})"}</code>. Con el valor por defecto <code>Python-urllib/3.x</code>, Cloudflare responde 403 con el error 1010. El SDK oficial de MCP para Python (con <code>httpx</code>), <code>requests</code>, Node y <code>curl</code> ya pasan.</>,
     listed: <>El servidor también está en Serverdex, un índice de servidores MCP:</>,
     requires: <>Node y <code>{packageName}</code> {packageVersion} o superior. La validación usa el TypeScript del proyecto, 5 o 7 (<code>npm install --save-dev typescript</code>).</>,
     withPackage: <>Con el paquete instalado en el proyecto, desde su carpeta:</>,
@@ -193,6 +196,7 @@ function mcpPage(locale: Locale): DocPage {
         <p>{text.webChatgpt}</p>
         <p>{text.webGemini}</p>
         <p>{text.webLimit}</p>
+        <p>{text.webUserAgent}</p>
         <p>{text.listed}</p>
         {/* Link seguido de propósito: é o que o Serverdex confere para manter a página do refy reivindicada. */}
         <p><a href={serverdexListing}><img src={serverdexBadge} alt="Serverdex" width={123} height={40} loading="lazy" /></a></p>

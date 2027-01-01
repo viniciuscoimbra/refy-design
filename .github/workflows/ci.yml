@@ -117,14 +117,17 @@ jobs:
       # para mais de 30 na 1.44.0, e em duas metades a 2/2 levava 17 a 24 min e a 1/2, 8 a 13 (os
       # testes do site, lentos, ficam no fim da lista). A candidata é a rodada Linux da versão e
       # segura o Release: no repositório público o runner não custa, então divide mais.
+      # O catálogo vai num job próprio, com 4 workers: em fila, ele caía inteiro na 4/4, que levava
+      # 17 min contra 7 a 8 das outras (1.53.0). REFY_PW_PARTE está em playwright.config.ts.
       matrix:
         include:
-          - { project: chromium, shard: 1/4 }
-          - { project: chromium, shard: 2/4 }
-          - { project: chromium, shard: 3/4 }
-          - { project: chromium, shard: 4/4 }
-          - { project: firefox, shard: 1/1 }
-          - { project: webkit, shard: 1/1 }
+          - { project: chromium, shard: 1/1, parte: catalogo }
+          - { project: chromium, shard: 1/4, parte: resto }
+          - { project: chromium, shard: 2/4, parte: resto }
+          - { project: chromium, shard: 3/4, parte: resto }
+          - { project: chromium, shard: 4/4, parte: resto }
+          - { project: firefox, shard: 1/1, parte: resto }
+          - { project: webkit, shard: 1/1, parte: resto }
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
@@ -140,6 +143,8 @@ jobs:
         env:
           REFY_OG_CARDS: copy
       - run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}
+        env:
+          REFY_PW_PARTE: ${{ matrix.parte }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

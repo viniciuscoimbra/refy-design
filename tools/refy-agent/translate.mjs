@@ -181,6 +181,24 @@ export function translateField(field, root) {
 
 // ---- regiões ----------------------------------------------------------------------------------
 const CURRENCY = /(R\$|US\$|\$|€|£)\s?\d/;
+// Valor em moeda sozinho não é plano: painel de indicadores e notícia também têm R$ (retorno da #23,
+// 01/01/2027). Plano pede período, ação de escolher ou assinar, ou nome de plano, no próprio item.
+const PLAN_PERIOD = /\/\s?(mes|ano|month|year|mo|yr)\b|\bpor (mes|ano|usuario)\b|\bper (month|year|user)\b|\bal (mes|ano)\b|\b(mensal|mensais|mensual|monthly|yearly|annually|semestral)\b/;
+const PLAN_ACTION = /^(escolher|assinar|contratar|comecar|quero|choose|select|subscribe|get started|buy|start|elegir|suscribirse|contratar|empezar|comprar)\b/;
+const PLAN_NAME = /^(basico|basic|essencial|starter|inicial|pro|profissional|professional|plus|premium|business|empresa|empresarial|enterprise|free|gratis|gratuito|team|equipe|mensal|anual|monthly|annual|yearly)\b/;
+const PLAN_HEADING = /\b(planos?|plans?|pricing|assinaturas?|subscriptions?|mensalidades?|suscripcion(es)?|membership)\b/;
+function planSignal(node) {
+  if (PLAN_PERIOD.test(normalize(clean(textOf(node), 600)))) return true;
+  if (all(node, (n) => (looksLikeButton(n) || n.tag === "a") && PLAN_ACTION.test(normalize(clean(textOf(n), 40)))).length) return true;
+  return all(node, HEADING).some((h) => PLAN_NAME.test(normalize(clean(textOf(h), 40))));
+}
+// Região montada por script: tbody vazio, <template> ou botão de acrescentar linha. O HTML servido
+// pode não ter as linhas; a leitura depois da carga tem.
+const ADD_ROW = /\b(adicionar|incluir|acrescentar|nova|novo|add|new|agregar|anadir)\b.{0,20}\b(linha|linhas|operacao|item|itens|registro|lancamento|row|line|entry|item|fila|linea|operacion|registro)\b/;
+function scriptedRegion(node) {
+  return Boolean(first(node, (n) => n.tag === "template" || (n.tag === "tbody" && !elements(n).length && !clean(textOf(n)).length) || (looksLikeButton(n) && ADD_ROW.test(normalize(clean(textOf(n), 60))))));
+}
+const FIELD_TAGS = new Set(["input", "select", "textarea"]);
 const SECTION_TAGS = new Set(["header", "footer", "nav", "aside", "section", "article", "form", "table", "dialog", "details", "blockquote", "iframe", "video"]);
 const WRAPPERS = new Set(["#root", "html", "body", "main", "div", "span", "center"]);
 
@@ -242,8 +260,8 @@ function describe(block) {
   return parts.join(", ");
 }
 
-function translateForm(form, root) {
-  const controls = all(form, (n) => ["input", "select", "textarea"].includes(n.tag) && !hiddenField(n));
+function translateForm(form, root, skip) {
+  const controls = all(form, (n) => FIELD_TAGS.has(n.tag) && !hiddenField(n)).filter((c) => !skip || !first(skip, (n) => n === c));
   return controls.map((c) => translateField(c, root)).filter(Boolean);
 }
 
@@ -283,7 +301,15 @@ function classify(block, position, context, root) {
     const refy = ["Table"];
     if (all(table, (n) => n.attrs["aria-sort"] || (n.tag === "th" && first(n, isTag("button")))).length) contract.push("sortable");
     if (all(first(table, isTag("tbody")) ?? table, (n) => n.tag === "input" && n.attrs.type === "checkbox").length) { contract.push("row selection"); refy.push("BulkActionBar"); }
-    if (KEYWORDS.pricing.test(heading)) return region("plan comparison", block, ["ComparisonTable"], "reuse", "Plans compared feature by feature.", { contract });
+    // Célula com campo é entrada de dados (uma linha por lançamento), não comparação de planos.
+    const inputs = all(first(table, isTag("tbody")) ?? table, (n) => FIELD_TAGS.has(n.tag) && !hiddenField(n) && n.attrs.type !== "checkbox");
+    if (inputs.length) {
+      const outside = translateForm(block, root, table);
+      const scripted = scriptedRegion(block);
+      const result = region("data entry", block, ["Section", "DataGrid", ...new Set(outside.flatMap((f) => f.refy)), "Button"], "compose", `A table whose cells are fields (${inputs.length} found): one row per entry, edited in place. DataGrid takes the rows; KeyValueEditor fits when each row is only a name and a value. ${outside.length ? `The ${outside.length} field(s) outside the table have their own decision below. ` : ""}Adding, removing and the calculation stay in the page.`, { contract, scripted });
+      return outside.length ? { ...result, fields: outside } : result;
+    }
+    if (PLAN_HEADING.test(heading)) return region("plan comparison", block, ["ComparisonTable"], "reuse", "Plans compared feature by feature.", { contract });
     return region("table", block, refy, refy.length > 1 ? "compose" : "reuse", "Rows and columns of records. Sorting and selection are Table props; loading data and the actions stay in the page.", { contract });
   }
   if (all(block, isTag("details")).length >= 2 || KEYWORDS.faq.test(heading))
@@ -295,7 +321,8 @@ function classify(block, position, context, root) {
     return region("testimonials", block, refy, "compose", "Testimonials: Quote with author, source and avatar per person" + (refy.includes("Carousel") ? ", one at a time in a Carousel." : ", side by side in the Section."));
   }
   const prices = (words.match(new RegExp(CURRENCY.source, "g")) ?? []).length;
-  if ((KEYWORDS.pricing.test(heading) && prices) || prices >= 2 && repeated(block).length >= 2)
+  const planItems = prices ? repeated(block).filter(planSignal).length : 0;
+  if (prices && (planItems >= 2 || (PLAN_HEADING.test(heading) && (planItems || planSignal(block)))))
     return region("pricing", block, ["Section", "SectionHeader", "PlanCard"], "compose", `Plans with price (${prices} price(s) found): one PlanCard per plan, with features, period and the choose action.`);
   const iframes = all(block, isTag("iframe")).concat(tag === "iframe" ? [block] : []);
   const map = iframes.find((f) => /google\.[^/]+\/maps|maps\.google|openstreetmap|maps\.app|mapbox|waze/.test(f.attrs.src ?? ""));
@@ -328,7 +355,10 @@ function classify(block, position, context, root) {
     if (KEYWORDS.team.test(heading)) return region("team", block, ["Section", "SectionHeader", "Card", "Avatar"], "compose", `${items.length} people: Card with Avatar, name and role, side by side in the Section.`);
     if (KEYWORDS.steps.test(heading) || block.tag === "ol" || first(block, isTag("ol"))) return region("steps", block, ["Section", "SectionHeader", "Card"], "compose", `${items.length} steps in order: numbered Cards in the Section. Timeline only when the steps have dates.`);
     const wholeLink = items.filter((i) => i.tag === "a" || (elements(i).length === 1 && elements(i)[0].tag === "a")).length >= items.length * 0.7;
-    const priced = items.filter((i) => CURRENCY.test(textOf(i))).length >= 2;
+    const priced = items.filter((i) => CURRENCY.test(textOf(i)) && first(i, isTag("img", "picture"))).length >= 2;
+    // Valor curto (moeda ou %) por item, sem foto nem sinal de plano: painel de indicadores.
+    const valued = items.filter((i) => /(R\$|US\$|\$|€|£)\s?\d|\d\s?%/.test(textOf(i)) && clean(textOf(i), 400).length <= 160 && !first(i, isTag("img", "picture")) && !planSignal(i)).length;
+    if (valued >= Math.max(3, items.length * 0.7)) return region("indicators", block, wholeLink ? ["Section", "SectionHeader", "Stat", "NavCard"] : ["Section", "SectionHeader", "Stat"], "compose", `${items.length} indicators, each a short value in currency or percent with no plan signal (period, choose action or plan name): one Stat per indicator${wholeLink ? ", inside a NavCard when it opens its own page" : ""}. A long list of series with columns is a Table.`);
     if (priced) return region("products", block, ["Section", "EntityCard"], "compose", `${items.length} items with photo and price: EntityCard per item.`);
     if (wholeLink) return region("cards", block, ["Section", "SectionHeader", "NavCard"], "compose", `${items.length} cards that each lead to a page: NavCard.`);
     return region("cards", block, ["Section", "SectionHeader", "Card"], "compose", `${items.length} cards with the same shape (title and text${images ? ", image" : ""}): Card in the Section's columns.`);
@@ -413,6 +443,8 @@ export function translateHtml(html, index, { url } = {}) {
   });
   // Página sem marcos: o corpo inteiro vira uma região, para nunca devolver vazio calado.
   if (!regions.length && visibleText) regions.push(classify(body, 0, context, root));
+  const scriptedRegions = regions.filter((r) => r.scripted).map((r) => `"${r.heading ?? r.region}"`);
+  if (scriptedRegions.length) notes.push(`${scriptedRegions.join(", ")} looks built by script (empty table body, template or an add-row button): the served HTML may be missing its rows, and this reading may have lost part of the region. Open the page in a browser, wait for it to load and pass document.documentElement.outerHTML in html.`);
   const title = clean(textOf(first(root, isTag("title")) ?? {}), 80);
   const query = [title, ...regions.map((r) => r.heading).filter(Boolean)].join(" ");
   const families = familiesUsed(regions);

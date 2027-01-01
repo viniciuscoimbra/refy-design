@@ -4,6 +4,16 @@
 
 Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.54.0] - 2027-01-01
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.
+
+### Corrigido
+
+- `refy_translate`: seção com preço em moeda e sem sinal de plano (período como /mês, ação de escolher ou assinar, nome de plano) não sai mais como plano de preço com PlanCard; valor curto em moeda ou % sai como Stat. Tabela cujas células são campos de formulário sai como entrada de dados com DataGrid e mantém os campos de fora, no lugar de comparação de planos, e região montada por script (tbody vazio, template, botão de acrescentar linha) ganha a nota de passar o html depois da carga.
+- `refy_search` em português e espanhol: citação, cotação, variação percentual, menu suspenso, número em destaque e referência bibliográfica acham Citation, Stat e Select; "fonte" ou "fuente" sozinha é a origem do dado, e o sentido de tipografia vem por expressão, como "fonte para dislexia". Tabela comparativa põe ComparisonTable antes de Table. Um teste novo confere 25 pares: a família que a consulta em inglês acha no top 3 aparece no top 3 em português e espanhol.
+- `refy_search`: saíram quatro chaves repetidas no glossário da busca (configuracoes, rodape, cabecalho, encabezado); só a última valia, então a busca responde igual. Um teste reprova chave repetida.
+
 ## [1.53.0] - 2027-01-01
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.

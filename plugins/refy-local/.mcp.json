@@ -5,7 +5,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "--package=@refy-design/web@1.53.0",
+        "--package=@refy-design/web@1.54.0",
         "refy-mcp"
       ]
     }

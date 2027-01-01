@@ -5,11 +5,13 @@ import { componentAreas, componentCatalog } from '../src/pages/PlaygroundPage/ca
 import { axeSource } from "./support/axe";
 const axe = axeSource;
 const url = '/iframe.html?id=verification-component-matrix--matriz&viewMode=story';
-// Cada exemplo carrega o próprio pedaço e aparece em lotes: com 194 famílias e 2 CPUs o catálogo
-// inteiro leva uns 5 s, o limite de uma única espera. Esperar família por família faz a espera
-// crescer junto com o catálogo, e a falha diz qual exemplo não abriu.
+// Cada exemplo carrega o próprio pedaço e aparece em lotes. Uma espera só, que confere todas as
+// famílias de uma vez e, se estourar, diz quais não abriram. A espera família por família fazia 197
+// esperas em série de ~130 ms cada: 28 s antes do axe na candidata da 1.54.0, e crescia a cada
+// família nova.
 async function demosReady(scope: Locator, entries: { id: string }[]) {
-  for (const entry of entries) await expect(scope.locator(`[data-component="${entry.id}"] [data-demo-ready]`).first(), entry.id).toBeAttached();
+  const ids = entries.map(entry => entry.id);
+  await expect.poll(() => scope.evaluate((el, wanted) => wanted.filter(id => !el.querySelector(`[data-component="${id}"] [data-demo-ready]`)), ids), { message: 'exemplos que não abriram', timeout: 20000 }).toEqual([]);
   await expect(scope.locator('[data-demo-ready]')).toHaveCount(entries.length);
 }
 

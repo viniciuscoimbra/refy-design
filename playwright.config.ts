@@ -11,21 +11,27 @@ const crossBrowser = [
 ].map((name) => `**/${name}.spec.ts`);
 // Templates com mapa e conversa: teclado e toque também no Safari.
 const webkitOnly = ["template-map-conversation"].map((name) => `**/${name}.spec.ts`);
+// O catálogo (contraste e axe de todas as famílias em cada tema) somava 886 s e caía inteiro num
+// shard do Chromium: a 4/4 levava 17 min e as outras 7 a 8 na candidata da 1.53.0. No CI público ele
+// roda num job só, com 4 workers (REFY_PW_PARTE=catalogo), e os shards rodam o resto
+// (REFY_PW_PARTE=resto). Sem a variável, tudo roda, como no Mac e na promoção.
+const part = process.env.REFY_PW_PARTE;
+const catalog = "**/catalog.spec.ts";
 export default defineConfig({
   testDir: "./tests",
   // Os *.test.mjs são do node --test; tests/oficina/ é a matriz da oficina
   // (playwright.oficina.config.ts), fora do repositório público.
   testMatch: "**/*.spec.ts",
-  testIgnore: "oficina/**",
+  testIgnore: part === "resto" ? ["oficina/**", catalog] : "oficina/**",
   outputDir: "./test-results",
   fullyParallel: true,
-  workers: process.env.CI ? 2 : 4,
+  workers: process.env.CI && part !== "catalogo" ? 2 : 4,
   reporter: [["list"], ["html", { open: "never" }]],
   // A interface do site e do playground segue o idioma do navegador; os testes leem
   // os rótulos em português. Exemplos e código são sempre em inglês.
   use: { baseURL, locale: "pt-BR", trace: "retain-on-failure", screenshot: "only-on-failure" },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "chromium", ...(part === "catalogo" ? { testMatch: catalog } : {}), use: { ...devices["Desktop Chrome"] } },
     { name: "firefox", testMatch: crossBrowser, use: { ...devices["Desktop Firefox"] } },
     { name: "webkit", testMatch: [...crossBrowser, ...webkitOnly], use: { ...devices["Desktop Safari"] } },
   ],

@@ -54,8 +54,8 @@ const GLOSSARY = {
   paginacao: ["pagination", "pages"], paginacion: ["pagination"], proxima: ["next"], anterior: ["previous"],
   indice: ["table", "contents", "anchor"], sumario: ["table", "contents"], passos: ["steps", "stepper"], etapas: ["steps", "stepper"],
   pasos: ["steps"], assistente: ["wizard", "steps", "assistant"], wizard: ["wizard", "steps"],
-  menu: ["menu"], lateral: ["side", "sidebar"], barra: ["bar"], topo: ["top", "topbar"], cabecalho: ["header"],
-  encabezado: ["header"], rodape: ["footer"], pie: ["footer"], conta: ["account", "user"], usuario: ["user", "account"],
+  menu: ["menu"], lateral: ["side", "sidebar"], barra: ["bar"], topo: ["top", "topbar"],
+  pie: ["footer"], conta: ["account", "user"], usuario: ["user", "account"],
   perfil: ["profile", "account", "avatar"], ajuda: ["help"], ayuda: ["help"], atalho: ["shortcut", "command"], atajo: ["shortcut"],
   comando: ["command"], comandos: ["command"], paleta: ["palette", "command"],
   etiqueta: ["badge", "label", "tag"], tag: ["chip", "badge", "tag"], filtro: ["filter", "chip"], filtros: ["filter", "chip"],
@@ -85,7 +85,7 @@ const GLOSSARY = {
   card: ["card"], acordeao: ["accordion", "expandable"], acordeon: ["accordion"], expandir: ["expandable", "expand", "collapsible"],
   recolher: ["collapsible"], sanfona: ["accordion"], tecla: ["key", "kbd", "keyboard"], teclado: ["keyboard", "key"],
   divisor: ["divider", "separation"], separador: ["divider", "separation"], fixo: ["sticky"], fija: ["sticky"],
-  configuracao: ["settings", "setting"], configuracoes: ["settings"], ajustes: ["settings"], configuracion: ["settings"],
+  configuracao: ["settings", "setting"], ajustes: ["settings"], configuracion: ["settings"],
   plano: ["plan", "price"], planos: ["plan", "price"], preco: ["price", "plan"], precio: ["price"], assinatura: ["plan", "billing"],
   cobranca: ["billing", "payment"], pagamento: ["payment", "billing", "checkout"], pago: ["payment", "checkout"], fatura: ["billing"],
   integracao: ["integration", "connector"], integracion: ["integration"], conectar: ["connect", "connector"],
@@ -136,6 +136,27 @@ const GLOSSARY = {
   vendas: ["revenue", "stat", "value"], ventas: ["revenue", "stat", "value"], sales: ["revenue", "stat"], faturamento: ["revenue", "stat", "value"],
   cartao_de_credito: ["payment", "card", "input"], tarjeta_de_credito: ["payment", "card", "input"], credit_card: ["payment", "card", "input"], contato: ["form", "input", "field"], contacto: ["form", "input", "field"],
   precos: ["plan", "price"], precios: ["plan", "price"], pricing: ["plan", "price"],
+  // Retorno da #23 (01/01/2027): citação, cotação, variação, menu suspenso e número em destaque não
+  // achavam a família; "fonte" virava "font". Fonte sozinha é a origem do dado (Citation); o sentido
+  // de tipografia vem nas expressões abaixo.
+  citacao: ["citation", "source"], citacoes: ["citation", "source"], citar: ["citation", "source"], citacion: ["citation", "source"],
+  fonte: ["source", "citation"], fontes: ["source", "citation"], fuente: ["source", "citation"], fuentes: ["source", "citation"],
+  cita_bibliografica: ["citation", "source"], cita_con_fuente: ["citation", "source"], citar_la_fuente: ["citation", "source"],
+  bibliografia: ["citation", "source"], bibliography: ["citation", "source"], bibliographic: ["citation", "source"],
+  referencia_bibliografica: ["citation", "source"], referencias_bibliograficas: ["citation", "source"], bibliographic_reference: ["citation", "source"], data_source: ["source", "citation"],
+  fonte_para_dislexia: ["font", "dyslexia"], fuente_para_dislexia: ["font", "dyslexia"], tamanho_da_fonte: ["font", "text", "size"],
+  tamano_de_fuente: ["font", "text", "size"], tamano_de_la_fuente: ["font", "text", "size"], tipo_de_fonte: ["font", "typography"],
+  familia_da_fonte: ["font", "typography"], fonte_do_texto: ["font", "text"], tipo_de_letra: ["font", "typography"],
+  cotacao: ["stat", "value", "trend"], cotacoes: ["stat", "value", "trend"], cotizacion: ["stat", "value", "trend"], stock_quote: ["stat", "value", "trend"],
+  variacao: ["change", "trend", "stat"], variacion: ["change", "trend", "stat"], variacao_percentual: ["stat", "change", "trend"],
+  variacion_porcentual: ["stat", "change", "trend"], percent_change: ["stat", "change", "trend"],
+  numero_em_destaque: ["stat", "value", "kpi"], numero_destacado: ["stat", "value", "kpi"],
+  highlighted_number: ["stat", "value", "kpi"], big_number: ["stat", "value"],
+  menu_suspenso: ["select", "dropdown"], menu_desplegable: ["select", "dropdown"],
+  tabela_comparativa: ["comparison", "side", "options"], tabla_comparativa: ["comparison", "side", "options"], comparison_table: ["comparison", "side", "options"],
+  comparativo: ["comparison", "side"], comparativa: ["comparison", "side"],
+  migalhas_de_pao: ["breadcrumb", "path"], migas_de_pan: ["breadcrumb", "path"], linea_de_tiempo: ["timeline"],
+  valor_em_reais: ["money", "currency", "amount"], valor_en_pesos: ["money", "currency", "amount"], money_amount: ["money", "currency", "amount"],
   sozinho: ["duration", "temporary"], temporario: ["temporary"], breve: ["brief", "temporary"], submit: ["submit", "button"], send: ["send", "button"], rtl: ["direction", "reversed"], contexto: ["context", "contextual"], direito: ["right", "context"],
 };
 
@@ -336,6 +357,8 @@ export function searchTemplates(index, query, { limit = 3, families = [] } = {})
     }));
 }
 
+const AMBIGUOUS = new Set(["fonte", "fontes", "fuente", "fuentes"]);
+
 export function expandQuery(query) {
   const raw = normalize(query);
   const tokens = raw.split(/[^a-z0-9]+/).filter(Boolean);
@@ -359,7 +382,11 @@ export function expandQuery(query) {
     if (STOP.has(token)) continue;
     const mapped = Object.hasOwn(GLOSSARY, token) && !consumed.has(token) ? GLOSSARY[token] : undefined;
     if (mapped) mapped.forEach((term, i) => add(term, i === 0 ? 1 : 0.7, token));
-    add(token, mapped ? 0.6 : 1, token);
+    // A palavra crua de um termo ambíguo não entra: "fonte" viraria "font" pelo radical e levaria a
+    // busca de citação para a tipografia.
+    if (AMBIGUOUS.has(token)) continue;
+    // Palavra que já entrou numa expressão pesa pouco sozinha: em "menu suspenso" quem manda é o Select.
+    add(token, consumed.has(token) ? 0.4 : mapped ? 0.6 : 1, token);
   }
   return terms;
 }
