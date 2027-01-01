@@ -4,6 +4,16 @@
 
 All notable changes to Refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and Refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.57.0] - 2027-01-01
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
+
+### Fixed
+
+- `Hero`: without a theme hook, the lead sat 4px under the title and ran edge to edge. It now has 16px above, a 60ch measure (`--hero-lead-max-width`; `none` restores the old line), follows the hero alignment and avoids a lone last word. The hero's default padding without a theme hook goes from 24px to 48px. Hero actions follow `--hero-align` when the theme leaves out `--hero-actions-justify`; before, a start-aligned hero kept its buttons centered.
+- `refy check` warns when a top-level `Section width="wide"` with a `SectionHeader` sits under a `SiteHeader` (`page-width-wide-title`): wide is wider than the header, so the title leaves the header's line. It also warns when a Hero without media sits over Sections with a SectionHeader and the theme does not set `--hero-align` (`page-hero-axis`): the top reads on two axes; declare `--hero-align: start`.
+- `AccessibilityPanel`: the saturation options now share the width like the text size options. At 390px the right segment ran 3px past the edge and the page scrolled sideways.
+
 ## [1.56.0] - 2027-01-01
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.

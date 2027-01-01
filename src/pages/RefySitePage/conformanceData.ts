@@ -2,7 +2,6 @@
 // medidos pelo projeto com `refy audit <url>`; o build gera deles o selo (scripts/site-seo.mjs).
 import showcase from "../../../site/showcase.json";
 import criteria from "../../../tools/refy-agent/audit-criteria.json";
-import type { Locale } from "./i18n";
 
 export interface AuditCount { ok: number; applicable: number }
 export interface AuditCriterion {
@@ -18,7 +17,8 @@ export interface AuditReport {
   sources: { html: { url: string; sha256: string }; stylesheets: Array<{ url: string; sha256: string }>; failed: string[]; skipped: number };
   reproduce: string;
 }
-export interface ShowcaseEntry { id: string; name: string; url: string; credit: Record<Locale, string>; description: Record<Locale, string> }
+/** Site na lista "Feito com Refy", gravado por scripts/showcase-check.mjs: endereço, nome e linha da própria página e a data da conferência. */
+export interface ShowcaseEntry { url: string; name: string; line: string; checked: string }
 
 const files = import.meta.glob<AuditReport>("../../../site/audits/*.json", { eager: true, import: "default" });
 export const auditReports: Array<{ id: string; report: AuditReport }> = Object.entries(files)

@@ -240,6 +240,7 @@
   "--hero-lead-font",
   "--hero-lead-leading",
   "--hero-lead-margin",
+  "--hero-lead-max-width",
   "--hero-lead-size",
   "--hero-lead-tracking",
   "--hero-lead-weight",

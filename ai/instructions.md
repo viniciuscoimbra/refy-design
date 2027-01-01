@@ -15,7 +15,7 @@ Valem para toda tela, qualquer que seja a família; o `refy component` e o `refy
 - Cor, fundo, fonte, tamanho de texto, raio e sombra vêm do tema: nada disso escrito na página, nem com token (`background-local`, `typography-local`, `appearance-literal`).
 - Página em português ou espanhol monta `LocaleProvider` de `@refy-design/web/locales/pt` (ou `/es`) em volta do app; sem ele, as peças escrevem rótulos e nomes para leitor de tela em inglês.
 - Nada de `button`, `input`, `select` ou `textarea` crus (`raw-control`).
-- Página com `SiteHeader`: `Hero` e `Section` de topo levam `width="content"` (ou `wide` para grade e galeria), para o texto começar e terminar na linha do cabeçalho; sem `width` o `refy check` avisa (`page-width-unset`).
+- Página com `SiteHeader`: `Hero` e `Section` de topo levam `width="content"`, para o texto começar e terminar na linha do cabeçalho; sem `width` o `refy check` avisa (`page-width-unset`). `wide` é mais largo que o cabeçalho: só para galeria sem título, e `Section` `wide` com `SectionHeader` também recebe aviso (`page-width-wide-title`). `Hero` sem mídia sobre seções com `SectionHeader`: declare `--hero-align: start` no tema, senão o topo fica em dois eixos e o `refy check` avisa (`page-hero-axis`).
 - Preço segue o idioma da página: a moeda vem de `useCurrency()` (dólar em inglês, euro em espanhol, real em português), também no `currency` do `InstallmentPicker`. Pix só em página que cobra em reais.
 - Ícone vem da Lucide, instalada no app: `lucide-react` na web, `lucide-react-native` no Mobile (o refy não traz ícones nem depende dela). Passe o componente na prop de ícone sem `size` nem `color`, como `leadingIcon={<Plus />}`: o refy dimensiona e pinta. No Mobile o ícone lê `useIconStyle()`. Não desenhe `svg` à mão.
 

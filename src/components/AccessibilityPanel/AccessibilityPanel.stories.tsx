@@ -35,7 +35,7 @@ const article = (
 export const Padrao: Story = {
   name: "Default",
   render: (args) => (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 320px", gap: "var(--space-6)", alignItems: "start" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "var(--space-6)", alignItems: "start" }}>
       {article}
       <AccessibilityPanel {...args} />
     </div>
@@ -77,7 +77,7 @@ export const Enxuto: Story = {
 export const Idiomas: Story = {
   name: "Languages",
   render: () => (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--space-6)" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "var(--space-6)" }}>
       <PortugueseProvider><AccessibilityPanel storageKey={null} /></PortugueseProvider>
       <SpanishProvider><AccessibilityPanel storageKey={null} /></SpanishProvider>
     </div>

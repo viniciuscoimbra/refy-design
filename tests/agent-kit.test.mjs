@@ -301,6 +301,58 @@ test("sob SiteHeader, Hero e Section de topo sem width recebem aviso; aninhada o
   }
 });
 
+test("sob SiteHeader, Section wide com título recebe aviso; wide só com galeria não", async () => {
+  // Defeito de 01/01/2027: na loja Barro, Section width="wide" punha o título da seção a 16px da borda e o cabeçalho a 160px, a 1440px.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-page-wide-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    writeFileSync(join(temp, "page.tsx"), [
+      'import { SiteHeader, Section, SectionHeader, AspectRatio } from "@refy-design/web";',
+      "export const Page = () => (<>",
+      '<SiteHeader homeLabel="Casa" links={[]} />',
+      '<main><Section layout="stacked" width="wide"><SectionHeader title="Peças" /></Section>',
+      '<Section layout="stacked" width="wide"><AspectRatio ratio={2}><img alt="" src="a.jpg" loading="lazy" /></AspectRatio></Section>',
+      '<Section layout="stacked" width={"wide"}><div><SectionHeader title="Dentro de div" /></div></Section>',
+      '<Section layout="stacked" width="wide"><Section layout="stacked" width="content"><SectionHeader title="Aninhada" /></Section></Section>',
+      '<Section layout="stacked" width="content"><SectionHeader title="Certo" /></Section></main>',
+      "</>);",
+    ].join("\n"));
+    const report = await inspectFiles(temp, ["page.tsx"], catalog);
+    const wide = report.findings.filter((finding) => finding.rule === "page-width-wide-title");
+    assert.deepEqual(wide.map((finding) => `${finding.line}:${finding.severity}`), ["4:warning", "6:warning"]);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("Hero sem mídia sobre seção com título pede --hero-align no tema; com o token ou com mídia, não", async () => {
+  // Defeito de 01/01/2027: a loja Barro saiu com o Hero no centro e as seções à esquerda, e foi reprovada.
+  const temp = mkdtempSync(join(tmpdir(), "refy-agent-hero-axis-"));
+  try {
+    mkdirSync(join(temp, "node_modules"));
+    symlinkSync(resolve("node_modules/typescript"), join(temp, "node_modules/typescript"), "dir");
+    writeFileSync(join(temp, "package.json"), '{"private":true}');
+    const page = (hero) => [
+      'import { SiteHeader, Hero, Section, SectionHeader } from "@refy-design/web";',
+      "export const Page = () => (<>",
+      '<SiteHeader homeLabel="Casa" links={[]} />',
+      hero,
+      '<Section layout="stacked" width="content"><SectionHeader title="Peças" /></Section>',
+      "</>);",
+    ].join("\n");
+    writeFileSync(join(temp, "page.tsx"), page('<Hero width="content" title="Oficina" />'));
+    const axis = (report) => report.findings.filter((finding) => finding.rule === "page-hero-axis").map((finding) => finding.line);
+    assert.deepEqual(axis(await inspectFiles(temp, ["page.tsx"], catalog)), [4]);
+    assert.deepEqual(axis(await inspectFiles(temp, ["page.tsx"], catalog, { theme: { tokens: { "--hero-align": "start" } } })), []);
+    writeFileSync(join(temp, "page.tsx"), page('<Hero width="content" title="Oficina"><img alt="" src="a.jpg" loading="lazy" /></Hero>'));
+    assert.deepEqual(axis(await inspectFiles(temp, ["page.tsx"], catalog)), []);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
 test("título de página vem do Hero ou do PageHeader, nunca de h1 solto", async () => {
   // Defeito que escapou (benchmark de 24/12): 3 rodadas do mesmo pedido abriram a página de agendamento com SectionHeader, PageHeader e h1 solto, e o título saiu com 21, 30 e 28 px.
   const temp = mkdtempSync(join(tmpdir(), "refy-agent-page-title-"));

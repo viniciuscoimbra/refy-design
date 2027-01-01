@@ -410,6 +410,8 @@ for (const L of LOCALES) {
       // Até 12/2026 o trecho depois de /docs/ era o português nos três idiomas (/en/docs/cor).
       mdOld: [oldAt(L, `/docs/${topic}`)],
       old: { "primeiros-passos": "/docs/comecar", versoes: "/releases" }[topic],
+      // Endereço curto do selo Feito com Refy, o que o trecho para colar leva.
+      also: topic === "feito-com-refy" ? [{ pt: "/feito-com-refy", en: "/en/built-with-refy", es: "/es/hecho-con-refy" }[L]] : undefined,
     });
   }
   add({

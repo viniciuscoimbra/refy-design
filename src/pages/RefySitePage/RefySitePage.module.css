@@ -2363,3 +2363,28 @@
   color: var(--ink-3);
   font-size: var(--text-sm);
 }
+
+/* Feito com Refy: prévia do selo sobre um fundo fixo de rodapé claro e de rodapé escuro, igual nos dois
+   temas do site; a prévia fica separada do bloco de código. */
+.builtBadgeItem {
+  margin-block: var(--space-6);
+}
+.builtBadgeLight,
+.builtBadgeDark {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  line-height: 0;
+}
+.builtBadgeLight { background: var(--legacy-white); }
+.builtBadgeDark { background: var(--legacy-black); }
+.builtBadgeMore {
+  margin-block: var(--space-6);
+}
+.builtBadgeMore > summary {
+  cursor: pointer;
+  color: var(--ink-1);
+  font-weight: 600;
+}

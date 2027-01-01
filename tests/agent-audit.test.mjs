@@ -185,18 +185,18 @@ test("relatório guardado: a nota bate com as contagens e o selo com o relatóri
   }
 });
 
-test("quem usa o refy: endereço público, texto nos três idiomas e nenhum cliente (AUD-10)", () => {
+test("quem usa o refy: endereço público, nome, linha e data da conferência (AUD-10)", () => {
   const { entries } = JSON.parse(readFileSync(join(root, "site/showcase.json"), "utf8"));
-  assert.ok(entries.some((e) => e.id === "observatoriodetaxas"));
-  const ids = new Set();
+  const seen = new Set();
   for (const e of entries) {
-    assert.match(e.id, /^[a-z0-9-]+$/);
-    assert.ok(!ids.has(e.id), `${e.id} repetido`);
-    ids.add(e.id);
-    assert.match(e.url, /^https:\/\/[^/]+/);
-    for (const key of ["credit", "description"]) for (const locale of ["pt", "en", "es"]) assert.ok(e[key]?.[locale]?.length > 10, `${e.id}.${key}.${locale}`);
-    // Nenhum produto consumidor: site/showcase.json é público, e a checagem da árvore pública
-    // (scripts/public-tree.mjs, fora do pacote, por isso não importada aqui) recusa os nomes.
+    assert.match(e.url, /^https:\/\/[^/]+\//);
+    assert.ok(!seen.has(e.url), `${e.url} repetido`);
+    seen.add(e.url);
+    assert.ok(e.name?.length > 0 && e.name.length <= 80, `${e.url}: nome`);
+    assert.ok(typeof e.line === "string" && e.line.length <= 160, `${e.url}: linha`);
+    assert.match(e.checked, /^\d{4}-\d{2}-\d{2}$/);
+    // Sem nota nem selo de auditoria na lista: quem entra é conferido por scripts/showcase-check.mjs.
+    assert.deepEqual(Object.keys(e).sort(), ["checked", "line", "name", "url"]);
   }
 });
 

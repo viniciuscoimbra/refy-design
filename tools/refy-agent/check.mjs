@@ -549,9 +549,38 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
           }
           if (!nested)
             add(file, code, node.getStart(sf), "page-width-unset",
-              `${localRefy.get(tag)} under a SiteHeader without width spans the whole window, so its text does not line up with the header. Write width="content" (or "wide" for grids and galleries).`,
+              `${localRefy.get(tag)} under a SiteHeader without width spans the whole window, so its text does not line up with the header. Write width="content", the header's width; "wide" only for a gallery without a title.`,
               "warning", { suggestion: `<${tag} width="content" …>` });
         }
+        // width="wide" é mais largo que o cabeçalho (90rem contra 72rem): o título da seção sai da linha
+        // do cabeçalho e da do Hero. Na tela da loja Barro, a 1440px, eram 144px de diferença.
+        const widthAttr = props.find((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "width");
+        const widthInit = widthAttr?.initializer && ts.isJsxExpression(widthAttr.initializer) ? widthAttr.initializer.expression : widthAttr?.initializer;
+        // O título pode vir dentro de Stack ou div; uma Section aninhada tem a largura dela e não conta.
+        const titled = (parent) => ts.forEachChild(parent, (child) => {
+          if (ts.isJsxElement(child) || ts.isJsxSelfClosingElement(child)) {
+            const name = localRefy.get((ts.isJsxElement(child) ? child.openingElement : child).tagName.getText(sf));
+            if (name === "SectionHeader") return true;
+            if (name === "Section") return undefined;
+          }
+          return titled(child) || undefined;
+        });
+        if (localRefy.get(tag) === "Section" && widthInit && ts.isStringLiteralLike(widthInit) && widthInit.text === "wide"
+          && [...localRefy].some(([local, name]) => name === "SiteHeader" && new RegExp(`<${local}[\\s/>]`).test(code))
+          && ts.isJsxElement(node.parent) && node.parent.children.some((child) => (ts.isJsxElement(child) && localRefy.get(child.openingElement.tagName.getText(sf)) === "Section" ? false : titled(child)) || (ts.isJsxSelfClosingElement(child) || ts.isJsxElement(child)) && localRefy.get((ts.isJsxElement(child) ? child.openingElement : child).tagName.getText(sf)) === "SectionHeader"))
+          add(file, code, node.getStart(sf), "page-width-wide-title",
+            `Section width="wide" is wider than the SiteHeader, so its SectionHeader starts off the header's line. Use width="content"; keep "wide" for a section with only a gallery or media, without a title.`,
+            "warning", { suggestion: `<${tag} width="content" …>` });
+        // Hero centralizado (o padrão) sobre seções com título à esquerda monta o topo em dois eixos: foi o
+        // que fez a loja Barro ser reprovada em 01/01/2027. Na 1.x a escolha é do tema (--hero-align); com
+        // o token declarado, qualquer valor, a decisão já foi tomada e o aviso cala.
+        if (localRefy.get(tag) === "Hero" && !projectTokens.has("--hero-align")
+          && (ts.isJsxSelfClosingElement(node) || (ts.isJsxElement(node.parent) && node.parent.children.every((child) => ts.isJsxText(child) && !child.text.trim())))
+          && [...localRefy].some(([local, name]) => name === "SiteHeader" && new RegExp(`<${local}[\\s/>]`).test(code))
+          && [...localRefy].some(([local, name]) => name === "SectionHeader" && new RegExp(`<${local}[\\s/>]`).test(code)))
+          add(file, code, node.getStart(sf), "page-hero-axis",
+            `Hero is centered by default, and the SectionHeader below starts at the left: the top of the page reads on two axes. Declare "--hero-align": "start" in the theme so title, lead and actions start on the header's line, or give the Hero media (children) to hold the center.`,
+            "warning", { suggestion: `"--hero-align": "start"` });
         if (tag === "h1")
           add(file, code, node.getStart(sf), "page-title-local",
             "The page title belongs to Hero title on the home page and PageHeader title on every other page, including the confirmation step. A loose h1 gets a different size each round; SectionHeader is a block title (h2), never the page title.");

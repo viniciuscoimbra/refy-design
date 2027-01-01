@@ -212,7 +212,7 @@ export const AccessibilityPanel = forwardRef<HTMLElement, AccessibilityPanelProp
       {saturation && (
         <div className={styles.row}>
           <span className={styles.label} aria-hidden="true">{m.saturation}</span>
-          <Segmented label={m.saturation} value={settings.saturation}
+          <Segmented className={styles.scales} label={m.saturation} value={settings.saturation}
             options={[{ value: "normal", label: m.saturationNormal }, { value: "low", label: m.saturationLow }, { value: "high", label: m.saturationHigh }]}
             onChange={(next) => set("saturation", next as ComfortSaturation)} />
         </div>

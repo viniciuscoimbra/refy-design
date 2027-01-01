@@ -10,7 +10,7 @@ export interface HeroProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   title: ReactNode;
   /** End of the title in the theme's accent color (e.g. the period). */
   accent?: ReactNode;
-  /** Lead sentence under the title. */
+  /** Lead sentence under the title, held to 60ch (`--hero-lead-max-width`) and aligned like the title. */
   lead?: ReactNode;
   /** Main actions (buttons, links). */
   actions?: ReactNode;
@@ -20,7 +20,7 @@ export interface HeroProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   children?: ReactNode;
   /** Gives View Transition names to the parts, so the theme switch animates each one. */
   transitionNames?: boolean;
-  /** Page width, the same as Section: `content` (`--section-width-content`) and `wide` (`--section-width-wide`) center the hero with side padding, so its text lines up with a SiteHeader and the Sections below; `full` goes edge to edge. Default `auto` takes the parent's width. Under a SiteHeader, use `content` here and on the Sections. */
+  /** Page width, the same as Section: `content` (`--section-width-content`) lines the text up with a SiteHeader and the Sections below; `wide` (`--section-width-wide`) is wider than the SiteHeader, and `full` goes edge to edge. `content` and `wide` center the hero with side padding. Default `auto` takes the parent's width. Under a SiteHeader, use `content` here and on the Sections. */
   width?: SectionWidth;
 }
 

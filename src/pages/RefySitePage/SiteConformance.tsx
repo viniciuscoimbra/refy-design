@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { CodeBlock } from "../../index";
 import styles from "./RefySitePage.module.css";
-import { htmlLang, localePath } from "./i18n";
+import { htmlLang, localeNames, localePath } from "./i18n";
+import { badgeSnippet, badgeSvg } from "./builtWithBadge";
+import type { BadgeScheme } from "./builtWithBadge";
 import type { Locale } from "./i18n";
 import type { DocBody } from "./docsMeta";
-import { auditCriteria, auditReports, badgePath, reportFor, reportJsonPath, showcaseEntries } from "./conformanceData";
+import { auditCriteria, auditReports, badgePath, reportJsonPath, showcaseEntries } from "./conformanceData";
 import type { AuditReport } from "./conformanceData";
 
 // Auditoria de conformidade (viniciuscoimbra/refy-design#23) e a página de quem usa o Refy. Os
@@ -111,7 +113,8 @@ function ReportSection({ locale, id, report }: { locale: Locale; id: string; rep
     en: { address: "Address", date: "Date", with: "Measured with", method: "Method", reading: "What was read", criterion: "Criterion", result: "Result", count: "Passing / total", meets: "Pass mark", yes: "passes", no: "does not pass", check: "Check", grade: "Grade", none: "No grade", json: "Full report as JSON", redo: "Run it again", hashes: "SHA-256 of what was read", version: "version", of100: "out of 100", measuredOf: (m: number, t: number) => `${m} of ${t} criteria measured`, applied: (m: number, t: number) => `${m} of ${t} checks applied` },
     es: { address: "Dirección", date: "Fecha", with: "Medido con", method: "Método", reading: "Qué se leyó", criterion: "Criterio", result: "Resultado", count: "Conformes / total", meets: "Nota para cumplir", yes: "cumple", no: "no cumple", check: "Comprobación", grade: "Nota", none: "Sin nota", json: "Informe completo en JSON", redo: "Para medir de nuevo", hashes: "SHA-256 de lo que se leyó", version: "versión", of100: "de 100", measuredOf: (m: number, t: number) => `${m} de ${t} criterios medidos`, applied: (m: number, t: number) => `${m} de ${t} comprobaciones aplicaron` },
   }[locale];
-  const name = showcaseEntries.find((entry) => entry.id === id)?.name ?? report.target.url ?? id;
+  const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, "") : "");
+  const name = showcaseEntries.find((entry) => host(entry.url) === host(report.target.url))?.name ?? report.target.url ?? id;
   const grade = report.grade;
   const number = (value: number) => value.toLocaleString(htmlLang[locale]);
   const percent = (score?: number) => (score === undefined ? notMeasured[locale] : `${number(score)}%`);
@@ -256,37 +259,64 @@ export function conformancePage(locale: Locale): DocBody {
   };
 }
 
+const issueHref = (locale: Locale) => {
+  const body = {
+    pt: "Endereço do site:\n\nO selo ou um link para o refy.design já está no HTML da página.",
+    en: "Site address:\n\nThe badge or a link to refy.design is already in the page HTML.",
+    es: "Dirección del sitio:\n\nEl sello o un enlace a refy.design ya está en el HTML de la página.",
+  }[locale];
+  return `${repo}/issues/new?title=${encodeURIComponent("Feito com Refy: ")}&body=${encodeURIComponent(body)}`;
+};
+const schemes: BadgeScheme[] = ["light", "dark"];
+
 export function builtWithPage(locale: Locale): DocBody {
   const text = {
-    pt: { s: [["lista", "Quem usa"], ["adicionar", "Como aparecer na lista"]] as Array<[string, string]>,
-      credit: "Crédito", ungraded: "Auditado, sem nota.", grade: (letter: string, date: string, measured: number, total: number) => `Nota ${letter} na auditoria de ${date}, com ${measured} de ${total} critérios medidos.`, report: "Ver o relatório", noGrade: "Sem relatório publicado.",
-      add: <>Pode entrar qualquer site público que credite o Refy de forma visível. Abra uma <a href={`${repo}/issues`}>issue</a> com o endereço e o lugar do crédito; quem mantém o Refy acrescenta o site a <code>site/showcase.json</code>. Para ter nota, peça a auditoria na mesma issue, como está em <a href={localePath("pt", auditHref)}>Auditoria de conformidade</a>. Organizações que usam o Refy em produção também podem entrar no <a href={`${repo}/blob/main/ADOPTERS.md`}>ADOPTERS.md</a>.</> },
-    en: { s: [["lista", "Who uses it"], ["adicionar", "How to get listed"]] as Array<[string, string]>,
-      credit: "Credit", ungraded: "Audited, no grade.", grade: (letter: string, date: string, measured: number, total: number) => `Grade ${letter} in the audit of ${date}, with ${measured} of ${total} criteria measured.`, report: "See the report", noGrade: "No published report.",
-      add: <>Any public site that visibly credits Refy can be listed. Open an <a href={`${repo}/issues`}>issue</a> with the address and where the credit is; the Refy maintainers add the site to <code>site/showcase.json</code>. To get a grade, ask for the audit in the same issue, as described in <a href={localePath("en", auditHref)}>Conformance audit</a>. Organizations that use Refy in production can also add themselves to <a href={`${repo}/blob/main/ADOPTERS.md`}>ADOPTERS.md</a>.</> },
-    es: { s: [["lista", "Quién lo usa"], ["adicionar", "Cómo aparecer en la lista"]] as Array<[string, string]>,
-      credit: "Crédito", ungraded: "Auditado, sin nota.", grade: (letter: string, date: string, measured: number, total: number) => `Nota ${letter} en la auditoría del ${date}, con ${measured} de ${total} criterios medidos.`, report: "Ver el informe", noGrade: "Sin informe publicado.",
-      add: <>Puede entrar cualquier sitio público que acredite Refy de forma visible. Abre una <a href={`${repo}/issues`}>issue</a> con la dirección y el lugar del crédito; quienes mantienen Refy agregan el sitio a <code>site/showcase.json</code>. Para tener nota, pide la auditoría en la misma issue, como se explica en <a href={localePath("es", auditHref)}>Auditoría de conformidad</a>. Las organizaciones que usan Refy en producción también pueden entrar en <a href={`${repo}/blob/main/ADOPTERS.md`}>ADOPTERS.md</a>.</> },
+    pt: { s: [["lista", "Quem usa"], ["selo", "Selo para o rodapé"], ["adicionar", "Como entrar na lista"], ["licenca", "Licença e crédito"]] as Array<[string, string]>,
+      license: <>O Refy é distribuído sob a <a href={`${repo}/blob/main/LICENSE`}>licença Apache 2.0</a>, que não exige crédito em site. O selo Feito com Refy é um pedido, não uma obrigação. Quem põe no site o selo, ou um link para o refy.design, entra na lista desta página, conferida a cada publicação do refy.design.</>,
+      empty: "Nenhum site na lista ainda.", scheme: { light: "claro", dark: "escuro" }, copy: "Copiar o selo", copied: "Copiado",
+      seal: <>O selo é opcional. Ele é HTML com o SVG dentro, então não carrega nada do refy.design, não faz chamada de rede e não rastreia quem visita o site. Cole no rodapé a versão que combina com o fundo.</>, others: "Selo em inglês e em espanhol",
+      add: <>Coloque o selo, ou um link para o refy.design, no HTML do site e abra uma issue com o endereço. O botão abaixo já preenche o título, que começa com "Feito com Refy:". A cada publicação do refy.design, um script lê o HTML que o servidor do site entrega, confere o link e põe o site na lista com o nome e a descrição da própria página. Se o link sair, o site sai da lista na conferência seguinte. O script se apresenta como <code>refy-showcase/1.0</code> e respeita o robots.txt.</>,
+      button: "Adicionar meu site" },
+    en: { s: [["lista", "Who uses it"], ["selo", "Footer badge"], ["adicionar", "How to get listed"], ["licenca", "License and credit"]] as Array<[string, string]>,
+      license: <>Refy is released under the <a href={`${repo}/blob/main/LICENSE`}>Apache 2.0 license</a>, which does not require credit on a site. The Made with Refy badge is a request, not an obligation. A site that carries the badge, or a link to refy.design, goes on the list on this page, checked each time refy.design is published.</>,
+      empty: "No sites listed yet.", scheme: { light: "light", dark: "dark" }, copy: "Copy the badge", copied: "Copied",
+      seal: <>The badge is optional. It is HTML with the SVG inside, so it loads nothing from refy.design, makes no network request and does not track visitors. Paste the version that suits your background into the footer.</>, others: "Badge in Portuguese and Spanish",
+      add: <>Put the badge, or a link to refy.design, in your site HTML and open an issue with the address. The button below prefills the title; keep its "Feito com Refy:" prefix. Each time refy.design is published, a script reads the HTML the site server returns, checks the link and adds the site to the list with the name and description from the page itself. If the link goes away, the site leaves the list at the next check. The script identifies itself as <code>refy-showcase/1.0</code> and follows robots.txt.</>,
+      button: "Add my site" },
+    es: { s: [["lista", "Quién lo usa"], ["selo", "Sello para el pie de página"], ["adicionar", "Cómo entrar en la lista"], ["licenca", "Licencia y crédito"]] as Array<[string, string]>,
+      license: <>Refy se distribuye con la <a href={`${repo}/blob/main/LICENSE`}>licencia Apache 2.0</a>, que no exige crédito en un sitio. El sello Hecho con Refy es un pedido, no una obligación. El sitio que lleva el sello, o un enlace a refy.design, entra en la lista de esta página, comprobada cada vez que se publica refy.design.</>,
+      empty: "Todavía no hay sitios en la lista.", scheme: { light: "claro", dark: "oscuro" }, copy: "Copiar el sello", copied: "Copiado",
+      seal: <>El sello es opcional. Es HTML con el SVG dentro, así que no carga nada de refy.design, no hace llamadas de red y no rastrea a quien visita el sitio. Pega en el pie de página la versión que combina con el fondo.</>, others: "Sello en portugués y en inglés",
+      add: <>Pon el sello, o un enlace a refy.design, en el HTML del sitio y abre una issue con la dirección. El botón de abajo ya completa el título; mantén el prefijo "Feito com Refy:". Cada vez que se publica refy.design, un script lee el HTML que entrega el servidor del sitio, comprueba el enlace y agrega el sitio a la lista con el nombre y la descripción de la propia página. Si el enlace desaparece, el sitio sale de la lista en la siguiente comprobación. El script se presenta como <code>refy-showcase/1.0</code> y respeta el robots.txt.</>,
+      button: "Agregar mi sitio" },
   }[locale];
+  const order = [locale, ...(["pt", "en", "es"] as Locale[]).filter((l) => l !== locale)];
+  const badgeBlocks = (l: Locale) => schemes.map((scheme) => (
+    <div key={`${l}-${scheme}`} className={styles.builtBadgeItem}>
+      <p className={scheme === "dark" ? styles.builtBadgeDark : styles.builtBadgeLight} aria-hidden="true" dangerouslySetInnerHTML={{ __html: badgeSvg(l, scheme) }} />
+      <CodeBlock label={`${localeNames[l]} · ${text.scheme[scheme]}`} language="html" wrap code={badgeSnippet(l, scheme)} copyLabel={`${text.copy}: ${localeNames[l]}, ${text.scheme[scheme]}`} copiedLabel={text.copied} />
+    </div>
+  ));
   return {
     sections: text.s,
     body: (<>
       <section id="lista"><h2>{text.s[0][1]}</h2>
-        {showcaseEntries.map((entry) => {
-          const report = reportFor(entry.id);
-          const grade = report?.grade;
-          return (
-            <section key={entry.id} id={`site-${entry.id}`}>
-              <h3><a href={entry.url}>{entry.name}</a></h3>
-              <p>{entry.description[locale]}</p>
-              <p>{text.credit}: {entry.credit[locale]}</p>
-              {grade && report && <p><a href={reportHref(locale, entry.id)}><img className={styles.auditBadge} src={badgePath(entry.id)} alt={badgeText(locale, entry.id, report).alt} height={20} /></a></p>}
-              <p>{grade && report ? <>{text.grade(grade.letter, formatDate(locale, report.date), grade.coverage.measured, grade.coverage.total)} <a href={reportHref(locale, entry.id)}>{text.report}</a></> : report ? <>{text.ungraded} <a href={reportHref(locale, entry.id)}>{text.report}</a></> : text.noGrade}</p>
-            </section>
-          );
-        })}
+        {showcaseEntries.length ? showcaseEntries.map((entry) => (
+          <section key={entry.url}>
+            <h3><a href={entry.url}>{entry.name}</a></h3>
+            <p>{new URL(entry.url).hostname}</p>
+            {entry.line && <p>{entry.line}</p>}
+          </section>
+        )) : <p>{text.empty}</p>}
       </section>
-      <section id="adicionar"><h2>{text.s[1][1]}</h2><p>{text.add}</p></section>
+      <section id="selo"><h2>{text.s[1][1]}</h2><p>{text.seal}</p>
+        {badgeBlocks(locale)}
+        <details className={styles.builtBadgeMore}><summary>{text.others}</summary>
+          {order.slice(1).map((l) => <div key={l}>{badgeBlocks(l)}</div>)}
+        </details>
+      </section>
+      <section id="adicionar"><h2>{text.s[2][1]}</h2><p>{text.add}</p><p><a href={issueHref(locale)}>{text.button}</a></p></section>
+      <section id="licenca"><h2>{text.s[3][1]}</h2><p>{text.license}</p></section>
     </>),
   };
 }

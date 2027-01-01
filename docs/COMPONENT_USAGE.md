@@ -4149,6 +4149,7 @@ How to use:
 - Use it for the first screen of a public page: the main title, one sentence and the main actions.
 - Write the `title` as the promise of the page, the `lead` as the proof in one sentence, and put one primary and one secondary action in `actions`.
 - The layout comes from the theme: switching the theme changes the hero without code.
+- A Hero without media over Sections with a SectionHeader reads on two axes when it is centered, the default: declare `--hero-align: start` in the theme so title, lead and actions start on the header's line. `--hero-align` takes `start` or `center`.
 - Put it straight in the page, without a container: when it spans the window it gets the page side margin (`--section-padding-inline`), the same as Section.
 
 Choose something else:
@@ -4167,7 +4168,7 @@ How to use:
 - Use it for each block of a public page: an argument with its proof, such as text next to an image, a demo or numbers.
 - Put the proof in `aside`. Use `layout="split"` for side by side, and `reverse` to alternate sides down the page.
 - On mobile the parts stack, and screen readers always read the text first.
-- Set the page width with `width`: `content` for text and forms, `wide` for grids and galleries, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`.
+- Set the page width with `width`: `content` for text, forms and grids, `wide` for a gallery without a title, `full` edge to edge. The widths come from the theme, so no page writes its own max-width, and SiteHeader lines up with `content`: a Section with a SectionHeader at `wide` starts off the header's line.
 - Without `width`, a section that spans the window gets the page side margin, the same as `content` and `wide`; inside a narrower container, such as a `wide` section or a Card, it gets none.
 
 Choose something else:

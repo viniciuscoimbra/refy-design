@@ -151,6 +151,7 @@
     "--hero-columns": "minmax(0, 1fr)",
     "--hero-areas": "\"top\" \"title\" \"lead\" \"actions\"",
     "--hero-lead-margin": "24px 0 0",
+    "--hero-lead-max-width": "none",
     "--hero-padding": "56px 0 56px",
     "--hero-title-size": "clamp(44px, 6.3vw, var(--text-display))",
     "--hero-title-weight": "800",

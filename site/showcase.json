@@ -1,35 +1,17 @@
 {
-  "$comment": "Sites públicos que creditam o Refy. Entra site público com crédito visível ao Refy; a nota vem de site/audits/<id>.json quando existe. Página: /docs/feito-com-refy.",
+  "$comment": "Lista \"Feito com Refy\" (/docs/feito-com-refy). Gravada por scripts/showcase-check.mjs antes de cada build do site publicado: fica o site cujo HTML servido tem link para o refy.design (o selo ou um link de texto). Entra pela issue \"Feito com Refy: <endereço>\" no refy-design.",
   "entries": [
     {
-      "id": "refy-design",
-      "name": "refy.design",
-      "url": "https://refy.design",
-      "credit": {
-        "pt": "Não se aplica, é o site do projeto.",
-        "en": "Not applicable, it is the project site.",
-        "es": "No aplica, es el sitio del proyecto."
-      },
-      "description": {
-        "pt": "Cada página, o Playground, as páginas de componente e os templates são montados com o @refy-design/web e o tema por arquivo.",
-        "en": "Every page, the Playground, the component pages and the templates are built with @refy-design/web and the theme file.",
-        "es": "Cada página, el Playground, las páginas de componentes y las plantillas están hechas con @refy-design/web y el tema por archivo."
-      }
+      "url": "https://refy.design/",
+      "name": "Refy",
+      "line": "Design system open source e agêntico para web e mobile: o agente de IA lê o catálogo, monta a tela e tem o código conferido pelo MCP.",
+      "checked": "2027-01-01"
     },
     {
-      "id": "observatoriodetaxas",
+      "url": "https://observatoriodetaxas.tec.br/",
       "name": "Observatório de Taxas",
-      "url": "https://observatoriodetaxas.tec.br",
-      "credit": {
-        "pt": "\"Design com refy.design\" no rodapé de todas as páginas.",
-        "en": "\"Design com refy.design\" in the footer of every page.",
-        "es": "\"Design com refy.design\" en el pie de todas las páginas."
-      },
-      "description": {
-        "pt": "Selic, IPCA, dólar, juros de crédito por banco e preços de combustíveis, de fontes oficiais. Usa os tokens do Refy e oito padrões: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion e Callout.",
-        "en": "Selic, IPCA, the dollar, credit rates by bank and fuel prices, from official sources. Uses the Refy tokens and eight patterns: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion and Callout.",
-        "es": "Selic, IPCA, el dólar, tasas de crédito por banco y precios de combustibles, de fuentes oficiales. Usa los tokens de Refy y ocho patrones: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion y Callout."
-      }
+      "line": "Taxa Selic hoje, IPCA acumulado em 12 meses, cotação do dólar, IGP-M, desemprego, taxas de juros de crédito por banco e preços de combustíveis, de fontes…",
+      "checked": "2027-01-01"
     }
   ]
 }

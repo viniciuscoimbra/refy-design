@@ -21,7 +21,9 @@
   grid-template-areas: var(--hero-areas, "top" "title" "lead" "actions");
   align-items: end;
   column-gap: var(--hero-column-gap, var(--space-8, 48px));
-  padding: var(--hero-padding, var(--space-6) 0);
+  /* 24px deixavam a seção seguinte colada nos botões, como continuação do Hero; os temas incluídos já
+     pediam 56px. */
+  padding: var(--hero-padding, var(--space-12, 48px) 0);
   text-align: var(--hero-align, center);
 }
 .top {
@@ -47,7 +49,14 @@
 }
 .lead {
   grid-area: lead;
-  margin: var(--hero-lead-margin, 4px 0 0);
+  /* Sem o gancho, 4px deixavam a frase colada no título; os temas incluídos já pediam 24px. */
+  margin: var(--hero-lead-margin, var(--space-4, 16px) 0 0);
+  /* Frase de apoio de borda a borda não se lê: a medida segura a linha e a caixa segue o alinhamento
+     do Hero. Tema que quer a linha solta põe none no gancho de largura do lead. */
+  max-width: var(--hero-lead-max-width, 60ch);
+  justify-self: var(--hero-align, center);
+  /* Sem palavra sozinha na última linha, e sem estreitar o bloco como balance faria. */
+  text-wrap: pretty;
   color: var(--hero-lead-color, var(--ink-1));
   /* O lead é texto corrido: fonte de corpo no tamanho de lead do tema. Quem quer o lead em fonte de
      título (como o site do refy) liga --hero-lead-font e --hero-lead-size no tema. */
@@ -59,9 +68,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: var(--hero-actions-justify, center);
+  /* Sem gancho próprio, as ações seguem o alinhamento do Hero: um tema com o título à esquerda
+     deixava os botões no centro. */
+  justify-content: var(--hero-actions-justify, var(--hero-align, center));
   /* The box hugs its buttons, so a theme switch moves them instead of stretching a full-width row. */
-  justify-self: var(--hero-actions-justify, center);
+  justify-self: var(--hero-actions-justify, var(--hero-align, center));
   width: fit-content;
   max-width: 100%;
   gap: var(--space-3, 12px);
@@ -80,6 +91,7 @@
     grid-template-areas: "top" "title" "lead" "actions";
     text-align: var(--hero-align, start);
   }
-  .top { justify-self: var(--hero-align, start); }
+  .top,
+  .lead { justify-self: var(--hero-align, start); }
   .actions { justify-content: var(--hero-align, start); justify-self: stretch; width: auto; }
 }

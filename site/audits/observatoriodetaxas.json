@@ -1,7 +1,7 @@
 {
   "package": "@refy-design/web",
-  "packageVersion": "1.55.0",
-  "sourceSha256": "a27bf96bc749b3ee35102ca220b16396f252c3c4ff559e3885404f63e99f3f80",
+  "packageVersion": "1.56.0",
+  "sourceSha256": "e7a313a1c929ef7b39b11919feea70885b1d39f04e2502dcc781575b433bee5f",
   "tool": "refy_audit",
   "methodVersion": "1",
   "target": {
@@ -121,7 +121,7 @@
   "sources": {
     "html": {
       "url": "https://observatoriodetaxas.tec.br/",
-      "sha256": "79d6e461cb163b9de47628bc259ab52a4b2ac336d171c9bb53fa4331b541a2e9"
+      "sha256": "526f4814ce6ba9fa5baec7d5b92d356d67eaea5f936c926672a367a1bb7b2b36"
     },
     "stylesheets": [
       {
@@ -157,11 +157,11 @@
     "skipped": 0,
     "omitted": []
   },
-  "reproduce": "npx -p @refy-design/web@1.55.0 refy audit https://observatoriodetaxas.tec.br/",
+  "reproduce": "npx -p @refy-design/web@1.56.0 refy audit https://observatoriodetaxas.tec.br/",
   "date": "2027-01-01",
   "measuredWith": {
     "package": "@refy-design/web",
-    "version": "1.55.0"
+    "version": "1.56.0"
   },
   "criteriaPage": "https://refy.design/docs/auditoria-de-conformidade"
 }

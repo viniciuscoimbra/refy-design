@@ -14,7 +14,7 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
   reverse?: boolean;
   /** In `split`, gives the proof more width. */
   wide?: boolean;
-  /** Page width of the section, read from the theme: `content` (`--section-width-content`, 72rem) for text and forms, `wide` (`--section-width-wide`, 90rem) for grids and galleries, `full` edge to edge. `content` and `wide` center the section with side padding. Default `auto` takes the parent's width. Under a SiteHeader, use `content` (on the Hero too), so the text lines up with the header. */
+  /** Page width of the section, read from the theme: `content` (`--section-width-content`, 72rem) for text, forms and grids, `wide` (`--section-width-wide`, 90rem) for a gallery without a title, `full` edge to edge. `content` and `wide` center the section with side padding. Default `auto` takes the parent's width. Under a SiteHeader, use `content` (on the Hero too), so the text lines up with the header; `wide` is wider than the SiteHeader, so a SectionHeader in it starts off the header's line. */
   width?: SectionWidth;
   /** The section's proof or media (in `split` and `stacked`). */
   aside?: ReactNode;

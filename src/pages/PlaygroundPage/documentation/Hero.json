@@ -6,6 +6,7 @@
       "Use it for the first screen of a public page: the main title, one sentence and the main actions.",
       "Write the `title` as the promise of the page, the `lead` as the proof in one sentence, and put one primary and one secondary action in `actions`.",
       "The layout comes from the theme: switching the theme changes the hero without code.",
+      "A Hero without media over Sections with a SectionHeader reads on two axes when it is centered, the default: declare `--hero-align: start` in the theme so title, lead and actions start on the header's line. `--hero-align` takes `start` or `center`.",
       "Put it straight in the page, without a container: when it spans the window it gets the page side margin (`--section-padding-inline`), the same as Section."
     ],
     "alternatives": [
@@ -45,7 +46,7 @@
           "name": "lead",
           "type": "ReactNode",
           "required": false,
-          "description": "Lead sentence under the title."
+          "description": "Lead sentence under the title, held to 60ch (`--hero-lead-max-width`) and aligned like the title."
         },
         {
           "name": "actions",
@@ -77,7 +78,7 @@
           "defaultValue": "\"auto\"",
           "type": "SectionWidth | undefined",
           "required": false,
-          "description": "Page width, the same as Section: `content` (`--section-width-content`) and `wide` (`--section-width-wide`) center the hero with side padding, so its text lines up with a SiteHeader and the Sections below; `full` goes edge to edge. Default `auto` takes the parent's width. Under a SiteHeader, use `content` here and on the Sections."
+          "description": "Page width, the same as Section: `content` (`--section-width-content`) lines the text up with a SiteHeader and the Sections below; `wide` (`--section-width-wide`) is wider than the SiteHeader, and `full` goes edge to edge. `content` and `wide` center the hero with side padding. Default `auto` takes the parent's width. Under a SiteHeader, use `content` here and on the Sections."
         },
         {
           "name": "className",
@@ -168,7 +169,7 @@
     },
     {
       "name": "--hero-actions-justify",
-      "fallback": "center"
+      "fallback": "var(--hero-align, center)"
     },
     {
       "name": "--hero-actions-margin",
@@ -204,7 +205,11 @@
     },
     {
       "name": "--hero-lead-margin",
-      "fallback": "4px 0 0"
+      "fallback": "var(--space-4, 16px) 0 0"
+    },
+    {
+      "name": "--hero-lead-max-width",
+      "fallback": "60ch"
     },
     {
       "name": "--hero-lead-size",
@@ -224,7 +229,7 @@
     },
     {
       "name": "--hero-padding",
-      "fallback": "var(--space-6) 0"
+      "fallback": "var(--space-12, 48px) 0"
     },
     {
       "name": "--hero-title-case",
