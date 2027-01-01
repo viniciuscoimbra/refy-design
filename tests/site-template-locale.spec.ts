@@ -55,7 +55,7 @@ for (const [path, expected] of [
   ["templates/seat-select-01", ["Escolha um assento para cada passageiro", "Sem assento ainda", /Total dos assentos/, /R\$\s0,00/, /Assento 2B, Fileiras da frente, R\$\s119,00, disponível/]],
   // Relógio fixo no template (18/12/2026): "há 3 dias" sai do Intl no idioma da página.
   ["templates/discussion-01", ["Exportar para CSV esgota o tempo em espaços grandes", "Bruno Lima abriu esta discussão há 3 dias", "5 comentários", "Fechar discussão", "Detalhes da discussão", "4 pessoas", "Adicionar comentário"]],
-  ["templates/playlist-01", ["Foco de sexta", "6 faixas", "Reordenar Maré baixa", "Tocar Maré baixa, de Lia Duarte"]],
+  ["templates/playlist-01", ["Foco de sexta", "6 faixas", "Reordenar Maré baixa", "Tocar", "Lia Duarte"]],
   // Data e hora fixas no template, no fuso de São Paulo; o HTML inicial do editor também é traduzido.
   ["templates/document-01", ["Lançamento da página de relatórios", "Salvo", "Editado em 18 de dez. de 2026, 16:20", "Conteúdo da página", "Responsáveis", "Compartilhar"]],
   ["templates/account-setup-01", ["Boas-vindas, Clara", "Configure sua conta", "1 de 5 concluídos", "Crie sua equipe", "Criar equipe", "Dispensar guia"]],

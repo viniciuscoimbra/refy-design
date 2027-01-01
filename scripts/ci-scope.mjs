@@ -30,12 +30,16 @@ export function scope({ event, files, isPublicFile = () => true }) {
 // do mesmo nome passou. Job pulado pelo escopo do PR (os dois gêmeos de fora) não vale.
 // Na dúvida, roda: qualquer erro de API ou dado que falte cai em rodar tudo.
 export const REQUIRED_JOBS = ['scope', 'check', 'browser', 'consumers'];
+// Jobs da publicação só do site que pulam por condição num PR verde: a volta só roda se algo reprovou,
+// e os cartões ficam de fora sem o runner do Mac. Sem esta lista, o preparar da 1.52.0 não achou o
+// gêmeo do PR 218 e rodou a suíte inteira de novo (53 min).
+export const CONDITIONAL_JOBS = ['volta do site', 'cartões do site'];
 export function greenTwin(run, jobs) {
   if (!run || run.event !== 'pull_request' || run.status !== 'completed' || run.conclusion !== 'success') return false;
   if (!Array.isArray(jobs) || jobs.length === 0) return false;
   const passed = new Set(jobs.filter(job => job.conclusion === 'success').map(job => job.name));
   if (!REQUIRED_JOBS.every(name => passed.has(name))) return false;
-  return jobs.every(job => job.conclusion === 'success' || (job.conclusion === 'skipped' && passed.has(job.name)));
+  return jobs.every(job => job.conclusion === 'success' || (job.conclusion === 'skipped' && (passed.has(job.name) || CONDITIONAL_JOBS.includes(job.name))));
 }
 
 function gh(path) {

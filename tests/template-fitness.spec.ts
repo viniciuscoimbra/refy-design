@@ -27,7 +27,7 @@ test("workout-01: voltas viram quilômetros, ritmo, faixa alvo e meta seguem as 
   // o runFor seguinte, e no CI público, mais lento, 0,4 s a mais viravam 16:01 no resumo.
   await page.clock.pauseAt(new Date(2027, 0, 10, 7, 1, 0));
   const metric = (label: string) => frame.locator("dl > div").filter({ has: frame.locator("dt", { hasText: new RegExp(`^${label}$`) }) });
-  await expect(frame.getByRole("button", { name: "Finish after the first kilometer" })).toBeDisabled();
+  await expect(frame.getByRole("button", { name: "Finish run" })).toBeDisabled();
   await expect(frame.getByRole("button", { name: "Lap" })).toBeDisabled();
   await expect(frame.getByText("To go: 12 km")).toBeVisible();
   await expect(frame.getByText("Ready")).toBeVisible();

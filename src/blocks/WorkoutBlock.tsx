@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge, Button, Callout, Card, IconButton, ProgressBar, Timer, useLocale } from "../index";
 import styles from "./WorkoutBlock.module.css";
 
@@ -77,6 +77,12 @@ export function WorkoutBlock() {
     setFinished(true);
     setSavedKm((value) => value + km);
   };
+  // The controls leave with the finish, so focus would fall to the top of the page: it goes to the next step.
+  const asideRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (finished) asideRef.current?.querySelector<HTMLElement>("[data-again]")?.focus();
+    else if (round) asideRef.current?.parentElement?.querySelector<HTMLElement>(`.${styles.main}`)?.focus();
+  }, [finished, round]);
   const again = () => {
     setSplits([]);
     setBanked(0);
@@ -109,7 +115,7 @@ export function WorkoutBlock() {
         </header>
         <div className={styles.hero}>
           <Timer key={round} className={styles.timer} label="Run" mode="stopwatch" size="lg" running={running} controls={false} />
-          <p className={styles.state}>{finished ? "Run saved" : running ? "Running" : started ? "Paused" : "Ready"}</p>
+          <p className={styles.state}>{finished ? (km === 0 ? "Run ended" : "Run saved") : running ? "Running" : started ? "Paused" : "Ready"}</p>
         </div>
         {/* The three numbers a runner glances at, in one row, as on the watch. */}
         <dl className={styles.metrics}>
@@ -152,8 +158,8 @@ export function WorkoutBlock() {
                 variant="floating"
                 size="lg"
                 icon={icon(STOP)}
-                aria-label={km === 0 ? "Finish after the first kilometer" : "Finish run"}
-                disabled={km === 0}
+                aria-label="Finish run"
+                disabled={!started}
                 onClick={finish}
               />
               <span aria-hidden="true">Finish</span>
@@ -162,17 +168,19 @@ export function WorkoutBlock() {
         )}
       </section>
 
-      <div className={styles.aside}>
+      <div className={styles.aside} ref={asideRef}>
         {/* Always on the page, never display:none: a live region that appears with its text is not announced. */}
         <div role="status" className={styles.status}>
           {finished && (
-            <Callout tone="success" title="Run saved">
-              {`${number(km)} km in ${clock(total)}, ${clock(average)} per kilometer. ${number(week)} of ${WEEK_GOAL} km this week.`}
+            <Callout tone={km === 0 ? "info" : "success"} title={km === 0 ? "Run ended" : "Run saved"}>
+              {km === 0
+                ? `Ended at ${clock(banked)}, before the first kilometer, so it does not count toward the week.`
+                : `${number(km)} km in ${clock(banked)}, ${clock(average)} per kilometer. ${number(week)} of ${WEEK_GOAL} km this week.`}
             </Callout>
           )}
         </div>
         {finished && (
-          <Button block variant="primary" onClick={again}>
+          <Button block variant="primary" onClick={again} data-again="">
             Start another run
           </Button>
         )}

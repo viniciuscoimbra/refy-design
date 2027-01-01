@@ -87,8 +87,8 @@ test("notifications-01: filtros, não lidas com palavra para o leitor de tela e 
   await expect(unread).toHaveCount(0);
   await expect(frame.getByRole("button", { name: "Mark all as read" })).toBeDisabled();
 
-  await frame.getByRole("button", { name: "Follow Marta Ruiz back" }).click();
-  await expect(frame.getByRole("button", { name: "Following Marta Ruiz" })).toHaveAttribute("aria-pressed", "true");
+  await frame.getByRole("button", { name: "Follow back: Marta Ruiz" }).click();
+  await expect(frame.getByRole("button", { name: "Following: Marta Ruiz" })).toHaveAttribute("aria-pressed", "true");
 
   await frame.getByRole("radio", { name: "Mentions" }).click();
   await expect(frame.locator("li")).toHaveCount(1);

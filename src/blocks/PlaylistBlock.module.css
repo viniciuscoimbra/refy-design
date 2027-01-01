@@ -166,6 +166,18 @@
   border-top: 1px solid var(--line);
   background: var(--surface);
 }
+.likedBadge,
+.likedIcon {
+  flex-shrink: 0;
+}
+.likedIcon {
+  display: none;
+  color: var(--primary-ink);
+}
+.likedIcon > svg {
+  width: 20px;
+  height: 20px;
+}
 .now {
   display: flex;
   align-items: center;
@@ -230,8 +242,8 @@
   .trackMain .thumb {
     display: none;
   }
-  .trackText strong,
-  .trackText span {
+  .trackMain .trackText strong,
+  .trackMain .trackText span {
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -239,6 +251,17 @@
   .volume,
   .tracksHead {
     display: none;
+  }
+  .likedIcon {
+    display: inline-flex;
+  }
+  .likedBadge {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .player {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -256,4 +279,12 @@
     grid-column: 2;
     grid-row: 1;
   }
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

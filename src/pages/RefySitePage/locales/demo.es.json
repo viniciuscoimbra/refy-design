@@ -191,23 +191,24 @@
     "Which materials still need review for the Aurora project delivery?": "¿Qué materiales faltan revisar para la entrega del Proyecto Aurora?",
     "Who has the checklist?": "¿Quién tiene el checklist?",
     "You": "Tú",
-    "The Review checklist has 12 items; 4 are left, all about accessibility. Clara reviews it on January 19.": "La Checklist de revisión tiene 12 puntos; faltan 4, todos de accesibilidad. Clara la revisa el 19 de enero.",
+    "The Review checklist has 12 items; 4 are left, all about accessibility. Clara reviews it on January 19.": "El Checklist de revisión tiene 12 puntos; faltan 4, todos de accesibilidad. Clara lo revisa el 19 de enero.",
     "The Content guide is with Bruno, in review. His review is due January 12.": "La Guía de contenido está con Bruno, en revisión. Su revisión vence el 12 de enero.",
     "Delivery is still on January 22. The deadline has not changed.": "La entrega sigue el 22 de enero. El plazo no cambió.",
-    "Bruno has the Content guide, Clara the Review checklist and Ana the client delivery.": "Bruno tiene la Guía de contenido, Clara la Checklist de revisión y Ana la entrega al cliente.",
+    "Bruno has the Content guide, Clara the Review checklist and Ana the client delivery.": "Bruno tiene la Guía de contenido, Clara el Checklist de revisión y Ana la entrega al cliente.",
     "I did not find that in the project. Ask about a material, a deadline or who owns it.": "No encontré eso en el proyecto. Pregunta por un material, un plazo o quién lo tiene.",
     "Jan 12": "12 ene.",
     "Jan 19": "19 ene.",
     "Jan 22": "22 ene.",
     "Delivery on January 22. Two materials still in review.": "Entrega el 22 de enero. Dos materiales aún en revisión.",
-    "Clara Dias. She reviews it on January 19.": "Clara Dias. La revisa el 19 de enero.",
-    "Clara Dias. The review is set for Thursday.": "Clara Dias. La revisión está agendada para el jueves.",
-    "Delivery is still on November 12. The deadline has not changed.": "La entrega sigue para el 12 de noviembre. Nada cambió en el plazo.",
-    "Delivery on November 12. Two materials still in review.": "Entrega el 12 de noviembre. Dos materiales todavía en revisión.",
-    "Noted. I left the request on the Content guide and told Clara.": "Anotado. Dejé el pedido en la Guía de contenido y le avisé a Clara.",
-    "Nov 10": "10 nov.",
-    "Nov 12": "12 nov.",
-    "Nov 7": "7 nov."
+    "Clara Dias. She reviews it on January 19.": "Clara Dias. Lo revisa el 19 de enero.",
+    "Recent activity": "Actividad reciente",
+    "Visual references approved": "Referencias visuales aprobadas",
+    "Content guide sent for review": "Guía de contenido enviada a revisión",
+    "12 items added to the Review checklist": "12 puntos añadidos al Checklist de revisión",
+    "Yesterday": "Ayer",
+    "Dec 28": "28 de dic.",
+    "Dec 27": "27 de dic.",
+    "Close conversation": "Cerrar conversación"
   },
   "src/_demo/FoundationExamples.tsx": {
     "12 pages · updated today": "12 páginas · actualizado hoy",
@@ -619,7 +620,6 @@
     "Version": "Versión"
   },
   "src/blocks/AccessBlock.tsx": {
-    "A space to work with your team.": "Un espacio para trabajar con tu equipo.",
     "Back to sign-in": "Volver al acceso",
     "Check your email": "Revisa tu correo",
     "Confirm new password": "Confirmar nueva contraseña",
@@ -670,7 +670,12 @@
       "",
       " abre su propia ventana de acceso en tu app."
     ],
-    "you@company.com": "tu@empresa.com"
+    "you@company.com": "tu@empresa.com",
+    "Enter the email of your account. We send a 6-digit code to reset the password.": "Escribe el correo de tu cuenta. Te enviamos un código de 6 dígitos para cambiar la contraseña.",
+    "Use at least 8 characters. You sign in with it next.": "Usa al menos 8 caracteres. Entras con ella a continuación.",
+    "Your name, your email and a password of at least 8 characters.": "Tu nombre, tu correo y una contraseña de al menos 8 caracteres.",
+    "Your space is open.": "Tu espacio está abierto.",
+    "Sign in with the email and password of your account.": "Entra con el correo y la contraseña de tu cuenta."
   },
   "src/blocks/AccessPage.tsx": {
     "Good ideas start with space.": "Las buenas ideas empiezan con espacio.",
@@ -2215,15 +2220,9 @@
     "Tracks": "Canciones",
     "Turn shuffle off": "Desactivar aleatorio",
     "Turn shuffle on": "Activar aleatorio",
-    "Unlike": "Quitar me gusta",
     "Windy afternoon": "Tarde de viento",
-    "`\u0001 \u0001, by \u0001": [
-      "",
-      " ",
-      ", de ",
-      ""
-    ],
-    "tracks ·": "canciones ·"
+    "tracks ·": "canciones ·",
+    "`Like \u0001": ["Me gusta ", ""]
   },
   "src/blocks/PrioritiesBlock.tsx": {
     "`\u0001 \u0001 over the quarter. Take an idea out to fit in 12.": [
@@ -7088,7 +7087,6 @@
       " km esta semana."
     ],
     "Start another run": "Empezar otra carrera",
-    "Finish after the first kilometer": "Termina después del primer kilómetro",
     "Finish run": "Terminar carrera",
     "Target pace": "Ritmo objetivo",
     "Last km in zone": "Último km en la franja",
@@ -7116,7 +7114,9 @@
     "`To go: \u0001 km": [
       "Faltan: ",
       " km"
-    ]
+    ],
+    "Run ended": "Carrera terminada",
+    "`Ended at \u0001, before the first kilometer, so it does not count toward the week.": ["Terminada en ", ", antes del primer kilómetro, así que no cuenta para la semana."]
   },
   "src/blocks/ActivityBlock.tsx": {
     "You": "Tú",
@@ -7719,14 +7719,9 @@
       "",
       " vasos"
     ],
-    "Monday, December 28": "Lunes, 28 de diciembre",
     "Your goals": "Tus metas",
     "of": "de",
     "reached today": "alcanzadas hoy",
-    "`Change the \u0001 goal": [
-      "Cambiar la meta de ",
-      ""
-    ],
     "Change goal": "Cambiar meta",
     "Goal reached": "Meta alcanzada",
     "Closest to done": "Más cerca de cerrar",
@@ -7773,7 +7768,9 @@
     ],
     "Goal": "Meta",
     "Steps each day": "Pasos de cada día",
-    "steps": "pasos"
+    "steps": "pasos",
+    "Wednesday, December 30": "Miércoles, 30 de diciembre",
+    "`Change goal: \u0001": ["Cambiar meta: ", ""]
   },
   "src/blocks/FeedBlock.tsx": {
     "You": "Tú",
@@ -7849,7 +7846,6 @@
   },
   "src/blocks/NotificationsBlock.tsx": {
     "liked your photo.": "indicó que le gusta tu foto.",
-    "Your photo: dry field under a white sky": "Tu foto: campo seco bajo un cielo blanco",
     "commented on your photo:": "comentó tu foto:",
     "Which beach is this?": "¿Qué playa es esta?",
     "started following you.": "comenzó a seguirte.",
@@ -7871,14 +7867,6 @@
     "Mentions": "Menciones",
     "My posts": "Mis publicaciones",
     "Unread": "No leída",
-    "`Following \u0001": [
-      "Siguiendo a ",
-      ""
-    ],
-    "`Follow \u0001 back": [
-      "Seguir también a ",
-      ""
-    ],
     "Following": "Siguiendo",
     "Follow back": "Seguir también",
     "Nothing here yet.": "Nada por aquí todavía.",
@@ -7888,7 +7876,14 @@
     "2 d": "2 d",
     "4 d": "4 d",
     "6 d": "6 d",
-    "2 w": "2 sem"
+    "2 w": "2 sem",
+    "Your photo: sea and rocks in black and white": "Tu foto: mar y rocas en blanco y negro",
+    "`Follow back: \u0001": ["Seguir también: ", ""],
+    "`Following: \u0001": ["Siguiendo: ", ""],
+    "1 notification marked as read.": "1 notificación marcada como leída.",
+    "`\u0001 notifications marked as read.": ["", " notificaciones marcadas como leídas."],
+    "`\u0001 ": ["", " "],
+    "`\u0001 \u0001": ["", " ", ""]
   },
   "src/blocks/CardBillBlock.tsx": {
     "Hide card details": "Ocultar datos de la tarjeta",

@@ -14,6 +14,9 @@
    the theme's inverse roles (surface, text and accent made for each other), never --primary: a theme
    whose primary is its ink would paint the main button in the panel's own color. */
 .panel {
+  --workout-panel: var(--inverse-surface);
+  --workout-on-panel: var(--inverse-on-surface);
+  --workout-accent: var(--inverse-primary);
   position: sticky;
   top: var(--space-6);
   display: grid;
@@ -23,8 +26,8 @@
   min-height: 640px;
   padding: var(--space-8);
   border-radius: var(--radius-xl);
-  background: var(--inverse-surface);
-  color: var(--inverse-on-surface);
+  background: var(--workout-panel);
+  color: var(--workout-on-panel);
 }
 .top {
   display: grid;
@@ -32,7 +35,7 @@
 }
 .eyebrow {
   margin: 0;
-  color: color-mix(in srgb, var(--inverse-on-surface) 70%, transparent);
+  color: color-mix(in srgb, var(--workout-on-panel) 70%, transparent);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
@@ -47,10 +50,10 @@
 .plan > span {
   height: 4px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--inverse-on-surface) 22%, transparent);
+  background: color-mix(in srgb, var(--workout-on-panel) 22%, transparent);
 }
 .plan > span[data-done] {
-  background: var(--inverse-primary);
+  background: var(--workout-accent);
 }
 .title {
   margin: 0;
@@ -69,14 +72,14 @@
 .hero > .timer {
   --timer-size: clamp(4.5rem, 15cqi, 8.5rem);
   justify-items: center;
-  color: var(--inverse-on-surface);
+  color: var(--workout-on-panel);
 }
 .panel {
   container-type: inline-size;
 }
 .state {
   margin: 0;
-  color: var(--inverse-primary);
+  color: var(--workout-accent);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
@@ -93,19 +96,19 @@
   gap: var(--space-1);
   min-width: 0;
   padding-inline: var(--space-4);
-  border-inline-start: 1px solid color-mix(in srgb, var(--inverse-on-surface) 22%, transparent);
+  border-inline-start: 1px solid color-mix(in srgb, var(--workout-on-panel) 22%, transparent);
   text-align: center;
 }
 .metrics > div:first-child {
   border-inline-start: 0;
 }
 .metrics dt {
-  color: color-mix(in srgb, var(--inverse-on-surface) 70%, transparent);
+  color: color-mix(in srgb, var(--workout-on-panel) 70%, transparent);
   font-size: var(--text-sm);
 }
 /* Slower than the average is not good news: it keeps the panel's quiet color instead of the accent. */
 .note[data-slower] {
-  color: color-mix(in srgb, var(--inverse-on-surface) 72%, transparent);
+  color: color-mix(in srgb, var(--workout-on-panel) 72%, transparent);
 }
 .metrics dd {
   margin: 0;
@@ -119,12 +122,12 @@
 }
 .unit {
   margin-inline-start: var(--space-1);
-  color: color-mix(in srgb, var(--inverse-on-surface) 70%, transparent);
+  color: color-mix(in srgb, var(--workout-on-panel) 70%, transparent);
   font-size: var(--text-sm);
 }
 .note {
   min-height: 1.4em;
-  color: var(--inverse-primary);
+  color: var(--workout-accent);
   font-size: var(--text-sm);
 }
 .controls {
@@ -139,17 +142,17 @@
   align-items: center;
   justify-items: center;
   gap: var(--space-2);
-  color: color-mix(in srgb, var(--inverse-on-surface) 80%, transparent);
+  color: color-mix(in srgb, var(--workout-on-panel) 80%, transparent);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
 }
 /* Round buttons sized for a thumb on the move: Pause is the largest thing on the panel after the time. */
 .round {
-  --icon-button-floating-background: color-mix(in srgb, var(--inverse-on-surface) 16%, transparent);
-  --icon-button-floating-background-hover: color-mix(in srgb, var(--inverse-on-surface) 26%, transparent);
+  --icon-button-floating-background: color-mix(in srgb, var(--workout-on-panel) 16%, transparent);
+  --icon-button-floating-background-hover: color-mix(in srgb, var(--workout-on-panel) 26%, transparent);
   --icon-button-floating-border: transparent;
   --icon-button-floating-shadow: none;
-  color: var(--inverse-on-surface);
+  color: var(--workout-on-panel);
 }
 .round,
 .main {
@@ -160,11 +163,11 @@
 .main {
   --icon-button-lg: 88px;
   --icon-button-icon-lg: 34px;
-  --button-primary-background: var(--inverse-primary);
-  --button-primary-background-hover: color-mix(in srgb, var(--inverse-primary) 86%, var(--inverse-on-surface));
-  --button-primary-background-active: color-mix(in srgb, var(--inverse-primary) 76%, var(--inverse-on-surface));
-  --button-primary-foreground: var(--inverse-surface);
-  --button-primary-foreground-active: var(--inverse-surface);
+  --button-primary-background: var(--workout-accent);
+  --button-primary-background-hover: color-mix(in srgb, var(--workout-accent) 86%, var(--workout-on-panel));
+  --button-primary-background-active: color-mix(in srgb, var(--workout-accent) 76%, var(--workout-on-panel));
+  --button-primary-foreground: var(--workout-panel);
+  --button-primary-foreground-active: var(--workout-panel);
 }
 .aside {
   position: relative;
@@ -290,4 +293,12 @@
        needed 290 px on a 320 px screen, which has 288. */
     --timer-size: clamp(4rem, 22cqi, 8.5rem);
   }
+}
+
+/* In dark mode the inverse roles turn light: the panel lit up like a lamp in a dark page and its labels
+   fell to 4.48:1. There it takes the theme's own raised surface, text and accent instead. */
+:global([data-theme="dark"]) .panel {
+  --workout-panel: var(--surface-2);
+  --workout-on-panel: var(--ink-1);
+  --workout-accent: var(--primary-ink);
 }

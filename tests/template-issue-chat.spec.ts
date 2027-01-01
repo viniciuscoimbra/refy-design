@@ -69,15 +69,21 @@ async function phoneProblems(frame: FrameLocator) {
 
 // ---------------------------------------------------------------- issue-01
 
+const ISSUE_NOW = new Date("2027-01-13T15:00:00Z");
+
 // interação: PropertyPicker
 test("issue-01: propriedades pelo menu e pelos atalhos, com o valor lido junto do nome", async ({ page }) => {
   test.setTimeout(90000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  // O relógio fica no "agora" do template (13/01/2027, o mesmo NOW do IssueBlock). Com o relógio real,
+  // o prazo de 15/01/2027 perdia o ano quando o runner virava para 2027, porque o PropertyPicker só
+  // escreve o ano de uma data de outro ano, e o teste reprovou na virada de 2026 para 2027.
+  await page.clock.setFixedTime(ISSUE_NOW);
   const { frame } = await openTemplate(page, "issue-01");
   await expect(frame.getByRole("heading", { level: 1, name: "Cart total lags after applying a coupon" })).toBeVisible();
   const group = frame.getByRole("group", { name: "Issue properties" });
-  await expect(group.getByRole("button")).toHaveText([/In progress/, /Alta/, /Bruno Lima/, /15 de jan\. de 2027/, /Bug, Mobile/]);
+  await expect(group.getByRole("button")).toHaveText([/In progress/, /Alta/, /Bruno Lima/, /15 de jan\.$/, /Bug, Mobile/]);
 
   // Clique abre o menu do estado; escolher fecha e o botão diz o valor novo.
   const status = group.getByRole("button", { name: "Status: In progress" });

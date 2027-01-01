@@ -4,6 +4,14 @@
 
 Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
+## [1.53.0] - 2027-01-01
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.
+
+### Corregido
+
+- Plantillas: recuperar la contraseña dice en cada paso qué hacer, acepta cualquier código de seis dígitos y deja ilegible la foto difuminada del fondo; el panel del entrenamiento mantiene el contraste en modo oscuro, deja terminar antes del primer kilómetro y dice que la carrera no cuenta; la página del proyecto responde qué falta, muestra la actividad reciente y deja sitio al panel de la conversación en el ordenador; la playlist lee cada fila por su propio texto y mantiene el título del reproductor en una línea; las metas de salud devuelven el foco a la meta después de cambiarla; las notificaciones abren cada aviso en un panel, dicen a quién va el botón de seguir y avisan cuando todas están leídas.
+
 ## [1.52.0] - 2026-12-31
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.

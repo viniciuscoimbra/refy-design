@@ -28,6 +28,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* The room is mood, not content: blurred, the book spines on the table no longer read as text. The
+     scale hides the soft edge the blur leaves. */
+  filter: blur(12px);
+  transform: scale(1.06);
 }
 .page[data-layout="centered"] > .form {
   position: relative;

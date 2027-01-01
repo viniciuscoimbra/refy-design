@@ -13,6 +13,8 @@
   align-items: start;
 }
 .chat { min-width: 0; }
+.shifted { margin-inline: 0 360px; }
+@media (max-width: 1279px) { .shifted .columns { grid-template-columns: minmax(0, 1fr); } }
 .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
 .date { color: var(--ink-1); font-size: var(--text-sm); font-weight: var(--weight-semi); white-space: nowrap; }
 .project {

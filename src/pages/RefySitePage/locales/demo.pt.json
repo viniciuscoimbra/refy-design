@@ -201,13 +201,14 @@
     "Jan 22": "22 de jan.",
     "Delivery on January 22. Two materials still in review.": "Entrega em 22 de janeiro. Dois materiais ainda em revisão.",
     "Clara Dias. She reviews it on January 19.": "Clara Dias. Ela revisa em 19 de janeiro.",
-    "Clara Dias. The review is set for Thursday.": "Clara Dias. A revisão está marcada para quinta.",
-    "Delivery is still on November 12. The deadline has not changed.": "A entrega continua para 12 de novembro. Nada mudou no prazo.",
-    "Delivery on November 12. Two materials still in review.": "Entrega em 12 de novembro. Dois materiais ainda em revisão.",
-    "Noted. I left the request on the Content guide and told Clara.": "Anotado. Deixei o pedido no Guia de conteúdo e avisei a Clara.",
-    "Nov 10": "10 nov.",
-    "Nov 12": "12 nov.",
-    "Nov 7": "7 nov."
+    "Recent activity": "Atividade recente",
+    "Visual references approved": "Referências visuais aprovadas",
+    "Content guide sent for review": "Guia de conteúdo enviado para revisão",
+    "12 items added to the Review checklist": "12 itens adicionados ao Checklist de revisão",
+    "Yesterday": "Ontem",
+    "Dec 28": "28 de dez.",
+    "Dec 27": "27 de dez.",
+    "Close conversation": "Fechar conversa"
   },
   "src/_demo/FoundationExamples.tsx": {
     "12 pages · updated today": "12 páginas · atualizado hoje",
@@ -619,7 +620,6 @@
     "Version": "Versão"
   },
   "src/blocks/AccessBlock.tsx": {
-    "A space to work with your team.": "Um espaço para trabalhar com sua equipe.",
     "Back to sign-in": "Voltar ao acesso",
     "Check your email": "Verifique seu e-mail",
     "Confirm new password": "Confirmar nova senha",
@@ -670,7 +670,12 @@
       "",
       " abre a própria janela de acesso no seu app."
     ],
-    "you@company.com": "voce@empresa.com"
+    "you@company.com": "voce@empresa.com",
+    "Enter the email of your account. We send a 6-digit code to reset the password.": "Digite o e-mail da sua conta. Enviamos um código de 6 dígitos para trocar a senha.",
+    "Use at least 8 characters. You sign in with it next.": "Use pelo menos 8 caracteres. Você entra com ela em seguida.",
+    "Your name, your email and a password of at least 8 characters.": "Seu nome, seu e-mail e uma senha de pelo menos 8 caracteres.",
+    "Your space is open.": "Seu espaço está aberto.",
+    "Sign in with the email and password of your account.": "Entre com o e-mail e a senha da sua conta."
   },
   "src/blocks/AccessPage.tsx": {
     "Good ideas start with space.": "Boas ideias começam com espaço.",
@@ -2215,15 +2220,9 @@
     "Tracks": "Faixas",
     "Turn shuffle off": "Desligar aleatório",
     "Turn shuffle on": "Ligar aleatório",
-    "Unlike": "Descurtir",
     "Windy afternoon": "Tarde de vento",
-    "`\u0001 \u0001, by \u0001": [
-      "",
-      " ",
-      ", de ",
-      ""
-    ],
-    "tracks ·": "faixas ·"
+    "tracks ·": "faixas ·",
+    "`Like \u0001": ["Curtir ", ""]
   },
   "src/blocks/PrioritiesBlock.tsx": {
     "`\u0001 \u0001 over the quarter. Take an idea out to fit in 12.": [
@@ -7088,7 +7087,6 @@
       " km nesta semana."
     ],
     "Start another run": "Começar outra corrida",
-    "Finish after the first kilometer": "Encerre depois do primeiro quilômetro",
     "Finish run": "Encerrar corrida",
     "Target pace": "Ritmo alvo",
     "Last km in zone": "Último km na faixa",
@@ -7116,7 +7114,9 @@
     "`To go: \u0001 km": [
       "Falta: ",
       " km"
-    ]
+    ],
+    "Run ended": "Corrida encerrada",
+    "`Ended at \u0001, before the first kilometer, so it does not count toward the week.": ["Encerrada em ", ", antes do primeiro quilômetro, então não conta na semana."]
   },
   "src/blocks/ActivityBlock.tsx": {
     "You": "Você",
@@ -7719,14 +7719,9 @@
       "",
       " copos"
     ],
-    "Monday, December 28": "Segunda-feira, 28 de dezembro",
     "Your goals": "Suas metas",
     "of": "de",
     "reached today": "alcançadas hoje",
-    "`Change the \u0001 goal": [
-      "Mudar a meta de ",
-      ""
-    ],
     "Change goal": "Mudar meta",
     "Goal reached": "Meta alcançada",
     "Closest to done": "Mais perto de fechar",
@@ -7773,7 +7768,9 @@
     ],
     "Goal": "Meta",
     "Steps each day": "Passos de cada dia",
-    "steps": "passos"
+    "steps": "passos",
+    "Wednesday, December 30": "Quarta-feira, 30 de dezembro",
+    "`Change goal: \u0001": ["Mudar meta: ", ""]
   },
   "src/blocks/FeedBlock.tsx": {
     "You": "Você",
@@ -7849,7 +7846,6 @@
   },
   "src/blocks/NotificationsBlock.tsx": {
     "liked your photo.": "curtiu sua foto.",
-    "Your photo: dry field under a white sky": "Sua foto: campo seco sob um céu branco",
     "commented on your photo:": "comentou na sua foto:",
     "Which beach is this?": "Que praia é essa?",
     "started following you.": "começou a seguir você.",
@@ -7871,14 +7867,6 @@
     "Mentions": "Menções",
     "My posts": "Meus posts",
     "Unread": "Não lida",
-    "`Following \u0001": [
-      "Seguindo ",
-      ""
-    ],
-    "`Follow \u0001 back": [
-      "Seguir ",
-      " de volta"
-    ],
     "Following": "Seguindo",
     "Follow back": "Seguir de volta",
     "Nothing here yet.": "Nada por aqui ainda.",
@@ -7888,7 +7876,14 @@
     "2 d": "2 d",
     "4 d": "4 d",
     "6 d": "6 d",
-    "2 w": "2 sem"
+    "2 w": "2 sem",
+    "Your photo: sea and rocks in black and white": "Sua foto: mar e pedras em preto e branco",
+    "`Follow back: \u0001": ["Seguir de volta: ", ""],
+    "`Following: \u0001": ["Seguindo: ", ""],
+    "1 notification marked as read.": "1 notificação marcada como lida.",
+    "`\u0001 notifications marked as read.": ["", " notificações marcadas como lidas."],
+    "`\u0001 ": ["", " "],
+    "`\u0001 \u0001": ["", " ", ""]
   },
   "src/blocks/CardBillBlock.tsx": {
     "Hide card details": "Esconder dados do cartão",

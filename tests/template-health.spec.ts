@@ -106,7 +106,7 @@ test("health-goals-01: copo de água soma e chega à meta, meta trocada no contr
   await expect(water).toContainText("1 to go");
 
   const steps = frame.locator('[data-goal="steps"]');
-  await steps.getByRole("button", { name: "Change the steps goal" }).click();
+  await steps.getByRole("button", { name: "Change goal: Steps" }).click();
   const slider = steps.getByRole("slider", { name: "Steps goal" });
   await slider.focus();
   for (let press = 0; press < 4; press += 1) await slider.press("ArrowLeft");

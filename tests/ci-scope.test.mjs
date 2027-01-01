@@ -92,3 +92,10 @@ test('main e tag públicos: procura pelo SHA e só aceita run deste workflow', (
   assert.equal(candidateRun({ sha, repo: 'o/r', workflowPath: '.github/workflows/ci.yml', api }).id, 9);
   assert.equal(candidateRun({ sha, repo: 'o/r', workflowPath: '.github/workflows/ci.yml', api: path => (path.includes('head_sha') ? { workflow_runs: [] } : api(path)) }), null);
 });
+
+test('tag: volta e cartões do site pulados por condição contam como verdes (preparar da 1.52.0 rodou tudo por isso)', () => {
+  const site = [...mac, { name: 'volta do site', conclusion: 'skipped' }, { name: 'cartões do site', conclusion: 'skipped' }];
+  assert.equal(greenTwin(run, site), true);
+  assert.equal(greenTwin(run, [...mac, { name: 'volta do site', conclusion: 'failure' }]), false);
+  assert.equal(greenTwin(run, [...mac, { name: 'outro job', conclusion: 'skipped' }]), false, 'pulado sem gêmeo e fora da lista continua não valendo');
+});

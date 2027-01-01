@@ -229,7 +229,7 @@ test("playlist-01: reordenar pelo teclado muda a ordem de reprodução e a faixa
   await expect(frame.getByRole("list", { name: "Tracks" })).toBeVisible();
   expect(await trackOrder(frame)).toEqual(["Low tide", "Open window", "City lights", "Little by little", "Windy afternoon", "End of the workday"]);
   // Toca a 2ª faixa e pausa (o relógio não anda durante o teste).
-  await frame.getByRole("button", { name: "Play Open window, by The Backyards" }).click();
+  await frame.getByRole("button", { name: /^Play \d+ Open window/ }).click();
   await frame.getByRole("region", { name: "Now playing" }).getByRole("button", { name: "Pause" }).click();
 
   const handle = frame.getByRole("button", { name: "Reordenar Open window" });
@@ -285,9 +285,9 @@ test("playlist-01: arrastar uma faixa pela alça muda a ordem e mantém curtir e
   // A faixa atual (Low tide) continua destacada, agora na 3ª linha.
   await expect(frame.locator("[data-sortable-item]").nth(2).locator("[data-current]")).toHaveCount(1);
   await frame.getByRole("button", { name: "Like Low tide" }).click();
-  await expect(frame.getByRole("button", { name: "Unlike Low tide" })).toHaveAttribute("aria-pressed", "true");
+  await expect(frame.getByRole("button", { name: "Like Low tide" })).toHaveAttribute("aria-pressed", "true");
   await expect(frame.getByRole("region", { name: "Now playing" }).getByText("Liked")).toBeVisible();
-  await frame.getByRole("button", { name: "Play City lights, by Noa" }).click();
+  await frame.getByRole("button", { name: /^Play \d+ City lights/ }).click();
   await expect(frame.getByRole("region", { name: "Now playing" })).toContainText("City lights");
   await expect(frame.locator("[data-sortable-item]").nth(1).locator("[data-current]")).toHaveCount(1);
 });

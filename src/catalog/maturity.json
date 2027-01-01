@@ -532,8 +532,8 @@
         "tests/curated-richtext-slash.spec.ts:51",
         "tests/curated-richtext-slash.spec.ts:94",
         "tests/template-document-bank.spec.ts:101",
-        "tests/template-issue-chat.spec.ts:112",
-        "tests/template-issue-chat.spec.ts:190"
+        "tests/template-issue-chat.spec.ts:118",
+        "tests/template-issue-chat.spec.ts:196"
       ]
     },
     "FilterBar": {
@@ -576,7 +576,7 @@
         "tests/curated-comments-emoji.spec.ts:236",
         "tests/template-discussion-playlist.spec.ts:108",
         "tests/template-discussion-playlist.spec.ts:138",
-        "tests/template-issue-chat.spec.ts:112",
+        "tests/template-issue-chat.spec.ts:118",
         "tests/template-social.spec.ts:22"
       ]
     },
@@ -661,7 +661,7 @@
         "tests/curated-grid-property.spec.ts:264",
         "tests/curated-grid-property.spec.ts:305",
         "tests/curated-grid-property.spec.ts:371",
-        "tests/template-issue-chat.spec.ts:73"
+        "tests/template-issue-chat.spec.ts:75"
       ]
     },
     "DeliveryTracker": {
@@ -994,7 +994,7 @@
         "tests/curated-ticket.spec.ts:22",
         "tests/template-challenge.spec.ts:21",
         "tests/template-delivery.spec.ts:62",
-        "tests/template-issue-chat.spec.ts:157",
+        "tests/template-issue-chat.spec.ts:163",
         "tests/template-travel.spec.ts:61"
       ]
     },
@@ -1655,16 +1655,16 @@
       "state": "estavel",
       "since": "1.20.0",
       "evidence": [
-        "tests/template-issue-chat.spec.ts:157",
-        "tests/template-issue-chat.spec.ts:190",
-        "tests/template-issue-chat.spec.ts:215"
+        "tests/template-issue-chat.spec.ts:163",
+        "tests/template-issue-chat.spec.ts:196",
+        "tests/template-issue-chat.spec.ts:221"
       ]
     },
     "MessageScroller": {
       "state": "estavel",
       "since": "1.20.0",
       "evidence": [
-        "tests/template-issue-chat.spec.ts:157"
+        "tests/template-issue-chat.spec.ts:163"
       ]
     },
     "NavigationMenu": {

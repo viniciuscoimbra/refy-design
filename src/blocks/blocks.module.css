@@ -177,3 +177,8 @@
   color: var(--ink-3);
   font-size: var(--text-xs);
 }
+/* Live region of the access form: always on the page so the message is announced, and while empty it
+   takes back the grid gap it would add. */
+.status:empty {
+  margin-block-start: calc(-1 * var(--space-4));
+}

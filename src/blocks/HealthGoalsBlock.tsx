@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Card, IconButton, ProgressBar, Slider, useLocale } from "../index";
 import styles from "./HealthGoalsBlock.module.css";
 
@@ -7,7 +7,7 @@ import styles from "./HealthGoalsBlock.module.css";
 // minutes, each against its goal; water counted with a tap; any goal changed in place with a slider;
 // and the steps of the week in bars with the goal line, plus the streak. The goal closest to done
 // leads, larger, because it is the one a short effort closes today; the others stay compact. Made-up data; a real app
-// reads steps and sleep from the phone's health store. The screen is frozen on Monday, December 28.
+// reads steps and sleep from the phone's health store. The screen is frozen on Wednesday, December 30.
 
 type GoalId = "steps" | "water" | "sleep" | "active";
 
@@ -29,14 +29,14 @@ const START: Goal[] = [
   { id: "active", title: "Active minutes", done: 34, goal: 30, min: 10, max: 90, step: 5 },
 ];
 
-// Steps from Tuesday to Sunday; Monday is today and comes from the goal above.
+// Steps from Thursday to Tuesday; Wednesday is today and comes from the goal above.
 const WEEK = [
-  { day: "Tue", steps: 8420 },
-  { day: "Wed", steps: 9105 },
-  { day: "Thu", steps: 5230 },
-  { day: "Fri", steps: 8890 },
-  { day: "Sat", steps: 10240 },
-  { day: "Sun", steps: 8015 },
+  { day: "Thu", steps: 8420 },
+  { day: "Fri", steps: 9105 },
+  { day: "Sat", steps: 5230 },
+  { day: "Sun", steps: 8890 },
+  { day: "Mon", steps: 10240 },
+  { day: "Tue", steps: 8015 },
 ];
 
 const MINUS = "M5 12h14";
@@ -53,6 +53,22 @@ export function HealthGoalsBlock() {
   const [editing, setEditing] = useState<GoalId | null>(null);
   const [draft, setDraft] = useState(0);
   const [notice, setNotice] = useState("");
+  // The button that opened the editor disappears while it is open, and the card can move after a save:
+  // focus goes to the slider on open and back to that card's button on close, wherever the card lands.
+  const root = useRef<HTMLDivElement>(null);
+  const [returnTo, setReturnTo] = useState<GoalId | null>(null);
+  useEffect(() => {
+    const card = (id: GoalId) => root.current?.querySelector<HTMLElement>(`[data-goal="${id}"]`);
+    if (editing) card(editing)?.querySelector<HTMLElement>('[role="slider"], input')?.focus();
+    else if (returnTo) {
+      card(returnTo)?.querySelector<HTMLElement>("[data-change-goal]")?.focus();
+      setReturnTo(null);
+    }
+  }, [editing, returnTo]);
+  const close = (id: GoalId) => {
+    setReturnTo(id);
+    setEditing(null);
+  };
 
   const hours = (minutes: number) =>
     minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}`;
@@ -72,7 +88,7 @@ export function HealthGoalsBlock() {
   const open = goals.filter((goal) => goal.done < goal.goal);
   const lead = (open.length ? open : goals).reduce((best, goal) => (goal.done / goal.goal > best.done / best.goal ? goal : best));
   const ordered = [lead, ...goals.filter((goal) => goal !== lead)];
-  const week = [...WEEK, { day: "Mon", steps: steps.done }];
+  const week = [...WEEK, { day: "Wed", steps: steps.done }];
   const top = Math.max(steps.goal, ...week.map((day) => day.steps)) * 1.1;
   // Days in a row that reached the step goal, counting back from yesterday, plus today once it is reached.
   let streak = steps.done >= steps.goal ? 1 : 0;
@@ -82,9 +98,9 @@ export function HealthGoalsBlock() {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} ref={root}>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>Monday, December 28</p>
+        <p className={styles.eyebrow}>Wednesday, December 30</p>
         <h1 className={styles.title}>Your goals</h1>
         <p className={styles.lead}>
           {goals.filter((goal) => goal.done >= goal.goal).length} of {goals.length} reached today
@@ -110,7 +126,8 @@ export function HealthGoalsBlock() {
                         setEditing(goal.id);
                         setDraft(goal.goal);
                       }}
-                      aria-label={`Change the ${goal.title.toLowerCase()} goal`}
+                      aria-label={`Change goal: ${goal.title}`}
+                      data-change-goal=""
                     >
                       Change goal
                     </Button>
@@ -171,7 +188,7 @@ export function HealthGoalsBlock() {
                       showValue
                     />
                     <div className={styles.editActions}>
-                      <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>
+                      <Button size="sm" variant="ghost" onClick={() => close(goal.id)}>
                         Cancel
                       </Button>
                       <Button
@@ -179,7 +196,7 @@ export function HealthGoalsBlock() {
                         variant="primary"
                         onClick={() => {
                           update(goal.id, { goal: draft });
-                          setEditing(null);
+                          close(goal.id);
                           setNotice(`New ${goal.title.toLowerCase()} goal: ${amount(goal, draft)}`);
                         }}
                       >

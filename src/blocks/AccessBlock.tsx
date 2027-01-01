@@ -90,9 +90,18 @@ export function AccessBlock({
           {headings[step]}
         </h1>
         <p className={styles.meta}>
+          {/* Each step says what to do here; a slogan under every title told the anxious person nothing. */}
           {step === "otp"
             ? `We sent a 6-digit code to ${email || "you@company.com"}.`
-            : "A space to work with your team."}
+            : step === "recover"
+              ? "Enter the email of your account. We send a 6-digit code to reset the password."
+              : step === "reset"
+                ? "Use at least 8 characters. You sign in with it next."
+                : step === "signup"
+                  ? "Your name, your email and a password of at least 8 characters."
+                  : step === "success"
+                    ? "Your space is open."
+                    : "Sign in with the email and password of your account."}
         </p>
       </header>
       {step === "success" ? (
@@ -121,7 +130,9 @@ export function AccessBlock({
               return;
             }
             if (step === "otp") {
-              if (code !== "123456") {
+              // Any 6 digits pass in the template, so whoever tries it reaches the next step; 000000
+              // shows the error a wrong code gets.
+              if (!/^\d{6}$/.test(code) || code === "000000") {
                 setError("This code does not match the one we sent.");
                 return;
               }
@@ -225,6 +236,8 @@ export function AccessBlock({
                     ? "Save new password"
                     : "Create account"}
           </Button>
+          {/* The result of a step is announced: the region is on the page before the message arrives. */}
+          <div role="status" className={styles.status}>
           {message && (
             <Callout
               title={
@@ -238,6 +251,7 @@ export function AccessBlock({
               {message}
             </Callout>
           )}
+          </div>
           {step === "recover" && message && (
             <Button type="button" onClick={() => changeStep("otp")}>
               Enter the code

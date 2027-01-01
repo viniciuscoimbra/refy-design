@@ -114,3 +114,35 @@
     padding: var(--space-4) var(--page-margin-phone, var(--space-4)) var(--space-8);
   }
 }
+/* The line's text is the button that opens the notification; it reads as the line, not as a control. */
+.open {
+  all: unset;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.open:hover {
+  text-decoration: underline;
+}
+.open:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary));
+  outline-offset: 2px;
+}
+.detail {
+  display: grid;
+  gap: var(--space-3);
+}
+.detailPhoto {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+.detailText {
+  margin: 0;
+  color: var(--ink-1);
+}
+.detailAge {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}

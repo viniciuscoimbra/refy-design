@@ -4,6 +4,14 @@
 
 All notable changes to refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.53.0] - 2027-01-01
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
+
+### Fixed
+
+- Templates: password recovery says on each step what to do, accepts any six-digit code and keeps the blurred photo behind it unreadable; the workout panel keeps its contrast in dark mode, lets a run end before the first kilometer and says that it does not count; the project page answers what is left, shows recent activity and moves over for the conversation panel on a computer; the playlist reads each row by its own text and keeps the player title on one line; health goals return the focus to the goal after changing it; notifications open each notice in a panel, say who a follow button is for and announce when all are read.
+
 ## [1.52.0] - 2026-12-31
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.

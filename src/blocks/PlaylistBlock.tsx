@@ -110,7 +110,9 @@ export function PlaylistBlock() {
             const active = item.id === currentId;
             return (
               <div className={active ? styles.trackActive : styles.track} data-current={active || undefined}>
-                <button type="button" className={styles.trackMain} onClick={() => play(item.id)} aria-label={`${active && playing ? "Pause" : "Play"} ${item.title}, by ${item.artist}`}>
+                {/* The row's own text names it (number, title, artist, album, length); the hidden verb says what Enter does. */}
+                <button type="button" className={styles.trackMain} onClick={() => play(item.id)}>
+                  <span className={styles.srOnly}>{active && playing ? "Pause" : "Play"}</span>
                   <span className={styles.trackNumber}>{active && playing ? pauseIcon : index + 1}</span>
                   <img className={styles.thumb} src={item.cover} alt="" />
                   <span className={styles.trackText}>
@@ -120,7 +122,7 @@ export function PlaylistBlock() {
                   <span className={styles.album}>{item.album}</span>
                   <span className={styles.duration}>{clock(item.seconds)}</span>
                 </button>
-                <IconButton aria-label={`${liked.includes(item.id) ? "Unlike" : "Like"} ${item.title}`} aria-pressed={liked.includes(item.id)} icon={liked.includes(item.id) ? icon("M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", true) : heartIcon} onClick={() => toggleLike(item.id)} />
+                <IconButton aria-label={`Like ${item.title}`} aria-pressed={liked.includes(item.id)} icon={liked.includes(item.id) ? icon("M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", true) : heartIcon} onClick={() => toggleLike(item.id)} />
               </div>
             );
           }}
@@ -134,7 +136,9 @@ export function PlaylistBlock() {
             <strong>{track.title}</strong>
             <span>{track.artist}</span>
           </span>
-          {liked.includes(track.id) && <Badge tone="success">Liked</Badge>}
+          {/* On a phone the word gives its room to the title: a filled heart says the same, the word stays for the reader. */}
+          {liked.includes(track.id) && <Badge className={styles.likedBadge} tone="success">Liked</Badge>}
+          {liked.includes(track.id) && <span className={styles.likedIcon} aria-hidden="true">{icon("M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", true)}</span>}
         </div>
         <div className={styles.controls}>
           <div className={styles.buttons}>
