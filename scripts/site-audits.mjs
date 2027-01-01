@@ -1,5 +1,5 @@
 // Mede de novo cada site de site/audits/ com a árvore atual e regrava o relatório. Rodar no
-// fechamento da versão, depois do bump: o relatório diz com qual versão do refy foi medido, e o
+// fechamento da versão, depois do bump: o relatório diz com qual versão do Refy foi medido, e o
 // comando de refazer que ele traz só funciona com uma versão publicada que já tem `refy audit`.
 // Precisa de rede; a nuvem não alcança todos os sites, então roda no computador de quem publica.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";

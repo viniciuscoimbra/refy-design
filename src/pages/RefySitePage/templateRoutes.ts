@@ -47,4 +47,4 @@ export function industryPath(locale: SlugLocale, slug: string): string {
 
 // Título da página de cada indústria: a aba do navegador e o build (site-seo.mjs).
 export const industryTitle = (locale: SlugLocale, name: string) =>
-  ({ pt: `Templates de ${name} em React · refy`, en: `${name} templates in React · refy`, es: `Plantillas de ${name} en React · refy` })[locale];
+  ({ pt: `Templates de ${name} em React · Refy`, en: `${name} templates in React · Refy`, es: `Plantillas de ${name} en React · Refy` })[locale];

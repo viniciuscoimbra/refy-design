@@ -511,6 +511,30 @@
       "es": "Plantilla de anuncio de inmueble en React: fotos, área, cuartos, cochera y mascotas, costo del mes detallado con el total, descripción y agendar visita."
     }
   },
+  "compare-homes-01": {
+    "term": { "pt": "comparar imóveis", "en": "compare homes", "es": "comparar inmuebles" },
+    "description": {
+      "pt": "Template para comparar imóveis em React: apartamentos lado a lado, custo do mês somado, valor por m², área, vagas e prédio, com o melhor de cada linha.",
+      "en": "React template to compare rental homes side by side: the monthly cost added up, cost per m², size, parking and building, with the best of each row marked.",
+      "es": "Plantilla para comparar inmuebles en React: departamentos lado a lado, costo del mes sumado, valor por m², área, garaje y edificio, con lo mejor de cada fila."
+    }
+  },
+  "rent-offer-01": {
+    "term": { "pt": "proposta de aluguel", "en": "rental offer", "es": "oferta de alquiler" },
+    "description": {
+      "pt": "Template de proposta de aluguel em React: quem vai morar, o aluguel proposto com o total do mês, a data de mudança, o que pedir no imóvel e um recado.",
+      "en": "React rental offer template: who will live there, the proposed rent with the month's total, the move-in date, what to ask in the apartment and a note.",
+      "es": "Plantilla de oferta de alquiler en React: quién va a vivir, el alquiler propuesto con el total del mes, la fecha de mudanza, lo que pedir y una nota."
+    }
+  },
+  "offer-review-01": {
+    "term": { "pt": "propostas de aluguel", "en": "rental offers", "es": "ofertas de alquiler" },
+    "description": {
+      "pt": "Template de propostas de aluguel recebidas em React: quem vai morar, o valor oferecido contra o pedido, e aceitar, pedir outro valor ou recusar.",
+      "en": "React template for rental offers received: who will live there, the rent offered against the asking rent, and accept, counter or decline.",
+      "es": "Plantilla de ofertas de alquiler recibidas en React: quién va a vivir, el valor ofrecido frente al pedido, y aceptar, contraofertar o rechazar."
+    }
+  },
   "mortgage-01": {
     "term": { "pt": "simulador de financiamento", "en": "mortgage calculator", "es": "simulador de hipoteca" },
     "description": {

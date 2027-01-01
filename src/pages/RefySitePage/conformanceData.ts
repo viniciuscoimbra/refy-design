@@ -1,4 +1,4 @@
-// Dados das páginas de auditoria e de quem usa o refy. Os relatórios ficam em site/audits/<id>.json,
+// Dados das páginas de auditoria e de quem usa o Refy. Os relatórios ficam em site/audits/<id>.json,
 // medidos pelo projeto com `refy audit <url>`; o build gera deles o selo (scripts/site-seo.mjs).
 import showcase from "../../../site/showcase.json";
 import criteria from "../../../tools/refy-agent/audit-criteria.json";

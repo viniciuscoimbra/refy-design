@@ -1,6 +1,6 @@
 /* 1200×630 é o tamanho que WhatsApp, LinkedIn, X e Slack mostram sem cortar. No celular o cartão
    aparece com ~500 px: por isso a letra parte de 22 px. O WhatsApp corta a miniatura num quadrado
-   central (x de 285 a 915): a tela começa em 500 e o selo do refy fica dentro dessa faixa. */
+   central (x de 285 a 915): a tela começa em 500 e o selo do Refy fica dentro dessa faixa. */
 .card {
   position: relative;
   width: 1200px;
@@ -17,7 +17,7 @@
   padding: 48px 32px 44px 60px;
   min-width: 0;
 }
-/* O logo é a assinatura do refy, não do tema: as cores do refy-site.json em qualquer cartão. */
+/* O logo é a assinatura do Refy, não do tema: as cores do refy-site.json em qualquer cartão. */
 .logo { --brand-mark: #087f5b; display: block; }
 [data-theme="dark"] .logo, [data-theme="dark"] .seal { --brand-mark: #4edea3; }
 /* O título começa sempre na mesma altura, com ou sem selo e frase. */

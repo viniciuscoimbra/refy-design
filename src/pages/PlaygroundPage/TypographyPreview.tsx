@@ -109,7 +109,7 @@ export function TypographyPreview({
         >
           {tr("Combinar fontes · Google Fonts ↗")}</a>
         <small>
-          {tr("Curadoria refy: combinações por contraste e superfamília. Fontes locais, sem consulta externa ao aplicar.")}</small>
+          {tr("Curadoria Refy: combinações por contraste e superfamília. Fontes locais, sem consulta externa ao aplicar.")}</small>
       </aside>
       <div className={catalog.mobileNavigation}>
         <Select
@@ -255,7 +255,7 @@ export function TypographyPreview({
                   }}
                 >
                   {label === "Código"
-                    ? 'const refy = { tema: "seu produto" };'
+                    ? 'const Refy = { tema: "seu produto" };'
                     : sample}
                 </p>
               </div>

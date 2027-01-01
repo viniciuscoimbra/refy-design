@@ -113,14 +113,14 @@
         "es": "Inmobiliaria"
       },
       "description": {
-        "pt": "Templates de imobiliária em React: busca no mapa por bairro, anúncio com custo do mês, agendar visita, roteiro, simulador de financiamento e contrato.",
-        "en": "Real estate templates in React: map search by neighborhood, a listing with the monthly cost, visit booking, a visit route, a mortgage simulator and a lease.",
-        "es": "Plantillas inmobiliarias en React: búsqueda por barrio en el mapa, anuncio con costo mensual, agendar visita, ruta, simulador de hipoteca y contrato."
+        "pt": "Templates de imobiliária em React: busca no mapa, anúncio com custo do mês, comparar imóveis, visita, proposta de aluguel, financiamento e contrato.",
+        "en": "Real estate templates in React: map search, a listing with the monthly cost, comparing homes, visits, rental offers, a mortgage simulator and the lease.",
+        "es": "Plantillas inmobiliarias en React: búsqueda en el mapa, anuncio con costo mensual, comparar inmuebles, visitas, ofertas de alquiler, hipoteca y contrato."
       },
       "summary": {
-        "pt": "Busca no mapa, anúncio, visita agendada, simulação de financiamento e contrato.",
-        "en": "Map search, a listing, visit booking, a mortgage simulator and the lease.",
-        "es": "Búsqueda en el mapa, anuncio, visita agendada, simulador de hipoteca y contrato."
+        "pt": "Busca no mapa, anúncio, comparação, visita, proposta de aluguel, financiamento e contrato.",
+        "en": "Map search, a listing, comparison, visit, rental offer, mortgage and the lease.",
+        "es": "Búsqueda en el mapa, anuncio, comparación, visita, oferta, hipoteca y contrato."
       },
       "cover": "listing-01"
     },
@@ -418,6 +418,9 @@
     "menu-item-01": "delivery-e-restaurantes",
     "modules-01": "educacao",
     "mortgage-01": "imoveis",
+    "compare-homes-01": "imoveis",
+    "rent-offer-01": "imoveis",
+    "offer-review-01": "imoveis",
     "notifications-01": "social",
     "order-01": "e-commerce",
     "order-rating-01": "delivery-e-restaurantes",

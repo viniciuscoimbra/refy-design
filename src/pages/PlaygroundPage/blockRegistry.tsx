@@ -144,6 +144,12 @@ import listing from "../../blocks/ListingBlock.tsx?raw";
 import listingCSS from "../../blocks/ListingBlock.module.css?raw";
 import mortgage from "../../blocks/MortgageBlock.tsx?raw";
 import mortgageCSS from "../../blocks/MortgageBlock.module.css?raw";
+import compareHomes from "../../blocks/CompareHomesBlock.tsx?raw";
+import compareHomesCSS from "../../blocks/CompareHomesBlock.module.css?raw";
+import rentOffer from "../../blocks/RentOfferBlock.tsx?raw";
+import rentOfferCSS from "../../blocks/RentOfferBlock.module.css?raw";
+import offerReview from "../../blocks/OfferReviewBlock.tsx?raw";
+import offerReviewCSS from "../../blocks/OfferReviewBlock.module.css?raw";
 import challenge from "../../blocks/ChallengeBlock.tsx?raw";
 import challengeCSS from "../../blocks/ChallengeBlock.module.css?raw";
 import workout from "../../blocks/WorkoutBlock.tsx?raw";
@@ -1022,6 +1028,33 @@ export const blockRegistry = [
       tr("Simular um financiamento: preço, entrada, prazo e juros, com as parcelas e o saldo ano a ano."),
     composition: "NumberInput · Slider · Segmented · Stat · LineChart · Callout · Card · PageHeader",
     ...recipe("MortgageBlock", {}, { "MortgageBlock.tsx": mortgage, "MortgageBlock.module.css": mortgageCSS }),
+  },
+  {
+    id: "compare-homes-01",
+    title: tr("Comparar imóveis"),
+    category: "discovery",
+    description:
+      tr("Comparar imóveis salvos lado a lado: custo do mês, área, vagas e prédio, com o melhor de cada linha marcado."),
+    composition: "PageHeader · Switch · IconButton · Callout · Button",
+    ...recipe("CompareHomesBlock", {}, { "CompareHomesBlock.tsx": compareHomes, "CompareHomesBlock.module.css": compareHomesCSS }),
+  },
+  {
+    id: "rent-offer-01",
+    title: tr("Proposta de aluguel"),
+    category: "discovery",
+    description:
+      tr("Fazer uma proposta de aluguel: quem vai morar, o valor proposto, a data de mudança e o que mudar no imóvel."),
+    composition: "PageHeader · Segmented · NumberInput · Input · Switch · Checkbox · Textarea · KeyValueList · Card · StickyFooter · Callout · Badge · Button",
+    ...recipe("RentOfferBlock", {}, { "RentOfferBlock.tsx": rentOffer, "RentOfferBlock.module.css": rentOfferCSS }),
+  },
+  {
+    id: "offer-review-01",
+    title: tr("Propostas de aluguel recebidas"),
+    category: "discovery",
+    description:
+      tr("Responder às propostas de aluguel de um imóvel: aceitar, pedir outro valor ou recusar com o motivo."),
+    composition: "ChoiceCard · Avatar · Badge · KeyValueList · Quote · Drawer · NumberInput · Checkbox · Textarea · Callout · PageHeader · Button",
+    ...recipe("OfferReviewBlock", {}, { "OfferReviewBlock.tsx": offerReview, "OfferReviewBlock.module.css": offerReviewCSS }),
   },
   {
     id: "workout-01",

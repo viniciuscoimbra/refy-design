@@ -46,7 +46,7 @@ import { describeFamily as describe } from "./familyDescriptions";
 export const faqFor = (tr: (text: string) => string) => [
   {
     id: "what",
-    title: tr("O que é o refy?"),
+    title: tr("O que é o Refy?"),
     content: (
       <p>{tr("Um design system de componentes prontos. Você combina os que existem pra criar os seus, troca o tema mudando só o arquivo de tokens, e os agentes de IA leem as regras e os exemplos de cada componente antes de montar a tela. Web responsiva e pacote nativo para apps.")}</p>
     ),
@@ -63,8 +63,8 @@ export const faqFor = (tr: (text: string) => string) => [
     title: tr("Posso usar em projetos comerciais?"),
     content: (
       <>
-        <p>{tr("Sim. A licença Apache 2.0 permite uso comercial. Mantenha a licença e o NOTICE junto do código, e não use o nome refy no seu produto.")}</p>
-        <p>{tr("A Apache 2.0 vale a partir da 1.9.4. Até a 1.9.3 o refy saiu sob a licença MIT, que continua valendo para essas versões.")}</p>
+        <p>{tr("Sim. A licença Apache 2.0 permite uso comercial. Mantenha a licença e o NOTICE junto do código, e não use o nome Refy no seu produto.")}</p>
+        <p>{tr("A Apache 2.0 vale a partir da 1.9.4. Até a 1.9.3 o Refy saiu sob a licença MIT, que continua valendo para essas versões.")}</p>
       </>
     ),
   },
@@ -440,7 +440,7 @@ export function AccordionPage({
             </section>
             <section id="install">
               <h2>{tr("Instalação")}</h2>
-              <div className={styles.installRow}><p>{tr("Adicione o pacote do refy ao seu projeto.")}</p>
+              <div className={styles.installRow}><p>{tr("Adicione o pacote do Refy ao seu projeto.")}</p>
               {navigate && <a href="#installation" onClick={event => { event.preventDefault(); navigate("docs"); }}>{tr("Ver guia de instalação →")}</a>}</div>
             </section>
             <section id="usage">
@@ -506,9 +506,9 @@ export function CollectionPage({ id, select, openCollection, openCharts, onCatal
 
 // A mesma frase da descrição do HTML estático (site-seo.mjs, collectionsDesc).
 const collectionsText: Record<"pt" | "en" | "es", (n: number) => string> = {
-  pt: (n) => `As ${n} coleções do refy: os componentes agrupados pelo tipo de produto que eles ajudam a montar.`,
-  en: (n) => `The ${n} refy collections: components grouped by the kind of product they help build.`,
-  es: (n) => `Las ${n} colecciones de refy: los componentes agrupados por el tipo de producto que ayudan a montar.`,
+  pt: (n) => `As ${n} coleções do Refy: os componentes agrupados pelo tipo de produto que eles ajudam a montar.`,
+  en: (n) => `The ${n} Refy collections: components grouped by the kind of product they help build.`,
+  es: (n) => `Las ${n} colecciones de Refy: los componentes agrupados por el tipo de producto que ayudan a montar.`,
 };
 
 /** /componentes/colecoes: as coleções, cada uma com o que reúne e quantas famílias tem. */

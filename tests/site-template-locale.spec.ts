@@ -83,6 +83,9 @@ for (const [path, expected] of [
   // Imóveis por indústria. Os dias da visita são fixos (11 a 15 de janeiro de 2027).
   ["templates/listing-01", ["Apartamento para alugar · Pinheiros", "Dois quartos com vista para as árvores", "Rua das Tílias, 214, São Paulo", "Total por mês", /R\$\s4\.000/, "Condomínio", "IPTU", "Seguro incêndio", "Agendar visita", "O apartamento", "No prédio", "Fotos do apartamento"]],
   ["templates/mortgage-01", ["Financiamento imobiliário", "Simule seu financiamento", "Preço do imóvel", "Entrada", "Prazo", "Juros ao ano", "Decrescentes", "Fixas", "Primeira parcela", /R\$\s5\.410/, "27% da sua renda", "Em 360 parcelas", "Saldo devedor por ano"]],
+  ["templates/compare-homes-01", ["Imóveis salvos · para alugar", "Compare lado a lado", "Só mostrar as diferenças", "Custo do mês", "Total por mês", /R\$\s3\.854/, "Menor", "Condomínio", "A pé até o metrô", "Mais perto", "Fazer proposta"]],
+  ["templates/rent-offer-01", ["Faça sua proposta", "Quem vai morar", "Casal ou família", "Pessoas, contando você", "Aluguel que você propõe", "Data de mudança", "O que você pede no imóvel", "Pintar as paredes", "Recado ao dono", "Seu total por mês", /R\$\s3\.800/, "Enviar proposta"]],
+  ["templates/offer-review-01", ["Propostas recebidas", "Marina Alves", "Arquiteta", "Aluguel oferecido", "Quem vai morar", "Casal, 2 pessoas", "Data de mudança", "Pedido no imóvel", "Aceitar", "Responder com outro valor", "Recusar"]],
   // Fitness por indústria. A corrida gravada e a semana são inventadas.
   ["templates/workout-01", ["5 km leve", "Distância", "Ritmo médio", "Último km", "Iniciar", "Ritmo alvo", "Parciais", "Aperte Volta a cada marco de quilômetro.", "Nesta semana", "Falta: 12 km"]],
   ["templates/activity-01", ["Longão de domingo", "Beira-rio e Morro do Parque", "Tempo em movimento", "1:02:12", "Ganho de altitude", "Altimetria", "Mais rápido", "Subida do Morro do Parque · 1,2 km", "Você ficou em 6º de 8 em 5:01.", "Quem você segue"]],

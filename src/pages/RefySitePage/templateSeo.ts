@@ -8,11 +8,11 @@ import type { SlugLocale } from "./templateSlugs";
 interface TemplateSeo { term: Record<SlugLocale, string>; description: Record<SlugLocale, string> }
 export const templateSeo: Record<string, TemplateSeo> = seo;
 
-/** "Feed de fotos | template de rede social em React · refy"; sem termo, só o nome e a palavra template. */
+/** "Feed de fotos | template de rede social em React · Refy"; sem termo, só o nome e a palavra template. */
 export function templateTitle(locale: SlugLocale, id: string, name: string): string {
   const term = templateSeo[id]?.term[locale];
-  if (!term) return { pt: `${name} | template em React · refy`, en: `${name} | React template · refy`, es: `${name} | plantilla en React · refy` }[locale];
-  return { pt: `${name} | template de ${term} em React · refy`, en: `${name} | React ${term} template · refy`, es: `${name} | plantilla de ${term} en React · refy` }[locale];
+  if (!term) return { pt: `${name} | template em React · Refy`, en: `${name} | React template · Refy`, es: `${name} | plantilla en React · Refy` }[locale];
+  return { pt: `${name} | template de ${term} em React · Refy`, en: `${name} | React ${term} template · Refy`, es: `${name} | plantilla de ${term} en React · Refy` }[locale];
 }
 
 /** Descrição de busca; sem entrada, a do registro (o seo-check reprova se passar de 160). */

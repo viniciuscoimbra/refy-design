@@ -1,5 +1,5 @@
 {
-  "$comment": "Sites públicos que creditam o refy. Entra site público com crédito visível ao refy; a nota vem de site/audits/<id>.json quando existe. Página: /docs/feito-com-refy.",
+  "$comment": "Sites públicos que creditam o Refy. Entra site público com crédito visível ao Refy; a nota vem de site/audits/<id>.json quando existe. Página: /docs/feito-com-refy.",
   "entries": [
     {
       "id": "refy-design",
@@ -26,9 +26,9 @@
         "es": "\"Design com refy.design\" en el pie de todas las páginas."
       },
       "description": {
-        "pt": "Selic, IPCA, dólar, juros de crédito por banco e preços de combustíveis, de fontes oficiais. Usa os tokens do refy e oito padrões: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion e Callout.",
-        "en": "Selic, IPCA, the dollar, credit rates by bank and fuel prices, from official sources. Uses the refy tokens and eight patterns: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion and Callout.",
-        "es": "Selic, IPCA, el dólar, tasas de crédito por banco y precios de combustibles, de fuentes oficiales. Usa los tokens de refy y ocho patrones: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion y Callout."
+        "pt": "Selic, IPCA, dólar, juros de crédito por banco e preços de combustíveis, de fontes oficiais. Usa os tokens do Refy e oito padrões: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion e Callout.",
+        "en": "Selic, IPCA, the dollar, credit rates by bank and fuel prices, from official sources. Uses the Refy tokens and eight patterns: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion and Callout.",
+        "es": "Selic, IPCA, el dólar, tasas de crédito por banco y precios de combustibles, de fuentes oficiales. Usa los tokens de Refy y ocho patrones: Citation, AudioPlayer, Table, Stat, KeyValueList, ComparisonTable, Accordion y Callout."
       }
     }
   ]

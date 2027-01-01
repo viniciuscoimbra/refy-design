@@ -171,77 +171,77 @@ const prefixLinks = (html, locale) => html.replace(/href="\/(?!\/)([^"]*)"/g, (a
 
 // Texto fixo das páginas estáticas que não vem de módulo do site.
 const W = {
-  pt: { mobileYes: "Também em @refy-design/mobile, com as mesmas props.", mobileNo: "Só web: ainda não existe em @refy-design/mobile.", start: "Início", components: "Componentes", templates: "Templates", themes: "Temas", ai: "Para IAs", collections: "Coleções", others: "Outras páginas", when: "Quando usar", avoid: "Quando evitar", keyboard: "Teclado", props: "Propriedades de", example: "Exemplo", charts: "Gráficos D3", typography: "Tipografia", nav: "Site", more: "Exemplos, propriedades e código no refy.", inCollection: "Componentes do refy nesta coleção.",
-    componentsDesc: (n) => `${n} famílias de componentes do refy, de átomos a organismos, com API, exemplos e código.`,
-    templatesDesc: (n) => `${n} telas inteiras prontas para uma finalidade, montadas só com componentes do refy.`,
-    chartsDesc: "Gráficos D3 do refy com eixos, legenda, tooltip, zoom e streaming, lidos do tema.",
-    themesDesc: "Temas prontos do refy, cada um na tela onde se mostra melhor. Cada tema é um arquivo que muda cor, fonte, cantos e sombra da interface inteira.",
-    createThemeDesc: "Editor de tema do refy: comece de uma cor, ajuste cor, fonte, forma, espaço e movimento e exporte um arquivo com claro e escuro.", createTheme: "Criar tema",
-    typographyDesc: "Escala tipográfica do tema refy aplicada a títulos, texto e código.",
-    aiDesc: "Catálogo, contratos e CLI que agentes de código consultam antes de montar uma tela com o refy.",
+  pt: { mobileYes: "Também em @refy-design/mobile, com as mesmas props.", mobileNo: "Só web: ainda não existe em @refy-design/mobile.", start: "Início", components: "Componentes", templates: "Templates", themes: "Temas", ai: "Para IAs", collections: "Coleções", others: "Outras páginas", when: "Quando usar", avoid: "Quando evitar", keyboard: "Teclado", props: "Propriedades de", example: "Exemplo", charts: "Gráficos D3", typography: "Tipografia", nav: "Site", more: "Exemplos, propriedades e código no Refy.", inCollection: "Componentes do Refy nesta coleção.",
+    componentsDesc: (n) => `${n} famílias de componentes do Refy, de átomos a organismos, com API, exemplos e código.`,
+    templatesDesc: (n) => `${n} telas inteiras prontas para uma finalidade, montadas só com componentes do Refy.`,
+    chartsDesc: "Gráficos D3 do Refy com eixos, legenda, tooltip, zoom e streaming, lidos do tema.",
+    themesDesc: "Temas prontos do Refy, cada um na tela onde se mostra melhor. Cada tema é um arquivo que muda cor, fonte, cantos e sombra da interface inteira.",
+    createThemeDesc: "Editor de tema do Refy: comece de uma cor, ajuste cor, fonte, forma, espaço e movimento e exporte um arquivo com claro e escuro.", createTheme: "Criar tema",
+    typographyDesc: "Escala tipográfica do tema Refy aplicada a títulos, texto e código.",
+    aiDesc: "Catálogo, contratos e CLI que agentes de código consultam antes de montar uma tela com o Refy.",
     mdNote: "Cada página tem uma versão em Markdown no mesmo endereço terminado em .md; o llms.txt lista as páginas por intenção.",
     playgroundDesc: "Escolha um componente, troque tema e propriedades e copie o código.",
-    docsDesc: "Instalação, fundamentos, padrões, guias por tarefa e referência do refy, na ordem da barra lateral.",
-    collectionsDesc: (n) => `As ${n} coleções do refy: os componentes agrupados pelo tipo de produto que eles ajudam a montar.`,
-    categories: "Categorias", categoriesDesc: "Templates React por indústria: social, mobilidade, saúde, finanças, imóveis, viagem, delivery, e-commerce, educação e SaaS, com o código aberto do refy.", categoriesIntro: (t, i) => `${t} telas em ${i} indústrias. Cada indústria tem a própria página, com todas as telas dela prontas para trocar o tema e copiar o código.`, screens: (n) => (n === 1 ? "1 tela" : `${n} telas`), otherIndustries: "Outras categorias", industryLabel: "Indústria", trail: "Trilha", related: (name) => `Mais telas de ${name}`, previous: "Anterior", next: "Próxima", fresh: "Novos", featured: "Categorias em destaque", usedIn: "Aparece nas telas", usedInText: "Templates que usam este componente, cada um com a tela inteira para mexer e copiar o código.", themeList: "Temas do refy", themeEditor: "O editor de temas, na mesma página, começa de um tema ou de uma cor e exporta o arquivo do tema.", brand: "Criar o tema da sua marca", file: "Tema por arquivo", allCategories: "Todas as categorias",
+    docsDesc: "Instalação, fundamentos, padrões, guias por tarefa e referência do Refy, na ordem da barra lateral.",
+    collectionsDesc: (n) => `As ${n} coleções do Refy: os componentes agrupados pelo tipo de produto que eles ajudam a montar.`,
+    categories: "Categorias", categoriesDesc: "Templates React por indústria: social, mobilidade, saúde, finanças, imóveis, viagem, delivery, e-commerce, educação e SaaS, com o código aberto do Refy.", categoriesIntro: (t, i) => `${t} telas em ${i} indústrias. Cada indústria tem a própria página, com todas as telas dela prontas para trocar o tema e copiar o código.`, screens: (n) => (n === 1 ? "1 tela" : `${n} telas`), otherIndustries: "Outras categorias", industryLabel: "Indústria", trail: "Trilha", related: (name) => `Mais telas de ${name}`, previous: "Anterior", next: "Próxima", fresh: "Novos", featured: "Categorias em destaque", usedIn: "Aparece nas telas", usedInText: "Templates que usam este componente, cada um com a tela inteira para mexer e copiar o código.", themeList: "Temas do Refy", themeEditor: "O editor de temas, na mesma página, começa de um tema ou de uma cor e exporta o arquivo do tema.", brand: "Criar o tema da sua marca", file: "Tema por arquivo", allCategories: "Todas as categorias",
     homeFacts: (c, b) => `Biblioteca React e TypeScript sob licença Apache 2.0, com ${c} famílias de componentes organizadas em átomos, moléculas e organismos, ${b} templates e pacote nativo para celular.`,
-    family: (label, level) => `${label}: componente do refy (${level}).`,
-    headline: (label) => `${label}, componente do refy`,
+    family: (label, level) => `${label}: componente do Refy (${level}).`,
+    headline: (label) => `${label}, componente do Refy`,
     notFound: "Página não encontrada", notFoundDesc: "Este endereço não existe no refy.design.", back: "Voltar ao início" },
-  en: { mobileYes: "Also in @refy-design/mobile, with the same props.", mobileNo: "Web only: not in @refy-design/mobile yet.", start: "Home", components: "Components", templates: "Templates", themes: "Themes", ai: "For AI", collections: "Collections", others: "Other pages", when: "When to use", avoid: "When to avoid", keyboard: "Keyboard", props: "Props of", example: "Example", charts: "D3 charts", typography: "Typography", nav: "Site", more: "Examples, props and code in refy.", inCollection: "refy components in this collection.",
-    componentsDesc: (n) => `${n} refy component families, from atoms to organisms, with API, examples and code.`,
-    templatesDesc: (n) => `${n} full screens ready for one purpose, built only with refy components.`,
+  en: { mobileYes: "Also in @refy-design/mobile, with the same props.", mobileNo: "Web only: not in @refy-design/mobile yet.", start: "Home", components: "Components", templates: "Templates", themes: "Themes", ai: "For AI", collections: "Collections", others: "Other pages", when: "When to use", avoid: "When to avoid", keyboard: "Keyboard", props: "Props of", example: "Example", charts: "D3 charts", typography: "Typography", nav: "Site", more: "Examples, props and code in Refy.", inCollection: "Refy components in this collection.",
+    componentsDesc: (n) => `${n} Refy component families, from atoms to organisms, with API, examples and code.`,
+    templatesDesc: (n) => `${n} full screens ready for one purpose, built only with Refy components.`,
     chartsDesc: "refy D3 charts with axes, legend, tooltip, zoom and streaming, read from the theme.",
-    themesDesc: "Ready-made refy themes, each on the screen where it looks its best. Each theme is one file that changes color, font, corners and shadow across the whole interface.",
-    createThemeDesc: "The refy theme editor: start from a color, adjust color, font, shape, spacing and motion, and export one file with light and dark.", createTheme: "Create a theme",
-    typographyDesc: "The refy theme type scale applied to headings, text and code.",
-    aiDesc: "Catalog, contracts and CLI that coding agents check before they build a screen with refy.",
+    themesDesc: "Ready-made Refy themes, each on the screen where it looks its best. Each theme is one file that changes color, font, corners and shadow across the whole interface.",
+    createThemeDesc: "The Refy theme editor: start from a color, adjust color, font, shape, spacing and motion, and export one file with light and dark.", createTheme: "Create a theme",
+    typographyDesc: "The Refy theme type scale applied to headings, text and code.",
+    aiDesc: "Catalog, contracts and CLI that coding agents check before they build a screen with Refy.",
     mdNote: "Every page has a Markdown version at the same address ending in .md; llms.txt lists the pages by intent.",
     playgroundDesc: "Pick a component, change theme and props, and copy the code.",
-    docsDesc: "Installation, foundations, patterns, task guides and reference for refy, in sidebar order.",
-    collectionsDesc: (n) => `The ${n} refy collections: components grouped by the kind of product they help build.`,
-    categories: "Categories", categoriesDesc: "React templates by industry: social, mobility, healthcare, finance, real estate, travel, food delivery, ecommerce, education and SaaS, with open refy code.", categoriesIntro: (t, i) => `${t} screens in ${i} industries. Each industry has its own page, with all of its screens ready to change the theme and copy the code.`, screens: (n) => (n === 1 ? "1 screen" : `${n} screens`), otherIndustries: "Other categories", industryLabel: "Industry", trail: "Breadcrumb", related: (name) => `More ${name} screens`, previous: "Previous", next: "Next", fresh: "New", featured: "Featured categories", usedIn: "Used in these screens", usedInText: "Templates that use this component, each one a whole screen to change and copy the code.", themeList: "refy themes", themeEditor: "The theme editor, on the same page, starts from a theme or a color and exports the theme file.", brand: "Create your brand theme", file: "Theme by file", allCategories: "All categories",
+    docsDesc: "Installation, foundations, patterns, task guides and reference for Refy, in sidebar order.",
+    collectionsDesc: (n) => `The ${n} Refy collections: components grouped by the kind of product they help build.`,
+    categories: "Categories", categoriesDesc: "React templates by industry: social, mobility, healthcare, finance, real estate, travel, food delivery, ecommerce, education and SaaS, with open Refy code.", categoriesIntro: (t, i) => `${t} screens in ${i} industries. Each industry has its own page, with all of its screens ready to change the theme and copy the code.`, screens: (n) => (n === 1 ? "1 screen" : `${n} screens`), otherIndustries: "Other categories", industryLabel: "Industry", trail: "Breadcrumb", related: (name) => `More ${name} screens`, previous: "Previous", next: "Next", fresh: "New", featured: "Featured categories", usedIn: "Used in these screens", usedInText: "Templates that use this component, each one a whole screen to change and copy the code.", themeList: "Refy themes", themeEditor: "The theme editor, on the same page, starts from a theme or a color and exports the theme file.", brand: "Create your brand theme", file: "Theme by file", allCategories: "All categories",
     homeFacts: (c, b) => `React and TypeScript library under the Apache 2.0 license, with ${c} component families organized as atoms, molecules and organisms, ${b} templates and a native package for mobile.`,
-    family: (label, level) => `${label}: refy component (${level}).`,
-    headline: (label) => `${label}, a refy component`,
+    family: (label, level) => `${label}: Refy component (${level}).`,
+    headline: (label) => `${label}, a Refy component`,
     notFound: "Page not found", notFoundDesc: "This address does not exist on refy.design.", back: "Back to home" },
-  es: { mobileYes: "También en @refy-design/mobile, con las mismas props.", mobileNo: "Solo web: todavía no existe en @refy-design/mobile.", start: "Inicio", components: "Componentes", templates: "Plantillas", themes: "Temas", ai: "Para IAs", collections: "Colecciones", others: "Otras páginas", when: "Cuándo usarlo", avoid: "Cuándo evitarlo", keyboard: "Teclado", props: "Propiedades de", example: "Ejemplo", charts: "Gráficos D3", typography: "Tipografía", nav: "Sitio", more: "Ejemplos, propiedades y código en refy.", inCollection: "Componentes de refy en esta colección.",
-    componentsDesc: (n) => `${n} familias de componentes de refy, de átomos a organismos, con API, ejemplos y código.`,
-    templatesDesc: (n) => `${n} pantallas completas listas para una finalidad, hechas solo con componentes de refy.`,
-    chartsDesc: "Gráficos D3 de refy con ejes, leyenda, tooltip, zoom y streaming, leídos del tema.",
-    themesDesc: "Temas listos de refy, cada uno en la pantalla donde mejor se ve. Cada tema es un archivo que cambia color, fuente, esquinas y sombra de toda la interfaz.",
-    createThemeDesc: "El editor de temas de refy: empieza con un color, ajusta color, fuente, forma, espacio y movimiento, y exporta un archivo con claro y oscuro.", createTheme: "Crear tema",
-    typographyDesc: "Escala tipográfica del tema refy aplicada a títulos, texto y código.",
-    aiDesc: "Catálogo, contratos y CLI que los agentes de código consultan antes de montar una pantalla con refy.",
+  es: { mobileYes: "También en @refy-design/mobile, con las mismas props.", mobileNo: "Solo web: todavía no existe en @refy-design/mobile.", start: "Inicio", components: "Componentes", templates: "Plantillas", themes: "Temas", ai: "Para IAs", collections: "Colecciones", others: "Otras páginas", when: "Cuándo usarlo", avoid: "Cuándo evitarlo", keyboard: "Teclado", props: "Propiedades de", example: "Ejemplo", charts: "Gráficos D3", typography: "Tipografía", nav: "Sitio", more: "Ejemplos, propiedades y código en Refy.", inCollection: "Componentes de Refy en esta colección.",
+    componentsDesc: (n) => `${n} familias de componentes de Refy, de átomos a organismos, con API, ejemplos y código.`,
+    templatesDesc: (n) => `${n} pantallas completas listas para una finalidad, hechas solo con componentes de Refy.`,
+    chartsDesc: "Gráficos D3 de Refy con ejes, leyenda, tooltip, zoom y streaming, leídos del tema.",
+    themesDesc: "Temas listos de Refy, cada uno en la pantalla donde mejor se ve. Cada tema es un archivo que cambia color, fuente, esquinas y sombra de toda la interfaz.",
+    createThemeDesc: "El editor de temas de Refy: empieza con un color, ajusta color, fuente, forma, espacio y movimiento, y exporta un archivo con claro y oscuro.", createTheme: "Crear tema",
+    typographyDesc: "Escala tipográfica del tema Refy aplicada a títulos, texto y código.",
+    aiDesc: "Catálogo, contratos y CLI que los agentes de código consultan antes de montar una pantalla con Refy.",
     mdNote: "Cada página tiene una versión en Markdown en la misma dirección terminada en .md; llms.txt lista las páginas por intención.",
     playgroundDesc: "Elige un componente, cambia tema y propiedades y copia el código.",
-    docsDesc: "Instalación, fundamentos, patrones, guías por tarea y referencia de refy, en el orden de la barra lateral.",
-    collectionsDesc: (n) => `Las ${n} colecciones de refy: los componentes agrupados por el tipo de producto que ayudan a montar.`,
-    categories: "Categorías", categoriesDesc: "Plantillas React por industria: social, movilidad, salud, finanzas, inmobiliaria, viajes, delivery, ecommerce, educación y SaaS, con el código abierto de refy.", categoriesIntro: (t, i) => `${t} pantallas en ${i} industrias. Cada industria tiene su propia página, con todas sus pantallas listas para cambiar el tema y copiar el código.`, screens: (n) => (n === 1 ? "1 pantalla" : `${n} pantallas`), otherIndustries: "Otras categorías", industryLabel: "Industria", trail: "Ruta", related: (name) => `Más pantallas de ${name}`, previous: "Anterior", next: "Siguiente", fresh: "Nuevas", featured: "Categorías destacadas", usedIn: "Aparece en estas pantallas", usedInText: "Plantillas que usan este componente, cada una una pantalla entera para cambiar y copiar el código.", themeList: "Temas de refy", themeEditor: "El editor de temas, en la misma página, empieza de un tema o de un color y exporta el archivo del tema.", brand: "Crear el tema de tu marca", file: "Tema por archivo", allCategories: "Todas las categorías",
+    docsDesc: "Instalación, fundamentos, patrones, guías por tarea y referencia de Refy, en el orden de la barra lateral.",
+    collectionsDesc: (n) => `Las ${n} colecciones de Refy: los componentes agrupados por el tipo de producto que ayudan a montar.`,
+    categories: "Categorías", categoriesDesc: "Plantillas React por industria: social, movilidad, salud, finanzas, inmobiliaria, viajes, delivery, ecommerce, educación y SaaS, con el código abierto de Refy.", categoriesIntro: (t, i) => `${t} pantallas en ${i} industrias. Cada industria tiene su propia página, con todas sus pantallas listas para cambiar el tema y copiar el código.`, screens: (n) => (n === 1 ? "1 pantalla" : `${n} pantallas`), otherIndustries: "Otras categorías", industryLabel: "Industria", trail: "Ruta", related: (name) => `Más pantallas de ${name}`, previous: "Anterior", next: "Siguiente", fresh: "Nuevas", featured: "Categorías destacadas", usedIn: "Aparece en estas pantallas", usedInText: "Plantillas que usan este componente, cada una una pantalla entera para cambiar y copiar el código.", themeList: "Temas de Refy", themeEditor: "El editor de temas, en la misma página, empieza de un tema o de un color y exporta el archivo del tema.", brand: "Crear el tema de tu marca", file: "Tema por archivo", allCategories: "Todas las categorías",
     homeFacts: (c, b) => `Biblioteca React y TypeScript con licencia Apache 2.0, con ${c} familias de componentes organizadas en átomos, moléculas y organismos, ${b} plantillas y paquete nativo para móvil.`,
-    family: (label, level) => `${label}: componente de refy (${level}).`,
-    headline: (label) => `${label}, componente de refy`,
+    family: (label, level) => `${label}: componente de Refy (${level}).`,
+    headline: (label) => `${label}, componente de Refy`,
     notFound: "Página no encontrada", notFoundDesc: "Esta dirección no existe en refy.design.", back: "Volver al inicio" },
 };
 
 // Texto do cartão de compartilhamento (scripts/site-og-cards.mjs). "built" vai nas páginas que mostram
-// uma tela feita com o refy; "about" nas que falam do refy.
+// uma tela feita com o Refy; "about" nas que falam do Refy.
 const C = {
-  pt: { built: ["Feito com refy", "Design system agêntico"], about: ["refy.design", "Design system agêntico"], hero: "Seu design, do seu jeito.", heroLine: "O agente de IA lê o catálogo do refy, monta a tela e o MCP confere o código.", theme: "Tema", component: "Componente", template: "Template", collection: "Coleção", web: "Web", both: "Web e Mobile", level: { Átomos: "Átomo", Moléculas: "Molécula", Organismos: "Organismo" },
+  pt: { built: ["Feito com Refy", "Design system agêntico"], about: ["refy.design", "Design system agêntico"], hero: "Seu design, do seu jeito.", heroLine: "O agente de IA lê o catálogo do Refy, monta a tela e o MCP confere o código.", theme: "Tema", component: "Componente", template: "Template", collection: "Coleção", web: "Web", both: "Web e Mobile", level: { Átomos: "Átomo", Moléculas: "Molécula", Organismos: "Organismo" },
     themesLine: "Cada tema é um arquivo. Troque o arquivo e a interface inteira muda.",
     agent: { "account-home-01": ["Monte a tela inicial de um banco, com saldo, Pix e cartão.", "banco, saldo, Pix"], "dashboard-01": ["Monte um painel de projetos com as entregas da equipe.", "painel, projetos"], "checkout-01": ["Monte o checkout com cartão, Pix e o resumo do pedido.", "checkout, pagamento"] }, checked: "conferido",
-    alt: { theme: (name, screen, file) => `Tema ${name} do refy aplicado à tela ${screen}. Arquivo ${file}.`, template: (title, industry) => `Tela ${title}, template de ${industry} feito com o refy.`, component: (label) => `Componente ${label} do refy, como aparece na ficha.`, page: (title) => `A página ${title} do refy.design.`, agent: (screen) => `Um agente de IA pede uma tela, chama refy_search, refy_template e refy_validate e recebe a tela ${screen}, feita com o refy.`, screens: (title) => `${title}: telas feitas com o refy.`, themes: (names) => `Quatro temas do refy, cada um um arquivo, vestindo telas diferentes: ${names.join(", ")}.`, pieces: () => "Quatro componentes do refy como aparecem nas fichas: calendário, botões, caixa de seleção e nota em estrelas." }, themeTitle: (name, industry) => `${name}, tema para ${industry.toLowerCase()}`, themeDesc: (text) => `${text} Um arquivo veste todas as telas, no computador e no celular.`,
-    components: () => "Átomos, moléculas e organismos para web e mobile. Código aberto.", templates: () => "Telas inteiras por finalidade, montadas só com componentes do refy." },
-  en: { built: ["Built with refy", "Agentic design system"], about: ["refy.design", "Agentic design system"], hero: "Your design, your way.", heroLine: "Your AI agent reads the refy catalog, builds the screen and the MCP checks the code.", theme: "Theme", component: "Component", template: "Template", collection: "Collection", web: "Web", both: "Web and Mobile", level: { Átomos: "Atom", Moléculas: "Molecule", Organismos: "Organism" },
+    alt: { theme: (name, screen, file) => `Tema ${name} do Refy aplicado à tela ${screen}. Arquivo ${file}.`, template: (title, industry) => `Tela ${title}, template de ${industry} feito com o Refy.`, component: (label) => `Componente ${label} do Refy, como aparece na ficha.`, page: (title) => `A página ${title} do refy.design.`, agent: (screen) => `Um agente de IA pede uma tela, chama refy_search, refy_template e refy_validate e recebe a tela ${screen}, feita com o Refy.`, screens: (title) => `${title}: telas feitas com o Refy.`, themes: (names) => `Quatro temas do Refy, cada um um arquivo, vestindo telas diferentes: ${names.join(", ")}.`, pieces: () => "Quatro componentes do Refy como aparecem nas fichas: calendário, botões, caixa de seleção e nota em estrelas." }, themeTitle: (name, industry) => `${name}, tema para ${industry.toLowerCase()}`, themeDesc: (text) => `${text} Um arquivo veste todas as telas, no computador e no celular.`,
+    components: () => "Átomos, moléculas e organismos para web e mobile. Código aberto.", templates: () => "Telas inteiras por finalidade, montadas só com componentes do Refy." },
+  en: { built: ["Built with Refy", "Agentic design system"], about: ["refy.design", "Agentic design system"], hero: "Your design, your way.", heroLine: "Your AI agent reads the Refy catalog, builds the screen and the MCP checks the code.", theme: "Theme", component: "Component", template: "Template", collection: "Collection", web: "Web", both: "Web and Mobile", level: { Átomos: "Atom", Moléculas: "Molecule", Organismos: "Organism" },
     themesLine: "Each theme is one file. Change the file and the whole interface changes.",
     agent: { "account-home-01": ["Build a bank home screen with the balance, transfers and the card.", "bank, balance"], "dashboard-01": ["Build a project dashboard with the team's deliveries.", "dashboard, projects"], "checkout-01": ["Build a checkout with card payment and the order summary.", "checkout, payment"] }, checked: "checked",
-    alt: { theme: (name, screen, file) => `refy ${name} theme applied to the ${screen} screen. File ${file}.`, template: (title, industry) => `${title} screen, a ${industry} template built with refy.`, component: (label) => `refy ${label} component, as shown on its page.`, page: (title) => `The ${title} page on refy.design.`, agent: (screen) => `An AI agent asks for a screen, calls refy_search, refy_template and refy_validate, and gets the ${screen} screen built with refy.`, screens: (title) => `${title}: screens built with refy.`, themes: (names) => `Four refy themes, each one a file, dressing different screens: ${names.join(", ")}.`, pieces: () => "Four refy components as shown on their pages: calendar, buttons, checkbox and star rating." }, themeTitle: (name, industry) => `${name}, a theme for ${industry.toLowerCase()}`, themeDesc: (text) => `${text} One file dresses every screen, on desktop and on mobile.`,
-    components: () => "Atoms, molecules and organisms for web and mobile. Open source.", templates: () => "Full screens by purpose, built only with refy components." },
-  es: { built: ["Hecho con refy", "Design system agéntico"], about: ["refy.design", "Design system agéntico"], hero: "Tu diseño, a tu manera.", heroLine: "Tu agente de IA lee el catálogo de refy, arma la pantalla y el MCP revisa el código.", theme: "Tema", component: "Componente", template: "Plantilla", collection: "Colección", web: "Web", both: "Web y Mobile", level: { Átomos: "Átomo", Moléculas: "Molécula", Organismos: "Organismo" },
+    alt: { theme: (name, screen, file) => `refy ${name} theme applied to the ${screen} screen. File ${file}.`, template: (title, industry) => `${title} screen, a ${industry} template built with Refy.`, component: (label) => `refy ${label} component, as shown on its page.`, page: (title) => `The ${title} page on refy.design.`, agent: (screen) => `An AI agent asks for a screen, calls refy_search, refy_template and refy_validate, and gets the ${screen} screen built with Refy.`, screens: (title) => `${title}: screens built with Refy.`, themes: (names) => `Four Refy themes, each one a file, dressing different screens: ${names.join(", ")}.`, pieces: () => "Four Refy components as shown on their pages: calendar, buttons, checkbox and star rating." }, themeTitle: (name, industry) => `${name}, a theme for ${industry.toLowerCase()}`, themeDesc: (text) => `${text} One file dresses every screen, on desktop and on mobile.`,
+    components: () => "Atoms, molecules and organisms for web and mobile. Open source.", templates: () => "Full screens by purpose, built only with Refy components." },
+  es: { built: ["Hecho con Refy", "Design system agéntico"], about: ["refy.design", "Design system agéntico"], hero: "Tu diseño, a tu manera.", heroLine: "Tu agente de IA lee el catálogo de Refy, arma la pantalla y el MCP revisa el código.", theme: "Tema", component: "Componente", template: "Plantilla", collection: "Colección", web: "Web", both: "Web y Mobile", level: { Átomos: "Átomo", Moléculas: "Molécula", Organismos: "Organismo" },
     themesLine: "Cada tema es un archivo. Cambia el archivo y cambia toda la interfaz.",
     agent: { "account-home-01": ["Arma la pantalla de inicio de un banco, con saldo, transferencias y tarjeta.", "banco, saldo"], "dashboard-01": ["Arma un panel de proyectos con las entregas del equipo.", "panel, proyectos"], "checkout-01": ["Arma el checkout con tarjeta y el resumen del pedido.", "checkout, pago"] }, checked: "revisado",
-    alt: { theme: (name, screen, file) => `Tema ${name} de refy aplicado a la pantalla ${screen}. Archivo ${file}.`, template: (title, industry) => `Pantalla ${title}, plantilla de ${industry} hecha con refy.`, component: (label) => `Componente ${label} de refy, como aparece en su ficha.`, page: (title) => `La página ${title} de refy.design.`, agent: (screen) => `Un agente de IA pide una pantalla, llama a refy_search, refy_template y refy_validate y recibe la pantalla ${screen}, hecha con refy.`, screens: (title) => `${title}: pantallas hechas con refy.`, themes: (names) => `Cuatro temas de refy, cada uno un archivo, vistiendo pantallas distintas: ${names.join(", ")}.`, pieces: () => "Cuatro componentes de refy como aparecen en sus fichas: calendario, botones, casilla y valoración con estrellas." }, themeTitle: (name, industry) => `${name}, tema para ${industry.toLowerCase()}`, themeDesc: (text) => `${text} Un archivo viste todas las pantallas, en computadora y en móvil.`,
-    components: () => "Átomos, moléculas y organismos para web y Mobile. Código abierto.", templates: () => "Pantallas completas por finalidad, hechas solo con componentes de refy." },
+    alt: { theme: (name, screen, file) => `Tema ${name} de Refy aplicado a la pantalla ${screen}. Archivo ${file}.`, template: (title, industry) => `Pantalla ${title}, plantilla de ${industry} hecha con Refy.`, component: (label) => `Componente ${label} de Refy, como aparece en su ficha.`, page: (title) => `La página ${title} de refy.design.`, agent: (screen) => `Un agente de IA pide una pantalla, llama a refy_search, refy_template y refy_validate y recibe la pantalla ${screen}, hecha con Refy.`, screens: (title) => `${title}: pantallas hechas con Refy.`, themes: (names) => `Cuatro temas de Refy, cada uno un archivo, vistiendo pantallas distintas: ${names.join(", ")}.`, pieces: () => "Cuatro componentes de Refy como aparecen en sus fichas: calendario, botones, casilla y valoración con estrellas." }, themeTitle: (name, industry) => `${name}, tema para ${industry.toLowerCase()}`, themeDesc: (text) => `${text} Un archivo viste todas las pantallas, en computadora y en móvil.`,
+    components: () => "Átomos, moléculas y organismos para web y Mobile. Código abierto.", templates: () => "Pantallas completas por finalidad, hechas solo con componentes de Refy." },
 };
 
 // Texto das páginas de template. "Quando usar" vem da categoria do registro: diz o tipo de produto
@@ -249,8 +249,8 @@ const C = {
 const T = {
   pt: {
     solves: "O que a tela resolve", when: "Quando usar", pieces: "Componentes usados", install: "Como instalar", code: "Trecho do código",
-    installText: "Instale o pacote web do refy e copie os arquivos do template para o seu projeto. Textos, dados e tema são seus para trocar.",
-    mcpText: (id) => `Pelo MCP do refy, peça à sua IA a ferramenta refy_template com o id ${id}: ela devolve os arquivos prontos. Pela linha de comando:`,
+    installText: "Instale o pacote web do Refy e copie os arquivos do template para o seu projeto. Textos, dados e tema são seus para trocar.",
+    mcpText: (id) => `Pelo MCP do Refy, peça à sua IA a ferramenta refy_template com o id ${id}: ela devolve os arquivos prontos. Pela linha de comando:`,
     codeNote: (file) => `Começo de ${file}, o componente principal. Os arquivos completos estão no refy_template e no repositório.`,
     piecesText: "Cada componente abaixo tem ficha própria, com propriedades, exemplos e acessibilidade.",
     use: {
@@ -270,8 +270,8 @@ const T = {
   },
   en: {
     solves: "What the screen does", when: "When to use it", pieces: "Components used", install: "How to install", code: "Code excerpt",
-    installText: "Install the refy web package and copy the template files into your project. Texts, data and theme are yours to change.",
-    mcpText: (id) => `Through the refy MCP server, ask your AI for the refy_template tool with the id ${id}: it returns the ready files. From the command line:`,
+    installText: "Install the Refy web package and copy the template files into your project. Texts, data and theme are yours to change.",
+    mcpText: (id) => `Through the Refy MCP server, ask your AI for the refy_template tool with the id ${id}: it returns the ready files. From the command line:`,
     codeNote: (file) => `Start of ${file}, the main component. The full files are in refy_template and in the repository.`,
     piecesText: "Each component below has its own page, with props, examples and accessibility.",
     use: {
@@ -291,8 +291,8 @@ const T = {
   },
   es: {
     solves: "Qué resuelve la pantalla", when: "Cuándo usarla", pieces: "Componentes usados", install: "Cómo instalar", code: "Fragmento del código",
-    installText: "Instala el paquete web de refy y copia los archivos de la plantilla en tu proyecto. Textos, datos y tema son tuyos para cambiar.",
-    mcpText: (id) => `Por el MCP de refy, pide a tu IA la herramienta refy_template con el id ${id}: devuelve los archivos listos. Por la línea de comandos:`,
+    installText: "Instala el paquete web de Refy y copia los archivos de la plantilla en tu proyecto. Textos, datos y tema son tuyos para cambiar.",
+    mcpText: (id) => `Por el MCP de Refy, pide a tu IA la herramienta refy_template con el id ${id}: devuelve los archivos listos. Por la línea de comandos:`,
     codeNote: (file) => `Inicio de ${file}, el componente principal. Los archivos completos están en refy_template y en el repositorio.`,
     piecesText: "Cada componente de abajo tiene su propia ficha, con propiedades, ejemplos y accesibilidad.",
     use: {
@@ -365,7 +365,7 @@ for (const L of LOCALES) {
   const section = (key) => (key.startsWith("/docs") ? "Docs" : key.startsWith("/para-ias") ? w.ai : key.startsWith("/blog") ? "Blog" : "");
   const tref = (template) => ({ template, lang: L });
   const fref = (id) => ({ family: d.familySlug(id), page: at(L, fam(id)) });
-  // O agente pede uma tela, o refy responde pelas ferramentas do MCP e a tela sai: o cartão de quem fala do refy.
+  // O agente pede uma tela, o Refy responde pelas ferramentas do MCP e a tela sai: o cartão de quem fala do Refy.
   const agentCard = (block) => ({ layout: "agent", images: [tref(block)], agent: { prompt: c.agent[block][0], calls: [["refy_search", c.agent[block][1]], ["refy_template", block], ["refy_validate", c.checked]] }, alt: c.alt.agent(titleOf.get(block)) });
   // `trail`: os níveis da página, do primeiro até ela, como [nome, caminho em português]. Vira a
   // BreadcrumbList e, com mais de um nível, a trilha visível no topo do corpo (site-trail-check.mjs).
@@ -374,7 +374,7 @@ for (const L of LOCALES) {
     if (trail && trail.at(-1)[1] !== r.path) throw Error(`${r.path}: o último nível da trilha aponta para ${trail.at(-1)[1]}`);
     const body = trail && trail.length > 1 ? trailNav(trail) + r.body : r.body;
     const ld = trail ? [...(r.ld ?? []), crumbs(trail)] : r.ld;
-    const title = r.title.replace(/ · refy$/, "");
+    const title = r.title.replace(/ · Refy$/, "");
     // Sem cartão próprio, a página mostra a si mesma, como abre no computador.
     const card = { theme: "refy-site", mode: "light", layout: "screen", eyebrow: [section(r.path)].filter((e) => e && e !== title), title, images: [{ page: at(L, r.path) }], alt: c.alt.page(title), footer: c.about, ...r.card };
     card.line = cardLine(r.card?.line ?? r.description);
@@ -384,19 +384,19 @@ for (const L of LOCALES) {
   add({
     path: "/", title: d.home.title, description: d.home.description,
     card: { title: c.hero, line: c.heroLine, ...agentCard("account-home-01") },
-    body: `<h1>refy</h1><p>${esc(d.home.description)}</p><p>${esc(w.homeFacts(catalog.length, blocks.length))}</p>
+    body: `<h1>Refy</h1><p>${esc(d.home.description)}</p><p>${esc(w.homeFacts(catalog.length, blocks.length))}</p>
 <h2>${w.components}</h2><ul>${catalog.map((c) => link(fam(c.id), c.label)).join("")}</ul>
 <h2>${w.templates}</h2><ul>${blocks.map((b) => link(tpath(b.id), b.title)).join("")}</ul>
 <h2>${w.categories}</h2><ul>${published.map((i) => link(ipath(i.key), `${iname(i)} (${w.screens(ofIndustry(i.key).length)})`)).join("")}</ul>`,
     ld: [
-      { "@type": "WebSite", "@id": `${SITE}/#website`, name: "refy", alternateName: "refy.design", url: SITE + "/", inLanguage: LOCALES.map((l) => HTML_LANG[l]), publisher: author },
-      { "@type": "SoftwareSourceCode", name: "refy", description: d.home.description, url: SITE + at(L, "/"), codeRepository: REPO, programmingLanguage: ["TypeScript", "React"], runtimePlatform: ["Web", "React Native"], license: "https://www.apache.org/licenses/LICENSE-2.0", author, sameAs: [REPO, "https://www.npmjs.com/package/@refy-design/web", "https://www.npmjs.com/package/@refy-design/mobile"] },
+      { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Refy", alternateName: "refy.design", url: SITE + "/", inLanguage: LOCALES.map((l) => HTML_LANG[l]), publisher: author },
+      { "@type": "SoftwareSourceCode", name: "Refy", description: d.home.description, url: SITE + at(L, "/"), codeRepository: REPO, programmingLanguage: ["TypeScript", "React"], runtimePlatform: ["Web", "React Native"], license: "https://www.apache.org/licenses/LICENSE-2.0", author, sameAs: [REPO, "https://www.npmjs.com/package/@refy-design/web", "https://www.npmjs.com/package/@refy-design/mobile"] },
     ],
   });
   // Docs: a página das Docs lista as páginas por grupo, na ordem da barra lateral; cada página é Docs > Nome.
   const docGroups = docs.docIndexGroups(L);
   add({
-    path: "/docs", title: `Docs · refy`, description: w.docsDesc, fresh: true, trail: [["Docs", "/docs"]],
+    path: "/docs", title: `Docs · Refy`, description: w.docsDesc, fresh: true, trail: [["Docs", "/docs"]],
     md: `# Docs\n\n${w.docsDesc}\n\n${docGroups.map((g) => `## ${g.title}\n\n${g.items.map((i) => `- [${i.label}](${at(L, i.href)}.md)`).join("\n")}`).join("\n\n")}`,
     body: `<h1>Docs</h1><p>${esc(w.docsDesc)}</p>${docGroups.map((g) => `<h2>${esc(g.title)}</h2><ul>${g.items.map((i) => link(i.href, i.label)).join("")}</ul>`).join("")}`,
   });
@@ -404,7 +404,7 @@ for (const L of LOCALES) {
     const page = docs.localizedDocPages[L][topic];
     const html = prefixLinks(d.docHtml[topic], L);
     add({
-      path: `/docs/${topic}`, title: `${page.label} · refy`, description: page.description, md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
+      path: `/docs/${topic}`, title: `${page.label} · Refy`, description: page.description, md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
       body: `<h1>${esc(page.label)}</h1><p>${esc(page.description)}</p>${html}<h2>${w.others}</h2><ul>${docs.docTopics.map((t) => link(`/docs/${t}`, docs.localizedDocPages[L][t].label)).join("")}</ul>`,
       ld: [article(page.label, page.description)], trail: [["Docs", "/docs"], [page.label, `/docs/${topic}`]],
       // Até 12/2026 o trecho depois de /docs/ era o português nos três idiomas (/en/docs/cor).
@@ -413,7 +413,7 @@ for (const L of LOCALES) {
     });
   }
   add({
-    path: "/componentes", title: `${w.components} · refy`, description: w.componentsDesc(catalog.length),
+    path: "/componentes", title: `${w.components} · Refy`, description: w.componentsDesc(catalog.length),
     card: { line: c.components(catalog.length), layout: "grid", pieces: true, images: ["Calendar", "Button", "Checkbox", "Rating"].map(fref), alt: c.alt.pieces(w.components), footer: c.built },
     body: `<h1>${w.components}</h1>${["Átomos", "Moléculas", "Organismos"].map((level) => `<h2>${esc(tr(level))}</h2><ul>${catalog.filter((c) => c.level === level).map((c) => link(fam(c.id), c.label)).join("")}</ul>`).join("")}
 <h2><a href="${at(L, "/componentes/colecoes")}">${w.collections}</a></h2><ul>${collections.map((c) => link(d.collectionSlugs.collectionPath(c.id), tr(c.label))).join("")}</ul>`,
@@ -436,7 +436,7 @@ ${example ? `<h2>${w.example}</h2><pre><code>${esc(example)}</code></pre>` : ""}
 ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id)); return used.length ? `<h2>${w.usedIn}</h2><p>${esc(w.usedInText)}</p><ul>${used.map((id) => link(tpath(id), titleOf.get(id))).join("")}</ul>` : ""; })()}`;
     add({
       // Endereços antigos: o nome colado (visitschedulepicker) e o slug do id, quando o nome que a ficha mostra é outro.
-      path: fam(c.id), title: `${c.label} · refy`, description, body, md: text(body), old: [`/componentes/${c.id.toLowerCase()}`, `/componentes/${d.familyIdSlug(c.id)}`], family: c.id,
+      path: fam(c.id), title: `${c.label} · Refy`, description, body, md: text(body), old: [`/componentes/${c.id.toLowerCase()}`, `/componentes/${d.familyIdSlug(c.id)}`], family: c.id,
       card: { layout: "piece", pieces: true, eyebrow: [C[L].component, C[L].level[c.level] ?? level, native.has(c.id) ? C[L].both : C[L].web], title: c.label, line: summary, images: [fref(c.id)], alt: C[L].alt.component(c.label), footer: C[L].built },
       // Em inglês, /en/componentes/<id>.md cairia na regra /en/componentes/* e daria corrente: linha fixa.
       mdOld: d.familyIdSlug(c.id) !== d.familySlug(c.id) ? [at(L, `/componentes/${d.familyIdSlug(c.id)}`), ...(L === "en" ? [`/en/componentes/${d.familyIdSlug(c.id)}`] : [])] : [],
@@ -446,7 +446,7 @@ ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id))
   // Coleções: Componentes > Coleções > Nome, no endereço /componentes/colecoes/<slug>.
   const collectionsTrail = [[w.components, "/componentes"], [w.collections, "/componentes/colecoes"]];
   add({
-    path: "/componentes/colecoes", title: `${w.collections} · refy`, description: w.collectionsDesc(collections.length), fresh: true, trail: collectionsTrail,
+    path: "/componentes/colecoes", title: `${w.collections} · Refy`, description: w.collectionsDesc(collections.length), fresh: true, trail: collectionsTrail,
     body: `<h1>${w.collections}</h1><p>${esc(w.collectionsDesc(collections.length))}</p>${collections.map((c) => `<h2><a href="${at(L, d.collectionSlugs.collectionPath(c.id))}">${esc(tr(c.label))}</a></h2><p>${esc(tr(c.description))}</p>`).join("")}`,
     ld: [collection(w.collections, w.collectionsDesc(collections.length), "/componentes/colecoes", collections.map((c) => [tr(c.label), d.collectionSlugs.collectionPath(c.id)]))],
   });
@@ -454,7 +454,7 @@ ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id))
     const label = tr(col.label), description = `${tr(col.description)} ${w.inCollection}`;
     const body = `<h1>${esc(label)}</h1><p>${esc(description)}</p><ul>${catalog.filter((c) => (aiDoc(c.id).collections ?? []).includes(col.id)).map((c) => link(fam(c.id), c.label)).join("")}</ul>`;
     add({
-      path: d.collectionSlugs.collectionPath(col.id), title: `${label} · refy`, description, body, md: text(body),
+      path: d.collectionSlugs.collectionPath(col.id), title: `${label} · Refy`, description, body, md: text(body),
       card: { eyebrow: [C[L].collection], title: label, line: tr(col.description), footer: C[L].built, layout: "piece", pieces: true, alt: C[L].alt.pieces(label), images: catalog.filter((x) => (aiDoc(x.id).collections ?? []).includes(col.id)).slice(0, 1).map((x) => fref(x.id)) },
       trail: [...collectionsTrail, [label, d.collectionSlugs.collectionPath(col.id)]],
       // Endereço com o id em inglês, que valeu até 12/2026 nos três idiomas, e a .md.
@@ -467,7 +467,7 @@ ${(() => { const used = tix.templatesUsing(c.id).filter((id) => titleOf.has(id))
   // lista das telas fica nas páginas de indústria; a home e a lista lateral levam a cada uma.
   const fresh = tix.newTemplates().filter((id) => titleOf.has(id));
   add({
-    path: "/templates", title: `${w.templates} · refy`, description: w.templatesDesc(blocks.length),
+    path: "/templates", title: `${w.templates} · Refy`, description: w.templatesDesc(blocks.length),
     card: { line: c.templates(blocks.length), layout: "grid", images: ["dashboard-01", "account-home-01", "album-01", "checkout-01"].map(tref), alt: c.alt.screens(w.templates), footer: c.built },
     body: `<h1>${w.templates}</h1><p>${esc(w.templatesDesc(blocks.length))}</p>
 <h2>${w.categories}</h2><ul>${published.map((i) => link(ipath(i.key), `${iname(i)} (${w.screens(ofIndustry(i.key).length)})`)).join("")}</ul>
@@ -520,7 +520,9 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     // 1.46.0): nem o id nem a .md foram endereço no ar, e só a página do slug solto ganha 301, por
     // precaução. O Cloudflare lê só 2.000 regras fixas.
     const offAir = legacySlugs[b.id]?.foraDoAr;
-    const legacyForms = [...new Set([flat, offAir ? undefined : b.id].filter(Boolean))];
+    // Tela que estreou já com o endereço descritivo (fora de template-legacy-slugs.json) nunca teve o id
+    // nem o slug solto no ar: 301 ali só gastaria regras do limite de 2.000.
+    const legacyForms = b.id in legacySlugs ? [...new Set([flat, offAir ? undefined : b.id].filter(Boolean))] : [];
     add({
       path, title, description, body, md: `# ${b.title}\n\n${description}\n\n${text(body.replace(/^<h1>[\s\S]*?<\/p>/, ""))}`,
       card: { eyebrow: [c.template, iname(industry)], title: b.title, line: b.description, images: [tref(b.id)], alt: c.alt.template(b.title, iname(industry)), footer: c.built },
@@ -542,26 +544,26 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     for (const path of new Set([at(L, tpath(id)), ...from])) temporary.push([path, to]);
   }
   const themeList = d.themes.entries.map((e) => ({ id: e.id, mode: e.mode, name: d.themes.themeName(e.id), slug: d.themes.themeSlug(e.id), text: e.text[L], segment: e.segment[L], industry: ind.industries.find((i) => i.key === e.industry.pt) }));
-  add({ path: "/temas", title: `${w.themes} · refy`, description: w.themesDesc, card: { line: c.themesLine, layout: "grid", images: ["onyx", "nocturne", "terracota", "cobalto"].map((id) => themeRef(id)), alt: c.alt.themes(["onyx", "nocturne", "terracota", "cobalto"].map((id) => d.themes.themeName(id))), footer: c.built }, body: `<h1>${w.themes}</h1><p>${esc(w.themesDesc)}</p><ul>${themeList.map((x) => `<li><a href="${at(L, `/temas/${x.slug}`)}">${esc(x.name)}</a>: ${esc(x.text)}</li>`).join("")}</ul><ul>${link("/temas/criar-tema", w.createTheme)}${link("/temas/tipografia", w.typography)}</ul>`, trail: [[w.themes, "/temas"]] });
+  add({ path: "/temas", title: `${w.themes} · Refy`, description: w.themesDesc, card: { line: c.themesLine, layout: "grid", images: ["onyx", "nocturne", "terracota", "cobalto"].map((id) => themeRef(id)), alt: c.alt.themes(["onyx", "nocturne", "terracota", "cobalto"].map((id) => d.themes.themeName(id))), footer: c.built }, body: `<h1>${w.themes}</h1><p>${esc(w.themesDesc)}</p><ul>${themeList.map((x) => `<li><a href="${at(L, `/temas/${x.slug}`)}">${esc(x.name)}</a>: ${esc(x.text)}</li>`).join("")}</ul><ul>${link("/temas/criar-tema", w.createTheme)}${link("/temas/tipografia", w.typography)}</ul>`, trail: [[w.themes, "/temas"]] });
   for (const x of themeList) {
     add({
-      path: `/temas/${x.slug}`, title: `${c.themeTitle(x.name, x.industry ? iname(x.industry) : x.segment)} · refy`, description: c.themeDesc(x.text), md: `# ${x.name}\n\n${x.segment}. ${x.text}`,
+      path: `/temas/${x.slug}`, title: `${c.themeTitle(x.name, x.industry ? iname(x.industry) : x.segment)} · Refy`, description: c.themeDesc(x.text), md: `# ${x.name}\n\n${x.segment}. ${x.text}`,
       // O cartão do tema sai vestido com o próprio tema, com a tela dele e o arquivo que muda tudo.
       card: { theme: x.id, mode: x.mode, eyebrow: [c.theme, x.industry ? iname(x.industry) : x.segment], title: x.name, line: x.text, file: `${x.slug}.json`, images: [themeRef(x.id)], alt: c.alt.theme(x.name, titleOf.get(themeRef(x.id).block) ?? x.name, `${x.slug}.json`), footer: c.built },
       body: `<h1>${esc(x.name)}</h1><p>${esc(x.segment)}. ${esc(x.text)}</p>`,
       ld: [{ "@type": "WebPage", name: x.name, description: x.text, inLanguage: HTML_LANG[L] }], trail: [[w.themes, "/temas"], [x.name, `/temas/${x.slug}`]],
     });
   }
-  add({ path: "/temas/criar-tema", title: `${w.createTheme} · refy`, description: w.createThemeDesc, body: `<h1>${w.createTheme}</h1><p>${esc(w.createThemeDesc)}</p>`, trail: [[w.themes, "/temas"], [w.createTheme, "/temas/criar-tema"]], fresh: true,
+  add({ path: "/temas/criar-tema", title: `${w.createTheme} · Refy`, description: w.createThemeDesc, body: `<h1>${w.createTheme}</h1><p>${esc(w.createThemeDesc)}</p>`, trail: [[w.themes, "/temas"], [w.createTheme, "/temas/criar-tema"]], fresh: true,
     also: { pt: ["/temas/criar"], en: ["/en/themes/create", "/en/temas/criar"], es: ["/es/temas/crear", "/es/temas/criar"] }[L] });
-  add({ path: "/temas/tipografia", title: `${w.typography} · refy`, description: w.typographyDesc, body: `<h1>${w.typography}</h1><p>${esc(w.typographyDesc)}</p>`, trail: [[w.themes, "/temas"], [w.typography, "/temas/tipografia"]] });
-  add({ path: "/para-ias", title: `${w.ai} · refy`, description: w.aiDesc, card: { ...agentCard("dashboard-01") }, md: L === "pt" ? readFileSync("ai/instructions.md", "utf8") : undefined, trail: [[w.ai, "/para-ias"]],
+  add({ path: "/temas/tipografia", title: `${w.typography} · Refy`, description: w.typographyDesc, body: `<h1>${w.typography}</h1><p>${esc(w.typographyDesc)}</p>`, trail: [[w.themes, "/temas"], [w.typography, "/temas/tipografia"]] });
+  add({ path: "/para-ias", title: `${w.ai} · Refy`, description: w.aiDesc, card: { ...agentCard("dashboard-01") }, md: L === "pt" ? readFileSync("ai/instructions.md", "utf8") : undefined, trail: [[w.ai, "/para-ias"]],
     body: `<h1>${w.ai}</h1><p>${esc(w.aiDesc)}</p><ul>${ai.aiNavLinks(L).slice(1).map((l) => link(l.href, l.label)).join("")}</ul><p>${esc(w.mdNote)}</p><p><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>` });
   for (const topic of ai.aiTopics) {
     const page = ai.localizedAiPages[L][topic];
     const html = prefixLinks(d.aiHtml[topic], L);
     add({
-      path: ai.aiHref(topic), ...(topic === "design-system-agentico" ? ai.agenticSeo[L] : { title: `${page.label} · refy`, description: page.description }),
+      path: ai.aiHref(topic), ...(topic === "design-system-agentico" ? ai.agenticSeo[L] : { title: `${page.label} · Refy`, description: page.description }),
       card: topic === "design-system-agentico" ? { title: page.label, ...agentCard("checkout-01") } : undefined, md: `# ${page.label}\n\n${page.description}\n\n${text(html)}`,
       body: `<h1>${esc(page.label)}</h1><p>${esc(page.description)}</p>${html}`,
       ld: [
@@ -576,7 +578,7 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     const label = project.projectLabel(L, topic), description = project.projectDescription(L, topic);
     const html = prefixLinks(d.projectHtml[topic], L);
     add({
-      path: project.projectHref(topic), title: `${label} · refy`, description, md: `# ${label}\n\n${description}\n\n${text(html)}`,
+      path: project.projectHref(topic), title: `${label} · Refy`, description, md: `# ${label}\n\n${description}\n\n${text(html)}`,
       body: `<h1>${esc(label)}</h1><p>${esc(description)}</p>${html}`,
       trail: [[label, project.projectHref(topic)]], also: topic === "quem-mantem" && L === "en" ? ["/en/maintainer"] : undefined,
     });
@@ -587,7 +589,7 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
   // e o resto vira a frase. Assim o título cabe inteiro, sem reticências cortando a marca.
   const postCard = (label) => {
     const m = label.length > 56 && label.match(/^(.{12,56}?)(?::\s|,\s(?:e|and|y)\s)(.+)$/);
-    return m ? { title: m[1], line: `${m[2].startsWith("refy") ? m[2] : m[2][0].toUpperCase() + m[2].slice(1)}.` } : undefined;
+    return m ? { title: m[1], line: `${m[2].startsWith("Refy") ? m[2] : m[2][0].toUpperCase() + m[2].slice(1)}.` } : undefined;
   };
   const posts = blog.blogTopics.map((topic) => ({ topic, path: blog.blogHref(topic), ...blog.localizedBlogPosts[L][topic] }));
   const posting = (p) => ({
@@ -596,24 +598,24 @@ ${related.length ? `<h2>${esc(w.related(iname(industry)))}</h2><ul>${related.map
     isPartOf: { "@id": `${SITE + at(L, "/blog")}#blog` },
   });
   add({
-    path: "/blog", title: `${bt.title} · refy`, description: bt.description,
+    path: "/blog", title: `${bt.title} · Refy`, description: bt.description,
     md: `# ${bt.title}\n\n${bt.description}\n\n${posts.map((p) => `- [${p.label}](${at(L, p.path)}.md): ${p.description}`).join("\n")}`,
     body: `<h1>${bt.title}</h1><p>${esc(bt.description)}</p><ul>${posts.map((p) => `<li><a href="${at(L, p.path)}">${esc(p.label)}</a>: ${esc(p.description)}</li>`).join("")}</ul>`,
     ld: [
-      { "@type": "Blog", "@id": `${SITE + at(L, "/blog")}#blog`, name: `${bt.title} · refy`, description: bt.description, url: SITE + at(L, "/blog"), inLanguage: HTML_LANG[L], publisher: author, blogPost: posts.map(posting) },
+      { "@type": "Blog", "@id": `${SITE + at(L, "/blog")}#blog`, name: `${bt.title} · Refy`, description: bt.description, url: SITE + at(L, "/blog"), inLanguage: HTML_LANG[L], publisher: author, blogPost: posts.map(posting) },
     ], trail: [[bt.title, "/blog"]],
   });
   for (const p of posts) {
     const html = prefixLinks(d.blogHtml[p.topic], L);
     const date = blog.blogDate(L, p.published);
     add({
-      path: p.path, title: `${p.label} · refy`, description: p.description, og: { type: "article", published: p.published }, card: postCard(p.label),
+      path: p.path, title: `${p.label} · Refy`, description: p.description, og: { type: "article", published: p.published }, card: postCard(p.label),
       md: `# ${p.label}\n\n${p.description}\n\n${bt.by} ${blog.blogAuthor}, ${date}.\n\n${text(html)}`,
       body: `<h1>${esc(p.label)}</h1><p>${esc(p.description)}</p><p>${esc(bt.by)} ${esc(blog.blogAuthor)} · <time datetime="${p.published}">${esc(date)}</time></p>${html}<h2>${bt.list}</h2><ul>${posts.filter((o) => o !== p).map((o) => link(o.path, o.label)).join("")}</ul>`,
       ld: [posting(p)], trail: [[bt.title, "/blog"], [p.label, p.path]],
     });
   }
-  add({ path: "/playground", title: "Playground · refy", description: w.playgroundDesc, body: `<h1>Playground</h1><p>${esc(w.playgroundDesc)}</p>`, trail: [["Playground", "/playground"]] });
+  add({ path: "/playground", title: "Playground · Refy", description: w.playgroundDesc, body: `<h1>Playground</h1><p>${esc(w.playgroundDesc)}</p>`, trail: [["Playground", "/playground"]] });
 }
 
 // Mesma página nos três idiomas, pela chave sem prefixo: vira hreflang no HTML e no sitemap.
@@ -702,7 +704,7 @@ const builtAsset = (source) => {
 };
 const builtAssets = (markup) => markup.replace(/\b(src|href|srcset|poster)="(\/src\/[^"]+)"/g, (_, attr, source) => `${attr}="${builtAsset(source)}"`);
 const ogImage = (r) => (r.card ? SITE + ogFile(r.path) : `${SITE}/og.png`);
-const ogAlt = (r) => r.card?.alt ?? "refy";
+const ogAlt = (r) => r.card?.alt ?? "Refy";
 const page = (r, { noindex = false } = {}) => {
   const url = SITE + r.path;
   const ld = r.ld?.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": r.ld }).replace(/</g, "\\u003c")}</script>` : "";
@@ -713,7 +715,7 @@ const page = (r, { noindex = false } = {}) => {
     ...(noindex ? [] : alternates(r).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}" />`)),
     !noindex && r.md && `<link rel="alternate" type="text/markdown" href="${mdPath(r)}" />`,
     `<meta property="og:type" content="${r.og?.type ?? "website"}" />`,
-    r.og?.published && `<meta property="article:published_time" content="${r.og.published}" />`, `<meta property="og:site_name" content="refy" />`, `<meta property="og:locale" content="${OG_LOCALE[r.locale]}" />`,
+    r.og?.published && `<meta property="article:published_time" content="${r.og.published}" />`, `<meta property="og:site_name" content="Refy" />`, `<meta property="og:locale" content="${OG_LOCALE[r.locale]}" />`,
     ...LOCALES.filter((l) => l !== r.locale).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`),
     `<meta property="og:title" content="${esc(r.title)}" />`, `<meta property="og:description" content="${esc(r.description)}" />`, `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${ogImage(r)}" />`, `<meta property="og:image:type" content="image/jpeg" />`, `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`, `<meta property="og:image:alt" content="${esc(ogAlt(r))}" />`,
@@ -738,7 +740,7 @@ for (const r of routes) {
   if (r.md) writeFileSync(join(out, mdPath(r)), `${r.md.trim()}\n`);
 }
 const ptNav = routes.find((r) => r.locale === "pt").nav;
-writeFileSync(join(out, "404.html"), page({ path: "/404", locale: "pt", nav: ptNav, title: `${W.pt.notFound} · refy`, description: W.pt.notFoundDesc, body: `<h1>${W.pt.notFound}</h1><p><a href="/">${W.pt.back}</a></p>` }, { noindex: true }));
+writeFileSync(join(out, "404.html"), page({ path: "/404", locale: "pt", nav: ptNav, title: `${W.pt.notFound} · Refy`, description: W.pt.notFoundDesc, body: `<h1>${W.pt.notFound}</h1><p><a href="/">${W.pt.back}</a></p>` }, { noindex: true }));
 // 301 de todo endereço que já existiu: o de antes de 09/11 (caminho em português em todos os idiomas,
 // nome de componente colado), os apelidos antigos e, desde 12/2026, as formas que o endereço tinha antes
 // de repetir a trilha. scripts/seo-check.mjs confere que cada destino existe e não redireciona de novo.
@@ -829,12 +831,12 @@ writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\
 const ptRoutes = routes.filter((r) => r.locale === "pt");
 const homeDescription = pt.home.description;
 const project = pt.project;
-const section = (title, list) => `## ${title}\n\n${list.map((r) => `- [${r.title.replace(/ · refy$/, "")}](${SITE}${r.md ? mdPath(r) : r.path}): ${r.description}`).join("\n")}\n`;
+const section = (title, list) => `## ${title}\n\n${list.map((r) => `- [${r.title.replace(/ · Refy$/, "")}](${SITE}${r.md ? mdPath(r) : r.path}): ${r.description}`).join("\n")}\n`;
 const by = (prefix) => ptRoutes.filter((r) => r.path.startsWith(prefix));
 const docRoutes = (...topics) => topics.map((t) => ptRoutes.find((r) => r.key === `/docs/${t}`)).filter(Boolean);
 const grouped = ["primeiros-passos", "instalacao", "quando-usar", "como-funciona", "cor", "espaco", "densidade", "forma", "elevacao", "estados", "acessibilidade", "conteudo", "direcao", "movimento", "formularios", "carregamento", "avisos", "dados", "tela-de-entrada", "tema-da-marca", "nextjs", "expo", "a2ui"];
 // Por intenção: quem chega quer começar, fazer uma tarefa, ligar a própria IA ou consultar uma peça.
-writeFileSync(join(out, "llms.txt"), `# refy
+writeFileSync(join(out, "llms.txt"), `# Refy
 
 > ${homeDescription} Biblioteca React e TypeScript, licença Apache 2.0, pacote \`@refy-design/web\` (web) e \`@refy-design/mobile\` (React Native).
 

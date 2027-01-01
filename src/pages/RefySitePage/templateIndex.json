@@ -1247,6 +1247,66 @@
       ],
       "since": "1.39.0"
     },
+    "compare-homes-01": {
+      "title": {
+        "pt": "Comparar imóveis",
+        "en": "Compare homes",
+        "es": "Comparar inmuebles"
+      },
+      "families": [
+        "PageHeader",
+        "Switch",
+        "IconButton",
+        "Callout",
+        "Button"
+      ],
+      "since": "1.56.0"
+    },
+    "rent-offer-01": {
+      "title": {
+        "pt": "Proposta de aluguel",
+        "en": "Rental offer",
+        "es": "Oferta de alquiler"
+      },
+      "families": [
+        "PageHeader",
+        "Segmented",
+        "NumberInput",
+        "Input",
+        "Switch",
+        "Checkbox",
+        "Textarea",
+        "KeyValueList",
+        "Card",
+        "StickyFooter",
+        "Callout",
+        "Badge",
+        "Button"
+      ],
+      "since": "1.56.0"
+    },
+    "offer-review-01": {
+      "title": {
+        "pt": "Propostas de aluguel recebidas",
+        "en": "Rental offers received",
+        "es": "Ofertas de alquiler recibidas"
+      },
+      "families": [
+        "ChoiceCard",
+        "Avatar",
+        "Badge",
+        "KeyValueList",
+        "Quote",
+        "Drawer",
+        "NumberInput",
+        "Checkbox",
+        "Textarea",
+        "Callout",
+        "PageHeader",
+        "Button"
+      ],
+      "since": "1.56.0"
+    },
     "workout-01": {
       "title": {
         "pt": "Treino de corrida",

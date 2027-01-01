@@ -23,7 +23,7 @@ const l = (pt: string, over: Partial<Record<"en" | "es", string>> = {}): L3 => (
 export const foundationMeta: Record<FoundationTopic, { label: L3; description: L3; sections: Array<[string, L3]> }> = {
   cor: {
     label: l("Cor"),
-    description: l("Papéis de cor do refy: superfície, texto, marca, estado e linha. O contraste de cada par vem medido."),
+    description: l("Papéis de cor do Refy: superfície, texto, marca, estado e linha. O contraste de cada par vem medido."),
     sections: [
       ["papeis", l("Papéis")],
       ["superficies", l("Superfícies")],
@@ -37,7 +37,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
   },
   espaco: {
     label: l("Espaço"),
-    description: l("A escala de espaço do refy, em passos de 4 px, e qual passo usar dentro do componente, entre blocos e entre seções."),
+    description: l("A escala de espaço do Refy, em passos de 4 px, e qual passo usar dentro do componente, entre blocos e entre seções."),
     sections: [
       ["escala", l("Escala")],
       ["regras", l("Qual passo usar")],
@@ -46,7 +46,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
   },
   densidade: {
     label: l("Densidade"),
-    description: l("Os três níveis de densidade do refy, compacto, padrão e confortável, os tokens que cada um muda e quando usar cada um."),
+    description: l("Os três níveis de densidade do Refy, compacto, padrão e confortável, os tokens que cada um muda e quando usar cada um."),
     sections: [
       ["niveis", l("Três níveis")],
       ["quando", l("Quando usar cada um")],
@@ -55,7 +55,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
   },
   forma: {
     label: l("Forma"),
-    description: l("Os raios de canto do refy, qual componente usa cada um e como deixar a interface inteira mais reta ou mais redonda."),
+    description: l("Os raios de canto do Refy, qual componente usa cada um e como deixar a interface inteira mais reta ou mais redonda."),
     sections: [
       ["raios", l("Raios")],
       ["aninhado", l("Canto dentro de canto")],
@@ -72,7 +72,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
   },
   estados: {
     label: l("Estados"),
-    description: l("Como cada controle do refy responde ao mouse, ao teclado, ao toque e ao arrasto, e o que muda quando está selecionado ou desabilitado."),
+    description: l("Como cada controle do Refy responde ao mouse, ao teclado, ao toque e ao arrasto, e o que muda quando está selecionado ou desabilitado."),
     sections: [
       ["estados", l("Os seis estados")],
       ["pressionado", l("Camada do pressionado")],
@@ -81,7 +81,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
   },
   acessibilidade: {
     label: l("Acessibilidade"),
-    description: l("O que o refy garante em foco, alto contraste, contraste, teclado e movimento, e o que fica com quem monta a tela."),
+    description: l("O que o Refy garante em foco, alto contraste, contraste, teclado e movimento, e o que fica com quem monta a tela."),
     sections: [
       ["foco", l("Foco visível")],
       ["alto-contraste", l("Alto contraste do Windows")],
@@ -97,7 +97,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
   },
   conteudo: {
     label: l("Conteúdo"),
-    description: l("Como escrever o texto da interface com o refy: voz, botões, erros, estado vazio, confirmação, datas e números, e os textos que os componentes já trazem."),
+    description: l("Como escrever o texto da interface com o Refy: voz, botões, erros, estado vazio, confirmação, datas e números, e os textos que os componentes já trazem."),
     sections: [
       ["voz", l("Voz")],
       ["botoes", l("Botões e links")],
@@ -110,7 +110,7 @@ export const foundationMeta: Record<FoundationTopic, { label: L3; description: L
   },
   direcao: {
     label: l("Direção", { en: "Writing direction", es: "Dirección de escritura" }),
-    description: l("Árabe, hebraico e persa leem da direita para a esquerda. Com dir=\"rtl\", o refy espelha."),
+    description: l("Árabe, hebraico e persa leem da direita para a esquerda. Com dir=\"rtl\", o Refy espelha."),
     sections: [
       ["ligar", l("Ligar")],
       ["exemplo", l("Lado a lado")],

@@ -17,16 +17,16 @@ export function cdnPage(version) {
 <div id="root"></div>
 <script type="module">
 // O /+esm do jsDelivr reescreve "react" para uma URL com versão fechada. A página importa
-// o React dessa mesma URL; com outra, o refy e a página teriam duas cópias do React.
-const refy = "${npm}/@refy-design/web@${version}/+esm";
-const source = await (await fetch(refy)).text();
+// o React dessa mesma URL; com outra, o Refy e a página teriam duas cópias do React.
+const Refy = "${npm}/@refy-design/web@${version}/+esm";
+const source = await (await fetch(Refy)).text();
 const at = source.indexOf("/npm/react@");
-if (at < 0) throw new Error("o /+esm do refy não importa o React do jsDelivr");
+if (at < 0) throw new Error("o /+esm do Refy não importa o React do jsDelivr");
 const react = source.slice(at + "/npm/react@".length, source.indexOf("/", at + "/npm/react@".length));
 const [{ createElement: h }, { createRoot }, { Button, Card, Input }] = await Promise.all([
   import("${npm}/react@" + react + "/+esm"),
   import("${npm}/react-dom@" + react + "/client/+esm"),
-  import(refy),
+  import(Refy),
 ]);
 createRoot(document.getElementById("root")).render(
   h(Card, { "data-cdn": "card" },

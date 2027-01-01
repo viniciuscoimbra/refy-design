@@ -83,7 +83,7 @@ export interface ComponentDocument extends DocumentationGuidanceData {
   examples: ExampleSource[];
   /** Ganchos de tema que só esta família lê, com o valor quando o tema não define. */
   tokens: Array<{ name: string; fallback: string }>;
-  /** Tipos do refy citados nas propriedades, com campos, formas ou valores aceitos. */
+  /** Tipos do Refy citados nas propriedades, com campos, formas ou valores aceitos. */
   types?: TypeDefinition[];
   /** Estado calculado por scripts/maturity-evidence.mjs; gaps lista o que falta para estável. */
   maturity: { state: "nao-avaliado" | "experimental" | "estavel" | "depreciado"; gaps?: string[] };

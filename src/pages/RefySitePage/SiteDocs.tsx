@@ -209,11 +209,11 @@ interface StartText {
 const startText: Record<Locale, StartText> = {
   pt: {
     sections: { agente: "Com o seu agente", projeto: "1. Projeto", instalar: "2. Instalar", estilos: "3. Estilos", tela: "4. Primeira tela", depois: "Depois" },
-    project: <>O refy roda em app React 18 ou mais: Vite, Next.js ou outro. Sem projeto ainda, crie um com o Vite:</>,
+    project: <>O Refy roda em app React 18 ou mais: Vite, Next.js ou outro. Sem projeto ainda, crie um com o Vite:</>,
     install: <>Para app React Native, o pacote é outro: veja a aba Mobile da <a href="/docs/instalacao">Instalação</a>.</>,
     styles: <>Importe os tokens e as fontes uma vez, no arquivo de entrada (<code>src/main.tsx</code> no Vite):</>,
     screen: <>Troque o conteúdo de <code>src/App.tsx</code>. <code>ThemeProvider</code> aplica o tema em tudo que está dentro dele.</>,
-    run: <>Rode <code>npm run dev</code>. O botão aparece com o tema do refy. Para usar a sua marca, troque <code>refySiteTheme</code> por um arquivo de tema.</>,
+    run: <>Rode <code>npm run dev</code>. O botão aparece com o tema do Refy. Para usar a sua marca, troque <code>refySiteTheme</code> por um arquivo de tema.</>,
     folder: "meu-app", button: "Começar",
     next: [
       ["/componentes", "Componentes", "Cada ficha mostra a versão web e a mobile, com exemplo, uso e API."],
@@ -224,11 +224,11 @@ const startText: Record<Locale, StartText> = {
   },
   en: {
     sections: { agente: "With your agent", projeto: "1. Project", instalar: "2. Install", estilos: "3. Styles", tela: "4. First screen", depois: "Next" },
-    project: <>refy runs in any React 18+ app: Vite, Next.js or another. No project yet? Create one with Vite:</>,
+    project: <>Refy runs in any React 18+ app: Vite, Next.js or another. No project yet? Create one with Vite:</>,
     install: <>For a React Native app the package is a different one: see the Mobile tab in <a href="/docs/instalacao">Installation</a>.</>,
     styles: <>Import the tokens and fonts once, in the entry file (<code>src/main.tsx</code> in Vite):</>,
     screen: <>Replace the content of <code>src/App.tsx</code>. <code>ThemeProvider</code> applies the theme to everything inside it.</>,
-    run: <>Run <code>npm run dev</code>. The button shows up in the refy theme. To use your brand, swap <code>refySiteTheme</code> for a theme file.</>,
+    run: <>Run <code>npm run dev</code>. The button shows up in the Refy theme. To use your brand, swap <code>refySiteTheme</code> for a theme file.</>,
     folder: "my-app", button: "Get started",
     next: [
       ["/componentes", "Components", "Every page shows the web and the mobile version, with example, usage and API."],
@@ -239,11 +239,11 @@ const startText: Record<Locale, StartText> = {
   },
   es: {
     sections: { agente: "Con tu agente", projeto: "1. Proyecto", instalar: "2. Instalar", estilos: "3. Estilos", tela: "4. Primera pantalla", depois: "Después" },
-    project: <>refy funciona en cualquier app React 18 o superior: Vite, Next.js u otra. ¿Todavía sin proyecto? Crea uno con Vite:</>,
+    project: <>Refy funciona en cualquier app React 18 o superior: Vite, Next.js u otra. ¿Todavía sin proyecto? Crea uno con Vite:</>,
     install: <>Para una app React Native el paquete es otro: mira la pestaña Móvil de <a href="/docs/instalacao">Instalación</a>.</>,
     styles: <>Importa los tokens y las fuentes una vez, en el archivo de entrada (<code>src/main.tsx</code> en Vite):</>,
     screen: <>Reemplaza el contenido de <code>src/App.tsx</code>. <code>ThemeProvider</code> aplica el tema a todo lo que está dentro.</>,
-    run: <>Ejecuta <code>npm run dev</code>. El botón aparece con el tema de refy. Para usar tu marca, cambia <code>refySiteTheme</code> por un archivo de tema.</>,
+    run: <>Ejecuta <code>npm run dev</code>. El botón aparece con el tema de Refy. Para usar tu marca, cambia <code>refySiteTheme</code> por un archivo de tema.</>,
     folder: "mi-app", button: "Empezar",
     next: [
       ["/componentes", "Componentes", "Cada ficha muestra la versión web y la móvil, con ejemplo, uso y API."],
@@ -304,25 +304,25 @@ const noBundlerText: Record<Locale, NoBundlerText> = {
   pt: {
     sections: { pagina: "A página", react: "Um React só", tema: "Tema e fontes", teste: "Testada a cada versão" },
     page: <>Salve como <code>index.html</code> e abra no navegador. Precisa de internet; não instala nada.</>,
-    react: <>O <code>/+esm</code> do jsDelivr serve o pacote como módulo e troca <code>react</code> por um endereço do próprio CDN. A página lê esse endereço e importa o React dele. Com outro endereço, a página e o refy teriam duas cópias do React e o primeiro hook quebraria.</>,
+    react: <>O <code>/+esm</code> do jsDelivr serve o pacote como módulo e troca <code>react</code> por um endereço do próprio CDN. A página lê esse endereço e importa o React dele. Com outro endereço, a página e o Refy teriam duas cópias do React e o primeiro hook quebraria.</>,
     noJsx: <>Sem build não há JSX: <code>createElement</code> (aqui <code>h</code>) monta a árvore.</>,
-    theme: <><code>tokens.css</code> traz o tema do refy, <code>fonts.css</code> as fontes dele, <code>global.css</code> aplica fonte e fundo do tema na página inteira e <code>style.css</code> traz os componentes. Cor, fonte e raio vêm desses arquivos: não escreva cor nem fonte à mão na página.</>,
+    theme: <><code>tokens.css</code> traz o tema do Refy, <code>fonts.css</code> as fontes dele, <code>global.css</code> aplica fonte e fundo do tema na página inteira e <code>style.css</code> traz os componentes. Cor, fonte e raio vêm desses arquivos: não escreva cor nem fonte à mão na página.</>,
     test: <>É o mesmo HTML que <code>scripts/check-cdn.mjs</code> abre no Chromium depois de cada release: console sem erro, uma instância só de React, campo com rótulo, botão primário na cor do tema e fontes carregadas. O endereço usa a versão <CdnVersion />.</>,
   },
   en: {
     sections: { pagina: "The page", react: "One React", tema: "Theme and fonts", teste: "Tested on every release" },
     page: <>Save it as <code>index.html</code> and open it in the browser. It needs internet access and installs nothing.</>,
-    react: <>jsDelivr's <code>/+esm</code> serves the package as a module and rewrites <code>react</code> to a URL on the CDN itself. The page reads that URL and imports React from it. With another URL, the page and refy would load two copies of React and the first hook would break.</>,
+    react: <>jsDelivr's <code>/+esm</code> serves the package as a module and rewrites <code>react</code> to a URL on the CDN itself. The page reads that URL and imports React from it. With another URL, the page and Refy would load two copies of React and the first hook would break.</>,
     noJsx: <>Without a build there is no JSX: <code>createElement</code> (here <code>h</code>) builds the tree.</>,
-    theme: <><code>tokens.css</code> brings the refy theme, <code>fonts.css</code> its fonts, <code>global.css</code> applies the theme font and background to the whole page and <code>style.css</code> brings the components. Color, font and radius come from these files: don't hand-write colors or fonts in the page.</>,
+    theme: <><code>tokens.css</code> brings the Refy theme, <code>fonts.css</code> its fonts, <code>global.css</code> applies the theme font and background to the whole page and <code>style.css</code> brings the components. Color, font and radius come from these files: don't hand-write colors or fonts in the page.</>,
     test: <>It is the same HTML that <code>scripts/check-cdn.mjs</code> opens in Chromium after every release: no console errors, a single React instance, a labelled input, the primary button in the theme color and the fonts loaded. The URLs use version <CdnVersion />.</>,
   },
   es: {
     sections: { pagina: "La página", react: "Un solo React", tema: "Tema y fuentes", teste: "Probada en cada versión" },
     page: <>Guárdala como <code>index.html</code> y ábrela en el navegador. Necesita internet y no instala nada.</>,
-    react: <>El <code>/+esm</code> de jsDelivr sirve el paquete como módulo y cambia <code>react</code> por una dirección del propio CDN. La página lee esa dirección e importa React de ella. Con otra dirección, la página y refy tendrían dos copias de React y el primer hook fallaría.</>,
+    react: <>El <code>/+esm</code> de jsDelivr sirve el paquete como módulo y cambia <code>react</code> por una dirección del propio CDN. La página lee esa dirección e importa React de ella. Con otra dirección, la página y Refy tendrían dos copias de React y el primer hook fallaría.</>,
     noJsx: <>Sin build no hay JSX: <code>createElement</code> (aquí <code>h</code>) arma el árbol.</>,
-    theme: <><code>tokens.css</code> trae el tema de refy, <code>fonts.css</code> sus fuentes, <code>global.css</code> aplica la fuente y el fondo del tema a toda la página y <code>style.css</code> trae los componentes. Color, fuente y radio vienen de esos archivos: no escribas colores ni fuentes a mano en la página.</>,
+    theme: <><code>tokens.css</code> trae el tema de Refy, <code>fonts.css</code> sus fuentes, <code>global.css</code> aplica la fuente y el fondo del tema a toda la página y <code>style.css</code> trae los componentes. Color, fuente y radio vienen de esos archivos: no escribas colores ni fuentes a mano en la página.</>,
     test: <>Es el mismo HTML que <code>scripts/check-cdn.mjs</code> abre en Chromium después de cada release: consola sin errores, una sola instancia de React, campo con etiqueta, botón primario en el color del tema y fuentes cargadas. La dirección usa la versión <CdnVersion />.</>,
   },
 };
@@ -405,7 +405,7 @@ function versionsPage(locale: Locale): DocBody {
   };
 }
 
-// A2UI: o pacote @refy-design/a2ui desenha mensagens A2UI 1.0 com os componentes do refy.
+// A2UI: o pacote @refy-design/a2ui desenha mensagens A2UI 1.0 com os componentes do Refy.
 // Código conferido contra packages/a2ui (index.ts, definition.ts, native.tsx e README).
 export const a2uiCatalogId = "https://refy.design/a2ui/v1";
 export const a2uiPieces = ["Text", "Image", "Row", "Column", "List", "Card", "Divider", "Button", "TextField", "CheckBox", "ChoicePicker", "Slider"];
@@ -477,13 +477,13 @@ interface A2uiText {
 const a2uiText: Record<Locale, A2uiText> = {
   pt: {
     sections: { "o-que-e": "O que é", instalar: "Instalar", web: "Web", mobile: "Mobile", servidor: "Validar no servidor", regras: "Regras", requisitos: "Requisitos" },
-    what: <><code>@refy-design/a2ui</code> é um catálogo <a href="https://a2ui.org">A2UI</a> 1.0. O agente descreve a tela em mensagens A2UI; o app desenha cada peça com o componente do refy e o tema que ele já usa. Id do catálogo: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} peças. {a2uiPieces.length} com os esquemas do catálogo básico v1 do A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} famílias do refy, com dados e ações declarados no JSON: {a2uiCuratedPieces.join(", ")}. As mesmas mensagens desenham as mesmas peças na web e no mobile. Para ver as peças em uso, abra o <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
+    what: <><code>@refy-design/a2ui</code> é um catálogo <a href="https://a2ui.org">A2UI</a> 1.0. O agente descreve a tela em mensagens A2UI; o app desenha cada peça com o componente do Refy e o tema que ele já usa. Id do catálogo: <code>{a2uiCatalogId}</code>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} peças. {a2uiPieces.length} com os esquemas do catálogo básico v1 do A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} famílias do Refy, com dados e ações declarados no JSON: {a2uiCuratedPieces.join(", ")}. As mesmas mensagens desenham as mesmas peças na web e no mobile. Para ver as peças em uso, abra o <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
     experimental: <>Experimental (0.x): as bibliotecas do A2UI estão fixas na 0.15.0 e a API pode mudar entre versões menores.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Cada plataforma instala só o próprio renderizador: <code>@a2ui/react</code> e <code>react-dom</code> são dependências opcionais, e o app React Native não as recebe.</>,
     webUse: <>Crie o processador, entregue a ele as mensagens do agente e desenhe a superfície dentro do <code>ThemeProvider</code>:</>,
-    webTheme: <>O A2UI 1.0 não manda tema no <code>createSurface</code>. A aparência vem do <code>ThemeProvider</code> em volta da superfície, então as mesmas mensagens seguem qualquer tema do refy e o modo claro ou escuro.</>,
+    webTheme: <>O A2UI 1.0 não manda tema no <code>createSurface</code>. A aparência vem do <code>ThemeProvider</code> em volta da superfície, então as mesmas mensagens seguem qualquer tema do Refy e o modo claro ou escuro.</>,
     action: "Mande a ação (nome, surfaceId, contexto resolvido) de volta ao agente.",
     nativeUse: <>No app, o processador e a superfície vêm de <code>@refy-design/a2ui/native</code>, dentro do <code>RefyProvider</code> com o mesmo JSON de tema da web:</>,
     onError: <>Erros da superfície vão para <code>onError</code> do <code>A2uiNativeSurface</code>, com <code>code</code> e <code>message</code>. Sem <code>onError</code>, saem no <code>console.error</code>.</>,
@@ -499,13 +499,13 @@ const a2uiText: Record<Locale, A2uiText> = {
   },
   en: {
     sections: { "o-que-e": "What it is", instalar: "Install", web: "Web", mobile: "Mobile", servidor: "Validate on the server", regras: "Rules", requisitos: "Requirements" },
-    what: <><code>@refy-design/a2ui</code> is an <a href="https://a2ui.org">A2UI</a> 1.0 catalog. The agent describes the screen in A2UI messages; the app draws each piece with the refy component and the theme it already uses. Catalog id: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} pieces. {a2uiPieces.length} with the A2UI basic catalog v1 schemas: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} refy families, with data and actions declared in the JSON: {a2uiCuratedPieces.join(", ")}. The same messages draw the same pieces on the web and on mobile. To see the pieces in use, open the <a href="/para-ias/playground-a2ui">A2UI playground</a>.</>,
+    what: <><code>@refy-design/a2ui</code> is an <a href="https://a2ui.org">A2UI</a> 1.0 catalog. The agent describes the screen in A2UI messages; the app draws each piece with the Refy component and the theme it already uses. Catalog id: <code>{a2uiCatalogId}</code>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} pieces. {a2uiPieces.length} with the A2UI basic catalog v1 schemas: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} Refy families, with data and actions declared in the JSON: {a2uiCuratedPieces.join(", ")}. The same messages draw the same pieces on the web and on mobile. To see the pieces in use, open the <a href="/para-ias/playground-a2ui">A2UI playground</a>.</>,
     experimental: <>Experimental (0.x): the A2UI libraries are pinned at 0.15.0 and the API may change between minor versions.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Each platform installs only its own renderer: <code>@a2ui/react</code> and <code>react-dom</code> are optional peers, so a React Native app does not get them.</>,
     webUse: <>Create the processor, hand it the agent's messages and draw the surface inside <code>ThemeProvider</code>:</>,
-    webTheme: <>A2UI 1.0 does not carry a theme in <code>createSurface</code>. The look comes from the <code>ThemeProvider</code> around the surface, so the same messages follow any refy theme and light or dark mode.</>,
+    webTheme: <>A2UI 1.0 does not carry a theme in <code>createSurface</code>. The look comes from the <code>ThemeProvider</code> around the surface, so the same messages follow any Refy theme and light or dark mode.</>,
     action: "Send the action (name, surfaceId, resolved context) back to your agent.",
     nativeUse: <>In the app, the processor and the surface come from <code>@refy-design/a2ui/native</code>, inside <code>RefyProvider</code> with the same theme JSON as the web:</>,
     onError: <>Surface errors go to the <code>onError</code> of <code>A2uiNativeSurface</code>, with <code>code</code> and <code>message</code>. Without <code>onError</code>, they go to <code>console.error</code>.</>,
@@ -521,13 +521,13 @@ const a2uiText: Record<Locale, A2uiText> = {
   },
   es: {
     sections: { "o-que-e": "Qué es", instalar: "Instalar", web: "Web", mobile: "Móvil", servidor: "Validar en el servidor", regras: "Reglas", requisitos: "Requisitos" },
-    what: <><code>@refy-design/a2ui</code> es un catálogo <a href="https://a2ui.org">A2UI</a> 1.0. El agente describe la pantalla en mensajes A2UI; la app dibuja cada pieza con el componente de refy y el tema que ya usa. Id del catálogo: <code>{a2uiCatalogId}</code>.</>,
-    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} piezas. {a2uiPieces.length} con los esquemas del catálogo básico v1 de A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} familias de refy, con datos y acciones declarados en el JSON: {a2uiCuratedPieces.join(", ")}. Los mismos mensajes dibujan las mismas piezas en la web y en el móvil. Para ver las piezas en uso, abre el <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
+    what: <><code>@refy-design/a2ui</code> es un catálogo <a href="https://a2ui.org">A2UI</a> 1.0. El agente describe la pantalla en mensajes A2UI; la app dibuja cada pieza con el componente de Refy y el tema que ya usa. Id del catálogo: <code>{a2uiCatalogId}</code>.</>,
+    pieces: <>{a2uiPieces.length + a2uiCuratedPieces.length} piezas. {a2uiPieces.length} con los esquemas del catálogo básico v1 de A2UI: {a2uiPieces.join(", ")}. {a2uiCuratedPieces.length} familias de Refy, con datos y acciones declarados en el JSON: {a2uiCuratedPieces.join(", ")}. Los mismos mensajes dibujan las mismas piezas en la web y en el móvil. Para ver las piezas en uso, abre el <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
     experimental: <>Experimental (0.x): las bibliotecas de A2UI están fijadas en 0.15.0 y la API puede cambiar entre versiones menores.</>,
     web: "Web", native: "React Native (Expo)",
     peers: <>Cada plataforma instala solo su propio renderizador: <code>@a2ui/react</code> y <code>react-dom</code> son dependencias opcionales, y la app React Native no las recibe.</>,
     webUse: <>Crea el procesador, pásale los mensajes del agente y dibuja la superficie dentro de <code>ThemeProvider</code>:</>,
-    webTheme: <>A2UI 1.0 no envía tema en <code>createSurface</code>. La apariencia viene del <code>ThemeProvider</code> alrededor de la superficie, así que los mismos mensajes siguen cualquier tema de refy y el modo claro u oscuro.</>,
+    webTheme: <>A2UI 1.0 no envía tema en <code>createSurface</code>. La apariencia viene del <code>ThemeProvider</code> alrededor de la superficie, así que los mismos mensajes siguen cualquier tema de Refy y el modo claro u oscuro.</>,
     action: "Envía la acción (nombre, surfaceId, contexto resuelto) de vuelta al agente.",
     nativeUse: <>En la app, el procesador y la superficie vienen de <code>@refy-design/a2ui/native</code>, dentro de <code>RefyProvider</code> con el mismo JSON de tema de la web:</>,
     onError: <>Los errores de la superficie van a <code>onError</code> de <code>A2uiNativeSurface</code>, con <code>code</code> y <code>message</code>. Sin <code>onError</code>, salen en <code>console.error</code>.</>,
@@ -610,7 +610,7 @@ function a2uiPage(locale: Locale): DocBody {
   };
 }
 
-// Ícones: o refy não traz conjunto próprio e recomenda a Lucide (decisão de 26/12). A página mostra o
+// Ícones: o Refy não traz conjunto próprio e recomenda a Lucide (decisão de 26/12). A página mostra o
 // mesmo código que a regra de página do kit de IA pede, para a IA e quem lê verem a mesma coisa.
 const iconsWebCode = `import { Plus, Trash2 } from "lucide-react";
 import { Button, IconButton } from "@refy-design/web";
@@ -629,23 +629,23 @@ function Icon({ as: Glyph }: { as: typeof Plus }) {
 const iconsText = {
   pt: {
     sections: [["por-que", "Por que a Lucide"], ["web-icons", "Web"], ["mobile-icons", "Mobile"], ["regras", "Regras"]] as Array<[string, string]>,
-    why: <>Licença ISC, cada ícone é importado sozinho (o resto não entra no bundle) e o desenho segue a mesma grade de 24 com traço 2 dos glifos internos do refy. <code>lucide-react</code> e <code>lucide-react-native</code> têm os mesmos nomes. O refy não depende dela: instale no seu app. Outra biblioteca serve se o ícone for um <code>svg</code> que pinta com <code>currentColor</code>.</>,
+    why: <>Licença ISC, cada ícone é importado sozinho (o resto não entra no bundle) e o desenho segue a mesma grade de 24 com traço 2 dos glifos internos do Refy. <code>lucide-react</code> e <code>lucide-react-native</code> têm os mesmos nomes. O Refy não depende dela: instale no seu app. Outra biblioteca serve se o ícone for um <code>svg</code> que pinta com <code>currentColor</code>.</>,
     web: <>Instale com <code>npm i lucide-react</code> e passe o ícone na prop do componente. O CSS do componente dá o tamanho e o ícone herda a cor do texto.</>,
-    mobile: <>Instale com <code>npm i lucide-react-native</code>; o <code>react-native-svg</code> já é requisito do refy. No React Native o ícone não herda tamanho nem cor: o componente publica os dois e o ícone lê com <code>useIconStyle()</code>.</>,
+    mobile: <>Instale com <code>npm i lucide-react-native</code>; o <code>react-native-svg</code> já é requisito do Refy. No React Native o ícone não herda tamanho nem cor: o componente publica os dois e o ícone lê com <code>useIconStyle()</code>.</>,
     rules: [<>Não passe <code>size</code> nem <code>color</code> na web: quem decide é o componente.</>, <>Botão só com ícone leva <code>aria-label</code>.</>, <>Não desenhe <code>svg</code> à mão nem copie o caminho de um ícone para a página.</>],
   },
   en: {
     sections: [["por-que", "Why Lucide"], ["web-icons", "Web"], ["mobile-icons", "Mobile"], ["regras", "Rules"]] as Array<[string, string]>,
-    why: <>ISC license, each icon is imported on its own (the rest stays out of the bundle) and the drawing follows the same 24 grid with a 2 stroke as refy's internal glyphs. <code>lucide-react</code> and <code>lucide-react-native</code> share the same names. refy does not depend on it: install it in your app. Another library works if the icon is an <code>svg</code> painted with <code>currentColor</code>.</>,
+    why: <>ISC license, each icon is imported on its own (the rest stays out of the bundle) and the drawing follows the same 24 grid with a 2 stroke as Refy's internal glyphs. <code>lucide-react</code> and <code>lucide-react-native</code> share the same names. Refy does not depend on it: install it in your app. Another library works if the icon is an <code>svg</code> painted with <code>currentColor</code>.</>,
     web: <>Install with <code>npm i lucide-react</code> and pass the icon in the component's prop. The component's CSS sets the size and the icon inherits the text color.</>,
-    mobile: <>Install with <code>npm i lucide-react-native</code>; <code>react-native-svg</code> is already a refy requirement. In React Native the icon inherits neither size nor color: the component publishes both and the icon reads them with <code>useIconStyle()</code>.</>,
+    mobile: <>Install with <code>npm i lucide-react-native</code>; <code>react-native-svg</code> is already a Refy requirement. In React Native the icon inherits neither size nor color: the component publishes both and the icon reads them with <code>useIconStyle()</code>.</>,
     rules: [<>Do not pass <code>size</code> or <code>color</code> on the web: the component decides.</>, <>An icon-only button takes <code>aria-label</code>.</>, <>Do not draw an <code>svg</code> by hand or copy an icon's path into the page.</>],
   },
   es: {
     sections: [["por-que", "Por qué Lucide"], ["web-icons", "Web"], ["mobile-icons", "Móvil"], ["regras", "Reglas"]] as Array<[string, string]>,
-    why: <>Licencia ISC, cada ícono se importa solo (el resto no entra en el bundle) y el dibujo sigue la misma grilla de 24 con trazo 2 de los glifos internos de refy. <code>lucide-react</code> y <code>lucide-react-native</code> tienen los mismos nombres. refy no depende de ella: instálala en tu app. Otra biblioteca sirve si el ícono es un <code>svg</code> que pinta con <code>currentColor</code>.</>,
+    why: <>Licencia ISC, cada ícono se importa solo (el resto no entra en el bundle) y el dibujo sigue la misma grilla de 24 con trazo 2 de los glifos internos de Refy. <code>lucide-react</code> y <code>lucide-react-native</code> tienen los mismos nombres. Refy no depende de ella: instálala en tu app. Otra biblioteca sirve si el ícono es un <code>svg</code> que pinta con <code>currentColor</code>.</>,
     web: <>Instala con <code>npm i lucide-react</code> y pasa el ícono en la prop del componente. El CSS del componente da el tamaño y el ícono hereda el color del texto.</>,
-    mobile: <>Instala con <code>npm i lucide-react-native</code>; <code>react-native-svg</code> ya es requisito de refy. En React Native el ícono no hereda tamaño ni color: el componente publica los dos y el ícono los lee con <code>useIconStyle()</code>.</>,
+    mobile: <>Instala con <code>npm i lucide-react-native</code>; <code>react-native-svg</code> ya es requisito de Refy. En React Native el ícono no hereda tamaño ni color: el componente publica los dos y el ícono los lee con <code>useIconStyle()</code>.</>,
     rules: [<>No pases <code>size</code> ni <code>color</code> en la web: decide el componente.</>, <>Un botón solo con ícono lleva <code>aria-label</code>.</>, <>No dibujes un <code>svg</code> a mano ni copies el trazado de un ícono en la página.</>],
   },
 };
@@ -709,7 +709,7 @@ const pt: Record<BaseTopic, DocBody> = {
     body: (<>
       <section id="arquivo">
         <h2>O arquivo</h2>
-        <p><code>tokens</code> vale para todos os modos. Token que você não escreve vem da base do refy.</p>
+        <p><code>tokens</code> vale para todos os modos. Token que você não escreve vem da base do Refy.</p>
         <CodeBlock label="tema.json" language="json" code={themeFile} />
       </section>
       <section id="aplicar">
@@ -723,7 +723,7 @@ const pt: Record<BaseTopic, DocBody> = {
       </section>
       <section id="vidro">
         <h2>Vidro</h2>
-        <p><code>"material": "glass"</code> faz Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast e Accordion desenharem vidro líquido: dobram a página atrás deles, incham no toque, a seleção do Segmented viaja como lente e o botão do Switch se arrasta e o vidro do botão que abre um Menu ou um Popover cresce até virar o painel. Os campos (Input, Select, Multiselect, Combobox, PhoneInput e Textarea) e o Chip de filtro usam o mesmo vidro. O tema Glass do refy já vem assim. O motor é o do Liquid Glass UI (MIT) e só é baixado quando um tema de vidro monta um desses componentes. Sem WebGL2 vale o CSS do tema.</p>
+        <p><code>"material": "glass"</code> faz Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast e Accordion desenharem vidro líquido: dobram a página atrás deles, incham no toque, a seleção do Segmented viaja como lente e o botão do Switch se arrasta e o vidro do botão que abre um Menu ou um Popover cresce até virar o painel. Os campos (Input, Select, Multiselect, Combobox, PhoneInput e Textarea) e o Chip de filtro usam o mesmo vidro. O tema Glass do Refy já vem assim. O motor é o do Liquid Glass UI (MIT) e só é baixado quando um tema de vidro monta um desses componentes. Sem WebGL2 vale o CSS do tema.</p>
         <p>No Mobile o mesmo tema desenha vidro fosco. Para o vidro que dobra a tela, instale o <code>@shopify/react-native-skia</code> e envolva a tela em <code>GlassBackdrop</code>, de <code>@refy-design/mobile/glass</code>.</p>
         <CodeBlock label="vidro.json" language="json" code={glassFile} />
       </section>
@@ -784,7 +784,7 @@ const en: Record<BaseTopic, DocBody> = {
     body: (<>
       <section id="arquivo">
         <h2>The file</h2>
-        <p><code>tokens</code> applies to every mode. Any token you leave out comes from the refy base.</p>
+        <p><code>tokens</code> applies to every mode. Any token you leave out comes from the Refy base.</p>
         <CodeBlock label="theme.json" language="json" code={themeFile} />
       </section>
       <section id="aplicar">
@@ -798,7 +798,7 @@ const en: Record<BaseTopic, DocBody> = {
       </section>
       <section id="vidro">
         <h2>Glass</h2>
-        <p><code>"material": "glass"</code> makes Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast and Accordion draw liquid glass: they bend the page behind them, swell under a press, the Segmented selection travels as a lens and the Switch knob can be dragged and the glass of the button that opens a Menu or a Popover grows into the panel. The fields (Input, Select, Multiselect, Combobox, PhoneInput and Textarea) and the filter Chip use the same glass. refy's Glass theme ships this way. The engine is Liquid Glass UI (MIT) and loads only when a glass theme mounts one of these components. Without WebGL2 the theme's CSS stays.</p>
+        <p><code>"material": "glass"</code> makes Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast and Accordion draw liquid glass: they bend the page behind them, swell under a press, the Segmented selection travels as a lens and the Switch knob can be dragged and the glass of the button that opens a Menu or a Popover grows into the panel. The fields (Input, Select, Multiselect, Combobox, PhoneInput and Textarea) and the filter Chip use the same glass. Refy's Glass theme ships this way. The engine is Liquid Glass UI (MIT) and loads only when a glass theme mounts one of these components. Without WebGL2 the theme's CSS stays.</p>
         <p>On Mobile the same theme draws frosted glass. For glass that bends the screen, install <code>@shopify/react-native-skia</code> and wrap the screen in <code>GlassBackdrop</code>, from <code>@refy-design/mobile/glass</code>.</p>
         <CodeBlock label="glass.json" language="json" code={glassFile} />
       </section>
@@ -859,7 +859,7 @@ const es: Record<BaseTopic, DocBody> = {
     body: (<>
       <section id="arquivo">
         <h2>El archivo</h2>
-        <p><code>tokens</code> vale para todos los modos. El token que no escribes viene de la base de refy.</p>
+        <p><code>tokens</code> vale para todos los modos. El token que no escribes viene de la base de Refy.</p>
         <CodeBlock label="tema.json" language="json" code={themeFile} />
       </section>
       <section id="aplicar">
@@ -873,7 +873,7 @@ const es: Record<BaseTopic, DocBody> = {
       </section>
       <section id="vidro">
         <h2>Vidrio</h2>
-        <p><code>"material": "glass"</code> hace que Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast y Accordion dibujen vidrio líquido: curvan la página detrás de ellos, se hinchan al tocarlos, la selección de Segmented viaja como una lente y el botón de Switch se arrastra y el vidrio del botón que abre un Menu o un Popover crece hasta volverse el panel. Los campos (Input, Select, Multiselect, Combobox, PhoneInput y Textarea) y el Chip de filtro usan el mismo vidrio. El tema Glass de refy ya viene así. El motor es el de Liquid Glass UI (MIT) y solo se descarga cuando un tema de vidrio monta uno de estos componentes. Sin WebGL2 queda el CSS del tema.</p>
+        <p><code>"material": "glass"</code> hace que Button, Card, Segmented, Switch, Checkbox, Slider, Input, Modal, Menu, Popover, Toast y Accordion dibujen vidrio líquido: curvan la página detrás de ellos, se hinchan al tocarlos, la selección de Segmented viaja como una lente y el botón de Switch se arrastra y el vidrio del botón que abre un Menu o un Popover crece hasta volverse el panel. Los campos (Input, Select, Multiselect, Combobox, PhoneInput y Textarea) y el Chip de filtro usan el mismo vidrio. El tema Glass de Refy ya viene así. El motor es el de Liquid Glass UI (MIT) y solo se descarga cuando un tema de vidrio monta uno de estos componentes. Sin WebGL2 queda el CSS del tema.</p>
         <p>En Mobile el mismo tema dibuja vidrio esmerilado. Para el vidrio que curva la pantalla, instala <code>@shopify/react-native-skia</code> y envuelve la pantalla en <code>GlassBackdrop</code>, de <code>@refy-design/mobile/glass</code>.</p>
         <CodeBlock label="vidrio.json" language="json" code={glassFile} />
       </section>
@@ -1018,9 +1018,9 @@ function DocsIndex({ onLink }: { onLink: (href: string) => void }) {
 }
 // A mesma frase da descrição do HTML estático (site-seo.mjs, docsDesc).
 const docsIndexText: Record<Locale, string> = {
-  pt: "Instalação, fundamentos, padrões, guias por tarefa e referência do refy, na ordem da barra lateral.",
-  en: "Installation, foundations, patterns, task guides and reference for refy, in sidebar order.",
-  es: "Instalación, fundamentos, patrones, guías por tarea y referencia de refy, en el orden de la barra lateral.",
+  pt: "Instalação, fundamentos, padrões, guias por tarefa e referência do Refy, na ordem da barra lateral.",
+  en: "Installation, foundations, patterns, task guides and reference for Refy, in sidebar order.",
+  es: "Instalación, fundamentos, patrones, guías por tarea y referencia de Refy, en el orden de la barra lateral.",
 };
 
 export function DocsPage({ topic, onLink }: { topic?: DocTopic; onLink: (href: string) => void }) {

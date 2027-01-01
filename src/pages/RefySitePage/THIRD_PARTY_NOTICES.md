@@ -11,6 +11,6 @@ Esta pasta é o código do site refy.design. Ela não faz parte do que `@refy-de
 
 ## Selo do Serverdex
 
-- Uso: selo da página MCP (`assets/badges/serverdex.svg`), com link para a página do refy no Serverdex.
+- Uso: selo da página MCP (`assets/badges/serverdex.svg`), com link para a página do Refy no Serverdex.
 - Origem: https://serverdex.io/brand/badge.svg, copiado para o repositório para o site não carregar imagem de outro domínio.
 - A marca é do Serverdex; o arquivo não faz parte de nenhum pacote publicado.

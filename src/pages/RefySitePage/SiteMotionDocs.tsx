@@ -115,7 +115,7 @@ interface MotionText {
 
 const text: Record<Locale, MotionText> = {
   pt: {
-    what: "Os componentes do refy já têm movimento funcional: confirmam um toque, abrem um menu da origem e fecham de volta. @refy-design/web/motion é a outra metade: entrada de seção, título que sobe por linha, grade em sequência, filtro que reorganiza com FLIP, botão que segue o mouse e número que conta. Tudo com as molas do Material 3.",
+    what: "Os componentes do Refy já têm movimento funcional: confirmam um toque, abrem um menu da origem e fecham de volta. @refy-design/web/motion é a outra metade: entrada de seção, título que sobe por linha, grade em sequência, filtro que reorganiza com FLIP, botão que segue o mouse e número que conta. Tudo com as molas do Material 3.",
     weight: "Não tem dependência: usa a Web Animations API e CSS. Fica fora do ponto de entrada principal, então quem não importa este caminho não carrega nada dele.",
     install: "Vem no @refy-design/web. Importe o CSS uma vez, ao lado do tokens.css:",
     react: `Componentes: ${pieces.join(", ")}. O HTML do servidor já sai no estado final; a animação começa no navegador, quando a peça entra na tela.`,
@@ -137,7 +137,7 @@ const text: Record<Locale, MotionText> = {
     gsap: "O núcleo não usa GSAP: são 6 KB gzip, contra 28 KB do núcleo do GSAP e mais 18 KB do ScrollTrigger, e a licença do GSAP proíbe uso em ferramenta visual que concorra com o Webflow, o que pega o Playground. Se o seu app já usa GSAP, as durações e curvas estão nas variáveis --motion-spring-* e em motionCurves(), prontas para passar a qualquer biblioteca.",
   },
   en: {
-    what: "refy components already have functional motion: they confirm a tap, open a menu from its origin and close back into it. @refy-design/web/motion is the other half: section entrances, titles that rise line by line, staggered grids, filters that rearrange with FLIP, buttons that follow the mouse and numbers that count. All with the Material 3 springs.",
+    what: "Refy components already have functional motion: they confirm a tap, open a menu from its origin and close back into it. @refy-design/web/motion is the other half: section entrances, titles that rise line by line, staggered grids, filters that rearrange with FLIP, buttons that follow the mouse and numbers that count. All with the Material 3 springs.",
     weight: "No dependencies: it uses the Web Animations API and CSS. It sits outside the main entry point, so an app that does not import this path loads none of it.",
     install: "It ships in @refy-design/web. Import the CSS once, next to tokens.css:",
     react: `Components: ${pieces.join(", ")}. Server HTML already renders the final state; the animation starts in the browser when the piece enters the screen.`,
@@ -159,7 +159,7 @@ const text: Record<Locale, MotionText> = {
     gsap: "The core does not use GSAP: 6 KB gzip, against 28 KB for the GSAP core plus 18 KB for ScrollTrigger, and the GSAP license forbids use in a visual tool that competes with Webflow, which covers the Playground. If your app already uses GSAP, durations and curves are in the --motion-spring-* variables and in motionCurves(), ready to hand to any library.",
   },
   es: {
-    what: "Los componentes de refy ya tienen movimiento funcional: confirman un toque, abren un menú desde su origen y lo cierran de vuelta. @refy-design/web/motion es la otra mitad: entrada de secciones, títulos que suben por línea, cuadrículas en secuencia, filtros que se reordenan con FLIP, botones que siguen al mouse y números que cuentan. Todo con los resortes de Material 3.",
+    what: "Los componentes de Refy ya tienen movimiento funcional: confirman un toque, abren un menú desde su origen y lo cierran de vuelta. @refy-design/web/motion es la otra mitad: entrada de secciones, títulos que suben por línea, cuadrículas en secuencia, filtros que se reordenan con FLIP, botones que siguen al mouse y números que cuentan. Todo con los resortes de Material 3.",
     weight: "No tiene dependencias: usa la Web Animations API y CSS. Queda fuera del punto de entrada principal, así que la app que no importa este camino no carga nada de él.",
     install: "Viene en @refy-design/web. Importa el CSS una vez, junto a tokens.css:",
     react: `Componentes: ${pieces.join(", ")}. El HTML del servidor ya sale en el estado final; la animación empieza en el navegador, cuando la pieza entra en pantalla.`,

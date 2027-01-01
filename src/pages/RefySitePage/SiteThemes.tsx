@@ -302,9 +302,9 @@ export function ThemesGallery({ onLink }: { onLink: OnLink }) {
           <div className={styles.body}>
             <h2>{t({ pt: "Seu tema", en: "Your theme", es: "Tu tema" })}</h2>
             <p>{t({
-              pt: "Comece de uma cor no editor de tema ou peça à sua IA pelo MCP do refy, que também lê as cores e a fonte do seu site. Sai um arquivo só, com claro e escuro e contraste conferido.",
-              en: "Start from a color in the theme editor or ask your AI through the refy MCP, which also reads your site's colors and font. You get a single file, with light and dark and checked contrast.",
-              es: "Empieza con un color en el editor de temas o pídele a tu IA por el MCP de refy, que también lee los colores y la fuente de tu sitio. Sale un solo archivo, con claro y oscuro y contraste verificado.",
+              pt: "Comece de uma cor no editor de tema ou peça à sua IA pelo MCP do Refy, que também lê as cores e a fonte do seu site. Sai um arquivo só, com claro e escuro e contraste conferido.",
+              en: "Start from a color in the theme editor or ask your AI through the Refy MCP, which also reads your site's colors and font. You get a single file, with light and dark and checked contrast.",
+              es: "Empieza con un color en el editor de temas o pídele a tu IA por el MCP de Refy, que también lee los colores y la fuente de tu sitio. Sale un solo archivo, con claro y oscuro y contraste verificado.",
             })}</p>
             <div><Button variant="primary" size="sm" onClick={() => create.onClick()}>{t({ pt: "Criar tema", en: "Create theme", es: "Crear tema" })}</Button></div>
           </div>

@@ -127,20 +127,20 @@ const pagePaths: Record<SitePage, string> = {
 };
 const pageTitles: Record<SitePage, Record<Locale, string>> = {
   home: { pt: homeSeo.pt.title, en: homeSeo.en.title, es: homeSeo.es.title },
-  docs: { pt: "Instalação · refy", en: "Installation · refy", es: "Instalación · refy" },
-  components: { pt: "Componentes · refy", en: "Components · refy", es: "Componentes · refy" },
-  accordion: { pt: "Componentes · refy", en: "Components · refy", es: "Componentes · refy" },
-  blocks: { pt: "Templates · refy", en: "Templates · refy", es: "Plantillas · refy" },
-  charts: { pt: "Gráficos D3 · refy", en: "D3 charts · refy", es: "Gráficos D3 · refy" },
-  themes: { pt: "Temas · refy", en: "Themes · refy", es: "Temas · refy" },
-  themeEditor: { pt: "Criar tema · refy", en: "Create a theme · refy", es: "Crear tema · refy" },
-  typography: { pt: "Tipografia · refy", en: "Typography · refy", es: "Tipografía · refy" },
-  ai: { pt: "Para IAs · refy", en: "For AI · refy", es: "Para IAs · refy" },
-  playground: { pt: "Playground · refy", en: "Playground · refy", es: "Playground · refy" },
-  collection: { pt: "Coleções · refy", en: "Collections · refy", es: "Colecciones · refy" },
-  contribute: { pt: "Contribuir · refy", en: "Contributing · refy", es: "Contribuir · refy" },
-  maintainer: { pt: "Quem mantém · refy", en: "Maintainers · refy", es: "Quién lo mantiene · refy" },
-  blog: { pt: "Blog · refy", en: "Blog · refy", es: "Blog · refy" },
+  docs: { pt: "Instalação · Refy", en: "Installation · Refy", es: "Instalación · Refy" },
+  components: { pt: "Componentes · Refy", en: "Components · Refy", es: "Componentes · Refy" },
+  accordion: { pt: "Componentes · Refy", en: "Components · Refy", es: "Componentes · Refy" },
+  blocks: { pt: "Templates · Refy", en: "Templates · Refy", es: "Plantillas · Refy" },
+  charts: { pt: "Gráficos D3 · Refy", en: "D3 charts · Refy", es: "Gráficos D3 · Refy" },
+  themes: { pt: "Temas · Refy", en: "Themes · Refy", es: "Temas · Refy" },
+  themeEditor: { pt: "Criar tema · Refy", en: "Create a theme · Refy", es: "Crear tema · Refy" },
+  typography: { pt: "Tipografia · Refy", en: "Typography · Refy", es: "Tipografía · Refy" },
+  ai: { pt: "Para IAs · Refy", en: "For AI · Refy", es: "Para IAs · Refy" },
+  playground: { pt: "Playground · Refy", en: "Playground · Refy", es: "Playground · Refy" },
+  collection: { pt: "Coleções · Refy", en: "Collections · Refy", es: "Colecciones · Refy" },
+  contribute: { pt: "Contribuir · Refy", en: "Contributing · Refy", es: "Contribuir · Refy" },
+  maintainer: { pt: "Quem mantém · Refy", en: "Maintainers · Refy", es: "Quién lo mantiene · Refy" },
+  blog: { pt: "Blog · Refy", en: "Blog · Refy", es: "Blog · Refy" },
 };
 const cta = {
   start: { pt: "Começar", en: "Get started", es: "Empezar" },
@@ -446,7 +446,7 @@ function GitHubStars() {
       href={githubUrl}
       target="_blank"
       leadingIcon={githubIcon}
-      aria-label={t({ pt: "refy no GitHub", en: "refy on GitHub", es: "refy en GitHub" })}
+      aria-label={t({ pt: "Refy no GitHub", en: "Refy on GitHub", es: "Refy en GitHub" })}
     >
       {stars !== null && stars >= starsShownFrom ? <span className={styles.starCount}>{stars.toLocaleString(htmlLang[locale])}</span> : null}
     </Button>
@@ -544,26 +544,26 @@ const landingCopy = {
     text: { pt: "Troque o tema e a tela inteira muda de cor, fonte, raio e densidade. Os componentes e o que eles fazem continuam iguais: o tema é um arquivo.", en: "Switch the theme and the whole screen changes color, font, radius and density. The components and what they do stay the same: the theme is one file.", es: "Cambia el tema y toda la pantalla cambia de color, fuente, radio y densidad. Los componentes y lo que hacen siguen iguales: el tema es un archivo." },
     template: { pt: "Tela", en: "Screen", es: "Pantalla" },
     theme: { pt: "Tema do site", en: "Site theme", es: "Tema del sitio" },
-    frame: { pt: "Template do refy, interativo", en: "refy template, interactive", es: "Plantilla de refy, interactiva" },
+    frame: { pt: "Template do Refy, interativo", en: "Refy template, interactive", es: "Plantilla de Refy, interactiva" },
     open: { pt: "Abrir este template", en: "Open this template", es: "Abrir esta plantilla" },
     gallery: { pt: "Ver todos os temas", en: "See all themes", es: "Ver todos los temas" },
     own: { pt: "Criar o tema da sua marca", en: "Make your brand theme", es: "Crear el tema de tu marca" },
   },
   agent: {
-    title: { pt: "Sua IA já sabe usar o refy.", en: "Your AI already knows refy.", es: "Tu IA ya sabe usar refy." },
+    title: { pt: "Sua IA já sabe usar o Refy.", en: "Your AI already knows Refy.", es: "Tu IA ya sabe usar Refy." },
     text: { pt: "O catálogo, as regras e as props de cada componente chegam ao agente pelo MCP. Ele consulta antes de escrever e confere a tela depois, então não inventa peça.", en: "The catalog, the rules and each component's props reach the agent through MCP. It looks things up before writing and checks the screen after, so it does not make up parts.", es: "El catálogo, las reglas y las props de cada componente llegan al agente por MCP. Consulta antes de escribir y revisa la pantalla después, así no inventa piezas." },
     claude: { pt: "Conector na loja do Claude", en: "Connector in the Claude directory", es: "Conector en el directorio de Claude" },
     chatgpt: { pt: "App na loja do ChatGPT", en: "App in the ChatGPT store", es: "App en la tienda de ChatGPT" },
     mcp: { pt: "MCP para Cursor, VS Code e qualquer cliente", en: "MCP for Cursor, VS Code and any client", es: "MCP para Cursor, VS Code y cualquier cliente" },
     plugin: { pt: "Plugin para Claude Code e Codex", en: "Plugin for Claude Code and Codex", es: "Plugin para Claude Code y Codex" },
-    a2ui: { pt: "A2UI: o agente descreve a tela em JSON e o refy desenha", en: "A2UI: the agent describes the screen in JSON and refy draws it", es: "A2UI: el agente describe la pantalla en JSON y refy la dibuja" },
+    a2ui: { pt: "A2UI: o agente descreve a tela em JSON e o Refy desenha", en: "A2UI: the agent describes the screen in JSON and Refy draws it", es: "A2UI: el agente describe la pantalla en JSON y Refy la dibuja" },
     store: { pt: "Abrir na loja", en: "Open in store", es: "Abrir en la tienda" },
     guide: { pt: "Como ligar", en: "How to connect", es: "Cómo conectar" },
     agentic: { pt: "O que é um design system agêntico", en: "What an agentic design system is", es: "Qué es un design system agéntico" },
   },
   templates: {
     title: { pt: "Telas inteiras, prontas para mexer.", en: "Whole screens, ready to change.", es: "Pantallas enteras, listas para cambiar." },
-    text: { pt: "Templates por finalidade, montados só com componentes do refy: mapa, conversa, loja, agenda, painel. Abra um, troque o tema e copie o código.", en: "Templates by purpose, built only from refy components: map, chat, store, calendar, dashboard. Open one, switch the theme and copy the code.", es: "Plantillas por finalidad, hechas solo con componentes de refy: mapa, conversación, tienda, agenda, panel. Abre una, cambia el tema y copia el código." },
+    text: { pt: "Templates por finalidade, montados só com componentes do Refy: mapa, conversa, loja, agenda, painel. Abra um, troque o tema e copie o código.", en: "Templates by purpose, built only from Refy components: map, chat, store, calendar, dashboard. Open one, switch the theme and copy the code.", es: "Plantillas por finalidad, hechas solo con componentes de Refy: mapa, conversación, tienda, agenda, panel. Abre una, cambia el tema y copia el código." },
     all: { pt: "Ver todos os templates", en: "See all templates", es: "Ver todas las plantillas" },
     fresh: { pt: "Novos desde {data}", en: "New since {data}", es: "Nuevas desde el {data}" },
     freshAll: { pt: "Ver os {n} novos", en: "See all {n} new screens", es: "Ver las {n} nuevas" },
@@ -598,9 +598,9 @@ const landingCopy = {
   platforms: {
     title: { pt: "Responsivo na web, nativo no celular.", en: "Responsive on the web, native on the phone.", es: "Responsive en la web, nativo en el móvil." },
     text: { pt: "Você compõe uma vez e a tela se ajusta do desktop ao celular. Para app, o pacote nativo usa os mesmos tokens.", en: "You compose once and the screen adapts from desktop to phone. For apps, the native package uses the same tokens.", es: "Compones una vez y la pantalla se ajusta del escritorio al móvil. Para apps, el paquete nativo usa los mismos tokens." },
-    browserTitle: { pt: "A home do refy num navegador a 1280 px", en: "The refy home in a 1280 px browser", es: "La home de refy en un navegador de 1280 px" },
+    browserTitle: { pt: "A home do Refy num navegador a 1280 px", en: "The Refy home in a 1280 px browser", es: "La home de Refy en un navegador de 1280 px" },
     browser: { pt: "Navegador, 1280 px", en: "Browser, 1280 px", es: "Navegador, 1280 px" },
-    phoneTitle: { pt: "A home do refy num celular a 390 px", en: "The refy home on a 390 px phone", es: "La home de refy en un móvil de 390 px" },
+    phoneTitle: { pt: "A home do Refy num celular a 390 px", en: "The Refy home on a 390 px phone", es: "La home de Refy en un móvil de 390 px" },
     phone: { pt: "Celular, 390 px", en: "Phone, 390 px", es: "Móvil, 390 px" },
   },
 };
@@ -706,7 +706,7 @@ function LandingSections({ navigate, onLink, config, skins: themeIds, fontsReady
       <LandingSection id="landing-extensible" reverse
         title={t(c.extensible.title)}
         text={t(c.extensible.text)}
-        link={<SiteLink href="/docs/como-funciona" onLink={onLink}>{t({ pt: "Como o refy funciona", en: "How refy works", es: "Cómo funciona refy" })}</SiteLink>}>
+        link={<SiteLink href="/docs/como-funciona" onLink={onLink}>{t({ pt: "Como o Refy funciona", en: "How Refy works", es: "Cómo funciona Refy" })}</SiteLink>}>
         <div className={styles.landingProof}>
           <div className={styles.landingAtoms}>
             <figure className={styles.landingPart}>
@@ -786,9 +786,9 @@ const suggestedComposition = {
   es: '<Input label="Nombre" />\n<Button>Continuar</Button>',
 };
 const aiPrompt = {
-  pt: "Leia o contrato de adoção em @refy-design/web/ai/instructions.md.\nInspecione a tela React e seus fluxos antes de alterar o código.\nApresente o de–para dos elementos e preserve validações, eventos e integrações.\nBusque os componentes no catálogo da versão instalada do refy.\nComponha a tela com a API pública e personalize pelo ThemeProvider.\nExecute o checker, tipos e testes de interação; informe gaps e limites.",
-  en: "Read the adoption contract in @refy-design/web/ai/instructions.md.\nInspect the React screen and its flows before changing code.\nMap each current element to its refy equivalent and keep validations, events and integrations.\nLook up components in the catalog of the installed refy version.\nCompose the screen with the public API and customize through ThemeProvider.\nRun the checker, types and interaction tests; report gaps and limits.",
-  es: "Lee el contrato de adopción en @refy-design/web/ai/instructions.md.\nInspecciona la pantalla React y sus flujos antes de cambiar el código.\nPresenta la equivalencia de cada elemento y conserva validaciones, eventos e integraciones.\nBusca los componentes en el catálogo de la versión instalada de refy.\nCompón la pantalla con la API pública y personaliza con ThemeProvider.\nEjecuta el checker, los tipos y las pruebas de interacción; informa brechas y límites.",
+  pt: "Leia o contrato de adoção em @refy-design/web/ai/instructions.md.\nInspecione a tela React e seus fluxos antes de alterar o código.\nApresente o de–para dos elementos e preserve validações, eventos e integrações.\nBusque os componentes no catálogo da versão instalada do Refy.\nComponha a tela com a API pública e personalize pelo ThemeProvider.\nExecute o checker, tipos e testes de interação; informe gaps e limites.",
+  en: "Read the adoption contract in @refy-design/web/ai/instructions.md.\nInspect the React screen and its flows before changing code.\nMap each current element to its Refy equivalent and keep validations, events and integrations.\nLook up components in the catalog of the installed Refy version.\nCompose the screen with the public API and customize through ThemeProvider.\nRun the checker, types and interaction tests; report gaps and limits.",
+  es: "Lee el contrato de adopción en @refy-design/web/ai/instructions.md.\nInspecciona la pantalla React y sus flujos antes de cambiar el código.\nPresenta la equivalencia de cada elemento y conserva validaciones, eventos e integraciones.\nBusca los componentes en el catálogo de la versión instalada de Refy.\nCompón la pantalla con la API pública y personaliza con ThemeProvider.\nEjecuta el checker, los tipos y las pruebas de interacción; informa brechas y límites.",
 };
 const agentToolsCode = {
   pt: "npm exec --offline -- refy-agent catalog formulário\nnpm exec --offline -- refy-agent component Input\nnpm exec --offline -- refy-agent inspect src/Tela.tsx\nnpm exec --offline -- refy-agent check src/Tela.tsx src/tela.css",
@@ -854,7 +854,7 @@ function AIPage({ navigate, go, config }: { navigate: (page: SitePage) => void; 
         </header>
         <section className={styles.aiStores} aria-labelledby="ai-stores">
           <h2 id="ai-stores" className={styles.aiCardTitle}>{t({ pt: "No Claude e no ChatGPT", en: "In Claude and ChatGPT", es: "En Claude y ChatGPT" })}</h2>
-          <p>{t({ pt: "O refy está nas lojas oficiais. Adicione e peça a tela na conversa, sem instalar nada.", en: "refy is in the official stores. Add it and ask for the screen in the chat, with nothing to install.", es: "refy está en las tiendas oficiales. Agrégalo y pide la pantalla en la conversación, sin instalar nada." })}</p>
+          <p>{t({ pt: "O Refy está nas lojas oficiais. Adicione e peça a tela na conversa, sem instalar nada.", en: "Refy is in the official stores. Add it and ask for the screen in the chat, with nothing to install.", es: "Refy está en las tiendas oficiales. Agrégalo y pide la pantalla en la conversación, sin instalar nada." })}</p>
           <StoreButtons
             claude={t({ pt: "Adicionar ao Claude", en: "Add to Claude", es: "Agregar a Claude" })}
             chatgpt={t({ pt: "Adicionar ao ChatGPT", en: "Add to ChatGPT", es: "Agregar a ChatGPT" })}
@@ -1126,7 +1126,7 @@ function SiteShell({
       if (!template) document.title = t(pageTitles.blocks);
       return;
     }
-    document.title = page === "accordion" ? `${component} · refy` : page === "docs" ? (doc ? `${docHead(locale, doc).label} · refy` : "Docs · refy") : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "Coleções")} · refy` : page === "themes" && themeId ? `${themeName(themeIdBySlug(themeId)!)} · ${t(pageTitles.themes)}` : t(pageTitles[page]);
+    document.title = page === "accordion" ? `${component} · Refy` : page === "docs" ? (doc ? `${docHead(locale, doc).label} · Refy` : "Docs · Refy") : page === "ai" && aiTopic === "design-system-agentico" ? agenticSeo[locale].title : page === "ai" && aiTopic ? `${aiPageMeta[locale][aiTopic].label} · Refy` : page === "blog" && post ? `${blogMeta[locale][post].label} · Refy` : page === "collection" ? `${tr(collectionDefinitions.find((item) => item.id === collection)?.label ?? "Coleções")} · Refy` : page === "themes" && themeId ? `${themeName(themeIdBySlug(themeId)!)} · ${t(pageTitles.themes)}` : t(pageTitles[page]);
   }, [routing, page, component, template, doc, collection, aiTopic, post, locale, themeId]);
   useEffect(() => {
     if (initialMode !== undefined) update({ theme: initialMode });
@@ -1314,7 +1314,7 @@ function SiteShell({
         externalIcon={false}
         brand={<SiteBrand />}
         tagline={<>{t({ pt: "Seu design, do seu jeito.", en: "Your design, your way.", es: "Tu diseño, a tu manera." })}<br />{t({ pt: "Construa UI extensíveis e com IA nativa.", en: "Build extensible UI with native AI.", es: "Construye UI extensibles y con IA nativa." })}</>}
-        // Four columns, each named for where its links lead: what refy offers, how to use it, what agents use, and the open-source project.
+        // Four columns, each named for where its links lead: what Refy offers, how to use it, what agents use, and the open-source project.
         columns={[
           {
             title: t({ pt: "Produto", en: "Product", es: "Producto" }),
@@ -1356,7 +1356,7 @@ function SiteShell({
           <ModeControl mode={config.theme} onChange={theme => update({theme})} />
         </>}
         credits={<>{t({ pt: "Mantido por", en: "Maintained by", es: "Mantenido por" })} <a className={styles.inlineLink} href="https://github.com/viniciuscoimbra" target="_blank" rel="noreferrer">Vinícius Coimbra</a> {t({ pt: "e", en: "and", es: "y" })} {githubEnabled ? <a className={styles.inlineLink} href={`${githubUrl}/graphs/contributors`} target="_blank" rel="noreferrer">{t({ pt: "contribuidores", en: "contributors", es: "contribuidores" })}</a> : t({ pt: "contribuidores", en: "contributors", es: "contribuidores" })}.</>}
-        legal={<>© 2026 refy · {t({ pt: "Licença Apache 2.0", en: "Apache License 2.0", es: "Licencia Apache 2.0" })} · <a className={styles.inlineLink} href="https://refy.design">refy.design</a></>}
+        legal={<>© 2026 Refy · {t({ pt: "Licença Apache 2.0", en: "Apache License 2.0", es: "Licencia Apache 2.0" })} · <a className={styles.inlineLink} href="https://refy.design">refy.design</a></>}
       />
       <Command
         width={760}

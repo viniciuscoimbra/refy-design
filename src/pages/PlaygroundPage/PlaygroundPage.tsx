@@ -323,7 +323,7 @@ export function StandalonePlayground({
           title={tr("Começar uma nova personalização?")}
           footer={<><Button variant="secondary" onClick={() => setConfirmDefault(false)}>{tr("Cancelar")}</Button><Button variant="primary" onClick={startDefault}>{tr("Usar tema padrão")}</Button></>}
         >
-          <p>{tr("A configuração atual será substituída pelo tema padrão do refy. Exporte seu tema antes se quiser guardar uma cópia.")}</p>
+          <p>{tr("A configuração atual será substituída pelo tema padrão do Refy. Exporte seu tema antes se quiser guardar uma cópia.")}</p>
         </Modal>
       </ThemeProvider>
     </>

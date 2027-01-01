@@ -16,12 +16,12 @@ import { binSince } from "./docsVersion";
 import type { DocPage } from "./SiteDocs";
 import serverdexBadge from "./assets/badges/serverdex.svg?inline";
 
-// Para IAs: tudo que um agente de código usa para montar tela com o refy mora aqui (pedido de 09/11:
+// Para IAs: tudo que um agente de código usa para montar tela com o Refy mora aqui (pedido de 09/11:
 // o MCP estava escondido nas Docs). A visão geral é /para-ias; MCP, Plugin e CLI têm página própria.
 
 
-const mcpAdd = `claude mcp add refy -- npx --no-install refy-mcp`;
-const mcpAddPinned = `claude mcp add refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
+const mcpAdd = `claude mcp add Refy -- npx --no-install refy-mcp`;
+const mcpAddPinned = `claude mcp add Refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
 const mcpJson = `{
   "mcpServers": {
     "refy": {
@@ -34,7 +34,7 @@ const mcpRemote = "https://refy.design/mcp";
 const serverdexListing = "https://serverdex.io/server/design-refy-refy?utm_source=badge";
 const storeLink = (href: string, label: ReactNode) => <a href={href} target="_blank" rel="noreferrer">{label}</a>;
 const mcpArgs = `["-y", "-p", "${packageName}@${packageVersion}", "refy-mcp"]`;
-const codexAdd = `codex mcp add refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
+const codexAdd = `codex mcp add Refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
 const codexToml = `[mcp_servers.refy]
 command = "npx"
 args = ${mcpArgs}`;
@@ -60,8 +60,8 @@ const mcpText: Record<Locale, McpText> = {
   pt: {
     sections: { web: "Claude, ChatGPT e Gemini na web", requisitos: "Requisitos", "claude-code": "Claude Code", codex: "Codex", kiro: "Kiro", outros: "Cursor, Windsurf e VS Code", ferramentas: "Ferramentas", testar: "Testar", terminal: "Sem MCP", limites: "Limites" },
     web: <>No chat do navegador ou do celular, conecte o servidor remoto. Não precisa instalar nada nem fazer login:</>,
-    webClaude: <><strong>Claude.</strong> Abra o {storeLink(storeLinks.claude, "refy no diretório do Claude")} e clique em Conectar. Ou adicione um conector personalizado com o endereço acima e sem autenticação; no plano gratuito, cabe um conector personalizado.</>,
-    webChatgpt: <><strong>ChatGPT.</strong> Abra o {storeLink(storeLinks.chatgpt, "refy nos plugins do ChatGPT")} e adicione. Sem a loja, ative o modo de desenvolvedor nas configurações (planos Plus, Pro, Business, Enterprise e Edu, no site), crie um app com o endereço acima e autenticação nenhuma. Na conversa, ligue o refy pelo botão +.</>,
+    webClaude: <><strong>Claude.</strong> Abra o {storeLink(storeLinks.claude, "Refy no diretório do Claude")} e clique em Conectar. Ou adicione um conector personalizado com o endereço acima e sem autenticação; no plano gratuito, cabe um conector personalizado.</>,
+    webChatgpt: <><strong>ChatGPT.</strong> Abra o {storeLink(storeLinks.chatgpt, "Refy nos plugins do ChatGPT")} e adicione. Sem a loja, ative o modo de desenvolvedor nas configurações (planos Plus, Pro, Business, Enterprise e Edu, no site), crie um app com o endereço acima e autenticação nenhuma. Na conversa, ligue o Refy pelo botão +.</>,
     webGemini: <><strong>Gemini.</strong> Em gemini.google.com, Configurações, Apps conectados, adicione um app personalizado com o endereço acima. Por enquanto o Google libera isso só para conta pessoal nos Estados Unidos, em inglês.</>,
     webLimit: <>O servidor remoto não lê arquivos da sua máquina: <code>refy_validate</code> recebe o código na conversa e não confere tipos, e <code>refy_compare</code> só existe no servidor local.</>,
     webUserAgent: <>Cliente próprio feito com <code>urllib</code> do Python precisa mandar um cabeçalho <code>User-Agent</code> seu, por exemplo <code>{"urllib.request.Request(url, data, headers={\"User-Agent\": \"meu-cliente/1.0\"})"}</code>. Com o padrão <code>Python-urllib/3.x</code>, o Cloudflare responde 403 com o erro 1010. O SDK oficial de MCP para Python (com <code>httpx</code>), <code>requests</code>, Node e <code>curl</code> já passam.</>,
@@ -84,14 +84,14 @@ const mcpText: Record<Locale, McpText> = {
       ["refy_theme_generate", "Gera tema claro e escuro a partir de uma cor, com contraste AA."],
       ["refy_theme_validate", "Confere um tema: tokens, referências e contraste AA."],
       ["refy_translate", "Lê um site, um HTML ou a descrição de uma tela e diz, região por região, o template, a família, a composição ou o que falta, comparando pelo comportamento. Antes de montar, mostra à pessoa as partes da tela, de cima para baixo; no Claude e no ChatGPT, como rascunho desenhado na conversa."],
-      ["refy_template", "Entrega os arquivos de um template (tela inteira feita só com o refy) para copiar e adaptar."],
+      ["refy_template", "Entrega os arquivos de um template (tela inteira feita só com o Refy) para copiar e adaptar."],
       ["refy_theme_extract", "Tira tema claro e escuro das cores, fontes e raios de um site, com a razão de cada escolha e contraste AA conferido."],
-      ["refy_audit", "Dá nota a quanto um site ou projeto segue o refy, pelos critérios publicados: tokens, famílias e acessibilidade, com o que não deu para medir marcado como não medido."],
-      ["refy_compare", "Compara a captura do original com a da tela do refy e mostra onde diferem."],
+      ["refy_audit", "Dá nota a quanto um site ou projeto segue o Refy, pelos critérios publicados: tokens, famílias e acessibilidade, com o que não deu para medir marcado como não medido."],
+      ["refy_compare", "Compara a captura do original com a da tela do Refy e mostra onde diferem."],
     ],
     resources: <>Recursos: <code>refy://instructions</code>, <code>refy://control-choices</code>, <code>refy://theme-probe</code>, <code>refy://catalog</code>, <code>ui://refy/screen-parts.html</code> (o rascunho das partes da tela, MCP Apps) e <code>refy://component/{"{name}"}</code>.</>,
     tryIt: <>Abra o agente na pasta do projeto e peça uma tela. Ele chama <code>refy_search</code> e <code>refy_component</code> antes de escrever e <code>refy_validate</code> depois.</>,
-    prompt: "Use o refy para montar uma tela de login com e-mail e senha. Confira o código com refy_validate.",
+    prompt: "Use o Refy para montar uma tela de login com e-mail e senha. Confira o código com refy_validate.",
     terminal: <>As mesmas consultas rodam no terminal, para agentes sem MCP e para a CI: veja <a href="/para-ias/cli">CLI</a>.</>,
     limits: [
       <>Lê só o que vem no pacote instalado e o que o agente manda. Não escreve no projeto, não acessa a rede e não chama modelo de IA.</>,
@@ -101,8 +101,8 @@ const mcpText: Record<Locale, McpText> = {
   en: {
     sections: { web: "Claude, ChatGPT and Gemini on the web", requisitos: "Requirements", "claude-code": "Claude Code", codex: "Codex", kiro: "Kiro", outros: "Cursor, Windsurf and VS Code", ferramentas: "Tools", testar: "Try it", terminal: "Without MCP", limites: "Limits" },
     web: <>In the browser or phone chat, connect the remote server. Nothing to install and no login:</>,
-    webClaude: <><strong>Claude.</strong> Open {storeLink(storeLinks.claude, "refy in the Claude directory")} and click Connect. Or add a custom connector with the address above and no authentication; the free plan fits one custom connector.</>,
-    webChatgpt: <><strong>ChatGPT.</strong> Open {storeLink(storeLinks.chatgpt, "refy in ChatGPT plugins")} and add it. Without the store, turn on developer mode in settings (Plus, Pro, Business, Enterprise and Edu plans, on the website), create an app with the address above and no authentication. In the chat, turn refy on from the + button.</>,
+    webClaude: <><strong>Claude.</strong> Open {storeLink(storeLinks.claude, "Refy in the Claude directory")} and click Connect. Or add a custom connector with the address above and no authentication; the free plan fits one custom connector.</>,
+    webChatgpt: <><strong>ChatGPT.</strong> Open {storeLink(storeLinks.chatgpt, "Refy in ChatGPT plugins")} and add it. Without the store, turn on developer mode in settings (Plus, Pro, Business, Enterprise and Edu plans, on the website), create an app with the address above and no authentication. In the chat, turn Refy on from the + button.</>,
     webGemini: <><strong>Gemini.</strong> On gemini.google.com, Settings, Connected apps, add a custom app with the address above. For now Google offers it only to personal accounts in the United States, in English.</>,
     webLimit: <>The remote server does not read files on your machine: <code>refy_validate</code> takes the code from the chat and does not check types, and <code>refy_compare</code> exists only in the local server.</>,
     webUserAgent: <>A client of your own built on Python's <code>urllib</code> must send its own <code>User-Agent</code> header, for example <code>{"urllib.request.Request(url, data, headers={\"User-Agent\": \"my-client/1.0\"})"}</code>. With the default <code>Python-urllib/3.x</code>, Cloudflare answers 403 with error 1010. The official MCP SDK for Python (on <code>httpx</code>), <code>requests</code>, Node and <code>curl</code> already pass.</>,
@@ -125,14 +125,14 @@ const mcpText: Record<Locale, McpText> = {
       ["refy_theme_generate", "Generates light and dark themes from one color, with AA contrast."],
       ["refy_theme_validate", "Checks a theme: tokens, references and AA contrast."],
       ["refy_translate", "Reads a website, HTML or a screen description and says, region by region, the template, family, composition or gap, comparing by behavior. Before building, it shows the person the parts of the screen, top to bottom; in Claude and ChatGPT, as a draft drawn in the conversation."],
-      ["refy_template", "Returns the files of a template (a whole screen made only with refy) to copy and adapt."],
+      ["refy_template", "Returns the files of a template (a whole screen made only with Refy) to copy and adapt."],
       ["refy_theme_extract", "Builds light and dark themes from a site's colors, fonts and radii, with the reason for each choice and AA contrast checked."],
-      ["refy_audit", "Grades how closely a site or project follows refy, from the published criteria: tokens, families and accessibility, with anything it could not measure marked as not measured."],
-      ["refy_compare", "Compares a capture of the original with the refy screen and shows where they differ."],
+      ["refy_audit", "Grades how closely a site or project follows Refy, from the published criteria: tokens, families and accessibility, with anything it could not measure marked as not measured."],
+      ["refy_compare", "Compares a capture of the original with the Refy screen and shows where they differ."],
     ],
     resources: <>Resources: <code>refy://instructions</code>, <code>refy://control-choices</code>, <code>refy://theme-probe</code>, <code>refy://catalog</code>, <code>ui://refy/screen-parts.html</code> (the draft of the screen parts, MCP Apps) and <code>refy://component/{"{name}"}</code>.</>,
     tryIt: <>Open the agent in the project folder and ask for a screen. It calls <code>refy_search</code> and <code>refy_component</code> before writing and <code>refy_validate</code> after.</>,
-    prompt: "Use refy to build a login screen with email and password. Check the code with refy_validate.",
+    prompt: "Use Refy to build a login screen with email and password. Check the code with refy_validate.",
     terminal: <>The same lookups run in the terminal, for agents without MCP and for CI: see <a href="/para-ias/cli">CLI</a>.</>,
     limits: [
       <>It reads only what ships in the installed package and what the agent sends. It does not write to the project, does not use the network and does not call an AI model.</>,
@@ -142,8 +142,8 @@ const mcpText: Record<Locale, McpText> = {
   es: {
     sections: { web: "Claude, ChatGPT y Gemini en la web", requisitos: "Requisitos", "claude-code": "Claude Code", codex: "Codex", kiro: "Kiro", outros: "Cursor, Windsurf y VS Code", ferramentas: "Herramientas", testar: "Probar", terminal: "Sin MCP", limites: "Límites" },
     web: <>En el chat del navegador o del celular, conecta el servidor remoto. No hay que instalar nada ni iniciar sesión:</>,
-    webClaude: <><strong>Claude.</strong> Abre {storeLink(storeLinks.claude, "refy en el directorio de Claude")} y haz clic en Conectar. O agrega un conector personalizado con la dirección de arriba y sin autenticación; en el plan gratuito cabe un conector personalizado.</>,
-    webChatgpt: <><strong>ChatGPT.</strong> Abre {storeLink(storeLinks.chatgpt, "refy en los plugins de ChatGPT")} y agrégalo. Sin la tienda, activa el modo de desarrollador en la configuración (planes Plus, Pro, Business, Enterprise y Edu, en el sitio web), crea una app con la dirección de arriba y sin autenticación. En la conversación, activa refy con el botón +.</>,
+    webClaude: <><strong>Claude.</strong> Abre {storeLink(storeLinks.claude, "Refy en el directorio de Claude")} y haz clic en Conectar. O agrega un conector personalizado con la dirección de arriba y sin autenticación; en el plan gratuito cabe un conector personalizado.</>,
+    webChatgpt: <><strong>ChatGPT.</strong> Abre {storeLink(storeLinks.chatgpt, "Refy en los plugins de ChatGPT")} y agrégalo. Sin la tienda, activa el modo de desarrollador en la configuración (planes Plus, Pro, Business, Enterprise y Edu, en el sitio web), crea una app con la dirección de arriba y sin autenticación. En la conversación, activa Refy con el botón +.</>,
     webGemini: <><strong>Gemini.</strong> En gemini.google.com, Configuración, Apps conectadas, agrega una app personalizada con la dirección de arriba. Por ahora Google la ofrece solo a cuentas personales en Estados Unidos, en inglés.</>,
     webLimit: <>El servidor remoto no lee archivos de tu máquina: <code>refy_validate</code> recibe el código desde la conversación y no revisa tipos, y <code>refy_compare</code> existe solo en el servidor local.</>,
     webUserAgent: <>Un cliente propio hecho con <code>urllib</code> de Python debe enviar su propio encabezado <code>User-Agent</code>, por ejemplo <code>{"urllib.request.Request(url, data, headers={\"User-Agent\": \"mi-cliente/1.0\"})"}</code>. Con el valor por defecto <code>Python-urllib/3.x</code>, Cloudflare responde 403 con el error 1010. El SDK oficial de MCP para Python (con <code>httpx</code>), <code>requests</code>, Node y <code>curl</code> ya pasan.</>,
@@ -166,14 +166,14 @@ const mcpText: Record<Locale, McpText> = {
       ["refy_theme_generate", "Genera tema claro y oscuro a partir de un color, con contraste AA."],
       ["refy_theme_validate", "Revisa un tema: tokens, referencias y contraste AA."],
       ["refy_translate", "Lee un sitio, un HTML o la descripción de una pantalla y dice, región por región, la plantilla, la familia, la composición o lo que falta, comparando por comportamiento. Antes de armar, muestra a la persona las partes de la pantalla, de arriba abajo; en Claude y ChatGPT, como borrador dibujado en la conversación."],
-      ["refy_template", "Entrega los archivos de una plantilla (pantalla entera hecha solo con refy) para copiar y adaptar."],
+      ["refy_template", "Entrega los archivos de una plantilla (pantalla entera hecha solo con Refy) para copiar y adaptar."],
       ["refy_theme_extract", "Saca tema claro y oscuro de los colores, fuentes y radios de un sitio, con el motivo de cada elección y contraste AA revisado."],
-      ["refy_audit", "Pone nota a cuánto sigue refy un sitio o proyecto, según los criterios publicados: tokens, familias y accesibilidad, con lo que no pudo medir marcado como no medido."],
-      ["refy_compare", "Compara la captura del original con la pantalla de refy y muestra dónde difieren."],
+      ["refy_audit", "Pone nota a cuánto sigue Refy un sitio o proyecto, según los criterios publicados: tokens, familias y accesibilidad, con lo que no pudo medir marcado como no medido."],
+      ["refy_compare", "Compara la captura del original con la pantalla de Refy y muestra dónde difieren."],
     ],
     resources: <>Recursos: <code>refy://instructions</code>, <code>refy://control-choices</code>, <code>refy://theme-probe</code>, <code>refy://catalog</code>, <code>ui://refy/screen-parts.html</code> (el borrador de las partes de la pantalla, MCP Apps) y <code>refy://component/{"{name}"}</code>.</>,
     tryIt: <>Abre el agente en la carpeta del proyecto y pide una pantalla. Llama a <code>refy_search</code> y <code>refy_component</code> antes de escribir y a <code>refy_validate</code> después.</>,
-    prompt: "Usa refy para armar una pantalla de inicio de sesión con correo y contraseña. Revisa el código con refy_validate.",
+    prompt: "Usa Refy para armar una pantalla de inicio de sesión con correo y contraseña. Revisa el código con refy_validate.",
     terminal: <>Las mismas consultas funcionan en la terminal, para agentes sin MCP y para la CI: mira <a href="/para-ias/cli">CLI</a>.</>,
     limits: [
       <>Lee solo lo que viene en el paquete instalado y lo que manda el agente. No escribe en el proyecto, no usa la red y no llama a un modelo de IA.</>,
@@ -198,7 +198,7 @@ function mcpPage(locale: Locale): DocPage {
         <p>{text.webLimit}</p>
         <p>{text.webUserAgent}</p>
         <p>{text.listed}</p>
-        {/* Link seguido de propósito: é o que o Serverdex confere para manter a página do refy reivindicada. */}
+        {/* Link seguido de propósito: é o que o Serverdex confere para manter a página do Refy reivindicada. */}
         <p><a href={serverdexListing}><img src={serverdexBadge} alt="Serverdex" width={123} height={40} loading="lazy" /></a></p>
       </section>
       <section id="requisitos">
@@ -275,62 +275,62 @@ interface PluginText {
 const pluginText: Record<Locale, PluginText> = {
   pt: {
     sections: { lojas: "Nas lojas oficiais", "o-que-traz": "O que traz", claude: "Claude Code e app do Claude", desktop: "Claude Desktop", codex: "Codex", requisitos: "Requisitos", limites: "Limites" },
-    stores: <>O refy está no diretório de conectores do Claude e na lista de plugins do ChatGPT, que também vale para o Codex. Abra a página da loja e adicione: sem conta no refy, sem chave e sem instalar nada.</>,
+    stores: <>O Refy está no diretório de conectores do Claude e na lista de plugins do ChatGPT, que também vale para o Codex. Abra a página da loja e adicione: sem conta no Refy, sem chave e sem instalar nada.</>,
     storeClaude: "Adicionar ao Claude", storeChatgpt: "Adicionar ao ChatGPT",
     intro: <>O plugin instala o <a href="/para-ias/mcp">servidor MCP</a> e estes atalhos:</>,
     head: ["Atalho", "O que faz"],
     skills: [
-      ["refy-tela", "Acha o componente pela necessidade, escreve a tela com a API documentada e roda a conferência do refy no fim."],
+      ["refy-tela", "Acha o componente pela necessidade, escreve a tela com a API documentada e roda a conferência do Refy no fim."],
       ["refy-tema-de-site", "Pega as cores, fontes, raios e o jeito de botão, cartão, campo e selo de um site e gera tema claro e escuro com contraste AA, com a razão de cada escolha. Não copia a tela."],
-      ["refy-pagina-solta", "Monta uma página HTML solta, sem projeto React nem build: o refy vem pelo CDN, como na página Sem bundler, e cor e fonte vêm do tema do refy."],
-      ["refy-reproduzir-tela", "Só no plugin refy-local, e só quando você pede: reproduz a tela igual ao original com componentes do refy e extensões, e compara as duas capturas até bater."],
+      ["refy-pagina-solta", "Monta uma página HTML solta, sem projeto React nem build: o Refy vem pelo CDN, como na página Sem bundler, e cor e fonte vêm do tema do Refy."],
+      ["refy-reproduzir-tela", "Só no plugin refy-local, e só quando você pede: reproduz a tela igual ao original com componentes do Refy e extensões, e compara as duas capturas até bater."],
     ],
     claude: <>No Claude Code e no Cowork:</>,
     claudeApp: <>No app do Claude, adicione o mesmo repositório como marketplace na tela de plugins.</>,
     desktop: <>No chat do Claude Desktop, baixe <code>refy.mcpb</code> do release mais recente e abra com dois cliques. O Claude Desktop já traz o Node.</>,
     codex: <>No terminal do Codex:</>,
     codexApp: <>No app do Codex, instale <strong>Refy</strong> na lista de plugins depois de adicionar o marketplace.</>,
-    requires: <>O plugin <code>refy</code> liga o servidor remoto <code>https://refy.design/mcp</code>: sem conta, sem chave e sem instalar nada. O <code>refy-local</code> roda o servidor na sua máquina com <code>npx</code> (Node 20 ou mais) e chega com o <code>{packageName}</code> {packageVersion}.</>,
+    requires: <>O plugin <code>Refy</code> liga o servidor remoto <code>https://refy.design/mcp</code>: sem conta, sem chave e sem instalar nada. O <code>refy-local</code> roda o servidor na sua máquina com <code>npx</code> (Node 20 ou mais) e chega com o <code>{packageName}</code> {packageVersion}.</>,
     limits: <>O servidor lê o catálogo e os tokens que vêm no pacote. Não escreve no projeto e não chama modelo de IA. Só <code>refy_theme_extract</code>, <code>refy_translate</code> e <code>refy_audit</code> com <code>url</code> acessam a rede, e só o endereço público que você passou. O servidor remoto também consulta o registro do npm para saber a versão mais nova do pacote.</>,
   },
   en: {
     sections: { lojas: "In the official stores", "o-que-traz": "What it adds", claude: "Claude Code and the Claude app", desktop: "Claude Desktop", codex: "Codex", requisitos: "Requirements", limites: "Limits" },
-    stores: <>refy is in the Claude connector directory and in the ChatGPT plugin list, which Codex also uses. Open the store page and add it: no refy account, no key and nothing to install.</>,
+    stores: <>Refy is in the Claude connector directory and in the ChatGPT plugin list, which Codex also uses. Open the store page and add it: no Refy account, no key and nothing to install.</>,
     storeClaude: "Add to Claude", storeChatgpt: "Add to ChatGPT",
     intro: <>The plugin installs the <a href="/para-ias/mcp">MCP server</a> and these shortcuts:</>,
     head: ["Shortcut", "What it does"],
     skills: [
       ["refy-tela", "Finds the component by need, writes the screen with the documented API and runs the refy check at the end."],
       ["refy-tema-de-site", "Takes a site's colors, fonts, radii and the shape of its buttons, cards, fields and badges, and builds light and dark themes with AA contrast and the reason for each choice. It does not copy the screen."],
-      ["refy-pagina-solta", "Builds a standalone HTML page, with no React project and no build: refy comes from the CDN, as on the No bundler page, and color and font come from the refy theme."],
-      ["refy-reproduzir-tela", "Only in the refy-local plugin, and only when you ask: rebuilds a screen exactly like the original with refy components and extensions, and compares both captures until they match."],
+      ["refy-pagina-solta", "Builds a standalone HTML page, with no React project and no build: Refy comes from the CDN, as on the No bundler page, and color and font come from the Refy theme."],
+      ["refy-reproduzir-tela", "Only in the refy-local plugin, and only when you ask: rebuilds a screen exactly like the original with Refy components and extensions, and compares both captures until they match."],
     ],
     claude: <>In Claude Code and Cowork:</>,
     claudeApp: <>In the Claude app, add the same repository as a marketplace on the plugins screen.</>,
     desktop: <>In Claude Desktop chat, download <code>refy.mcpb</code> from the latest release and double-click it. Claude Desktop already ships Node.</>,
     codex: <>In the Codex terminal:</>,
     codexApp: <>In the Codex app, install <strong>Refy</strong> from the plugin list after adding the marketplace.</>,
-    requires: <>The <code>refy</code> plugin connects the remote server <code>https://refy.design/mcp</code>: no account, no key and nothing to install. <code>refy-local</code> runs the server on your machine with <code>npx</code> (Node 20 or later) and ships with <code>{packageName}</code> {packageVersion}.</>,
+    requires: <>The <code>Refy</code> plugin connects the remote server <code>https://refy.design/mcp</code>: no account, no key and nothing to install. <code>refy-local</code> runs the server on your machine with <code>npx</code> (Node 20 or later) and ships with <code>{packageName}</code> {packageVersion}.</>,
     limits: <>The server reads the catalog and tokens that ship in the package. It does not write to the project and does not call an AI model. Only <code>refy_theme_extract</code>, <code>refy_translate</code> and <code>refy_audit</code> with <code>url</code> use the network, and only for the public address you gave them. The remote server also asks the npm registry for the latest package version.</>,
   },
   es: {
     sections: { lojas: "En las tiendas oficiales", "o-que-traz": "Qué trae", claude: "Claude Code y la app de Claude", desktop: "Claude Desktop", codex: "Codex", requisitos: "Requisitos", limites: "Límites" },
-    stores: <>refy está en el directorio de conectores de Claude y en la lista de plugins de ChatGPT, que también sirve para Codex. Abre la página de la tienda y agrégalo: sin cuenta en refy, sin clave y sin instalar nada.</>,
+    stores: <>Refy está en el directorio de conectores de Claude y en la lista de plugins de ChatGPT, que también sirve para Codex. Abre la página de la tienda y agrégalo: sin cuenta en Refy, sin clave y sin instalar nada.</>,
     storeClaude: "Agregar a Claude", storeChatgpt: "Agregar a ChatGPT",
     intro: <>El plugin instala el <a href="/para-ias/mcp">servidor MCP</a> y estos atajos:</>,
     head: ["Atajo", "Qué hace"],
     skills: [
-      ["refy-tela", "Encuentra el componente por necesidad, escribe la pantalla con la API documentada y ejecuta la revisión de refy al final."],
+      ["refy-tela", "Encuentra el componente por necesidad, escribe la pantalla con la API documentada y ejecuta la revisión de Refy al final."],
       ["refy-tema-de-site", "Toma los colores, fuentes, radios y la forma de botones, tarjetas, campos y etiquetas de un sitio, y genera tema claro y oscuro con contraste AA y el motivo de cada elección. No copia la pantalla."],
-      ["refy-pagina-solta", "Arma una página HTML suelta, sin proyecto React ni build: refy viene del CDN, como en la página Sin bundler, y el color y la fuente vienen del tema de refy."],
-      ["refy-reproduzir-tela", "Solo en el plugin refy-local, y solo cuando lo pides: reproduce la pantalla igual al original con componentes de refy y extensiones, y compara las dos capturas hasta que coincidan."],
+      ["refy-pagina-solta", "Arma una página HTML suelta, sin proyecto React ni build: Refy viene del CDN, como en la página Sin bundler, y el color y la fuente vienen del tema de Refy."],
+      ["refy-reproduzir-tela", "Solo en el plugin refy-local, y solo cuando lo pides: reproduce la pantalla igual al original con componentes de Refy y extensiones, y compara las dos capturas hasta que coincidan."],
     ],
     claude: <>En Claude Code y Cowork:</>,
     claudeApp: <>En la app de Claude, agrega el mismo repositorio como marketplace en la pantalla de plugins.</>,
     desktop: <>En el chat de Claude Desktop, descarga <code>refy.mcpb</code> del release más reciente y ábrelo con doble clic. Claude Desktop ya trae Node.</>,
     codex: <>En la terminal de Codex:</>,
     codexApp: <>En la app de Codex, instala <strong>Refy</strong> en la lista de plugins después de agregar el marketplace.</>,
-    requires: <>El plugin <code>refy</code> conecta el servidor remoto <code>https://refy.design/mcp</code>: sin cuenta, sin clave y sin instalar nada. <code>refy-local</code> corre el servidor en tu máquina con <code>npx</code> (Node 20 o superior) y llega con <code>{packageName}</code> {packageVersion}.</>,
+    requires: <>El plugin <code>Refy</code> conecta el servidor remoto <code>https://refy.design/mcp</code>: sin cuenta, sin clave y sin instalar nada. <code>refy-local</code> corre el servidor en tu máquina con <code>npx</code> (Node 20 o superior) y llega con <code>{packageName}</code> {packageVersion}.</>,
     limits: <>El servidor lee el catálogo y los tokens que vienen en el paquete. No escribe en el proyecto y no llama a un modelo de IA. Solo <code>refy_theme_extract</code>, <code>refy_translate</code> y <code>refy_audit</code> con <code>url</code> usan la red, y solo con la dirección pública que les diste. El servidor remoto también consulta el registro de npm para saber la versión más nueva del paquete.</>,
   },
 };
@@ -402,8 +402,8 @@ const cliText: Record<Locale, CliText> = {
       ["catalog [busca]", "Lista as famílias que atendem a necessidade escrita em português, inglês ou espanhol."],
       ["collections [id]", "Lista as coleções e os componentes de cada uma."],
       ["component <Nome>", "Mostra a API da família: props, valores aceitos, exemplos e alternativas."],
-      ["inspect [arquivos]", "Lê a tela e aponta controle HTML cru, cor e fonte literais e o componente do refy que serve no lugar."],
-      ["check [arquivos]", "Confere o uso do refy e sai com erro quando acha problema."],
+      ["inspect [arquivos]", "Lê a tela e aponta controle HTML cru, cor e fonte literais e o componente do Refy que serve no lugar."],
+      ["check [arquivos]", "Confere o uso do Refy e sai com erro quando acha problema."],
       ["init", "Instala o pacote e liga tokens e tema na entrada do app, mostrando a diferença de cada arquivo que muda."],
     ],
     ci: <><code>check</code> sem argumento lê os arquivos de <code>include</code> em <code>refy-agent.config.json</code>. Rode no CI como qualquer outro teste: código de saída diferente de zero reprova.</>,
@@ -417,8 +417,8 @@ const cliText: Record<Locale, CliText> = {
       ["catalog [query]", "Lists the families that fit a need written in English, Portuguese or Spanish."],
       ["collections [id]", "Lists the collections and the components in each one."],
       ["component <Name>", "Shows the family API: props, accepted values, examples and alternatives."],
-      ["inspect [files]", "Reads the screen and points out raw HTML controls, literal colors and fonts, and the refy component to use instead."],
-      ["check [files]", "Checks how refy is used and exits with an error when it finds a problem."],
+      ["inspect [files]", "Reads the screen and points out raw HTML controls, literal colors and fonts, and the Refy component to use instead."],
+      ["check [files]", "Checks how Refy is used and exits with an error when it finds a problem."],
       ["init", "Installs the package and wires tokens and theme into the app entry, showing the diff of every file it changes."],
     ],
     ci: <><code>check</code> with no argument reads the files in <code>include</code> from <code>refy-agent.config.json</code>. Run it in CI like any other test: a non-zero exit code fails the build.</>,
@@ -432,8 +432,8 @@ const cliText: Record<Locale, CliText> = {
       ["catalog [búsqueda]", "Lista las familias que sirven para la necesidad escrita en español, inglés o portugués."],
       ["collections [id]", "Lista las colecciones y los componentes de cada una."],
       ["component <Nombre>", "Muestra la API de la familia: props, valores aceptados, ejemplos y alternativas."],
-      ["inspect [archivos]", "Lee la pantalla y señala controles HTML crudos, colores y fuentes literales y el componente de refy que va en su lugar."],
-      ["check [archivos]", "Revisa el uso de refy y sale con error cuando encuentra un problema."],
+      ["inspect [archivos]", "Lee la pantalla y señala controles HTML crudos, colores y fuentes literales y el componente de Refy que va en su lugar."],
+      ["check [archivos]", "Revisa el uso de Refy y sale con error cuando encuentra un problema."],
       ["init", "Instala el paquete y conecta tokens y tema en la entrada de la app, mostrando la diferencia de cada archivo que cambia."],
     ],
     ci: <><code>check</code> sin argumento lee los archivos de <code>include</code> en <code>refy-agent.config.json</code>. Ejecútalo en la CI como cualquier otra prueba: un código de salida distinto de cero reprueba.</>,
@@ -472,7 +472,7 @@ function cliPage(locale: Locale): DocPage {
 }
 
 
-// Playground A2UI (11/12): o A2UI do refy em uso, com cenários gravados, editor e a IA da pessoa.
+// Playground A2UI (11/12): o A2UI do Refy em uso, com cenários gravados, editor e a IA da pessoa.
 // O web_core e o renderizador chegam só quando a página abre.
 const A2uiPlayground = lazy(() => import("../A2uiPlayground/A2uiPlayground").then((module) => ({ default: module.A2uiPlayground })));
 interface A2uiText {
@@ -542,97 +542,97 @@ const agenticText: Record<Locale, AgenticText> = {
     sections: { "o-que-e": "O que é", ciclo: "O ciclo do agente", regras: "O que o refy_validate recusa", tema: "Tema que o agente não quebra", a2ui: "Tela que o agente manda em tempo real", "onde-usar": "Onde funciona" },
     what: [
       <>Um design system documentado só para pessoas deixa o agente adivinhando: ele escreve a prop de memória, escolhe um hex parecido com a cor da marca e importa do caminho que compilou da última vez. A tela sai diferente a cada pedido.</>,
-      <>No design system agêntico, as mesmas regras ficam num formato que o agente consulta, e uma ferramenta diz não quando o código quebra alguma delas. No refy, o catálogo em JSON traz a API, o uso e os limites de cada família de componentes; o servidor MCP tem onze ferramentas que o agente chama enquanto trabalha; e cor, fonte e raio vêm sempre do tema, nunca de CSS solto.</>,
+      <>No design system agêntico, as mesmas regras ficam num formato que o agente consulta, e uma ferramenta diz não quando o código quebra alguma delas. No Refy, o catálogo em JSON traz a API, o uso e os limites de cada família de componentes; o servidor MCP tem onze ferramentas que o agente chama enquanto trabalha; e cor, fonte e raio vêm sempre do tema, nunca de CSS solto.</>,
     ],
     loop: [
       <><code>refy_search</code>: o agente descreve a necessidade em português, inglês ou espanhol ("confirmar antes de apagar", "escolher um período") e recebe as famílias que servem, com o motivo e quando usar outra.</>,
       <><code>refy_component</code>: lê a API real da família escolhida, com props, tipos, obrigatórias, exemplos, teclado e suporte a React Native.</>,
       <>O agente escreve a tela.</>,
       <><code>refy_validate</code>: confere o código contra a API e as regras. Lista vazia é aprovado. Cada achado vem com linha, regra e correção, e o agente corrige e confere de novo.</>,
-      <>Para refazer uma tela que já existe, <code>refy_compare</code> mede a porcentagem de pixels diferentes entre o original e a versão em refy, e o agente repete até bater.</>,
+      <>Para refazer uma tela que já existe, <code>refy_compare</code> mede a porcentagem de pixels diferentes entre o original e a versão em Refy, e o agente repete até bater.</>,
     ],
     rules: [
       <>prop obrigatória faltando;</>,
       <>valor fora da união aceita pela prop;</>,
       <>prop que o componente não tem;</>,
-      <>controle HTML cru (<code>button</code>, <code>input</code>, <code>select</code>) onde existe componente do refy;</>,
+      <>controle HTML cru (<code>button</code>, <code>input</code>, <code>select</code>) onde existe componente do Refy;</>,
       <>cor ou fonte literal em vez de token do tema;</>,
       <>import de caminho interno do pacote.</>,
     ],
     rulesNote: <>A mesma conferência roda fora do agente: <code>refy check</code>, do pacote <code>@refy-design/web</code>, reprova o build no CI pelas mesmas regras. Veja <a href="/para-ias/cli">CLI</a>.</>,
     theme: <>O visual mora num arquivo de tokens. <code>refy_theme_generate</code> monta o tema claro e escuro a partir de uma cor da marca; <code>refy_theme_extract</code> lê cores, fontes e raios de um site público; <code>refy_theme_validate</code> confere qualquer tema: token desconhecido, referência quebrada e contraste WCAG AA nos dois modos. Trocou o arquivo, todas as telas mudam, inclusive as que o agente escreveu. Veja <a href="/docs/tema-por-arquivo">Tema por arquivo</a>.</>,
-    a2ui: <>Quando o agente responde com interface em vez de código, o refy também é catálogo do A2UI 1.0: o agente manda mensagens e o app desenha com os componentes e o tema do refy. As mensagens não levam cor nem fonte. Teste no <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
+    a2ui: <>Quando o agente responde com interface em vez de código, o Refy também é catálogo do A2UI 1.0: o agente manda mensagens e o app desenha com os componentes e o tema do Refy. As mensagens não levam cor nem fonte. Teste no <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
     where: [
       <>Claude, ChatGPT e Gemini, pelo servidor remoto <code>https://refy.design/mcp</code>, sem instalar nada.</>,
       <>Claude Code, Codex, Kiro, Cursor, Windsurf e VS Code, pelo servidor local que vem no pacote web. Passo a passo em <a href="/para-ias/mcp">MCP</a>.</>,
       <>Plugin para Claude e Codex, em <a href="/para-ias/plugin">Plugin</a>.</>,
       <>Modelos que leem a web: <a href="/llms.txt">llms.txt</a> e uma versão em Markdown de cada página.</>,
     ],
-    start: <>Para começar, conecte o MCP e peça uma tela: "Use o refy para montar uma tela de login com e-mail e senha. Confira o código com o refy_validate."</>,
+    start: <>Para começar, conecte o MCP e peça uma tela: "Use o Refy para montar uma tela de login com e-mail e senha. Confira o código com o refy_validate."</>,
   },
   en: {
     sections: { "o-que-e": "What it is", ciclo: "The agent's loop", regras: "What refy_validate rejects", tema: "A theme the agent can't break", a2ui: "Screens the agent sends at runtime", "onde-usar": "Where it runs" },
     what: [
       <>A design system documented only for people leaves the agent guessing: it writes props from memory, picks a hex close to the brand color and imports from whatever path compiled last time. The screen comes out different on every request.</>,
-      <>In an agentic design system, the same rules live in a form the agent can query, and a tool says no when the code breaks one of them. In refy, a JSON catalog holds the API, usage and limits of every component family; an MCP server gives the agent eleven tools to call while it works; and color, font and radius always come from the theme, never from loose CSS.</>,
+      <>In an agentic design system, the same rules live in a form the agent can query, and a tool says no when the code breaks one of them. In Refy, a JSON catalog holds the API, usage and limits of every component family; an MCP server gives the agent eleven tools to call while it works; and color, font and radius always come from the theme, never from loose CSS.</>,
     ],
     loop: [
       <><code>refy_search</code>: the agent describes the need in English, Portuguese or Spanish ("confirm before deleting", "pick a date range") and gets the families that fit, with the reason and when to pick another.</>,
       <><code>refy_component</code>: reads the real API of the chosen family, with props, types, required ones, examples, keyboard behavior and React Native support.</>,
       <>The agent writes the screen.</>,
       <><code>refy_validate</code>: checks the code against the API and the rules. An empty list means it passed. Each finding comes with line, rule and fix, and the agent fixes and checks again.</>,
-      <>To rebuild an existing screen, <code>refy_compare</code> measures the share of different pixels between the original and the refy version, and the agent repeats until they match.</>,
+      <>To rebuild an existing screen, <code>refy_compare</code> measures the share of different pixels between the original and the Refy version, and the agent repeats until they match.</>,
     ],
     rules: [
       <>a missing required prop;</>,
       <>a value outside the union the prop accepts;</>,
       <>a prop the component does not have;</>,
-      <>a raw HTML control (<code>button</code>, <code>input</code>, <code>select</code>) where a refy component exists;</>,
+      <>a raw HTML control (<code>button</code>, <code>input</code>, <code>select</code>) where a Refy component exists;</>,
       <>a literal color or font instead of a theme token;</>,
       <>an import from an internal package path.</>,
     ],
     rulesNote: <>The same check runs outside the agent: <code>refy check</code>, from the <code>@refy-design/web</code> package, fails the CI build on the same rules. See <a href="/para-ias/cli">CLI</a>.</>,
     theme: <>The look lives in one token file. <code>refy_theme_generate</code> builds light and dark themes from one brand color; <code>refy_theme_extract</code> reads colors, fonts and radii from a public website; <code>refy_theme_validate</code> checks any theme for unknown tokens, broken references and WCAG AA contrast in both modes. Change the file and every screen changes, including the ones the agent wrote. See <a href="/docs/tema-por-arquivo">Theming</a>.</>,
-    a2ui: <>When the agent answers with interface instead of code, refy is also an A2UI 1.0 catalog: the agent sends messages and the app draws them with refy components and the app's theme. The messages carry no color or font. Try it in the <a href="/para-ias/playground-a2ui">A2UI Playground</a>.</>,
+    a2ui: <>When the agent answers with interface instead of code, Refy is also an A2UI 1.0 catalog: the agent sends messages and the app draws them with Refy components and the app's theme. The messages carry no color or font. Try it in the <a href="/para-ias/playground-a2ui">A2UI Playground</a>.</>,
     where: [
       <>Claude, ChatGPT and Gemini, through the remote server at <code>https://refy.design/mcp</code>, with nothing to install.</>,
       <>Claude Code, Codex, Kiro, Cursor, Windsurf and VS Code, through the local server in the web package. Setup in <a href="/para-ias/mcp">MCP</a>.</>,
       <>A plugin for Claude and Codex, in <a href="/para-ias/plugin">Plugin</a>.</>,
       <>Models that read the web: <a href="/llms.txt">llms.txt</a> and a Markdown version of every page.</>,
     ],
-    start: <>To start, connect the MCP and ask for a screen: "Use refy to build a login screen with email and password. Check the code with refy_validate."</>,
+    start: <>To start, connect the MCP and ask for a screen: "Use Refy to build a login screen with email and password. Check the code with refy_validate."</>,
   },
   es: {
     sections: { "o-que-e": "Qué es", ciclo: "El ciclo del agente", regras: "Lo que refy_validate rechaza", tema: "Un tema que el agente no rompe", a2ui: "Pantallas que el agente envía en tiempo real", "onde-usar": "Dónde funciona" },
     what: [
       <>Un design system documentado solo para personas deja al agente adivinando: escribe la prop de memoria, elige un hex parecido al color de la marca e importa de la ruta que compiló la última vez. La pantalla sale distinta en cada pedido.</>,
-      <>En un design system agéntico, las mismas reglas están en un formato que el agente consulta, y una herramienta dice no cuando el código rompe alguna. En refy, el catálogo en JSON trae la API, el uso y los límites de cada familia de componentes; el servidor MCP tiene once herramientas que el agente llama mientras trabaja; y color, fuente y radio vienen siempre del tema, nunca de CSS suelto.</>,
+      <>En un design system agéntico, las mismas reglas están en un formato que el agente consulta, y una herramienta dice no cuando el código rompe alguna. En Refy, el catálogo en JSON trae la API, el uso y los límites de cada familia de componentes; el servidor MCP tiene once herramientas que el agente llama mientras trabaja; y color, fuente y radio vienen siempre del tema, nunca de CSS suelto.</>,
     ],
     loop: [
       <><code>refy_search</code>: el agente describe la necesidad en español, inglés o portugués ("confirmar antes de borrar", "elegir un período") y recibe las familias que sirven, con el motivo y cuándo usar otra.</>,
       <><code>refy_component</code>: lee la API real de la familia elegida, con props, tipos, obligatorias, ejemplos, teclado y soporte para React Native.</>,
       <>El agente escribe la pantalla.</>,
       <><code>refy_validate</code>: revisa el código contra la API y las reglas. Lista vacía es aprobado. Cada hallazgo trae línea, regla y corrección, y el agente corrige y revisa de nuevo.</>,
-      <>Para rehacer una pantalla que ya existe, <code>refy_compare</code> mide el porcentaje de píxeles distintos entre el original y la versión en refy, y el agente repite hasta que coincidan.</>,
+      <>Para rehacer una pantalla que ya existe, <code>refy_compare</code> mide el porcentaje de píxeles distintos entre el original y la versión en Refy, y el agente repite hasta que coincidan.</>,
     ],
     rules: [
       <>prop obligatoria que falta;</>,
       <>valor fuera de la unión que acepta la prop;</>,
       <>prop que el componente no tiene;</>,
-      <>control HTML crudo (<code>button</code>, <code>input</code>, <code>select</code>) donde existe un componente de refy;</>,
+      <>control HTML crudo (<code>button</code>, <code>input</code>, <code>select</code>) donde existe un componente de Refy;</>,
       <>color o fuente literal en lugar de un token del tema;</>,
       <>import de una ruta interna del paquete.</>,
     ],
     rulesNote: <>La misma revisión corre fuera del agente: <code>refy check</code>, del paquete <code>@refy-design/web</code>, reprueba el build en el CI por las mismas reglas. Ver <a href="/para-ias/cli">CLI</a>.</>,
     theme: <>El aspecto vive en un archivo de tokens. <code>refy_theme_generate</code> arma el tema claro y oscuro desde un color de la marca; <code>refy_theme_extract</code> lee colores, fuentes y radios de un sitio público; <code>refy_theme_validate</code> revisa cualquier tema: token desconocido, referencia rota y contraste WCAG AA en los dos modos. Cambias el archivo y cambian todas las pantallas, también las que escribió el agente. Ver <a href="/docs/tema-por-arquivo">Tema por archivo</a>.</>,
-    a2ui: <>Cuando el agente responde con interfaz en lugar de código, refy también es catálogo de A2UI 1.0: el agente envía mensajes y la app los dibuja con los componentes y el tema de refy. Los mensajes no llevan color ni fuente. Pruébalo en el <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
+    a2ui: <>Cuando el agente responde con interfaz en lugar de código, Refy también es catálogo de A2UI 1.0: el agente envía mensajes y la app los dibuja con los componentes y el tema de Refy. Los mensajes no llevan color ni fuente. Pruébalo en el <a href="/para-ias/playground-a2ui">Playground A2UI</a>.</>,
     where: [
       <>Claude, ChatGPT y Gemini, por el servidor remoto <code>https://refy.design/mcp</code>, sin instalar nada.</>,
       <>Claude Code, Codex, Kiro, Cursor, Windsurf y VS Code, por el servidor local que viene en el paquete web. Paso a paso en <a href="/para-ias/mcp">MCP</a>.</>,
       <>Plugin para Claude y Codex, en <a href="/para-ias/plugin">Plugin</a>.</>,
       <>Modelos que leen la web: <a href="/llms.txt">llms.txt</a> y una versión en Markdown de cada página.</>,
     ],
-    start: <>Para empezar, conecta el MCP y pide una pantalla: "Usa refy para armar una pantalla de login con correo y contraseña. Revisa el código con refy_validate."</>,
+    start: <>Para empezar, conecta el MCP y pide una pantalla: "Usa Refy para armar una pantalla de login con correo y contraseña. Revisa el código con refy_validate."</>,
   },
 };
 // Título e descrição de busca da página agêntica: levam os termos que as pessoas digitam
@@ -640,22 +640,22 @@ const agenticText: Record<Locale, AgenticText> = {
 // Perguntas em texto puro: a página mostra e scripts/site-seo.mjs vira FAQPage no JSON-LD.
 export const agenticFaq: Record<Locale, { title: string; items: Array<[string, string]> }> = {
   pt: { title: "Perguntas", items: [
-    ["O refy é só uma biblioteca de componentes?", "É uma biblioteca de componentes para React e React Native com um catálogo, um servidor MCP e um validador junto, para que o código escrito pelo agente seja conferido contra a biblioteca."],
-    ["Quais agentes funcionam com o refy?", "Qualquer cliente MCP: Claude, ChatGPT e Gemini pelo servidor remoto; Claude Code, Codex, Kiro, Cursor, Windsurf e VS Code pelo servidor local. Sem MCP, a CLI faz as mesmas consultas."],
+    ["O Refy é só uma biblioteca de componentes?", "É uma biblioteca de componentes para React e React Native com um catálogo, um servidor MCP e um validador junto, para que o código escrito pelo agente seja conferido contra a biblioteca."],
+    ["Quais agentes funcionam com o Refy?", "Qualquer cliente MCP: Claude, ChatGPT e Gemini pelo servidor remoto; Claude Code, Codex, Kiro, Cursor, Windsurf e VS Code pelo servidor local. Sem MCP, a CLI faz as mesmas consultas."],
     ["Funciona no mobile?", "Sim. O pacote @refy-design/mobile traz os componentes para React Native, e cada página de componente mostra o que existe na web e no mobile."],
-    ["Quanto custa?", "Nada. O refy é open source sob a licença Apache 2.0, e o servidor MCP remoto não pede conta nem login."],
+    ["Quanto custa?", "Nada. O Refy é open source sob a licença Apache 2.0, e o servidor MCP remoto não pede conta nem login."],
   ] },
   en: { title: "Questions", items: [
-    ["Is refy just a component library?", "It is a component library for React and React Native that ships with a catalog, an MCP server and a validator, so the code an agent writes is checked against the library."],
-    ["Which agents work with refy?", "Any MCP client: Claude, ChatGPT and Gemini through the remote server; Claude Code, Codex, Kiro, Cursor, Windsurf and VS Code through the local server. Without MCP, the CLI runs the same lookups."],
+    ["Is Refy just a component library?", "It is a component library for React and React Native that ships with a catalog, an MCP server and a validator, so the code an agent writes is checked against the library."],
+    ["Which agents work with Refy?", "Any MCP client: Claude, ChatGPT and Gemini through the remote server; Claude Code, Codex, Kiro, Cursor, Windsurf and VS Code through the local server. Without MCP, the CLI runs the same lookups."],
     ["Does it work on mobile?", "Yes. The @refy-design/mobile package brings the components to React Native, and every component page shows what exists on web and on mobile."],
-    ["How much does it cost?", "Nothing. refy is open source under the Apache 2.0 license, and the remote MCP server needs no account or login."],
+    ["How much does it cost?", "Nothing. Refy is open source under the Apache 2.0 license, and the remote MCP server needs no account or login."],
   ] },
   es: { title: "Preguntas", items: [
-    ["¿refy es solo una biblioteca de componentes?", "Es una biblioteca de componentes para React y React Native que trae un catálogo, un servidor MCP y un validador, para que el código que escribe el agente se revise contra la biblioteca."],
-    ["¿Qué agentes funcionan con refy?", "Cualquier cliente MCP: Claude, ChatGPT y Gemini por el servidor remoto; Claude Code, Codex, Kiro, Cursor, Windsurf y VS Code por el servidor local. Sin MCP, la CLI hace las mismas consultas."],
+    ["¿Refy es solo una biblioteca de componentes?", "Es una biblioteca de componentes para React y React Native que trae un catálogo, un servidor MCP y un validador, para que el código que escribe el agente se revise contra la biblioteca."],
+    ["¿Qué agentes funcionan con Refy?", "Cualquier cliente MCP: Claude, ChatGPT y Gemini por el servidor remoto; Claude Code, Codex, Kiro, Cursor, Windsurf y VS Code por el servidor local. Sin MCP, la CLI hace las mismas consultas."],
     ["¿Funciona en móvil?", "Sí. El paquete @refy-design/mobile trae los componentes para React Native, y cada página de componente muestra lo que existe en la web y en móvil."],
-    ["¿Cuánto cuesta?", "Nada. refy es de código abierto bajo la licencia Apache 2.0, y el servidor MCP remoto no pide cuenta ni login."],
+    ["¿Cuánto cuesta?", "Nada. Refy es de código abierto bajo la licencia Apache 2.0, y el servidor MCP remoto no pide cuenta ni login."],
   ] },
 };
 function agenticPage(locale: Locale): DocPage {

@@ -1,0 +1,178 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) var(--space-10);
+  color: var(--ink-1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+.list {
+  position: sticky;
+  top: var(--space-6);
+  min-width: 0;
+}
+.phoneList,
+.back {
+  display: none;
+}
+.hold {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.detail {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--space-6);
+  border: var(--surface-border-width, 1px) solid var(--line-soft);
+  border-radius: var(--card-radius, var(--radius-lg));
+  background: var(--card-background, var(--surface));
+}
+.person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+}
+.person h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h4);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.money {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-block: var(--surface-border-width, 1px) solid var(--line-soft);
+}
+.money > div {
+  display: grid;
+  gap: var(--space-1);
+}
+.big {
+  font-size: var(--text-h2);
+  font-variant-numeric: tabular-nums;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.sheet {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.checks {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.checks legend {
+  margin-block-end: var(--space-3);
+  padding: 0;
+  font-weight: var(--weight-semi);
+}
+@media (max-width: 900px) {
+  .page {
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4)) var(--space-8);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .list {
+    display: none;
+  }
+  .phoneList {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .back {
+    display: block;
+    margin-block-end: calc(-1 * var(--space-3));
+  }
+  [data-view="list"] .detail,
+  [data-view="offer"] .phoneList {
+    display: none;
+  }
+  .detail {
+    padding: var(--space-4);
+  }
+  .person {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .person > :last-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .actions > * {
+    flex: 1 1 100%;
+  }
+}
+.phoneItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-4);
+  border: var(--surface-border-width, 1px) solid var(--line-soft);
+  border-radius: var(--card-radius, var(--radius-lg));
+  background: var(--card-background, var(--surface));
+  color: var(--ink-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.phoneItem:focus-visible {
+  outline: var(--control-focus-outline, 2px solid var(--primary-ink));
+  outline-offset: 2px;
+}
+.phoneItem > :last-child {
+  grid-column: 2;
+  justify-self: start;
+}
+.phoneText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.phoneText span {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.person h2:focus {
+  outline: none;
+}
+/* The status regions stay on the page while empty, so what lands in them is announced; taken out
+   of the grid's flow, an empty one adds no gap. */
+.detail {
+  position: relative;
+}
+.detail > [role="status"]:empty {
+  position: absolute;
+}

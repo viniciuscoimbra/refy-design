@@ -8,7 +8,7 @@ import { farolModels, levelNames, levelTones, modelLevels, modelNames } from "./
 import styles from "./RefySitePage.module.css";
 
 const copy = {
-  title: { pt: "Compatibilidade do refy com IA.", en: "refy compatibility with AI.", es: "Compatibilidad de refy con IA." },
+  title: { pt: "Compatibilidade do Refy com IA.", en: "Refy compatibility with AI.", es: "Compatibilidad de Refy con IA." },
   link: { pt: "Ver compatibilidade", en: "See compatibility", es: "Ver compatibilidad" },
 };
 

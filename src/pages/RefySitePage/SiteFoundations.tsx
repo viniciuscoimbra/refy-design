@@ -165,7 +165,7 @@ function colorPage(locale: Locale): ReactNode {
       "Ningún componente usa un color suelto. Cada uno lee un rol, y el tema decide el color de cada rol en cada modo. Las muestras abajo usan el tema de esta página.",
     )[locale],
     contrastIntro: l(
-      "Razão de contraste WCAG de cada par que os componentes usam, medida no tema padrão. Texto pede 4,5:1; borda e foco pedem 3:1. O mesmo cálculo roda no CI do refy a cada mudança de token.",
+      "Razão de contraste WCAG de cada par que os componentes usam, medida no tema padrão. Texto pede 4,5:1; borda e foco pedem 3:1. O mesmo cálculo roda no CI do Refy a cada mudança de token.",
       "WCAG contrast ratio of each pair the components use, measured on the default theme. Text needs 4.5:1; borders and focus need 3:1. The same check runs in CI on every token change.",
       "Relación de contraste WCAG de cada par que usan los componentes, medida en el tema por defecto. El texto pide 4,5:1; borde y foco piden 3:1. El mismo cálculo corre en CI en cada cambio de token.",
     )[locale],
@@ -348,9 +348,9 @@ function elevationPage(locale: Locale): ReactNode {
       "La sombra dice que la pieza está sobre la página y puede salir de ahí. Una tarjeta quieta pide borde --line o un contenedor de superficie más alto; la sombra queda para lo que se destaca a propósito. Cuanto mayor el número, más lejos está la pieza.",
     )[locale],
     dark: l(
-      "No modo escuro a sombra quase some. Por isso o refy separa camadas também pela superfície: --surface-container-high fica mais clara que --surface no escuro.",
-      "In dark mode shadows almost disappear. That is why refy also separates layers by surface: --surface-container-high is lighter than --surface in dark mode.",
-      "En modo oscuro la sombra casi desaparece. Por eso refy también separa capas por superficie: --surface-container-high es más clara que --surface en oscuro.",
+      "No modo escuro a sombra quase some. Por isso o Refy separa camadas também pela superfície: --surface-container-high fica mais clara que --surface no escuro.",
+      "In dark mode shadows almost disappear. That is why Refy also separates layers by surface: --surface-container-high is lighter than --surface in dark mode.",
+      "En modo oscuro la sombra casi desaparece. Por eso Refy también separa capas por superficie: --surface-container-high es más clara que --surface en oscuro.",
     )[locale],
     layersText: l(
       "Ordem fixa, de baixo para cima. Componente que abre por cima usa o token da sua camada, nunca um z-index inventado: assim um menu aberto dentro de um diálogo fica sempre visível.",
@@ -386,7 +386,7 @@ function inlineCode(text: string): ReactNode {
   return text.split(/`([^`]+)`/).map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part));
 }
 
-// Critério da WCAG 2.2 (nível A e AA), o que o refy já faz e o que fica com quem constrói o site.
+// Critério da WCAG 2.2 (nível A e AA), o que o Refy já faz e o que fica com quem constrói o site.
 // O teste de site-foundations confere que todo componente citado existe.
 const wcagRows: Array<[string, L3, L3, L3]> = [
   ["1.1.1", l("Conteúdo não textual", "Non-text content", "Contenido no textual"),
@@ -536,14 +536,14 @@ function accessibilityPage(locale: Locale): ReactNode {
   const h = foundationHeadings("acessibilidade", locale);
   const t = {
     foco: l(
-      "Todo controle mostra onde está o foco quando a pessoa navega pelo teclado: um anel na cor da marca. O padrão é um contorno de 2 px em --primary-ink, que passa de 3:1 sobre a superfície; o tema troca por --control-focus-outline. O clique do mouse não acende o contorno, porque o refy usa :focus-visible.",
-      "Every control shows where focus is when people navigate by keyboard: a ring in the brand color. The default is a 2 px outline in --primary-ink, which passes 3:1 on the surface; the theme changes it through --control-focus-outline. A mouse click does not light the outline, because refy uses :focus-visible.",
-      "Todo control muestra dónde está el foco cuando la persona navega con el teclado: un anillo en el color de la marca. Por defecto es un contorno de 2 px en --primary-ink, que supera 3:1 sobre la superficie; el tema lo cambia con --control-focus-outline. El clic del mouse no enciende el contorno, porque refy usa :focus-visible.",
+      "Todo controle mostra onde está o foco quando a pessoa navega pelo teclado: um anel na cor da marca. O padrão é um contorno de 2 px em --primary-ink, que passa de 3:1 sobre a superfície; o tema troca por --control-focus-outline. O clique do mouse não acende o contorno, porque o Refy usa :focus-visible.",
+      "Every control shows where focus is when people navigate by keyboard: a ring in the brand color. The default is a 2 px outline in --primary-ink, which passes 3:1 on the surface; the theme changes it through --control-focus-outline. A mouse click does not light the outline, because Refy uses :focus-visible.",
+      "Todo control muestra dónde está el foco cuando la persona navega con el teclado: un anillo en el color de la marca. Por defecto es un contorno de 2 px en --primary-ink, que supera 3:1 sobre la superficie; el tema lo cambia con --control-focus-outline. El clic del mouse no enciende el contorno, porque Refy usa :focus-visible.",
     )[locale],
     contraste: l(
-      "Com o alto contraste do Windows ligado, o navegador apaga sombras e troca as cores pelas do sistema. Foco desenhado com sombra some. No refy, todo controle desenha o foco com contorno na cor Highlight do sistema, e um teste de navegador percorre o catálogo com o Tab nesse modo a cada mudança.",
-      "With Windows high contrast on, the browser removes shadows and swaps colors for system colors. Focus drawn with a shadow disappears. In refy every control draws focus with an outline in the system Highlight color, and a browser test tabs through the catalog in that mode on every change.",
-      "Con el alto contraste de Windows activo, el navegador borra las sombras y cambia los colores por los del sistema. El foco dibujado con sombra desaparece. En refy todo control dibuja el foco con un contorno en el color Highlight del sistema, y una prueba de navegador recorre el catálogo con Tab en ese modo en cada cambio.",
+      "Com o alto contraste do Windows ligado, o navegador apaga sombras e troca as cores pelas do sistema. Foco desenhado com sombra some. No Refy, todo controle desenha o foco com contorno na cor Highlight do sistema, e um teste de navegador percorre o catálogo com o Tab nesse modo a cada mudança.",
+      "With Windows high contrast on, the browser removes shadows and swaps colors for system colors. Focus drawn with a shadow disappears. In Refy every control draws focus with an outline in the system Highlight color, and a browser test tabs through the catalog in that mode on every change.",
+      "Con el alto contraste de Windows activo, el navegador borra las sombras y cambia los colores por los del sistema. El foco dibujado con sombra desaparece. En Refy todo control dibuja el foco con un contorno en el color Highlight del sistema, y una prueba de navegador recorre el catálogo con Tab en ese modo en cada cambio.",
     )[locale],
     cor: l(
       "Os pares de texto e fundo da fundação passam de 4,5:1, e a borda do campo e o foco de 3:1, nos modos claro e escuro. A tabela com cada razão medida está em Cor.",
@@ -556,9 +556,9 @@ function accessibilityPage(locale: Locale): ReactNode {
       "Cada ficha de componente tiene la sección Teclado y foco, con las teclas y lo que hace cada una. Grupos como Tabs, Segmented y RadioGroup ocupan una sola parada de Tab, y las flechas se mueven por dentro.",
     )[locale],
     movimento: l(
-      "Quando o sistema pede menos movimento (prefers-reduced-motion), as animações do refy viram troca instantânea. Para desligar o movimento num produto inteiro, independente do sistema, use --motion-reduced no tema.",
-      "When the system asks for less motion (prefers-reduced-motion), refy animations become instant changes. To turn motion off for a whole product, regardless of the system, use --motion-reduced in the theme.",
-      "Cuando el sistema pide menos movimiento (prefers-reduced-motion), las animaciones de refy pasan a ser cambios instantáneos. Para apagar el movimiento en todo un producto, sin importar el sistema, usa --motion-reduced en el tema.",
+      "Quando o sistema pede menos movimento (prefers-reduced-motion), as animações do Refy viram troca instantânea. Para desligar o movimento num produto inteiro, independente do sistema, use --motion-reduced no tema.",
+      "When the system asks for less motion (prefers-reduced-motion), Refy animations become instant changes. To turn motion off for a whole product, regardless of the system, use --motion-reduced in the theme.",
+      "Cuando el sistema pide menos movimiento (prefers-reduced-motion), las animaciones de Refy pasan a ser cambios instantáneos. Para apagar el movimiento en todo un producto, sin importar el sistema, usa --motion-reduced en el tema.",
     )[locale],
     conforto: l(
       "Além do piso WCAG, o AccessibilityPanel deixa a pessoa ajustar a leitura na página inteira: tamanho do texto, espaçamento do WCAG 1.4.12, fonte legível, alinhamento à esquerda, alto contraste, tons de cinza, saturação, inversão de cores, modo leitura, menos movimento e leitura em voz alta, com perfis prontos para baixa visão, daltonismo, TDAH e leitura confortável. A escolha fica salva no navegador, e o script comfortBootScript, no <head>, aplica antes da primeira pintura. Tudo começa desligado e sai no tema do produto.",
@@ -571,9 +571,9 @@ function accessibilityPage(locale: Locale): ReactNode {
       "Con vlibras activado, AccessibilityPanel muestra la opción Libras, que abre VLibras: el traductor de portugués a la lengua de señas brasileña del gobierno federal. El script viene del servidor de VLibras, y solo cuando la persona elige Libras; antes la página no le hace ningún pedido. Dilo en la política de privacidad de tu sitio.",
     )[locale],
     checklist: l(
-      "Os critérios da WCAG 2.2 nível A e AA em que os componentes têm parte, o que o refy já faz e o que fica com você. A ABNT NBR 17225 segue a mesma base. O refy ajuda o seu site a ficar conforme; quem declara a conformidade é você, depois de avaliar as suas páginas.",
-      "The WCAG 2.2 level A and AA criteria where components play a part, what refy already does and what stays with you. ABNT NBR 17225 builds on the same base. refy helps your site conform; you declare conformance, after assessing your own pages.",
-      "Los criterios de la WCAG 2.2 nivel A y AA en los que los componentes tienen parte, lo que refy ya hace y lo que queda contigo. La ABNT NBR 17225 sigue la misma base. refy ayuda a que tu sitio sea conforme; quien declara la conformidad eres tú, después de evaluar tus páginas.",
+      "Os critérios da WCAG 2.2 nível A e AA em que os componentes têm parte, o que o Refy já faz e o que fica com você. A ABNT NBR 17225 segue a mesma base. O Refy ajuda o seu site a ficar conforme; quem declara a conformidade é você, depois de avaliar as suas páginas.",
+      "The WCAG 2.2 level A and AA criteria where components play a part, what Refy already does and what stays with you. ABNT NBR 17225 builds on the same base. Refy helps your site conform; you declare conformance, after assessing your own pages.",
+      "Los criterios de la WCAG 2.2 nivel A y AA en los que los componentes tienen parte, lo que Refy ya hace y lo que queda contigo. La ABNT NBR 17225 sigue la misma base. Refy ayuda a que tu sitio sea conforme; quien declara la conformidad eres tú, después de evaluar tus páginas.",
     )[locale],
     declaracao: l(
       "Um modelo para a página de acessibilidade do seu site. Troque o que está entre colchetes, escolha o resultado que a sua avaliação deu e apague o que não se aplica.",
@@ -598,9 +598,9 @@ function accessibilityPage(locale: Locale): ReactNode {
       <section id="libras"><h2>{h.libras}</h2><p>{t.libras}</p></section>
       <section id="checklist"><h2>{h.checklist}</h2><p>{t.checklist}</p>
         <div className={`${styles.compareTable} ${styles.foundationTable}`} role="region" aria-label={h.checklist} tabIndex={0}><table>
-          <thead><tr><th scope="col">{l("Critério", "Criterion", "Criterio")[locale]}</th><th scope="col">{l("O refy faz", "refy does", "refy hace")[locale]}</th><th scope="col">{l("Fica com você", "Stays with you", "Queda contigo")[locale]}</th></tr></thead>
-          <tbody>{wcagRows.map(([id, name, refy, you]) => (
-            <tr key={id}><th scope="row">{id} {name[locale]}</th><td>{inlineCode(refy[locale])}</td><td>{you[locale]}</td></tr>
+          <thead><tr><th scope="col">{l("Critério", "Criterion", "Criterio")[locale]}</th><th scope="col">{l("O Refy faz", "Refy does", "Refy hace")[locale]}</th><th scope="col">{l("Fica com você", "Stays with you", "Queda contigo")[locale]}</th></tr></thead>
+          <tbody>{wcagRows.map(([id, name, ours, you]) => (
+            <tr key={id}><th scope="row">{id} {name[locale]}</th><td>{inlineCode(ours[locale])}</td><td>{you[locale]}</td></tr>
           ))}</tbody>
         </table></div>
       </section>
@@ -649,9 +649,9 @@ function statesPage(locale: Locale): ReactNode {
   const h = foundationHeadings("estados", locale);
   const t = {
     intro: l(
-      "Todo controle do refy responde a quem usa: muda ao passar o mouse, marca o foco do teclado, afunda ao pressionar e avisa quando está desabilitado. Os estados vêm do próprio componente; a tela não precisa desenhar nenhum.",
-      "Every refy control answers the person using it: it changes on hover, marks keyboard focus, sinks on press and shows when it is disabled. The states come from the component itself; the screen does not draw any.",
-      "Todo control de refy responde a quien lo usa: cambia al pasar el mouse, marca el foco del teclado, se hunde al presionar y avisa cuando está deshabilitado. Los estados vienen del propio componente; la pantalla no dibuja ninguno.",
+      "Todo controle do Refy responde a quem usa: muda ao passar o mouse, marca o foco do teclado, afunda ao pressionar e avisa quando está desabilitado. Os estados vêm do próprio componente; a tela não precisa desenhar nenhum.",
+      "Every Refy control answers the person using it: it changes on hover, marks keyboard focus, sinks on press and shows when it is disabled. The states come from the component itself; the screen does not draw any.",
+      "Todo control de Refy responde a quien lo usa: cambia al pasar el mouse, marca el foco del teclado, se hunde al presionar y avisa cuando está deshabilitado. Los estados vienen del propio componente; la pantalla no dibuja ninguno.",
     )[locale],
     state: l("Estado", "State", "Estado")[locale],
     how: l("Como aparece", "How it shows", "Cómo se ve")[locale],
@@ -712,9 +712,9 @@ function densityPage(locale: Locale): ReactNode {
   const h = foundationHeadings("densidade", locale);
   const t = {
     intro: l(
-      "Densidade é quanto cabe na tela. O refy tem três níveis, e o tema escolhe um para o produto inteiro: botão, campo, chip, linha de tabela, de árvore e de lista mudam juntos, sem uma tela ficar apertada e a outra folgada.",
-      "Density is how much fits on the screen. refy has three levels, and the theme picks one for the whole product: buttons, fields, chips, and table, tree and list rows change together, so no screen ends up cramped while another is loose.",
-      "La densidad es cuánto cabe en la pantalla. refy tiene tres niveles, y el tema elige uno para todo el producto: botón, campo, chip y filas de tabla, árbol y lista cambian juntos, sin una pantalla apretada y otra holgada.",
+      "Densidade é quanto cabe na tela. O Refy tem três níveis, e o tema escolhe um para o produto inteiro: botão, campo, chip, linha de tabela, de árvore e de lista mudam juntos, sem uma tela ficar apertada e a outra folgada.",
+      "Density is how much fits on the screen. Refy has three levels, and the theme picks one for the whole product: buttons, fields, chips, and table, tree and list rows change together, so no screen ends up cramped while another is loose.",
+      "La densidad es cuánto cabe en la pantalla. Refy tiene tres niveles, y el tema elige uno para todo el producto: botón, campo, chip y filas de tabla, árbol y lista cambian juntos, sin una pantalla apretada y otra holgada.",
     )[locale],
     token: l("Token", "Token", "Token")[locale],
     compact: l("Compacto", "Compact", "Compacto")[locale],
@@ -794,7 +794,7 @@ function contentPage(locale: Locale): ReactNode {
     ],
     erros: [
       l("O que aconteceu e o que fazer, nessa ordem, em uma ou duas frases.", "What happened and what to do, in that order, in one or two sentences.", "Qué pasó y qué hacer, en ese orden, en una o dos frases."),
-      l("Erro de campo fica no próprio campo, pela prop error do Input e dos outros controles de formulário: o refy marca o campo com aria-invalid e liga a mensagem a ele com aria-describedby. Mostre depois que a pessoa sai do campo, não a cada tecla.", "A field error stays on the field, through the error prop of Input and the other form controls: refy marks the field with aria-invalid and links the message to it with aria-describedby. Show it after the person leaves the field, not on every keystroke.", "El error de campo queda en el propio campo, con la prop error de Input y de los demás controles de formulario: refy marca el campo con aria-invalid y une el mensaje a él con aria-describedby. Muéstralo cuando la persona sale del campo, no a cada tecla."),
+      l("Erro de campo fica no próprio campo, pela prop error do Input e dos outros controles de formulário: o Refy marca o campo com aria-invalid e liga a mensagem a ele com aria-describedby. Mostre depois que a pessoa sai do campo, não a cada tecla.", "A field error stays on the field, through the error prop of Input and the other form controls: Refy marks the field with aria-invalid and links the message to it with aria-describedby. Show it after the person leaves the field, not on every keystroke.", "El error de campo queda en el propio campo, con la prop error de Input y de los demás controles de formulario: Refy marca el campo con aria-invalid y une el mensaje a él con aria-describedby. Muéstralo cuando la persona sale del campo, no a cada tecla."),
       l("Não culpe a pessoa (você digitou errado) nem mostre código (Erro 422). Diga o formato certo com um exemplo.", "Do not blame the person (you typed it wrong) or show codes (Error 422). Give the right format with an example.", "No culpes a la persona (escribiste mal) ni muestres códigos (Error 422). Di el formato correcto con un ejemplo."),
       l("Falha da página inteira vai num Callout de perigo no topo, com o que tentar a seguir.", "A failure of the whole page goes in a danger Callout at the top, with what to try next.", "Una falla de toda la página va en un Callout de peligro arriba, con qué intentar después."),
     ],

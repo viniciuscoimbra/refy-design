@@ -8,7 +8,7 @@ import { useWebPin } from "./docsVersion";
 export function PackageInstall() {
   const pin = useWebPin();
   if (!packagePublished) {
-    return <Callout tone="warn" title={tr("Ainda não publicado")}>{tr("O refy ainda não foi publicado: hoje nenhum comando instala o pacote.")}</Callout>;
+    return <Callout tone="warn" title={tr("Ainda não publicado")}>{tr("O Refy ainda não foi publicado: hoje nenhum comando instala o pacote.")}</Callout>;
   }
   return <CodeBlock language="bash" label={tr("Instalação")} code={installCommands.npm + pin} />;
 }

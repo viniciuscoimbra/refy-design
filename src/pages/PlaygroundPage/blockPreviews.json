@@ -360,6 +360,18 @@
     "name": "MortgageBlock",
     "props": {}
   },
+  "compare-homes-01": {
+    "name": "CompareHomesBlock",
+    "props": {}
+  },
+  "rent-offer-01": {
+    "name": "RentOfferBlock",
+    "props": {}
+  },
+  "offer-review-01": {
+    "name": "OfferReviewBlock",
+    "props": {}
+  },
   "workout-01": {
     "name": "WorkoutBlock",
     "props": {}

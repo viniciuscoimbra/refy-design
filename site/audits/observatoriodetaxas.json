@@ -71,7 +71,7 @@
     "families": {
       "id": "families",
       "measured": false,
-      "reason": "Not measured from a URL: a refy component and a raw control produce the same published HTML, and refy families leave no stable marker. Run refy_audit on the project folder to measure it."
+      "reason": "Not measured from a URL: a Refy component and a raw control produce the same published HTML, and Refy families leave no stable marker. Run refy_audit on the project folder to measure it."
     },
     "accessibility": {
       "id": "accessibility",

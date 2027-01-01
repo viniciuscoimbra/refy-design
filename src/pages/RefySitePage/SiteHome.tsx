@@ -1,5 +1,5 @@
 // Home sections. The first fold moves with siteMotion.ts (title words rising); everything below is
-// live refy: the template frames get the site's theme by message, nothing is painted by the site.
+// live Refy: the template frames get the site's theme by message, nothing is painted by the site.
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { RefyTheme } from "../../index";
 import { prefersReducedMotion } from "./heroMotion";

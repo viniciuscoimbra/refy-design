@@ -146,40 +146,40 @@ const copy: Record<Locale, Copy> = {
       install: "Instalar esta versão",
       onGithub: "Release no GitHub",
       semverTitle: "Como a versão muda",
-      semver: <p>O refy segue versionamento semântico. Patch corrige sem mudar API. Minor acrescenta sem quebrar. Major quebra export, prop, token ou default, e vem com guia de migração no CHANGELOG.</p>,
+      semver: <p>O Refy segue versionamento semântico. Patch corrige sem mudar API. Minor acrescenta sem quebrar. Major quebra export, prop, token ou default, e vem com guia de migração no CHANGELOG.</p>,
       empty: "Nenhuma versão publicada ainda.",
       kinds: { added: "Adicionado", changed: "Modificado", deprecated: "Obsoleto", removed: "Removido", fixed: "Corrigido", security: "Segurança" },
       upgrade: { first: () => "Primeira versão", major: (from) => `Quebra a ${from}: leia Removido e Modificado antes de atualizar`, minor: (from) => `Atualizar da ${from} não pede mudança no código`, patch: (from) => `Só correção sobre a ${from}` },
     },
     maintainer: {
-      sections: maintainerSections({ contributorsTitle: "Contribuidores", contributors: <p>Quem teve trabalho publicado numa versão aparece na lista de contribuidores do GitHub e no CHANGELOG.</p>, contributorsLink: "Ver contribuidores no GitHub", contactTitle: "Falar sobre o refy", contact: <p>Abra uma issue no <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
+      sections: maintainerSections({ contributorsTitle: "Contribuidores", contributors: <p>Quem teve trabalho publicado numa versão aparece na lista de contribuidores do GitHub e no CHANGELOG.</p>, contributorsLink: "Ver contribuidores no GitHub", contactTitle: "Falar sobre o Refy", contact: <p>Abra uma issue no <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
       body: maintainerBody({
         vinicius: <>
-          <p>Vinícius Coimbra criou o refy e é o mantenedor responsável pelo projeto.</p>
+          <p>Vinícius Coimbra criou o Refy e é o mantenedor responsável pelo projeto.</p>
           <p>Executivo de produto, dados e IA há mais de 22 anos. Foi CPTO, CTO e Director of Data Engineering em empresas com mais de 4 mil pessoas, e liderou times de dados com mais de 150 pessoas entre Brasil e México.</p>
           <p>Fundou o Data Translator, formação pra quem liga dados, produto e negócio.</p>
         </>,
-      }, { contributorsTitle: "Contribuidores", contributors: <p>Quem teve trabalho publicado numa versão aparece na lista de contribuidores do GitHub e no CHANGELOG.</p>, contributorsLink: "Ver contribuidores no GitHub", contactTitle: "Falar sobre o refy", contact: <p>Abra uma issue no <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
+      }, { contributorsTitle: "Contribuidores", contributors: <p>Quem teve trabalho publicado numa versão aparece na lista de contribuidores do GitHub e no CHANGELOG.</p>, contributorsLink: "Ver contribuidores no GitHub", contactTitle: "Falar sobre o Refy", contact: <p>Abra uma issue no <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
     },
     contribute: {
-      sections: [["antes", "Antes de propor"], ["gap", "Achou um gap?"], ["componente-novo", "Componente novo"], ["do-projeto", "Do seu projeto pro refy"], ["pull-request", "Pull request"], ["ambiente", "Ambiente"], ["conduta", "Conduta e segurança"]],
+      sections: [["antes", "Antes de propor"], ["gap", "Achou um gap?"], ["componente-novo", "Componente novo"], ["do-projeto", "Do seu projeto pro Refy"], ["pull-request", "Pull request"], ["ambiente", "Ambiente"], ["conduta", "Conduta e segurança"]],
       body: (<>
         <section id="antes" className={styles.firstSection}>
           <h2>Antes de propor</h2>
           <p>Faça as três perguntas nesta ordem. A primeira resposta sim diz onde a mudança mora.</p>
           {ruleList([
-            ["O tema resolve?", "Se o componente já lê um token ou uma variante que chega no visual que você quer, a mudança é no arquivo de tema do seu projeto. O refy não muda."],
-            ["É composição do seu produto?", "Tela ou peça montada com componentes do refy fica no seu projeto, mesmo que se repita em várias telas."],
+            ["O tema resolve?", "Se o componente já lê um token ou uma variante que chega no visual que você quer, a mudança é no arquivo de tema do seu projeto. O Refy não muda."],
+            ["É composição do seu produto?", "Tela ou peça montada com componentes do Refy fica no seu projeto, mesmo que se repita em várias telas."],
             ["Falta prop ou token?", "Aí é contribuição: o componente não tem como fazer isso, e a capacidade serve pra qualquer produto. Mostre a linha do componente que impede."],
           ])}
         </section>
         <section id="gap">
           <h2>Achou um gap?</h2>
-          <p>A IA que monta telas com o refy consulta o catálogo antes de criar qualquer peça. Quando não acha, ela registra a lacuna em vez de recriar o componente. Essa lacuna vira contribuição:</p>
+          <p>A IA que monta telas com o Refy consulta o catálogo antes de criar qualquer peça. Quando não acha, ela registra a lacuna em vez de recriar o componente. Essa lacuna vira contribuição:</p>
           {ruleList([
             ["Abra uma issue \"Missing in refy\".", "Diga a tela que precisa e o que o componente não deixa fazer. Pra família nova, diga também a camada e a finalidade. Quem precisar da mesma coisa encontra a issue e soma."],
             ["Faça a peça no seu projeto.", <>Em <code>refy-extensions/&lt;Nome&gt;/</code>, sem esperar a biblioteca: sua tela não fica parada.</>],
-            ["Mande pro refy.", <><code>npx -p @refy-design/web refy contribute &lt;Nome&gt;</code> testa a peça numa cópia do refy e escreve o PR. Quando ela entra numa versão, você atualiza o refy e apaga a extensão.</>],
+            ["Mande pro Refy.", <><code>npx -p @refy-design/web refy contribute &lt;Nome&gt;</code> testa a peça numa cópia do Refy e escreve o PR. Quando ela entra numa versão, você atualiza o Refy e apaga a extensão.</>],
           ])}
           {issueButton("Abrir issue")}
         </section>
@@ -189,18 +189,18 @@ const copy: Record<Locale, Copy> = {
           <p>Pra propor uma família nova, mostre por que compor as que já existem não resolve. A proposta diz a camada, a finalidade e quais componentes ela reaproveita.</p>
         </section>
         <section id="do-projeto">
-          <h2>Do seu projeto pro refy</h2>
+          <h2>Do seu projeto pro Refy</h2>
           <p>Melhoria que nasce num produto começa como extensão local em <code>refy-extensions/&lt;Nome&gt;/</code>, com o patch e um <code>contribution.json</code>.</p>
           <CodeBlock label="refy-extensions/Segmented/contribution.json" language="json" code={contributionFile} />
           <p>Com um clone do refy-design ao lado do seu projeto, rode:</p>
           <CodeBlock label="Terminal" language="bash" wrap code={contributeCommand} />
-          <p>O comando aplica o patch numa cópia temporária do refy, roda tipos, build, documentação e o check do agente, e renderiza o componente com as props atuais antes e depois do patch. A diferença tem que ser zero pixel: quem já usa o componente não vê mudança. Prop ou token novo sem valor padrão é recusado, e as palavras do seu produto em <code>productWords</code> também.</p>
+          <p>O comando aplica o patch numa cópia temporária do Refy, roda tipos, build, documentação e o check do agente, e renderiza o componente com as props atuais antes e depois do patch. A diferença tem que ser zero pixel: quem já usa o componente não vê mudança. Prop ou token novo sem valor padrão é recusado, e as palavras do seu produto em <code>productWords</code> também.</p>
           <p>O resultado fica em <code>refy-contrib/&lt;Nome&gt;/</code>: patch, texto do PR e as imagens de antes e depois. O comando não abre PR nem faz push.</p>
           <p>Família nova não tem antes: deixe <code>preview.before</code> de fora e informe <code>level</code> (camada) e <code>area</code> (finalidade). Ela entra na próxima minor.</p>
         </section>
         <section id="pull-request">
           <h2>Pull request</h2>
-          <p>Issues e pull requests abrem no repositório público refy-design. O refy é distribuído sob a <a href={`${repoUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">licença Apache 2.0</a> desde a 1.9.4 (até a 1.9.3, MIT), e a contribuição entra sob a mesma licença. O PR traz:</p>
+          <p>Issues e pull requests abrem no repositório público refy-design. O Refy é distribuído sob a <a href={`${repoUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">licença Apache 2.0</a> desde a 1.9.4 (até a 1.9.3, MIT), e a contribuição entra sob a mesma licença. O PR traz:</p>
           <ul className={styles.projectList}>
             <li>o problema, a proposta e o impacto em exports, props, tokens e defaults;</li>
             <li>spec em <code>openspec/specs/</code> e teste, quando muda comportamento;</li>
@@ -208,7 +208,7 @@ const copy: Record<Locale, Copy> = {
           </ul>
           <p>Depois que você abre o PR:</p>
           {ruleList([
-            ["Teste.", "O mantenedor roda o seu PR em todos os gates do refy: tipos, build, cores, contraste, documentação, kit do agente e navegador."],
+            ["Teste.", "O mantenedor roda o seu PR em todos os gates do Refy: tipos, build, cores, contraste, documentação, kit do agente e navegador."],
             ["Passou:", "o PR é aprovado e entra no refy-design com a sua autoria. Você aparece como contribuidor do repositório e no CHANGELOG da versão."],
             ["Não passou:", "o PR é recusado no próprio GitHub, com o gate que falhou e o motivo. Corrija e mande de novo."],
           ])}
@@ -236,40 +236,40 @@ const copy: Record<Locale, Copy> = {
       install: "Install this version",
       onGithub: "Release on GitHub",
       semverTitle: "How versions change",
-      semver: <p>refy follows semantic versioning. Patch fixes without changing the API. Minor adds without breaking. Major breaks an export, prop, token or default, and ships with a migration guide in the CHANGELOG.</p>,
+      semver: <p>Refy follows semantic versioning. Patch fixes without changing the API. Minor adds without breaking. Major breaks an export, prop, token or default, and ships with a migration guide in the CHANGELOG.</p>,
       empty: "No published version yet.",
       kinds: { added: "Added", changed: "Changed", deprecated: "Deprecated", removed: "Removed", fixed: "Fixed", security: "Security" },
       upgrade: { first: () => "First version", major: (from) => `Breaks ${from}: read Removed and Changed before upgrading`, minor: (from) => `Upgrading from ${from} needs no code change`, patch: (from) => `Fixes only, on top of ${from}` },
     },
     maintainer: {
-      sections: maintainerSections({ contributorsTitle: "Contributors", contributors: <p>Everyone whose work shipped in a version is in the GitHub contributors list and in the CHANGELOG.</p>, contributorsLink: "See contributors on GitHub", contactTitle: "Talk about refy", contact: <p>Open an issue on <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
+      sections: maintainerSections({ contributorsTitle: "Contributors", contributors: <p>Everyone whose work shipped in a version is in the GitHub contributors list and in the CHANGELOG.</p>, contributorsLink: "See contributors on GitHub", contactTitle: "Talk about Refy", contact: <p>Open an issue on <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
       body: maintainerBody({
         vinicius: <>
-          <p>Vinícius Coimbra created refy and is its lead maintainer.</p>
+          <p>Vinícius Coimbra created Refy and is its lead maintainer.</p>
           <p>Product, data and AI executive for more than 22 years. He was CPTO, CTO and Director of Data Engineering at companies with more than 4,000 people, and led data teams of more than 150 people across Brazil and Mexico.</p>
           <p>He founded Data Translator, a program for people who connect data, product and business.</p>
         </>,
-      }, { contributorsTitle: "Contributors", contributors: <p>Everyone whose work shipped in a version is in the GitHub contributors list and in the CHANGELOG.</p>, contributorsLink: "See contributors on GitHub", contactTitle: "Talk about refy", contact: <p>Open an issue on <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
+      }, { contributorsTitle: "Contributors", contributors: <p>Everyone whose work shipped in a version is in the GitHub contributors list and in the CHANGELOG.</p>, contributorsLink: "See contributors on GitHub", contactTitle: "Talk about Refy", contact: <p>Open an issue on <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
     },
     contribute: {
-      sections: [["antes", "Before proposing"], ["gap", "Found a gap?"], ["componente-novo", "New component"], ["do-projeto", "From your project to refy"], ["pull-request", "Pull request"], ["ambiente", "Setup"], ["conduta", "Conduct and security"]],
+      sections: [["antes", "Before proposing"], ["gap", "Found a gap?"], ["componente-novo", "New component"], ["do-projeto", "From your project to Refy"], ["pull-request", "Pull request"], ["ambiente", "Setup"], ["conduta", "Conduct and security"]],
       body: (<>
         <section id="antes" className={styles.firstSection}>
           <h2>Before proposing</h2>
           <p>Ask the three questions in this order. The first yes tells you where the change lives.</p>
           {ruleList([
-            ["Does the theme solve it?", "If the component already reads a token or a variant that gets you the look you want, the change goes in your project's theme file. refy stays the same."],
-            ["Is it your product's composition?", "A screen or piece built from refy components stays in your project, even when it repeats across screens."],
+            ["Does the theme solve it?", "If the component already reads a token or a variant that gets you the look you want, the change goes in your project's theme file. Refy stays the same."],
+            ["Is it your product's composition?", "A screen or piece built from Refy components stays in your project, even when it repeats across screens."],
             ["Is a prop or token missing?", "Then it's a contribution: the component has no way to do it, and the capability works for any product. Point to the component line that blocks it."],
           ])}
         </section>
         <section id="gap">
           <h2>Found a gap?</h2>
-          <p>The AI that builds screens with refy checks the catalog before creating any piece. When it finds nothing, it records the gap instead of rebuilding the component. That gap becomes a contribution:</p>
+          <p>The AI that builds screens with Refy checks the catalog before creating any piece. When it finds nothing, it records the gap instead of rebuilding the component. That gap becomes a contribution:</p>
           {ruleList([
             ["Open a \"Missing in refy\" issue.", "Say which screen needs it and what the component doesn't let you do. For a new family, also give the layer and the purpose. Anyone who needs the same thing finds the issue and joins in."],
             ["Build the piece in your project.", <>In <code>refy-extensions/&lt;Name&gt;/</code>, without waiting for the library: your screen doesn't stall.</>],
-            ["Send it to refy.", <><code>npx -p @refy-design/web refy contribute &lt;Name&gt;</code> tests the piece on a copy of refy and writes the PR. Once it ships in a version, you update refy and delete the extension.</>],
+            ["Send it to Refy.", <><code>npx -p @refy-design/web refy contribute &lt;Name&gt;</code> tests the piece on a copy of Refy and writes the PR. Once it ships in a version, you update Refy and delete the extension.</>],
           ])}
           {issueButton("Open an issue")}
         </section>
@@ -279,18 +279,18 @@ const copy: Record<Locale, Copy> = {
           <p>To propose a new family, show why composing the existing ones doesn't solve it. The proposal names the layer, the purpose and the components it reuses.</p>
         </section>
         <section id="do-projeto">
-          <h2>From your project to refy</h2>
+          <h2>From your project to Refy</h2>
           <p>An improvement born in a product starts as a local extension in <code>refy-extensions/&lt;Name&gt;/</code>, with the patch and a <code>contribution.json</code>.</p>
           <CodeBlock label="refy-extensions/Segmented/contribution.json" language="json" code={contributionFile} />
           <p>With a refy-design clone next to your project, run:</p>
           <CodeBlock label="Terminal" language="bash" wrap code={contributeCommand} />
-          <p>The command applies the patch to a temporary copy of refy, runs types, build, documentation and the agent check, and renders the component with the current props before and after the patch. The difference must be zero pixels: whoever already uses the component sees no change. A new prop or token without a default is rejected, and so are your product's words listed in <code>productWords</code>.</p>
+          <p>The command applies the patch to a temporary copy of Refy, runs types, build, documentation and the agent check, and renders the component with the current props before and after the patch. The difference must be zero pixels: whoever already uses the component sees no change. A new prop or token without a default is rejected, and so are your product's words listed in <code>productWords</code>.</p>
           <p>The result lands in <code>refy-contrib/&lt;Name&gt;/</code>: patch, PR text and the before and after images. The command doesn't open a PR or push.</p>
           <p>A new family has no before: leave <code>preview.before</code> out and set <code>level</code> (layer) and <code>area</code> (purpose). It ships in the next minor.</p>
         </section>
         <section id="pull-request">
           <h2>Pull request</h2>
-          <p>Issues and pull requests open in the public refy-design repository. refy is released under the <a href={`${repoUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">Apache 2.0 license</a> since 1.9.4 (MIT up to 1.9.3), and a contribution comes in under the same license. The PR brings:</p>
+          <p>Issues and pull requests open in the public refy-design repository. Refy is released under the <a href={`${repoUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">Apache 2.0 license</a> since 1.9.4 (MIT up to 1.9.3), and a contribution comes in under the same license. The PR brings:</p>
           <ul className={styles.projectList}>
             <li>the problem, the proposal and the impact on exports, props, tokens and defaults;</li>
             <li>a spec in <code>openspec/specs/</code> and a test, when behavior changes;</li>
@@ -298,7 +298,7 @@ const copy: Record<Locale, Copy> = {
           </ul>
           <p>After you open the PR:</p>
           {ruleList([
-            ["Test.", "The maintainer runs your PR through every refy gate: types, build, colors, contrast, documentation, agent kit and browser."],
+            ["Test.", "The maintainer runs your PR through every Refy gate: types, build, colors, contrast, documentation, agent kit and browser."],
             ["Passed:", "the PR is approved and lands in refy-design under your authorship. You show up as a repository contributor and in the version's CHANGELOG."],
             ["Failed:", "the PR is declined on GitHub itself, with the gate that failed and why. Fix it and send it again."],
           ])}
@@ -326,40 +326,40 @@ const copy: Record<Locale, Copy> = {
       install: "Instalar esta versión",
       onGithub: "Release en GitHub",
       semverTitle: "Cómo cambia la versión",
-      semver: <p>refy sigue el versionado semántico. Patch corrige sin cambiar la API. Minor agrega sin romper. Major rompe un export, prop, token o default, y trae una guía de migración en el CHANGELOG.</p>,
+      semver: <p>Refy sigue el versionado semántico. Patch corrige sin cambiar la API. Minor agrega sin romper. Major rompe un export, prop, token o default, y trae una guía de migración en el CHANGELOG.</p>,
       empty: "Todavía no hay versiones publicadas.",
       kinds: { added: "Agregado", changed: "Modificado", deprecated: "Obsoleto", removed: "Eliminado", fixed: "Corregido", security: "Seguridad" },
       upgrade: { first: () => "Primera versión", major: (from) => `Rompe la ${from}: lee Eliminado y Modificado antes de actualizar`, minor: (from) => `Actualizar desde la ${from} no pide cambios en el código`, patch: (from) => `Solo correcciones sobre la ${from}` },
     },
     maintainer: {
-      sections: maintainerSections({ contributorsTitle: "Contribuidores", contributors: <p>Quien tuvo trabajo publicado en una versión aparece en la lista de contribuidores de GitHub y en el CHANGELOG.</p>, contributorsLink: "Ver contribuidores en GitHub", contactTitle: "Hablar de refy", contact: <p>Abre un issue en <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
+      sections: maintainerSections({ contributorsTitle: "Contribuidores", contributors: <p>Quien tuvo trabajo publicado en una versión aparece en la lista de contribuidores de GitHub y en el CHANGELOG.</p>, contributorsLink: "Ver contribuidores en GitHub", contactTitle: "Hablar de Refy", contact: <p>Abre un issue en <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
       body: maintainerBody({
         vinicius: <>
-          <p>Vinícius Coimbra creó refy y es el mantenedor responsable del proyecto.</p>
+          <p>Vinícius Coimbra creó Refy y es el mantenedor responsable del proyecto.</p>
           <p>Ejecutivo de producto, datos e IA desde hace más de 22 años. Fue CPTO, CTO y Director of Data Engineering en empresas con más de 4 mil personas, y lideró equipos de datos de más de 150 personas entre Brasil y México.</p>
           <p>Fundó Data Translator, una formación para quien conecta datos, producto y negocio.</p>
         </>,
-      }, { contributorsTitle: "Contribuidores", contributors: <p>Quien tuvo trabajo publicado en una versión aparece en la lista de contribuidores de GitHub y en el CHANGELOG.</p>, contributorsLink: "Ver contribuidores en GitHub", contactTitle: "Hablar de refy", contact: <p>Abre un issue en <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
+      }, { contributorsTitle: "Contribuidores", contributors: <p>Quien tuvo trabajo publicado en una versión aparece en la lista de contribuidores de GitHub y en el CHANGELOG.</p>, contributorsLink: "Ver contribuidores en GitHub", contactTitle: "Hablar de Refy", contact: <p>Abre un issue en <a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">GitHub</a>.</p> }),
     },
     contribute: {
-      sections: [["antes", "Antes de proponer"], ["gap", "¿Encontraste un hueco?"], ["componente-novo", "Componente nuevo"], ["do-projeto", "De tu proyecto a refy"], ["pull-request", "Pull request"], ["ambiente", "Entorno"], ["conduta", "Conducta y seguridad"]],
+      sections: [["antes", "Antes de proponer"], ["gap", "¿Encontraste un hueco?"], ["componente-novo", "Componente nuevo"], ["do-projeto", "De tu proyecto a Refy"], ["pull-request", "Pull request"], ["ambiente", "Entorno"], ["conduta", "Conducta y seguridad"]],
       body: (<>
         <section id="antes" className={styles.firstSection}>
           <h2>Antes de proponer</h2>
           <p>Haz las tres preguntas en este orden. El primer sí dice dónde vive el cambio.</p>
           {ruleList([
-            ["¿Lo resuelve el tema?", "Si el componente ya lee un token o una variante que llega al aspecto que quieres, el cambio va en el archivo de tema de tu proyecto. refy no cambia."],
-            ["¿Es composición de tu producto?", "Una pantalla o pieza armada con componentes de refy queda en tu proyecto, aunque se repita en varias pantallas."],
+            ["¿Lo resuelve el tema?", "Si el componente ya lee un token o una variante que llega al aspecto que quieres, el cambio va en el archivo de tema de tu proyecto. Refy no cambia."],
+            ["¿Es composición de tu producto?", "Una pantalla o pieza armada con componentes de Refy queda en tu proyecto, aunque se repita en varias pantallas."],
             ["¿Falta una prop o un token?", "Entonces es una contribución: el componente no puede hacerlo, y la capacidad sirve para cualquier producto. Muestra la línea del componente que lo impide."],
           ])}
         </section>
         <section id="gap">
           <h2>¿Encontraste un hueco?</h2>
-          <p>La IA que arma pantallas con refy consulta el catálogo antes de crear cualquier pieza. Cuando no encuentra nada, registra el hueco en vez de rehacer el componente. Ese hueco se convierte en contribución:</p>
+          <p>La IA que arma pantallas con Refy consulta el catálogo antes de crear cualquier pieza. Cuando no encuentra nada, registra el hueco en vez de rehacer el componente. Ese hueco se convierte en contribución:</p>
           {ruleList([
             ["Abre un issue \"Missing in refy\".", "Di qué pantalla lo necesita y qué no deja hacer el componente. Para una familia nueva, indica también la capa y la finalidad. Quien necesite lo mismo encuentra el issue y se suma."],
             ["Haz la pieza en tu proyecto.", <>En <code>refy-extensions/&lt;Name&gt;/</code>, sin esperar a la biblioteca: tu pantalla no se detiene.</>],
-            ["Envíala a refy.", <><code>npx -p @refy-design/web refy contribute &lt;Name&gt;</code> prueba la pieza en una copia de refy y escribe el PR. Cuando entra en una versión, actualizas refy y borras la extensión.</>],
+            ["Envíala a Refy.", <><code>npx -p @refy-design/web refy contribute &lt;Name&gt;</code> prueba la pieza en una copia de Refy y escribe el PR. Cuando entra en una versión, actualizas Refy y borras la extensión.</>],
           ])}
           {issueButton("Abrir issue")}
         </section>
@@ -369,18 +369,18 @@ const copy: Record<Locale, Copy> = {
           <p>Para proponer una familia nueva, muestra por qué componer las que ya existen no lo resuelve. La propuesta indica la capa, la finalidad y qué componentes reutiliza.</p>
         </section>
         <section id="do-projeto">
-          <h2>De tu proyecto a refy</h2>
+          <h2>De tu proyecto a Refy</h2>
           <p>Una mejora que nace en un producto empieza como extensión local en <code>refy-extensions/&lt;Name&gt;/</code>, con el patch y un <code>contribution.json</code>.</p>
           <CodeBlock label="refy-extensions/Segmented/contribution.json" language="json" code={contributionFile} />
           <p>Con un clon de refy-design junto a tu proyecto, ejecuta:</p>
           <CodeBlock label="Terminal" language="bash" wrap code={contributeCommand} />
-          <p>El comando aplica el patch en una copia temporal de refy, corre tipos, build, documentación y el check del agente, y renderiza el componente con las props actuales antes y después del patch. La diferencia tiene que ser cero píxeles: quien ya usa el componente no ve cambios. Se rechaza una prop o un token nuevo sin valor por defecto, y también las palabras de tu producto listadas en <code>productWords</code>.</p>
+          <p>El comando aplica el patch en una copia temporal de Refy, corre tipos, build, documentación y el check del agente, y renderiza el componente con las props actuales antes y después del patch. La diferencia tiene que ser cero píxeles: quien ya usa el componente no ve cambios. Se rechaza una prop o un token nuevo sin valor por defecto, y también las palabras de tu producto listadas en <code>productWords</code>.</p>
           <p>El resultado queda en <code>refy-contrib/&lt;Name&gt;/</code>: patch, texto del PR y las imágenes de antes y después. El comando no abre PR ni hace push.</p>
           <p>Una familia nueva no tiene antes: deja <code>preview.before</code> fuera e indica <code>level</code> (capa) y <code>area</code> (finalidad). Entra en la próxima minor.</p>
         </section>
         <section id="pull-request">
           <h2>Pull request</h2>
-          <p>Issues y pull requests se abren en el repositorio público refy-design. refy se distribuye con la <a href={`${repoUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">licencia Apache 2.0</a> desde la 1.9.4 (hasta la 1.9.3, MIT), y la contribución entra con la misma licencia. El PR trae:</p>
+          <p>Issues y pull requests se abren en el repositorio público refy-design. Refy se distribuye con la <a href={`${repoUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">licencia Apache 2.0</a> desde la 1.9.4 (hasta la 1.9.3, MIT), y la contribución entra con la misma licencia. El PR trae:</p>
           <ul className={styles.projectList}>
             <li>el problema, la propuesta y el impacto en exports, props, tokens y defaults;</li>
             <li>spec en <code>openspec/specs/</code> y test, cuando cambia el comportamiento;</li>
@@ -388,7 +388,7 @@ const copy: Record<Locale, Copy> = {
           </ul>
           <p>Después de abrir el PR:</p>
           {ruleList([
-            ["Prueba.", "El mantenedor corre tu PR por todos los gates de refy: tipos, build, colores, contraste, documentación, kit del agente y navegador."],
+            ["Prueba.", "El mantenedor corre tu PR por todos los gates de Refy: tipos, build, colores, contraste, documentación, kit del agente y navegador."],
             ["Pasó:", "el PR se aprueba y entra en refy-design con tu autoría. Apareces como contribuidor del repositorio y en el CHANGELOG de la versión."],
             ["No pasó:", "el PR se rechaza en el mismo GitHub, con el gate que falló y el motivo. Corrígelo y envíalo de nuevo."],
           ])}

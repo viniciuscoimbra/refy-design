@@ -79,6 +79,9 @@
   "fresh": {
     "from": "2026-12-28",
     "ids": [
+      "compare-homes-01",
+      "rent-offer-01",
+      "offer-review-01",
       "delivery-home-01",
       "stories-01",
       "challenge-01",
@@ -100,41 +103,31 @@
       "card-bill-01",
       "investments-01",
       "stay-01",
-      "trips-01",
-      "doctor-search-01",
-      "medications-01",
-      "health-goals-01",
-      "feed-01",
-      "profile-01",
-      "notifications-01",
-      "place-search-01",
-      "ride-tracking-01",
-      "ride-rating-01",
-      "ride-history-01"
+      "trips-01"
     ],
     "first": [
       {
-        "id": "delivery-home-01",
+        "id": "compare-homes-01",
         "title": {
-          "pt": "Início do app de delivery",
-          "en": "Food delivery app home",
-          "es": "Inicio de app de delivery"
+          "pt": "Comparar imóveis",
+          "en": "Compare homes",
+          "es": "Comparar inmuebles"
         }
       },
       {
-        "id": "stories-01",
+        "id": "rent-offer-01",
         "title": {
-          "pt": "Stories",
-          "en": "Stories",
-          "es": "Historias"
+          "pt": "Proposta de aluguel",
+          "en": "Rental offer",
+          "es": "Oferta de alquiler"
         }
       },
       {
-        "id": "challenge-01",
+        "id": "offer-review-01",
         "title": {
-          "pt": "Ranking de desafio de corrida",
-          "en": "Running challenge leaderboard",
-          "es": "Ranking de desafío de carrera"
+          "pt": "Propostas de aluguel recebidas",
+          "en": "Rental offers received",
+          "es": "Ofertas de alquiler recibidas"
         }
       }
     ]
@@ -221,6 +214,9 @@
     "ride-history-01": "mobilidade",
     "listing-01": "imoveis",
     "mortgage-01": "imoveis",
+    "compare-homes-01": "imoveis",
+    "rent-offer-01": "imoveis",
+    "offer-review-01": "imoveis",
     "workout-01": "fitness",
     "challenge-01": "fitness",
     "activity-01": "fitness",

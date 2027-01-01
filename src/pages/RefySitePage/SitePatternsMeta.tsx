@@ -23,7 +23,7 @@ const l = (pt: string, over: Partial<Record<"en" | "es", string>> = {}): L3 => (
 export const patternMeta: Record<PatternTopic, { label: L3; description: L3; sections: Array<[string, L3]> }> = {
   formularios: {
     label: l("Formulários"),
-    description: l("Como montar um formulário com o refy: rótulo, campo obrigatório, quando validar, onde mostrar o erro e o resumo de erros ao enviar, com exemplo vivo."),
+    description: l("Como montar um formulário com o Refy: rótulo, campo obrigatório, quando validar, onde mostrar o erro e o resumo de erros ao enviar, com exemplo vivo."),
     sections: [
       ["exemplo", l("Exemplo")],
       ["estrutura", l("Estrutura")],

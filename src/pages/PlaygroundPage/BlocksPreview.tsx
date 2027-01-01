@@ -523,7 +523,7 @@ export function BlocksPreview({
           <header className={catalog.docHeader}>
             <h1>{title}</h1>
             <p>
-              {tr("Telas inteiras, cada uma pronta para uma finalidade e montada só com componentes do refy. Abra uma para mexer nela, trocar o tema e copiar o código.")}</p>
+              {tr("Telas inteiras, cada uma pronta para uma finalidade e montada só com componentes do Refy. Abra uma para mexer nela, trocar o tema e copiar o código.")}</p>
           </header>
           <Showcase open={open} />
         </div>

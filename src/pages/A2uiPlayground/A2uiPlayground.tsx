@@ -30,7 +30,7 @@ const copy = {
     invalid: "A tela não mudou", empty: "Escreva ou cole mensagens para ver a tela.", noAgent: "Aqui não há agente: cada ação da tela aparece abaixo, como o app mandaria.",
     actions: (n: number) => `Ações que o app mandou (${n})`,
     aiSteps: [
-      "Copie a instrução. Ela leva o catálogo do refy e as regras do A2UI 1.0.",
+      "Copie a instrução. Ela leva o catálogo do Refy e as regras do A2UI 1.0.",
       "Cole na sua IA (Claude, ChatGPT, Gemini ou outra) e escreva o que você quer no fim, depois de Request:.",
       "Cole a resposta inteira aqui embaixo. A tela aparece, ou o erro diz o que a IA errou.",
     ],
@@ -47,7 +47,7 @@ const copy = {
     invalid: "The screen did not change", empty: "Write or paste messages to see the screen.", noAgent: "There is no agent here: each action from the screen shows up below, as the app would send it.",
     actions: (n: number) => `Actions the app sent (${n})`,
     aiSteps: [
-      "Copy the instruction. It carries the refy catalog and the A2UI 1.0 rules.",
+      "Copy the instruction. It carries the Refy catalog and the A2UI 1.0 rules.",
       "Paste it into your AI (Claude, ChatGPT, Gemini or another) and write what you want at the end, after Request:.",
       "Paste the whole answer below. The screen shows up, or the error says what the AI got wrong.",
     ],
@@ -64,7 +64,7 @@ const copy = {
     invalid: "La pantalla no cambió", empty: "Escribe o pega mensajes para ver la pantalla.", noAgent: "Aquí no hay agente: cada acción de la pantalla aparece abajo, como la mandaría la app.",
     actions: (n: number) => `Acciones que mandó la app (${n})`,
     aiSteps: [
-      "Copia la instrucción. Lleva el catálogo de refy y las reglas de A2UI 1.0.",
+      "Copia la instrucción. Lleva el catálogo de Refy y las reglas de A2UI 1.0.",
       "Pégala en tu IA (Claude, ChatGPT, Gemini u otra) y escribe lo que quieres al final, después de Request:.",
       "Pega la respuesta entera aquí abajo. La pantalla aparece, o el error dice en qué se equivocó la IA.",
     ],

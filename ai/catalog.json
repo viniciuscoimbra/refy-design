@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@refy-design/web",
-  "packageVersion": "1.55.0",
-  "sourceSha256": "a27bf96bc749b3ee35102ca220b16396f252c3c4ff559e3885404f63e99f3f80",
+  "packageVersion": "1.56.0",
+  "sourceSha256": "e7a313a1c929ef7b39b11919feea70885b1d39f04e2502dcc781575b433bee5f",
   "collections": [
     {
       "id": "core",
@@ -18742,6 +18742,150 @@
         "es": "https://refy.design/es/plantillas/inmobiliaria/simulador-de-hipoteca"
       },
       "document": "templates/mortgage-01.json"
+    },
+    {
+      "id": "compare-homes-01",
+      "title": "Compare homes",
+      "description": "Compare saved homes side by side: the monthly cost, size, parking and building, with the best of each row marked.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "PageHeader",
+        "Switch",
+        "IconButton",
+        "Callout",
+        "Button"
+      ],
+      "pieces": [
+        "PageHeader",
+        "Switch",
+        "IconButton",
+        "Callout",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Comparar imóveis",
+          "description": "Comparar imóveis salvos lado a lado: custo do mês, área, vagas e prédio, com o melhor de cada linha marcado."
+        },
+        "es": {
+          "title": "Comparar inmuebles",
+          "description": "Comparar inmuebles guardados lado a lado: costo del mes, área, cochera y edificio, con lo mejor de cada fila marcado."
+        }
+      },
+      "url": "https://refy.design/templates/imoveis/comparar-imoveis",
+      "urls": {
+        "pt": "https://refy.design/templates/imoveis/comparar-imoveis",
+        "en": "https://refy.design/en/templates/real-estate/compare-homes",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/comparar-inmuebles"
+      },
+      "document": "templates/compare-homes-01.json"
+    },
+    {
+      "id": "rent-offer-01",
+      "title": "Rental offer",
+      "description": "Make a rental offer: who will live there, the rent you propose, the move-in date and what to change in the apartment.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "PageHeader",
+        "Segmented",
+        "NumberInput",
+        "Input",
+        "Switch",
+        "Checkbox",
+        "Textarea",
+        "KeyValueList",
+        "Card",
+        "StickyFooter",
+        "Callout",
+        "Badge",
+        "Button"
+      ],
+      "pieces": [
+        "PageHeader",
+        "Segmented",
+        "NumberInput",
+        "Input",
+        "Switch",
+        "Checkbox",
+        "Textarea",
+        "KeyValueList",
+        "Card",
+        "StickyFooter",
+        "Callout",
+        "Badge",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Proposta de aluguel",
+          "description": "Fazer uma proposta de aluguel: quem vai morar, o valor proposto, a data de mudança e o que mudar no imóvel."
+        },
+        "es": {
+          "title": "Oferta de alquiler",
+          "description": "Hacer una oferta de alquiler: quién va a vivir, el valor propuesto, la fecha de mudanza y qué cambiar en el inmueble."
+        }
+      },
+      "url": "https://refy.design/templates/imoveis/proposta-de-aluguel",
+      "urls": {
+        "pt": "https://refy.design/templates/imoveis/proposta-de-aluguel",
+        "en": "https://refy.design/en/templates/real-estate/rental-offer",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/oferta-de-alquiler"
+      },
+      "document": "templates/rent-offer-01.json"
+    },
+    {
+      "id": "offer-review-01",
+      "title": "Rental offers received",
+      "description": "Answer the rental offers for one apartment: accept, ask for another value or decline with the reason.",
+      "category": "discovery",
+      "featured": false,
+      "families": [
+        "ChoiceCard",
+        "Avatar",
+        "Badge",
+        "KeyValueList",
+        "Quote",
+        "Drawer",
+        "NumberInput",
+        "Checkbox",
+        "Textarea",
+        "Callout",
+        "PageHeader",
+        "Button"
+      ],
+      "pieces": [
+        "ChoiceCard",
+        "Avatar",
+        "Badge",
+        "KeyValueList",
+        "Quote",
+        "Drawer",
+        "NumberInput",
+        "Checkbox",
+        "Textarea",
+        "Callout",
+        "PageHeader",
+        "Button"
+      ],
+      "locales": {
+        "pt": {
+          "title": "Propostas de aluguel recebidas",
+          "description": "Responder às propostas de aluguel de um imóvel: aceitar, pedir outro valor ou recusar com o motivo."
+        },
+        "es": {
+          "title": "Ofertas de alquiler recibidas",
+          "description": "Responder a las ofertas de alquiler de un inmueble: aceptar, pedir otro valor o rechazar con el motivo."
+        }
+      },
+      "url": "https://refy.design/templates/imoveis/propostas-de-aluguel-recebidas",
+      "urls": {
+        "pt": "https://refy.design/templates/imoveis/propostas-de-aluguel-recebidas",
+        "en": "https://refy.design/en/templates/real-estate/rental-offers-received",
+        "es": "https://refy.design/es/plantillas/inmobiliaria/ofertas-de-alquiler-recibidas"
+      },
+      "document": "templates/offer-review-01.json"
     },
     {
       "id": "workout-01",

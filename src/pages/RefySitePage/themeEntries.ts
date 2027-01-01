@@ -20,7 +20,7 @@ export interface Entry {
 const byId: Record<GalleryId, Omit<Entry, "id">> = {
   "refy-site": { block: "dashboard-01", mode: "light", cut: [560, 440], screens: ["charts-01", "board-01", "spreadsheet-01", "settings-01"], industry: { pt: "saas-e-dados", en: "saas-and-data", es: "saas-y-datos" },
     segment: { pt: "Produto", en: "Product", es: "Producto" },
-    text: { pt: "O tema padrão do refy. Bom para painel, sistema interno e produto de trabalho.", en: "refy's default theme. Good for dashboards, internal tools and work products.", es: "El tema por defecto de refy. Bueno para paneles, sistemas internos y productos de trabajo." } },
+    text: { pt: "O tema padrão do Refy. Bom para painel, sistema interno e produto de trabalho.", en: "Refy's default theme. Good for dashboards, internal tools and work products.", es: "El tema por defecto de Refy. Bueno para paneles, sistemas internos y productos de trabajo." } },
   "reserve": { block: "account-home-01", mode: "light", cut: [320, 220], screens: ["bank-01", "pix-01", "pix-receipt-01", "checkout-01"], industry: { pt: "financas", en: "finance", es: "finanzas" },
     segment: { pt: "Banco", en: "Banking", es: "Banco" },
     text: { pt: "Saldo em destaque e botões redondos de ação. Bom para banco, carteira e app de pagamento.", en: "The balance up front and round action buttons. Good for banking, wallets and payment apps.", es: "El saldo al frente y botones redondos de acción. Bueno para banco, billetera y app de pagos." } },

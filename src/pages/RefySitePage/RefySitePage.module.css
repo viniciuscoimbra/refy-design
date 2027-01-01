@@ -1733,7 +1733,7 @@
 /* Bandeira do seletor de idioma: borda fina para a faixa branca não sumir no fundo claro. */
 .flag { display: block; border-radius: var(--radius-xs); box-shadow: 0 0 0 1px var(--line-soft); }
 
-/* Docs: o texto corre no Prose do refy, na largura da coluna. */
+/* Docs: o texto corre no Prose do Refy, na largura da coluna. */
 .docProse section {
   scroll-margin-top: 24px;
 }

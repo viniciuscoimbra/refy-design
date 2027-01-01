@@ -307,7 +307,7 @@ export function AccordionDocumentation({
 
         <Section id="composition" title={tr("Composição")}>
           <p>
-            {tr("O refy recebe uma lista em")} <code>items</code>. Título e conteúdo
+            {tr("O Refy recebe uma lista em")} <code>items</code>. Título e conteúdo
             aceitam elementos React. Esta é a estrutura da API pública; gatilho
             e painel são renderizados internamente.
           </p>
@@ -360,7 +360,7 @@ export function AccordionDocumentation({
         </Section>
         <Section id="borders" title={tr("Bordas")}>
           <p>
-            {tr("A variante padrão do refy inclui borda externa e divisores.")}{" "}
+            {tr("A variante padrão do Refy inclui borda externa e divisores.")}{" "}
             <code>variant="plain"</code> {tr("remove a caixa externa.")}</p>
           <Example
             name="accordion-borders"

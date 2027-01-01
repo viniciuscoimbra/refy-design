@@ -1,7 +1,7 @@
 // Uma imagem de compartilhamento por página: /og/<endereço>.jpg, 1200×630, citada no og:image de cada
 // HTML pelo site-seo.mjs. Antes era uma imagem só (a home) para as mil páginas: o link do tema Onyx
 // mostrava a home, sem o tema nem a tela.
-// O cartão é o site/og-card.tsx, feito com o refy e vestido com o tema da página. A tela do cartão é
+// O cartão é o site/og-card.tsx, feito com o Refy e vestido com o tema da página. A tela do cartão é
 // real: a prévia do template (site/previews), a vitrine da ficha ou, nos temas, o template rodando no
 // tema, capturado aqui do próprio build.
 // Uso: depois de site-seo.mjs, node scripts/site-og-cards.mjs <pasta-do-build>   (ex.: dist-site)
@@ -464,7 +464,7 @@ for (const card of cards) for (const ref of card.spec.images) {
   if (file && !existsSync(file)) throw Error(`${card.out}: ${file} não existe (gere com scripts/site-previews.mjs)`);
 }
 
-// O cartão roda no servidor de desenvolvimento, com o refy do próprio repositório.
+// O cartão roda no servidor de desenvolvimento, com o Refy do próprio repositório.
 // A configuração do site traz os mesmos plugins e aliases; o Vite pré-empacota o React (CommonJS) para o navegador.
 // A varredura de dependências do servidor parte de build.rollupOptions.input ("site/index.html"),
 // que o servidor resolve a partir da raiz "site" e não acha: sem cache em node_modules/.vite (clone
@@ -479,7 +479,7 @@ const failed = [];
 let done = 0;
 const PARALLEL = Number(process.env.REFY_OG_PARALLEL || 4);
 let next = 0;
-// A primeira aba esquenta o servidor (o Vite transforma o refy inteiro na primeira visita); as outras
+// A primeira aba esquenta o servidor (o Vite transforma o Refy inteiro na primeira visita); as outras
 // abrem depois, já com tudo em cache.
 const openCard = async () => {
   const tab = await (await cardWindow()).newPage();

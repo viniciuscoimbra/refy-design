@@ -14,8 +14,8 @@ const pluginClaude = `/plugin marketplace add viniciuscoimbra/refy-design
 /plugin install refy@refy`;
 const pluginCodex = `codex plugin marketplace add viniciuscoimbra/refy-design
 codex plugin add refy@refy`;
-const mcpClaude = `claude mcp add refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
-const mcpCodex = `codex mcp add refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
+const mcpClaude = `claude mcp add Refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
+const mcpCodex = `codex mcp add Refy -- npx -y -p ${packageName}@${packageVersion} refy-mcp`;
 const mcpRemote = "https://refy.design/mcp";
 const mcpPath = "/para-ias/mcp";
 const pluginPath = "/para-ias/plugin";
@@ -42,10 +42,10 @@ const text: Record<Locale, CompatText> = {
     legend: `Alta: ${cuts.high}% ou mais. Média: de ${cuts.medium}% a ${cuts.high - 1}%. Baixa: abaixo de ${cuts.medium}%.`,
     notMeasured: "O Claude ainda não foi medido nos 30 componentes. O nível dele está na ficha dos componentes em que já foi medido.",
     install: {
-      intro: <>O refy chega à IA pelo servidor MCP, que vem no pacote web, ou pelo plugin, que instala o MCP e atalhos. Passo a passo de cada cliente em <a href={localePath("pt", mcpPath)}>MCP</a> e <a href={localePath("pt", pluginPath)}>Plugin</a>.</>,
+      intro: <>O Refy chega à IA pelo servidor MCP, que vem no pacote web, ou pelo plugin, que instala o MCP e atalhos. Passo a passo de cada cliente em <a href={localePath("pt", mcpPath)}>MCP</a> e <a href={localePath("pt", pluginPath)}>Plugin</a>.</>,
       claude: <>Dentro de uma sessão do Claude Code:</>,
       codex: <>No terminal:</>,
-      web: <>Claude e ChatGPT na web e nos apps: adicione o refy pela loja de cada um, em <a href={localePath("pt", pluginPath)}>Plugin</a>, ou pelo servidor remoto <code>{mcpRemote}</code>, sem instalar nada.</>,
+      web: <>Claude e ChatGPT na web e nos apps: adicione o Refy pela loja de cada um, em <a href={localePath("pt", pluginPath)}>Plugin</a>, ou pelo servidor remoto <code>{mcpRemote}</code>, sem instalar nada.</>,
       others: <>Cursor, Windsurf, Kiro e VS Code leem o mesmo servidor MCP; a configuração de cada um está em <a href={localePath("pt", mcpPath)}>MCP</a>.</>,
       orMcp: "Ou só o servidor MCP:",
     },
@@ -63,10 +63,10 @@ const text: Record<Locale, CompatText> = {
     legend: `High: ${cuts.high}% or more. Medium: ${cuts.medium}% to ${cuts.high - 1}%. Low: under ${cuts.medium}%.`,
     notMeasured: "Claude has not been measured on the 30 components yet. Its level is on the page of each component where it has been measured.",
     install: {
-      intro: <>refy reaches the AI through the MCP server that ships in the web package, or through the plugin, which installs the MCP server and shortcuts. Setup for each client in <a href={localePath("en", mcpPath)}>MCP</a> and <a href={localePath("en", pluginPath)}>Plugin</a>.</>,
+      intro: <>Refy reaches the AI through the MCP server that ships in the web package, or through the plugin, which installs the MCP server and shortcuts. Setup for each client in <a href={localePath("en", mcpPath)}>MCP</a> and <a href={localePath("en", pluginPath)}>Plugin</a>.</>,
       claude: <>Inside a Claude Code session:</>,
       codex: <>In the terminal:</>,
-      web: <>Claude and ChatGPT on the web and in the apps: add refy from each store, in <a href={localePath("en", pluginPath)}>Plugin</a>, or through the remote server <code>{mcpRemote}</code>, with nothing to install.</>,
+      web: <>Claude and ChatGPT on the web and in the apps: add Refy from each store, in <a href={localePath("en", pluginPath)}>Plugin</a>, or through the remote server <code>{mcpRemote}</code>, with nothing to install.</>,
       others: <>Cursor, Windsurf, Kiro and VS Code read the same MCP server; the setup for each is in <a href={localePath("en", mcpPath)}>MCP</a>.</>,
       orMcp: "Or the MCP server alone:",
     },
@@ -84,10 +84,10 @@ const text: Record<Locale, CompatText> = {
     legend: `Alta: ${cuts.high}% o más. Media: del ${cuts.medium}% al ${cuts.high - 1}%. Baja: menos del ${cuts.medium}%.`,
     notMeasured: "Claude todavía no se midió en los 30 componentes. Su nivel está en la ficha de los componentes en que ya se midió.",
     install: {
-      intro: <>refy llega a la IA por el servidor MCP, que viene en el paquete web, o por el plugin, que instala el MCP y atajos. Paso a paso de cada cliente en <a href={localePath("es", mcpPath)}>MCP</a> y <a href={localePath("es", pluginPath)}>Plugin</a>.</>,
+      intro: <>Refy llega a la IA por el servidor MCP, que viene en el paquete web, o por el plugin, que instala el MCP y atajos. Paso a paso de cada cliente en <a href={localePath("es", mcpPath)}>MCP</a> y <a href={localePath("es", pluginPath)}>Plugin</a>.</>,
       claude: <>Dentro de una sesión de Claude Code:</>,
       codex: <>En la terminal:</>,
-      web: <>Claude y ChatGPT en la web y en las apps: agrega refy desde la tienda de cada uno, en <a href={localePath("es", pluginPath)}>Plugin</a>, o por el servidor remoto <code>{mcpRemote}</code>, sin instalar nada.</>,
+      web: <>Claude y ChatGPT en la web y en las apps: agrega Refy desde la tienda de cada uno, en <a href={localePath("es", pluginPath)}>Plugin</a>, o por el servidor remoto <code>{mcpRemote}</code>, sin instalar nada.</>,
       others: <>Cursor, Windsurf, Kiro y VS Code leen el mismo servidor MCP; la configuración de cada uno está en <a href={localePath("es", mcpPath)}>MCP</a>.</>,
       orMcp: "O solo el servidor MCP:",
     },

@@ -13,23 +13,23 @@ const heads: Record<Locale, { group: string; pages: string } & Record<ProjectTop
   pt: {
     group: "Projeto",
     pages: "Páginas do projeto",
-    releases: { label: "Versões", description: "Cada versão publicada do refy e o que mudou nela." },
-    "quem-mantem": { label: "Quem mantém", description: "Quem mantém o refy, como entrar em contato e onde ver a lista de quem contribuiu." },
-    contribuir: { label: "Contribuir", description: "O que resolve no seu tema, o que fica no seu projeto e o que vira pull request no refy." },
+    releases: { label: "Versões", description: "Cada versão publicada do Refy e o que mudou nela." },
+    "quem-mantem": { label: "Quem mantém", description: "Quem mantém o Refy, como entrar em contato e onde ver a lista de quem contribuiu." },
+    contribuir: { label: "Contribuir", description: "O que resolve no seu tema, o que fica no seu projeto e o que vira pull request no Refy." },
   },
   en: {
     group: "Project",
     pages: "Project pages",
-    releases: { label: "Releases", description: "Every published refy version and what changed in it." },
-    "quem-mantem": { label: "Maintainers", description: "Who maintains refy, how to get in touch and where to see the list of contributors." },
-    contribuir: { label: "Contributing", description: "What your theme solves, what stays in your project and what becomes a pull request to refy." },
+    releases: { label: "Releases", description: "Every published Refy version and what changed in it." },
+    "quem-mantem": { label: "Maintainers", description: "Who maintains Refy, how to get in touch and where to see the list of contributors." },
+    contribuir: { label: "Contributing", description: "What your theme solves, what stays in your project and what becomes a pull request to Refy." },
   },
   es: {
     group: "Proyecto",
     pages: "Páginas del proyecto",
-    releases: { label: "Versiones", description: "Cada versión publicada de refy y lo que cambió en ella." },
-    "quem-mantem": { label: "Quién lo mantiene", description: "Quién mantiene refy, cómo ponerse en contacto y dónde ver la lista de quienes contribuyeron." },
-    contribuir: { label: "Contribuir", description: "Qué resuelve tu tema, qué queda en tu proyecto y qué se convierte en pull request a refy." },
+    releases: { label: "Versiones", description: "Cada versión publicada de Refy y lo que cambió en ella." },
+    "quem-mantem": { label: "Quién lo mantiene", description: "Quién mantiene Refy, cómo ponerse en contacto y dónde ver la lista de quienes contribuyeron." },
+    contribuir: { label: "Contribuir", description: "Qué resuelve tu tema, qué queda en tu proyecto y qué se convierte en pull request a Refy." },
   },
 };
 

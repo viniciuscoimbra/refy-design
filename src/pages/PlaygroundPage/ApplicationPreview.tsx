@@ -384,7 +384,7 @@ export function ApplicationPreview({
       <AppShell
         responsiveSidebar
         sidebar={{
-          brand: "refy",
+          brand: "Refy",
           activeId: area,
           workspaces: spaces,
           workspaceId,

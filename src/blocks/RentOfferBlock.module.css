@@ -1,0 +1,149 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-8) var(--page-margin, var(--space-6)) 0;
+  color: var(--ink-1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-8);
+  align-items: start;
+}
+.main {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+  max-width: 640px;
+  padding-block-end: var(--space-10);
+}
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.section legend,
+.section h2 {
+  float: inline-start;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-heading);
+  word-spacing: var(--word-spacing-heading, normal);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-heading, var(--weight-semi));
+}
+/* The floated legend sits in the grid's flow; the rest starts under it. */
+.section legend + * {
+  clear: both;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+/* NumberInput is inline by default and takes the width of its text: here it fills the column like
+   the fields beside it, whatever the value or the error. */
+.fill {
+  display: flex;
+  width: 100%;
+}
+.checks {
+  display: grid;
+  gap: var(--space-3);
+}
+.muted {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.gap {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.aside {
+  position: sticky;
+  top: var(--space-6);
+}
+.card {
+  display: grid;
+  gap: var(--space-4);
+}
+.home {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  padding-block-end: var(--space-4);
+  border-block-end: var(--surface-border-width, 1px) solid var(--line-soft);
+}
+.home img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.home div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.totalLine {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+.total {
+  font-size: var(--text-h2);
+  font-variant-numeric: tabular-nums;
+}
+.inlineCost,
+.footer {
+  display: none;
+}
+.footerTotal {
+  font-weight: var(--weight-semi);
+}
+@media (max-width: 900px) {
+  .page {
+    padding: var(--space-6) var(--page-margin-phone, var(--space-4)) 0;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main {
+    max-width: none;
+    gap: var(--space-7);
+    padding-block-end: var(--space-6);
+  }
+  .aside {
+    display: none;
+  }
+  .inlineCost {
+    display: grid;
+  }
+  .footer {
+    display: contents;
+  }
+  .footer > * {
+    min-width: 0;
+    margin-inline: calc(-1 * var(--page-margin-phone, var(--space-4)));
+  }
+}
+/* The status regions stay on the page while empty, so what lands in them is announced; taken out
+   of the grid's flow, an empty one adds no gap. */
+.main {
+  position: relative;
+}
+.main > [role="status"]:empty {
+  position: absolute;
+}

@@ -1,4 +1,4 @@
-// O refy.design tem de tirar nota máxima na auditoria do próprio refy (pedido do mantenedor,
+// O refy.design tem de tirar nota máxima na auditoria do próprio Refy (pedido do mantenedor,
 // 01/01/2027): tokens 100 e acessibilidade 100. Lê o build como o refy_audit lê o site no ar
 // (fetchSite: HTML servido da home e as folhas que ela liga), só que dos arquivos do build, sem rede.
 // Roda no fim do build:site, dentro do seo-check; também serve sozinho:

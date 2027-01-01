@@ -102,6 +102,9 @@ const templates = [
   // Imóveis por indústria.
   "listing-01",
   "mortgage-01",
+  "compare-homes-01",
+  "rent-offer-01",
+  "offer-review-01",
   "workout-01",
   "activity-01",
   // Mobilidade por indústria.

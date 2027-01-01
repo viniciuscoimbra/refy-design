@@ -1,5 +1,5 @@
 // Cartão que aparece quando alguém compartilha um link do refy.design (WhatsApp, LinkedIn, X, Slack).
-// Montado com o próprio refy e vestido com o tema da página: o cartão do Onyx sai no Onyx.
+// Montado com o próprio Refy e vestido com o tema da página: o cartão do Onyx sai no Onyx.
 // Não vai para o ar: scripts/site-og-cards.mjs abre esta página no servidor de desenvolvimento,
 // chama window.renderCard para cada página do site e grava a captura de 1200×630.
 import { createRoot } from "react-dom/client";
@@ -14,7 +14,7 @@ import "../src/styles/global.css";
 import styles from "./og-card.module.css";
 
 export interface CardSpec {
-  /** Tema do refy (src/themes/<id>.json) que veste o cartão. */
+  /** Tema do Refy (src/themes/<id>.json) que veste o cartão. */
   theme: string;
   mode: "light" | "dark";
   eyebrow: string[];
@@ -23,7 +23,7 @@ export interface CardSpec {
   /**
    * screen: uma tela grande sangrando à direita. piece: a vitrine de um componente ampliada num palco.
    * grid: quatro telas ou vitrines.
-   * agent: o pedido ao agente, as ferramentas do refy que ele chama e a tela que sai.
+   * agent: o pedido ao agente, as ferramentas do Refy que ele chama e a tela que sai.
    */
   layout: "screen" | "piece" | "grid" | "agent";
   images: string[];
@@ -35,7 +35,7 @@ export interface CardSpec {
   file?: string;
   /** Pedido e chamadas do layout agent. */
   agent?: { prompt: string; calls: [string, string][] };
-  /** [selo sobre a tela, linha de baixo]: "Feito com refy" e o que o refy é. */
+  /** [selo sobre a tela, linha de baixo]: "Feito com Refy" e o que o Refy é. */
   footer: [string, string];
 }
 
@@ -60,7 +60,7 @@ function Card({ spec }: { spec: CardSpec }) {
   return (
     <ThemeProvider theme={theme} mode={spec.mode} isolate className={styles.card}>
       <div className={styles.text}>
-        <span className={styles.logo}><BrandLogo height={48} symbol aria-label="refy" /></span>
+        <span className={styles.logo}><BrandLogo height={48} symbol aria-label="Refy" /></span>
         <div className={styles.copy}>
           {spec.eyebrow.length > 0 && <p className={styles.eyebrow}>{spec.eyebrow.join(" · ")}</p>}
           <h1>{spec.title}</h1>

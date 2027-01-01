@@ -4,13 +4,21 @@
 
 Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
+## [1.56.0] - 2027-01-01
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.
+
+### Añadido
+
+- Plantillas de inmuebles, el paso que cierra el trato: Comparar inmuebles (`compare-homes-01`), departamentos guardados lado a lado con el costo del mes, el espacio y el edificio, lo mejor de cada fila marcado, solo las diferencias en un interruptor y un inmueble que sale con deshacer; Oferta de alquiler (`rent-offer-01`), quién va a vivir, el alquiler propuesto con el total del mes al lado, la fecha de mudanza, lo que pides en el inmueble y una nota, y después el resumen de lo que ve el dueño; y Ofertas recibidas (`offer-review-01`), la lista del dueño con aceptar, responder con otro valor o rechazar con motivo, donde aceptar una pone las otras en espera.
+
 ## [1.55.0] - 2027-01-01
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.
 
 ### Corregido
 
-- `refy_audit`: un token de refy publicado en `tokens.css` fuera de los de fundación (los colores de datos `--chart-*`, `--shadow-1`, `--shadow-2`) pasa a contar como token de refy. Hasta la 1.54.0, el sitio que pintaba un gráfico con `var(--chart-primary)` perdía puntos de tokens, porque la auditoría veía el color con que se define el token. El contrato de tokens sigue medido solo por los tokens de fundación.
+- `refy_audit`: un token de Refy publicado en `tokens.css` fuera de los de fundación (los colores de datos `--chart-*`, `--shadow-1`, `--shadow-2`) pasa a contar como token de Refy. Hasta la 1.54.0, el sitio que pintaba un gráfico con `var(--chart-primary)` perdía puntos de tokens, porque la auditoría veía el color con que se define el token. El contrato de tokens sigue medido solo por los tokens de fundación.
 
 ## [1.54.0] - 2027-01-01
 
@@ -36,12 +44,12 @@ Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.
 
 ### Añadido
 
-- `refy_audit`, en los servidores MCP local y remoto, y `refy audit`, en el CLI, ponen nota a cuánto sigue refy un sitio o proyecto según los criterios publicados: uso de tokens de color, fuente, radio y sombra, familias de refy frente a controles crudos (en la carpeta del proyecto) y comprobaciones estáticas de accesibilidad. En una carpeta, una hoja, un bloque `<style>` o una regla igual cuenta una vez, y la salida de build, el código de terceros y las páginas generadas quedan fuera, listadas con el motivo (`--exclude` e `--include-generated` lo ajustan). Cada criterio trae los conformes y el total. Lo que no se puede medir sale como no medido, y un sitio sin el contrato de tokens de refy queda sin nota. Los pesos y umbrales están en `tools/refy-agent/audit-criteria.json` y en la página Auditoría de conformidad de las Docs, que también muestra el sello de cada informe guardado en el repositorio. Propuesto por iosbilario ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
+- `refy_audit`, en los servidores MCP local y remoto, y `refy audit`, en el CLI, ponen nota a cuánto sigue Refy un sitio o proyecto según los criterios publicados: uso de tokens de color, fuente, radio y sombra, familias de Refy frente a controles crudos (en la carpeta del proyecto) y comprobaciones estáticas de accesibilidad. En una carpeta, una hoja, un bloque `<style>` o una regla igual cuenta una vez, y la salida de build, el código de terceros y las páginas generadas quedan fuera, listadas con el motivo (`--exclude` e `--include-generated` lo ajustan). Cada criterio trae los conformes y el total. Lo que no se puede medir sale como no medido, y un sitio sin el contrato de tokens de Refy queda sin nota. Los pesos y umbrales están en `tools/refy-agent/audit-criteria.json` y en la página Auditoría de conformidad de las Docs, que también muestra el sello de cada informe guardado en el repositorio. Propuesto por iosbilario ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
 - El sitemap lista la imagen para compartir de cada página, y Google Imágenes puede encontrarla. Hasta 1.51.0, las imágenes solo estaban en las etiquetas para compartir, que la búsqueda de imágenes no lee.
 
 ### Cambiado
 
-- Hecho con refy, en las Docs, lista los sitios públicos que acreditan refy, a partir de `site/showcase.json`, con la nota de la auditoría de cada uno cuando el repositorio tiene su informe. Observatório de Taxas es el primer sitio después de refy.design ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
+- Hecho con Refy, en las Docs, lista los sitios públicos que acreditan Refy, a partir de `site/showcase.json`, con la nota de la auditoría de cada uno cuando el repositorio tiene su informe. Observatório de Taxas es el primer sitio después de refy.design ([#23](https://github.com/viniciuscoimbra/refy-design/issues/23)).
 
 ## [1.51.0] - 2026-12-31
 
@@ -49,7 +57,7 @@ Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.
 
 ### Añadido
 
-- La página Compatibilidad de la documentación y la home muestran el nivel de compatibilidad de refy con ChatGPT (Codex): Alta, Media o Baja. La ficha de cada componente muestra el nivel de cada modelo medido en él.
+- La página Compatibilidad de la documentación y la home muestran el nivel de compatibilidad de Refy con ChatGPT (Codex): Alta, Media o Baja. La ficha de cada componente muestra el nivel de cada modelo medido en él.
 
 ## [1.50.0] - 2026-12-31
 
@@ -89,7 +97,7 @@ Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
 
 ### Cambiado
 
-- Cada página de refy.design tiene su propia imagen para compartir, hecha de la pantalla real al construir el sitio: la página de tema muestra el tema vistiendo una pantalla y nombra su archivo, la de componente muestra el componente como aparece en su ficha, la de plantilla muestra la pantalla, y la home y las páginas de IA muestran a un agente que pide una pantalla y las herramientas de refy que llama. Hasta 1.47.0, las páginas compartían una sola imagen.
+- Cada página de refy.design tiene su propia imagen para compartir, hecha de la pantalla real al construir el sitio: la página de tema muestra el tema vistiendo una pantalla y nombra su archivo, la de componente muestra el componente como aparece en su ficha, la de plantilla muestra la pantalla, y la home y las páginas de IA muestran a un agente que pide una pantalla y las herramientas de Refy que llama. Hasta 1.47.0, las páginas compartían una sola imagen.
 - Las páginas de tema tienen título y descripción nuevos para búsqueda y para compartir: el nombre del tema, su segmento y lo que cambia un archivo, en español, inglés y portugués.
 
 ### Corregido
@@ -154,7 +162,7 @@ Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
 - `IntentComposer` reparte sus ejemplos en líneas en lugar de desplazarlos bajo el botón de enviar, los llama Pedidos comunes y solo nombra el grupo de ejemplos cuando los hay; el grupo vacío llevaba una etiqueta que los lectores de pantalla no admiten.
 - `EntityCard` da a cada botón de acción el nombre de su etiqueta seguido del título de la tarjeta, como Añadir al carrito Tetera de hierro fundido, y siete botones Añadir al carrito en una cuadrícula ya no suenan iguales en el lector de pantalla.
 - `VisitSchedulePicker` dibuja la marca en el horario elegido sin leerla: el botón se llama 08:00 y su estado pulsado dice que está elegido; antes, el lector de pantalla leía marca de verificación 08:00.
-- `refy translate` y el `refy_translate` del MCP solo eligen una plantilla de pantalla completa para una parte de la descripción por debajo de 8 puntos cuando la plantilla coincide con todas las palabras de esa parte: pedidos recientes en un panel de ventas recibían la plantilla de seguir un pedido solo por la palabra pedidos.
+- `Refy translate` y el `refy_translate` del MCP solo eligen una plantilla de pantalla completa para una parte de la descripción por debajo de 8 puntos cuando la plantilla coincide con todas las palabras de esa parte: pedidos recientes en un panel de ventas recibían la plantilla de seguir un pedido solo por la palabra pedidos.
 - Templates: el asistente de búsqueda de viviendas quita un criterio desde su etiqueta o con una frase como no hace falta que esté cerca del metro, lee R$ 3.500,00 como 3.500, envía con Enter y mantiene el foco en el campo; el chat del proyecto responde lo que se preguntó, con fechas de enero; la búsqueda de productos muestra dos productos por fila en el móvil, la foto correcta para cada nombre y abre el producto desde su nombre; el mural de inspiración muestra dos columnas en el móvil y ninguna foto repetida; el explorador de gráficos muestra un mes sí y otro no en el móvil y la tendencia con su valor y variación.
 - `promote.mjs preparar` se niega a empezar en macOS sin `CI=1` y `REFY_FIREFOX_CONTAINER=1`, y dice por qué: sin ellas, Firefox no abre en macOS y las pruebas corren en el servidor de desarrollo de Storybook, con fallas falsas en el catálogo.
 - `PropertyPicker`: el atajo pulsado justo después de Esc abre el menú, y el menú queda abierto. El foco ya no vuelve tarde al botón que se acaba de cerrar, lo que cerraba el menú nuevo.
@@ -256,10 +264,10 @@ Mobile: `@refy-design/mobile` no acompaña y se queda en 1.27.0.
 - Nocturne, Onyx, Roast y Recess usan colores propios: ninguno repite el hex exacto de una marca conocida. Recess ahora es naranja.
 - Terracotta y Cobalt leen texto a 13, 15, 16 y 18 px y dejan botones y campos de 44 px; los títulos de sección quedan con interlineado 1,15. Terracotta tiene seis fotos nuevas y Cobalt mantiene la franja azul en modo oscuro.
 - El Inicio de la cafetería muestra una tarjeta de sellos hasta el próximo café gratis, el Ejercicio de la lección cuenta el ejercicio (6/10) en lugar de vidas, y la tarjeta de alquiler del panel de Glass muestra la tendencia con su período.
-- La barra lateral del tema refy mide 224 px, y las etiquetas de navegación y el nombre de la cuenta no se cortan.
+- La barra lateral del tema Refy mide 224 px, y las etiquetas de navegación y el nombre de la cuenta no se cortan.
 - Terracotta y Cobalt escriben las etiquetas de campo y los detalles de la interfaz en la fuente del cuerpo, sin mayúsculas, y los campos de Cobalt miden 44 px de alto. Los dos temas vuelven a la galería, cada uno en su pantalla.
 - Glass pone manchas suaves de color detrás de todas las tarjetas de la pantalla de datos en bento, y el esmerilado muestra color en lugar de verse blanco. Las plantillas leen el fondo en `--bento-backdrop`.
-- Las tarjetas de la galería abren el tema desde cualquier punto, con una parada de Tab cada una, y la caja de la vista previa nace con su altura final. El selector de modo dice Del tema en lugar de Original. En la galería y en la página de cada tema, el selector Claro y Oscuro mide 44 px de alto en el celular, y la vista previa del tema refy muestra tres números en lugar de uno.
+- Las tarjetas de la galería abren el tema desde cualquier punto, con una parada de Tab cada una, y la caja de la vista previa nace con su altura final. El selector de modo dice Del tema en lugar de Original. En la galería y en la página de cada tema, el selector Claro y Oscuro mide 44 px de alto en el celular, y la vista previa del tema Refy muestra tres números en lugar de uno.
 - El editor de temas pasó a /temas/criar (/en/themes/create, /es/temas/crear); el botón Crear tema de la galería lo abre.
 - El editor de temas se titula Editor de tema, dice qué tema está abierto y muestra una ruta de vuelta a la galería o al tema desde el que se llegó.
 - Los temas Vidro, Terracota y Cobalto aparecen como Glass, Terracotta y Cobalt en todos los idiomas. Los ids y nombres de archivo no cambian.
@@ -409,12 +417,12 @@ Móvil: `@refy-design/mobile` pasa a 1.23.0: `ColorField`, zoom, selección de t
 - Las plantillas con precio usan la moneda del idioma de la página: en inglés muestran dólares, en español euros y en portugués reales. `checkout-01` ofrece Pix solo en reales, y billetera de tarjeta en las otras monedas.
 - El lead de `Hero` usa la fuente de cuerpo en el tamaño de lead del tema. Un tema que quiera otra fuente define `--hero-lead-font`, `--hero-lead-leading` y `--hero-lead-tracking`; el tema del sitio mantiene su fuente de título.
 - `SiteHeader` toma el margen lateral de `--section-padding-inline`, como `Section`.
-- Las reglas de página que se devuelven con cada familia (`refy component`, `refy_component`) ahora dicen: debajo de un `SiteHeader`, `width="content"`; precio por `useCurrency`, y Pix solo en reales.
+- Las reglas de página que se devuelven con cada familia (`Refy component`, `refy_component`) ahora dicen: debajo de un `SiteHeader`, `width="content"`; precio por `useCurrency`, y Pix solo en reales.
 - La paridad del móvil por API pasa de 138 a 143 familias iguales de 194: `Charts` y `ColorField` ahora son iguales, y `Money`, `LevelMeter` y `MediaRail` nacen iguales. 28 difieren solo por un límite de la plataforma, 2 todavía tienen una diferencia propia (`Select` y `PostalCodeInput`, que cambian en la 2.0) y 21 son solo de la web.
 
 ### Corregido
 
-- La extracción de tema (`refy theme extract`, `refy_theme_extract`) tomaba el color de un pseudo-elemento o de una etiqueta pequeña como superficie. Ahora ignora `::before`, `::after`, sellos, chips y etiquetas para la superficie, y da más peso al fondo de tarjeta.
+- La extracción de tema (`Refy theme extract`, `refy_theme_extract`) tomaba el color de un pseudo-elemento o de una etiqueta pequeña como superficie. Ahora ignora `::before`, `::after`, sellos, chips y etiquetas para la superficie, y da más peso al fondo de tarjeta.
 - En el `DataGrid` del móvil, la primera columna fija cabe en la cuadrícula también cuando su `width` es mayor que la cuadrícula y después de que la cuadrícula se estrecha, como al girar la pantalla.
 - En el `Coverflow` del móvil, un dedo fuera del carrusel ya no mantiene la pausa del autoplay, y con dos elementos en bucle la otra tarjeta entra por el lado que revela el arrastre.
 - En el `D3Chart` de la web y del móvil, activar `stream` o aumentar `maxPoints` mantiene los puntos que la serie ya tenía hasta que llega el primer lote, y desactivar `stream` borra el aviso del último lote rechazado.
@@ -443,7 +451,7 @@ Móvil: `@refy-design/mobile` pasa a 1.22.0: `ChipGroup`, `defaultValue` en `Sel
 
 ### Corregido
 
-- `BottomNav`: el icono del elemento actual usaba `--primary-ink` sobre el indicador, 1,25:1 en el tema refy claro y 1,63:1 en cobalto. Ahora usa `--on-primary-container` (9,6:1 y 12,2:1), en la web y en el móvil, y el tema puede cambiar el color con `--bottom-nav-indicator-ink`. La validación de tema pasa a comprobar ese par a 3:1.
+- `BottomNav`: el icono del elemento actual usaba `--primary-ink` sobre el indicador, 1,25:1 en el tema Refy claro y 1,63:1 en cobalto. Ahora usa `--on-primary-container` (9,6:1 y 12,2:1), en la web y en el móvil, y el tema puede cambiar el color con `--bottom-nav-indicator-ink`. La validación de tema pasa a comprobar ese par a 3:1.
 
 ## [1.35.0] - 2026-12-26
 
@@ -451,14 +459,14 @@ Móvil: `@refy-design/mobile` pasa a 1.21.0: `DecisionActions`, `DecisionDeck`, 
 
 ### Añadido
 
-- Docs: página Íconos (`/docs/icones`) en pt, en y es. refy no trae un conjunto de íconos y recomienda Lucide, `lucide-react` en la web y `lucide-react-native` en Móvil, instalada en la app; las reglas de página de la IA, la documentación de las props de `Button` e `IconButton` y el README de Móvil dicen lo mismo: pasa el ícono sin tamaño ni color y no dibujes `svg` a mano.
+- Docs: página Íconos (`/docs/icones`) en pt, en y es. Refy no trae un conjunto de íconos y recomienda Lucide, `lucide-react` en la web y `lucide-react-native` en Móvil, instalada en la app; las reglas de página de la IA, la documentación de las props de `Button` e `IconButton` y el README de Móvil dicen lo mismo: pasa el ícono sin tamaño ni color y no dibujes `svg` a mano.
 - `DecisionActions`, `DecisionDeck`, `ContentCard` y `MediaGallery` en móvil, con los tipos `DecisionAction`, `DecisionDeckItem` y `MediaGalleryItem`, los mismos nombres que en la web. En móvil, el `aspectRatio` de `PropertyMedia` también acepta texto con un número positivo o dos separados por `/`, como `"4 / 3"`; otro texto, como `"auto 16 / 9"`, vuelve a 4/3.
 
 ### Cambiado
 
 - La paridad con móvil por API pasa de 125 a 129 familias iguales de 191, con 40 que difieren y 22 solo web. De las 40, 22 tienen una prop, un valor, una exigencia o un componente propio de un lado, y 18 difieren solo en props que un lado hereda del elemento HTML o de React Native, como `required` y `minLength` en los campos de la web. Antes de esta versión eran 26 y 18.
 - `Hero` y `Section` sin `width` reciben el margen lateral de la página (`--section-padding-inline`) cuando ocupan la ventana: en una página armada sin contenedor, el título y el texto ya no tocan el borde de la pantalla del móvil. Dentro de un contenedor más estrecho, como una sección `wide` o un Card, nada cambia, y `width="full"` sigue de borde a borde.
-- Un enlace sin estilo de componente usa `--primary-ink`, el color de texto de la marca que todo tema mide a 4.5:1 contra la superficie. `--primary` es color de relleno y daba 3.7:1 en el modo oscuro de refy-site y vidro. Un tema hecho a mano que define `--primary` sin `--primary-ink` pasa a tener el color de texto de refy en los enlaces sueltos; los temas de `refy theme` siempre definen los dos.
+- Un enlace sin estilo de componente usa `--primary-ink`, el color de texto de la marca que todo tema mide a 4.5:1 contra la superficie. `--primary` es color de relleno y daba 3.7:1 en el modo oscuro de refy-site y vidro. Un tema hecho a mano que define `--primary` sin `--primary-ink` pasa a tener el color de texto de Refy en los enlaces sueltos; los temas de `Refy theme` siempre definen los dos.
 
 ### Corregido
 
@@ -468,7 +476,7 @@ Móvil: `@refy-design/mobile` pasa a 1.21.0: `DecisionActions`, `DecisionDeck`, 
 - `SiteHeader` sin logo mostraba vacío el enlace a la página de inicio: `homeLabel` era solo su nombre accesible. Ahora aparece como el nombre del sitio, cortado con puntos suspensivos antes de la acción y del Menu.
 - Sitio: el HTML prerenderizado apuntaba imágenes importadas a rutas de fuente (`/src/...`), que daban 404 en refy.design. Ahora apunta a los archivos del build, y la revisión del sitio rechaza `/src/` en `src`, `href`, `srcset` y `poster`.
 - `Chip` con `removable` ya no se anuncia como alternancia: mantenía `aria-pressed`, así que el lector de pantalla decía "no presionado" en un botón que quita, y los ejemplos y el `Multiselect` borraban el atributo a mano con `aria-pressed={undefined}`. El chip removible ahora es una acción, y la documentación dice que un clic en cualquier punto lo quita y que necesita `aria-label`, como "Quitar Design".
-- Catálogo de IA: las reglas de página venían al final de `refy component` y de la ficha del MCP, después de ejemplos y tokens (línea 354 de 361 en `Chip`), donde un modelo que lee parte de la salida no llega; en una prueba con modelo ligero, una sesión escribió `h1` suelto en las tres pantallas. Ahora vienen justo después del `import`.
+- Catálogo de IA: las reglas de página venían al final de `Refy component` y de la ficha del MCP, después de ejemplos y tokens (línea 354 de 361 en `Chip`), donde un modelo que lee parte de la salida no llega; en una prueba con modelo ligero, una sesión escribió `h1` suelto en las tres pantallas. Ahora vienen justo después del `import`.
 - Guía de uso: `Stat` dice que el `StatGroup` pone los números lado a lado con 180 px cada uno y pasa a la línea siguiente, sin prop de columnas; `Table` dice cómo dejar que la persona oculte columnas; `AppShell` manda la app solo para móvil con barra inferior a `PageHeader` y `BottomNav`, sin el marco.
 
 ## [1.34.0] - 2026-12-26
@@ -487,7 +495,7 @@ Móvil: `@refy-design/mobile` pasa a 1.20.0: `DataGrid` ordena por el encabezado
 
 ### Corregido
 
-- Catálogo de IA: la ficha de `LocaleProvider` en `refy component` empezaba por el import de tres idiomas de `@refy-design/web`, con `locale` obligatorio, que `refy check` rechaza con idioma fijo. Ahora empieza por el import de un idioma de `@refy-design/web/locales/pt`, donde `locale` es opcional, y guarda el otro en `switchingLanguagesImport`.
+- Catálogo de IA: la ficha de `LocaleProvider` en `Refy component` empezaba por el import de tres idiomas de `@refy-design/web`, con `locale` obligatorio, que `refy check` rechaza con idioma fijo. Ahora empieza por el import de un idioma de `@refy-design/web/locales/pt`, donde `locale` es opcional, y guarda el otro en `switchingLanguagesImport`.
 - Ejemplos de `AccessibilityPanel`, `DateInput`, `ReferenceRange`, `TimePicker`, `Timer`, `UptimeBar` y `WeekCalendar` que `refy check` rechazaba: usaban el `LocaleProvider` de tres idiomas con idioma fijo. Ahora importan los proveedores de un idioma de `@refy-design/web/locales/pt` y `/locales/es`, y el inglés no necesita ninguno.
 - Ejemplos de `AppShell`, `BottomNav`, `Card`, `Chip` y `StickyFooter` que `refy check` rechazaba: tamaño de fuente, color y fondo sueltos, y `h1`/`h3` sueltos. Ahora usan `PageHeader`, `SectionHeader`, `CardHeader`, `Stat`, `Input` y `ThemeProvider`, como debe usarlos una pantalla.
 - Ejemplos de `Button`, `Coverflow`, `FilterBar`, `MiniPlayer` y `TableOfContents` que `refy check` rechazaba: tamaño de fuente, color, borde y fondo sueltos, y `h2`/`h3` sueltos. Ahora usan `PageHeader`, `SectionHeader`, `Card`, `CardHeader` y `Badge`.
@@ -504,8 +512,8 @@ Móvil: `@refy-design/mobile` pasa a 1.19.0 con `Stack`.
 
 ### Cambiado
 
-- Catálogo de IA: `refy component` y `refy_component` devuelven `pageRules` con cada familia, la lista corta de reglas de toda pantalla (PageHeader como título de la página, sin títulos sueltos, color y tipo del tema, LocaleProvider, sin controles crudos), tomada de la sección "Regras de toda tela" de `ai/instructions.md`. La sesión que leía solo el archivo de la familia no las veía: en dos rondas ciegas de la prueba de IA, una sesión de `Toast` de cada tres abrió la página con un `h1` suelto. Agrega 811 bytes a cada respuesta.
-- `Toast` sigue Estable. Dos rondas a ciegas de la prueba de IA dieron 6 de 9: una sesión de cada tres escribió un `h1` suelto como título de la página en todas sus pantallas. Una ronda de confirmación con 9 pantallas nuevas, después de que las `pageRules` entraran en la respuesta de `refy component`, no tuvo errores. Las sesiones repetidas suman a la primera y no la reemplazan.
+- Catálogo de IA: `Refy component` y `refy_component` devuelven `pageRules` con cada familia, la lista corta de reglas de toda pantalla (PageHeader como título de la página, sin títulos sueltos, color y tipo del tema, LocaleProvider, sin controles crudos), tomada de la sección "Regras de toda tela" de `ai/instructions.md`. La sesión que leía solo el archivo de la familia no las veía: en dos rondas ciegas de la prueba de IA, una sesión de `Toast` de cada tres abrió la página con un `h1` suelto. Agrega 811 bytes a cada respuesta.
+- `Toast` sigue Estable. Dos rondas a ciegas de la prueba de IA dieron 6 de 9: una sesión de cada tres escribió un `h1` suelto como título de la página en todas sus pantallas. Una ronda de confirmación con 9 pantallas nuevas, después de que las `pageRules` entraran en la respuesta de `Refy component`, no tuvo errores. Las sesiones repetidas suman a la primera y no la reemplazan.
 
 ### Corregido
 
@@ -547,7 +555,7 @@ Móvil: `@refy-design/mobile` pasa a 1.17.0 con `onValueChange` en `Input`, `Tex
 
 - Los elementos de `ApprovalWorkbench` aceptan `state` "approved" y "rejected", que muestran la decisión con marca y tono y cuentan en el progreso como "complete", en web y móvil. Las dos sesiones de IA de la prueba combinada escribían la decisión en `meta`.
 - `LogViewer` acepta `levelFilters`, para elegir u ocultar los botones de filtro de nivel, y `levelLabels`, para renombrarlos, en web y móvil.
-- `Sidebar`: el `icon` de cada elemento es opcional. Sin él, el elemento muestra solo la etiqueta, y la primera letra de la etiqueta cuando la barra lateral está recogida a íconos. Lo halló la prueba con IA de `FloatingPanel`: refy no tiene conjunto de íconos, y dos de tres pantallas con menú lateral fallaron por el ícono que faltaba.
+- `Sidebar`: el `icon` de cada elemento es opcional. Sin él, el elemento muestra solo la etiqueta, y la primera letra de la etiqueta cuando la barra lateral está recogida a íconos. Lo halló la prueba con IA de `FloatingPanel`: Refy no tiene conjunto de íconos, y dos de tres pantallas con menú lateral fallaron por el ícono que faltaba.
 
 ### Cambiado
 
@@ -592,7 +600,7 @@ Móvil: `@refy-design/mobile` sigue en 1.15.0 y `@refy-design/a2ui` en 0.5.0.
 
 ### Añadido
 
-- `refy check` rechaza una página cuyo `index.html` declara un idioma que no es el inglés cuando ningún archivo monta `LocaleProvider` y hay en pantalla una pieza de refy con texto propio (`locale-missing`): las etiquetas y los nombres para lector de pantalla salían en inglés en una página en portugués.
+- `refy check` rechaza una página cuyo `index.html` declara un idioma que no es el inglés cuando ningún archivo monta `LocaleProvider` y hay en pantalla una pieza de Refy con texto propio (`locale-missing`): las etiquetas y los nombres para lector de pantalla salían en inglés en una página en portugués.
 - `SiteHeader` incluye el enlace "Saltar al contenido" antes del encabezado, oculto hasta recibir foco, que lleva al elemento de `mainId` o al primer `<main>` (`skipLink={false}` lo desactiva). `refy check` rechaza un enlace de salto escrito a mano en un proyecto que usa `SiteHeader` (`skip-link-duplicate`): el hecho a mano quedaba encima de la marca y reprobaba el área táctil.
 - `CardHeader` y `EmptyState` aceptan `titleAs` (`h2`, `h3`, `h4`).
 
@@ -629,7 +637,7 @@ Móvil: `@refy-design/mobile` sigue en 1.15.0 y `@refy-design/a2ui` en 0.5.0; `F
 - Los temas generados mantienen `--ink-4` en 4,5:1 sobre `--surface-2`, en claro y oscuro. Veinte componentes la usan en texto pequeño, y el título de sección de la `Sidebar` salía con 3,93:1.
 - `Stat`: la unidad sigue la escala de texto del tema en cada tamaño, en lugar de 0,55 del valor.
 - Dentro del `ThemeProvider`, el enlace sin clase hereda el color de alrededor y lleva subrayado, en lugar del azul del navegador, cuando la app no importa `global.css`.
-- `refy_search` y `refy catalog <necesidad>`: la respuesta de pantalla entera trae `firstQuestion`, la primera pregunta a la persona en portugués, inglés y español, con las partes que tendrá la pantalla y la pregunta de qué falta o sobra; con la lectura, `refy_translate` pide al agente que confirme las partes antes de las dudas. Antes, el agente preguntaba por colores e idioma y la persona solo descubría al final que faltaba una parte que quería.
+- `refy_search` y `Refy catalog <necesidad>`: la respuesta de pantalla entera trae `firstQuestion`, la primera pregunta a la persona en portugués, inglés y español, con las partes que tendrá la pantalla y la pregunta de qué falta o sobra; con la lectura, `refy_translate` pide al agente que confirme las partes antes de las dudas. Antes, el agente preguntaba por colores e idioma y la persona solo descubría al final que faltaba una parte que quería.
 
 ## [1.25.0] - 2026-12-24
 
@@ -637,14 +645,14 @@ Móvil: `@refy-design/mobile` pasa a 1.15.0 con `Switch` y `Checkbox` aceptando 
 
 ### Añadido
 
-- `refy_translate` (MCP y CLI `refy translate`): lee un sitio público, un HTML renderizado o una pantalla descrita con palabras y dice, región por región, qué usa refy ahí: una plantilla entera, una familia lista, una composición, la familia más cercana para extender con lo que se pierde, o una falta. Compara por comportamiento, no por nombre: un select con búsqueda pasa a `Combobox`, un campo con etiqueta de teléfono pasa a `PhoneInput`, un campo de CPF aparece como falta. Para una pantalla descrita con palabras, primero pide la lectura del propio agente (las 51 plantillas y las familias candidatas por región, en formato cerrado) y devuelve el armado cuando esa lectura vuelve: la pieza del agente gana donde la regla solo coincidió en palabras, la de la regla gana donde hay evidencia escrita (marco, campo, HTML observado), y la diferencia vuelve como pregunta con las palabras de la persona, con el enlace de la vista previa de cada opción. La CLI recibe la lectura en `--reading`, en archivo o en JSON en la misma línea.
-- `refy_template` (MCP y CLI `refy template`): las 51 plantillas del sitio entran al catálogo de la IA (`ai/catalog.json` y `ai/templates/`) con sus familias, y `refy_search` devuelve la plantilla cuando la necesidad es una pantalla entera (comprobante Pix, checkout, tablero de tareas, reserva).
+- `refy_translate` (MCP y CLI `Refy translate`): lee un sitio público, un HTML renderizado o una pantalla descrita con palabras y dice, región por región, qué usa Refy ahí: una plantilla entera, una familia lista, una composición, la familia más cercana para extender con lo que se pierde, o una falta. Compara por comportamiento, no por nombre: un select con búsqueda pasa a `Combobox`, un campo con etiqueta de teléfono pasa a `PhoneInput`, un campo de CPF aparece como falta. Para una pantalla descrita con palabras, primero pide la lectura del propio agente (las 51 plantillas y las familias candidatas por región, en formato cerrado) y devuelve el armado cuando esa lectura vuelve: la pieza del agente gana donde la regla solo coincidió en palabras, la de la regla gana donde hay evidencia escrita (marco, campo, HTML observado), y la diferencia vuelve como pregunta con las palabras de la persona, con el enlace de la vista previa de cada opción. La CLI recibe la lectura en `--reading`, en archivo o en JSON en la misma línea.
+- `refy_template` (MCP y CLI `Refy template`): las 51 plantillas del sitio entran al catálogo de la IA (`ai/catalog.json` y `ai/templates/`) con sus familias, y `refy_search` devuelve la plantilla cuando la necesidad es una pantalla entera (comprobante Pix, checkout, tablero de tareas, reserva).
 
 ### Cambiado
 
 - `refy_search` entiende testimonios, FAQ, precios, equipo, WhatsApp, extracto, saldo, Pix copia y pega, antes y después, tarjeta de crédito y ventas en portugués, español e inglés; antes, "depoimentos" y "CPF" volvían vacíos y FAQ llevaba a `Questionnaire`.
-- `refy_search` y `refy catalog <necesidad>`: cuando la necesidad es una pantalla entera (un tipo de página, tres partes o una plantilla citada por el título), la respuesta trae el pedido de lectura de `refy_translate` y el comando de una línea para enviarla. Antes, un modelo barato llamaba a la búsqueda en cada pantalla y nunca al traductor.
-- `refy check` avisa `page-without-translate`, sin reprobar, cuando un archivo arma una página entera (marco de sitio o de app, u ocho familias), para que el agente la compare con `refy translate`.
+- `refy_search` y `Refy catalog <necesidad>`: cuando la necesidad es una pantalla entera (un tipo de página, tres partes o una plantilla citada por el título), la respuesta trae el pedido de lectura de `refy_translate` y el comando de una línea para enviarla. Antes, un modelo barato llamaba a la búsqueda en cada pantalla y nunca al traductor.
+- `refy check` avisa `page-without-translate`, sin reprobar, cuando un archivo arma una página entera (marco de sitio o de app, u ocho familias), para que el agente la compare con `Refy translate`.
 - `refy check` rechaza `font-family` y `font-size` apuntados a un token del tema en una página (`typography-local`): el texto va al componente que se encarga de él (`Hero`, `SectionHeader`, `PageHeader`, `Card`, `Stat`), y familia y escala cambian en el tema. `ai/instructions.md` le indica al agente importar `fonts.css` y titular con `Hero`, `PageHeader`, `SectionHeader` o `CardHeader`.
 
 ### Corregido
@@ -708,13 +716,13 @@ Mobile: `@refy-design/mobile` acompaña en la 1.12.0 con los cambios de esta ver
 - Storybook: un control en la barra cambia cualquier historia entre izquierda a derecha y derecha a izquierda.
 - `AccessibilityPanel` (Organismos): comodidad de lectura para toda la página además del mínimo WCAG: tamaño del texto, espaciado del WCAG 1.4.12, fuente legible, alineación a la izquierda, alto contraste, escala de grises, saturación, colores invertidos, modo lectura, menos movimiento y lectura en voz alta con la voz del propio navegador, más perfiles para baja visión, daltonismo, TDAH y lectura cómoda. Todo empieza desactivado, sigue el tema y queda guardado en el navegador; `comfortBootScript()` en el `<head>` lo aplica antes del primer pintado. Solo en la web: en el celular estos ajustes son del sistema. Gracias a @iosbilario por la propuesta del paquete de accesibilidad (#21).
 - `AccessibilityPanel`: Libras bajo demanda con `vlibras`. La opción abre VLibras, el traductor de portugués a la lengua de señas brasileña del gobierno de Brasil, descargado de vlibras.gov.br solo cuando la persona lo elige, nunca antes; `{ src }` carga una copia tuya. Gracias a @iosbilario (#21).
-- Docs: la página Accesibilidad de Fundamentos recibe un checklist WCAG 2.2 AA (cada criterio, lo que hace refy y lo que queda contigo, con la ABNT NBR 17225 sobre la misma base) y un modelo de declaración de accesibilidad, en portugués, inglés y español. refy ayuda a que un sitio sea conforme; quien declara la conformidad es el dueño del sitio.
+- Docs: la página Accesibilidad de Fundamentos recibe un checklist WCAG 2.2 AA (cada criterio, lo que hace Refy y lo que queda contigo, con la ABNT NBR 17225 sobre la misma base) y un modelo de declaración de accesibilidad, en portugués, inglés y español. Refy ayuda a que un sitio sea conforme; quien declara la conformidad es el dueño del sitio.
 - Docs: la página Accesibilidad de Fundamentos gana la sección Panel de comodidad en portugués, inglés y español.
 - `onValueChange` en los siete campos que dibujan un control nativo (`Input`, `Textarea`, `Select`, `Checkbox`, `Switch`, `PhoneInput`, `PostalCodeInput`): recibe el valor (un `string`, o un `boolean` en `Checkbox` y `Switch`), como el `onChange` de los demás campos. Su `onChange` sigue recibiendo el evento nativo.
 - `tone: "danger"` en los elementos de `Menu`, las opciones de `SplitButton` y las acciones de `FabMenu`, el mismo nombre que usan `Badge`, `Callout` y `BulkActionBar`, en web y móvil.
 - `Card` acepta `padding="lg"` y `Accordion` acepta `size="md"` (lo mismo que `"default"`), así ambos siguen la escala `sm`, `md`, `lg` de las demás familias, en web y móvil.
 - Docs: cada ficha de componente gana la sección Tipos en portugués, inglés y español, con los campos o los valores aceptados de cada tipo que citan sus propiedades (320 tipos en 128 familias, como `TabItem`, `MenuEntry` y `BadgeTone`). `ai/components/*.json` y `refy_component` los llevan en `types`.
-- Kit de IA: `ThemeProvider` y `LocaleProvider` tienen sus props y tipos en `ai/providers.json`, y `refy component` y `refy_component` responden por ellos.
+- Kit de IA: `ThemeProvider` y `LocaleProvider` tienen sus props y tipos en `ai/providers.json`, y `Refy component` y `refy_component` responden por ellos.
 - `Modal` acepta `onOpenChange`, que recibe `false` al cerrar, el mismo nombre que usan `AlertDialog`, `Drawer` y `Popover`, en web y móvil. `onClose` sigue funcionando y ahora es opcional.
 - `Table` acepta `selectable`, `selectedKeys`, `onSelectionChange` y `rowTone`, en web y móvil: una casilla por fila, con la del encabezado marcando todas las filas filtradas, y un tono que tiñe la fila entera. Las seis sesiones de IA que armaron una tabla en la prueba del lote 2 informaron que faltaban la selección y el destaque de fila.
 - `Checkbox` acepta `indeterminate`, para un "Seleccionar todo" con solo parte de los elementos marcados: dibuja una raya y el lector de pantalla oye "mixto", en web y móvil. En la prueba de IA, las seis pantallas de "Seleccionar todo" tocaban el DOM a mano para lograrlo.
@@ -760,7 +768,7 @@ Mobile: `@refy-design/mobile` acompaña en la 1.12.0 con los cambios de esta ver
 - `DecisionDeck` (`SwipeDeck`) y `DecisionActions` (`PropertyActionGroup`) aceptan `actions`, para mostrar solo rechazar y elegir sin Guardar, y la fila acepta `labels`, en web y móvil. Las dos sesiones de IA de la prueba combinada no podían ocultar Guardar.
 - `InlineEdit` acepta `headingLevel`, para que un título de página editable siga siendo un encabezado, en web y móvil.
 - `OverflowList` acepta `readOnly`, para etiquetas: texto simple, y el "+N" lista las ocultas sin acciones, en web y móvil.
-- `Topbar` acepta `logo`, el logo o el nombre de tu producto en lugar de la marca refy.
+- `Topbar` acepta `logo`, el logo o el nombre de tu producto en lugar de la marca Refy.
 - `refy_validate` en el servidor local ejecuta el TypeScript del proyecto (5 o 7) en la pantalla y devuelve cada error de tipo en `types.errors`, con línea, código y mensaje, como `.startsWith` en un `string | Date`. La revisión del contrato sola no veía estos errores. El servidor remoto no revisa tipos y lo dice en `types.reason`.
 - Docs: cada página de componente gana la sección Prueba con IA en portugués, inglés y español: una IA arma tres pedidos fijos solo con el catálogo, tres veces en un modelo fuerte y tres en uno ligero, y la tabla muestra fecha, versión, modelo, pantallas correctas y cada error. Una familia sin prueba dice que aún no se midió; Menu, Input y Agenda son las tres primeras. `refy_component` trae los resultados en `aiTests`. Una familia nueva, o con la API cambiada, solo queda estable con 9 de 9 pantallas correctas en el modelo fuerte; las 63 familias que ya eran estables siguen estables hasta que falle una prueba registrada.
 
@@ -771,7 +779,7 @@ Mobile: `@refy-design/mobile` acompaña en la 1.12.0 con los cambios de esta ver
 - `PlanCard` ya no lista `children` entre sus props: la tarjeta nunca los mostraba. Usa `media` para una portada.
 - `ContextMenu` ya no dibuja un marco discontinuo ni relleno alrededor del área: el área toma el tamaño de `children` y acepta `className` y `style` en la web.
 - Kit de IA: las páginas de `Input` y `Textarea` listan `maxLength` y `minLength`, y la de `Button` lista `form`; la página de `Sidebar` explica `defaultCollapsed` y el menú de cuenta por defecto, y la de `PlanCard` explica `highlighted` y `highlightLabel`. En la prueba combinada de IA, las sesiones cortaron texto a mano y cambiaron un submit por `onClick` porque las páginas no los listaban.
-- `refy catalog` y `refy search` muestran primero las familias encontradas y al final la lista de colecciones, así quien corta la salida se queda con la respuesta.
+- `Refy catalog` y `Refy search` muestran primero las familias encontradas y al final la lista de colecciones, así quien corta la salida se queda con la respuesta.
 - `Callout` acepta un aviso sin `title`: el texto de `children` queda solo, en web y móvil. Tres de las 80 pantallas medidas lo escribieron así y no compilaban.
 - Derecha a izquierda: el CSS de los componentes pasa a usar propiedades lógicas (inicio y fin en vez de izquierda y derecha), así que márgenes, bordes, esquinas redondeadas, alineación de texto y posiciones se reflejan con `dir="rtl"`. `npm run check` reprueba cualquier izquierda o derecha física nueva en el CSS de los componentes sin motivo escrito en `scripts/logical-css-exceptions.json` (22 familias mantienen una: eje de gráfico, posición calculada en JavaScript y props `side="left"`/`"right"`).
 - Teclado de derecha a izquierda: en `Tabs`, `Segmented`, `Menubar`, `Calendar`, grupos de `Chip`, `ChoiceCard`, `Rating`, `TreeView`, `WizardStepper` y `DataGrid`, la flecha izquierda avanza y la derecha retrocede con `dir="rtl"`, como piden las prácticas de autoría de WAI-ARIA; en `TreeView` la flecha izquierda abre la carpeta. `Switch` desliza la manija a la izquierda cuando está encendido.
@@ -784,7 +792,7 @@ Mobile: `@refy-design/mobile` acompaña en la 1.12.0 con los cambios de esta ver
 
 ### Corregido
 
-- `refy check`, `refy inspect` y `refy_validate` funcionan con TypeScript 7, que `npm install typescript` instala desde 2026. Antes se negaban a funcionar y pedían TypeScript 5.
+- `refy check`, `Refy inspect` y `refy_validate` funcionan con TypeScript 7, que `npm install typescript` instala desde 2026. Antes se negaban a funcionar y pedían TypeScript 5.
 - `ActivityTimeline` ya no rompe la pantalla cuando el `timestamp` de un evento es texto que no es una fecha ("hace 10 min"): muestra el texto tal como está escrito, después de los eventos con fecha, en web y móvil.
 - Docs: la ficha de `Badge` llamaba a los tonos "warning" y la de `ProgressBar` "warning" y "danger"; los tipos son `warn` y `critical`. El kit de IA lleva los nombres correctos.
 - Kit de IA: las fichas de los campos listan `required`, `name`, `autoComplete`, `inputMode`, `aria-describedby` y `aria-invalid`, que pide la guía de formularios, y `Callout` lista `role` y `tabIndex`, que usaba su propio ejemplo de error.
@@ -855,7 +863,7 @@ Mobile: `@refy-design/mobile` acompaña en la 1.11.0 con las mismas ocho familia
 - `PaymentCardInput`: la disposición en una fila o apilada ahora la mide el componente, no una container query. Dentro del fieldset, Chromium a veces dejaba los campos sin layout tras un cambio de foco (altura 0), y el campo en el que se escribía perdía el foco.
 - `ActivityItem` compacto: en un contenedor angosto (420 px o menos) la hora pasa debajo del título. Antes, la hora mantenía todo su ancho al lado del título y los nombres largos se partían letra por letra; en cualquier ancho el título nunca queda más angosto que su palabra más larga.
 - Plantilla `bank-01` en el celular: los atajos Transferir, Pagar y Cobrar crecen desde su propia etiqueta y pasan a una segunda fila en vez de cortar el texto.
-- `Prose`: una `Table` de refy dentro de texto escrito con `Prose` mantiene sus propias celdas. Prose alineaba toda celda al inicio y ganaba al `align="num"`, y los números de las tablas de la Docs quedaban a la izquierda; el estilo de tabla de `Prose` ahora tiene especificidad cero y sigue valiendo para tablas escritas en el texto.
+- `Prose`: una `Table` de Refy dentro de texto escrito con `Prose` mantiene sus propias celdas. Prose alineaba toda celda al inicio y ganaba al `align="num"`, y los números de las tablas de la Docs quedaban a la izquierda; el estilo de tabla de `Prose` ahora tiene especificidad cero y sigue valiendo para tablas escritas en el texto.
 - Las series de gráfico de los temas Cobalto, Fluido, Terracota y Vidro y del tema del sitio ahora tienen 3:1 contra la tarjeta y la página (WCAG 1.4.11). Series claras como `--chart-senary` quedaban entre 1,2:1 y 1,6:1 y desaparecían del fondo; el matiz queda y solo cambia la claridad. `check-themes` ahora mide todas las series.
 - `AppShell`: un enlace "Saltar al contenido" es la primera parada del Tab y lleva el foco al contenido; la `Topbar` ahora queda fuera del `<main>`, como encabezado de la página, la navegación del `Sidebar` tiene nombre, y la página reserva la altura de la `Topbar` al desplazarse hasta un control enfocado, que ya no queda oculto bajo la barra (WCAG 2.4.1, 1.3.1 y 2.4.11). Gracias a @iosbilario por la propuesta del paquete de accesibilidad (#21).
 - `Combobox`, `Multiselect` y `Otp`: el texto de error ahora forma parte de la descripción accesible del campo, y el lector de pantalla lo lee junto con el campo, como ya hacía en `Input`, `Textarea` y `Select` (WCAG 3.3.1).
@@ -970,7 +978,7 @@ Mobile: `@refy-design/mobile` acompaña en 1.7.0 con las mismas nueve familias y
 
 ### Cambiado
 
-- El despliegue del sitio (`promote.mjs publicar`) y el workflow del MCP remoto usan el login de Cloudflare de refy guardado en `~/.refy-wrangler`, y no el login global de la máquina.
+- El despliegue del sitio (`promote.mjs publicar`) y el workflow del MCP remoto usan el login de Cloudflare de Refy guardado en `~/.refy-wrangler`, y no el login global de la máquina.
 
 ## [1.15.1] - 2026-12-19
 
@@ -1003,7 +1011,7 @@ Mobile: `@refy-design/mobile` no acompaña y sigue en 1.5.0; solo en la web: el 
 
 ### Cambiado
 
-- El README en inglés, portugués y español tiene la sección "Probar en Glama" con el enlace de refy en Glama, donde se ven las herramientas del servidor MCP y se prueba en línea con el MCP Inspector antes de instalarlo.
+- El README en inglés, portugués y español tiene la sección "Probar en Glama" con el enlace de Refy en Glama, donde se ven las herramientas del servidor MCP y se prueba en línea con el MCP Inspector antes de instalarlo.
 
 ## [1.14.0] - 2026-12-17
 
@@ -1011,9 +1019,9 @@ Mobile: `@refy-design/mobile` no acompaña y sigue en 1.5.0; solo en la web: el 
 
 ### Añadido
 
-- Las Docs de refy.design suman cuatro páginas y el grupo Guías: Cuándo usar refy (para qué sirve, cuándo otra biblioteca encaja mejor y la comparación con shadcn/ui, MUI y el catálogo básico de A2UI), Cómo funciona (un pedido del archivo de tema a la pantalla revisada), guías por tarea para pantalla de acceso, tema de marca, Next.js y Expo, y Hecho con refy, que lista solo refy.design y explica cómo sumar el tuyo en ADOPTERS.md.
+- Las Docs de refy.design suman cuatro páginas y el grupo Guías: Cuándo usar Refy (para qué sirve, cuándo otra biblioteca encaja mejor y la comparación con shadcn/ui, MUI y el catálogo básico de A2UI), Cómo funciona (un pedido del archivo de tema a la pantalla revisada), guías por tarea para pantalla de acceso, tema de marca, Next.js y Expo, y Hecho con Refy, que lista solo refy.design y explica cómo sumar el tuyo en ADOPTERS.md.
 - Cada página de refy.design tiene una versión en Markdown en la misma dirección terminada en `.md` (la portada es `/index.md`), anunciada en la cabecera de la página, y llms.txt agrupa las páginas por intención: empezar, guías por tarea, conectar tu IA, referencia, componentes y templates.
-- refy.design y los READMEs llevan a refy en las tiendas oficiales: el directorio de conectores de Claude y la lista de plugins de ChatGPT (que también sirve para Codex). Los enlaces están en Para IAs, en la página Plugin, en la guía del MCP en "Claude, ChatGPT y Gemini en la web" y en la doc del MCP.
+- refy.design y los READMEs llevan a Refy en las tiendas oficiales: el directorio de conectores de Claude y la lista de plugins de ChatGPT (que también sirve para Codex). Los enlaces están en Para IAs, en la página Plugin, en la guía del MCP en "Claude, ChatGPT y Gemini en la web" y en la doc del MCP.
 - El playground A2UI en refy.design (Para IAs, Playground A2UI): tres escenarios grabados dibujados paso a paso con el catálogo de `@refy-design/a2ui`, con los mensajes y el modelo de datos al lado de la pantalla; un editor que redibuja la pantalla desde el JSON A2UI y muestra el error del validador; y una instrucción, armada desde el catálogo, para pegar en cualquier IA y pegar su respuesta de vuelta.
 - Template `bento-01` (Inicio de datos en bento, Paneles): la página de inicio de un sitio de datos en una grilla de 12 columnas, con menú en píldora flotante, hero sobre foto, número grande con su período, tres indicadores con sparkline y un bloque ancho de análisis; una sola columna en el celular. En el tema Vidro, los bloques y el menú usan el material de vidrio. Los números son datos de ejemplo y la pantalla lo dice. Gracias a @iosbilario por la sugerencia (#18).
 
@@ -1022,7 +1030,7 @@ Mobile: `@refy-design/mobile` no acompaña y sigue en 1.5.0; solo en la web: el 
 - El servidor MCP describe sus ocho herramientas y sus instrucciones en inglés, cada una con lo que hace, lo que devuelve, cuándo usarla, qué herramienta hermana usar en su lugar y qué cambia; cada parámetro tiene descripción. Los nombres, las entradas y los resultados de las herramientas no cambian.
 - refy.design: Primeros pasos abre con un prompt para pegar en Claude Code, Codex, Cursor u otro agente de código, para Web y Móvil, solo Web o solo Móvil; los cuatro pasos a mano siguen debajo.
 - refy.design: el hero de la portada muestra el comando de instalación con botón de copiar, y Docs y Para IAs comparten una sola barra lateral, con MCP, Plugin, CLI, A2UI y el Playground A2UI en el grupo Para IAs.
-- El producto se llama refy en todas partes: la página Para IAs, la guía del MCP, la descripción del paquete en npm y el Storybook ya no dicen "Refy Design".
+- El producto se llama Refy en todas partes: la página Para IAs, la guía del MCP, la descripción del paquete en npm y el Storybook ya no dicen "Refy Design".
 - refy.design: la home es más corta y muestra el producto. Una pantalla entera viva (Panel, Conversación o Tienda) cambia entre los cinco temas; Claude, ChatGPT, MCP, plugin y A2UI tienen una línea y un enlace cada uno; seis plantillas vivas; y un cierre por tipo de proyecto (Vite, Next.js, Expo, HTML sin bundler). El título sigue y el prompt para el agente queda junto al comando npm. Salen los temas apilados, la tira de tarjetas y el manifiesto del final.
 - refy.design: el encabezado se queda solo con lo que lleva a algún lugar. Menú a la izquierda; a la derecha el campo de búsqueda, GitHub como icono, un botón principal (Playground) y el modo de color como icono pequeño en la esquina. Instalar y la elección de idioma salieron: la portada tiene Empezar y el comando npm, y el idioma viene del navegador y de la dirección, con el cambio en el pie y en el menú del móvil.
 
@@ -1043,7 +1051,7 @@ Mobile: `@refy-design/mobile` acompaña en la 1.5.0 con el mismo material de vid
 
 ### Corregido
 
-- Cobalto, Terracota y Fluido ya no muestran el verde de refy en los bloques de código: el acento y el color de las etiquetas siguen la marca de cada tema. En refy.design el panel del Playground también viste el tema elegido.
+- Cobalto, Terracota y Fluido ya no muestran el verde de Refy en los bloques de código: el acento y el color de las etiquetas siguen la marca de cada tema. En refy.design el panel del Playground también viste el tema elegido.
 - Con radio de campo en píldora (Vidro), la lista abierta de `Multiselect` y `Combobox`, el `Textarea` y el título de dos líneas de `KanbanCard` ya no se recortan en óvalo: las esquinas se detienen en el radio de la tarjeta. En Vidro la sombra del campo es más corta, y los campos apilados ya no sombrean la etiqueta de abajo; el campo inválido mantiene el anillo rojo sobre el vidrio; el botón de peligro es texto rojo en un botón de vidrio gris; los paneles flotantes cubren más de la página detrás; el menú superior marca la página actual; y el anillo de foco de la fila de `Item` queda dentro de sus esquinas.
 - En Vidro el `Modal` cubre la página de atrás, y los campos dentro de él ya no muestran esa página; los menús flotantes tienen contorno y ya no se pierden sobre tarjetas blancas; y un campo o botón de vidrio a todo el ancho ya no hace que la página se desplace de lado en el móvil. La etiqueta del `ScoreGauge` mediano cabe en el anillo en cualquier tema.
 
@@ -1084,8 +1092,8 @@ Mobile: `@refy-design/mobile` acompaña en 1.2.0: BrandLogo gana `symbol` y `hei
 - `loop` y `autoplay` en Coverflow. `loop` vuelve circular el carrusel: avanzar en el último elemento vuelve al primero. `autoplay` avanza solo cada 5 s, o `{ interval }` desde 2 s, y ofrece un botón de pausa. El avance automático se pausa con el puntero encima, con el foco dentro, durante el toque y con la pestaña oculta, y nunca corre con movimiento reducido.
 - Template `route-01`, recorrido de visitas: cinco visitas del día en el mapa de barrios de Belo Horizonte. Elegir en el mapa o en la lista destaca la parada en ambos, y cada visita hecha cambia el color del barrio.
 - Template `inbox-01`, bandeja de atención: lista de conversaciones, conversación abierta y respuesta en el mismo lugar. Responder, resolver y reabrir funcionan; en el celular, la lista y la conversación se vuelven dos pantallas.
-- Página "Sin bundler" en la documentación (`/docs/sem-bundler`, en `/en/docs/no-bundler`, es `/es/docs/sin-bundler`): una página HTML suelta que carga refy y React desde jsDelivr, el mismo HTML que `scripts/check-cdn.mjs` abre después de cada release. La página ahora también carga `fonts.css` y `global.css`, y la revisión falla cuando no carga ninguna fuente del tema.
-- Atajo `refy-pagina-solta` en los plugins `refy` y `refy-local`: página HTML suelta con refy desde el CDN y el tema de refy en lugar de colores y fuentes escritos a mano, revisada con `refy_validate` sobre el mismo árbol escrito en JSX.
+- Página "Sin bundler" en la documentación (`/docs/sem-bundler`, en `/en/docs/no-bundler`, es `/es/docs/sin-bundler`): una página HTML suelta que carga Refy y React desde jsDelivr, el mismo HTML que `scripts/check-cdn.mjs` abre después de cada release. La página ahora también carga `fonts.css` y `global.css`, y la revisión falla cuando no carga ninguna fuente del tema.
+- Atajo `refy-pagina-solta` en los plugins `refy` y `refy-local`: página HTML suelta con Refy desde el CDN y el tema de Refy en lugar de colores y fuentes escritos a mano, revisada con `refy_validate` sobre el mismo árbol escrito en JSX.
 
 ### Corregido
 
@@ -1118,7 +1126,7 @@ Mobile: `@refy-design/mobile` no acompaña y sigue en 1.1.0; ninguna familia ni 
 
 ### Cambiado
 
-- La licencia pasa de MIT a Apache 2.0 en `@refy-design/web` y `@refy-design/a2ui` 0.2.1. El [NOTICE](../../NOTICE) acompaña los paquetes: quien redistribuye mantiene la licencia y el NOTICE, y el nombre refy queda fuera de la licencia. Las versiones hasta la 1.9.3 siguen bajo MIT.
+- La licencia pasa de MIT a Apache 2.0 en `@refy-design/web` y `@refy-design/a2ui` 0.2.1. El [NOTICE](../../NOTICE) acompaña los paquetes: quien redistribuye mantiene la licencia y el NOTICE, y el nombre Refy queda fuera de la licencia. Las versiones hasta la 1.9.3 siguen bajo MIT.
 - El CHANGELOG pasa a escribirse en inglés en el formato Keep a Changelog, con fecha en formato ISO y enlace para comparar cada versión.
 - El pie del sitio dice "Mantenido por Vinícius Coimbra y contribuidores", y el enlace de contribuidores abre la lista en GitHub. La página de mantenedores nombra al mantenedor responsable.
 
@@ -1156,7 +1164,7 @@ Mobile: `@refy-design/mobile` no acompaña y sigue en 1.1.0; ninguna familia ni 
 
 ### Añadido
 
-- Paquete nuevo `@refy-design/a2ui` 0.1.0: los componentes de refy como catálogo [A2UI](https://a2ui.org) 1.0, con id `https://refy.design/a2ui/v1` y 12 piezas (Text, Image, Row, Column, List, Card, Divider, Button, TextField, CheckBox, ChoicePicker, Slider). Un agente envía los mensajes; la app React los dibuja con los componentes y el tema de refy. Solo web en esta versión: todavía no hay puente para React Native.
+- Paquete nuevo `@refy-design/a2ui` 0.1.0: los componentes de Refy como catálogo [A2UI](https://a2ui.org) 1.0, con id `https://refy.design/a2ui/v1` y 12 piezas (Text, Image, Row, Column, List, Card, Divider, Button, TextField, CheckBox, ChoicePicker, Slider). Un agente envía los mensajes; la app React los dibuja con los componentes y el tema de Refy. Solo web en esta versión: todavía no hay puente para React Native.
 - `@refy-design/a2ui/definition` trae el catálogo sin React y sin DOM, para que el servidor de la app valide la respuesta del agente con las mismas reglas del renderizador. Una pieza fuera del catálogo se rechaza con `A2uiValidationError`.
 - El release adjunta el paquete `@refy-design/a2ui` y lo publica en npm cuando su versión todavía no está allí.
 - `node scripts/docs-sync.mjs --check` revisa el README, la documentación, los plugins, el catálogo de IA, server.json y el sitio en pt, en y es contra números y versiones calculados del código (familias, herramientas y recursos del MCP, tipos D3, fragmentos, plantillas, idiomas) y rechaza promesas a futuro para lo que ya existe. Corre en el check, en la CI y en la promoción; en el árbol que exporta la promoción, que no tiene git, revisa solo los hechos e ignora `test-results*` y `playwright-report*`.
@@ -1230,8 +1238,8 @@ Mobile: `@refy-design/mobile` no acompaña y sigue en 1.1.0; solo en la web: `Co
 - El tema elegido en la página de inicio vale también en el Playground, y al revés también ([#10](https://github.com/viniciuscoimbra/refy-design/issues/10)).
 - `AvatarGroup` anuncia el nombre de cada persona a los lectores de pantalla, con o sin foto ([#10](https://github.com/viniciuscoimbra/refy-design/issues/10)).
 - La página /contribuir, el CLI, las skills y la plantilla de issue indican `npx -p @refy-design/web refy contribute`, que no descarga un paquete `refy` de terceros ([#11](https://github.com/viniciuscoimbra/refy-design/issues/11)).
-- La etiqueta `gap`, usada por la plantilla "Falta no refy", ahora existe en el repositorio ([#12](https://github.com/viniciuscoimbra/refy-design/issues/12)).
-- CONTRIBUTING.md empieza con el camino para proponer un componente: las preguntas antes de abrir, la issue "Falta no refy", la carpeta `refy-extensions/` y el comando seguro ([#13](https://github.com/viniciuscoimbra/refy-design/issues/13)).
+- La etiqueta `gap`, usada por la plantilla "Falta no Refy", ahora existe en el repositorio ([#12](https://github.com/viniciuscoimbra/refy-design/issues/12)).
+- CONTRIBUTING.md empieza con el camino para proponer un componente: las preguntas antes de abrir, la issue "Falta no Refy", la carpeta `refy-extensions/` y el comando seguro ([#13](https://github.com/viniciuscoimbra/refy-design/issues/13)).
 
 ## [1.5.2] - 2026-11-12
 
@@ -1269,12 +1277,12 @@ Mobile: `@refy-design/mobile` no acompaña y sigue en 1.1.0; ninguna familia ni 
 
 ### Añadido
 
-- `refy search <necesidad>`: la misma búsqueda de `refy_search` en la línea de comandos, en portugués, inglés o español.
+- `Refy search <necesidad>`: la misma búsqueda de `refy_search` en la línea de comandos, en portugués, inglés o español.
 
 ### Cambiado
 
-- `refy catalog` responde a la necesidad además del nombre: `catalog tabela` y `catalog login` volvían vacíos y ahora traen Table y GoogleButton primero. El nombre exacto de una familia o de un miembro de la API sigue respondiendo por coincidencia literal.
-- La búsqueda (`refy_search` y `refy catalog`) ya no sube una familia que cita el término solo para descartarlo ("no nested submenus", "instead of hiding the table"), da peso al nombre de la familia y lee "data table" y "tabela de dados" como tabla.
+- `Refy catalog` responde a la necesidad además del nombre: `catalog tabela` y `catalog login` volvían vacíos y ahora traen Table y GoogleButton primero. El nombre exacto de una familia o de un miembro de la API sigue respondiendo por coincidencia literal.
+- La búsqueda (`refy_search` y `Refy catalog`) ya no sube una familia que cita el término solo para descartarlo ("no nested submenus", "instead of hiding the table"), da peso al nombre de la familia y lee "data table" y "tabela de dados" como tabla.
 - Cada componente lleva a la pantalla solo su propio texto incluido. Antes, Tabs, Pagination, Callout, Table y otros 65 llevaban el texto en inglés de todos los componentes: el JS gzip mediano por familia baja de 6,5 KB a 1,8 KB. `LocaleProvider` sigue trayendo los tres idiomas.
 - `tokens.css` declara una sola vez lo que es igual en los modos claro, oscuro y editorial: de 98 KB a 54 KB (de 8,0 KB a 6,8 KB gzip), con los mismos valores calculados.
 
