@@ -113,19 +113,22 @@ jobs:
       HOME: /root
     strategy:
       fail-fast: false
-      # O Chromium roda a suíte inteira em quatro partes: sozinho ele passou de 28 min na 1.43.0
+      # O Chromium roda a suíte inteira em partes: sozinho ele passou de 28 min na 1.43.0
       # para mais de 30 na 1.44.0, e em duas metades a 2/2 levava 17 a 24 min e a 1/2, 8 a 13 (os
       # testes do site, lentos, ficam no fim da lista). A candidata é a rodada Linux da versão e
       # segura o Release: no repositório público o runner não custa, então divide mais.
       # O catálogo vai num job próprio, com 4 workers: em fila, ele caía inteiro na 4/4, que levava
-      # 17 min contra 7 a 8 das outras (1.53.0). REFY_PW_PARTE está em playwright.config.ts.
+      # 17 min contra 7 a 8 das outras (1.53.0). REFY_PW_PARTE está em playwright.config.ts. O resto
+      # vai em cinco grupos divididos por tempo medido, não pelo --shard: na 1.54.0 a 4/4 levou 10 min
+      # contra 6,6 a 7,4 das outras, porque os testes lentos do site ficam no fim da lista.
       matrix:
         include:
           - { project: chromium, shard: 1/1, parte: catalogo }
-          - { project: chromium, shard: 1/4, parte: resto }
-          - { project: chromium, shard: 2/4, parte: resto }
-          - { project: chromium, shard: 3/4, parte: resto }
-          - { project: chromium, shard: 4/4, parte: resto }
+          - { project: chromium, shard: 1/1, parte: resto-1/5 }
+          - { project: chromium, shard: 1/1, parte: resto-2/5 }
+          - { project: chromium, shard: 1/1, parte: resto-3/5 }
+          - { project: chromium, shard: 1/1, parte: resto-4/5 }
+          - { project: chromium, shard: 1/1, parte: resto-5/5 }
           - { project: firefox, shard: 1/1, parte: resto }
           - { project: webkit, shard: 1/1, parte: resto }
     steps:

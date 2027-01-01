@@ -292,7 +292,10 @@
 .tileCaption h2,
 .tileCaption h3 {
   color: var(--ink-1);
-  font: 700 var(--card-sm-title-size, var(--text-base))/1.3 var(--font-heading);
+  font-weight: 700;
+  font-size: var(--card-sm-title-size, var(--text-base));
+  line-height: 1.3;
+  font-family: var(--font-heading);
   margin: 0 0 4px;
 }
 .tileCaption p {
@@ -1574,95 +1577,6 @@
   display: inline-block;
 }
 
-/* Temas: text pinned on the left, one slide per theme file stacking on the right. */
-.themeScroll {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: var(--space-10, 56px);
-  align-items: start;
-}
-.themeScrollText {
-  position: sticky;
-  top: 120px;
-  display: grid;
-  gap: 28px;
-}
-.themeList {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.themeList li {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  padding: 8px 0 8px 14px;
-  border-left: 2px solid var(--line);
-  color: var(--ink-3);
-  font: 600 var(--text-lg) / 1.3 var(--font-heading);
-  transition: color var(--motion-duration-fast, 160ms) ease, border-color var(--motion-duration-fast, 160ms) ease;
-}
-.themeList li span {
-  font: 500 var(--text-xs) / 1 var(--font-mono);
-  color: var(--ink-3);
-}
-.themeList .themeOn {
-  border-left-color: var(--primary);
-  color: var(--ink-1);
-}
-.themeStack {
-  display: grid;
-  gap: 32vh;
-  padding-bottom: 8vh;
-}
-.themeSlide {
-  position: sticky;
-  top: 112px;
-}
-.themeSlide[data-index="1"] { top: 130px; }
-.themeSlide[data-index="2"] { top: 148px; }
-.themeSlide[data-index="3"] { top: 166px; }
-.themeSlideInner {
-  will-change: transform;
-}
-.themeSlideScope {
-  display: grid;
-  gap: 20px;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: calc(var(--card-radius, var(--radius-lg)) + 8px);
-  background: var(--bg);
-  box-shadow: 0 24px 60px -32px rgb(0 0 0 / 0.35);
-}
-.themeSlideHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-}
-.themeSlideName {
-  color: var(--ink-1);
-  font: 800 clamp(28px, 3vw, 40px) / 1 var(--font-heading);
-  letter-spacing: -0.03em;
-}
-.themeSlideFile {
-  color: var(--ink-3);
-  font: 500 var(--text-xs) / 1 var(--font-mono);
-}
-.themeSlideBody {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 16px;
-  align-items: start;
-}
-.themeSlideStack {
-  display: grid;
-  gap: 14px;
-  margin-top: 16px;
-}
-
 /* Closing manifesto: a pinned scene; lines share one stage, the signature sits below them. */
 .manifestoScene {
   position: relative;
@@ -1815,37 +1729,9 @@
   gap: 8px;
 }
 
-@media (max-width: 960px) {
-  .themeScroll {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .themeScrollText {
-    position: static;
-  }
-  .themeList {
-    display: none;
-  }
-  .themeStack {
-    gap: 24vh;
-  }
-  .themeSlide { top: 72px; }
-  .themeSlide[data-index="1"] { top: 84px; }
-  .themeSlide[data-index="2"] { top: 96px; }
-  .themeSlide[data-index="3"] { top: 108px; }
-  .themeSlideScope {
-    padding: 18px;
-  }
-  .themeSlideBody {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  /* On the phone each slide must fit the screen; the file name in the slide head stays. */
-  .themeSlideBody > :last-child {
-    display: none;
-  }
-}
 
 /* Bandeira do seletor de idioma: borda fina para a faixa branca não sumir no fundo claro. */
-.flag { display: block; border-radius: 3px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); }
+.flag { display: block; border-radius: var(--radius-xs); box-shadow: 0 0 0 1px var(--line-soft); }
 
 /* Docs: o texto corre no Prose do refy, na largura da coluna. */
 .docProse section {
@@ -2093,8 +1979,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--card-radius, var(--radius-lg));
-  background: var(--surface-1, var(--surface));
-  box-shadow: var(--shadow-md, none);
+  background: var(--surface);
 }
 .liveTemplate {
   position: relative;

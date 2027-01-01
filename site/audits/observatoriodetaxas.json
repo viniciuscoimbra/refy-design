@@ -1,7 +1,7 @@
 {
   "package": "@refy-design/web",
-  "packageVersion": "1.54.0",
-  "sourceSha256": "ee820209999cb075a499a89f144e26bc28321ebac864afbb56c51d12e405260b",
+  "packageVersion": "1.55.0",
+  "sourceSha256": "a27bf96bc749b3ee35102ca220b16396f252c3c4ff559e3885404f63e99f3f80",
   "tool": "refy_audit",
   "methodVersion": "1",
   "target": {
@@ -16,7 +16,7 @@
     "share": 100
   },
   "grade": {
-    "score": 72.6,
+    "score": 72.7,
     "letter": "C",
     "coverage": {
       "measured": 2,
@@ -26,13 +26,13 @@
   "criteria": {
     "tokens": {
       "id": "tokens",
-      "conforming": 336,
+      "conforming": 337,
       "total": 646,
       "breakdown": {
-        "refy": 264,
+        "refy": 265,
         "alias": 12,
         "neutral": 60,
-        "ownVariable": 10,
+        "ownVariable": 9,
         "literal": 300
       },
       "examples": [
@@ -59,16 +59,12 @@
           "uses": 1
         },
         {
-          "name": "--card-radius",
-          "uses": 1
-        },
-        {
           "name": "--toast-radius",
           "uses": 1
         }
       ],
       "measured": true,
-      "score": 52,
+      "score": 52.2,
       "threshold": 90,
       "meets": false
     },
@@ -125,7 +121,7 @@
   "sources": {
     "html": {
       "url": "https://observatoriodetaxas.tec.br/",
-      "sha256": "01c3c98d76957e76b258b6f7149ac1ad0775515e3488e9f0a700208f921fcb95"
+      "sha256": "79d6e461cb163b9de47628bc259ab52a4b2ac336d171c9bb53fa4331b541a2e9"
     },
     "stylesheets": [
       {
@@ -161,11 +157,11 @@
     "skipped": 0,
     "omitted": []
   },
-  "reproduce": "npx -p @refy-design/web@1.54.0 refy audit https://observatoriodetaxas.tec.br/",
+  "reproduce": "npx -p @refy-design/web@1.55.0 refy audit https://observatoriodetaxas.tec.br/",
   "date": "2027-01-01",
   "measuredWith": {
     "package": "@refy-design/web",
-    "version": "1.54.0"
+    "version": "1.55.0"
   },
   "criteriaPage": "https://refy.design/docs/auditoria-de-conformidade"
 }

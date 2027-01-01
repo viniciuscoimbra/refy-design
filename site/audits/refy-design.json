@@ -1,7 +1,7 @@
 {
   "package": "@refy-design/web",
-  "packageVersion": "1.54.0",
-  "sourceSha256": "ee820209999cb075a499a89f144e26bc28321ebac864afbb56c51d12e405260b",
+  "packageVersion": "1.55.0",
+  "sourceSha256": "a27bf96bc749b3ee35102ca220b16396f252c3c4ff559e3885404f63e99f3f80",
   "tool": "refy_audit",
   "methodVersion": "1",
   "target": {
@@ -16,7 +16,7 @@
     "share": 100
   },
   "grade": {
-    "score": 96.2,
+    "score": 98.5,
     "letter": "A",
     "coverage": {
       "measured": 2,
@@ -26,28 +26,19 @@
   "criteria": {
     "tokens": {
       "id": "tokens",
-      "conforming": 239,
+      "conforming": 249,
       "total": 256,
       "breakdown": {
-        "refy": 220,
-        "alias": 14,
+        "refy": 244,
+        "alias": 0,
         "neutral": 5,
         "ownVariable": 4,
-        "literal": 13
+        "literal": 3
       },
       "examples": [
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: color: var(--chart-septenary)",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: background: color-mix(in srgb,var(--chart-septenary) 14%,var(--surface))",
         "https://refy.design/assets/localeChunks-DOLiULF1.css: box-shadow: 0 24px 60px -32px #00000059",
         "https://refy.design/assets/localeChunks-DOLiULF1.css: border-radius: 3px",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: box-shadow: 0 0 0 1px #0000001f",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: background: var(--chart-primary)",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: background: var(--chart-secondary)",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: background: var(--chart-tertiary)",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: background: var(--chart-quaternary)",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: background: var(--chart-quinary)",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: background: var(--chart-senary)",
-        "https://refy.design/assets/localeChunks-DOLiULF1.css: background: var(--chart-septenary)"
+        "https://refy.design/assets/localeChunks-DOLiULF1.css: box-shadow: 0 0 0 1px #0000001f"
       ],
       "ownVariables": [
         {
@@ -68,7 +59,7 @@
         }
       ],
       "measured": true,
-      "score": 93.4,
+      "score": 97.3,
       "threshold": 90,
       "meets": true
     },
@@ -125,7 +116,7 @@
   "sources": {
     "html": {
       "url": "https://refy.design/",
-      "sha256": "46ccf3751313a08e7bb51733ee220a481ecd9d09d3d49e8d90aa88a32dff51d5"
+      "sha256": "790cef86f6d60e32552c5c033758819fcd91607170d611a2c9c5b6c65f21c4a2"
     },
     "stylesheets": [
       {
@@ -145,11 +136,11 @@
     "skipped": 0,
     "omitted": []
   },
-  "reproduce": "npx -p @refy-design/web@1.54.0 refy audit https://refy.design/",
+  "reproduce": "npx -p @refy-design/web@1.55.0 refy audit https://refy.design/",
   "date": "2027-01-01",
   "measuredWith": {
     "package": "@refy-design/web",
-    "version": "1.54.0"
+    "version": "1.55.0"
   },
   "criteriaPage": "https://refy.design/docs/auditoria-de-conformidade"
 }

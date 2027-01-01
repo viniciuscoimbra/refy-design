@@ -13,6 +13,10 @@ const criterion = (id) => CRITERIA.criteria.find((c) => c.id === id);
 const foundations = JSON.parse(readFileSync(join(here, "../../src/tokens/foundations.tokens.json"), "utf8"));
 const REFY_TOKENS = new Set(["base", "light", "dark", "editorial"].flatMap((g) => Object.keys(foundations[g] ?? {}).filter((k) => !k.startsWith("$")).map((k) => "--" + k)));
 
+// Tokens que o refy publica no tokens.css além dos de fundação ($extensions > org.refy.css: gráfico,
+// sombra, elevação). Contam como token do refy no uso; o contrato continua medido pelos de fundação.
+const PUBLISHED_TOKENS = new Set(["base", "light", "dark", "editorial"].flatMap((g) => Object.keys(foundations[g]?.$extensions?.["org.refy.css"] ?? {}).filter((k) => k.startsWith("--"))));
+
 const round = (n) => Math.round(n * 10) / 10;
 const share = (ok, total) => (total ? round((ok / total) * 100) : null);
 export function gradeOf(score) {
@@ -66,7 +70,7 @@ const NEUTRAL_COLOR = new Set([...NEUTRAL].filter((v) => !["none", "0", "0px"].i
 class TokenCount {
   constructor() { this.definitions = new Map(); this.uses = []; this.fromPackage = false; }
   // Token do refy só vale se o CSS lido o define ou se a pasta depende do pacote, que traz o tema.
-  refy(name) { return REFY_TOKENS.has(name) && (this.fromPackage || this.definitions.has(name)); }
+  refy(name) { return (REFY_TOKENS.has(name) || PUBLISHED_TOKENS.has(name)) && (this.fromPackage || this.definitions.has(name)); }
   // `rules`: na pasta, a mesma regra (seletor, propriedade e valor) repetida em blocos <style> de
   // várias páginas conta uma vez.
   addCss(css, where, rules) {

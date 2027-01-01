@@ -4,6 +4,14 @@
 
 Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
+## [1.55.0] - 2027-01-01
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.
+
+### Corregido
+
+- `refy_audit`: un token de refy publicado en `tokens.css` fuera de los de fundación (los colores de datos `--chart-*`, `--shadow-1`, `--shadow-2`) pasa a contar como token de refy. Hasta la 1.54.0, el sitio que pintaba un gráfico con `var(--chart-primary)` perdía puntos de tokens, porque la auditoría veía el color con que se define el token. El contrato de tokens sigue medido solo por los tokens de fundación.
+
 ## [1.54.0] - 2027-01-01
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.

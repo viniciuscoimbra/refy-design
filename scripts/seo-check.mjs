@@ -147,6 +147,11 @@ for (const [file, href] of links) if (collectionRouteWithId(href, collectionIds)
 const trails = checkTrails(out);
 for (const problem of trails.problems) fail("trilha", problem);
 
+// O refy.design tira nota máxima na auditoria do próprio refy: tokens 100 e acessibilidade 100,
+// lidos do build como o refy_audit lê o site no ar (site-self-audit.mjs).
+const { selfAudit, belowMax } = await import("./site-self-audit.mjs");
+for (const problem of belowMax(await selfAudit(out))) fail("auditoria da home", problem);
+
 if (warnings.length) console.warn(`seo-check: ${warnings.length} aviso(s), sem reprovar\n${warnings.join("\n")}`);
 if (errors.length) {
   console.error(`seo-check: ${errors.length} problema(s)\n${errors.slice(0, 50).join("\n")}`);

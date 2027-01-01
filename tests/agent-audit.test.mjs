@@ -440,3 +440,18 @@ test("na pasta, folha minificada sem tokens do refy fica fora com motivo, e --in
   const all = await auditFolder(dir, ".", { includeGenerated: true });
   assert.equal(all.criteria.tokens.breakdown.literal, 1200);
 });
+
+// Token que o refy publica no tokens.css ($extensions > org.refy.css: gráfico e sombra) é token do
+// refy, não cor solta. O refy.design perdia 9 pontos de tokens por pintar gráfico com --chart-* (01/01/2027).
+test("token publicado pelo refy em $extensions conta como refy; variável própria com cor continua literal", async () => {
+  const published = ["base", "light", "dark"].flatMap((g) => Object.keys(foundations[g].$extensions?.["org.refy.css"] ?? {}));
+  assert.ok(published.includes("--chart-primary") && published.includes("--shadow-2"));
+  const css = CONTRACT + ":root{--chart-primary:oklch(0.54 0.21 262);--shadow-2:0 8px 24px rgba(14,14,16,.06);--minha-serie:#c00}" +
+    rules(18, "var(--ink-1)") + ".g{background:var(--chart-primary)}.s{box-shadow:var(--shadow-2)}.m{background:var(--minha-serie)}";
+  const t = (await auditSite(site({ css: [css] }))).criteria.tokens;
+  assert.equal(t.breakdown.literal, 1, `só --minha-serie é cor solta: ${t.examples.join(" | ")}`);
+  assert.equal(t.conforming, 20);
+  assert.equal(t.total, 21);
+  // O contrato continua medido só pelos tokens de fundação.
+  assert.equal((await auditSite(site({ css: [css] }))).contract.expected, refyNames.length);
+});
