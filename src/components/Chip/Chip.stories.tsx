@@ -295,6 +295,22 @@ export const GrupoSelecaoMultipla: Story = {
   render: () => <AmenitiesFilter />,
 };
 
+/** One line that scrolls sideways, for filters or categories on the same page: the row keeps room for the touch area and the focus ring. */
+export const GrupoRolagem: Story = {
+  name: "Group · scrolling row",
+  render: () => (
+    <div style={{ maxWidth: 320 }}>
+      <ChipGroup label="Category" hideLabel mode="single" defaultValue="all" scroll>
+        {["All", "Houses", "Apartments", "Land", "Commercial", "Rural", "Rentals"].map((label) => (
+          <Chip key={label} value={label === "All" ? "all" : label.toLowerCase()}>
+            {label}
+          </Chip>
+        ))}
+      </ChipGroup>
+    </div>
+  ),
+};
+
 /** A long group label wraps above the chips, with the same style as a field label. */
 export const GrupoRotuloLongo: Story = {
   name: "Group · long label",

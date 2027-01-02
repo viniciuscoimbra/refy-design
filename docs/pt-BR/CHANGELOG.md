@@ -4,6 +4,14 @@
 
 Todas as mudanças relevantes do Refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o Refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.61.0] - 2027-01-02
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.
+
+### Adicionado
+
+- `ChipGroup`: a prop nova `scroll` põe os chips numa linha só que rola de lado, para filtros ou categorias na mesma página. A fileira guarda espaço para a área de toque de 44px e para o anel de foco, então no celular não rola mais 7px para cima e para baixo sob o dedo, como uma fileira montada à mão com `overflow-x: auto`. As setas trazem o chip escolhido para a vista, e com mouse fica uma barra de rolagem fina. Sem `scroll`, nada muda.
+
 ## [1.60.0] - 2027-01-02
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.

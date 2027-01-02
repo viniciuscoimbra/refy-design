@@ -193,6 +193,8 @@ export interface ChipGroupProps {
   onChange?: (value: string | string[]) => void;
   /** Hides the label visually; it keeps naming the group. */
   hideLabel?: boolean;
+  /** Keeps the chips on one line that scrolls sideways, for a row of filters or categories on the same page. The row keeps room for the 44 px touch area and the focus ring, so it never scrolls up and down. To move between pages, use NavigationMenu. */
+  scroll?: boolean;
   className?: string;
   /** Chips with `value` (or plain text children). */
   children: ReactNode;
@@ -218,6 +220,7 @@ export function ChipGroup({
   defaultValue,
   onChange,
   hideLabel = false,
+  scroll = false,
   className,
   children,
 }: ChipGroupProps) {
@@ -290,6 +293,9 @@ export function ChipGroup({
     event.preventDefault();
     const target = chips[next];
     target.focus();
+    // In a row that scrolls, a chip already partly in view is not scrolled to by focus(): it stayed
+    // selected with most of it hidden.
+    if (scroll) target.scrollIntoView({ block: "nearest", inline: "nearest" });
     select(target.dataset.chipValue ?? "");
   }
 
@@ -305,7 +311,7 @@ export function ChipGroup({
         ref={setRoot}
         role={mode === "single" ? "radiogroup" : "group"}
         aria-labelledby={labelId}
-        className={styles.options}
+        className={cn(styles.options, scroll && styles.scroll)}
         onKeyDown={onKeyDown}
       >
         <ChipGroupContext.Provider

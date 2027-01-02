@@ -4,6 +4,14 @@
 
 All notable changes to Refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and Refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.61.0] - 2027-01-02
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
+
+### Added
+
+- `ChipGroup`: new `scroll` prop puts the chips on one line that scrolls sideways, for filters or categories on the same page. The row keeps room for the 44px touch area and the focus ring, so on a phone it no longer scrolls 7px up and down under a finger, as a row built by hand with `overflow-x: auto` does. Arrow keys bring the chosen chip into view, and with a mouse a thin scrollbar stays. Without `scroll` nothing changes.
+
 ## [1.60.0] - 2027-01-02
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.

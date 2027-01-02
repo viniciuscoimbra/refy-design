@@ -443,6 +443,7 @@ How to use:
 - When only one chip of the row can be on, put the row in `ChipGroup` with `mode="single"` and a `label`: the group gives the arrow keys and one Tab stop.
 - For a row of independent filters with a name, use `ChipGroup` with `mode="multiple"`. Give each chip a `value`.
 - Loose chips that wrap, outside a `ChipGroup`, need at least 14 px between lines (`row-gap`): on a phone each chip answers in 44 px, and a smaller gap hands part of one chip's taps to the one below. `ChipGroup` already gives that gap.
+- For a row of filters or categories on the same page that scrolls sideways, use `ChipGroup` with `scroll`: the row keeps room for the 44 px touch area and the focus ring. A row built by hand with `overflow-x: auto` scrolls 7 px up and down under a finger. Chips do not move between pages: for that, use NavigationMenu.
 
 Choose something else:
 

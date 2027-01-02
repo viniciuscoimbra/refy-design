@@ -198,6 +198,22 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+/* One line that scrolls sideways. The padding holds the focus ring (2 px at 3 px) on every side and,
+   with a finger, the 44 px touch area: past the padding they counted toward the scroll size and the
+   row scrolled up and down 7 px under the finger (2027-01-02). The row keeps its real height, so a
+   parent that clips or scrolls does not inherit the overflow. With a mouse the thin scrollbar stays:
+   without it the hidden chips were reachable only with Shift and the wheel. */
+.scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding: 5px;
+  scroll-padding-inline: 6px;
+}
+.scroll > * {
+  flex-shrink: 0;
+}
 .hiddenLabel {
   position: absolute;
   width: 1px;
@@ -219,6 +235,13 @@
      row taking the other's taps. */
   .options {
     row-gap: max(var(--space-2), 14px);
+  }
+  .scroll {
+    padding-block: max(5px, calc((44px - var(--chip-height, 30px)) / 2));
+    scrollbar-width: none;
+  }
+  .scroll::-webkit-scrollbar {
+    display: none;
   }
   .chip::after {
     content: "";
