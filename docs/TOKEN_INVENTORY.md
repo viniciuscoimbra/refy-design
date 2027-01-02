@@ -417,6 +417,7 @@ Gerado por `node scripts/check-tokens.mjs --inventory`. Origem e finalidade CSS 
 | --hero-title-size | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | Hero/Hero.module.css |
 | --hero-title-tracking | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | Hero/Hero.module.css |
 | --hero-title-weight | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | Hero/Hero.module.css |
+| --hero-top-gap | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | Hero/Hero.module.css |
 | --icon-button-floating-background | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | IconButton/IconButton.module.css |
 | --icon-button-floating-background-hover | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | IconButton/IconButton.module.css |
 | --icon-button-floating-blur | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | IconButton/IconButton.module.css |
@@ -636,6 +637,16 @@ Gerado por `node scripts/check-tokens.mjs --inventory`. Origem e finalidade CSS 
 | --page-margin-phone | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | StickyFooter/StickyFooter.module.css |
 | --pagination-size | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | Pagination/Pagination.module.css |
 | --phone-input-height | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PhoneInput/PhoneInput.module.css |
+| --plan-card-name-size | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-name-tracking | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-name-weight | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-padding-block-start | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-price-font | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-price-note-color | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-price-note-font | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-price-size | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-price-tracking | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
+| --plan-card-price-weight | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
 | --plan-card-tag-inset-inline | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | PlanCard/PlanCard.module.css |
 | --popover-radius | opcional, fallback no consumidor | fallback opcional | fallback opcional | fallback opcional | Popover/Popover.module.css |
 | --presence-color | obrigatório ou local | local | local | local | PresenceAvatars/PresenceAvatars.module.css |

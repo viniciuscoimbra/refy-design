@@ -237,6 +237,46 @@
   ],
   "tokens": [
     {
+      "name": "--plan-card-name-size",
+      "fallback": "var(--text-h5)"
+    },
+    {
+      "name": "--plan-card-name-tracking",
+      "fallback": "-0.015em"
+    },
+    {
+      "name": "--plan-card-name-weight",
+      "fallback": "var(--weight-semi)"
+    },
+    {
+      "name": "--plan-card-padding-block-start",
+      "fallback": "var(--space-5)"
+    },
+    {
+      "name": "--plan-card-price-font",
+      "fallback": "var(--font-headline)"
+    },
+    {
+      "name": "--plan-card-price-note-color",
+      "fallback": "var(--primary-ink)"
+    },
+    {
+      "name": "--plan-card-price-note-font",
+      "fallback": "var(--interface-detail-font, var(--font-mono))"
+    },
+    {
+      "name": "--plan-card-price-size",
+      "fallback": "var(--text-h3)"
+    },
+    {
+      "name": "--plan-card-price-tracking",
+      "fallback": "-0.025em"
+    },
+    {
+      "name": "--plan-card-price-weight",
+      "fallback": "var(--weight-semi)"
+    },
+    {
       "name": "--plan-card-tag-inset-inline",
       "fallback": "var(--space-5) auto"
     }

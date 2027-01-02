@@ -1385,6 +1385,7 @@
   --hero-title-size: initial;
   --hero-title-tracking: initial;
   --hero-title-weight: initial;
+  --hero-top-gap: initial;
   --icon-button-floating-background: initial;
   --icon-button-floating-background-hover: initial;
   --icon-button-floating-blur: initial;
@@ -1535,6 +1536,16 @@
   --page-margin-phone: initial;
   --pagination-size: initial;
   --phone-input-height: initial;
+  --plan-card-name-size: initial;
+  --plan-card-name-tracking: initial;
+  --plan-card-name-weight: initial;
+  --plan-card-padding-block-start: initial;
+  --plan-card-price-font: initial;
+  --plan-card-price-note-color: initial;
+  --plan-card-price-note-font: initial;
+  --plan-card-price-size: initial;
+  --plan-card-price-tracking: initial;
+  --plan-card-price-weight: initial;
   --plan-card-tag-inset-inline: initial;
   --popover-radius: initial;
   --presence-cursor-z: initial;

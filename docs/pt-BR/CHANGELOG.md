@@ -4,6 +4,15 @@
 
 Todas as mudanças relevantes do Refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o Refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.59.0] - 2027-01-02
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.
+
+### Corrigido
+
+- `Hero`: a linha de `top` passa a ter 12px abaixo dela (`--hero-top-gap`). Num tema sem `--hero-title-margin`, ela ficava 4px acima do título e encostava num título grande. Um tema que já afasta o título com `--hero-title-margin` ganha os 12px somados a esse espaço: declare `--hero-top-gap: 0` para manter o espaço antigo, como fazem os temas incluídos que afastam o título (Cobalt, Fluido, Terracotta e o tema do site do Refy).
+- `PlanCard`: ganchos novos para o nome (`--plan-card-name-size`, `--plan-card-name-weight`, `--plan-card-name-tracking`), o preço (`--plan-card-price-font`, `--plan-card-price-size`, `--plan-card-price-weight`, `--plan-card-price-tracking`), a nota do preço (`--plan-card-price-note-font`, `--plan-card-price-note-color`) e o espaço de cima do cartão (`--plan-card-padding-block-start`, que a capa acompanha). Um tema com fonte condensada não precisa mais de seletor em classe interna, e um nome grande mantém distância da etiqueta. Sem os ganchos, nada muda.
+
 ## [1.58.0] - 2027-01-01
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.

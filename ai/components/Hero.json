@@ -266,6 +266,10 @@
     {
       "name": "--hero-title-weight",
       "fallback": "800"
+    },
+    {
+      "name": "--hero-top-gap",
+      "fallback": "var(--space-3, 12px)"
     }
   ],
   "maturity": {

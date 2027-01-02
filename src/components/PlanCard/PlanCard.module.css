@@ -6,6 +6,9 @@
   border: var(--surface-border-width, 1px) solid var(--border);
   border-radius: var(--radius-lg-token);
   padding: var(--space-5) var(--space-5) var(--space-6);
+  /* A etiqueta entra 10px no cartão. Nome grande encosta nela; o gancho vale para todos os cartões,
+     para os nomes da grade continuarem na mesma linha. */
+  padding-block-start: var(--plan-card-padding-block-start, var(--space-5));
   transition: box-shadow var(--duration-fast) var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -26,7 +29,7 @@
 
 /* Capa: encosta nas bordas do cartão, por cima do padding. */
 .media {
-  margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-4);
+  margin: calc(var(--plan-card-padding-block-start, var(--space-5)) * -1) calc(var(--space-5) * -1) var(--space-4);
   border-radius: var(--radius-lg-token) var(--radius-lg-token) 0 0;
   overflow: hidden;
 }
@@ -65,9 +68,9 @@
 .name {
   font-family: var(--font-headline);
   word-spacing: var(--word-spacing-heading, normal);
-  font-size: var(--text-h5);
-  font-weight: var(--weight-semi);
-  letter-spacing: -0.015em;
+  font-size: var(--plan-card-name-size, var(--text-h5));
+  font-weight: var(--plan-card-name-weight, var(--weight-semi));
+  letter-spacing: var(--plan-card-name-tracking, -0.015em);
   color: var(--ink-1);
   margin: 0 0 var(--space-3);
 }
@@ -84,11 +87,13 @@
   margin-bottom: var(--space-1);
 }
 .price {
-  font-family: var(--font-headline);
+  /* Fonte condensada com peso que ela não tem sai em negrito sintético e espremida: o tema troca
+     fonte, peso e espaçamento do preço sem seletor na classe interna. */
+  font-family: var(--plan-card-price-font, var(--font-headline));
   word-spacing: var(--word-spacing-heading, normal);
-  font-size: var(--text-h3);
-  font-weight: var(--weight-semi);
-  letter-spacing: -0.025em;
+  font-size: var(--plan-card-price-size, var(--text-h3));
+  font-weight: var(--plan-card-price-weight, var(--weight-semi));
+  letter-spacing: var(--plan-card-price-tracking, -0.025em);
   color: var(--ink-1);
   font-variant-numeric: tabular-nums;
 }
@@ -97,9 +102,9 @@
   color: var(--ink-3);
 }
 .priceNote {
-  font-family: var(--interface-detail-font, var(--font-mono));
+  font-family: var(--plan-card-price-note-font, var(--interface-detail-font, var(--font-mono)));
   font-size: var(--text-2xs);
-  color: var(--primary-ink);
+  color: var(--plan-card-price-note-color, var(--primary-ink));
   margin-bottom: var(--space-4);
   min-height: 16px;
 }

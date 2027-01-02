@@ -29,6 +29,9 @@
 .top {
   grid-area: top;
   justify-self: var(--hero-align, center);
+  /* Sem gancho de título no tema, o título tem 4px em cima e o sobretítulo encostava na letra de um
+     título grande. Os temas incluídos que já afastam o título põem 0 aqui. */
+  margin-bottom: var(--hero-top-gap, var(--space-3, 12px));
 }
 .title {
   grid-area: title;

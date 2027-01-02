@@ -93,12 +93,28 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - if: env.PULAR != '1'
         run: npm ci --no-audit --no-fund
-      - name: Pacote
+      # O web vai ao npm logo depois do pack dele: o site da versão espera o npm servir a web, e na
+      # 1.57.0 mobile, A2UI, mcpb e o Release no GitHub somavam 2,5 min antes dela.
+      - name: Pacote web
         if: env.PULAR != '1'
         run: |
           VERSION="${TAG#v}"
           test "$(node -p "require('./package.json').version")" = "$VERSION"
           npm pack
+      - name: npm web
+        if: env.PULAR != '1'
+        run: |
+          VERSION="${TAG#v}"
+          # Trusted Publishing exige npm 11.5.1 ou mais novo; o Node 22 traz o 10.
+          if npm view "@refy-design/web@$VERSION" version >/dev/null 2>&1; then
+            echo "@refy-design/web@$VERSION já está no npm."
+          else
+            npx -y npm@11.6.2 publish "refy-design-web-$VERSION.tgz" --access public --provenance --loglevel verbose
+          fi
+      - name: Pacote
+        if: env.PULAR != '1'
+        run: |
+          VERSION="${TAG#v}"
           # O pacote mobile sai do mesmo commit, com a versão do próprio package.json.
           (cd packages/native && npm ci --no-audit --no-fund && npm pack --pack-destination ../..)
           # O catálogo A2UI também, com a versão do próprio package.json.
@@ -119,13 +135,7 @@ jobs:
       - name: npm
         if: env.PULAR != '1'
         run: |
-          VERSION="${TAG#v}"
           # Trusted Publishing exige npm 11.5.1 ou mais novo; o Node 22 traz o 10.
-          if npm view "@refy-design/web@$VERSION" version >/dev/null 2>&1; then
-            echo "@refy-design/web@$VERSION já está no npm."
-          else
-            npx -y npm@11.6.2 publish "refy-design-web-$VERSION.tgz" --access public --provenance --loglevel verbose
-          fi
           # O pacote mobile sai com a versão dele, pelo mesmo Trusted Publisher (ligado em 18/11/2026).
           MOBILE=$(node -p "require('./packages/native/package.json').version")
           if npm view "@refy-design/mobile@$MOBILE" version >/dev/null 2>&1; then

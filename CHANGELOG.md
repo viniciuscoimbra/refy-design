@@ -4,6 +4,15 @@
 
 All notable changes to Refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and Refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.59.0] - 2027-01-02
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
+
+### Fixed
+
+- `Hero`: the `top` line now has 12px below it (`--hero-top-gap`). In a theme without `--hero-title-margin` it sat 4px above the title and touched a large one. A theme that already spaces the title with `--hero-title-margin` gets the 12px on top of that space: declare `--hero-top-gap: 0` to keep the old spacing, as the included themes that space the title (Cobalt, Fluido, Terracotta and the Refy site theme) do.
+- `PlanCard`: new hooks for the name (`--plan-card-name-size`, `--plan-card-name-weight`, `--plan-card-name-tracking`), the price (`--plan-card-price-font`, `--plan-card-price-size`, `--plan-card-price-weight`, `--plan-card-price-tracking`), the price note (`--plan-card-price-note-font`, `--plan-card-price-note-color`) and the card's top padding (`--plan-card-padding-block-start`, which the cover follows). A theme with a condensed font no longer needs a selector on internal classes, and a large name keeps its distance from the tag. Without the hooks nothing changes.
+
 ## [1.58.0] - 2027-01-01
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
