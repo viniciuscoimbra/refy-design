@@ -60,7 +60,7 @@ const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", ...CORS, ...headers } });
 
 const GET_TEXT =
-  "Servidor MCP do refy. Adicione este endereço como conector personalizado no Claude, no ChatGPT ou no Gemini: https://refy.design/para-ias/mcp\n";
+  "Servidor MCP do Refy. Adicione este endereço como conector personalizado no Claude, no ChatGPT ou no Gemini: https://refy.design/para-ias/mcp\n";
 
 /** Atende um pedido HTTP no caminho do MCP. */
 export async function handleMcpRequest(request, mode = REMOTE) {

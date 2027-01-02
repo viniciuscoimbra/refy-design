@@ -8,7 +8,7 @@ npm install
 python3 -m venv .venv && .venv/bin/pip install fonttools brotli && .venv/bin/python fonts.py
 npx expo start --port 8090
 # uma foto por tema, modo e estado: {refy,terracota}-{claro,escuro}-{form,preenchido,marcada}.png
-for t in refy terracota; do for m in claro escuro; do for e in form preenchido marcada; do
+for t in Refy terracota; do for m in claro escuro; do for e in form preenchido marcada; do
   ./sim-open.sh "tema=$t&modo=$m&estado=$e" ../proof/out/nativo/$t-$m-$e.png
 done; done; done
 node ../proof/lado-a-lado.mjs   # web em 390 px e iPhone, lado a lado: 12 pares

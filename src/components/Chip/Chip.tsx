@@ -104,7 +104,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
       role={selectionMode === "radio" ? "radio" : undefined}
       aria-checked={selectionMode === "radio" ? selected : undefined}
       // Chip removível é ação, não alternância: com aria-pressed o leitor de tela dizia "não pressionado" num
-      // botão que remove, e quem usava o refy tinha de apagar o atributo à mão (aria-pressed={undefined}).
+      // botão que remove, e quem usava o Refy tinha de apagar o atributo à mão (aria-pressed={undefined}).
       aria-pressed={selectionMode === "toggle" && !removable ? selected : undefined}
       onClick={(event) => {
         onClick?.(event);

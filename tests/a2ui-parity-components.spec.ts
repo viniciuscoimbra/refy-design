@@ -148,7 +148,7 @@ test("AudioPlayer: total antes de carregar, tocar vira pausar e o salto de 15 s 
 // interação: LinkCard
 test("LinkCard: o cartão inteiro é um link que avisa da nova aba", async ({ page }) => {
   await story(page, "components-molecules-linkcard--horizontal");
-  const link = page.getByRole("link", { name: /Getting started with refy.*\(opens in a new tab\)/ });
+  const link = page.getByRole("link", { name: /Getting started with Refy.*\(opens in a new tab\)/ });
   await expect(link).toHaveAttribute("href", "https://refy.design/docs");
   await expect(link).toHaveAttribute("target", "_blank");
   await expect(link).toHaveAttribute("rel", /noopener/);

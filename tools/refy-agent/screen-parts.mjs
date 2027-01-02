@@ -109,7 +109,7 @@ export const PARTS_APP_MIME = "text/html;profile=mcp-app";
 // formulário...). Sem rede, sem fonte externa: tudo vem do resultado da ferramenta.
 export const PARTS_APP_HTML = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>refy</title>
+<title>Refy</title>
 <style>
 :root{color-scheme:light dark;--bg:var(--color-background-primary,light-dark(#fff,#171717));--fg:var(--color-text-primary,light-dark(#1d1d1f,#f2f2f2));--muted:var(--color-text-secondary,light-dark(#6b6b70,#a1a1a6));--line:var(--color-border-primary,light-dark(#e2e2e6,#333));--ink:light-dark(#d9d9df,#3a3a3e);--soft:light-dark(#f3f3f6,#222224);--accent:light-dark(#3355ff,#8aa0ff)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 var(--font-sans,system-ui,-apple-system,"Segoe UI",sans-serif)}

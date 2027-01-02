@@ -1,10 +1,10 @@
 {
   "id": "VideoCall",
-  "description": "Video call screen, as in telehealth and meeting apps: the other person large and your own image small in the corner, name and muted icon on each tile, initials when the camera is off, controlled mic and camera buttons with their state, a leave button in danger color, the waiting area and a reconnecting notice that is read aloud. It plays a MediaStream or a ready video node; refy does not transmit video. No chat.",
+  "description": "Video call screen, as in telehealth and meeting apps: the other person large and your own image small in the corner, name and muted icon on each tile, initials when the camera is off, controlled mic and camera buttons with their state, a leave button in danger color, the waiting area and a reconnecting notice that is read aloud. It plays a MediaStream or a ready video node; Refy does not transmit video. No chat.",
   "usage": {
     "howToUse": [
       "Use it for the screen of a video call, as in telehealth and meeting apps. Pass `participants` (`id`, `name`, `muted`, `cameraOff`, `isSelf`) and `state`: `preview`, `waiting`, `inCall` (default), `reconnecting` or `ended`.",
-      "refy does not transmit video. On the web each person brings a `MediaStream` in `stream`, which plays in a `<video playsInline autoPlay>` muted for `isSelf`, or a ready node in `video`. On mobile only `video` exists, e.g. the view of your call SDK.",
+      "Refy does not transmit video. On the web each person brings a `MediaStream` in `stream`, which plays in a `<video playsInline autoPlay>` muted for `isSelf`, or a ready node in `video`. On mobile only `video` exists, e.g. the view of your call SDK.",
       "Mic and camera are controlled by the app: pass `micOn` and `cameraOn`. `onToggleMic` and `onToggleCamera` receive the new value. The buttons keep a fixed name and show their state with `aria-pressed` and a crossed-out icon.",
       "`onLeave` is required. The Leave button is red and does not show in `preview` and `ended`. Switch camera and Settings show only when `onSwitchCamera` and `onSettings` are given.",
       "In a one-to-one call the other person is large and your own image is small in the corner, mirrored. In a group everyone shares the grid. Each tile shows the name and, when muted, an icon read as \"Microphone off\". With the camera off it shows the Avatar with the initials and keeps the `<video>` mounted, because the audio comes through it.",

@@ -32,7 +32,7 @@ export function BottomNav({ items, value, defaultValue, onSelect, action, label 
   const inactive = t.pick<string>("--bottom-nav-item-color", "--ink-2");
   const active = t.pick<string>("--bottom-nav-item-active-color", "--primary-ink", "--primary");
   const indicator = t.pick<string>("--bottom-nav-indicator", "--primary-container");
-  // O ícone ativo fica sobre o indicador: usa a cor do texto sobre ele, não --primary-ink (1,25:1 no refy claro).
+  // O ícone ativo fica sobre o indicador: usa a cor do texto sobre ele, não --primary-ink (1,25:1 no Refy claro).
   const indicatorInk = t.pick<string>("--bottom-nav-indicator-ink", "--on-primary-container");
   const badgeColor = t.pick<string>("--bottom-nav-badge", "--critical");
   const badgeInk = t.pick<string>("--bottom-nav-badge-ink", "--on-critical");

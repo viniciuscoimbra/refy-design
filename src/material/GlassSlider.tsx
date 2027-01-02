@@ -2,7 +2,7 @@
 // Trilho e lente de vidro do Slider no material vidro: em repouso uma pílula branca, segurado
 // abre numa lente larga que dobra o trilho e estica com a velocidade. Forma, molas e desenho são
 // os do RangeSlider do Liquid Glass UI (controls/RangeSlider.tsx, MIT, Bilal Abdullah Gürşen,
-// commit 476bd84). Valor, teclado e ARIA continuam no Slider do refy.
+// commit 476bd84). Valor, teclado e ARIA continuam no Slider do Refy.
 import { useEffect, useRef } from "react";
 import { drawTrack } from "./liquidGlass/controls/glass/draw";
 import { PRESS, pressedLens, saturate, sliderOptics, stepSpring } from "./liquidGlass/controls/glass/physics";

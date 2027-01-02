@@ -1,24 +1,24 @@
-# Contributing to refy
+# Contributing to Refy
 
 [Português](docs/pt-BR/CONTRIBUTING.md) · [Español](docs/es/CONTRIBUTING.md)
 
-refy is a React library under Apache 2.0, maintained by Vinícius Coimbra. The license allows derivative work; it does not license trademarks, fonts or third-party assets. See [TRADEMARKS.md](TRADEMARKS.md).
+Refy is a React library under Apache 2.0, maintained by Vinícius Coimbra. The license allows derivative work; it does not license trademarks, fonts or third-party assets. See [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Before you propose
 
 Ask these three questions in order. The first yes tells you where the change lives.
 
-1. **Does the theme solve it?** If the component already reads a token or a variant that gets you the look you want, the change belongs in your project's theme file. refy does not change.
-2. **Is it a composition of your product?** A screen or piece built from refy components stays in your project, even if it repeats across screens.
+1. **Does the theme solve it?** If the component already reads a token or a variant that gets you the look you want, the change belongs in your project's theme file. Refy does not change.
+2. **Is it a composition of your product?** A screen or piece built from Refy components stays in your project, even if it repeats across screens.
 3. **Is a prop or token missing?** Then it is a contribution: the component cannot do it, and the capability serves any product. Point to the line of the component that blocks it.
 
-If the answer was the third, open a **Missing in refy** issue with the screen that needs it and what the component does not allow. Build the piece in your project, in `refy-extensions/<Name>/`, with the patch and a `contribution.json`. Then run:
+If the answer was the third, open a **Missing in Refy** issue with the screen that needs it and what the component does not allow. Build the piece in your project, in `refy-extensions/<Name>/`, with the patch and a `contribution.json`. Then run:
 
 ```bash
 npx -p @refy-design/web refy contribute <Name>
 ```
 
-The command tests the piece in a copy of refy and writes the pull request. The full walkthrough is at [refy.design/en/contributing](https://refy.design/en/contributing).
+The command tests the piece in a copy of Refy and writes the pull request. The full walkthrough is at [refy.design/en/contributing](https://refy.design/en/contributing).
 
 ## Propose and implement
 
@@ -28,7 +28,7 @@ The command tests the piece in a copy of refy and writes the pull request. The f
 4. Run the applicable tests and fill in the evidence per requirement or task. Record changes to API, tokens, defaults and behavior with a before and after and a migration.
 5. Sync the implemented specs and close the gate only when the acceptance criteria are met.
 
-refy follows [Semantic Versioning](https://semver.org/): a change that breaks an export, prop, token or default only lands in a major version, with a before and after and a migration. Do not copy private data or code to show compatibility; use synthetic fixtures.
+Refy follows [Semantic Versioning](https://semver.org/): a change that breaks an export, prop, token or default only lands in a major version, with a before and after and a migration. Do not copy private data or code to show compatibility; use synthetic fixtures.
 
 ## The path of your pull request
 

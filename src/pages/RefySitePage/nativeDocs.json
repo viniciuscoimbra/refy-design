@@ -6557,7 +6557,7 @@
       "disabled"
     ],
     "valuesDiffer": [],
-    "example": "<LinkCard href=\"https://refy.design/docs\" title=\"Primeiros passos com o refy\" description=\"Instale o pacote, envolva o app no provider e troque o visual inteiro com um arquivo de tema.\" image={demo(\"capa-neon.webp\")} />",
+    "example": "<LinkCard href=\"https://refy.design/docs\" title=\"Primeiros passos com o Refy\" description=\"Instale o pacote, envolva o app no provider e troque o visual inteiro com um arquivo de tema.\" image={demo(\"capa-neon.webp\")} />",
     "section": "LinkCard"
   },
   "LogViewer": {

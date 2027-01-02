@@ -9,7 +9,7 @@ import { GlassPopupAnchor, GlassPopupSurface, useGlassPopup } from "./liquidGlas
 import type { GlassPopup, GlassPopupOpening } from "./liquidGlass/glass-popup";
 import type { GlassLensProps } from "./liquidGlass/glass-lens";
 
-// O painel do refy tem fundo, borda e sombra de tema; com o vidro desenhando, eles saem.
+// O painel do Refy tem fundo, borda e sombra de tema; com o vidro desenhando, eles saem.
 const REFY_POPUP_CSS = "[data-glass-popup]:not([data-glass-off]){background:transparent!important;border-color:transparent!important;box-shadow:none!important}";
 
 // A tela do vidro passa alguns px da borda do anfitrião (sombra e aro). Com o campo ou o botão de

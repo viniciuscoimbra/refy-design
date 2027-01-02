@@ -15,14 +15,14 @@ const locales = {
   "pt-BR": {
     dict: text.pt,
     languages: "[English](../../CHANGELOG.md) · [Español](../es/CHANGELOG.md)",
-    intro: "Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.",
+    intro: "Todas as mudanças relevantes do Refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o Refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.",
     unreleased: "Não publicado",
     kinds: { Added: "Adicionado", Changed: "Alterado", Deprecated: "Obsoleto", Removed: "Removido", Fixed: "Corrigido", Security: "Segurança" },
   },
   es: {
     dict: text.es,
     languages: "[English](../../CHANGELOG.md) · [Português](../pt-BR/CHANGELOG.md)",
-    intro: "Todos los cambios relevantes de refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.",
+    intro: "Todos los cambios relevantes de Refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y Refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.",
     unreleased: "No publicado",
     kinds: { Added: "Añadido", Changed: "Cambiado", Deprecated: "Obsoleto", Removed: "Eliminado", Fixed: "Corregido", Security: "Seguridad" },
   },

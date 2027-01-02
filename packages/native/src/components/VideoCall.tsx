@@ -11,7 +11,7 @@ import { Avatar } from "./Avatar";
 export type { VideoCallParticipantBase, VideoCallState };
 /**
  * No celular a pessoa vem só com `video` (o nó do SDK da chamada, ex.: RTCView); não existe `stream`.
- * O refy não transmite vídeo.
+ * O Refy não transmite vídeo.
  */
 export interface VideoCallProps extends VideoCallCoreProps<VideoCallParticipantBase>, Omit<ViewProps, "children"> {}
 

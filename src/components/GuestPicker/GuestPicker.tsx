@@ -33,7 +33,7 @@ function usePlural() {
 
 /**
  * GuestPicker: botão com o resumo ("2 adultos, 1 criança, 1 pet") que abre um Popover com uma linha
- * por categoria, cada uma com nome, descrição curta e o NumberInput do refy. Limites por linha,
+ * por categoria, cada uma com nome, descrição curta e o NumberInput do Refy. Limites por linha,
  * máximo total e "criança, bebê e pet vão com um adulto"; o plural segue o idioma da página.
  */
 export const GuestPicker = forwardRef<HTMLDivElement, GuestPickerProps>(function GuestPicker(props, ref) {

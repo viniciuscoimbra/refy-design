@@ -77,7 +77,7 @@
           "name": "padding",
           "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | undefined",
           "required": false,
-          "description": "Inner spacing on the size scale used across the refy: \"none\", \"sm\", \"md\" (default) or \"lg\"."
+          "description": "Inner spacing on the size scale used across the Refy: \"none\", \"sm\", \"md\" (default) or \"lg\"."
         },
         {
           "name": "className",

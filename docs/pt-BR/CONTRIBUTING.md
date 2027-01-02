@@ -1,4 +1,4 @@
-# Contribuir com o refy
+# Contribuir com o Refy
 
 [English](../../CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md)
 
@@ -10,13 +10,13 @@ permite derivação; não licencia automaticamente marcas, fontes ou assets de t
 Faça as três perguntas nesta ordem. A primeira resposta sim diz onde a mudança mora.
 
 1. **O tema resolve?** Se o componente já lê um token ou uma variante que chega no
-   visual que você quer, a mudança é no arquivo de tema do seu projeto. O refy não muda.
-2. **É composição do seu produto?** Tela ou peça montada com componentes do refy fica
+   visual que você quer, a mudança é no arquivo de tema do seu projeto. O Refy não muda.
+2. **É composição do seu produto?** Tela ou peça montada com componentes do Refy fica
    no seu projeto, mesmo que se repita em várias telas.
 3. **Falta prop ou token?** Aí é contribuição: o componente não tem como fazer isso, e a
    capacidade serve pra qualquer produto. Mostre a linha do componente que impede.
 
-Se a resposta foi a terceira, abra uma issue **Missing in refy** com a tela que precisa e o
+Se a resposta foi a terceira, abra uma issue **Missing in Refy** com a tela que precisa e o
 que o componente não deixa fazer. Faça a peça no seu projeto, em
 `refy-extensions/<Nome>/`, com o patch e um `contribution.json`. Depois rode:
 
@@ -24,7 +24,7 @@ que o componente não deixa fazer. Faça a peça no seu projeto, em
 npx -p @refy-design/web refy contribute <Nome>
 ```
 
-O comando testa a peça numa cópia do refy e escreve o PR. O passo a passo completo está
+O comando testa a peça numa cópia do Refy e escreve o PR. O passo a passo completo está
 em [refy.design/contribuir](https://refy.design/contribuir).
 
 ## Propor e implementar
@@ -40,7 +40,7 @@ em [refy.design/contribuir](https://refy.design/contribuir).
    alterações de API, tokens, defaults e comportamento com um antes e depois e a migração.
 5. Sincronize specs implementadas e conclua o gate somente com os aceites atendidos.
 
-O refy segue [versionamento semântico](https://semver.org/lang/pt-BR/): mudança que
+O Refy segue [versionamento semântico](https://semver.org/lang/pt-BR/): mudança que
 quebra export, prop, token ou default só entra em versão major, com antes e depois e migração.
 Não copie dados ou código privado para demonstrar compatibilidade; use fixtures sintéticas.
 

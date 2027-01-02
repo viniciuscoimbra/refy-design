@@ -389,7 +389,7 @@ const TOOLS = [
     name: "refy_search",
     title: "Search components by need",
     description:
-      "Finds the refy component families that fit a screen need written in plain English, Portuguese or Spanish (\"confirm before deleting\", \"searchable dropdown\"). Returns ranked families, each with the reason it matched, how to use it, when to pick another family and the import line. Use it first, when you know what the screen needs but not which component does it. If you already know the family name, call refy_component instead; to browse whole groups of components, call refy_collections. Read-only and deterministic: it searches the catalog bundled with the server and returns an empty list, not an error, when nothing matches.",
+      "Finds the Refy component families that fit a screen need written in plain English, Portuguese or Spanish (\"confirm before deleting\", \"searchable dropdown\"). Returns ranked families, each with the reason it matched, how to use it, when to pick another family and the import line. Use it first, when you know what the screen needs but not which component does it. If you already know the family name, call refy_component instead; to browse whole groups of components, call refy_collections. Read-only and deterministic: it searches the catalog bundled with the server and returns an empty list, not an error, when nothing matches.",
     inputSchema: {
       type: "object",
       properties: {
@@ -412,7 +412,7 @@ const TOOLS = [
     name: "refy_component",
     title: "Read a component's API",
     description:
-      "Returns the real API of one refy component family or documented member (e.g. Button, CardHeader, D3Chart): props with types and which are required, the fields or accepted values of each type the props name (types), code examples, usage guidance, alternatives, keyboard behavior, maturity, AI test results when the family was measured (aiTests) and React Native support. Call it after refy_search picks a family and before writing code, so props come from the API and not from memory. To find a family by need, use refy_search; to check code you already wrote, use refy_validate. Read-only. An unknown name returns an error with the closest family names; a member shared by several families asks for the family name.",
+      "Returns the real API of one Refy component family or documented member (e.g. Button, CardHeader, D3Chart): props with types and which are required, the fields or accepted values of each type the props name (types), code examples, usage guidance, alternatives, keyboard behavior, maturity, AI test results when the family was measured (aiTests) and React Native support. Call it after refy_search picks a family and before writing code, so props come from the API and not from memory. To find a family by need, use refy_search; to check code you already wrote, use refy_validate. Read-only. An unknown name returns an error with the closest family names; a member shared by several families asks for the family name.",
     inputSchema: {
       type: "object",
       properties: {
@@ -433,7 +433,7 @@ const TOOLS = [
     name: "refy_collections",
     title: "List component collections",
     description:
-      "Lists the collections of the refy catalog (core plus specialized ones such as media, geolocation, conversation and analytics) with the id, label, description and the families that belong to each. Use it to see what the library covers or to get a collection id for the collection filter of refy_search. To find a component for a specific need, use refy_search instead; for one family's props, use refy_component. Read-only. With no query it returns every collection; a query that matches nothing returns an empty list.",
+      "Lists the collections of the Refy catalog (core plus specialized ones such as media, geolocation, conversation and analytics) with the id, label, description and the families that belong to each. Use it to see what the library covers or to get a collection id for the collection filter of refy_search. To find a component for a specific need, use refy_search instead; for one family's props, use refy_component. Read-only. With no query it returns every collection; a query that matches nothing returns an empty list.",
     inputSchema: {
       type: "object",
       properties: {
@@ -453,9 +453,9 @@ const TOOLS = [
   },
   {
     name: "refy_validate",
-    title: "Check screen code against refy",
+    title: "Check screen code against Refy",
     description:
-      "Checks screen code that uses refy against the real component API and the library rules: missing required props, values outside an accepted union, props the component does not have, raw HTML controls where a refy component exists, literal colors or fonts instead of theme tokens, imports from internal paths, and, on the local server, type errors from the project's TypeScript (types.errors, with line and message, such as a method called on a string | Date or a missing field in an item). Returns a list of findings with line, rule and fix; an empty list means the code passed. Call it after writing or changing a screen, and fix every finding before showing the result. It checks code only; to check a theme object, use refy_theme_validate. Read-only: it never edits files. Takes the screen code in code or project paths in files.",
+      "Checks screen code that uses Refy against the real component API and the library rules: missing required props, values outside an accepted union, props the component does not have, raw HTML controls where a Refy component exists, literal colors or fonts instead of theme tokens, imports from internal paths, and, on the local server, type errors from the project's TypeScript (types.errors, with line and message, such as a method called on a string | Date or a missing field in an item). Returns a list of findings with line, rule and fix; an empty list means the code passed. Call it after writing or changing a screen, and fix every finding before showing the result. It checks code only; to check a theme object, use refy_theme_validate. Read-only: it never edits files. Takes the screen code in code or project paths in files.",
     inputSchema: {
       type: "object",
       properties: {
@@ -472,7 +472,7 @@ const TOOLS = [
     name: "refy_theme_generate",
     title: "Generate a theme",
     description:
-      "Generates a complete refy theme, light and dark, from one primary color plus optional corner radius, density and fonts. Returns the theme object for ThemeProvider, already checked for known tokens, resolvable references and WCAG AA contrast, plus how to use it and its limits. Use it to give a product its own look from a brand color. To copy the look of an existing website, use refy_theme_extract; to check a theme someone wrote by hand, use refy_theme_validate. Read-only: it returns the theme and writes nothing. An invalid name or color returns an error.",
+      "Generates a complete Refy theme, light and dark, from one primary color plus optional corner radius, density and fonts. Returns the theme object for ThemeProvider, already checked for known tokens, resolvable references and WCAG AA contrast, plus how to use it and its limits. Use it to give a product its own look from a brand color. To copy the look of an existing website, use refy_theme_extract; to check a theme someone wrote by hand, use refy_theme_validate. Read-only: it returns the theme and writes nothing. An invalid name or color returns an error.",
     inputSchema: {
       type: "object",
       properties: {
@@ -500,11 +500,11 @@ const TOOLS = [
   },
   {
     name: "refy_translate",
-    title: "Translate a site or screen into refy",
+    title: "Translate a site or screen into Refy",
     // MCP Apps: o Claude e o ChatGPT desenham as partes da tela dentro da conversa.
     _meta: { ui: { resourceUri: PARTS_APP_URI }, "openai/outputTemplate": PARTS_APP_URI },
     description:
-      "Reads an existing screen and says, region by region, what refy uses there: a whole template, a ready family, a composition, the closest family to extend (with what is lost) or a gap. Use it before rebuilding a website or migrating a screen, and when a request describes a whole page (\"clinic site with services and booking\") rather than one control. It compares by behavior, not by name: a select with search becomes Combobox, a field labelled phone becomes PhoneInput, a CPF field is flagged as a gap. Takes url (public address; read with the project's Playwright when available, otherwise the served HTML), html (best: the rendered page) or description (plain text in English, Portuguese or Spanish). For url or html it returns regions with evidence, decision and reason, form fields, templates, gaps, a tree and readingRequest; for a description it returns only readingRequest. Answer readingRequest with your own reading and call again with reading: merged.assembly takes your pieces where the rule only matched words and keeps the rule's fixed choices, with doubts and suggestions to confirm with the person. Read-only. For colors and fonts use refy_theme_extract.",
+      "Reads an existing screen and says, region by region, what Refy uses there: a whole template, a ready family, a composition, the closest family to extend (with what is lost) or a gap. Use it before rebuilding a website or migrating a screen, and when a request describes a whole page (\"clinic site with services and booking\") rather than one control. It compares by behavior, not by name: a select with search becomes Combobox, a field labelled phone becomes PhoneInput, a CPF field is flagged as a gap. Takes url (public address; read with the project's Playwright when available, otherwise the served HTML), html (best: the rendered page) or description (plain text in English, Portuguese or Spanish). For url or html it returns regions with evidence, decision and reason, form fields, templates, gaps, a tree and readingRequest; for a description it returns only readingRequest. Answer readingRequest with your own reading and call again with reading: merged.assembly takes your pieces where the rule only matched words and keeps the rule's fixed choices, with doubts and suggestions to confirm with the person. Read-only. For colors and fonts use refy_theme_extract.",
     inputSchema: {
       type: "object",
       properties: {
@@ -521,7 +521,7 @@ const TOOLS = [
     name: "refy_template",
     title: "Read a whole-screen template",
     description:
-      "Returns the files of one refy template, a whole screen built only with refy families (Pix transfer, checkout, bank home, booking, sign-in, dashboard...), ready to copy into the project and adapt. Use it when refy_search or refy_translate points to a template, instead of composing the same screen piece by piece. Without id it lists every template with its purpose and the families it uses. Read-only. An unknown id returns an error with the closest templates.",
+      "Returns the files of one refy template, a whole screen built only with Refy families (Pix transfer, checkout, bank home, booking, sign-in, dashboard...), ready to copy into the project and adapt. Use it when refy_search or refy_translate points to a template, instead of composing the same screen piece by piece. Without id it lists every template with its purpose and the families it uses. Read-only. An unknown id returns an error with the closest templates.",
     inputSchema: {
       type: "object",
       properties: {
@@ -545,7 +545,7 @@ const TOOLS = [
     name: "refy_theme_extract",
     title: "Extract a theme from a website",
     description:
-      "Reads the colors, fonts and corner radii of a public website and builds a refy theme, light and dark, checked for WCAG AA contrast, with the evidence behind each choice. Use it when someone wants their product to look like a site they like. To start from a single brand color instead, use refy_theme_generate. Takes url (read with the project's Playwright when available, otherwise from the served HTML and CSS), or html and css, or observations from the refy://theme-probe script run in the agent's browser, which is the most faithful reading for sites built with JavaScript. Read-only: it fetches the page and returns the theme without writing files. The colors and fonts belong to the site's owner, so use the result as a starting point. An unreachable site returns an error.",
+      "Reads the colors, fonts and corner radii of a public website and builds a Refy theme, light and dark, checked for WCAG AA contrast, with the evidence behind each choice. Use it when someone wants their product to look like a site they like. To start from a single brand color instead, use refy_theme_generate. Takes url (read with the project's Playwright when available, otherwise from the served HTML and CSS), or html and css, or observations from the refy://theme-probe script run in the agent's browser, which is the most faithful reading for sites built with JavaScript. Read-only: it fetches the page and returns the theme without writing files. The colors and fonts belong to the site's owner, so use the result as a starting point. An unreachable site returns an error.",
     inputSchema: {
       type: "object",
       properties: {
@@ -563,9 +563,9 @@ const TOOLS = [
   },
   {
     name: "refy_audit",
-    title: "Audit conformance with refy",
+    title: "Audit conformance with Refy",
     description:
-      "Audits how closely a website or project follows refy and returns a conformance grade built only from published criteria: theme token use for color, font, radius and shadow; refy component families versus raw controls; and static accessibility checks. Use it when someone asks whether a site or repository conforms to refy, or wants the grade behind a refy audit badge. To check one screen's code while writing it, use refy_validate instead. Takes url (a public address; the served HTML and its stylesheets are read) or folder (a path inside the project; .css, .html, .jsx and .tsx files are read, node_modules, build output folders and generated pages are skipped, and each identical stylesheet or style block counts once). Read-only: it fetches or reads and writes nothing. Returns each criterion with conforming and total counts, the grade with how many criteria were measured, and hashes of what was read. Anything it cannot measure is reported as not measured, and a site without the refy token contract gets no grade.",
+      "Audits how closely a website or project follows Refy and returns a conformance grade built only from published criteria: theme token use for color, font, radius and shadow; Refy component families versus raw controls; and static accessibility checks. Use it when someone asks whether a site or repository conforms to Refy, or wants the grade behind a refy audit badge. To check one screen's code while writing it, use refy_validate instead. Takes url (a public address; the served HTML and its stylesheets are read) or folder (a path inside the project; .css, .html, .jsx and .tsx files are read, node_modules, build output folders and generated pages are skipped, and each identical stylesheet or style block counts once). Read-only: it fetches or reads and writes nothing. Returns each criterion with conforming and total counts, the grade with how many criteria were measured, and hashes of what was read. Anything it cannot measure is reported as not measured, and a site without the Refy token contract gets no grade.",
     inputSchema: {
       type: "object",
       properties: {
@@ -602,12 +602,12 @@ const TOOLS = [
     name: "refy_compare",
     title: "Compare a screen with the original",
     description:
-      "Compares two PNG screenshots of the same size, the original and the screen rebuilt with refy, and returns the percentage of different pixels, the regions that differ most (pixel positions) and the path of a diff image with the changes in red. Use it in a loop to rebuild an existing screen until it matches. It compares images only; to check the code, use refy_validate. Reads files only inside the project or the temp folder and writes the diff image to the temp folder. Different sizes or a path outside those folders return an error.",
+      "Compares two PNG screenshots of the same size, the original and the screen rebuilt with Refy, and returns the percentage of different pixels, the regions that differ most (pixel positions) and the path of a diff image with the changes in red. Use it in a loop to rebuild an existing screen until it matches. It compares images only; to check the code, use refy_validate. Reads files only inside the project or the temp folder and writes the diff image to the temp folder. Different sizes or a path outside those folders return an error.",
     inputSchema: {
       type: "object",
       properties: {
         original: { type: "string", description: "Path of the original screenshot (PNG), inside the project or the temp folder." },
-        candidate: { type: "string", description: "Path of the screenshot of the refy screen, same size and scale as the original." },
+        candidate: { type: "string", description: "Path of the screenshot of the Refy screen, same size and scale as the original." },
         threshold: { type: "integer", minimum: 0, maximum: 255, default: 24, description: "How much a color channel may vary, 0 to 255, before a pixel counts as different." },
       },
       required: ["original", "candidate"],
@@ -635,7 +635,7 @@ const TOOLS = [
     name: "refy_theme_validate",
     title: "Check a theme",
     description:
-      "Checks a theme object for refy's ThemeProvider against the theme contract: every token is one refy knows, the label exists, references resolve, and text, state and brand colors meet WCAG AA contrast in light and dark mode. Returns whether it passed and each problem with the token and the fix. Use it after editing a theme by hand or before shipping one. Themes from refy_theme_generate and refy_theme_extract are already checked; to check screen code, use refy_validate. Read-only: it never changes the theme.",
+      "Checks a theme object for Refy's ThemeProvider against the theme contract: every token is one Refy knows, the label exists, references resolve, and text, state and brand colors meet WCAG AA contrast in light and dark mode. Returns whether it passed and each problem with the token and the fix. Use it after editing a theme by hand or before shipping one. Themes from refy_theme_generate and refy_theme_extract are already checked; to check screen code, use refy_validate. Read-only: it never changes the theme.",
     inputSchema: {
       type: "object",
       properties: { theme: { type: "object", description: "The theme object exactly as passed to ThemeProvider." } },
@@ -678,7 +678,7 @@ const componentUri = /^refy:\/\/component\/([\w-]+)$/;
 
 const REMOTE_AUDIT_LIMIT = 600 * 1024;
 const SERVER_INSTRUCTIONS =
-  "refy is a design system for web and React Native. To build a screen: refy_search with the need, refy_component for the chosen family, write the code, then refy_validate on the result. For a whole page or an existing site: refy_translate first (region by region: template, family, composition or gap), then refy_template for the screen it points to. For the visual identity: refy_theme_generate and refy_theme_validate; to start from a website, refy_theme_extract. To grade how closely a site or project follows refy, refy_audit. Color, font and radius come from the theme, never from loose CSS.";
+  "Refy is a design system for web and React Native. To build a screen: refy_search with the need, refy_component for the chosen family, write the code, then refy_validate on the result. For a whole page or an existing site: refy_translate first (region by region: template, family, composition or gap), then refy_template for the screen it points to. For the visual identity: refy_theme_generate and refy_theme_validate; to start from a website, refy_theme_extract. To grade how closely a site or project follows Refy, refy_audit. Color, font and radius come from the theme, never from loose CSS.";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 // Ferramenta no remoto: sem as que dependem do computador de quem usa, e sem o campo files.

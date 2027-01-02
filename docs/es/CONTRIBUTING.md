@@ -1,24 +1,24 @@
-# Contribuir con refy
+# Contribuir con Refy
 
 [English](../../CONTRIBUTING.md) · [Português](../pt-BR/CONTRIBUTING.md)
 
-refy es una biblioteca React bajo Apache 2.0, mantenida por Vinícius Coimbra. La licencia permite obras derivadas; no licencia marcas, fuentes ni assets de terceros. Ver [TRADEMARKS.md](TRADEMARKS.md).
+Refy es una biblioteca React bajo Apache 2.0, mantenida por Vinícius Coimbra. La licencia permite obras derivadas; no licencia marcas, fuentes ni assets de terceros. Ver [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Antes de proponer
 
 Haz estas tres preguntas en orden. La primera respuesta afirmativa dice dónde vive el cambio.
 
-1. **¿El tema lo resuelve?** Si el componente ya lee un token o una variante que llega al aspecto que quieres, el cambio va en el archivo de tema de tu proyecto. refy no cambia.
-2. **¿Es una composición de tu producto?** Una pantalla o pieza armada con componentes de refy se queda en tu proyecto, aunque se repita en varias pantallas.
+1. **¿El tema lo resuelve?** Si el componente ya lee un token o una variante que llega al aspecto que quieres, el cambio va en el archivo de tema de tu proyecto. Refy no cambia.
+2. **¿Es una composición de tu producto?** Una pantalla o pieza armada con componentes de Refy se queda en tu proyecto, aunque se repita en varias pantallas.
 3. **¿Falta una prop o un token?** Entonces es una contribución: el componente no puede hacerlo, y la capacidad sirve a cualquier producto. Muestra la línea del componente que lo impide.
 
-Si la respuesta fue la tercera, abre un issue **Missing in refy** con la pantalla que lo necesita y lo que el componente no permite. Haz la pieza en tu proyecto, en `refy-extensions/<Nombre>/`, con el patch y un `contribution.json`. Después ejecuta:
+Si la respuesta fue la tercera, abre un issue **Missing in Refy** con la pantalla que lo necesita y lo que el componente no permite. Haz la pieza en tu proyecto, en `refy-extensions/<Nombre>/`, con el patch y un `contribution.json`. Después ejecuta:
 
 ```bash
 npx -p @refy-design/web refy contribute <Nombre>
 ```
 
-El comando prueba la pieza en una copia de refy y escribe el pull request. El paso a paso completo está en [refy.design/es/contribuir](https://refy.design/es/contribuir).
+El comando prueba la pieza en una copia de Refy y escribe el pull request. El paso a paso completo está en [refy.design/es/contribuir](https://refy.design/es/contribuir).
 
 ## Proponer e implementar
 
@@ -28,7 +28,7 @@ El comando prueba la pieza en una copia de refy y escribe el pull request. El pa
 4. Ejecuta las pruebas aplicables y completa la evidencia por requisito o tarea. Registra los cambios de API, tokens, defaults y comportamiento con un antes y después y la migración.
 5. Sincroniza las specs implementadas y cierra el gate solo con los criterios de aceptación cumplidos.
 
-refy sigue el [versionado semántico](https://semver.org/lang/es/): un cambio que rompe un export, prop, token o default solo entra en una versión major, con antes y después y migración. No copies datos ni código privado para mostrar compatibilidad; usa fixtures sintéticos.
+Refy sigue el [versionado semántico](https://semver.org/lang/es/): un cambio que rompe un export, prop, token o default solo entra en una versión major, con antes y después y migración. No copies datos ni código privado para mostrar compatibilidad; usa fixtures sintéticos.
 
 ## El camino de tu pull request
 

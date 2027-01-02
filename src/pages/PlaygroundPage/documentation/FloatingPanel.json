@@ -388,7 +388,7 @@
             "count": 1
           },
           {
-            "text": "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set",
+            "text": "Sidebar item without `icon`, required in 1.29.0 while Refy has no icon set",
             "count": 1
           },
           {
@@ -418,7 +418,7 @@
         "otherFamily": 0,
         "errors": [
           {
-            "text": "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set",
+            "text": "Sidebar item without `icon`, required in 1.29.0 while Refy has no icon set",
             "count": 2
           }
         ]
@@ -436,7 +436,7 @@
         "otherFamily": 0,
         "errors": [
           {
-            "text": "Drawing area painted with a loose background: refy has no drawing area, and the screen could have put it in a Card",
+            "text": "Drawing area painted with a loose background: Refy has no drawing area, and the screen could have put it in a Card",
             "count": 1,
             "screenCode": true
           }

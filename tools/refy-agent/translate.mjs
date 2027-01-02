@@ -1,12 +1,12 @@
-// Tradução de uma tela existente para o refy: lê a estrutura de um site (ou a descrição de uma
-// tela) e devolve, região por região, o que o refy já tem, o que se compõe na página e o que falta.
+// Tradução de uma tela existente para o Refy: lê a estrutura de um site (ou a descrição de uma
+// tela) e devolve, região por região, o que o Refy já tem, o que se compõe na página e o que falta.
 //
 // O método é o de uma auditoria de migração bem feita:
 // 1. Comparar pelo COMPORTAMENTO, não pelo nome. Um "select" com busca é um Combobox; um campo de
 //    CPF não é um Input qualquer, é um Input que perde a máscara se ninguém disser.
 // 2. Decidir em escada: template inteiro > família pronta > composição na página > estender o
 //    mais próximo (e escrever o que se perde) > família nova só com três usos provados.
-// 3. Toda linha diz o que foi observado, o que o refy usa, o que muda e por quê.
+// 3. Toda linha diz o que foi observado, o que o Refy usa, o que muda e por quê.
 //
 // Determinístico e sem modelo: as mesmas entradas devolvem a mesma tradução.
 import { expandQuery, normalize, searchCatalog, searchTemplates } from "./search.mjs";
@@ -123,7 +123,7 @@ function labelFor(field, root) {
 
 const HINT = (field, label) => normalize(`${label} ${field.attrs.name ?? ""} ${field.attrs.id ?? ""} ${field.attrs.placeholder ?? ""} ${field.attrs.autocomplete ?? ""}`);
 
-/** Um controle de formulário → a decisão no refy, pelo contrato que ele mostra. */
+/** Um controle de formulário → a decisão no Refy, pelo contrato que ele mostra. */
 export function translateField(field, root) {
   const label = labelFor(field, root);
   const hint = HINT(field, label);
@@ -168,9 +168,9 @@ export function translateField(field, root) {
   if (/one.?time|otp|codigo de verificacao|verification code|token/.test(hint)) return row(["Otp"], "reuse", "Verification code in slots, with paste.");
   if (/\bcc.?number|numero do cartao|card number|numero de tarjeta/.test(hint)) return row(["PaymentCardInput"], "reuse", "Card number, expiry and CVC with brand detection.");
   if (/\b(cpf|cnpj|documento|document|rg|dni|nif|ssn)\b/.test(hint))
-    return row(["Input"], "extend", 'refy has no document field with a mask. Use Input with inputMode="numeric" and format and validate the digits in the page; the value you keep is the digits only.', { gap: "Document field (CPF/CNPJ and similar) with mask and digits-only value" });
+    return row(["Input"], "extend", 'Refy has no document field with a mask. Use Input with inputMode="numeric" and format and validate the digits in the page; the value you keep is the digits only.', { gap: "Document field (CPF/CNPJ and similar) with mask and digits-only value" });
   if (/\b(valor|preco|price|amount|salario|renda|income|monto|importe)\b|r\$|us\$|€/.test(hint))
-    return row(["Input"], "extend", 'Money typed freely has no field in refy. NumberInput with formatOptions={{ style: "currency" }} covers values set with − and +; for typing, use Input with inputMode="decimal" and format in the page.', { gap: "Currency field typed freely (keeps a numeric value, shows the formatted amount)" });
+    return row(["Input"], "extend", 'Money typed freely has no field in Refy. NumberInput with formatOptions={{ style: "currency" }} covers values set with − and +; for typing, use Input with inputMode="decimal" and format in the page.', { gap: "Currency field typed freely (keeps a numeric value, shows the formatted amount)" });
   if (/\b(cep|zip|postal|codigo postal)\b/.test(hint)) return row(["PostalCodeInput"], "reuse", "Postal code with the address lookup injected by the page.");
   if (/\b(tel|telefone|celular|whatsapp|phone|telefono|movil)\b/.test(hint)) return row(["PhoneInput"], "reuse", "Phone with country and mask: the label says phone even though the field is plain text.");
   if (/\b(e-?mail|correo)\b/.test(hint)) return row(["Input"], "reuse", 'Input with type="email": the label asks for an email even though the field is plain text.' + rulesNote);
@@ -326,7 +326,7 @@ function classify(block, position, context, root) {
     return region("pricing", block, ["Section", "SectionHeader", "PlanCard"], "compose", `Plans with price (${prices} price(s) found): one PlanCard per plan, with features, period and the choose action.`);
   const iframes = all(block, isTag("iframe")).concat(tag === "iframe" ? [block] : []);
   const map = iframes.find((f) => /google\.[^/]+\/maps|maps\.google|openstreetmap|maps\.app|mapbox|waze/.test(f.attrs.src ?? ""));
-  if (map) return region("map", block, ["Section"], "page", "An embedded map from a map service. refy has no static map: keep the provider's embed in the page, with the address as text next to it.", { gap: "Static map with the address pin (refy maps are for picking areas)" });
+  if (map) return region("map", block, ["Section"], "page", "An embedded map from a map service. Refy has no static map: keep the provider's embed in the page, with the address as text next to it.", { gap: "Static map with the address pin (Refy maps are for picking areas)" });
   const video = all(block, isTag("video")).concat(tag === "video" ? [block] : []).length || iframes.some((f) => /youtube|youtu\.be|vimeo/.test(f.attrs.src ?? ""));
   if (video && !first(block, isTag("h1"))) return region("video", block, ["Video"], "reuse", "A video behind a cover: Video loads nothing from the platform before the click.");
   if (fields.length || tag === "form") {
@@ -391,8 +391,8 @@ function gapsOf(regions) {
     ...g,
     decision: g.occurrences >= 3 ? "candidate" : "page",
     advice: g.occurrences >= 3
-      ? "Shows up three times or more on this page: a candidate for a refy family. Confirm the same need in other screens before proposing it."
-      : "Keep it in the page for now. It becomes a refy family only when the same need repeats in three screens.",
+      ? "Shows up three times or more on this page: a candidate for a Refy family. Confirm the same need in other screens before proposing it."
+      : "Keep it in the page for now. It becomes a Refy family only when the same need repeats in three screens.",
   }));
 }
 
@@ -536,7 +536,7 @@ export function translateDescription(description, index) {
     if (template?.titleHit && !appScreen && (!headTerm || [...(template.matched ?? [])].some((m) => normalize(m) === headTerm)) && (template.score >= 8 || (template.score >= 5 && (!top || top.score < template.score) && found.terms.every((term) => numeral.test(term.from) || [...(template.matched ?? [])].some((m) => normalize(m) === term.from)))))
       return { region: fragment, basis: "template", refy: template.families, decision: "template", template: template.id, reason: `Template "${template.title}" covers this as a whole screen. Read it with refy_template and adapt.`, alternatives: found.results.map((r) => r.id) };
     if (!top || top.score < 3)
-      return { region: fragment, basis: "search", refy: top ? [top.id] : [], decision: "missing", reason: top ? `Nothing in refy matches this clearly; ${top.id} is the closest. Describe the need in other words (what the person does there) before calling it missing.` : "Nothing in refy matches this. Describe what the person does there in other words and search again; until then, compose it from Section, Card and Button.", gap: fragment };
+      return { region: fragment, basis: "search", refy: top ? [top.id] : [], decision: "missing", reason: top ? `Nothing in Refy matches this clearly; ${top.id} is the closest. Describe the need in other words (what the person does there) before calling it missing.` : "Nothing in Refy matches this. Describe what the person does there in other words and search again; until then, compose it from Section, Card and Button.", gap: fragment };
     // A palavra principal vem primeiro ("pedidos recentes", "filtra por status"). Casar só o
     // complemento dava EmojiPicker para pedidos recentes e EmptyState para filtro: sem a palavra
     // principal, a regra não escolhe e deixa a peça para a leitura da IA.
@@ -586,7 +586,7 @@ export function translateDescription(description, index) {
       const covered = new Set(first.families);
       const keep = regions.filter((r) => r.basis === "frame" ? !covered.has(r.refy[0]) : r.decision === "unsure" ? !r.candidates.some((f) => covered.has(f)) : !r.refy.length || r.refy.some((f) => !covered.has(f)));
       const at = keep.findIndex((r) => r.basis !== "frame");
-      keep.splice(at < 0 ? keep.length : at, 0, { region: clean(text, 80), basis: "template", refy: first.families, decision: "template", template: first.id, named: true, reason: `The request names a screen refy already has: template "${first.title}". Read it with refy_template and adapt.` });
+      keep.splice(at < 0 ? keep.length : at, 0, { region: clean(text, 80), basis: "template", refy: first.families, decision: "template", template: first.id, named: true, reason: `The request names a screen Refy already has: template "${first.title}". Read it with refy_template and adapt.` });
       regions.splice(0, regions.length, ...keep);
     }
   }
@@ -617,7 +617,7 @@ export const READING_SCHEMA = {
         properties: {
           name: { type: "string", description: "Short name of the region, in the request's words." },
           purpose: { type: "string", description: "What the person does or sees there (data and actions), not how it looks." },
-          family: { type: "string", description: "One refy family from candidates. Leave empty when none fits." },
+          family: { type: "string", description: "One Refy family from candidates. Leave empty when none fits." },
           template: { type: "string", description: "A template id from candidates, when the region is a whole screen." },
         },
       },
@@ -727,7 +727,7 @@ export function mergeReadings(rule, reading, index, { observed = false } = {}) {
     const r = at >= 0 ? rule.regions[at] : null;
     if (invented) {
       const top = r ? null : searchCatalog(index, `${ai.name} ${ai.purpose}`, { limit: 1 }).results[0]?.id;
-      merged.push({ region: ai.name, purpose: ai.purpose, agreement: "invented", refy: r?.refy ?? (top ? [top] : []), decision: r?.decision ?? "missing", why: `The AI named ${ai.family || ai.template}, which is not in refy; ${r ? "the rule's reading stays" : top ? `the closest refy family for the purpose is ${top}; treat it as a gap until confirmed` : "nothing in refy matches; it is a gap"}.`, ...(r ? {} : { gap: `${ai.name}: ${ai.purpose}` }), rule: r ?? null, ai });
+      merged.push({ region: ai.name, purpose: ai.purpose, agreement: "invented", refy: r?.refy ?? (top ? [top] : []), decision: r?.decision ?? "missing", why: `The AI named ${ai.family || ai.template}, which is not in Refy; ${r ? "the rule's reading stays" : top ? `the closest Refy family for the purpose is ${top}; treat it as a gap until confirmed` : "nothing in Refy matches; it is a gap"}.`, ...(r ? {} : { gap: `${ai.name}: ${ai.purpose}` }), rule: r ?? null, ai });
       continue;
     }
     if (!r) {
@@ -737,7 +737,7 @@ export function mergeReadings(rule, reading, index, { observed = false } = {}) {
       const agree = ai.template ? found.templates.some((t) => t.id === ai.template) : ai.family && (top === ai.family || found.results.slice(0, 3).some((x) => x.id === ai.family));
       merged.push(agree
         ? { region: ai.name, purpose: ai.purpose, agreement: "agree", refy: ai.template ? [] : [ai.family], template: ai.template, decision: ai.template ? "template" : "reuse", why: "Only the AI read this region, and the rule confirms its choice from the purpose.", ai }
-        : { region: ai.name, purpose: ai.purpose, agreement: "doubt", refy: ai.family ? [ai.family] : top ? [top] : [], decision: "doubt", why: `Only the AI read this region. It chose ${ai.template ?? ai.family ?? "nothing"}; the rule reads the purpose as ${top ?? "nothing in refy"}. Confirm with the person.`, options: [...new Set([ai.template, ai.family, top].filter(Boolean))], ai });
+        : { region: ai.name, purpose: ai.purpose, agreement: "doubt", refy: ai.family ? [ai.family] : top ? [top] : [], decision: "doubt", why: `Only the AI read this region. It chose ${ai.template ?? ai.family ?? "nothing"}; the rule reads the purpose as ${top ?? "nothing in Refy"}. Confirm with the person.`, options: [...new Set([ai.template, ai.family, top].filter(Boolean))], ai });
       continue;
     }
     const chosen = ai.template ?? ai.family;
@@ -801,7 +801,7 @@ export function mergeReadings(rule, reading, index, { observed = false } = {}) {
   }
   const doubts = merged.filter((m) => m.agreement === "doubt" && m.rule && !(taken && m.options?.includes(taken))).map((m) => ({ region: m.region, options: m.options, why: m.why, question: questionFor(m.region, m.options, index) }));
   // Nenhuma das duas leituras achou peça para a região: perguntar o que a pessoa faz ali, em vez de chutar.
-  for (const r of assembly) if (!r.template && !r.refy.length && !doubts.some((d) => d.region === r.region)) doubts.push({ region: r.region, options: [], why: "Neither reading found a refy piece for this part.", question: questionFor(r.region, [], index) });
+  for (const r of assembly) if (!r.template && !r.refy.length && !doubts.some((d) => d.region === r.region)) doubts.push({ region: r.region, options: [], why: "Neither reading found a Refy piece for this part.", question: questionFor(r.region, [], index) });
   const suggestions = merged.filter((m) => !m.rule && m.agreement !== "rule" && !(taken && (m.template ?? m.ai?.template) === taken)).map((m) => ({ region: m.region, purpose: m.purpose, ...((m.template ?? m.ai?.template) ? { template: m.template ?? m.ai.template } : {}), refy: m.refy, confirmed: m.agreement === "agree", why: m.why }));
   return {
     screen: reading?.screen ?? null,

@@ -2,7 +2,15 @@
 
 [English](../../CHANGELOG.md) · [Español](../es/CHANGELOG.md)
 
-Todas as mudanças relevantes do refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
+Todas as mudanças relevantes do Refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o Refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
+
+## [1.58.0] - 2027-01-01
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.
+
+### Alterado
+
+- O texto do pacote, do kit de IA, das descrições das ferramentas do MCP e da documentação escreve Refy com R maiúsculo, como o site já faz. O nome do pacote, os comandos (`refy check`, `refy audit`), as ferramentas (`refy_search`), os recursos `refy://` e o tema `refy` continuam minúsculos.
 
 ## [1.57.0] - 2027-01-01
 

@@ -1,5 +1,5 @@
 // Contrato do VideoCall (lote 10, 25/12/2026): a tela de uma chamada de vídeo com uma ou mais pessoas,
-// com a própria imagem pequena no canto, os controles de microfone e câmera e o botão de sair. O refy
+// com a própria imagem pequena no canto, os controles de microfone e câmera e o botão de sair. O Refy
 // não transmite vídeo: a web recebe um MediaStream ou um vídeo pronto; o celular recebe só o vídeo pronto.
 // O MediaStream é tipo do DOM e fica fora do contrato, como o File em capture.ts.
 import type { ReactNode } from "react";

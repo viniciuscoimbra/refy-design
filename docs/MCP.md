@@ -41,19 +41,19 @@ e instale **Refy** (ou **Refy local**) na lista de plugins.
 Claude Code, com o pacote instalado no projeto:
 
 ```bash
-claude mcp add refy -- npx --no-install refy-mcp
+claude mcp add Refy -- npx --no-install refy-mcp
 ```
 
 Sem o pacote no projeto, o npx baixa a versão indicada. Fixe a mesma versão que o projeto usa, para o catálogo e a validação baterem com ela:
 
 ```bash
-claude mcp add refy -- npx -y -p @refy-design/web@1.57.0 refy-mcp
+claude mcp add Refy -- npx -y -p @refy-design/web@1.58.0 refy-mcp
 ```
 
 Codex, no terminal:
 
 ```bash
-codex mcp add refy -- npx -y -p @refy-design/web@1.57.0 refy-mcp
+codex mcp add Refy -- npx -y -p @refy-design/web@1.58.0 refy-mcp
 ```
 
 Ou em `~/.codex/config.toml`:
@@ -61,7 +61,7 @@ Ou em `~/.codex/config.toml`:
 ```toml
 [mcp_servers.refy]
 command = "npx"
-args = ["-y", "-p", "@refy-design/web@1.57.0", "refy-mcp"]
+args = ["-y", "-p", "@refy-design/web@1.58.0", "refy-mcp"]
 ```
 
 Kiro (`.kiro/settings/mcp.json` no projeto ou `~/.kiro/settings/mcp.json`), Cursor (`.cursor/mcp.json`), Windsurf e outros clientes que leem `mcpServers`:
@@ -69,7 +69,7 @@ Kiro (`.kiro/settings/mcp.json` no projeto ou `~/.kiro/settings/mcp.json`), Curs
 ```json
 {
   "mcpServers": {
-    "refy": { "command": "npx", "args": ["-y", "-p", "@refy-design/web@1.57.0", "refy-mcp"] }
+    "refy": { "command": "npx", "args": ["-y", "-p", "@refy-design/web@1.58.0", "refy-mcp"] }
   }
 }
 ```
@@ -79,7 +79,7 @@ VS Code usa a chave `servers`, em `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "refy": { "type": "stdio", "command": "npx", "args": ["-y", "-p", "@refy-design/web@1.57.0", "refy-mcp"] }
+    "refy": { "type": "stdio", "command": "npx", "args": ["-y", "-p", "@refy-design/web@1.58.0", "refy-mcp"] }
   }
 }
 ```
@@ -98,13 +98,13 @@ O servidor fala por stdio. `REFY_MCP_PROJECT` muda a pasta que `refy_validate` l
 | `refy_translate` | `url`, `html` ou `description`; `reading`, `version` | Leitura de uma tela existente, região por região: evidência observada, família ou template, decisão (template, reusar, compor, estender, faltar, manter na página) com a razão, campos de formulário pelo comportamento (preço em moeda só vira plano com período, ação de escolher ou assinar ou nome de plano; tabela com campos é entrada de dados, e região montada por script ganha a nota de passar o html depois da carga), templates que cobrem a página, faltas com recorrência e árvore. Com `description` e sem `reading`, devolve só `readingRequest` (templates e famílias candidatas por região). Com `reading` (a leitura da própria IA, nesse formato), devolve `merged`: `assembly` leva a peça da IA onde a regra só casou palavras e as escolhas fixas da regra onde há evidência escrita, `doubts` (pergunta nas palavras da pessoa, com prévia) e `suggestions` são o que a pessoa confirma. `refy_search` de uma tela inteira já traz o `readingRequest`. `firstQuestion.show` e `show` são a lista das partes da tela em markdown (pt, en, es), para colar na resposta; no Claude e no ChatGPT a ferramenta também desenha o rascunho da tela na conversa (MCP Apps, `ui://refy/screen-parts.html`) |
 | `refy_template` | `id`, `version` | Sem `id`, a lista de templates com finalidade e famílias; com `id`, os arquivos do template prontos para copiar |
 | `refy_theme_extract` | `url`, ou `html` e `css`, ou `observations`; `name`, `label`, `browser` | Tema claro e escuro tirado das cores, fontes e raios do site, com `decided` (o que foi escolhido), `evidence` (de onde veio cada escolha), `notes` (o que mudou para passar no contraste) e o relatório de contraste |
-| `refy_audit` | `url`, ou `folder` (só no local, com `exclude` e `includeGenerated`) | Nota de conformidade com o refy pelos critérios publicados em refy.design/docs/auditoria-de-conformidade: uso de tokens, famílias do refy contra controles crus (só na pasta) e checagens de acessibilidade, cada um com conformes e total. Diz quantos critérios entraram, traz o SHA-256 do que leu e o comando para refazer. Na pasta, folha, bloco ou regra repetida conta uma vez, e saída de build, código de terceiros e páginas geradas ficam fora, listadas com o motivo. O que não dá para medir sai como não medido; site sem o contrato de tokens do refy fica sem nota |
+| `refy_audit` | `url`, ou `folder` (só no local, com `exclude` e `includeGenerated`) | Nota de conformidade com o Refy pelos critérios publicados em refy.design/docs/auditoria-de-conformidade: uso de tokens, famílias do Refy contra controles crus (só na pasta) e checagens de acessibilidade, cada um com conformes e total. Diz quantos critérios entraram, traz o SHA-256 do que leu e o comando para refazer. Na pasta, folha, bloco ou regra repetida conta uma vez, e saída de build, código de terceiros e páginas geradas ficam fora, listadas com o motivo. O que não dá para medir sai como não medido; site sem o contrato de tokens do Refy fica sem nota |
 | `refy_compare` | `original`, `candidate`, `threshold` | Porcentagem de pixels diferentes entre duas capturas PNG do mesmo tamanho, as regiões que mais diferem e a imagem de diferença (gravada na pasta temporária) |
 | `refy_theme_validate` | `theme` | O mesmo contrato dos temas do repositório: tokens reconhecidos, `label`, referências resolvíveis e contraste AA |
 
 Toda ferramenta é só de leitura e diz isso em `annotations` (`readOnlyHint: true`, `destructiveHint: false`); só `refy_theme_extract`, `refy_translate` e `refy_audit` saem para a rede (`openWorldHint: true`). Se o cliente ainda pedir aprovação, a regra é dele.
 
-Toda resposta traz `packageVersion`, a versão do catálogo que respondeu. No servidor local ela é a versão instalada. No remoto (`https://refy.design/mcp`), a resposta traz também `publishedVersion`, o `latest` do npm, e `warnings` quando o catálogo ainda não está publicado. O remoto carrega a versão atual e a anterior: passe `version` (ex.: `"1.56.0"`) para ler a API que o projeto instala. Versão que o servidor não tem volta como erro com a lista das disponíveis.
+Toda resposta traz `packageVersion`, a versão do catálogo que respondeu. No servidor local ela é a versão instalada. No remoto (`https://refy.design/mcp`), a resposta traz também `publishedVersion`, o `latest` do npm, e `warnings` quando o catálogo ainda não está publicado. O remoto carrega a versão atual e a anterior: passe `version` (ex.: `"1.57.0"`) para ler a API que o projeto instala. Versão que o servidor não tem volta como erro com a lista das disponíveis.
 
 Recursos: `refy://instructions`, `refy://control-choices`, `refy://theme-probe`, `refy://catalog` e `refy://component/{name}`.
 

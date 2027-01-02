@@ -1103,7 +1103,7 @@ export function Gallery({ initialModalOpen = false, showToasts = true, only }: {
           <AudioPlayer src={demo("tons.mp3")} title="Quatro tons" description="Teste de som · 10 s" artwork={demo("capa-playlist.webp")} duration={10} />
         </Section>
         <Section title="LinkCard">
-          <LinkCard href="https://refy.design/docs" title="Primeiros passos com o refy" description="Instale o pacote, envolva o app no provider e troque o visual inteiro com um arquivo de tema." image={demo("capa-neon.webp")} />
+          <LinkCard href="https://refy.design/docs" title="Primeiros passos com o Refy" description="Instale o pacote, envolva o app no provider e troque o visual inteiro com um arquivo de tema." image={demo("capa-neon.webp")} />
           <LinkCard href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Element/dl" title="O elemento de lista de descrição" siteName="MDN Web Docs" />
         </Section>
         <Section title="Citation">

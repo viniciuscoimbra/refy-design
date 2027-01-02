@@ -72,7 +72,7 @@ export async function typeCheck({ code, filename = "Tela.tsx", files, root, root
       const own = roots.find((r) => existsSync(join(r, "node_modules", "@refy-design", "web", "package.json")));
       const host = own ?? roots.find((r) => existsSync(join(r, "node_modules")));
       if (host) symlinkSync(join(host, "node_modules"), join(temp, "node_modules"), "junction");
-      // Rodando de dentro do próprio pacote (o repositório do refy), ele não está no próprio node_modules.
+      // Rodando de dentro do próprio pacote (o repositório do Refy), ele não está no próprio node_modules.
       const self = !own && roots.find((r) => existsSync(join(r, "package.json")) && JSON.parse(readFileSync(join(r, "package.json"), "utf8")).name === "@refy-design/web");
       config = {
         compilerOptions: { ...SCREEN_OPTIONS, ...(self ? { paths: { "@refy-design/web": [self], "@refy-design/web/*": [`${self}/*`] } } : {}) },

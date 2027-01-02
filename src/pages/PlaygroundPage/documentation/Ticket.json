@@ -9,7 +9,7 @@
       "`fields` are `{ label, value, emphasis? }`. Write the value without the word of the label: `\"12\"`, not `\"Gate 12\"`. Empty values (undefined, null or blank text; `0` counts as a value) hide and the next fields move up. A part with nothing left (times, fields, badges, code, actions) leaves the screen whole.",
       "`status` (`onTime`, `delayed`, `gateChanged`, `boarding`, `cancelled`) shows as a badge with a word and a color, in the page language.",
       "Badges with `assistance: true` (wheelchair, help to board) show after the others, whatever the order you pass.",
-      "`code.type: \"qr\"` is drawn with the refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name (\"Ticket code\" by default).",
+      "`code.type: \"qr\"` is drawn with the Refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name (\"Ticket code\" by default).",
       "`actions` go under the code; the first one is the main button. \"Add to wallet\" is an action the app handles with its own button: the component draws no third-party wallet art.",
       "`variant=\"row\"` is one line for a list of trips: issuer, route, first time and status, without fields, code or actions.",
       "Without a route, the row shows `title` (the name of the show or event). The row is not a button: to open the full ticket, put a Button or a link beside it.",
@@ -277,7 +277,7 @@
     },
     {
       "name": "TicketCodeType",
-      "description": "Kind of code to scan. \"qr\" is drawn by the refy QRCode; the others come as an image in `src`.",
+      "description": "Kind of code to scan. \"qr\" is drawn by the Refy QRCode; the others come as an image in `src`.",
       "values": [
         "\"qr\"",
         "\"aztec\"",

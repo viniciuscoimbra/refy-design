@@ -27,7 +27,7 @@ export function miniPlayerAnnouncement(track: MiniPlayerTrack) {
 /**
  * Player fixo no rodapé: capa, título e artista, anterior, tocar/pausar, próxima, barra fina de
  * progresso e botão de abrir o player inteiro. Quem toca é o app (`controller` ou `playing` +
- * `currentTime`); o refy desenha. A troca de faixa é anunciada ao leitor de tela.
+ * `currentTime`); o Refy desenha. A troca de faixa é anunciada ao leitor de tela.
  */
 export function MiniPlayer({
   track,

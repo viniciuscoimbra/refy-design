@@ -826,7 +826,7 @@ for (const entry of catalog) {
 // ThemeProvider e LocaleProvider não são famílias do catálogo, mas toda tela usa um deles; a medição
 // de 22/12 achou 6 de 20 IAs procurando a ficha e recebendo "Unknown family".
 const providerSummary = {
-  ThemeProvider: "Applies a theme and a color mode to every refy component inside it. Put one around the app; nest another to show a part in a different theme.",
+  ThemeProvider: "Applies a theme and a color mode to every Refy component inside it. Put one around the app; nest another to show a part in a different theme.",
   LocaleProvider: "Sets the language of the texts the components bring (buttons, empty states) and of dates and numbers. Without it, English applies. A site in one language imports it from '@refy-design/web/locales/pt' (or '/locales/es') and wraps the app in `<LocaleProvider>` with no props: one dictionary, and the props below belong to this import. The LocaleProvider from '@refy-design/web' (`switchingLanguagesImport`) is another one, only for a screen that switches language: there `locale` is required, it ships en, pt and es (about 21 kB gzip more), and refy check refuses it with a fixed locale. Never mix the two: the root one with the `messages` of '/locales/pt' still needs `locale`.",
 };
 // O LocaleProvider de um idioma é o que a tela comum usa, e o refy check recusa o de três idiomas com

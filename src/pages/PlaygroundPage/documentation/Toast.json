@@ -298,7 +298,7 @@
         "version": "unreleased",
         "model": "Claude Sonnet",
         "role": "strong",
-        "note": "Second confirmation round, after the page rules came into the answer of refy component: nine new requests, three per session, rule written before running, no repeats. Every screen opened with PageHeader",
+        "note": "Second confirmation round, after the page rules came into the answer of refy_component: nine new requests, three per session, rule written before running, no repeats. Every screen opened with PageHeader",
         "prompts": [
           "When a background sync finishes, tell the person how many items were updated.",
           "After sending a message fails, show an error message with a Retry action.",

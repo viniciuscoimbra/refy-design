@@ -8,7 +8,7 @@ export type CardTone = "default" | "inverted";
 export interface CardCoreProps {
   /** Elevação da sombra (0–4). 0 = plano; 4 = overlay. */
   elevation?: 0 | 1 | 2 | 3 | 4;
-  /** Inner spacing on the size scale used across the refy: "none", "sm", "md" (default) or "lg". */
+  /** Inner spacing on the size scale used across the Refy: "none", "sm", "md" (default) or "lg". */
   padding?: "none" | "sm" | "md" | "lg";
   /**
    * Tom da superfície. `inverted` = superfície escura (tinta) com gradiente

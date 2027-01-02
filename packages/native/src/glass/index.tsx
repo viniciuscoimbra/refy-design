@@ -6,7 +6,7 @@
 // deste arquivo carrega.
 //
 // A ótica é a do Liquid Glass UI (MIT, Bilal Abdullah Gürşen, commit 476bd84): o shader de lente
-// da web inteiro para os vidros do refy (lens-sksl.ts), com os mesmos valores que o motor da web
+// da web inteiro para os vidros do Refy (lens-sksl.ts), com os mesmos valores que o motor da web
 // calcula para cada vidro (lens-uniforms.ts) e as mesmas molas no toque (motion.ts).
 //
 // Limite conhecido: o fundo é uma foto da tela tirada ao montar, ao mudar de tamanho e quando o app

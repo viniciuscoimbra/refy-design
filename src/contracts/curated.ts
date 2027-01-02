@@ -1,5 +1,5 @@
 // Contratos do lote 1 da curadoria (19/12/2026): peças presentes em GitHub, Pinterest, Uber,
-// Alibaba, IBM, Shopify e Mantine que o refy não tinha. Web e Mobile implementam o mesmo contrato.
+// Alibaba, IBM, Shopify e Mantine que o Refy não tinha. Web e Mobile implementam o mesmo contrato.
 import type { ReactNode } from "react";
 
 export type NumberInputSize = "sm" | "md";

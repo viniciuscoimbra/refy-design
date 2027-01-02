@@ -1,4 +1,4 @@
-// Empacota o harness do teste para o navegador, com o CSS do refy e do catálogo.
+// Empacota o harness do teste para o navegador, com o CSS do Refy e do catálogo.
 // "@refy-design/web" é o código deste repo (src/), como no playground do site: as famílias novas
 // entram no catálogo antes de a versão da web com elas chegar ao npm. React fica um só, o do pacote.
 import { build } from "esbuild";

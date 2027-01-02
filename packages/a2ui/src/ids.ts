@@ -1,6 +1,6 @@
 import { STRICT_VALIDATION } from "@a2ui/web_core";
 
-/** Id próprio: o refy não responde pelo id do catálogo básico enquanto não cobrir as 18 peças. */
+/** Id próprio: o Refy não responde pelo id do catálogo básico enquanto não cobrir as 18 peças. */
 export const REFY_CATALOG_ID = "https://refy.design/a2ui/v1";
 
 /**

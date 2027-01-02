@@ -4,7 +4,7 @@ type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
 /**
  * Junta o `onChange` nativo (evento) ao `onValueChange` (valor). Os campos que desenham um controle
- * nativo entregam o evento no `onChange`, como o React; os demais campos do refy entregam o valor.
+ * nativo entregam o evento no `onChange`, como o React; os demais campos do Refy entregam o valor.
  * `onValueChange` dá o valor também nos nativos, sem mudar o `onChange` de quem já usa.
  */
 export function withValueChange<T extends Control, V>(

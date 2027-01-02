@@ -1,7 +1,7 @@
 // O shader de lente do motor da web (src/material/liquidGlass/engine.ts, FRAGMENT), reescrito em
-// SkSL linha a linha para os caminhos que os componentes do refy usam: refração (botão, campo),
+// SkSL linha a linha para os caminhos que os componentes do Refy usam: refração (botão, campo),
 // dobra radial (cartão, painel, aviso, faixa) e vidro tingido (primário). Ficam de fora o que o
-// refy não liga: vidro que derrete no vizinho, gota, segunda caixa, bisel e a foto do fosco.
+// Refy não liga: vidro que derrete no vizinho, gota, segunda caixa, bisel e a foto do fosco.
 //
 // Diferenças obrigatórias do SkSL: sem gl_FragCoord (main recebe o ponto em pt e uDpr converte),
 // sem textureLod (o fosco lê uma pirâmide de quatro cópias desfocadas, uB0..uB3) e sem fwidth

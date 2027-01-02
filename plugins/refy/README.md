@@ -37,7 +37,7 @@ Os atalhos são texto em Markdown. Não há hook, script nem binário no plugin.
 
 ## Privacidade
 
-O refy não tem conta, não coleta dado pessoal e não guarda o que você pede ao agente. A política completa está em [PRIVACY.md](https://github.com/viniciuscoimbra/refy-design/blob/main/PRIVACY.md).
+O Refy não tem conta, não coleta dado pessoal e não guarda o que você pede ao agente. A política completa está em [PRIVACY.md](https://github.com/viniciuscoimbra/refy-design/blob/main/PRIVACY.md).
 
 ## Suporte
 

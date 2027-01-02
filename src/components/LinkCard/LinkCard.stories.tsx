@@ -9,7 +9,7 @@ const meta = {
   tags: ["autodocs"],
   args: {
     href: "https://refy.design/docs",
-    title: "Getting started with refy",
+    title: "Getting started with Refy",
     description: "Install the package, wrap the app in the provider and change the whole look with one theme file.",
     image: photos.coverNeon,
   },

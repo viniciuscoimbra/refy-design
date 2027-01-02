@@ -141,6 +141,11 @@ async function openItem(page: Page, mode: "light" | "dark" = "light") {
 }
 
 test("menu-item-01: obrigatórios primeiro, Adicionar sem acompanhamento rola até o grupo e o total soma extras × quantidade", async ({ page }) => {
+  // O teste não mede a animação da rolagem. Com rolagem suave, ela anda no compositor e pode mover o
+  // grupo entre o botão descer e subir no check() do "Milk": o mouseup cai em "Nothing, just the tea",
+  // o clique vai para a linha e o rádio não muda (candidata da 1.58.0, run 53214984985). Com reduce,
+  // o MenuItemBlock rola na hora e o grupo já está parado quando o check() clica.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const { frame } = await openItem(page);
   const names = await frame.getByRole("group").evaluateAll((groups) => groups.filter((g) => !g.parentElement?.closest("fieldset")).map((g) => g.querySelector("legend")?.textContent));
   expect(names).toEqual(["Tea", "Served with", "Extras", "Sweeteners"]);

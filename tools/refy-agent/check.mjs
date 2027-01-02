@@ -418,7 +418,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
           const low = contrastOf(match[2]);
           if (low) { add(file, code, match.index, "text-contrast", textContrastMessage(match[1], low.token, low.ratio)); continue; }
         }
-        // Classe passada a componente do refy cai no class-override, que aponta o hook; o resto é fundo de bloco.
+        // Classe passada a componente do Refy cai no class-override, que aponta o hook; o resto é fundo de bloco.
         if (backgroundProperty.test(match[1]) && tokenReference(match[2]))
           backgroundRules.push({ file, code, pos: match.index, property: match[1], selector: selectorAt(blocks, match.index) });
         if (colorLiteral.test(match[2])) {
@@ -539,7 +539,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
           );
         // Sob um SiteHeader, Hero e Section sem width ocupam a janela toda e o texto não começa na linha
         // do cabeçalho, que fica na largura de conteúdo. Só a seção de topo conta: dentro de outra peça
-        // do refy (Card, Section) a largura é a do pai.
+        // do Refy (Card, Section) a largura é a do pai.
         if (["Hero", "Section"].includes(localRefy.get(tag)) && !props.some((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "width")
           && [...localRefy].some(([local, name]) => name === "SiteHeader" && new RegExp(`<${local}[\\s/>]`).test(code))) {
           let up = node.parent?.parent, nested = false;
@@ -684,7 +684,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
           }
       }
       // Tema escrito à mão com meia dúzia de cores: o resto cai no tema padrão, e a página sai com a
-      // tinta cinza do refy no meio das cores da marca (benchmark de 25/12, 1 de 5 painéis).
+      // tinta cinza do Refy no meio das cores da marca (benchmark de 25/12, 1 de 5 painéis).
       if (ts.isPropertyAssignment(node) && propertyName(node) === "light" && ts.isObjectLiteralExpression(node.initializer) &&
         ts.isObjectLiteralExpression(node.parent) && ts.isPropertyAssignment(node.parent.parent) && propertyName(node.parent.parent) === "modes") {
         const declared = new Set(node.initializer.properties.filter(ts.isPropertyAssignment).map(propertyName));
@@ -708,7 +708,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
     const frame = ["SiteHeader", "SiteFooter", "Hero", "AppShell", "Sidebar", "Topbar"].filter((name) => used.has(name));
     if (frame.length || used.size >= 8)
       add(file, code, 0, "page-without-translate",
-        `This file builds a whole page (${frame.length ? frame.join(", ") : `${used.size} refy families`}). Compare it with the assembly from npx -p @refy-design/web refy translate "<what the page has, in plain words>" (MCP: refy_translate): template to start from, piece per region and what to ask the person.`,
+        `This file builds a whole page (${frame.length ? frame.join(", ") : `${used.size} Refy families`}). Compare it with the assembly from npx -p @refy-design/web refy translate "<what the page has, in plain words>" (MCP: refy_translate): template to start from, piece per region and what to ask the person.`,
         "warning");
   }
   // Rodada que decide 2 do benchmark (25/12): o link de pular escrito à mão ficava por cima da
@@ -721,7 +721,7 @@ async function inspectWith(ts, root, files, catalog, options, projectTokens, pro
   })();
   if (firstTextComponent && !localeProviderUsed && pageLang && pageLang !== "en")
     add(firstTextComponent.file, firstTextComponent.code, 0, "locale-missing",
-      `index.html declares lang="${pageLang}" but no checked file mounts LocaleProvider, so ${firstTextComponent.name} and the other refy components write their own text (labels, buttons, screen reader names) in English. Wrap the app in LocaleProvider from @refy-design/web/locales/${pageLang === "es" ? "es" : "pt"}.`,
+      `index.html declares lang="${pageLang}" but no checked file mounts LocaleProvider, so ${firstTextComponent.name} and the other Refy components write their own text (labels, buttons, screen reader names) in English. Wrap the app in LocaleProvider from @refy-design/web/locales/${pageLang === "es" ? "es" : "pt"}.`,
       "error");
   if (siteHeaderUsed)
     for (const { file, code, pos } of handSkipLinks)

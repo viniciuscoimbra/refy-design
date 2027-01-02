@@ -53,9 +53,9 @@ export function audit(root: ReactTestInstance) {
 }
 
 const cases: [string, unknown, "light" | "dark" | "editorial"][] = [
-  ["refy light", undefined, "light"],
-  ["refy dark", undefined, "dark"],
-  ["refy editorial", undefined, "editorial"],
+  ["Refy light", undefined, "light"],
+  ["Refy dark", undefined, "dark"],
+  ["Refy editorial", undefined, "editorial"],
   ["refy-site dark", refySite, "dark"],
   ["refy-site light", refySite, "light"],
   ...(extra ? [[`${extra.name ?? "extra"} dark`, extra, "dark"], [`${extra.name ?? "extra"} light`, extra, "light"]] as [string, unknown, "dark" | "light"][] : []),

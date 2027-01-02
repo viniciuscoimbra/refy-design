@@ -12,7 +12,7 @@ export type { VideoSource };
 export interface VideoProps extends VideoCoreProps, Omit<ViewProps, "children"> {
   /**
    * Só no nativo: o app toca o vídeo (expo-video, WebView). Sem ele, o toque abre o endereço
-   * no app do YouTube, do Vimeo ou no navegador; o refy não traz player nativo.
+   * no app do YouTube, do Vimeo ou no navegador; o Refy não traz player nativo.
    */
   onPlay?: (source: VideoSource) => void;
 }

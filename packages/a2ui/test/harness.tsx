@@ -1,4 +1,4 @@
-// Roda no Chromium: desenha uma superfície A2UI com o catálogo do refy e devolve o HTML e os erros.
+// Roda no Chromium: desenha uma superfície A2UI com o catálogo do Refy e devolve o HTML e os erros.
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { A2uiSurface } from "@a2ui/react";

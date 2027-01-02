@@ -225,7 +225,7 @@ export const RefyChoicePicker = createComponentImplementation(ChoicePickerApi, (
 
 export const RefySlider = createComponentImplementation(SliderApi, ({ props }) => {
   const min = props.min ?? 0;
-  // `steps` é o número de divisões da faixa; o Slider do refy recebe o tamanho de cada passo.
+  // `steps` é o número de divisões da faixa; o Slider do Refy recebe o tamanho de cada passo.
   const step = props.steps ? (props.max - min) / props.steps : undefined;
   return (
     <Slider
@@ -257,13 +257,13 @@ export const REFY_COMPONENTS = [
   ...createCuratedComponents({ ButtonApi, CheckBoxApi, ChoicePickerApi, RowApi, SliderApi, TextFieldApi }),
 ];
 
-/** A2UI 1.0 não carrega tema: a aparência vem do ThemeProvider do refy em volta da superfície. */
+/** A2UI 1.0 não carrega tema: a aparência vem do ThemeProvider do Refy em volta da superfície. */
 export const refyCatalog = new Catalog(REFY_CATALOG_ID, "1.0", REFY_COMPONENTS, BASIC_FUNCTIONS);
 
 type ActionHandler = ConstructorParameters<typeof MessageProcessor>[1];
 
 /**
- * Processador com o catálogo do refy. Peça fora do catálogo (ex.: `AudioPlayer`) é recusada com
+ * Processador com o catálogo do Refy. Peça fora do catálogo (ex.: `AudioPlayer`) é recusada com
  * `A2uiValidationError` e nada entra na superfície.
  */
 export function createRefyProcessor(onAction?: ActionHandler, options: MessageProcessorOptions = {}) {

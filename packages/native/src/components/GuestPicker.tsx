@@ -42,8 +42,8 @@ export function guestSummary(counts: GuestCounts, categories: Array<GuestCategor
 }
 
 /**
- * Quantos hóspedes: botão com o resumo que abre o Popover do refy com uma linha por tipo (nome,
- * descrição e o NumberInput do refy). Limites por linha, máximo total e "criança, bebê e pet vão
+ * Quantos hóspedes: botão com o resumo que abre o Popover do Refy com uma linha por tipo (nome,
+ * descrição e o NumberInput do Refy). Limites por linha, máximo total e "criança, bebê e pet vão
  * com um adulto" são as mesmas regras da web (cópia idêntica em `pure/guests.ts`).
  */
 export function GuestPicker({

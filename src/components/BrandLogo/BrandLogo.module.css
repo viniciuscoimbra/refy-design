@@ -24,7 +24,7 @@
 
 
 .markOnly { gap: 0; }
-/* symbol: the refy mark and word are a fixed asset. Themes only colour the mark (--brand-mark). */
+/* symbol: the Refy mark and word are a fixed asset. Themes only colour the mark (--brand-mark). */
 .withSymbol {
   align-items: center;
   gap: var(--brand-logo-gap, 0.18em);

@@ -5,7 +5,7 @@ import { Section } from "../components/Section";
 import { SectionHeader } from "../components/SectionHeader";
 import { Card } from "../components/Card";
 // Página montada como as instruções mandam, sem contêiner nem CSS de página: a margem lateral vem
-// do refy. Mede tests/page-margins.spec.ts.
+// do Refy. Mede tests/page-margins.spec.ts.
 const meta = { id: "verification-page-margins", title: "Verificação/Margem de página", parameters: { layout: "fullscreen" } };
 export default meta;
 const text = "Reform of 68 m² with furniture designed for the house and indirect light in every room.";

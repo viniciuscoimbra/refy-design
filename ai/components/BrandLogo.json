@@ -3,7 +3,7 @@
   "description": "Refy wordmark and symbol with sizes and display variants.",
   "usage": {
     "howToUse": [
-      "Use it for the refy brand in headers, footers and splash screens.",
+      "Use it for the Refy brand in headers, footers and splash screens.",
       "Use `markOnly` where only the symbol fits, and `tone` for dark or light backgrounds. The symbol takes the main color of the theme.",
       "For your product's brand, pass your logo (an image or an SVG) as `children` with an `aria-label` that names it; `brand` only knows \"refy\". In the top bar, use the `logo` of Topbar."
     ],
@@ -68,7 +68,7 @@
           "defaultValue": "false",
           "type": "boolean | undefined",
           "required": false,
-          "description": "The refy symbol before the word. The word's shape and font are fixed in any theme;\nthe symbol color comes from the theme's `--brand-mark` token."
+          "description": "The Refy symbol before the word. The word's shape and font are fixed in any theme;\nthe symbol color comes from the theme's `--brand-mark` token."
         },
         {
           "name": "height",

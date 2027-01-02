@@ -12,7 +12,7 @@ export interface BrandLogoCoreProps {
   tone?: "default" | "inverse";
   animated?: boolean;
   markOnly?: boolean;
-  /** The refy symbol before the word; its color comes from `--brand-mark`. */
+  /** The Refy symbol before the word; its color comes from `--brand-mark`. */
   symbol?: boolean;
   /** Exact height of the logo, for headers with a fixed slot. Overrides `size`. */
   height?: number;

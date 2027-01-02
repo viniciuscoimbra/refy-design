@@ -478,7 +478,7 @@
           "name": "logo",
           "type": "ReactNode",
           "required": false,
-          "description": "Your product's logo or name in place of the refy brand: an `<img>`, an SVG or text. Hidden with `showBrand={false}`."
+          "description": "Your product's logo or name in place of the Refy brand: an `<img>`, an SVG or text. Hidden with `showBrand={false}`."
         },
         {
           "name": "showBrand",

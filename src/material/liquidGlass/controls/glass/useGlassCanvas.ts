@@ -26,7 +26,7 @@ export function useGlassCanvas(spec: GlassViewSpec) {
         if (disposed) view.dispose()
         else {
           handle.current = view
-          // refy: o anfitrião sabe que o vidro desenha e esconde o que era só reserva de CSS.
+          // Refy: o anfitrião sabe que o vidro desenha e esconde o que era só reserva de CSS.
           canvas.parentElement?.setAttribute('data-glass-ready', '')
         }
       })

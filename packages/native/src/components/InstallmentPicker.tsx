@@ -36,7 +36,7 @@ export function installmentText(option: InstallmentOption, currency = "BRL", loc
 /**
  * Escolha de parcelamento: cada opção é um rádio com "12x de R$ 41,58", o selo "sem juros" ou a taxa
  * ao mês, e o total. Recebe as opções prontas ou calcula pela tabela Price (cópia idêntica do cálculo
- * da web em `pure/installments.ts`). `variant="compact"` usa o Select do refy (folha modal).
+ * da web em `pure/installments.ts`). `variant="compact"` usa o Select do Refy (folha modal).
  */
 export function InstallmentPicker({
   label = "Parcelamento",

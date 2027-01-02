@@ -62,7 +62,7 @@ function Media({ participant }: { participant: VideoCallParticipant }) {
 /**
  * VideoCall: a tela de uma chamada de vídeo. A outra pessoa grande, a própria imagem pequena no canto,
  * nome e microfone desligado em cada quadro, Avatar com as iniciais quando a câmera está desligada.
- * Microfone e câmera são controlados pelo app; o refy não transmite vídeo.
+ * Microfone e câmera são controlados pelo app; o Refy não transmite vídeo.
  */
 export function VideoCall({
   participants,

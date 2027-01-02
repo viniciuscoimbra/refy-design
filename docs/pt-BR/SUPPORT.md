@@ -6,7 +6,7 @@
 |---|---|
 | Aprender a usar um componente, um tema ou o servidor MCP | [refy.design/docs](https://refy.design/docs) |
 | Relatar um defeito | [Nova issue](https://github.com/viniciuscoimbra/refy-design/issues/new/choose), **Bug report** |
-| Uma prop, um token ou um componente que o refy não tem | [Nova issue](https://github.com/viniciuscoimbra/refy-design/issues/new/choose), **Missing in refy** |
+| Uma prop, um token ou um componente que o Refy não tem | [Nova issue](https://github.com/viniciuscoimbra/refy-design/issues/new/choose), **Missing in Refy** |
 | Relatar uma melhoria de segurança | Aba **Security** do repositório, **Report a vulnerability** ([SECURITY.md](SECURITY.md)) |
 | Contribuir com código | [CONTRIBUTING.md](CONTRIBUTING.md) |
 

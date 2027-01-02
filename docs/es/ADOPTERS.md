@@ -2,9 +2,9 @@
 
 [English](../../ADOPTERS.md) · [Português](../pt-BR/ADOPTERS.md)
 
-Empresas y proyectos que usan refy en producción.
+Empresas y proyectos que usan Refy en producción.
 
-| Empresa o proyecto | Qué construye con refy | Desde |
+| Empresa o proyecto | Qué construye con Refy | Desde |
 |---|---|---|
 
 ## Agrega el tuyo

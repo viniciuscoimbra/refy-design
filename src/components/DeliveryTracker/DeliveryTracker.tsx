@@ -96,7 +96,7 @@ function MarkerLayer({ label, children }: { label: string; children: ReactNode }
 
 /**
  * Acompanhamento de entrega: etapas com a hora de cada uma e a atual marcada, previsão de chegada
- * no idioma da página e, se houver `map`, o entregador e o destino sobre os gráficos geo do refy.
+ * no idioma da página e, se houver `map`, o entregador e o destino sobre os gráficos geo do Refy.
  * A mudança de etapa ou de estado é anunciada uma vez numa região live educada.
  */
 export const DeliveryTracker = forwardRef<HTMLElement, DeliveryTrackerProps>(function DeliveryTracker(

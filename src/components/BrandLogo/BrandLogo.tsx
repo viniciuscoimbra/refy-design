@@ -12,7 +12,7 @@ export interface BrandLogoProps extends Omit<HTMLAttributes<HTMLSpanElement>, "c
   animated?: boolean;
   markOnly?: boolean;
   /**
-   * The refy symbol before the word. The word's shape and font are fixed in any theme;
+   * The Refy symbol before the word. The word's shape and font are fixed in any theme;
 the symbol color comes from the theme's `--brand-mark` token.
    */
   symbol?: boolean;

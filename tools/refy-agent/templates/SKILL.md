@@ -1,6 +1,6 @@
 ---
-name: refy
-description: Monta, altera e revisa telas com o design system Refy (@refy-design/web) deste projeto. Use quando pedirem "quero instalar o refy", "usar o refy", "monta essa tela", "cria essa página", formulário, componente visual, tema, cores ou quando for mexer em qualquer JSX/TSX/CSS de interface.
+name: Refy
+description: Monta, altera e revisa telas com o design system Refy (@refy-design/web) deste projeto. Use quando pedirem "quero instalar o Refy", "usar o Refy", "monta essa tela", "cria essa página", formulário, componente visual, tema, cores ou quando for mexer em qualquer JSX/TSX/CSS de interface.
 ---
 
 # Telas com Refy

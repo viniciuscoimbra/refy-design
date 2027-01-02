@@ -1,5 +1,5 @@
-// Auditoria de conformidade com o refy (viniciuscoimbra/refy-design#23). Mede conformidade, não
-// gosto: uso de tokens, famílias do refy contra controles crus e checagens de acessibilidade, com os
+// Auditoria de conformidade com o Refy (viniciuscoimbra/refy-design#23). Mede conformidade, não
+// gosto: uso de tokens, famílias do Refy contra controles crus e checagens de acessibilidade, com os
 // números de audit-criteria.json. O que não dá para medir sai "não medido", nunca como nota.
 // O núcleo só recebe texto: a rede (fetchSite) e a data ficam com quem chama.
 import { readFileSync, readdirSync, realpathSync } from "node:fs";
@@ -13,8 +13,8 @@ const criterion = (id) => CRITERIA.criteria.find((c) => c.id === id);
 const foundations = JSON.parse(readFileSync(join(here, "../../src/tokens/foundations.tokens.json"), "utf8"));
 const REFY_TOKENS = new Set(["base", "light", "dark", "editorial"].flatMap((g) => Object.keys(foundations[g] ?? {}).filter((k) => !k.startsWith("$")).map((k) => "--" + k)));
 
-// Tokens que o refy publica no tokens.css além dos de fundação ($extensions > org.refy.css: gráfico,
-// sombra, elevação). Contam como token do refy no uso; o contrato continua medido pelos de fundação.
+// Tokens que o Refy publica no tokens.css além dos de fundação ($extensions > org.refy.css: gráfico,
+// sombra, elevação). Contam como token do Refy no uso; o contrato continua medido pelos de fundação.
 const PUBLISHED_TOKENS = new Set(["base", "light", "dark", "editorial"].flatMap((g) => Object.keys(foundations[g]?.$extensions?.["org.refy.css"] ?? {}).filter((k) => k.startsWith("--"))));
 
 const round = (n) => Math.round(n * 10) / 10;
@@ -69,7 +69,7 @@ const NEUTRAL_COLOR = new Set([...NEUTRAL].filter((v) => !["none", "0", "0px"].i
 
 class TokenCount {
   constructor() { this.definitions = new Map(); this.uses = []; this.fromPackage = false; }
-  // Token do refy só vale se o CSS lido o define ou se a pasta depende do pacote, que traz o tema.
+  // Token do Refy só vale se o CSS lido o define ou se a pasta depende do pacote, que traz o tema.
   refy(name) { return (REFY_TOKENS.has(name) || PUBLISHED_TOKENS.has(name)) && (this.fromPackage || this.definitions.has(name)); }
   // `rules`: na pasta, a mesma regra (seletor, propriedade e valor) repetida em blocos <style> de
   // várias páginas conta uma vez.
@@ -83,7 +83,7 @@ class TokenCount {
     }
   }
   addDeclarations(list, where) { for (const text of list) this.addCss(`x{${text}}`, where); }
-  // Variável própria conforme: toda definição dela aponta só para token do refy (ou para outra
+  // Variável própria conforme: toda definição dela aponta só para token do Refy (ou para outra
   // variável conforme) e não traz cor solta.
   // A cadeia de definições da variável chega a uma cor solta (inclusive em valor reserva)?
   literalIn(name, seen = new Set()) {
@@ -231,7 +231,7 @@ function finish(target, contract, criteria, sources) {
   const measured = Object.values(criteria).filter((c) => c.measured);
   let grade = null, gradeReason;
   const missing = CRITERIA.required.filter((id) => !criteria[id].measured);
-  if (!contract.found) gradeReason = `No grade: the refy token contract was not found (${contract.defined} of ${contract.expected} foundation tokens defined; the minimum is ${CRITERIA.contract.minDefinedShare * 100}%).`;
+  if (!contract.found) gradeReason = `No grade: the Refy token contract was not found (${contract.defined} of ${contract.expected} foundation tokens defined; the minimum is ${CRITERIA.contract.minDefinedShare * 100}%).`;
   else if (missing.length) gradeReason = `No grade: ${missing.join(" and ")} not measured. ${missing.map((id) => criteria[id].reason).join(" ")}`;
   else {
     const weight = (c) => criterion(c.id).weight;
@@ -258,7 +258,7 @@ function addHtmlStyles(count, html, where, isNew = () => true, rules) {
   count.addDeclarations(attrs, where === undefined ? 'style=""' : where);
 }
 
-const FAMILIES_FROM_URL = "Not measured from a URL: a refy component and a raw control produce the same published HTML, and refy families leave no stable marker. Run refy_audit on the project folder to measure it.";
+const FAMILIES_FROM_URL = "Not measured from a URL: a Refy component and a raw control produce the same published HTML, and Refy families leave no stable marker. Run refy_audit on the project folder to measure it.";
 
 /** Auditoria de uma página publicada, a partir do que fetchSite leu (HTML servido e folhas). */
 export async function auditSite({ url, html, css = [], stylesheets = [], failed = [], skipped = 0, omitted = [] }) {
@@ -398,9 +398,9 @@ export function auditFolder(root, folder = ".", { exclude = [], includeGenerated
       // HTML com <meta name="generator"> saiu de um gerador de site: não é fonte do projeto.
       const generator = ext === ".html" && !includeGenerated && /<meta\b[^>]*\bname\s*=\s*["']?generator\b[^>]*>/i.exec(text);
       if (generator) { ignored.push({ path: where, reason: `generated page (meta generator: ${/content\s*=\s*["']([^"']*)/i.exec(generator[0])?.[1] ?? "unnamed"})` }); continue; }
-      // Folha minificada sem tokens do refy (uma linha de 200 KB do Swagger UI, por exemplo) é de terceiros ou de build.
+      // Folha minificada sem tokens do Refy (uma linha de 200 KB do Swagger UI, por exemplo) é de terceiros ou de build.
       if (ext === ".css" && !includeGenerated && text.length > 20000 && text.length / (text.split("\n").length) > 2000 && [...text.matchAll(/(--[\w-]+)\s*:/g)].filter(([, n]) => REFY_TOKENS.has(n)).length < 10) {
-        ignored.push({ path: where, reason: "minified stylesheet without refy tokens (third-party or build output)" });
+        ignored.push({ path: where, reason: "minified stylesheet without Refy tokens (third-party or build output)" });
         continue;
       }
       if (where !== "package.json") read.push({ path: where, sha256: await sha256(text) });
@@ -423,7 +423,7 @@ export function auditFolder(root, folder = ".", { exclude = [], includeGenerated
     const famTotal = refyElements + rawControls;
     const famScore = share(refyElements, famTotal), famMeets = famTotal > 0 && (refyElements / famTotal) * 100 >= FAM.threshold;
     const families = famTotal < FAM.minSample
-      ? { id: "families", measured: false, conforming: refyElements, total: famTotal, reason: `Only ${famTotal} refy components and raw controls were found; the minimum is ${FAM.minSample}.` }
+      ? { id: "families", measured: false, conforming: refyElements, total: famTotal, reason: `Only ${famTotal} Refy components and raw controls were found; the minimum is ${FAM.minSample}.` }
       : { id: "families", measured: true, conforming: refyElements, total: famTotal, score: famScore, threshold: FAM.threshold, meets: famMeets };
     const a11y = htmlFiles.length
       ? accessibility(htmlFiles)
@@ -447,14 +447,14 @@ const escapeXml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const VERDANA = { " ": 0.352, ".": 0.364, "·": 0.364, "-": 0.431, "/": 0.454, A: 0.684, B: 0.686, C: 0.698, D: 0.771, E: 0.632,
   a: 0.601, c: 0.521, d: 0.623, e: 0.596, f: 0.352, i: 0.274, l: 0.274, m: 0.973, n: 0.633, o: 0.607, r: 0.427, s: 0.521, t: 0.394, u: 0.633, y: 0.592 };
 const textWidth = (text, bold = "") => Math.round([...text].reduce((sum, ch) => sum + (/\d/.test(ch) ? 0.636 : VERDANA[ch] ?? 0.62), 0) * 11 + bold.length * 0.8);
-/** Selo SVG de um relatório guardado: nota, cobertura, data e a versão do refy que mediu. */
+/** Selo SVG de um relatório guardado: nota, cobertura, data e a versão do Refy que mediu. */
 export function badgeSvg(report) {
   if (!report.grade) throw Error("A badge needs a measured grade; this report has none.");
   const { letter, coverage } = report.grade;
   const version = report.measuredWith?.version;
-  const left = "refy conformance";
-  const rest = ` · ${coverage.measured}/${coverage.total} criteria · ${report.date} · refy ${version}`;
-  const title = `refy conformance audit: grade ${letter}, ${coverage.measured} of ${coverage.total} criteria measured, ${report.date}, audited with refy ${version}`;
+  const left = "Refy conformance";
+  const rest = ` · ${coverage.measured}/${coverage.total} criteria · ${report.date} · Refy ${version}`;
+  const title = `Refy conformance audit: grade ${letter}, ${coverage.measured} of ${coverage.total} criteria measured, ${report.date}, audited with Refy ${version}`;
   const pad = 7, lt = textWidth(left), rt = textWidth(letter + rest, letter);
   const lw = lt + pad * 2, rw = rt + pad * 2, w = lw + rw;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="20" role="img" aria-label="${escapeXml(title)}"><title>${escapeXml(title)}</title>` +

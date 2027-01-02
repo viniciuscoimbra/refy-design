@@ -4,7 +4,7 @@
 
 ## Numeração
 
-O refy segue o [versionamento semântico](https://semver.org/lang/pt-BR/). `@refy-design/web` e `@refy-design/mobile` compartilham a versão maior. `@refy-design/a2ui` tem versão própria enquanto estiver abaixo da 1.0.
+O Refy segue o [versionamento semântico](https://semver.org/lang/pt-BR/). `@refy-design/web` e `@refy-design/mobile` compartilham a versão maior. `@refy-design/a2ui` tem versão própria enquanto estiver abaixo da 1.0.
 
 | Mudança | Versão |
 |---|---|

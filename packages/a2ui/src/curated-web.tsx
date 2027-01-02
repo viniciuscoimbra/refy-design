@@ -1,5 +1,5 @@
 // As famílias da curadoria desenhadas com o @refy-design/web. O contrato JSON está em curated.ts;
-// cada peça repassa as props resolvidas ao componente do refy e devolve o que a pessoa muda com o
+// cada peça repassa as props resolvidas ao componente do Refy e devolve o que a pessoa muda com o
 // `setX` do campo ligado, seguido da `action` quando o agente pediu.
 import type { ComponentProps, ReactNode } from "react";
 import { createComponentImplementation } from "@a2ui/react";

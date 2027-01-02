@@ -1,5 +1,5 @@
 /**
- * Mídia de demonstração gerada para o refy: tons sintetizados e degradê animado, sem obra de
+ * Mídia de demonstração gerada para o Refy: tons sintetizados e degradê animado, sem obra de
  * terceiros. Fica fora da entrada pública do pacote: só o site e o Storybook carregam.
  */
 import tones from "./tons.mp3";

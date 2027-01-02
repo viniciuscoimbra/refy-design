@@ -6,7 +6,7 @@
       "Use it at the top of each app page: where the person is, search, and the global actions.",
       "Show the path in `crumbs`, open the search in `onSearchClick`, and switch views with `tabs` or `segments`.",
       "Put NotificationBell, HelpMenu and UserMenu in `actions`.",
-      "Put your product's logo or name in `logo` (an image, an SVG or text); `brand` only knows the refy brand.",
+      "Put your product's logo or name in `logo` (an image, an SVG or text); `brand` only knows the Refy brand.",
       "With no search, tabs or segments, use `composition=\"plain\"`."
     ],
     "alternatives": [
@@ -59,7 +59,7 @@
           "name": "logo",
           "type": "ReactNode",
           "required": false,
-          "description": "Your product's logo or name in place of the refy brand: an `<img>`, an SVG or text. Hidden with `showBrand={false}`."
+          "description": "Your product's logo or name in place of the Refy brand: an `<img>`, an SVG or text. Hidden with `showBrand={false}`."
         },
         {
           "name": "showBrand",

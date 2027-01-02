@@ -24,7 +24,7 @@ export default function App() {
 
 `theme` é o mesmo JSON do `ThemeProvider` web. `mode` aceita `light`, `dark`, `editorial` ou `system`. `fonts` recebe a família e o peso do token e devolve `fontFamily` e `fontWeight` com o nome que o app registrou no expo-font; sem ele, a família do token vai direto e o sistema cai na fonte padrão quando ela não está carregada.
 
-Ícones passados em `icon` ou `leadingIcon` leem tamanho e cor com `useIconStyle()`: o componente decide os dois, como o CSS faz na web. O refy não traz conjunto de ícones e recomenda a Lucide (`lucide-react-native`, os mesmos nomes da `lucide-react` da web), instalada no app:
+Ícones passados em `icon` ou `leadingIcon` leem tamanho e cor com `useIconStyle()`: o componente decide os dois, como o CSS faz na web. O Refy não traz conjunto de ícones e recomenda a Lucide (`lucide-react-native`, os mesmos nomes da `lucide-react` da web), instalada no app:
 
 ```tsx
 import { Plus } from "lucide-react-native";
@@ -98,7 +98,7 @@ npm run build       # dist/index.js, dist/glass.js, dist/motion.js e dist/types,
 ```
 
 - `test/contract-types.ts`: cada componente nativo implementa o contrato da web com os mesmos tipos. Tem um controle negativo que precisa falhar.
-- `test/a11y.test.tsx`: renderiza `example/Gallery.tsx` em refy light, dark, editorial e no tema refy-site, dark e light. `REFY_EXTRA_THEME=/caminho/tema.json npm test` roda também com o tema de um produto. Para cada elemento tocável, cobra papel, nome e área de toque de 44 pt. Tem um controle negativo.
+- `test/a11y.test.tsx`: renderiza `example/Gallery.tsx` em Refy light, dark, editorial e no tema refy-site, dark e light. `REFY_EXTRA_THEME=/caminho/tema.json npm test` roda também com o tema de um produto. Para cada elemento tocável, cobra papel, nome e área de toque de 44 pt. Tem um controle negativo.
 - `test/parity.test.tsx`: ícones de provedor e geometria do gráfico iguais aos da web.
 
 ## Galeria no simulador

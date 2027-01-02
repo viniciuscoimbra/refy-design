@@ -59,7 +59,7 @@
   text-wrap: pretty;
   color: var(--hero-lead-color, var(--ink-1));
   /* O lead é texto corrido: fonte de corpo no tamanho de lead do tema. Quem quer o lead em fonte de
-     título (como o site do refy) liga --hero-lead-font e --hero-lead-size no tema. */
+     título (como o site do Refy) liga --hero-lead-font e --hero-lead-size no tema. */
   font: var(--hero-lead-weight, 400) var(--hero-lead-size, var(--type-body-lead-size, 20px)) / var(--hero-lead-leading, 1.5) var(--hero-lead-font, var(--font-body));
   letter-spacing: var(--hero-lead-tracking, normal);
 }

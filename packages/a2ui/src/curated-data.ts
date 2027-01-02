@@ -23,7 +23,7 @@ export function formatDay(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-/** `days` do Calendar no formato do refy: `dayInfo(date)` e `isDateDisabled(date)`. */
+/** `days` do Calendar no formato do Refy: `dayInfo(date)` e `isDateDisabled(date)`. */
 export function calendarDays(props: Props) {
   const days = props.days && typeof props.days === "object" ? (props.days as Record<string, { text: string; label?: string; tone?: "default" | "positive" | "muted" }>) : undefined;
   const disabled = new Set(stringList(props.disabledDates));
@@ -133,7 +133,7 @@ export function safeRegExp(source: unknown): RegExp | undefined {
   }
 }
 
-// ── Peças que já existiam no refy ───────────────────────────────────────────────────────────────────
+// ── Peças que já existiam no Refy ───────────────────────────────────────────────────────────────────
 
 /** Lista de números do JSON; o que não é número finito sai. */
 export const numberList = (value: unknown): number[] => (Array.isArray(value) ? value.filter((n): n is number => typeof n === "number" && Number.isFinite(n)) : []);

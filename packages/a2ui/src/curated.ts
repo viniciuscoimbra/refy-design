@@ -1,6 +1,6 @@
 // Peças das famílias da curadoria (lotes 1 a 4 e 6) e de 12 famílias que já existiam na web e no
 // celular (Stat, gráficos, Avatar, GeoAreaPicker, Rating, KeyValueList, EntityCard, ProgressBar, Table,
-// DeliveryTracker, ImageGallery, InstallmentPicker) e o Ticket (lote 2 por indústria) no catálogo A2UI do refy: só o contrato JSON, sem
+// DeliveryTracker, ImageGallery, InstallmentPicker) e o Ticket (lote 2 por indústria) no catálogo A2UI do Refy: só o contrato JSON, sem
 // React e sem DOM. A web (catalog.tsx), o React Native (native.tsx) e o validador do servidor
 // (definition.ts) leem as mesmas APIs, então o agente manda o mesmo JSON para os três.
 //
@@ -589,7 +589,7 @@ export function createCuratedApis(basic: BasicApis) {
     label: str("Accessible name of the group.").optional(),
   });
 
-  // ── Peças que já existiam no refy (web e celular) e entram no catálogo ──────────────────────────────
+  // ── Peças que já existiam no Refy (web e celular) e entram no catálogo ──────────────────────────────
   // Função e nó React do componente viram dado: formatY/formatValue viram um formato do Intl, a célula
   // da Table vira coluna com chave e formato, o slot vira id de outra peça e o clique vira `action`.
 

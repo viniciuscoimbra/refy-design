@@ -1,4 +1,4 @@
-# refy
+# Refy
 
 <!-- badges:start -->
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 <!-- badges:end -->
 
-**Your design, your way.** refy is a React and TypeScript design system for web and mobile, built for AI agents to use well. One theme file changes the whole interface; the components keep their behavior.
+**Your design, your way.** Refy is a React and TypeScript design system for web and mobile, built for AI agents to use well. One theme file changes the whole interface; the components keep their behavior.
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
@@ -19,15 +19,15 @@
 
 - Site and docs: [refy.design](https://refy.design/en)
 - [Playground](https://refy.design/en/playground): pick a theme, change colors, fonts, shapes and motion, and export it.
-- [Templates](https://refy.design/en/templates): full screens for a purpose, running on refy.
+- [Templates](https://refy.design/en/templates): full screens for a purpose, running on Refy.
 - [MCP server](docs/MCP.md) for Claude Code, Codex, Kiro and VS Code.
 - In the official stores: [refy in the Claude directory](https://claude.ai/directory/refy-design) and [refy in ChatGPT plugins](https://chatgpt.com/plugins/plugin_asdk_app_6af4e5a94ea481919e41373eec640825), with nothing to install.
 - [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-## When to use refy
+## When to use Refy
 
 - You want a product interface with your own identity without forking a design system. A theme is one JSON file: colors, fonts, shape, spacing and motion.
-- An AI agent builds or changes your screens. refy ships a versioned catalog, a CLI and an MCP server, so the agent looks up the right component and checks its own code.
+- An AI agent builds or changes your screens. Refy ships a versioned catalog, a CLI and an MCP server, so the agent looks up the right component and checks its own code.
 - You ship on the web and in React Native with the same props and the same theme.
 - Your agent sends [A2UI](https://a2ui.org) messages and you want them drawn with your design system.
 
@@ -53,7 +53,7 @@
 |---|---|---|
 | [`@refy-design/web`](https://www.npmjs.com/package/@refy-design/web) | React components, themes, agent catalog, CLI and MCP server | [![npm](https://img.shields.io/npm/v/@refy-design/web.svg)](https://www.npmjs.com/package/@refy-design/web) |
 | [`@refy-design/mobile`](packages/native/README.md) | React Native components with the same props and theme | [![npm](https://img.shields.io/npm/v/@refy-design/mobile.svg)](https://www.npmjs.com/package/@refy-design/mobile) |
-| [`@refy-design/a2ui`](packages/a2ui/README.md) | refy as an A2UI 1.0 catalog, for web and React Native | [![npm](https://img.shields.io/npm/v/@refy-design/a2ui.svg)](https://www.npmjs.com/package/@refy-design/a2ui) |
+| [`@refy-design/a2ui`](packages/a2ui/README.md) | Refy as an A2UI 1.0 catalog, for web and React Native | [![npm](https://img.shields.io/npm/v/@refy-design/a2ui.svg)](https://www.npmjs.com/package/@refy-design/a2ui) |
 
 ## Install
 
@@ -65,7 +65,7 @@ Load the styles once and use the public exports:
 
 ```tsx
 import '@refy-design/web/tokens.css';
-import '@refy-design/web/fonts.css'; // optional: local fonts shipped by refy
+import '@refy-design/web/fonts.css'; // optional: local fonts shipped by Refy
 import { Button, Input, ThemeProvider } from '@refy-design/web';
 import type { RefyTheme } from '@refy-design/web';
 import themeData from './theme.json';
@@ -88,7 +88,7 @@ export function SignUp() {
 
 Next.js App Router (Server Components): [docs/NEXT_E_REACT_NATIVE.md](docs/NEXT_E_REACT_NATIVE.md). React Native: `npx expo install @refy-design/mobile react-native-svg`, with the same props and the same theme JSON as the web ([guide](packages/native/README.md)). The glass theme draws real glass on the phone when the app also installs `@shopify/react-native-skia`, which is optional.
 
-A2UI: `npm install @refy-design/a2ui` draws an agent's A2UI 1.0 messages with refy components and theme, on the web or in React Native (`@refy-design/a2ui/native`) ([guide](packages/a2ui/README.md)).
+A2UI: `npm install @refy-design/a2ui` draws an agent's A2UI 1.0 messages with Refy components and theme, on the web or in React Native (`@refy-design/a2ui/native`) ([guide](packages/a2ui/README.md)).
 
 ## Use with agents
 
@@ -104,16 +104,16 @@ npm exec --offline -- refy-agent check src/Screen.tsx src/screen.css
 The same kit runs as an MCP server. In Claude Code:
 
 ```bash
-claude mcp add refy -- npx --no-install refy-mcp
+claude mcp add Refy -- npx --no-install refy-mcp
 ```
 
-It has 11 tools: `refy_search` finds the family for a need written in English, Portuguese or Spanish; `refy_component` reads the API; `refy_collections` lists the collections; `refy_validate` checks code against the API and the `check` rules; `refy_theme_generate` and `refy_theme_validate` create and check a theme with AA contrast; `refy_theme_extract` pulls a theme from a site; `refy_translate` reads a site or screen description and says what refy uses in each region; `refy_template` returns a whole-screen template; `refy_audit` grades how closely a site or project follows refy, from published criteria; `refy_compare` compares a capture of the original with the refy screen. The remote server (refy.design/mcp) has all but `refy_compare`, because it does not read files from your machine. [Other clients and limits](docs/MCP.md).
+It has 11 tools: `refy_search` finds the family for a need written in English, Portuguese or Spanish; `refy_component` reads the API; `refy_collections` lists the collections; `refy_validate` checks code against the API and the `check` rules; `refy_theme_generate` and `refy_theme_validate` create and check a theme with AA contrast; `refy_theme_extract` pulls a theme from a site; `refy_translate` reads a site or screen description and says what Refy uses in each region; `refy_template` returns a whole-screen template; `refy_audit` grades how closely a site or project follows Refy, from published criteria; `refy_compare` compares a capture of the original with the Refy screen. The remote server (refy.design/mcp) has all but `refy_compare`, because it does not read files from your machine. [Other clients and limits](docs/MCP.md).
 
 ### Try it on Glama
 
 [![viniciuscoimbra/refy-design MCP server](https://glama.ai/mcp/servers/viniciuscoimbra/refy-design/badges/score.svg)](https://glama.ai/mcp/servers/viniciuscoimbra/refy-design)
 
-refy is listed on [Glama](https://glama.ai/mcp/servers/viniciuscoimbra/refy-design): browse its tools and quality score, and test the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
+Refy is listed on [Glama](https://glama.ai/mcp/servers/viniciuscoimbra/refy-design): browse its tools and quality score, and test the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
 
 ## What is in the catalog
 
@@ -155,4 +155,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Changes follow [OpenSpec](openspec/spec
 
 ## License
 
-refy is licensed under [Apache 2.0](LICENSE), with the [NOTICE](NOTICE). Versions up to 1.9.3 were released under MIT. The refy name and logo follow [TRADEMARKS.md](TRADEMARKS.md).
+Refy is licensed under [Apache 2.0](LICENSE), with the [NOTICE](NOTICE). Versions up to 1.9.3 were released under MIT. The Refy name and logo follow [TRADEMARKS.md](TRADEMARKS.md).

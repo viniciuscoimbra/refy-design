@@ -4,7 +4,7 @@
   "usage": {
     "howToUse": [
       "Use it around content in languages written right to left, such as Arabic and Hebrew.",
-      "Set `dir=\"rtl\"`: the refy components inside flip. In your own layout, use start and end instead of left and right."
+      "Set `dir=\"rtl\"`: the Refy components inside flip. In your own layout, use start and end instead of left and right."
     ],
     "alternatives": [
       "The whole app in one language: set `dir` on the `<html>` tag."

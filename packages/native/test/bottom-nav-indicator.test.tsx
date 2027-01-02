@@ -3,7 +3,7 @@ import { RefyProvider } from "../src";
 import { IconSlot } from "../src/icon";
 import cobalto from "../../../src/themes/cobalto.json";
 
-// O ícone do item atual fica sobre o indicador: com --primary-ink dava 1,25:1 no refy claro e 1,63:1 no cobalto claro.
+// O ícone do item atual fica sobre o indicador: com --primary-ink dava 1,25:1 no Refy claro e 1,63:1 no cobalto claro.
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;

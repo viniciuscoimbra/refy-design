@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in refy does not work as documented.
+description: Something in Refy does not work as documented.
 labels: ["bug"]
 body:
   - type: markdown

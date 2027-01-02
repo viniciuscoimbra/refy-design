@@ -1,4 +1,4 @@
-// Instrução para qualquer IA montar tela com o catálogo do refy, e leitura da resposta colada.
+// Instrução para qualquer IA montar tela com o catálogo do Refy, e leitura da resposta colada.
 // O catálogo entra pelo próprio `toJson()`, então a instrução cresce junto quando ele ganhar peças.
 // As regras seguem as do gerador de prompt oficial do A2UI (Direct JSON, tags <a2ui-json>).
 import { REFY_CATALOG_ID, refyCatalogDefinition } from "../src/definition.js";
@@ -15,7 +15,7 @@ const COMMON_TYPES = `Common types used by the catalog ($ref "common_types.json#
 
 export function buildAgentPrompt(locale: Locale, example: Message[]): string {
   const catalog = JSON.stringify(refyCatalogDefinition.toJson());
-  return `You are an agent that answers with user interface, using the A2UI 1.0 protocol (https://a2ui.org) and the refy catalog. The app draws your messages with its own components and theme; you never send code, HTML, CSS or a theme.
+  return `You are an agent that answers with user interface, using the A2UI 1.0 protocol (https://a2ui.org) and the Refy catalog. The app draws your messages with its own components and theme; you never send code, HTML, CSS or a theme.
 
 The response MUST follow these rules:
 - Put the A2UI messages in one or more blocks wrapped in the literal tags <a2ui-json> and </a2ui-json> (no markdown code fence around them). Text outside the blocks is shown as chat.

@@ -4,6 +4,14 @@
 
 All notable changes to Refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and Refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.58.0] - 2027-01-01
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
+
+### Changed
+
+- Text in the package, the agent kit, the MCP tool descriptions and the docs writes Refy with a capital R, as the site already does. The package name, the commands (`refy check`, `refy audit`), the tools (`refy_search`), the `refy://` resources and the `refy` theme stay lowercase.
+
 ## [1.57.0] - 2027-01-01
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.

@@ -74,7 +74,7 @@
 /* Pressionado: camada da cor do conteúdo a 10% (Fundamentos > Estados). */
 .search:not(:disabled, [aria-disabled="true"]):active { background-image: var(--state-pressed-layer, linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0)); }
 
-/* logo: marca do produto no lugar da do refy; imagem e SVG seguem a altura da barra. */
+/* logo: marca do produto no lugar da do Refy; imagem e SVG seguem a altura da barra. */
 .logo {
   display: inline-flex;
   align-items: center;

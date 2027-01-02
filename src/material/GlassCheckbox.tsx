@@ -2,7 +2,7 @@
 // Tampa de vidro do Checkbox no material vidro: uma caixa rebaixada, a marca que se desenha
 // por baixo e uma tampa de vidro que incha no toque. Forma, molas e desenho são os de
 // useGlassCap e do Checkbox do Liquid Glass UI (controls/Checkbox.tsx, MIT, Bilal Abdullah
-// Gürşen, commit 476bd84). Estado, teclado e rótulo continuam no <input type="checkbox"> do refy.
+// Gürşen, commit 476bd84). Estado, teclado e rótulo continuam no <input type="checkbox"> do Refy.
 import { useEffect, useRef } from "react";
 import { roundRect, scaleOptics } from "./liquidGlass/controls/glass/draw";
 import { PRESS, pressedLens, saturate, sliderOptics, stepSpring } from "./liquidGlass/controls/glass/physics";

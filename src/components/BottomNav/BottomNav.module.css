@@ -71,7 +71,7 @@
   transition: background var(--motion-feedback-duration);
 }
 /* O ícone fica sobre o indicador: a cor é a do texto sobre --primary-container, não --primary-ink, que em
-   vários temas claros é quase a mesma cor do indicador (1,25:1 no refy, 1,63:1 no cobalto). */
+   vários temas claros é quase a mesma cor do indicador (1,25:1 no Refy, 1,63:1 no cobalto). */
 .current .icon { background: var(--bottom-nav-indicator, var(--primary-container)); color: var(--bottom-nav-indicator-ink, var(--on-primary-container)); }
 .icon > svg,
 .icon > :not(.badge) {

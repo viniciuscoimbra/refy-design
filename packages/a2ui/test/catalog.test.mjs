@@ -90,7 +90,7 @@ const cases = [
   ["LogViewer", [v({ id: "root", component: "LogViewer", label: "Log do build", lines: ["npm ci", "ERROR falhou o teste"] })], /Log do build.*falhou o teste/s],
   ["KeyValueEditor", [v({ id: "root", component: "KeyValueEditor", label: "Variáveis", value: [{ key: "API_URL", value: "https://api.exemplo.com", secret: false }] })], /Variáveis.*API_URL/s],
   ["PresenceAvatars", [v({ id: "root", component: "PresenceAvatars", people: [{ id: "ana", name: "Ana Souza" }, { id: "bia", name: "Bia Lima", status: "away" }] })], /Ana Souza|AS/],
-  // Peças que já existiam no refy.
+  // Peças que já existiam no Refy.
   ["Stat", [v({ id: "root", component: "Stat", label: "Saldo", value: "R$ 3.700", delta: { value: "+12%", trend: "up" }, chart: "s" }), v({ id: "s", component: "Sparkline", data: [1, 3, 2, 5], label: "Saldo subindo" })], /Saldo.*R\$ 3\.700.*\+12%.*<svg/s],
   ["LineChart", [v({ id: "root", component: "LineChart", title: "Vendas", data: [120, 180, 150], xLabels: ["jan", "fev", "mar"], format: { style: "currency", currency: "BRL" }, label: "Vendas sobem em fevereiro" })], /Vendas.*<svg/s],
   ["AreaChart", [v({ id: "root", component: "AreaChart", title: "Acessos", series: [{ name: "Web", data: [3, 5, 4] }, { name: "App", data: [2, 2, 6] }], stacked: true, label: "Acessos por canal" })], /Acessos.*<svg/s],
@@ -129,7 +129,7 @@ const cases = [
 ];
 
 for (const [name, components, pattern] of cases) {
-  test(`desenha ${name} com o componente do refy`, async () => {
+  test(`desenha ${name} com o componente do Refy`, async () => {
     const { html, errors } = await render(components, { nome: "Ana" });
     assert.deepEqual(errors, []);
     assert.match(html, pattern);

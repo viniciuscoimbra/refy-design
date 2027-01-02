@@ -1,5 +1,5 @@
 // Os valores que o shader de lente (lens-sksl.ts) recebe, calculados como o motor da web calcula
-// para cada vidro do refy: as óticas de src/material/Glass.tsx (CARD_OPTICS, FIELD_OPTICS,
+// para cada vidro do Refy: as óticas de src/material/Glass.tsx (CARD_OPTICS, FIELD_OPTICS,
 // PANE_OPTICS e o botão sem óticas próprias), a lente de glass-layer.tsx (swell, bisel, sombra e
 // refração que mudam com o aperto) e os uniforms de engine.ts (draw). Tudo em unidades de desenho:
 // a altura de repouso do vidro vale 120 (DESIGN_HEIGHT), e uUnit diz quantos pixels do aparelho
@@ -13,7 +13,7 @@
 export type Rgb = [number, number, number];
 export type LensKind = "control" | "surface" | "field" | "pane" | "toast" | "tile";
 
-/** O subconjunto de GlassOptics da web (glass-layer.tsx) que os vidros do refy usam. */
+/** O subconjunto de GlassOptics da web (glass-layer.tsx) que os vidros do Refy usam. */
 export interface LensOptics {
   bendMode?: "radial";
   borderColor?: Rgb;
@@ -63,7 +63,7 @@ const PANE: LensOptics = {
   dark: { tintColor: BLACK, borderColor: WHITE, borderAlpha: 0.79 },
 };
 
-/** Cada vidro do refy: as óticas, a tinta, o fosco em px e se incha no toque (GlassFill da web). */
+/** Cada vidro do Refy: as óticas, a tinta, o fosco em px e se incha no toque (GlassFill da web). */
 export const LENS_KINDS: Record<LensKind, { optics: LensOptics | undefined; tint: number; blur: number; swell: boolean }> = {
   control: { optics: undefined, tint: 0.6, blur: 0, swell: true },
   surface: { optics: CARD, tint: 0.85, blur: 3, swell: false },

@@ -1,6 +1,6 @@
 ---
 name: refy-tela
-description: Monta ou converte uma tela React com o design system Refy e confere o código contra a API real dos componentes. Use quando a pessoa pedir uma tela, página, formulário ou componente "com refy", ou quiser trocar controles soltos por componentes do Refy.
+description: Monta ou converte uma tela React com o design system Refy e confere o código contra a API real dos componentes. Use quando a pessoa pedir uma tela, página, formulário ou componente "com Refy", ou quiser trocar controles soltos por componentes do Refy.
 ---
 
 # Tela com Refy

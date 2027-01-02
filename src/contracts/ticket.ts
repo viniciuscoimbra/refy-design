@@ -51,7 +51,7 @@ export interface TicketBadge {
   assistance?: boolean;
 }
 
-/** Kind of code to scan. "qr" is drawn by the refy QRCode; the others come as an image in `src`. */
+/** Kind of code to scan. "qr" is drawn by the Refy QRCode; the others come as an image in `src`. */
 export type TicketCodeType = "qr" | "aztec" | "pdf417" | "code128";
 
 /** The code read at the gate or the door. */

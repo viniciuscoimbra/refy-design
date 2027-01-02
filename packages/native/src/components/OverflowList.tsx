@@ -23,7 +23,7 @@ export function nativeVisibleCount(total: number, maxVisible = 3, minVisible = 0
 
 /**
  * Itens numa linha; os que passam de `maxVisible` (padrão 3) vão para um botão "+N" que abre o
- * Menu do refy com os escondidos. No nativo não há medição de largura: quem decide quantos cabem
+ * Menu do Refy com os escondidos. No nativo não há medição de largura: quem decide quantos cabem
  * é `maxVisible` (divergência documentada). `collapseFrom="start"` põe o "+N" na frente.
  */
 export function OverflowList({ items, collapseFrom = "end", minVisible = 0, maxVisible, renderItem, renderOverflow, onSelect, onOverflowChange, label, readOnly = false, style, ...rest }: OverflowListProps) {

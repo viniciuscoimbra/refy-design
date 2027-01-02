@@ -551,7 +551,7 @@ Choose something else:
 
 How to use:
 
-- Use it for the refy brand in headers, footers and splash screens.
+- Use it for the Refy brand in headers, footers and splash screens.
 - Use `markOnly` where only the symbol fits, and `tone` for dark or light backgrounds. The symbol takes the main color of the theme.
 - For your product's brand, pass your logo (an image or an SVG) as `children` with an `aria-label` that names it; `brand` only knows "refy". In the top bar, use the `logo` of Topbar.
 
@@ -814,7 +814,7 @@ Choose something else:
 How to use:
 
 - Use it around content in languages written right to left, such as Arabic and Hebrew.
-- Set `dir="rtl"`: the refy components inside flip. In your own layout, use start and end instead of left and right.
+- Set `dir="rtl"`: the Refy components inside flip. In your own layout, use start and end instead of left and right.
 
 Choose something else:
 
@@ -3345,7 +3345,7 @@ Choose something else:
 How to use:
 
 - Use it for the screen of a video call, as in telehealth and meeting apps. Pass `participants` (`id`, `name`, `muted`, `cameraOff`, `isSelf`) and `state`: `preview`, `waiting`, `inCall` (default), `reconnecting` or `ended`.
-- refy does not transmit video. On the web each person brings a `MediaStream` in `stream`, which plays in a `<video playsInline autoPlay>` muted for `isSelf`, or a ready node in `video`. On mobile only `video` exists, e.g. the view of your call SDK.
+- Refy does not transmit video. On the web each person brings a `MediaStream` in `stream`, which plays in a `<video playsInline autoPlay>` muted for `isSelf`, or a ready node in `video`. On mobile only `video` exists, e.g. the view of your call SDK.
 - Mic and camera are controlled by the app: pass `micOn` and `cameraOn`. `onToggleMic` and `onToggleCamera` receive the new value. The buttons keep a fixed name and show their state with `aria-pressed` and a crossed-out icon.
 - `onLeave` is required. The Leave button is red and does not show in `preview` and `ended`. Switch camera and Settings show only when `onSwitchCamera` and `onSettings` are given.
 - In a one-to-one call the other person is large and your own image is small in the corner, mirrored. In a group everyone shares the grid. Each tile shows the name and, when muted, an icon read as "Microphone off". With the camera off it shows the Avatar with the initials and keeps the `<video>` mounted, because the audio comes through it.
@@ -3396,7 +3396,7 @@ How to use:
 - Write the `title` as a question with the object ("Delete project Refy?") and say what is lost in the text.
 - Name the button with the action (`confirmLabel` "Delete"), never "OK". Use `destructive` for deletion.
 - While your server runs the action, set `pending`; show the error in the dialog if it fails.
-- To warn before leaving a page with unsaved changes, open it from your router's navigation guard, with a title such as "Discard changes?" and `confirmLabel` "Discard". refy does not stop the browser's own close or reload; for that, the app listens to `beforeunload`.
+- To warn before leaving a page with unsaved changes, open it from your router's navigation guard, with a title such as "Discard changes?" and `confirmLabel` "Discard". Refy does not stop the browser's own close or reload; for that, the app listens to `beforeunload`.
 
 Choose something else:
 
@@ -3828,7 +3828,7 @@ How to use:
 - `fields` are `{ label, value, emphasis? }`. Write the value without the word of the label: `"12"`, not `"Gate 12"`. Empty values (undefined, null or blank text; `0` counts as a value) hide and the next fields move up. A part with nothing left (times, fields, badges, code, actions) leaves the screen whole.
 - `status` (`onTime`, `delayed`, `gateChanged`, `boarding`, `cancelled`) shows as a badge with a word and a color, in the page language.
 - Badges with `assistance: true` (wheelchair, help to board) show after the others, whatever the order you pass.
-- `code.type: "qr"` is drawn with the refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name ("Ticket code" by default).
+- `code.type: "qr"` is drawn with the Refy QRCode from `code.value`; `aztec`, `pdf417` and `code128` come as an image in `code.src`, on a light plate in every theme. `code.alternateText` shows under the code, so the person can type it when the scanner fails; `code.label` is the accessible name ("Ticket code" by default).
 - `actions` go under the code; the first one is the main button. "Add to wallet" is an action the app handles with its own button: the component draws no third-party wallet art.
 - `variant="row"` is one line for a list of trips: issuer, route, first time and status, without fields, code or actions.
 - Without a route, the row shows `title` (the name of the show or event). The row is not a button: to open the full ticket, put a Button or a link beside it.
@@ -4128,7 +4128,7 @@ How to use:
 - Use it at the top of each app page: where the person is, search, and the global actions.
 - Show the path in `crumbs`, open the search in `onSearchClick`, and switch views with `tabs` or `segments`.
 - Put NotificationBell, HelpMenu and UserMenu in `actions`.
-- Put your product's logo or name in `logo` (an image, an SVG or text); `brand` only knows the refy brand.
+- Put your product's logo or name in `logo` (an image, an SVG or text); `brand` only knows the Refy brand.
 - With no search, tabs or segments, use `composition="plain"`.
 
 Choose something else:

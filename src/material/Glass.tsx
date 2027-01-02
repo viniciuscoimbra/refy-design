@@ -1,5 +1,5 @@
 "use client";
-// Material vidro do refy: o tema diz `"material": "glass"` e os componentes que têm superfície
+// Material vidro do Refy: o tema diz `"material": "glass"` e os componentes que têm superfície
 // (Button, Card, Segmented, Switch) põem a camada de vidro como primeiro filho. Sem WebGL2, antes
 // do primeiro quadro ou com o material desligado, vale o CSS do tema; nada some.
 //

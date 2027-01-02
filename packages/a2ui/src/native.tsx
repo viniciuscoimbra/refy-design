@@ -349,7 +349,7 @@ export const RefyNativeChoicePicker = nativeComponent(ChoicePickerApi, ({ props 
 
 export const RefyNativeSlider = nativeComponent(SliderApi, ({ props }) => {
   const min = props.min ?? 0;
-  // `steps` é o número de divisões da faixa; o Slider do refy recebe o tamanho de cada passo.
+  // `steps` é o número de divisões da faixa; o Slider do Refy recebe o tamanho de cada passo.
   const step = props.steps ? (props.max - min) / props.steps : undefined;
   return (
     <Slider
@@ -381,7 +381,7 @@ export const REFY_NATIVE_COMPONENTS = [
   ...createCuratedNativeComponents({ ButtonApi, CheckBoxApi, ChoicePickerApi, RowApi, SliderApi, TextFieldApi }),
 ];
 
-/** O catálogo do refy desenhado com o @refy-design/mobile. Mesmo id e mesmas peças da web. */
+/** O catálogo do Refy desenhado com o @refy-design/mobile. Mesmo id e mesmas peças da web. */
 const OPEN_URL_SCHEMES = ["https:", "http:", "mailto:", "tel:"];
 
 /**
@@ -425,7 +425,7 @@ export type A2uiSurfaceError = Parameters<Parameters<SurfaceModel<NativeCatalogC
 const logSurfaceError = (error: A2uiSurfaceError) => console.error(`[refy-a2ui] ${error.code}: ${error.message}`);
 
 /**
- * Desenha uma superfície A2UI com os componentes do refy. Ponha dentro do <RefyProvider> do app.
+ * Desenha uma superfície A2UI com os componentes do Refy. Ponha dentro do <RefyProvider> do app.
  * Erros da superfície (função de ação recusada, por exemplo) vão para `onError`; sem ele, saem no
  * `console.error`, que o LogBox mostra em desenvolvimento: nunca somem calados.
  */

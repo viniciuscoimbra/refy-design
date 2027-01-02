@@ -20,7 +20,7 @@ export type TopbarComposition = "search" | "tabs" | "dense" | "plain";
 export interface TopbarProps {
   crumbs?: Crumb[];
   brand?: BrandLogoBrand;
-  /** Your product's logo or name in place of the refy brand: an `<img>`, an SVG or text. Hidden with `showBrand={false}`. */
+  /** Your product's logo or name in place of the Refy brand: an `<img>`, an SVG or text. Hidden with `showBrand={false}`. */
   logo?: ReactNode;
   showBrand?: boolean;
   /** What sits in the middle of the bar: `search` (default) the search button, `tabs` the `tabs`, `dense` a compact bar with `segments`, `plain` nothing, only brand, `leading`, crumbs and `actions`. */

@@ -26,7 +26,7 @@ const actions = {
 for (const locale of ["pt", "en", "es"]) {
   for (const factory of mod.scenarios) {
     const scenario = factory(locale, (file) => `https://refy.design/demo/${file}`);
-    test(`${scenario.id} (${locale}) passa no validador do refy`, () => {
+    test(`${scenario.id} (${locale}) passa no validador do Refy`, () => {
       const processor = createRefyValidator();
       const play = (steps) => { for (const step of steps) if (step.messages) processor.processMessages(step.messages); };
       play(scenario.steps);

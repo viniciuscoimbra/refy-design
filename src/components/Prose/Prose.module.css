@@ -10,7 +10,7 @@
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
-/* O ritmo vale também dentro de seção e figura: componentes do refy (CodeBlock, Callout) não
+/* O ritmo vale também dentro de seção e figura: componentes do Refy (CodeBlock, Callout) não
    trazem margem própria, então quem dá o espaço entre eles é o texto corrido. */
 .prose > * + *,
 .prose :is(section, article, figure) > * + * {
@@ -50,7 +50,7 @@
 .prose li + li {
   margin-top: 0.5em;
 }
-/* Só o link escrito no texto. Link de componente do refy (NavCard, Button com href) tem classe e
+/* Só o link escrito no texto. Link de componente do Refy (NavCard, Button com href) tem classe e
    segue o próprio estilo; antes ficava sublinhado dentro do Prose. */
 .prose a:not([class]) {
   color: var(--primary-ink);
@@ -85,7 +85,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
 }
-/* Tabela escrita no texto. Especificidade zero: uma Table do refy dentro do Prose manda nas
+/* Tabela escrita no texto. Especificidade zero: uma Table do Refy dentro do Prose manda nas
    próprias células (número à direita, padding da densidade), em vez de herdar o texto corrido. */
 :where(.prose) :where(table) {
   width: 100%;

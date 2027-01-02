@@ -2,7 +2,7 @@
 
 [English](../../GOVERNANCE.md) · [Español](../es/GOVERNANCE.md)
 
-O refy tem um mantenedor responsável, que responde pelo que é publicado. Qualquer pessoa pode propor mudança, revisar ou relatar uma melhoria de segurança.
+O Refy tem um mantenedor responsável, que responde pelo que é publicado. Qualquer pessoa pode propor mudança, revisar ou relatar uma melhoria de segurança.
 
 ## Papéis
 
@@ -27,7 +27,7 @@ Mudança que quebra compatibilidade, mudança de licença e mudança neste docum
 
 ## Versões
 
-O refy segue o [versionamento semântico](https://semver.org/lang/pt-BR/). Patch corrige sem mudar API. Minor acrescenta sem quebrar. Major quebra, com guia de migração no CHANGELOG. Cada versão tem tag `vX.Y.Z` e pacote anexado ao release. O processo está em [RELEASES.md](RELEASES.md).
+O Refy segue o [versionamento semântico](https://semver.org/lang/pt-BR/). Patch corrige sem mudar API. Minor acrescenta sem quebrar. Major quebra, com guia de migração no CHANGELOG. Cada versão tem tag `vX.Y.Z` e pacote anexado ao release. O processo está em [RELEASES.md](RELEASES.md).
 
 ## Mudar esta governança
 

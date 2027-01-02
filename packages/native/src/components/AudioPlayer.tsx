@@ -10,7 +10,7 @@ import { baseText, hitSlopFor, renderText } from "../primitives";
 export interface AudioPlayerState { playing: boolean; position: number; duration?: number }
 
 /**
- * Só no nativo: ponte com o player do app (expo-audio, react-native-track-player). O refy
+ * Só no nativo: ponte com o player do app (expo-audio, react-native-track-player). O Refy
  * desenha os controles; quem toca é o app.
  */
 export interface AudioPlayerController {

@@ -1,4 +1,4 @@
-// Núcleo do movimento expressivo do refy: Web Animations API, sem dependência. Cada função respeita
+// Núcleo do movimento expressivo do Refy: Web Animations API, sem dependência. Cada função respeita
 // a preferência de movimento reduzido do sistema e a opção do tema (--motion-reduced: 1), devolve um
 // jeito de desfazer o que ligou e não faz nada fora do navegador (SSR).
 import { motionCurves, type MotionKind, type MotionScheme, type MotionSpeed } from "./tokens";

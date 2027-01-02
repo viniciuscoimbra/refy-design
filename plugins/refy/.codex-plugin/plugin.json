@@ -1,6 +1,6 @@
 {
   "name": "refy",
-  "version": "1.57.0",
+  "version": "1.58.0",
   "description": "Telas com o design system Refy: busca o componente pela necessidade, confere o código contra a API real e gera tema claro e escuro, inclusive a partir de um site.",
   "author": {
     "name": "Vinícius Coimbra",
@@ -31,9 +31,9 @@
     ],
     "websiteURL": "https://refy.design",
     "defaultPrompt": [
-      "Faça uma tela de login com refy",
-      "Crie um tema refy a partir de um site",
-      "Confira esta tela contra o refy"
+      "Faça uma tela de login com Refy",
+      "Crie um tema Refy a partir de um site",
+      "Confira esta tela contra o Refy"
     ],
     "brandColor": "#2163ad",
     "supportURL": "https://github.com/viniciuscoimbra/refy-design/issues",

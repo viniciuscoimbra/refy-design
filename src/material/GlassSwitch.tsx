@@ -2,7 +2,7 @@
 // Trilho e botão de vidro do Switch no material vidro. A forma, as molas e o desenho são os do
 // Switch do Liquid Glass UI (controls/Switch.tsx, MIT, Bilal Abdullah Gürşen, commit 476bd84):
 // trilho 137×60 e botão 81×51 em unidades de desenho, escalados para a altura do switch. O
-// estado, o teclado e o rótulo continuam no <input role="switch"> do refy; aqui só o desenho e o
+// estado, o teclado e o rótulo continuam no <input role="switch"> do Refy; aqui só o desenho e o
 // arrasto. Sem WebGL2 o canvas fica vazio e o trilho de CSS por baixo continua valendo.
 import { useEffect, useRef } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";

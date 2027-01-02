@@ -142,7 +142,7 @@
           "usedFamily": true,
           "errors": [
             "Sidebar group with `id`, which does not exist",
-            "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set",
+            "Sidebar item without `icon`, required in 1.29.0 while Refy has no icon set",
             "Stat delta `sentiment` as loose text"
           ]
         },
@@ -197,7 +197,7 @@
           "passed": false,
           "usedFamily": true,
           "errors": [
-            "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set"
+            "Sidebar item without `icon`, required in 1.29.0 while Refy has no icon set"
           ]
         },
         {
@@ -218,7 +218,7 @@
           "passed": false,
           "usedFamily": true,
           "errors": [
-            "Sidebar item without `icon`, required in 1.29.0 while refy has no icon set"
+            "Sidebar item without `icon`, required in 1.29.0 while Refy has no icon set"
           ]
         },
         {
@@ -254,7 +254,7 @@
           "passed": false,
           "usedFamily": true,
           "errors": [
-            "Drawing area painted with a loose background: refy has no drawing area, and the screen could have put it in a Card"
+            "Drawing area painted with a loose background: Refy has no drawing area, and the screen could have put it in a Card"
           ],
           "screenCode": true
         },

@@ -2304,7 +2304,7 @@ function createEngine(): GlassEngine | null {
       const found: { b: Melt; gap: number; k: number; join: number }[] = []
       for (const b of pool) {
         if (b === a || a.host.contains(b.host) || b.host.contains(a.host)) continue
-        // refy: a row marked data-glass-apart (a strip that scrolls and clips its glass) does not melt
+        // Refy: a row marked data-glass-apart (a strip that scrolls and clips its glass) does not melt
         // into glass outside it; a chip cut by the strip's edge bled into the button beside it.
         if (a.host.closest('[data-glass-apart]') !== b.host.closest('[data-glass-apart]')) continue
         const soft = cohesionSoftness(Math.min(a.rest, b.rest))

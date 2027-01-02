@@ -2,7 +2,7 @@
 
 [English](../../CODE_OF_CONDUCT.md) · [Español](../es/CODE_OF_CONDUCT.md)
 
-O refy adota o [Contributor Covenant 2.1](https://www.contributor-covenant.org/pt-br/version/2/1/code_of_conduct/) em todos os espaços do projeto: issues, pull requests, discussões e qualquer canal que fale em nome do refy.
+O Refy adota o [Contributor Covenant 2.1](https://www.contributor-covenant.org/pt-br/version/2/1/code_of_conduct/) em todos os espaços do projeto: issues, pull requests, discussões e qualquer canal que fale em nome do Refy.
 
 ## O que esperamos
 

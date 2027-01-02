@@ -19,7 +19,7 @@ export interface ColorFieldProps extends ColorFieldCoreProps {
 }
 
 /**
- * Campo de cor do refy: amostra que abre o seletor, e o valor hexadecimal editável ao lado.
+ * Campo de cor do Refy: amostra que abre o seletor, e o valor hexadecimal editável ao lado.
  * O seletor tem matiz, saturação e luminosidade em Sliders (teclado e leitor de tela) e,
  * opcionalmente, as cores do tema como atalhos. Sem `<input type="color">` do navegador.
  */

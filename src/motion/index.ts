@@ -1,4 +1,4 @@
-// @refy-design/web/motion: movimento expressivo opcional do refy (revelar, texto por partes, FLIP,
+// @refy-design/web/motion: movimento expressivo opcional do Refy (revelar, texto por partes, FLIP,
 // magnético, inclinação, contador, faixa em loop, troca de tela). Sem dependência: Web Animations API
 // e CSS. Os componentes do pacote principal continuam com o movimento funcional (tokens --motion-*),
 // e nada aqui entra no bundle de quem não importa este caminho.

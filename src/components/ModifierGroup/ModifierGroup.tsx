@@ -30,7 +30,7 @@ export function useModifierRule() {
 
 /**
  * ModifierGroup: adicionais de um item de cardápio. O modo sai das regras: rádio (escolha 1 de
- * várias), caixas (até N) ou quantidade com o NumberInput do refy (opção com `max` acima de 1).
+ * várias), caixas (até N) ou quantidade com o NumberInput do Refy (opção com `max` acima de 1).
  * A regra aparece em texto embaixo do nome; esgotada recebe foco e é lida como "esgotado", sem poder
  * ser escolhida; os grupos de uma opção abrem embaixo dela enquanto está escolhida. O preço segue
  * `formatOptions`, e as unidades mais baratas saem grátis quando há `freeCount`.

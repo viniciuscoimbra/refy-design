@@ -1,7 +1,7 @@
 [
   {
     "name": "ThemeProvider",
-    "description": "Applies a theme and a color mode to every refy component inside it. Put one around the app; nest another to show a part in a different theme.",
+    "description": "Applies a theme and a color mode to every Refy component inside it. Put one around the app; nest another to show a part in a different theme.",
     "import": "import { ThemeProvider } from '@refy-design/web';",
     "props": [
       {

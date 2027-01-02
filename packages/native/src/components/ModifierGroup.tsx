@@ -33,7 +33,7 @@ export function modifierOptionLabel(option: ModifierOption, price: string) {
 
 /**
  * Adicionais de um item de cardápio, com as mesmas regras da web (cópia idêntica em `pure/modifiers.ts`):
- * rádio, caixas ou quantidade com o NumberInput do refy, conforme o mínimo, o máximo e o `max` das
+ * rádio, caixas ou quantidade com o NumberInput do Refy, conforme o mínimo, o máximo e o `max` das
  * opções. Esgotada é lida como "esgotado" e não pode ser escolhida; os grupos de uma opção abrem
  * embaixo dela enquanto está escolhida.
  */

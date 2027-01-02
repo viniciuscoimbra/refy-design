@@ -116,8 +116,8 @@ test("o selo mostra a nota, a cobertura, a data e a versão do relatório, sem s
   assert.ok(svg.includes(`>${report.grade.letter}<`));
   assert.ok(svg.includes("2/3"));
   assert.ok(svg.includes("2026-12-30"));
-  assert.ok(svg.includes("refy 9.9.9"));
-  assert.match(svg, /<title>[^<]*refy[^<]*<\/title>/);
+  assert.ok(svg.includes("Refy 9.9.9"));
+  assert.match(svg, /<title>[^<]*Refy[^<]*<\/title>/);
   assert.doesNotMatch(svg, /<script|@import|url\(|href="http/i);
   assert.throws(() => badgeSvg({ ...report, grade: null }), /grade/i);
 });
@@ -181,7 +181,7 @@ test("relatório guardado: a nota bate com as contagens e o selo com o relatóri
     assert.equal(report.grade.score, score, `${file}: nota`);
     assert.equal(report.grade.letter, gradeOf(score), `${file}: letra`);
     const svg = badgeSvg(report);
-    assert.ok(svg.includes(report.date) && svg.includes(`refy ${report.measuredWith.version}`) && svg.includes(`>${report.grade.letter}<`), file);
+    assert.ok(svg.includes(report.date) && svg.includes(`Refy ${report.measuredWith.version}`) && svg.includes(`>${report.grade.letter}<`), file);
   }
 });
 

@@ -94,7 +94,7 @@ O esbuild descarta o JavaScript das famílias não usadas, mas monta o CSS pelo 
 
 ## Textos prontos e tokens, 11/11/2026
 
-O artigo da LBP sobre o refy mediu 184 KB de JS gzip num app real e disse, com razão, que o número não isolava o refy. A medição por família (`node scripts/measure-family-cost.mjs`, depois do `npm run build`) achou dois custos que nenhuma família precisava pagar:
+O artigo da LBP sobre o Refy mediu 184 KB de JS gzip num app real e disse, com razão, que o número não isolava o Refy. A medição por família (`node scripts/measure-family-cost.mjs`, depois do `npm run build`) achou dois custos que nenhuma família precisava pagar:
 
 - Qualquer componente com texto pronto (Tabs, Pagination, Callout, Table e mais 65) levava o dicionário em inglês de todos os componentes, 16 KB sem gzip. Agora cada componente importa só o próprio texto; `LocaleProvider` continua trazendo os três idiomas, porque é ele que troca o idioma. `node scripts/check-messages-split.mjs`, no `npm run check`, reprova a volta.
 - `tokens.css` repetia nos modos claro, escuro e editorial os mesmos 312 de 399 tokens. O que é igual nos três modos agora sai uma vez, num seletor que casa os mesmos elementos. Num navegador, 33.930 valores computados (raiz, escopo aninhado, troca de modo e tema próprio) saíram iguais antes e depois.

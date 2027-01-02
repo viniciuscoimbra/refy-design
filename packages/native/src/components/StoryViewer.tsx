@@ -100,7 +100,7 @@ export interface StoryViewerProps extends StoryViewerCoreProps, Omit<ViewProps, 
   /**
    * Só no nativo: desenha o vídeo de um item (expo-video, react-native-video). Chame `onDuration` com os
    * segundos quando souber e `onEnd` no fim; respeite `paused`. Sem ela, o item de vídeo mostra o `alt`
-   * sobre fundo escuro e dura `duration` (padrão 5 s): o refy não traz player nativo.
+   * sobre fundo escuro e dura `duration` (padrão 5 s): o Refy não traz player nativo.
    */
   renderVideo?: (item: StoryItem, state: { paused: boolean; onEnd: () => void; onDuration: (seconds: number) => void }) => ReactNode;
 }

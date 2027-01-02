@@ -2,7 +2,7 @@
 
 [English](../../SECURITY.md) · [Português](../pt-BR/SECURITY.md)
 
-refy recibe mejoras de seguridad por un canal privado, para que la corrección salga antes de que los detalles sean públicos.
+Refy recibe mejoras de seguridad por un canal privado, para que la corrección salga antes de que los detalles sean públicos.
 
 ## Versiones con soporte
 

@@ -24,7 +24,7 @@ const filters: IntentFilterGroup[] = [
 type Money = (value: number) => string;
 
 // Local, deterministic reading of the request; in a real app this function calls your model.
-// It understands English, Portuguese and Spanish, the languages the refy site renders this template in.
+// It understands English, Portuguese and Spanish, the languages the Refy site renders this template in.
 const numbers: Record<string, number> = { one: 1, two: 2, three: 3, um: 1, uma: 1, dois: 2, duas: 2, "três": 3, tres: 3, uno: 1, una: 1, dos: 2 };
 // "Does not need to be near the subway" drops the criterion: before, any mention of the subway turned it on.
 const negation = "(?:no need|doesn'?t need|don'?t need|does not need|not|without|não precisa|nao precisa|não quero|sem|no hace falta|no necesito|sin)";
