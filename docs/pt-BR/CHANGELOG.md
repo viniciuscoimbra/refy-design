@@ -4,6 +4,14 @@
 
 Todas as mudanças relevantes do Refy ficam registradas aqui. O formato segue o [Keep a Changelog 1.1](https://keepachangelog.com/pt-BR/1.1.0/) e o Refy segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão agrupa as mudanças em Adicionado, Alterado, Obsoleto, Removido, Corrigido e Segurança. O original em inglês é a referência.
 
+## [1.60.0] - 2027-01-02
+
+Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.
+
+### Corrigido
+
+- Tema Glass (`"material": "glass"`): a caixa que rola não rola mais além do conteúdo por causa do vidro dentro dela. Cada peça de vidro desenha numa tela maior que ela (sombra, borda, o inchaço do toque), e essa tela entrava na conta de rolagem da caixa em volta. No celular, uma fileira de chips com `overflow-x: auto` rolava 28px para cima e para baixo, e a gaveta de navegação do site rolava 13px de lado. Agora a tela para no fim do que a caixa contém; nada que aparecia é cortado, e o vidro fica igual.
+
 ## [1.59.0] - 2027-01-02
 
 Mobile: o `@refy-design/mobile` não acompanha e fica em 1.28.0.

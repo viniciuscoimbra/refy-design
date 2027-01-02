@@ -4,6 +4,14 @@
 
 Todos los cambios relevantes de Refy quedan registrados aquí. El formato sigue [Keep a Changelog 1.1](https://keepachangelog.com/es-ES/1.1.0/) y Refy sigue el [Versionado Semántico](https://semver.org/lang/es/). Cada versión agrupa los cambios en Añadido, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad. El original en inglés es la referencia.
 
+## [1.60.0] - 2027-01-02
+
+Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.
+
+### Corregido
+
+- Tema Glass (`"material": "glass"`): una caja con desplazamiento ya no se desplaza más allá de su contenido por el vidrio que tiene dentro. Cada pieza de vidrio dibuja en un lienzo más grande que ella (sombra, borde, el abultamiento al tocar), y ese lienzo contaba en el tamaño de desplazamiento de la caja que la rodea. En el móvil, una fila de chips con `overflow-x: auto` se desplazaba 28px hacia arriba y hacia abajo, y el cajón de navegación del sitio se desplazaba 13px de lado. Ahora el lienzo se detiene al final de lo que contiene la caja; no se corta nada de lo que se veía, y el vidrio queda igual.
+
 ## [1.59.0] - 2027-01-02
 
 Mobile: `@refy-design/mobile` no acompaña y se queda en 1.28.0.

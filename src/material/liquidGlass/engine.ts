@@ -15,6 +15,8 @@
 //
 // COPY THIS FILE VERBATIM. Do not rewrite or "simplify" the shader: the look comes
 // from the exact constants below. MIT — https://github.com/bilalgursen/liquid-glass
+import { scrollRoom } from './scroll-room'
+
 
 export type Rgb = [number, number, number]
 export type Rgba = [number, number, number, number]
@@ -2434,22 +2436,28 @@ function createEngine(): GlassEngine | null {
       on.sent.length = 0
       return
     }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const devW = Math.max(2, Math.round(m.width * dpr))
+    const devH = Math.max(2, Math.round(m.height * dpr))
+    // Inside a box that scrolls, the canvas stops at the end of what that box holds (scroll-room.ts):
+    // past it, it only made the box scroll further. The glass is drawn the same, and cut there.
+    const host = hostOf(v)
+    const room = host ? scrollRoom(host) : null
+    const keepW = room ? clamp(Math.round((room.right - m.left) * dpr), 2, devW) : devW
+    const keepH = room ? clamp(Math.round((room.bottom - m.top) * dpr), 2, devH) : devH
     // The canvas's box is written only when it changes.
-    const box = `${m.left}|${m.top}|${m.width}|${m.height}`
+    const box = `${m.left}|${m.top}|${m.width}|${m.height}|${keepW}|${keepH}`
     if (box !== on.box) {
       on.box = box
       const st = v.canvas.style
       st.left = `${m.left}px`
       st.top = `${m.top}px`
-      st.width = `${m.width}px`
-      st.height = `${m.height}px`
+      st.width = `${keepW === devW ? m.width : (keepW * m.width) / devW}px`
+      st.height = `${keepH === devH ? m.height : (keepH * m.height) / devH}px`
     }
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const devW = Math.max(2, Math.round(m.width * dpr))
-    const devH = Math.max(2, Math.round(m.height * dpr))
-    if (v.canvas.width !== devW || v.canvas.height !== devH) {
-      v.canvas.width = devW
-      v.canvas.height = devH
+    if (v.canvas.width !== keepW || v.canvas.height !== keepH) {
+      v.canvas.width = keepW
+      v.canvas.height = keepH
       on.sent.length = 0
     }
 

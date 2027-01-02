@@ -4,6 +4,14 @@
 
 All notable changes to Refy are recorded here. The format follows [Keep a Changelog 1.1](https://keepachangelog.com/en/1.1.0/) and Refy follows [Semantic Versioning](https://semver.org/). Each version groups its changes into Added, Changed, Deprecated, Removed, Fixed and Security.
 
+## [1.60.0] - 2027-01-02
+
+Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
+
+### Fixed
+
+- Glass theme (`"material": "glass"`): a box that scrolls no longer scrolls past its content because of the glass inside it. Each glass piece draws on a canvas larger than itself (shadow, rim, the swell of a press), and that canvas counted toward the scroll size of the box around it. On a phone, a row of chips with `overflow-x: auto` scrolled 28px up and down, and the site's navigation drawer scrolled 13px sideways. The canvas now stops at the end of what the scrolling box holds; nothing that showed is cut, and the glass looks the same.
+
 ## [1.59.0] - 2027-01-02
 
 Mobile: `@refy-design/mobile` does not follow and stays at 1.28.0.
